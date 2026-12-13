@@ -1,0 +1,395 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=16pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{Algebraic reduction in dimension three}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={Reduction to the smooth simply connected case in dimension three}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Eff}{\operatorname{Eff}}
+\newcommand{\Mov}{\operatorname{Mov}}
+\newcommand{\PsAut}{\operatorname{PsAut}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\MM}{\mathcal M}
+
+\begin{document}
+\notetitle{ALGEBRAIC REDUCTION}{Reduction to the smooth simply connected\\case in dimension three}{Polarizations, small contractions and specialization of divisor degrees}
+
+\noindent\textbf{Abstract.}
+For a fixed projective $\Q$-factorial terminal threefold with $K\sim0$ and $H^1(\mathcal O)=0$, we compare a minimum of prime divisor degrees with the corresponding minimum on one smooth geometric generic fibre. We explain why a bound on the latter suffices for the cone conjecture on the special fibre. The key finiteness input on the special side follows by lifting polarized models to the same deformation, applying finiteness for smooth polarized threefolds, and using separatedness. In particular the reduction does not require a constructibility theorem for crepant birational markings. We give the resulting conditional reduction for threefold pairs. The uniform bound on smooth simply connected threefolds remains a separate problem.
+
+\section{Two statements with different quantifiers}
+Work over $\C$. For a projective $\Q$-factorial klt pair $(X,\Delta)$ with $\Delta\ge0$ and $K_X+\Delta\equiv0$, let $\Eff(X)$ be the cone of finite nonnegative real combinations of classes of effective divisors, $\Psef(X)$ its closure and $\Mov(X)$ the closed movable cone. The three assertions considered below ask for rational polyhedral fundamental domains for
+\[
+\begin{aligned}
+ \Aut(X,\Delta) &\quad\text{on }\operatorname{Nef}(X)\cap\Eff(X),\\
+ \PsAut(X,\Delta) &\quad\text{on }\Mov(X)\cap\Eff(X),\\
+ \PsAut(X,\Delta) &\quad\text{on }\Eff(X).
+\end{aligned}
+\]
+The groups preserve the boundary and act through their numerical images. We require disjoint interiors for translates indexed by distinct elements of that image. In dimension three the last two assertions are equivalent and imply the first by \cite[Theorems~1.4 and~6.1]{arXiv-2406.07307}, using threefold good minimal models. We call these respectively the nef, movable and effective assertions.
+
+\begin{theorem}[Conditional reduction]\label{smooth:main}
+If the movable assertion holds for every smooth simply connected projective threefold $Y$ with $K_Y\sim0$, then all three assertions hold for every pair as above in dimension three.
+\end{theorem}
+
+The step from a terminal threefold to a smooth one will be quantitative. For \(K_X\sim0\), \(X\) projective, \(\Q\)-factorial and terminal of dimension three, set
+\begin{equation}\label{smooth:bound}
+ \BB(X)=\sup_{(X',P)}\ \inf_{E\text{ prime on } X'} P^2 E .
+\end{equation}
+Here \(X'\) runs over the marked projective \(\Q\)-factorial small modifications of \(X\), and \(P\) over ample classes on rational rays of \(X'\) with \(P^3=1\). These models are terminal with linearly trivial canonical class, and are connected by projective flops \cite{arXiv-0704.1013,Kollar}. Indeed, a rational top form of divisor zero on \(X\) has divisor zero on the other model. Discrepancies on a common resolution agree, and the exceptional primes for the two projections are the same.
+
+\Needspace{9\baselineskip}
+\begin{theorem}\label{smooth:T2}\label{smooth:special}
+Suppose \(X\) is as in \eqref{smooth:bound} and \(H^1(X,\OO_X)=0\). Let \(\XX\) be a projective flat smoothing over \(\C[[t]]\), with smooth geometric generic fibre \(Y\). Identify the algebraic closure of the fraction field abstractly with \(\C\). Then
+\[
+                              \BB(X)\le\BB(Y).
+\]
+In particular the effective movable assertion for \(Y\) implies it for \(X\).
+\end{theorem}
+
+Such smoothings exist by the smoothing theorem for \(\Q\)-factorial Calabi--Yau threefolds \cite{NS,Min}. The field identification is possible by algebraic closedness, characteristic zero and transcendence degree.
+
+For a smooth threefold one can use the constant family. In Theorem~\ref{smooth:main} each smooth birational type can have its own numerical bound. The second theorem uses a single deformation, regardless of how many different small modifications of its special fibre are considered.
+
+\paragraph{Relation to the working papers.}
+The degree criterion in Section~\ref{smooth:sec:degree} is based on \cite[Part~I]{DegreeCones}. The finite group argument and the treatment of the boundary are based on \cite[pp.~2--4]{ConeConjecture}. We use the threefold smoothing theorem in the form recorded in \cite[Theorem~0.3]{Min}. We give details of the lifting step because arbitrary flopping curves are allowed to disappear under smoothing. The main point of Section~\ref{sec:pol} is to replace the constructibility input \cite[Theorem~4.3]{SerCY} in this setting. It uses the polarized finiteness theorem of Szendr\H oi and separatedness for polarized klt Calabi--Yau varieties. Neither theorem requires a proof of the cone conjecture.
+
+\section{Lifting flops over one fixed smoothing}\label{smooth:S3}
+
+Write \(R=\C[[t]]\) and \(T=\Spec R\). For the moment let \(\XX/T\) be a projective flat family with special fibre \(X\) as in Theorem~\ref{smooth:special} and smooth geometric generic fibre. We allow \(X\) smooth as well. It has isolated hypersurface singularities at worst by the structure of terminal Gorenstein threefold points \cite{Reid,Kollar}. The family is Gorenstein, by flatness and the fibre criterion, and normal by the same criterion for normality. By duality and the hypotheses,
+\[
+             H^1(X,\OO_X)=H^2(X,\OO_X)=0 .
+\]
+Every line bundle on \(X\) extends uniquely up to isomorphism to \(\XX\). The two groups give uniqueness and existence on infinitesimal thickenings, then one applies Grothendieck existence over the complete base \cite{EGA}. In particular the relative dualizing bundle is trivial. An extension of an ample bundle is relatively ample by openness.
+
+\begin{lemma}\label{smooth:T5}\label{smooth:contraction}
+Let \(f:X\to Z\) be a projective small flopping contraction. There is a projective morphism \(F:\XX\to\ZZ\) over \(T\), with \(\ZZ/T\) projective flat and normal, inducing \(f\) on the special fibre. It is birational and small on both fibres, allowing an isomorphism. The non-isomorphism locus in \(\ZZ\) is finite over \(T\).
+\end{lemma}
+\begin{proof}
+Let \(L=f^*A\) for a sufficiently ample Cartier divisor \(A\) on the normal \(Z\). Extend to \(\cL\) on \(\XX\). Every positive power of \(L\) has vanishing higher cohomology by Kawamata--Viehweg, so sections lift and commute with reduction. The lifted sections generate \(\cL\) by properness. Take
+\[
+             \ZZ=\Proj_T\bigoplus_{m\ge0} H^0(\XX,\cL^m).
+\]
+The algebra is finitely generated by semiampleness. It is torsion free over \(R\), and modulo \(t\) is the section algebra on \(Z\). Thus the target is flat with special fibre \(Z\) and the central map is \(f\). The generic map is birational since the bundle there is generated and big by constancy of the positive cube, and we use the full section algebra. The fibres of the target are normal by the section ring construction, hence so is the target. In either fibre the non-isomorphism locus on the target is precisely the locus of positive-dimensional fibres of \(F\) by normality and connectedness. This closed locus is proper with finite special fibre, hence finite over \(T\). The locus with fibres of dimension at least two is empty, again by properness. This proves smallness on each fibre and also on the total space.
+\end{proof}
+
+\begin{lemma}\label{smooth:T6}\label{smooth:flop}
+Let \(X^+\to Z\) be the elementary flop of \(f\). Over this same \(T\) there is a projective flat family \(\XX^+\to T\) with central map \(X^+\to Z\) and a small birational morphism \(F^+:\XX^+\to\ZZ\). The geometric generic fibre of \(\XX^+\) is smooth, related to that of \(\XX\) by an isomorphism in codimension one.
+\end{lemma}
+\begin{proof}
+Take a relatively very ample Cartier divisor \(H\) for \(F\), and consider the graded algebras on \(\ZZ\)
+\[
+        \mathcal A_\pm=\bigoplus_{j\ge0} F_*\OO_\XX(\pm jH).
+\]
+The positive algebra is finitely generated with relative Proj equal to \(\XX\). Since \(F\) is small, the degree \(j\) sheaves are \(\OO_\ZZ(\pm jD)\) for \(D=F_*H\), with their divisorial multiplications. This follows by extension across codimension at least two on the normal source. We check the negative algebra at the finitely many points \(p\) of \(Z\) over which \(f\) contracts curves.
+
+The threefold \(Z\) has \(K_Z\sim0\) by smallness and is terminal by discrepancy comparison. Such a \(p\) cannot be smooth, since a projective small contraction over a locally factorial germ would force its relatively ample divisor to be pulled back. Thus it is a hypersurface double point by \cite{Reid}. Set \(B=\widehat{\OO}_{\ZZ,p}\). Then
+\begin{equation}\label{smooth:double}
+             B\simeq R[[x,y,z,w]]/(x^2+g(y,z,w,t)).
+\end{equation}
+Indeed lift a minimal presentation of the special fibre. Lifts of its parameters give a surjection from the power series ring by completeness. Flatness modulo the parameter identifies the reduction of the kernel with the special principal ideal, so the kernel is principal by Nakayama. Choose a direction of order two in the special equation, use Weierstrass preparation and complete the square.
+
+The involution \(\iota:x\mapsto-x\) over \(R\) acts by \(-1\) on \(\Cl(B)\) as in \cite[Example~2.3]{Kollar}. For the quotient \(q\) onto a regular formal power series ring, \(D_B+\iota D_B=q^*q_*D_B\) is principal for every Weil divisor \(D_B\). Here \(B\) is normal by excellence. Flat completion takes the divisorial sheaves to reflexive modules, since flat base change commutes with the double dual of a finite module in this setting. The completed graded modules are the reflexive powers of the degree-one module with their natural products, by the same observation. Consequently
+\begin{equation}\label{smooth:alg}
+           \mathcal A_-\otimes B\simeq
+                          \iota^*(\mathcal A_+\otimes B)
+\end{equation}
+as graded algebras. A principal equivalence in degree one is used to its \(j\)-th power in degree \(j\), so that the identifications respect multiplication.
+
+This proves finite generation globally. Take an upper bound for the generating degrees after these finitely many completions and include degree one. In each degree the cokernel of the multiplication maps from those degrees is coherent. Its support is in the non-isomorphism locus, and misses all its special points by faithful flatness. Thus it is empty by properness over \(T\). Put
+\[
+                         \XX^+=\Proj_{\ZZ}\mathcal A_- .
+\]
+It agrees with the original family off the non-isomorphism locus. The graded pieces are \(R\)-torsion free, which proves flatness of \(\XX^+\) over \(T\) on homogeneous charts. At each completed target \eqref{smooth:alg} identifies its morphism with the twist of the original morphism by the involution over \(T\). It follows that its special and geometric generic contractions are small. Indeed any locus with larger fibre dimension is closed and would meet a completed special neighbourhood. The target locus in question is finite over \(T\).
+
+For clarity we check that this gives the prescribed central flop. The special fibre is normal, since after completion over the specified points it is the involution twist of the corresponding base change of \(X\), and it is unchanged elsewhere. Here completion of an excellent local ring is a regular morphism. Normality is preserved by this base change and descends by faithful flatness. The same statement about regularity shows smoothness of the generic fibre in characteristic zero. More explicitly, any point in the non-isomorphism locus specializes to one of the specified points, and admits a lift over the faithfully flat completion there. Over the generic point of \(T\) these lifts are regular by \eqref{smooth:alg}. Regularity descends to the original local rings. Elsewhere the generic fibre was already smooth. The birational identifications are the ones over the common open subset of the target.
+
+A sufficiently divisible twisting bundle of the negative Proj is relatively ample. On the central fibre it agrees off the small locus with the strict transform of \(-jH|_X\) for the corresponding \(j>0\), hence on the entire normal fibre as a divisorial sheaf. Its relative section algebra on the central target is determined by that common open set by smallness. This identifies the special contraction with \(X^+\to Z\) by uniqueness of the ample model. In particular we have not assumed cohomology and base change for negative powers of \(H\).
+\end{proof}
+
+\section{Polarized models with bounded cube}\label{sec:pol}
+Here and in the degree criterion $X$ is projective, $\Q$-factorial and terminal of dimension three, $K_X\sim0$ and $H^1(X,\mathcal O_X)=0$. Fix one smoothing as in Theorem~\ref{smooth:special}, with the constant family allowed.
+
+\begin{lemma}[Lifting marked models]\label{liftall}
+Every marked projective $\Q$-factorial small modification $X'$ of $X$ occurs as the special fibre of a projective flat family over the same $T$, with trivial relative dualizing sheaf and smooth geometric generic fibre $Y'$ isomorphic in codimension one to $Y$. Every ample line bundle on $X'$ extends to a relatively ample bundle in this family.
+\end{lemma}
+\begin{proof}
+Connect $X$ and $X'$ by any finite chain of projective elementary flops. At every step the special fibre is terminal with trivial canonical class. Its irregularity vanishes by rational singularities and birational invariance on resolutions. Apply Lemmas~\ref{smooth:contraction} and~\ref{smooth:flop} successively. The extension of line bundles and the triviality of the relative dualizing sheaf follow as at the start of Section~\ref{smooth:S3}. No base change depending on the chain is needed.
+\end{proof}
+
+\begin{proposition}[Bounded polarizations]\label{pol}
+For each $C>0$ only finitely many polarized isomorphism classes $(X',[A])$ occur, where $X'$ is as above and $A$ is an ample Cartier divisor with $A^3\le C$. Here an isomorphism must preserve the indicated numerical class.
+\end{proposition}
+\begin{proof}
+For each pair use Lemma~\ref{liftall} and denote the induced polarization on the geometric generic fibre by $A_\eta$. Its cube is the same by flatness. The fixed smooth projective $Y$ has trivial canonical class and $H^1(\mathcal O)=H^2(\mathcal O)=0$ by the triviality of the relative dualizing sheaf and semicontinuity. So does each $Y'$. View them all over $\C$ via the same field identification. All $Y'$ are smooth projective minimal models of $Y$. By \cite[Theorem~4.2 and Corollaries~4.4--4.5]{Sz}, the polarized geometric generic fibres $(Y',A_\eta)$ therefore have just finitely many isomorphism classes. In this application the primitive third cohomology is all of the third cohomology and the integral polarized Hodge structure modulo torsion is unchanged by the flops.
+
+Two of our families with isomorphic polarized geometric generic fibres have isomorphic polarized special fibres. This is the separatedness of polarized klt Calabi--Yau moduli \cite[Theorem~11.40]{KMod}, in the form described in \cite[\S7.3]{BFMT}. All fibres here are Gorenstein with trivial canonical class and klt, the families are flat, and the polarizations are relatively ample line bundles. An isomorphism over the algebraic closure of the fraction field is defined over a finite extension, which leaves the algebraically closed residue field unchanged.
+
+We include a direct argument for the numerical statement. Choose a common high power of the polarizations giving complete embeddings with base change over the two copies of $T$. The Hilbert polynomial is common since the generic polarizations agree. In the product of the two Hilbert schemes, the pair of special points is in the closure of the locus of pairs of projectively equivalent smooth varieties with trivial canonical bundle. Indeed the generic point maps into this locus geometrically. The locus is constructible by projection from the projective linear group. In forming it, triviality of the canonical bundle of a smooth connected fibre can be tested by existence of a section and zero degree against the square of the hyperplane class. These are constructible by semicontinuity and constancy of degrees in smooth families.
+
+Take the incidence variety of the projective equivalences and close it in the product with a projective compactification of the linear group. Properness supplies a point over the special pair. A curve through this point with general point in the original constructible set, followed by normalization and localization, gives two families over a smooth pointed algebraic curve with the given embedded special fibres and a projective isomorphism on the generic fibre. To choose the curve, work in a component of the closure of a locally closed piece containing the point in its closure and cut by general hypersurfaces through it. If the point is already in the locus the conclusion is immediate.
+
+Near the special fibres the total spaces are normal and Gorenstein by the fibre criteria. Their relative dualizing line bundles are trivial over the local base by cohomology and base change, since the canonical bundles of both fibres are trivial. Each total space is terminal near the special fibre. Indeed inversion of adjunction \cite[Theorem~5.50]{KM} gives a purely log terminal pair with the normal Cartier special fibre. An exceptional divisor centered in the fibre then has discrepancy greater than $-1+\operatorname{ord}_E(t)\ge0$ for the total space, where $t$ is a uniformizer. The generic fibres are smooth.
+
+Use the generic isomorphism to compare nowhere zero canonical forms of the total spaces. Their ratio is a unit times $t^b$ for an integer $b$, since on the projective geometrically integral generic fibre their ratio is constant. If the two special divisorial valuations differ, each is exceptional for the other total space. The orders of the first form along the second fibre and of the second form along the first fibre are then both strictly positive by terminality. Those orders are $b$ and $-b$. Hence the valuations coincide. The isomorphism is consequently small on total spaces. The two very ample bundles agree on the common open up to a vertical divisor, which is a multiple of the principal special fibre. The section algebras agree by normality, so taking relative Proj gives the desired isomorphism on special fibres. Preserving a common positive power preserves the original numerical class.
+
+Applying this to the finite list from the generic fibre proves the proposition.
+\end{proof}
+
+\section{The effective degree criterion}\label{smooth:sec:degree}\label{smooth:S2}
+
+Continue with the hypotheses of Section~\ref{sec:pol}. We retain $n=3$ as a symbol to display the homogeneous powers. Write $V=N^1(X)_\R$, $\Gamma$ for the numerical pseudo-automorphism group, $C=\Psef(X)$ and $\DD_{\rm eff}$ for the classes of nonzero effective integral Weil divisors. These classes are in a lattice. For a fixed very ample \(A\) and a Cartier basis \(B_j\) of \(V\) the functionals \(A^{n-2}B_j\) take integer values on Weil divisors and separate numerical classes by the index theorem. Moreover \(A^{n-1}\) is strictly positive on \(C\setminus0\), by testing \(A^{n-2}(A\pm\delta B_j)\) for small \(\delta>0\).
+
+We use two versions of the minimum. Let \(\DD\) be a \(\Gamma\)-invariant additive set of nonzero numerical classes of integral Weil divisors, satisfying
+\[
+          \DD_{\rm eff}\ \subset\ \DD\ \subset\ \Eff(X)\setminus\{0\}.
+\]
+Transport $\DD$ by strict transform between marked models. This operation is well defined numerically on the $\Q$-factorial models \cite[\S2.2]{arXiv-2406.07307}. For specialization take $\DD=\DD_{\rm eff}$. One can take all the nonzero integral pseudo-effective classes only if each is already known to lie in the effective cone. That stronger input will play no role here.
+
+Put
+\[
+ g=\vol^{1/n},\qquad
+ \MM=\{P\in\Mov(X)\mid g(P)=1\},\qquad
+ y_P=dg_P,\qquad b(P)=\inf_{D\in\DD}y_P(D).
+\]
+On the big cone the derivative is continuous \cite{BFJ}, as one can also see on a resolution by pullback. Homogeneity and concavity give \(y_P(P)=1\) and \(y_P\ge g\) on \(C\). The derivative is \(P^{n-1}\) on an ample model. Write \(\BB_{\DD}(X)\) for the supremum of \(b(P)\) on ample rational rays on the marked projective \(\Q\)-factorial small modifications, normalized by \(g(P)=1\). For \(\DD_{\rm eff}\) this recovers \eqref{smooth:bound}. The infimum for this choice is unchanged upon testing only prime divisors, by additivity and nonnegativity.
+
+\begin{lemma}[Moving parts of bounded volume]\label{smooth:movorb}
+Fix \(T>0\). Let \(L\) range over integral Weil divisors on \(X\) with \(|L|\) birational and without fixed prime components, and with \(\vol(L)\le T\). Their numerical classes form finitely many \(\Gamma\)-orbits.
+\end{lemma}
+\begin{proof}
+Choose a general member \(M\in|L|\). It is reduced, by Bertini on the locus of generation, whose complement has codimension at least two. For each \(M\), choose a sufficiently small rational \(t>0\) making \((X,tM)\) klt. Run its minimal model program with scaling to a \(\Q\)-factorial minimal model \(Y\) by \cite{BCHM}. No step can be divisorial. Before a first such step the transformed system has no fixed component, and a curve moving to cover a contracted prime would have negative intersection with its general member. All steps are small and crepant for \(K_X\), by the rational linear triviality. Write \(M_Y\) for the transform. Then \(M_Y\) is nef and big, integral, reduced and effective, with volume at most \(T\).
+
+By \cite[Corollary~1.6]{arXiv-2006.11238}, the pairs $(Y,\operatorname{Supp} M_Y)$ are bounded. This use includes the support of the additional divisor, which is effective, nef, big and integral. Boundedness supplies very ample Cartier divisors $A_Y$ with
+\[
+                 A_Y^3\le C_T,\qquad A_Y^2 M_Y\le C_T .
+\]
+Indeed stratify the bounded family and its marked supports into flat families with relatively very ample bundles and take the finitely many degrees. Reducedness of $M_Y$ is used here.
+
+By Proposition~\ref{pol}, the pairs $(Y,[A_Y])$ form a finite list up to isomorphism. On each fixed polarized model the integral Weil classes of effective divisors with bounded $A_Y^2$-degree form a finite set, by the lattice and positivity observations above. Thus the triples $(Y,[A_Y],[M_Y])$ have only finitely many possibilities. Two identifications with one such triple differ, on composing with the markings, by a pseudo-automorphism of $X$. This proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{smooth:T3}\label{smooth:criterion}
+Finiteness of \(\BB_{\DD}(X)\) implies the effective cone assertion. Conversely that assertion implies \(\sup_{P\in\MM} b(P)<\infty\).
+
+Independently of either condition, for each \(T<\infty\) the points \(P\in\MM\) admitting a big integral Weil divisor \(D\) with \(y_P(D)\le T\) lie in a compact subset of \(\MM\) modulo \(\Gamma\).
+
+\end{proposition}
+\begin{proof}
+For the converse take a covering cone with nonzero effective integral generators \(G_i\), clearing denominators by rational linear algebra. Up to \(\Gamma\) write \(P=\sum a_iG_i\) with \(a_i\ge0\). Then
+\[
+  1\le (\max a_i)g\Big(\sum G_i\Big),\qquad
+  1=\sum a_i y_P(G_i)\ge(\max a_i)b(P).
+\]
+Both the derivative pairing and \(b\) respect the markings.
+
+Now take \(\BB_{\DD}(X)\le B<\infty\). For \(z\in\operatorname{int} C^\vee\) the minimum
+\[
+             m(z)=\min_{R\text{ big}}\frac{z(R)}{g(R)}
+\]
+is positive and attained at a \(P\in\MM\). Maximize \(g\) on the compact slice \(z=1\). The maximum occurs in the big cone. The negative part of the divisorial Zariski decomposition is zero since removing it preserves volume and lowers \(z\) if the part is nonzero \cite{Nak}. Normalize to \(g=1\). Differentiating gives
+\begin{equation}\label{smooth:eq:dual}
+                    z=m(z)y_P,\qquad b(P)\le B.
+\end{equation}
+For the bound, strict positivity of \(y_P\) means that locally only a fixed finite subset of \(\DD\) is needed for the minimum, by discreteness. Approximate first by normalized rational rays in the movable interior. Each such ray has a nef model which is a small modification, by running a program for a klt perturbation of \(X\) by a small effective multiple of the big class \cite{BCHM}. A divisorial step would give a positive divisorial negative part. Approximate in turn by ample rational rays there. Sections, numerical Weil classes and volume are preserved by strict transform.
+
+For \(U\in\Mov(X)\) and \(v>0\) we have
+\begin{equation}\label{smooth:eq:lower}
+                 \vol(U+vA)\ge n v^{n-1}A^{n-1}U.
+\end{equation}
+Resolve the base ideal of a movable linear system. Keep its free part and the pullback of \(vA\). The term with one free factor has the stated value, since the fixed part on the resolution is exceptional. Use convexity of the movable systems under addition, then pass to real classes by continuity.
+
+Every \(y\in C^\vee\) with \(y(D)\ge1\) on \(\DD\) is strictly positive on \(C\setminus0\). Otherwise take \(R\ne0\) in \(C\cap\ker y\). Its divisorial negative part must vanish, so \(R\in\Mov(X)\). For \(y_\epsilon=y+\epsilon z\) with \(z\) as in \eqref{smooth:eq:dual},
+\[
+     1\le m(y_\epsilon)b(P_\epsilon)\le Bm(y_\epsilon)
+     \le B\frac{y_\epsilon(R+\epsilon A)}
+         {(n\epsilon^{n-1}A^{n-1}R)^{1/n}}\longrightarrow0 ,
+\]
+by \eqref{smooth:eq:lower}, a contradiction.
+
+We next prove the independent compactness assertion. The \(P\in\MM\) with \(y_P(D)\le T\) for some big integral Weil \(D\) lie in a fixed compact subset of \(\MM\) modulo \(\Gamma\). By \cite[Corollary~1.4]{arXiv-2006.11238} there is a fixed integer \(m\) for which \(|mD|\) is birational. Thus \(g(D)\ge1/m\). Removing fixed primes of \(|mD|\) gives an integral Weil divisor with birational system and no fixed components, denoted by \(L\) with
+\[
+                         g(L)\le y_P(L)\le mT .
+\]
+By Lemma~\ref{smooth:movorb} only finitely many \(L\) occur numerically up to \(\Gamma\). For each representative choose \(v>0\) with \(L-vA\) big. Then
+\[
+       n v^{n-1} A^{n-1}P
+        \le\vol(P+vA)\le\vol(P+L)\le (1+mT)^n .
+\]
+This gives the compact subsets by strict positivity of \(A^{n-1}\) and closedness of \(\MM\).
+
+Let \(K\) be the closed convex hull of \(\DD\). Its recession cone is \(C\) by additivity and closure, and \(0\notin K\) by integral ample degree. Every big ray meets \(K\), since one can translate a fixed point of \(K\) by \(C\). At the first point \(x\) on that ray choose a supporting functional \(y\) minimized there. It is nonnegative on \(C\), hence positive at the big class \(x\). Scale to \(y(x)=1\). By the strict positivity proved above, the contact list \(\{D\in\DD\mid y(D)=1\}\) is finite and \(x\) is in its convex hull. Indeed nonminimal heights are separated from one, so in convex combinations tending to \(x\) the total height of the nonminimal terms tends to zero, bounding their norms as well.
+
+Write \(y=m(y)y_P\). Express \(x\) by \(k\le\dim V\) contacts \(D_i\) by Carathéodory in the hyperplane. Then \(D=\sum_i D_i\) is big since \(D-x\in C\), and
+\[
+              \frac1m\le g(D)\le y_P(D)=k b(P)\le kB.
+\]
+Translate \(P\) into the compact sets just obtained. Every limit \(P_\infty\) there of these translates satisfies \(y_{P_\infty}(D')\ge1/(m\dim V)\) for every \(D'\in\DD\). Therefore all these limiting derivatives are strictly positive by the same argument. Compactness gives a uniform lower bound \(y_P\ge c\|\cdot\|\) on \(C\), \(c>0\), for the translated points. All translated contacts have norm at most \(B/c\), giving a fixed finite list. Its conical hull is rational polyhedral in \(\Eff(X)\) and its translates cover the big cone. The open-cone criterion of Looijenga \cite[Propositions~3.1 and 3.3]{arXiv-2406.07307} gives a fundamental domain on the rational hull of \(C\), which those translates also cover. This hull thus equals \(\Eff(X)\).
+\end{proof}
+
+\section{Specializing the degree}\label{smooth:S4}
+
+\begin{proof}[Proof of Theorem~\ref{smooth:special}]
+Fix an arbitrary terminal marked projective flop model \(X'\) of \(X\), joined to \(X\) by a finite chain of elementary projective flops. At each step the special fibre still has trivial canonical class, is terminal, and has \(H^1(\OO)=0\) by rational singularities and birational invariance on resolutions. Apply Lemmas~\ref{smooth:contraction} and \ref{smooth:flop} successively. We obtain a family \(\XX'/T\) with central fibre \(X'\) and geometric generic fibre \(Y'\) a smooth small modification of the original \(Y\). The same base and field identification can be used for every finite chain.
+
+Let \(P=L/(L^3)^{1/3}\) for \(L\) ample Cartier on \(X'\). Extend \(L\) as a relatively ample bundle. Its restriction \(L_\eta\) to \(Y'\) has the same cube by flatness. Write \(P_\eta=L_\eta/(L^3)^{1/3}\). For any prime \(E_\eta\) on \(Y'\), choose a finite extension of the fraction field over which the prime is defined, and make the corresponding finite base change of complete discrete valuation rings. Its closure is projective and flat over that ring, by torsion freeness. Its special fibre has an effective nonzero two-cycle \(\sum m_i E_i\). The quadratic coefficient of the Hilbert polynomial for the extended line bundle gives
+\[
+                     P_\eta^2 E_\eta=\sum_i m_i P^2 E_i .
+\]
+Here the \(E_i\) are primes on \(X'\) and the positive \(m_i\) are integral. In particular the minimum on \(X'\) is no larger than this generic degree. Taking the infimum over \(E_\eta\) and then the supremum over the original choices proves the inequality. The final implication follows from Proposition~\ref{smooth:criterion} and \cite[Theorem~1.4]{arXiv-2406.07307}.
+\end{proof}
+
+\section{Descent under a finite quotient}
+
+We include the part of \cite[Lemma~1 and \S2]{ConeConjecture} needed for the reduction. This version makes no smoothability or irregularity assumption on the variety downstairs.
+
+\begin{proposition}\label{smooth:finite}
+Suppose $p:W\to V$ factors as a projective small birational morphism onto a normal variety $Z$ followed by a finite Galois quotient of group $H$ onto $V$. Let $W,V$ be projective $\Q$-factorial klt varieties with numerically trivial canonical classes. The effective assertion for $W$ implies that for $V$.
+\end{proposition}
+\begin{proof}
+Use the induced embedding $H\subset G=\PsAut(W)$ and write $\rho$ for the action on numerical divisor classes by pushforward. It preserves the lattice generated by integral Weil classes. Pullback by $p$ is injective since curves downstairs are dominated by curves upstairs. No prime divisor is contracted by $p$, so for every integral divisor $D$ on $W$ one has
+\[
+          p^*p_*D=\sum_{h\in H}h_*D .
+\]
+This also shows that pushforward is well defined numerically. Thus pullback identifies the space downstairs with $F=N^1(W)_\R^H$ and the effective cone with $\Eff(W)\cap F$. The big cone downstairs corresponds to the intersection of the big cone with $F$ by the volume formula for generically finite pullback.
+
+The subgroup $A=\Aut^0(W)(\C)$ is divisible abelian with finite torsion of each fixed order by \cite[Lemma~2.15]{Druel}. Also $A$ has finite index in $\ker\rho$. Indeed a pseudo-automorphism fixing the numerical class of an ample Cartier divisor is regular by taking sufficiently divisible multiples and comparing section rings. The regular stabilizer has finite type since its graphs have fixed Hilbert polynomial for the product polarization. The connected component acts trivially on the lattice. Conjugation by $G$ preserves $A$ since every conjugate is divisible, is contained in the kernel and hence has trivial image in its finite component group.
+
+Let $\Pi\subset\Eff(W)$ be the given polyhedral domain, and let $C^\circ$ denote the big cone. For $x\in F\cap C^\circ$ choose $\gamma\in G$ with $\gamma^{-1}x\in\Pi$. The elements $\rho(\gamma^{-1}h\gamma)$ for $h\in H$ belong to a fixed finite set by the Siegel property \cite[Theorem~3.8]{Loo}. In detail, their translates of $\Pi$ meet $\Pi$ in $C^\circ$. Apply the theorem to relative interiors of the finitely many faces meeting $C^\circ$, for which the relevant pointwise stabilizer is trivial in the numerical image. Only finitely many marked homomorphisms $h\mapsto\gamma^{-1}h\gamma$ modulo $A$ can therefore occur.
+
+Fix one such homomorphism modulo $A$ and one lift $r_0$. Every other lift has the form $r(h)=a_h r_0(h)$ with $a_h\in A$ satisfying $a_{hk}=a_h+h a_k$, using additive notation for $A$ and the action through $r_0$. Set $m=|H|$ and choose $t\in A$ with $mt=\sum_k a_k$. Summation gives $m(a_h-t+ht)=0$. Conjugating by $t^{-1}$ reduces the differences to the finite group $A[m]$. Hence the marked homomorphisms have only finitely many $A$-conjugacy classes.
+
+Choose representatives coming from $\gamma_1,\ldots,\gamma_s$. For some $a\in A$ and some $i$, one has $\gamma a\gamma_i^{-1}\in Z_G(H)$, the centralizer. As $A$ acts trivially on classes, translates under this centralizer of
+\[
+                  \sum_{i=1}^s(\gamma_i\Pi\cap F)
+\]
+cover $F\cap C^\circ$. A centralizing map descends to a pseudo-automorphism of $V$. On $Z$ it is a birational map that is an isomorphism in codimension one. Intersect the open sets of definition of it and its inverse with their finitely many $H$-translates and take the quotient. The complements still have codimension at least two. The descended action agrees through $p^*$ with the numerical action on $F$. The displayed cone is rational polyhedral and effective. Use the same open-cone criterion as in Proposition~\ref{smooth:criterion} to obtain the assertion.
+\end{proof}
+
+\section{Returning to pairs}
+
+\begin{proof}[Proof of Theorem~\ref{smooth:main}]
+First let \(Y\) be smooth with \(K_Y\sim0\). If it has positive augmented irregularity, apply \cite[Corollary~1.5(a)]{arXiv-2501.10239}. Otherwise its fundamental group is finite by the Beauville--Bogomolov decomposition \cite{Bea}. The universal cover is finite étale with trivial canonical class. The hypothesis, the equivalence of the effective and movable assertions, and Proposition~\ref{smooth:finite} give the conclusion for \(Y\).
+
+Next let \(X\) be terminal with \(K_X\sim0\). Positive irregularity is covered by the same result of Xu. Otherwise a projective smoothing as in Theorem~\ref{smooth:special} exists by \cite{NS,Min}. In detail, the singularities are isolated hypersurface points, so local deformations are unobstructed and smoothable. The global smoothing theorem applies by \(\Q\)-factoriality and \(H^1(\OO)=0\). Complete the deformation along a smoothing arc. The ample bundle lifts to all thickenings by \(H^2(\OO)=0\), and algebraization with this polarization gives a projective family over \(R\). Apply Theorem~\ref{smooth:special}.
+
+For a klt \(V\) with \(K_V\equiv0\), take its cyclic index-one cover \(Z\to V\), using abundance for numerical dimension zero. Its canonical divisor is trivial and \(Z\) is canonical. Take a projective small \(\Q\)-factorialization \(W\to Z\) followed by a projective crepant \(\Q\)-factorial terminalization \(X\to W\) \cite{BCHM}. The assertion on \(X\) just proved implies it on \(W\). Here are details of this descent. By \cite[Theorem~6.1]{arXiv-2406.07307} there are only finitely many isomorphism classes of \(\Q\)-factorial birational contraction targets of \(X\), and each satisfies the nef assertion by the Mori chamber assertion and its descent \cite[\S5.2]{arXiv-2406.07307}. Each small modification of \(W\) is such a target. Hence the same theorem applied to \(W\) gives the movable and effective assertions there. This is also the descent mechanism for Morrison--Kawamata dream spaces in \cite[Theorems~1.6--1.7]{arXiv-2512.01516}. Now apply Proposition~\ref{smooth:finite} to \(W\to Z\to V\).
+
+Finally let \((V,\Delta)\) have nonzero boundary. Replace the boundary by a rational one with the same support, preserving klt and numerical triviality by rational linear algebra. The two groups have a common finite-index subgroup fixing each component, which suffices for the covering criterion by taking finitely many coset translates. By abundance \(K_V+\Delta\sim_\Q0\) for the replacement. For \(\kappa(-K_V)\ge1\) use \cite[Theorem~1.9]{arXiv-2405.20899}. Otherwise run a program for \(K_V+(1+\delta)\Delta\sim_\Q\delta\Delta\) with a sufficiently small rational \(\delta>0\), to a good minimal model. The steps are crepant for the original Calabi--Yau relation. Every divisorial step contracts a component of the current boundary by negativity on covering curves. Thus the movable assertion passes in both directions by \cite[Theorem~1.3]{arXiv-2405.20899}, with the threefold good model input. At a flip, strict transform identifies the closed movable cones, the effective cones and the pseudo-automorphism actions. The final transformed boundary is effective and semiample of Iitaka dimension zero, so is zero. The remaining case was just proved.
+\end{proof}
+
+\paragraph{Scope.}
+The reduction uses genuine integral cycles when specializing. An inequality for the minimum over all pseudo-effective lattice points on a smooth model is useful here only after deducing the cone assertion or another bound on the genuine effective minimum. In particular, the proof has not obtained the necessary uniform bound on the smooth simply connected models merely from boundedness of polarizations. The latter fixes the cube of an integral ample class from above. In the minimum problem the denominators of the normalized polarizations are unrestricted.
+\begin{thebibliography}{99}\small\raggedright
+
+\bibitem{BFMT} B. Bakker, S. Filipazzi, M. Mauri and J. Tsimerman, \href{https://arxiv.org/abs/2508.19215}{\emph{Baily--Borel compactifications of period images and the b-semiampleness conjecture}}, \S7.3.
+
+\bibitem{Bea} A. Beauville, \emph{Variétés kählériennes dont la première classe de Chern est nulle}, J. Differential Geom. 18 (1983), 755--782.
+
+\bibitem{arXiv-2006.11238} C. Birkar, \emph{Geometry of polarised varieties}, \href{https://arxiv.org/abs/2006.11238}{arXiv:2006.11238}.
+
+\bibitem{BCHM} C. Birkar, P. Cascini, C. Hacon and J. McKernan, \emph{Existence of minimal models for varieties of log general type}, J. Amer. Math. Soc. 23 (2010), 405--468.
+
+\bibitem{BFJ} S. Boucksom, C. Favre and M. Jonsson, \emph{Differentiability of volumes of divisors and a problem of Teissier}, J. Algebraic Geom. 18 (2009), 279--308.
+
+\bibitem{arXiv-2512.01516} S. R. Choi, X. Li, Z. Li and C. Zhou, \href{https://arxiv.org/html/2512.01516v2}{\emph{On the Morrison--Kawamata dream space and its applications}}.
+
+\bibitem{Druel} S. Druel, \href{https://arxiv.org/abs/1809.06905}{\emph{Codimension one foliations with numerically trivial canonical class on singular spaces}}, Lemma~2.15.
+
+\bibitem{arXiv-2406.07307} C. Gachet, H.-Y. Lin, I. Stenger and L. Wang, \href{https://arxiv.org/html/2406.07307v2}{\emph{The effective cone conjecture for Calabi--Yau pairs}}.
+
+\bibitem{EGA} A. Grothendieck and J. Dieudonné, \emph{Éléments de géométrie algébrique III}, Part 1, Publ. Math. IHÉS 11 (1961), \S5.
+
+\bibitem{arXiv-0704.1013} Y. Kawamata, \emph{Flops connect minimal models}, \href{https://arxiv.org/abs/0704.1013}{arXiv:0704.1013}.
+
+\bibitem{KMod} J. Koll\'ar, \emph{Families of varieties of general type}, Cambridge Tracts in Mathematics 231, Cambridge University Press, 2023.
+
+\bibitem{KM} J. Kollár and S. Mori, \emph{Birational geometry of algebraic varieties}, Cambridge Univ. Press, 1998.
+
+\bibitem{Kollar} J. Kollár, \emph{Flops}, \href{https://doi.org/10.1017/S0027763000001240}{Nagoya Math. J. 113 (1989), 15--36}.
+
+\bibitem{Loo} E. Looijenga, \href{https://webspace.science.uu.nl/~looij101/conepaper.pdf}{\emph{Discrete automorphism groups of convex cones of finite type}}, Compos. Math. 150 (2014), 1939--1962.
+
+\bibitem{Min} T. Minagawa, \href{https://www.ms.u-tokyo.ac.jp/journal/pdf/jms060205.pdf}{\emph{Deformations of \(\Q\)-Calabi--Yau 3-folds and \(\Q\)-Fano 3-folds of Fano index 1}}, J. Math. Sci. Univ. Tokyo 6 (1999), 397--414, Theorem~0.3.
+
+\bibitem{Nak} N. Nakayama, \emph{Zariski-decomposition and abundance}, MSJ Memoirs 14, 2004.
+
+\bibitem{NS} Y. Namikawa and J. H. M. Steenbrink, \emph{Global smoothing of Calabi--Yau threefolds}, Invent. Math. 122 (1995), 403--419.
+
+\bibitem{Reid} M. Reid, \emph{Young person's guide to canonical singularities}, Proc. Sympos. Pure Math. 46, Part 1 (1987), 345--414.
+
+\bibitem{SerCY} D. V. Serebrennikov, \emph{Constructibility aspects of the cone conjecture}, \href{https://arxiv.org/abs/2604.27303}{arXiv:2604.27303}.
+
+\bibitem{Sz} B. Szendr\H oi, \href{https://arxiv.org/pdf/alg-geom/9708011}{\emph{Some finiteness results for Calabi--Yau threefolds}}, J. London Math. Soc. 60 (1999), 689--699.
+
+\bibitem{arXiv-2405.20899} F. Xu, \href{https://arxiv.org/html/2405.20899v3}{\emph{On the cone conjecture for pairs of large Kodaira dimension}}.
+
+\bibitem{arXiv-2501.10239} F. Xu, \href{https://arxiv.org/html/2501.10239v2}{\emph{On finiteness of fiber space structures of klt Calabi--Yau pairs in dimension 3}}.
+
+\bibitem{DegreeCones} \emph{Degrees of divisors and the Morrison--Kawamata cone conjecture}, working papers, project file \texttt{DegreeCones.pdf}, 12 December 2026.
+
+\bibitem{ConeConjecture} \emph{Finite quotients and threefold cases of the Morrison--Kawamata cone conjecture}, working paper, project file \texttt{ConeConjecture.pdf}, 12 December 2026.
+
+\end{thebibliography}
+
+\end{document}

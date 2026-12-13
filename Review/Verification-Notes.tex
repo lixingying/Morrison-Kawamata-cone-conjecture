@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=16pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{Proof review in dimension three}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={Verification notes on the proposed threefold argument}}
+
+\newcommand{\Eff}{\operatorname{Eff}}
+\newcommand{\Psef}{\overline{\Eff}}
+\newcommand{\Mov}{\overline{\operatorname{Mov}}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\RR}{\mathbb R}
+
+\newcommand{\loc}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\linebreaksmall}{\par\vspace{1.4ex}}
+\newcolumntype{U}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Z}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\notetitle{PROOF REVIEW}{Verification notes on the proposed\\threefold argument}{What the reduction proves and what remains to be checked}
+
+\noindent\textbf{Assessment.}
+The argument has a precise conditional structure. The smooth simply connected case is the essential problem. The passage from that case to projective $\QQ$-factorial klt Calabi--Yau pairs in dimension three has a separate algebraic proof. I would retain the status \emph{proposed proof} for the threefold conjecture. In particular the analytic steps supplying the common integral four-class are substantial, and the calculations below do not establish those steps. This is an internal review. No implication of independent review or formal verification is intended.
+
+\section{The implication to test first}
+Fix a smooth simply connected projective complex threefold $X$ with $K_X\sim0$. Mark every projective flop model by strict transform. Write $C=\Psef(X)$, $\Lambda=N^1(X)_{\ZZ}$ and $u=\vol^{1/3}$. On $P\in\operatorname{int}\Mov(X)$ with $u(P)=1$ set
+\[
+ y_P=du_P,\quad b(P)=\min_{0\ne E\in C\cap\Lambda}y_P(E),\qquad
+                  |E|_P^2=2y_P(E)^2-PE^2 .
+\]
+The products are evaluated on any incident nef model. The problem is to bound $b(P)$ for the one fixed $X$. The threshold for saying that $b$ is large can also depend on $X$.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}U{.21\linewidth}ZU{.245\linewidth}@{}}
+\toprule
+\loc{Required input}&\loc{Exact use in the argument}&\loc{Reference manuscript}\\\midrule
+Chamber estimates & A ball in the movable interior, a bound $|E|_P\le C_1y_P(E)$ on $C$, a lower lattice bound, and $|w^3|\le2-\delta$ on unit tangents. & Theorems 3.1, 4.1\newline pp.~15--50\\
+Compactness & With diameter bounded, high points stay in a compact subset of the normalized movable interior up to the group. & Chapters 6--10\newline pp.~58--106\\
+Small four-class & A locally constant integral functional $\alpha$ with positive $\tau=\alpha(P)$, dual norm $O(\tau)$, $\tau\to0$ when $b\to\infty$, and bounded diameter when $\tau$ is bounded below on ample points. & Theorem 31.2 and Chapter 32\newline pp.~259--269\\
+Convex argument & These inputs exclude $b\to\infty$. No equivariance of $\alpha$ is required. & Theorem 5.1, p.~51\newline Theorem 32.7, p.~269\\
+Effectivity & A bound on the lattice minimum gives the effective assertion. The converse then bounds the prime minimum. & Proposition 2.4, p.~9\newline Theorem 3.27, p.~39\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent\small Page numbers refer to printed pages in the 279-page revision of \emph{The cone conjecture in dimension three}. The first draft is archived with the review. The companion \emph{Reduction to the smooth simply connected case in dimension three} has separate numbering.\normalsize
+
+\clearpage
+\section{The algebraic passage to pairs}
+
+The separate paper proves a conditional reduction and isolates a specialization inequality. The following details are useful in checking it independently of the metric arguments.
+
+\paragraph{One smoothing.}
+For a projective $\QQ$-factorial terminal threefold with $K_X\sim0$ and $H^1(X,\mathcal O_X)=0$, choose a projective smoothing with smooth geometric generic fibre $Y$. The singularities are isolated Gorenstein terminal points. Their hypersurface description gives local smoothability and unobstructed local deformations, as required by the smoothing theorem quoted in \cite[Theorem~0.3]{Min}. Duality gives $H^2(\mathcal O_X)=0$. A polarization extends over the formal smoothing and permits algebraization. Every finite sequence of flops has to lift over this same initial deformation. Allowing a different initial $Y$ for each marked model would destroy the uniform bound.
+
+\paragraph{Why the negative algebra lifts.}
+A small contraction $X'\to Z$ extends by the section ring of the extension of a big base point free line bundle. Relative ampleness for the positive algebra is available on the total resolution. At a contracted target point the completed local ring of the deformed target is a hypersurface with equation $x^2+g(y,z,w,t)=0$. Its double-cover involution reverses every divisor class because the norm descends to a regular power series ring. Flat completion preserves double duals and the products of divisorial sheaves. Taking powers of one principal identification therefore identifies the \emph{graded} negative algebra with the involution twist of the positive one. This is stronger than a degree-by-degree module isomorphism. Faithful flatness and properness give finite generation. The central contraction is the desired flop by smallness and the relative ample bundle. This argument permits the generic contraction to be an isomorphism.
+
+\paragraph{An independent route to the orbit assertion.}
+On a smooth $Y$, \cite[Theorem~4.2 and Corollaries~4.4--4.5]{Sz} gives finiteness of polarized flop models of bounded ample cube. For a terminal central fibre, extend each ample polarization to its lifted model and use the same theorem on the geometric generic fibre. Separatedness returns a finite list of polarized central fibres. Proposition~6 of the separate paper includes a proof of this last step by comparing orders of global volume forms. It uses no bound for $b$. Birkar's boundedness including the additional effective divisor \cite[Corollary~1.6]{arXiv-2006.11238} gives a very ample $A$ with both $A^3$ and $A^2 M$ bounded for a reduced moving member $M$ on its nef model. For each fixed polarized variety only finitely many such numerical classes occur. In dimension three this gives an alternative to applying \cite[Theorem~4.3]{SerCY} to a family with markings.
+
+\paragraph{Direction of specialization.}
+For an extended polarization $P$ of cube one and a geometric generic prime $E_\eta$, the leading coefficient of its Hilbert polynomial gives
+\[
+                   P_\eta^2 E_\eta=\sum m_i P^2 E_i,\qquad m_i\in\ZZ_{>0}.
+\]
+Thus the special minimum is at most the generic one. Here one closes a prime after finite base change. There is no cycle specialization of an arbitrary point of $C\cap\Lambda$ in this argument.
+
+\paragraph{Reading order.}
+Read the smooth problem in Chapters 1, 3--5 and 32 together with the degree criterion of Section 2.2. Next examine the inputs in Chapters 6--31. Use the separate reduction paper for the last passage to singular pairs. It is independent of Chapters 3--32. The reference manuscript preserves a second approach to the orbit assertion, useful in other dimensions.
+
+\clearpage
+\section{Two minima and the strict cubic bound}
+
+Let $\mathcal D_{\rm eff}$ be the classes of nonzero effective integral divisors. In the smooth simply connected case $\mathcal D_{\rm eff}\subset(C\cap\Lambda)\setminus\{0\}$, hence $b_{\rm lat}\le b_{\rm eff}$. The reverse inequality with a uniform constant has not been assumed. The implication in the long manuscript is
+\[
+\begin{aligned}
+ \sup b_{\rm lat}<\infty\quad &+\quad
+        C\cap\Lambda\subset\Eff(X)\\
+  &\Longrightarrow\ \text{polyhedral covering of }\Eff(X)
+  \ \Longrightarrow\ \sup b_{\rm eff}<\infty .
+\end{aligned}
+\]
+The first step uses the degree criterion. The second follows by testing the finitely many effective integral generators. Thus replacing a lattice point by an effective multiple of uncontrolled size is unnecessary. The full nonvanishing proof for this threefold class is in Sections 3.11 and 3.12 of the manuscript.
+
+\paragraph{Characteristic zero and reduction modulo a prime.}
+Chapter 3 first fixes the large integer $q$ and then a sufficiently late polarized threefold in a putative sequence. Only after fixing the flag, jet system and auxiliary twists does it pass to arbitrarily large residue characteristics $p$. The estimate on the diagonal has relative size $O(q^2u^3)+o_p(1)$ with $u=O(q^{-3/4})$. The two factors from the truncated symmetric algebras have rank sums $p^3$ and $p^2$. The plane pushforward costs $O((pq)^2)$ times the fibre rank. Counting along a flag costs $O(p^3u^3)$ with the fixed-data error. The determinant has size $p^{10}$. Checking these exponents does not establish the uniform Seshadri estimate needed for the jet system. In particular, Proposition 3.19 needs the cases of a proper correspondence and a surface whose two base images are curves.
+
+\paragraph{Differential calculation on a line.}
+For the Hodge length parametrization, $v^3=1$, $v^2v'=0$, $v(v')^2=-1$. Put $\ell=(v')^3$ and $z=c_2 v$. Within a chamber differentiation gives
+\[
+   v''=2v+\tfrac12\ell v',\qquad
+   \ell'=\tfrac32(\ell^2-4),\qquad
+   z''=2z+\tfrac12\ell z'.
+\]
+Wilson's formulas \cite[Proposition~2.1]{arXiv-alg-geom-9707008} give jumps $+\sum a_j^3$ and $-2\sum a_j$ in $\ell$ and $z'$ for positive crossing speeds $a_j$. Vanishing of the first sum is insufficient for vanishing of the second. For example $i$ equal terms $a_j=1/i$ have exactly this failure.
+
+\paragraph{The geometric obligation.}
+Proposition 4.4 must realize a selected finite list of ordinary curves \emph{simultaneously} in a neighborhood of the initial model, with disjoint representatives and the stated marking. Splitting each individual flop is insufficient. The argument uses analytic deformations of neighborhoods, control of incidence after earlier modifications and flat specialization of thickenings. This is a priority for a separate algebraic geometry review. Once Lemma 4.5 supplies the finite count, the revised proof uses a fixed long interval and one compactly supported test function. The lower bound for $z$ then grows linearly after integration, whereas the upper estimate stays bounded.
+
+\clearpage
+\section{Where the local metric argument is used}
+
+\paragraph{Bounded diameter.}
+In ordinary Riemannian units the total volume is $1/6$ when $P^3=1$. For an integral class of degree $j$ represented by a bump supported on a ball of radius $s$ and bounded in the rescaled metric, the harmonic norm is at most $C\sqrt{\vol_g B_s}/s^j$. For $j=2$ this tends to zero at shrinking scales in a noncollapsed sequence. The lower lattice bound then kills such a class modulo torsion. For $j=3$ there is no comparable small-scale gain without collapse.
+
+Theorem 9.1 requires local primitives with uniform control through the singular set. Closedness on the smooth part of a punctured ball would leave local periods undetermined. The critical points to verify are the following.
+\begin{itemize}
+\item For a transverse four-dimensional filling the negative definiteness and the first cohomology condition have different roles. One cannot silently suppose that the family of slices is a global product. The relative tests must be independent of the chosen presentation of a collar.
+\item In Propositions 9.10, 9.16 and 9.18, control on a fixed cone must survive changes of center and changes of radius. A constant growing with the number of dilations would invalidate the iteration. In comparing two lists of cycles the intermediate cone is fixed before following the dilations.
+\item The final gluing in Proposition 9.20 must use the bound at moving centers. A bound only at the vertex of each cone gives no such gluing statement.
+\end{itemize}
+Once these analytic inputs are granted, approximation in Chapter 10 uses a finite system of scalar coboundary equations. Rational solutions with a common denominator can be chosen near the real solution on that fixed nerve. Compactness modulo the group uses the big-divisor part of the degree criterion, which is independent of the bound for $b$.
+
+\paragraph{Unbounded diameter.}
+Chapter 11 extracts six ordered lengths with typical ball volume comparable to $\prod_{j=1}^6\min(r,\ell_j)$. The estimates use typical centers at all scales, along with a comparison of volumes on entire segments. For trimming parameter $d\in(0,1/2)$ the law of the trimmed pair has density bounded by $(1-2d)^{-6}$ relative to the product law on a closed six-manifold of nonnegative Ricci curvature. Sending $d$ to zero after the sequence limit is essential. The use of \cite[Theorem~5.9]{arXiv-2009.07956} is on interior segments.
+
+The main output required of the collapse analysis is Theorem 31.2. It requires $\ell_4/\ell_5\to\infty$, $\ell_5\ell_6\to0$, and a complex four-plane at appropriate centers on intermediate scales. Finding a single center in each manifold would not suffice. The centers must avoid any prescribed sets of vanishing relative volume, in particular the exceptional sets selected from the harmonic projections used later.
+
+\clearpage
+\section{The collapse analysis}
+
+\paragraph{Real dimensions five and four.}
+The cyclic and angular arguments in later chapters do not replace the rank and regularity statements in Chapters 15--17. The rank must hold outside a set of zero $2$-capacity in the stated regions. The five-dimensional argument extends parallel forms in Sobolev graph norms, then uses the pointwise identity
+\[
+       *d(I\,df)=-\ell\wedge d(I\,df)-d(\xi f)\wedge\omega
+\]
+for a harmonic function. Here $\ell$ is dual to the unit parallel field $\xi$ and $I$ is one of three complex structures on its four-dimensional complement. The identity holds for every trace-free symmetric Hessian. Its weak use requires the extension of the forms and Stokes' formula. The construction of the completed orientation cover must establish its Ricci bound before applying the regularity theorem at additional regular points above the singular locus.
+
+For real dimension four, a moving coordinate bump transgresses a parallel three-form. Closing a cycle gives an integral three-class. Two estimates enter here. Small harmonic norm makes that cohomology class torsion, whereas the leading term of the local integral detects the complex position of the four-plane. No integrality of the holomorphic volume form is asserted.
+
+\paragraph{Real dimension three.}
+Three arguments are especially sensitive to loss of information in a limit.
+\begin{enumerate}
+\item \emph{First variation, Proposition 21.4.} The measured cycles use a heat kernel at scale $a_i^2$ and have a varying diagonal denominator. The contributions at the two ends of the time integral must be controlled uniformly before taking a weak limit of the connection coefficients. The denominator term is part of this calculation. Knowing the flat limit of a kernel does not give convergence of its derivative.
+\item \emph{Transport and integrality, Lemma 26.5 and Proposition 26.6.} A transported character is a covector. In a metric normal frame its equation is $\nabla_X^\perp\lambda=-H(X)\lambda$. The opposite sign would affect the divergence in Chapter 30. A polygon may be balanced as a sum of incoming and outgoing characters without transporting one character around the entire polygon. The relative integral representative has to handle that more general relation.
+\item \emph{Trace and divergence, Theorem 28.4 and Lemma 30.2.} To split $\nabla v=\beta+\sigma\xi$ globally, the scalar $|\sigma|$ must vanish quasi-everywhere outside the union of frame regions. Full measure does not suffice for this assertion. In the application, division by a volume density takes place first on a frame margin with logarithmic cutoffs. The first and second components then have global divergences by localization and subtraction.
+\end{enumerate}
+These are geometric or analytic obligations in the manuscript. The accompanying polynomial calculations test only the identities used after those passages.
+
+\clearpage
+\section{Checking the final implication}
+
+\paragraph{One integral covector.}
+Chapter 32 needs local constancy, including at flopping walls, of the integral functional from the four-class. The chart radius is chosen continuously from smoothed volumes. The dominant sign is determined by positive pairing with the K\"ahler class. On a rational wall the two marked functionals have to agree as actual lattice covectors. Merely knowing that each has a representative of small norm would give no control along a long segment.
+
+\paragraph{Why the strict gap matters.}
+For a projective chord in the high region write $v=pD+qA$ with boundary endpoints $D,A$. The bound $|(v')^3|\le 2a$ with $a<1$ permits a choice of $c>1$ satisfying $2-ac-c^2>0$. The planar equations give growth of $p$ and decay of $q$ with rate at least $c$, up to endpoint factors. The norm on the quotient by the chord plane changes at rate at most $a$. In particular a fixed vector whose quotient norm decays at a rate greater than $a$ has zero image in that quotient. With $a=1$ the strict comparison is lost.
+
+A contact at an exit $Q$ of level $B$ has $\alpha(E)\ge1$ once its limiting direction pairs positively with the normalized covector. The upper bound is $C_1C_2B\tau(Q)$. This places these exits in a compact set modulo the group. Two separated exits give an infinite stabilizer in higher rank. In rank two the integral kernel itself is a rational line. The limiting face is a single ray by the different contraction rates. If a stabilizer element had spectral radius greater than one, its inverse would too, giving two different rays in this face. Passing to a congruence subgroup then produces a nontrivial unipotent, whose highest nonzero power of the nilpotent part gives an integral vector on the face. This contradicts the lower degree bound along the limiting chord. This argument is conditional on the existence and continuity of the covector and on all the inequalities just stated.
+
+\paragraph{Consequences for canonical targets.}
+If the threefold statement holds, a smooth projective threefold with $K_X\equiv0$ has only finitely many abstract log canonical targets for the boundaries considered in \cite[Remark~3.2]{arXiv-2609.03305}. Conversely in the smooth simply connected case with $K_X\sim0$, each smooth projective flop model occurs as a smooth target. This follows by taking the strict transform of a sufficiently small positive rational multiple of a very ample divisor on that model. The general question \cite[Question~1.5]{arXiv-2609.03305} assumes only that $K_X$ is nef and allows arbitrary dimension.
+
+\paragraph{Status of the claim.}
+The principal outstanding verification is the construction of the common small period, including the noncollapsed alternative, and the selected-curve deformation supplying the strict gap. An audit of the assembly alone cannot decide these matters. This review establishes neither a counterexample nor an unconditional resolution of the conjecture.
+
+\clearpage
+\section{Changes to the reference manuscript}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}U{.17\linewidth}Z@{}}
+\toprule
+\loc{Chapter}&\loc{Revision and its mathematical purpose}\\\midrule
+1 & The cubic of a tangent vector is the chamberwise quantity. The third derivative of volume along the normalized curve would vanish identically.\\
+2, 3 & Make the order of the nonvanishing argument and the degree criterion explicit. In the smooth-target statement only the abstract target is counted.\\
+4 & For the numerical bound $c_2P\le100$, use a twist strictly between $4$ and $\sqrt{100/6}$. The twist $5$ is for a different estimate. Test the last scalar equation on a fixed interval.\\
+16, 17 & Specify the locally bounded harmonic forms used for the interior estimate. State how regularity on the completed cover is invoked after establishing its Ricci bound.\\
+18 & Replace a reference to a normal holonomy test by a localization argument on the unwrapped cylinder. Sobolev approximation transfers the needed gradient rank to the periodic strip.\\
+21 & In the variation formula, attach additional cycles at one common vertex at a time. This includes the denominator correction.\\
+26, 27, 30 & Correct two section pointers for the heat calculation. Replace references to a surface argument that did not prove character transport by a separate variation lemma. Explain the basis ambiguity, signs, real coefficients and localization.\\
+31 & Replace a reference to a density statement in Chapter 19 by a direct descent to the intermediate scale, retaining the prescribed negligible sets.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Reproducible checks.}
+The file \texttt{check\_identities.py} uses rational arithmetic and sparse polynomials. Run \texttt{python3 check\_identities.py} from this directory. The 62 checks include the projective-bundle coefficients, the Euler integral for ordinary thickenings, the differential and jump formulas given the wall identities, the five-dimensional Hodge star, the vertical connection matrices, the mixed wedge product and the completion of squares in the Poisson estimate. Fifteen checks concern finite examples of the truncated rank and exponent formulas for $p=2,3,5,7,11$. These are tests of identities and examples only.
+
+\begin{thebibliography}{99}\small\raggedright
+
+\bibitem{arXiv-2006.11238} C. Birkar, \emph{Geometry of polarised varieties}, \href{https://arxiv.org/abs/2006.11238}{arXiv:2006.11238}.
+
+\bibitem{arXiv-2009.07956} Q. Deng, \emph{H\"older continuity of tangent cones in $\RCD(K,N)$ spaces and applications to non-branching}, \href{https://arxiv.org/abs/2009.07956}{arXiv:2009.07956}.
+
+\bibitem{arXiv-2609.03305} X. Li and Z. Li, \emph{Log canonical models of a fixed variety with varying boundaries}, \href{https://arxiv.org/html/2609.03305v2}{arXiv:2609.03305v2}.
+
+\bibitem{Min} T. Minagawa, \href{https://www.ms.u-tokyo.ac.jp/journal/pdf/jms060205.pdf}{\emph{Deformations of \(\Q\)-Calabi--Yau 3-folds and \(\Q\)-Fano 3-folds of Fano index 1}}, J. Math. Sci. Univ. Tokyo 6 (1999), 397--414, Theorem~0.3.
+
+\bibitem{SerCY} D. V. Serebrennikov, \emph{Constructibility aspects of the cone conjecture}, \href{https://arxiv.org/abs/2604.27303}{arXiv:2604.27303}.
+
+\bibitem{Sz} B. Szendr\H oi, \href{https://arxiv.org/pdf/alg-geom/9708011}{\emph{Some finiteness results for Calabi--Yau threefolds}}, J. London Math. Soc. 60 (1999), 689--699.
+
+\bibitem{arXiv-alg-geom-9707008} P. M. H. Wilson, \emph{Flops, type III contractions and Gromov--Witten invariants on Calabi--Yau threefolds}, \href{https://arxiv.org/abs/alg-geom/9707008}{arXiv:alg-geom/9707008}.
+
+\end{thebibliography}
+
+\end{document}

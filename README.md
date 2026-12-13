@@ -9,3 +9,9 @@ The companion source archive contains a standalone LaTeX project. The master fil
 The manuscript uses local notation within chapters. The first minimum in degree two is computed with ordinary Riemannian volume unless a chapter explicitly normalizes the measure. In particular do not substitute a probability normalization in the final application. The proof uses both genuinely effective integral divisors and, after a nonvanishing argument, integral classes in the closed pseudo-effective cone.
 
 This consolidated manuscript supersedes the individual exploratory drafts in the project for the threefold argument. The original source papers and working notes are unchanged.
+
+## Proof review
+
+The first revision has 279 PDF pages. The review folder, distributed alongside this source project, contains a separate seven-page review and a standalone eleven-page algebraic reduction. The reduction includes a proof of finiteness of bounded polarizations on the lifted special models, with a direct argument for polarized separatedness. It provides an alternative to the constructibility input of Chapter 2 in the threefold application. Its Theorem 1 is conditional on the movable assertion in the smooth simply connected case.
+
+In the reference manuscript the shortest route through the logical dependencies is Section 2.2, Chapters 3 through 5, and Chapter 32. Check the metric assertions invoked there against Chapters 6 through 31. Only then use the passage to pairs and the consequences of Chapter 33. The companion Python script tests explicit algebraic identities and small combinatorial examples. The tests do not verify the geometric or analytic arguments.
