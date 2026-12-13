@@ -2,6 +2,12 @@
 
 This is a proposed argument for the absolute effective nef and effective movable conjectures for complex projective Q-factorial klt Calabi–Yau threefold pairs. Treat the new claims as research material for review. No external validation is implied.
 
+## Suggested reading order
+
+Begin with [the ten-page conditional implication](Review/Smooth-Threefolds-Conditional-Core.pdf). Then check the proposed proofs of its inputs in [the 230-page smooth case](Smooth-Case/Smooth-Threefolds.pdf). Its [reading guide](Smooth-Case/README.md) gives the correspondence with the 279-page reference. Only after the smooth result use [the separate reduction to pairs](Review/Reduction-to-the-Smooth-Case.pdf). The [verification notes](Review/Verification-Notes.pdf) refer to the 33-chapter reference text and describe the status of the internal review.
+
+## The 279-page reference text
+
 Start with Chapter 1 for the statement, quantities, dependency map and review priorities. Chapter 5 is the convex argument, Chapter 32 applies it, and Chapter 33 states the consequences and limitations. The later proof of the smooth case is independent of the smoothing construction used to pass to singular pairs. The segment on Question 1.5 of Li and Li only concerns the numerically trivial canonical class in dimension three.
 
 The companion source archive contains a standalone LaTeX project. The master file is `main.tex`. In the extracted directory run `latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex` with a full TeX Live installation that includes Source Sans and Latin Modern. All bibliographic entries and chapter files are included. External papers and supplied drafts are cited, without embedding their PDFs.
