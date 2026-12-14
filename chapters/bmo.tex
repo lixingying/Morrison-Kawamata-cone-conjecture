@@ -1,0 +1,273 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\dvol}{\dd\mathrm{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\MF}{\mathcal M}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ph}{\Phi}
+\newcommand{\gi}{\gamma_i}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\oscB}{\operatorname{osc}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\volm}{\mathrm{vol}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\scal}[2]{(#1)^{-1}#2}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\dnu}{\dd\nu}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dm}{\dd\mathfrak m}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Test}{\mathrm{Test}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\grad}{\nabla}
+\newcommand{\Lipb}{\mathrm{Lip}}
+\newcommand{\oscmean}{\operatorname{osc}_2}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ent}{\mathcal N}
+\newcommand{\mm}{\mathcal W}
+\newcommand{\GI}{\mathcal I}
+\newcommand{\LipX}{\mathrm{Lip}(X)}
+\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\aaV}{\mathcal V}
+
+\section{An oscillation estimate}\label{bmo:S1}
+Suppose $(X,\dist,\m)$ is compact, nontrivial and $\RCD(0,N)$ with $1<N<\infty$. Normalize the diameter and total mass to one. Denote the essential dimension by $d$ and put
+\[
+              W=\log w,\qquad w=\lim_{r\downarrow0}
+                        \frac{\m(B_r(x))}{\omega_d r^d}
+\]
+almost everywhere. Here $\omega_d$ is Euclidean unit ball volume. We use the distributional identity of Ren \cite[Section~3]{arXiv-2610.41449} in the compact case, also derived in Theorem~\ref{density:T1},
+\begin{equation}\label{bmo:eq:trace}
+             W\in L^2(\m),\qquad
+             \int W\Delta v\,\dm=\int\tr\Hess v\,\dm
+                                  \quad(v\in D(\Delta)).
+\end{equation}
+Take $\Delta=\Div\grad$, with nonpositive spectrum.
+
+\begin{theorem}\label{bmo:T1}\label{bmo:th:bmo}
+For every ball $B$ let $W_B$ be the mean of $W$ there. Then
+\[
+       \sup_B\left(\frac{1}{\m(B)}\int_B |W-W_B|^2\,\dm\right)^{1/2}
+                                      \le C(N).
+\]
+In particular $|P_{r^2}W(x)-W_{B_r(x)}|\le C(N)$ for $0<r\le1$, where $P_t$ is the heat semigroup.
+\end{theorem}
+
+\begin{proof}
+Write $v_r(x)=\m(B_r(x))$. We give details on the Hessian estimate needed below. For $0<t\le1$ the kernel $p_t(x,z)$ obeys
+\begin{equation}\label{bmo:eq:G}
+ |p_t|+\sqrt t\,|\dd_z p_t|+t|\Delta_z p_t|
+ \le \frac{C}{v_{\sqrt t}(x)}
+               \exp\big(-\dist(x,z)^2/(Ct)\big).
+\end{equation}
+Use \cite{arXiv-1407.5289} for the first two terms. For the last, integrate the inner product of two gradients at time $t/2$, using doubling and Gaussian convolution. We use constants depending only on $N$ in this proof.
+
+For $u=p_t(x,\cdot)$ and a bounded Lipschitz cutoff $\chi$, integrated Bochner and the product rule give
+\[
+ \int\chi^2|\Hess u|^2\,\dm
+    \le C\int \left(\chi^2|\Delta u|^2+
+                        |\dd\chi|^2|\dd u|^2\right)\dm .
+\]
+Indeed integrate the derivative of the Laplacian by parts, and use
+$|\dd|\dd u|^2|\le 2|\Hess u||\dd u|$ to absorb half the Hessian term. These tests are valid by heat regularization and the measure Bochner inequality \cite{arXiv-1407.0809,arXiv-1412.0441}. On each shell $j\sqrt t\le\dist(x,\cdot)<(j+1)\sqrt t$ use a cutoff equal to one, supported on the shell enlarged by $\sqrt t$, with Lipschitz constant at most $2/\sqrt t$. By \eqref{bmo:eq:G}, Cauchy--Schwarz and doubling, the $L^1$ norm of the Hessian there is at most
+$C t^{-1}(j+3)^{C}e^{-j^2/C}$. In particular
+\begin{equation}\label{bmo:eq:tail}
+       \int_{X\setminus B_R(x)}|\Hess_z p_t(x,z)|\,\dm(z)
+                   \le C t^{-1}\exp(-R^2/(Ct))\qquad(R\ge0).
+\end{equation}
+This also bounds the full $L^1$ operator norm of $\Hess P_t$ by $C/t$. Kernel integration commutes with the Hessian here by continuity in graph norm and the positive-time spectral estimates.
+
+Let $a$ be supported on $B=B_r(o)$, of mean zero and with
+$\|a\|_2\le\m(B)^{-1/2}$. In particular $\|a\|_1\le1$. Let $\Delta u=a$ with mean zero. We claim
+\begin{equation}\label{bmo:eq:atom}
+                         \|\Hess u\|_1\le C .
+\end{equation}
+Inside $2B$ this follows by $\|\Hess u\|_2\le\|a\|_2$ and doubling. We may take $0<r<1$. Outside $2B$, write $u=-\int_0^\infty P_t a\,\dd t$. For $0<t<r^2$ use \eqref{bmo:eq:tail} with $R=r$ at each pole in $B$. The time integral of the bound is finite uniformly in $r$. For $r^2\le t\le1$, cancellation and the gradient estimate in \eqref{bmo:eq:G} imply
+\[
+          \|P_{t/2}a\|_1\le C r t^{-1/2}.
+\]
+Indeed for a bounded test of norm at most one its heat smoothing has Lipschitz constant at most $C/\sqrt t$ by the gradient bound and Sobolev-to-Lipschitz. Subtract its value at $o$. Applying the full norm estimate for $\Hess P_{t/2}$ gives $Crt^{-3/2}$, again integrable uniformly. For $t\ge1$, $P_{1/2}a$ has bounded $L^2$ norm by \eqref{bmo:eq:G} and doubling. The spectral gap is uniform, for example by the positive lower bound for the time-one heat kernel. Integrated Bochner and spectral calculus now give exponential decay. Apply the argument first to integrals over compact positive time intervals and pass in graph norm to $u$ to obtain \eqref{bmo:eq:atom}.
+
+By \eqref{bmo:eq:trace} this gives $|\int Wa\,\dm|\le C\sqrt d$. Taking $a$ proportional to $1_B(W-W_B)$ proves the first assertion. On successively doubled balls the means differ by at most a constant by doubling. Summing the resulting linear growth in the shell index against the Gaussian upper bound proves the second assertion.
+\end{proof}
+
+\begin{corollary}\label{bmo:T2}\label{bmo:co:mass}
+Suppose there exist $c,\delta>0$ such that on every sufficiently small ball $B=B_r(x)$
+\[
+                  \m(B\cap\{w\ge c\})\ge\delta\m(B).
+\]
+Then $\m(B_r(x))\ge c_x r^d$ at all sufficiently small radii, the corrected entropy at $x$ is finite at zero and all measured tangents have essential dimension $d$.
+\end{corollary}
+\begin{proof}
+The means $W_B$ are bounded below by $\log c-C/\sqrt\delta$ by the theorem. The second assertion of that theorem and the heat comparisons of Theorems~\ref{density:T1}--\ref{density:T2} give
+\[
+ \log\frac{\m(B_r(x))}{r^d}\ge 2P_{r^2}W(x)-C_X,\qquad
+            \mm(r^2,x)\le -\log\frac{\m(B_r(x))}{r^d}+C_X
+\]
+for the corrected entropy $\mm$. This gives the mass lower bound and finite entropy. The uniform upper bound $\m(B_s(y))\le C_X s^d$ at all centers from the same reference passes to the tangents at $x$ after unit ball normalization, with a constant depending on $x$. A smaller essential dimension contradicts this bound by positive rectifiable density at almost every point. An increase of dimension is impossible by convergence of finite Gram matrices of gradients of positive-time heat functions, which generate the limiting tangent module \cite{arXiv-1605.07908,arXiv-1701.03906}. Indeed all minors of size $d+1$ vanish before passage.
+\end{proof}
+
+\section{Tangents at points of approximate continuity}\label{bmo:S2}
+
+Here is a strengthening useful for recognizing the angles of cones. We use the trace characterization of noncollapse in \cite[Theorem~2.15(2)]{arXiv-2502.20998} and the volume cone theorem \cite{arXiv-1512.03113}.
+
+\begin{proposition}\label{bmo:T3}\label{bmo:pr:tan}
+Suppose $d\ge2$ and $W$ has a finite approximate limit $b$ at $x$. Thus on $B_r(x)$ the fraction where $|W-b|>\epsilon$ tends to zero for each $\epsilon>0$. Then every pointed limit of
+\[
+                      (X,r^{-1}\dist,r^{-d}\m,x)
+\]
+is a metric cone with measure $e^b\HHH^d$ and, on dividing the measure by $e^b$, is noncollapsed $\RCD(0,d)$. The following limit exists and is positive:
+\begin{equation}\label{bmo:eq:ratio}
+  \lim_{r\downarrow0}\frac{\m(B_r(x))}{\omega_d r^d}
+                  =\exp\big(\mm(0+,x)+2b\big).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The mass lower bound follows from Corollary~\ref{bmo:co:mass}. Theorem~\ref{bmo:th:bmo} and the fraction hypothesis imply
+\begin{equation}\label{bmo:eq:av}
+       \frac{1}{\m(B_r(x))}\int_{B_r(x)}|W-b|\,\dm\longrightarrow0,\qquad
+                        P_{r^2}W(x)\longrightarrow b .
+\end{equation}
+Indeed the means stay bounded, so use the quadratic bound and convergence in measure. For the heat assertion first use the integral convergence on a fixed multiple of the ball and then the Gaussian tails, using the uniformly bounded means of $|W-b|$ on all concentric balls.
+
+Fix a sequence $r_i\downarrow0$ with pointed limit $(Y,\dist_Y,\mu,o)$. Denote the rescaled spaces by $X_i$ with measures $\m_i$. Their densities relative to $d$-dimensional Hausdorff measure are unchanged by the simultaneous scaling. In particular $W_i=W$ in this convention, and $W_i\to b$ in $L^1$ on all fixed balls about the base point.
+
+\smallskip
+\emph{Noncollapse on the limit.} For a test function $u_i$ with bounded gradient and Laplacian on a fixed ball and a cutoff test $\phi_i$ supported there we have
+\begin{equation}\label{bmo:eq:vec}
+ \int\phi_i(\Delta u_i-\tr\Hess u_i)\,\dm_i
+       =-\int(W_i-b)\Div(\phi_i\nabla u_i)\,\dm_i .
+\end{equation}
+This is the directional version of \eqref{bmo:eq:trace} in \cite[Section~3]{arXiv-2610.41449}, also obtained by the commutator with a vector field in Section~\ref{five:S7}. The constant drops out by integration by parts. It suffices to use fixed positive-time heat functions $u_i$ with converging poles and scalar cutoffs with uniformly bounded Lipschitz constants. The latter follow by heat smoothing on each compact $X_i$ from the test case. One may also smooth the functions used as cutoffs in the fixed ball with an outer test cutoff. The divergence is uniformly bounded on the support, so the right side tends to zero.
+
+We recall the trace convergence in this argument. The essential dimensions before and after passage are both $d$. Products of gradients of heat functions converge strongly locally and are bounded in local $W^{1,2}$ by the heat and Bochner estimates \cite{arXiv-1605.07908,arXiv-1701.03906}. Hence Hessian contractions with pairs of such gradients converge weakly locally, by the gradient product formula for the Hessian and integration by parts. The Hessians have uniform local $L^2$ bounds. On a fixed ball use finitely many tuples of $d$ heat gradients above positive Gram thresholds covering all but arbitrarily small mass on the limit. Take bounded continuous weights in the Gram entries, supported above the thresholds, with sum at most one and equal to one on the covered set. The same formulas on $X_i$ have strongly converging weights. Where a weight is positive, the inverse Gram matrix gives the exact trace against that basis since the rank is $d$ almost everywhere. The discarded integral is small by Cauchy--Schwarz. This proves weak trace convergence. Thus $\Delta u=\tr\Hess u$ on $Y$ for every such heat function, then for all $u\in D(\Delta)$ by graph approximation and Bochner. For the approximation use smoothing of compactly supported $L^2$ data and approximate the kernel integral by finite sums at a fixed time. The kernel is continuous in the pole in graph norm by the semigroup law. By \cite[Theorem~2.15(2)]{arXiv-2502.20998} we obtain $\mu=c\HHH^d$ and noncollapsed $\RCD(0,d)$ after constant renormalization.
+
+\smallskip
+\emph{The measure constant.} We give details because convergence after unit ball normalization would discard this information. Take a Euclidean regular point of $Y$ and rescale there once more. By diagonal choice, using these further radii tending sufficiently slowly to zero, we have rescalings $Z_j$ of the original space, still using the inverse $d$-th power in the measure, tending to
+\[
+                     (\R^d,|\cdot|,c\,\dd z,0).
+\]
+On bounded balls of $Z_j$ the logarithmic density tends in $L^1$ to $b$. Indeed at each fixed extra radius the integral error tends to zero even after multiplication by its inverse $d$-th power, by \eqref{bmo:eq:av}. Write $\nu_j$ for the measures.
+
+Take harmonic approximations $F_j$ to the Euclidean coordinates on the ball of radius four, with uniform gradient bounds and Gram matrices $G_j$ tending to $I$ in mean square on the ball of radius three \cite{arXiv-1703.04939}. We may restrict from larger balls. There are Borel sets $S_j\subset B_1$ missing $o(1)$ mass there on which $W_j=b+o(1)$ uniformly and
+\begin{equation}\label{bmo:eq:bilip}
+ (1-o(1))\dist(z,z')\le |F_j(z)-F_j(z')|
+                        \le(1+o(1))\dist(z,z')\qquad(z,z'\in S_j).
+\end{equation}
+Indeed impose that the centered maximal function of $1_{B_3}|G_j-I|^2$ is at most a positive tolerance tending to zero sufficiently slowly. For distances bounded below the assertion follows from uniform coordinate convergence. For a violating pair at distances tending to zero, rescale at the first point by the distance of the pair. The recentered maps divided by that distance are harmonic on expanding balls, with limiting Gram matrix $I$ on every ball. The limit splits $d$ lines by harmonic splitting, and has dimension at most $d$ by Gram convergence. Thus the limiting maps are Euclidean isometries, a contradiction. This proves \eqref{bmo:eq:bilip}. Since the image lies in $B_{1+o(1)}(0)$ and $\nu_j=e^{W_j}\HHH^d$ on the rectifiable set, which we impose in $S_j$, this gives $c\le e^b$.
+
+To prove the reverse inequality we need to control holes in the image. Take $0\le\psi_j\le1$ supported on $B_2$ equal to a spatial cutoff times a smooth function of $G_j$ supported on $G_j\ge I/2$ and equal to one near $I$. The spatial cutoff is one on $B_{3/2}$ and can be taken to be the same function of distance at each index. The pushforwards
+\[
+                         (F_j)_*(\psi_j\nu_j)
+\]
+have densities uniformly bounded in bounded variation on $\R^d$. Indeed integration by parts uses the fields $\psi_j\sum_l(G_j^{-1})_{kl}\nabla (F_j)_l$, whose divergences have bounded $L^1$ norms by interior Bochner and the inverse Gram bound. Hence the coordinate derivatives of each pushforward are bounded measures. Mollification and compactness in bounded variation give the assertion and precompactness of the densities in $L^1$. The weak limit on $B_1(0)$ is $c\,\dd z$. Consequently the volume missed by $F_j(S_j)$ on $B_{1/2}(0)$ tends to zero. Indeed all preimages in the support of $\psi_j$ of points there are in $B_1$ eventually, so the pushforward mass missed is $o(1)$ and its density tends to $c>0$ in $L^1$. The same argument works on $B_{1-\epsilon}(0)$ for fixed $\epsilon>0$. Using \eqref{bmo:eq:bilip} and $W_j=b+o(1)$ on $S_j$ now gives $c\ge e^b$ by letting $\epsilon\downarrow0$. This identifies the measure constant.
+
+\smallskip
+\emph{The cone and the density.} The corrected entropy has finite limit at the center. Therefore the drops of $\mm$ across all intervals $[a r_i^2,A r_i^2]$ with $0<a<A<\infty$ tend to zero. We include the argument from Lemma~\ref{five:T10} for general $d$. By Theorem~\ref{density:T2}, in the rescaled units the functions $f_i=-\log p_t^i(x,\cdot)$ satisfy
+\[
+                 \Hess f_i-\frac{g_i}{2t}\longrightarrow0,
+       \qquad   \Delta f_i-\frac{d}{2t}\longrightarrow0
+\]
+in local mean square on compact positive-time intervals, where $g_i$ denotes the metric tensor on the tangent module. The heat kernel weights in the dissipation have positive lower bounds on those sets. The functions converge locally uniformly, with locally bounded gradients and Laplacians. As in the trace argument, at almost every time after extraction the limiting function $f$ satisfies $\Hess f=g_Y/(2t)$ and $\Delta f=d/(2t)$. Hence $|\dd f|^2-f/t$ is constant in space. The heat equation implies that $t(f(t,z)-f(t,o))$ is independent of $t$, first distributionally modulo spatial constants and then by continuity. The short-time formula from the Gaussian estimates with exponents $4\pm\epsilon$ \cite{arXiv-1407.5289} gives its value $\dist_Y(o,z)^2/4$. In particular
+\[
+                     \Delta(\dist_Y(o,\cdot)^2/2)=d .
+\]
+Testing on radial functions gives $\mu(B_R(o))=\Theta\,\omega_d R^d$ for all $R>0$ with $\Theta>0$. The volume cone theorem gives the metric cone assertion.
+
+The normalized heat kernel on $Y$ from the pole is
+$\Theta^{-1}(4\pi t)^{-d/2}\exp(-\dist_Y(o,z)^2/(4t))$ by the preceding calculation and conservation of mass. With the notation in Chapter~\ref{ch:density}, its normalized Nash entropy is $\log\Theta$ and $tI=d/2$. The normalized Nash entropies on $X_i$ converge at each fixed positive time to this constant by kernel convergence and Gaussian tails. The Fisher terms converge as well, for instance by integrating $\partial_t\mathcal N=I-d/(2t)$ on adjacent time intervals and using monotonicity of $I$, then letting the intervals shrink. Since the measure was scaled by $r_i^{-d}$, the normalized entropy and $tI$ in these units are exactly the original quantities at $r_i^2t$. Together with \eqref{bmo:eq:av} this gives $\mm(0+,x)=\log\Theta-2b$. Thus all subsequences give the same mass on the unit ball and \eqref{bmo:eq:ratio} follows.
+\end{proof}
+\section{A transverse component in real dimension three}\label{bmo:S3}
+Suppose $X$ is a diameter-one measured limit of closed Ricci-flat K\"ahler threefolds with parallel complex volume forms and volume probabilities, of essential dimension three. Use the six-dimensional frames of Section~\ref{ang:S2}. The restriction of the complex volume form to the horizontal three-space is zero. Thus the horizontal space is $\LL\oplus\R\xi$ with $\LL$ a complex line and $\xi$ a unit vector defined up to sign. Use a countable generating family of heat functions and its rational span. Denote by $\mathcal U$ the union of the full gradient frame regions, using quasi-continuous Gram entries for the countable triples. All capacities use the full $W^{1,2}$ norm.
+
+For $T=\nabla v$ from this family put $s=|\ip{T}{\xi}|$. Suppose $s\in W^{1,2}$ and on the frames
+\begin{equation}\label{bmo:eq:sg}
+  s\,|h|\le C A_v,\qquad A_v\in L^2,\qquad
+            h=\dd\log w\quad\text{on bounded logarithm ranges}.
+\end{equation}
+Here the last formula means the local Sobolev chain rule for truncated logarithms, including the constant tails. We also use that bounded truncations multiplied by a smooth cutoff of $s$ supported on $\{s\ge\epsilon\}$ obey the same scalar product rule globally. These hypotheses follow in the two-angle argument from Section~\ref{flux3:S2} before the trace assertion. For the global rule, the truncated scalar is absolutely continuous on almost every independent-endpoint segment by finite frame coverings and the local chain rule. After multiplication its derivative has a square integrable bound by \eqref{bmo:eq:sg}, so Lemma~\ref{ang:T8} applies. The pathwise frames come from Corollaries~\ref{density:paths} and~\ref{lastdir:co:rank}, independently of any trace assertion for $s$.
+
+\begin{theorem}\label{bmo:T4}\label{bmo:th:trace}
+Under these assumptions,
+\[
+                      s=0\qquad\text{quasi-everywhere on }X\setminus\mathcal U.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\chi$ be a smooth cutoff in $s$, one above $2\epsilon$ and zero below $\epsilon$. The functions
+\[
+                    \chi(s)\min(1,(-W)_+/j)
+\]
+tend to zero in $W^{1,2}$ as $j\to\infty$. The derivative on the logarithm costs at most $C\|A_v\|_2/(j\epsilon)$ and the other term tends to zero by dominated convergence. Thus a subsequence tends to zero quasi-everywhere. We use the fact that a bounded Sobolev function on $X$ and its square have small-ball means tending to their precise values quasi-everywhere. This follows from the heat maximal estimate and the Gaussian lower bound as in Lemma~\ref{tube:T5}. Apply it to this countable list, to $s$ and to $|T|$ for all the gradients in use.
+
+At quasi-every point $x$ with $s(x)>0$, take $2\epsilon<s(x)$ from a countable choice. Fix $j$ from the subsequence large enough that the precise cutoff product at $x$ is less than $1/4$. In all sufficiently small balls at least half the mass satisfies $s\ge2\epsilon$ and the product is less than $1/2$. There $w\ge e^{-j/2}$. More precisely $W$ has a finite approximate limit $b$ there. The chosen product converges in measure on the shrinking balls to its precise value, while $\chi(s)\to1$ there in measure. The negative part of $W$ therefore converges in measure to a finite value by inverting the truncation below one. For its positive part include also the bounded Sobolev function $\chi(s)W_+$ among the precise value tests, using the upper bound on $W$. Thus Proposition~\ref{bmo:pr:tan} applies.
+
+Take any sequence of rescalings at such a center. The functions
+$(v-v(x))/r$ in units $r$ have uniformly bounded gradients and Laplacians tending uniformly to zero. Their limiting function on a tangent is harmonic with constant gradient norm $|T|(x)>0$, by energy convergence and the precise mean property. This gives a line splitting, with the function linear in the splitting coordinate \cite{arXiv-1302.5555,CC}. One may use the harmonic splitting criterion by diagonal approximation on expanding balls, since Bochner makes the Hessian energy tend to zero locally. In particular every tangent splits a line.
+
+We now classify the possibilities at this point. By splitting and Proposition~\ref{bmo:pr:tan} the remaining factor is noncollapsed $\RCD(0,2)$ with quadratic centered volume growth. For example subtract the half squared splitting coordinate from the half squared distance to obtain a function of Laplacian two on the factor. By the volume cone and link theorems \cite{arXiv-1512.03113,arXiv-1311.1307,arXiv-1505.00420,arXiv-1812.08225} the model is $\R\times C(S)$ where $S$ is a circle of length at most $2\pi$ or an interval of length at most $\pi$.
+
+Here are the tensor details on its flat interior. By passing to smaller flat balls and taking local harmonic lifts of affine coordinates, the horizontal K\"ahler form $\omega_H$ limits there to a constant parallel two-form of norm one. Indeed one can pass through the original smooth manifolds at each scale, using a diagonal sequence with the scalar contractions converging to the same data in local mean. For precision, at each fixed scale include the local harmonic functions on $X$ in the gradient tests by harmonic approximation \cite{arXiv-1703.04939}. Their pairings with the original heat gradients determine the horizontal components, since their real norms also converge. On a flat limit ball the lifted coordinate gradients have Gram matrix tending to the identity and vanishing inner Hessian energy by Bochner with an interior cutoff of bounded Laplacian. Thus their K\"ahler pairings have derivatives tending to zero in $L^2$. The norm one follows from the horizontal dimension three and the complex line assumption on $X$, using the converging Gram matrices on the sets of invertibility. Overlaps give the usual flat transitions by strong gradient convergence. This argument applies after extraction on a countable cover.
+
+If $S$ is an interval, consider the relative interior of one face of the wedge. The constant form on the interior must have zero contraction with the face normal. In fact for any Lipschitz potentials $g,h$ on $X$ one has $\int\omega_H(\dd g,\dd h)\,\dm=0$ by heat approximation and the parallel K\"ahler form on the smooth spaces. Near the face pass this identity to the flat half-ball, with $g$ a tangential linear coordinate near the support of an arbitrary smooth test $h$ supported away from the spherical boundary. For instance lift both by uniformly Lipschitz extension in a common realization with cutoffs. In the interior the identity passes in the integral of the alternating product by replacing each entry in turn by its strong harmonic-coordinate approximation. With a Lipschitz spatial cutoff, the cost of a replacement is bounded by the uniform error times the other Lipschitz constants, by moving the derivative onto the cutoff using the integral identity itself. Smooth tests in coordinates can be lifted by composition. First stay a fixed distance from the face, then let that distance decrease, since the discarded strip has vanishing mass and the original gradients are bounded. The limiting identity for all $h$ is exactly the zero normal flux of the constant vector $\iota_{\dd g}\omega_H$. The horizontal complex plane is therefore parallel to the face. This forces the two faces to be coplanar. The limiting splitting gradient is tangent to this boundary. On any interior ball, strong Gram convergence in the three coordinate gradients and
+$s^2=|T|^2-|\iota_T\omega_H|^2$
+then force the mean of $s^2$ to tend to zero. By the precise value property it tends to $s(x)^2>0$, a contradiction.
+
+Only circle links remain. For length $\alpha$ the ratio in \eqref{bmo:eq:ratio} is $e^b\alpha/(2\pi)$, so $\alpha$ is independent of the rescaling sequence. For $\alpha=2\pi$ the point is Euclidean regular with finite corrected entropy by Proposition~\ref{bmo:pr:tan}, so Corollary~\ref{lastdir:co:rank} gives full rank quasi-everywhere. It remains to remove points with $0<\alpha<2\pi$.
+
+For this purpose the original function $v$ is a sufficient coordinate. Use a fixed lower bound $b_0>0$ for $|T|(x)$ and let the angle $\alpha$ range over any fixed compact subinterval of $(0,2\pi)$. At each remaining center and at all sufficiently small radii, the pointed space in these units together with $(v-v(x))/r$ is arbitrarily close on balls of radius four to $\R\times C_\alpha$ with its axial coordinate multiplied by $|T|(x)$, up to sign. Indeed this follows by taking subsequences, since the only Euclidean factor is the axis. Use ordinary metric approximations with uniform function error. Group points by this common approximation condition with error at most $\eta$ on all radii below $r_0$.
+
+For a sufficiently small fixed $\eta>0$ depending on $b_0$, the angle interval and the Lipschitz bound of $v$, any pair in one group with $0<r=\dist(x,y)<r_0/2$ satisfies
+\begin{equation}\label{bmo:eq:axis}
+                         |v(y)-v(x)|\ge (b_0/2) r .
+\end{equation}
+Otherwise take errors tending to zero, use units $r$ and let the first centers and functions converge to the indicated model. The second points limit to a point at distance one with a singular pointed neighborhood, since the second angles also have a subsequential limit strictly between zero and $2\pi$, by the same approximation at scale $r$ there. That point lies on the axis, so the limiting difference in the functions has absolute value at least $b_0$. This proves \eqref{bmo:eq:axis}.
+
+Taking countably many $b_0,r_0$ and angle intervals and cutting the groups into smaller diameter pieces, each piece has a Lipschitz inverse from a bounded subset of $\R$ under $v$. It has finite $\HHH^1$ measure and hence zero capacity by the uniform cubic upper volume bound. For the last fact cover the piece at radii tending uniformly to zero with bounded sum of radii. The supremum of the doubled-ball Lipschitz cutoffs has bounded $W^{1,2}$ norm by the cubic estimate and tends to zero in $L^2$. Finite convex combinations of tails tend to zero strongly in $W^{1,2}$ and still equal one on neighborhoods of the piece. This completes the proof.
+\end{proof}

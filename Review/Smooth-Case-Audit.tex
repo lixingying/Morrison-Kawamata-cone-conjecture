@@ -1,0 +1,514 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{Proof audit}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={Checking the proposed threefold argument}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Mov}{\overline{\operatorname{Mov}}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\M}{\mathcal M}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\D}{\mathcal D}
+\newcommand{\inp}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\critical}[1]{\par\smallskip\noindent\textsf{\textbf{\color{sea}#1}}\enspace}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\setlength{\parskip}{1.5pt plus .6pt minus .4pt}
+\begin{document}
+\notetitle{RESEARCH REVIEW}{Checking the proposed\\threefold argument}{Logical dependencies, computations and points for review}
+
+This is an internal mathematical review of \emph{The cone conjecture for smooth simply connected Calabi--Yau threefolds}, 196 PDF pages, SHA-256 prefix \texttt{616ed90ed45fb91c}. Numbers refer to that edition unless otherwise specified. The author of a proof attempt can repeat a mistake when checking it. The long argument awaits independent review. In particular, no computation reported here certifies the analysis on singular limits.
+
+\section{What the proof has to establish}
+
+Fix a smooth simply connected projective complex threefold with $K_X\sim0$. The proposed conclusion includes the effective movable conjecture for $X$ and the effective nef conjecture for its projective minimal models. The separate reduction for pairs assumes the first of these conclusions for \emph{every} such $X$. A single Picard rank or a single complex structure will not suffice for that application.
+
+\critical{Current judgment.}
+I can reconstruct the conditional implication in Theorem 1.1, including the passage across walls, the contradiction for the stabilizer and the use of the rational hull. I have checked the proposed inputs against that implication. The largest remaining uncertainty concerns the analytic proofs of 7.1 and 24.2. Both make assertions at varying centers and varying scales. Checking the conclusions for one typical center or one fixed scale would leave the application incomplete. The proposed unconditional conclusion in 25.7 should be cited as a claim under review.
+
+\medskip
+\noindent\begin{tabularx}{\textwidth}{@{}>{\bfseries\sffamily\color{sea}}p{.14\textwidth}X@{}}
+\toprule
+Input & Argument that must be checked \\
+\midrule
+A & Lemma 2.10 converts integral pseudo-effective classes to effective multiples. It enters only in identifying the final cone. \\
+B & Proposition 2.3 bounds a negative self-intersection. Theorem 3.2 then gives a ball and a bound on the real triple product. \\
+C, finite diameter & Proposition 8.3 uses 7.1 and 8.1 to find a big integral divisor of bounded degree when the diameter is bounded. \\
+C, collapse & Theorem 24.2 separates the fourth and fifth lengths. Proposition 25.4 and Lemmas 25.5--25.6 construct a nonzero integral functional at every sufficiently high minimum. \\
+End & The level sets used in Chapter 1 require a \emph{big} divisor in the bounded-diameter step. One bounded two-class of arbitrary sign would not give that compactness.\\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\section{Reading order and possible cycles}
+
+Use $V=N^1(X)_{\R}$, $\Lambda$ the integral divisor lattice, $C$ the closed pseudo-effective cone, $u=\vol^{1/3}$, $\M=\{P\in\Mov(X)^\circ:u(P)=1\}$. With $y_P=\dd u_P$ set
+\[
+    b(P)=\min_{0\ne E\in\Lambda\cap C} y_P(E),\qquad
+    G_P(E,E)=2y_P(E)^2-PE^2.
+\]
+Intersections with $P$ are evaluated on a nef model unless otherwise indicated. The metrics on the ample chambers have volume $1/6$. Metric dimensions below are real. The degree-three harmonic norm comes from the polarized Hodge structure since $\HH^1=0$. Its integral identification uses the flop correspondence, as explained in Chapter 10.
+
+\critical{Forward references.}
+I checked the forward references in the source against the hypotheses of the statements that use them. Some chapters share a calculation. The following order separates the uses of these calculations from the conclusions in which they occur.
+
+\begin{enumerate}
+\item Prove the implication of Chapter 1 with A, B, C as hypotheses. The estimates on walls, the compactness proposition and the inverse to the derivative map are available before proving any of those hypotheses. In Chapter 3 use those preliminary facts only.
+\item Read Chapters 4--5, then the annular argument through Lemma 7.4. Its link is the link of an actual cone. The radial potential is available there. Chapter 6 supplies a slice with controlled geometry. Lemma 7.4 excludes extra closed components when that slice is used in 7.10. The proof of 7.4 never uses 7.10.
+\item Use the length estimates and the frame lemma in 9--10. In 11--13 the measured trace defect is intrinsic to the limit. Its formula on gradient frames only uses the product rule, independently of the rigidity asserted in Chapter 14.
+\item In the five-dimensional argument the transfer of a compactly supported class in Lemma 15.8 uses the elementary approximation by heat gradients of Section 17.2. This only needs convergence of first derivatives and parallel contractions.
+\item The strip calculation in 21 uses the local vector identity in 23.4 and the local trace in 23.6. Lemma 21.4 supplies its own integral estimate. For the compact limit, (23.2)--(23.5) preceding the trace assertion in Section 23.2 are available for 22.4. The trace assertion is then used in the global integration in 23.3--23.6.
+\end{enumerate}
+
+The two uses of compactness at the end must also be distinguished. The high-minimum assignment in 25.6 extends by local polyhedrality. Compactness modulo pseudo-automorphisms in 1.3 is used later to translate an entire configuration. No equivariant choice of the functional is assumed.
+
+\clearpage
+\section{Checking the implication in Chapter 1}
+
+\critical{Which cubic is being compared.}
+Let $P$ be the destination of a segment starting in one specified ample chamber. The changes of the two intersection numbers evaluated at $P$ are $-\sum\beta(P)^3$ and $-\sum\beta(P)\beta(E)^2$ in the notation of \cite[Prop.~2.1]{arXiv-alg-geom-9707008}. Both are nonnegative. For the second formula polarize the jump on the \emph{same} two models. Taking a maximum first and differentiating it twice would require a separate argument. At $P$ all incident cubics agree to order two by the facet formula and local finiteness. Hodge index by approximation gives semidefiniteness of $G_P$. If $G_P(w,w)=0$, then $y_P(w)=0$ and $Pw^2=0$. The lower bound $1+t^3 w^3$ from any one incident model and the upper bound 1 from concavity hold for both signs of $t$. Equality follows, contradicting strictness on a single subsegment in one nef chamber \cite[Cor.~E]{BFJ} unless $w=0$.
+
+\critical{A real neighborhood.}
+For $|w|_P=1$ tangent to $\M$, $x=P+tw$, $f=\vol(x)$, $v=x/f^{1/3}$, differentiating at a varying point gives
+\[
+             |\dot v|^2_v=\frac{f'^2}{9 f^2}-\frac{f''}{6 f}.
+\]
+This uses $G_v(\dot v,\dot v)=-v\dot v^2$. Put $A=w_Y^3$ on one chamber containing $P$. With the sign chosen so $A\ge0$, the bound $f''\ge-6+6At$ gives $f\ge0.97$ and $|f'|\le0.6$ through $t=0.1$ as long as the path stays in the high region. Hence $|\dot v|\le2$. The prime inequality bounds the change of $\log b$ by $2K$ times length. A start above $e^KB_0$ stays above $B_0$, and a big movable boundary point has zero minimum. This proves continuation. Then $1\ge f(.1)\ge .97+.001A$, so $|w_Y^3|\le30$ with either initial sign. A second continuation with this bound works through $t=0.05$ without a sign choice. This is the step replacing the strict cubic bound of the longer manuscript.
+
+\critical{Where boundedness enters.}
+For a big integral $D$ of bounded $y_P$-degree, uniform birationality in \cite[Cor.~1.4]{arXiv-2006.11238} passes to a reduced movable divisor in a fixed multiple. On a nef model one needs both a very ample class of bounded cube and a bound on the degree of the reduced divisor for that polarization. The bounded pairs of Corollary 1.6 of the same paper give both. The fixed integral Hodge structure and \cite[Thm.~4.2 and Cors.~4.4--4.5]{Sz} make the polarized list finite. On a fixed model $A^2$ is strictly positive on the nonzero pseudo-effective cone, hence only finitely many divisor classes have bounded degree. The extra lower bound on $b$ is used to keep limits away from the boundary of the movable cone.
+
+\critical{The last convex-hull step.}
+A support $z$ at height one of the closed convex hull of the nonzero lattice points of $C$ is strictly positive on $C\setminus0$ once $b$ is bounded. Indeed any killed ray is movable, and adding $\epsilon$ times an interior dual vector gives a dual minimum $O(\epsilon^{1/3})$ by the free-part estimate, contrary to the lattice lower bound. Thus the support has finitely many contacts. At the first contact on a big ray, at most $\rho=\dim V$ such classes suffice. Their sum is big, of $y_P$-degree at most $\rho b(P)$, and its volume root has a uniform positive lower bound by uniform birationality. This yields the lower bound for $b$ needed in 1.3 at these contact points. The finite orbit argument gives a covering of the open cone. The rational hull criterion and the threefold equivalence are in \cite[Props.~3.1, 3.3 and Thm.~1.4]{arXiv-2406.07307}. This explains exactly where input A is needed.
+\clearpage
+\subsection{The contradiction on a dual ray}
+
+Above $B>B_0$ the region where $\tau(P)=\alpha_P(P)\ge\eta>0$ is relatively compact modulo the group. At a wall take ample approximants and weaken both thresholds first. Finiteness of lattice points of bounded degree near a fixed point lets one use a single big class on a subsequence. The ball in Lemma 1.4 gives, throughout a possibly smaller high region,
+\[
+               \alpha_P(E)\le K'\tau(P)y_P(E)\quad(E\in C)
+\]
+by testing the displacement $-E/|E|_P$ with a small constant factor. Continuity and invariance of $b$ show $\tau(P_i)\to0$ whenever $b(P_i)\to\infty$.
+
+The minimizer $P(z)$ for $z\in\operatorname{int} C^\vee$ is movable by removal of the negative part. Its derivative is proportional to $z$, excluding a boundary wall. A segment of minimizers contradicts definiteness of the tangent Hessian. Put $y_i=y_{P_i}$ and $\alpha_i=\alpha_{P_i}$. For $z(t)=y_i-t\alpha_i=m_t y_{P_t}$ we have $0<m_t\le z(t)(P_i)\le1$.
+Before level $\eta<1/(K'B)$ the first contact with $b=B$ would give $\alpha_i(E)\le0$ for a minimizing lattice point, so $y_{P_t}(E)\ge y_i(E)>B$. If the level is never reached, apply the displayed bound to a nonzero $D\in C$ killed at the first dual boundary time $t_*$. Cancelling $\alpha_i(D)>0$ gives $m_t\le K'\eta(t_*-t)$. The bound $y_i(P_t)\le1+t_*\eta$ gives a limiting big point killed by a nonzero dual vector. Here $z(t_*)\ne0$ by perturbation in a patch of constant assignment.
+
+Translate the reached points into a compact set. The covectors take only finitely many translated values by the displayed bound and integrality. With fixed value $\alpha$, the identity for $y_i$ implies $\alpha(E)>0$ for every fixed $E\in\D$. Yet $\alpha$ supports $C$ since its values at the translated starting points approach zero. Thus $F=C\cap\ker\alpha$ has no nonzero lattice point, and $W=\operatorname{span} F$ is strictly smaller than the rational hyperplane $\ker\alpha$.
+
+\critical{A compact slice.}
+Fix one transported assignment and one reached point. On the level $\eta$ with this assignment value, fix also the projective restriction of $y_P$ to $W$. This gives a closed set in $\M$ since $b\ge1/(K'\eta)>B$. The key is compactness before quotienting. In Section 1.5 order each pair of indices so that $a_j\le a_i$. Then the one-sided bound on $F$ for $h=g_i^{-1}g_j$ gives an estimate on $C$ with an extra multiple of $\alpha$. The resulting norm can depend on $h$, but the modulus $q$ must be uniform. Then $(h-I)/q$ is integral for congruent elements and is a strict contraction, hence nilpotent. A nonidentity unipotent would produce a nonzero lattice vector in $F$ by taking the leading term of an orbit.
+
+\critical{At a maximum.}
+For $D\in F\setminus0$ and $v\in\ker\alpha\setminus W$ maximize $y_P(v)/y_P(D)$. Perturb $y_P$ in a direction annihilating $W$ and positive at $v$. Varying also the coefficient of $\alpha$ recovers the prescribed level by strict decrease at the original point and the intermediate value theorem. Normalization cancels in the ratio. Thus the ratio increases on the compact slice. 
+\critical{Formal scope.}
+See \texttt{Gauge.bounded\_of\_step} in \texttt{DualRay.lean}. The hypotheses include the short step from 1.4, compactness on the positive superlevels and a locally constant integral assignment. The file derives the normalized dual parametrization from the concave homogeneous function and uniqueness. It ends before the passage to a fundamental domain.
+
+\clearpage
+\section{Two algebraic estimates with different roles}
+
+\subsection{The prime inequality}
+
+The polarization has $P^3=1$ in this part. I checked the order of choices in Proposition 2.3. First take the large-minimum sequence, then pass to late terms, and on each fixed term let the symmetric exponent become arbitrarily large. The complete intersection used for semistability can have degree depending on the term. The eventual cut through the prime is made \emph{after} choosing the evaluation determinant.
+
+\critical{Generation.}
+For $E=\Omega_X^1$ the count on the diagonal of $X\times X$ costs at most a fraction $8/(2+\gamma)^3+o(1)$ of the section space and gives $\tau_E\le4$. For a plane form in $\operatorname{Sym}^m E(tP)$ with $t/m$ bounded, its largest factor multiplicity is at most $k=\lfloor t/b\rfloor$ by 2.1. A closed point of the generic plane also has positive degree cost, via the norm of the tautological quotient. This applies to the \emph{dual} symmetric power. If $h$ is the largest point multiplicity, the two polar divisors on the projective bundle over a general complete intersection give
+\[
+      (h-k)_+^2 b l^2\le2(m-k)(t l^2+2g+1).
+\]
+Separability in characteristic zero and removal of the fixed fibres are used here. Consequently $h/m$ is arbitrarily small in the indicated order of limits. For a decreasing triple of weights of sum zero, evaluation near the last coordinate gives a monomial of weight at most $-(m-3h)|a_3|$. This dominates the possible positive weight of $w^j$ if $j<m-3h$. The resulting invariant sections have no common base point on the geometric generic plane. Finite generation of the Veronese module over their algebra upgrades that conclusion to generation of the entire bundle at the generic point. Without this upgrade there need not be enough independent columns.
+
+\critical{Conormal test.}
+A violation gives a last quotient of slope $-s$ on the normalized cut, with $s>5d$ and $d=\deg P|_{\bar C}$. The highest slope of the kernel is at most $2s$. In Taylor degree $k$ with $j$ kernel slots, a graded term has maximum slope at most
+\[
+     (2k+3j-m)s+td
+      \ \le\ \big(3/32-1+17/20\big)ms<0
+                 \qquad (k+j<m/32).
+\]
+The weight is invariant as a filtration because changing a kernel slot into a quotient slot costs a positive Taylor order. With $\ell=\lfloor m/32\rfloor$ at least $j+1$ rows cost $\ell-j$ for $0\le j<\ell$, for either split of the ranks. The lower bound $\binom{\ell+2}{3}$ contradicts the upper bound $\binom{m+2}{2}t/b$ at a general point of the prime. Thus $PB^2\ge-10P^2B$. For $b>5$ sufficiently large this implies $|B|_P\le2P^2B$.
+
+\clearpage
+\subsection{Effectivity and the ordinary jet determinant}
+
+The implication from maximal nef dimension to a contradiction in 2.6 uses separate geometry. The following are checks on the proof, which adapts the approach of \cite{OAI}. The determinant in 2.5 is taken in characteristic zero. The surface statements for smaller nef dimension enter separately via \cite{Ch,arXiv-1808.00438}.
+
+\critical{Before the determinant.}
+For a putative non-big nef $L$ of maximal nef dimension write $\nu=\nu(L)$, $P=rL+sA$, where $A$ is very ample, $\lambda^3<P^3<2\lambda^3$ and $0<\lambda<10^{-5}$. Then $s\asymp r^{-\nu/(3-\nu)}$. On a prime outside the fixed list of 2.7, $P^2 B$ is at least $rs$ when $\nu=1$ and $r^2$ when $\nu=2$. Both diverge. On the list, an effective sum has Iitaka dimension zero. A dependence would produce two distinct divisors in a single linear system. Contraction of the reduced sum and negativity exclude $L$ from the span of this list.
+
+For $H=P_1+P_2+qM$ on the sevenfold in 2.8 take $q$ fixed and large before $r\to\infty$. The term $140q(P^3)^2$ is the coefficient from degree one in $M$. The higher terms remain bounded because $qL\le P$ in nef order. The high-order base component argument of 2.4 gives the degree estimate on a general projection fibre by restriction. On a fourfold slice $H_0^4\le(4+6+4+1)qP^3<q$. A multisection over the second copy gives two effective axis divisors differing by a positive multiple of $L$ up to sign. Both must belong to the list. This leaves only a threefold generically finite over both factors. For the ramification estimate, subadjunction in \cite[Thm.~2.6]{HJ} requires a non-klt center with log canonicity at its generic point. The threshold used is local at the chosen component. The coefficient $4$ in $4H^3V$ is more than sufficient since the codimension is four and the order parameter is eight.
+
+Bounded degree and fixed branch support give finitely many normal covers. Countably many cosets of a connected group whose orbits have dimension at most two would cover at most countably many proper closed subsets of the six-dimensional product by their graphs. This forces an abelian model with a dense orbit. The pushforward of $L$ from the common resolution is big there, since otherwise a general translate of a positive-dimensional kernel supplies a curve of degree zero. The ramification test kills all exceptional contributions, contradicting positivity against the indicated product of nef classes.
+
+\clearpage
+\subsection{Two points at which integrality matters}
+
+\critical{Counting the jets.}
+For $kH$ put $m=4k$, $R=\binom{4k+7}{7}$. Surjective jet evaluation at one point off the axes permits choosing $R$ columns of an eigenbasis. The determinant is a single fibre monomial, since the summands in the pushforward have distinct weights. Its two coefficient line bundles have the form $kR(P+\lambda_i L)$ with $\lambda_i\ge1/2$, $\lambda_1+\lambda_2=q$. The half is exact, from $\binom{m+7}{8}/(kR)=1/2$.
+
+The addition section over the diagonal has conormal bundle an extension of $\mathcal O$ by $\Omega_X^1$. The dimension cost $J$ of restriction to its $5k$-thickening is bounded by the flag calculation. Indeed
+\[
+ \limsup_{k\to\infty}\frac JR
+ \le \frac{5^4\,7!}{4!\,4^7}\frac{27P^3}{6}<\frac14.
+\]
+After a constant change of columns at least $R-J$ columns vanish to order $5k$ along this section. Their jets vanish to order at least $k$. This operation multiplies the determinant by a nonzero constant, preserving the single monomial. Since that monomial is a unit along the addition section, the coefficient has order $>3kR/4$ at each diagonal point. The blowup estimate for a very general point bounds the sum of the two orders by $128\lambda kR$. A cancellation of leading terms cannot increase the maximum possible order in the external product, by using bases adapted to the order filtration in the two separate groups of variables.
+
+\critical{From nef to pseudo-effective.}
+In Lemma 2.9 the terminalization of a big divisor model gives an exceptional matrix with nonpositive off-diagonal entries and diagonal entries at most three, tested by covering curves. A positive rescaling makes the row sums positive. Elimination preserves these properties and can only decrease the remaining diagonal entries. This proves the bound $3^{\rho-1}$ on the positive determinant. For $jD+A$ the fixed orders therefore have a common discrete denominator. Their successive differences are nondecreasing and bounded, and eventually constant. Since supports are nested and each has size at most $\rho-1$, the limits yield a rational negative part. On the integral movable remainder the nonnegative integer $c_2(Y)U$ drops at each directed flop. This yields a nef model, where 2.6 applies.
+
+\critical{A separate sign test.}
+If $D_Y^2=0$ on one model, the maximum formula gives $PD^2\ge0$ on each nef destination. Then $y_P(D)$ never vanishes for nonzero $D$. The sign is constant by connectedness and the inverse derivative map tests all of $\operatorname{int}C^\vee$. Thus one sign lies in $C$. This gives the lower bound on harmonic length only for the square-zero tests. It does not claim that every short class is pseudo-effective up to sign.
+
+\clearpage
+\section{Bounded diameter}
+
+\subsection{Which spaces already have potentials}
+
+Theorem 7.1 is a proposed regularity result even for unpolarized limits. In 7.1 the smooth spaces have bounded diameter, fixed volume, trivial canonical bundle and bounded norm of the real cubic. The distance units $s_i\le1$ may shrink. The regular limit carries a parallel K\"ahler form. The objective at each point is a local $L^2$ primitive on the regular part, including integrability up to the missing set. No bound on the second Betti number or assumption on $h^{2,0}$ is used in Theorem 7.1.
+
+\critical{Control of a primitive in Chapter 4.}
+The quantity minimized is the distance of a one-form from gradients. If the conical improvement fails, orthogonal projection and normalization give a coclosed residual of unit norm with exterior derivative tending to zero. The one-form Bochner formula and Sobolev bound exclude loss of mass on the singular set. The radial equation and monotonicity of the link mean of the norm imply that the tangential component tends to zero in link $L^1$. Integrating the radial component now gives a primitive. Approximation in the interior then contradicts a positive distance on the half ball. One has to compare the volume drops at the \emph{same} center when iterating this estimate. The enlargement in the gluing estimate affects the radius budget, and does not authorize summing drops at moving centers.
+
+\critical{From an $L^2$ primitive to a potential in Chapter 5.}
+The critical codimension is four. The Laplacian of the excision cutoff is bounded in $L^2$ by the tube-volume bound \cite{arXiv-1605.05583}. In Lemma 5.2 the missing small factor comes from absolute continuity of the integral of $|v|^2$ on the shrinking tube. The assertion would not follow from the capacity bound on first derivatives alone. The Hilbert space correction in Section 5.6 has residual $\xi=e-\bar\partial f$ with $\bar\partial_b^*\xi=\epsilon f$. The change of adjoint costs $2\cdot4^2=32<(1024+4)/8$. The weighted squared residual is $O(\epsilon^3)$ on the smaller domain. Shrinking by a margin $\epsilon^\tau$ costs less than $1/40$ in the exponent including one derivative. This gives the improvement to $\epsilon^{4/3}$. Extending the increments by cutoff before iterating keeps the Lipschitz bound on a fixed ball.
+
+\critical{No circular invocation.}
+The term \emph{good} means local existence of the primitive. A metric cone is good by the potential $r^2/4$. Results in Chapter 7 that require an analytic structure are used on cones or on spaces first shown to be good. They cannot be applied directly to an arbitrary point of a proposed counterexample to 7.1. The approximation at infinity, Proposition 7.8, extends a weighted argument of \cite{arXiv-2610.29891} to potentially singular limits. This extension, including the domains of the weighted adjoints and the exclusion of exceptional degrees using \cite{arXiv-1903.04390}, is part of the argument under review.
+
+\clearpage
+\subsection{Two tests at shrinking scales}
+
+There are two different uses of Hodge index. Let $P=[\omega]$. With all real two-classes of type $(1,1)$ and volume $P^3/6$, the harmonic norm is
+\[
+            \|D\|^2=\frac{3(P^2D)^2}{2P^3}-PD^2 .
+\]
+This follows by writing $D=(P^2D/P^3)P+D_0$ with $P^2D_0=0$. In length units $s$ the $L^2$ norm of a fixed $k$-form is multiplied by $s^{k-3}$ in real dimension six.
+
+\critical{Lemma 7.4.}
+For a nonzero class supported in a shrinking ball let $u$ be the unit harmonic representative. It is exact outside the ball. On a much larger annulus of radius $r\downarrow0$ chosen on a slow diagonal to a tangent cone, subtract a gradient to obtain an annular primitive of norm $O(r)$. A cutoff costs $O(r^{-1})$ and the volume square root is $O(r^3)$. For every parallel two-form $v$ of unit norm this gives $\int u\wedge *v=O(r^3)$. Both the trace and the real $(2,0)+(0,2)$ part are parallel by Bochner. The remaining primitive $(1,1)$ part has star equal to minus wedging with $\omega$. Hence $\int u^2\omega\to-1$. An extra closed symplectic component of a regular fibre would have nonzero dual by pairing with $\omega^2$ and zero square by its trivial normal bundle. This excludes it. The argument uses neither a lower bound for the integral lattice nor the cubic estimate.
+
+\critical{Lemma 7.7.}
+On a good limit at a shrinking scale suppose the K\"ahler class vanishes on a separating band. A finite real \v Cech cocycle can be changed by a coboundary to vanish on a narrower band. Use its inner Whitney representative $\alpha$ and extend by zero. With $\omega-\alpha=\dd A$ on the inner part, excision and Stokes give
+\[
+            \int\alpha^2\omega=\int\alpha^3.
+\]
+In contrast with 7.4, the forms $\alpha_i$ obtained from partitions on the approximants have norm $O(1)$ in rescaled units, hence harmonic norm $O(s_i)$ in the original units. The cubic bound makes the right side zero in the limit. Now $\int\alpha_i^2\omega_i$ and the square of the harmonic norm of $[\alpha_i]$ both acquire the factor $s_i^{-2}$ in the new units. The conclusion of 7.4 thus makes the \emph{rescaled} harmonic norms tend to zero. Pairing with a transferred compactly supported dual form proves the period assertion. Restricting an $L^2$ error to a two-cycle would be unjustified.
+
+\critical{Why a transverse test is needed.}
+A transverse surface can shrink to the cone $\C^2/\Gamma$. A cycle in a resolution of that cone need not be visible on its regular link. Thus checking only periods in the regular core of a five-dimensional link does not control the nearby collar. The second test in Section 7.6 retains this information through the quadratic intersection of a closed two-form with itself over a transverse disk.
+
+\clearpage
+\subsection{Uniformity in the collar argument}
+
+\critical{Proposition 6.2.}
+For a harmonic map to the plane in dimension six, use radii $R$ from a neck decomposition. Where one scalar component has gradient below $\tau$ on the enlarged ball, the images have total area at most $C\tau$ by packing with exponent two. At the other nearly critical points, unique continuation forces a cost $c(\tau)R^2$ in the fourth moment of the Hessian on a smaller ball. On the latter balls use compactness in smooth charts and ordinary Sard. Let the gradient threshold tend to zero with $\tau$ still fixed.
+
+\critical{Proposition 7.10.}
+Fix the blow-down index first and then take the smooth index large. The transverse side is in a regular annulus. Chapter 6 gives a large set of symplectic values, and 7.4 excludes extra components. The connected filling has a trivial symplectic normal plane and vanishing first Chern class, hence is minimal by adjunction. With the standard contact boundary, the filling result of \cite{OO} gives vanishing $H^1$ and a negative definite form. Rational homology sphere cuts give an orthogonal splitting. With holomorphic orientation the identity has the sign
+\[
+                  -I=B_L(p_L,p_L)+\sum_z(-w_{S_z}) ,
+                    \qquad B_L>0,\quad -w_{S_z}\ge0 .
+\]
+It is the absence of cancellation in this equality that controls each term. For the chosen index only finitely many critical values and fixed paths have to be avoided in cutting the collar. The width need not have an index-independent lower bound. A reviewer should check in particular the product structure at the side and the order of the harmonic and holomorphic approximations before applying the filling theorem.
+
+\critical{From a point to moving centers.}
+The centered comparison 7.15 needs a constant independent of the integer jump $m$ in the scale, for each fixed test tolerance. Only then can one choose $K_\delta 2^{-2m}<1$ in 7.16. The proof of 7.18 takes the supremum of the densities of all bad points. A blowup at a nearby center has asymptotic volume ratio at least that supremum. Any bad point on this blowup would therefore have constant volume ratio and make it a cone, a contradiction. This supplies the good limit needed in 7.17. For normalized forms one imposes vanishing tests on a growing finite collection of fixed scales \emph{before} taking the diagonal.
+
+\critical{The final contradiction.}
+The distance $E$ from exact forms, measured in $L^2$, is localized using 7.19--7.20. Maximizing the weighted defect with exponent $3/2$ permits the estimate $H(\theta u)\le C\theta^2 H(u)+C u^{3/2}$ for the residual harmonic two-forms. Taking a sufficiently small fixed dyadic $\theta$ gives a squared mass bound $O(u^3)$. The singular set has locally finite two-measure, so no mass remains on it. The remaining regular form has zero periods, and Proposition 7.5 allows approximation by exact forms with a primitive supported away from the singular set.
+
+\critical{What follows in Chapter 8.}
+Rational approximation is now on one fixed finite nerve. Its coboundary matrices are integral, so one denominator works independently of the smooth index. The class approximated is $P$ itself. Taking the error below the radius of 3.2 after the $\sqrt2$ norm comparison puts the rational class in the movable interior, and clearing its denominator gives a big integral class of bounded degree.
+
+\clearpage
+\section{What must survive collapse}
+
+\subsection{Normalizations and the selection of scales}
+
+Write $L_i$ for the original diameter and $V$ for volume. Let $R$ be a distance unit and $B$ the original volume used to divide the measure. The norm of an integral harmonic $j$-class in the new units with divided measure is $R^j/\sqrt B$ times its old norm. The Hodge star scales by a constant on each degree, so the harmonic representatives are unchanged. The two lower bounds used are
+\[
+   \lambda_2^0\ \text{on the integral two-classes with square zero},
+          \qquad \lambda_3\ \text{on all integral three-classes}.
+\]
+For the first use 3.1 and the Hodge formula. For the second, a smooth small modification is an isomorphism off curves. Degree-three cohomology injects on restriction to that open set by duality with supports. The graph and its transpose induce mutually inverse integral maps since their restrictions to the common open set are the identity. They are adjoint for the cup product and preserve Hodge types. With $\HH^1=0$ this fixes the full harmonic norm. A mere bound on the rank of a lattice would not give a positive lower bound on its minimum.
+
+\critical{The product model for volume.}
+Theorem 9.1 gives typical lengths $\ell_1\ge\cdots\ge\ell_6$, with $\ell_1=L_i$ and $\prod\ell_j\asymp V$. At a typical point the volume of a radius $r$ ball is comparable to $\prod\min(r,\ell_j)$ for \emph{all} $r$ with constants depending on the allowed exceptional probability. This is a statement about measured balls. In 9.3 the logarithmic loss for all radii between parameters $d$ and $1-d$ costs $O(1+\log(1/d))$ when Ricci curvature is nonnegative. Contract each endpoint in turn. The second fraction is $d/(1-d)$, giving a joint density at most $(1-2d)^{-N}$. The mass outside the original pair of balls is $O(d)$ relative to the original product measure. Hence the log ratio on the full segment has an exponential tail. In 9.7 the rescaled harmonic splitting coordinates give
+\[
+         \sqrt{|v|^2+d(o,y)^2}\le\max(1,2|v|).
+\]
+Choosing $|v|=1/2$ gives a radius at most $\sqrt3/2$ for the compact factor, and the point attaining the greatest contracted radius gives equality. For 9.12 a compact factor has total mass $w(x)$ when the full mass is divided by the $k$-th power of the length scale. If a larger intermediate scale had a nontrivial compact factor, the lower volume comparison would force an atom on that factor. Proposition 9.12 also transfers the log density under convergence without dimension loss.
+
+\critical{The extra factor for the angular test.}
+At a block ending in $j<6$ take $R=\ell_j$. Then
+\[
+  \frac{R^3\lambda_3}{\sqrt B}\gtrsim\prod_{t>j}\sqrt{R/\ell_t}.
+\]
+For $j=3$, multiplying the right side by $a=\ell_4/R$ gives $\sqrt{R\ell_4/(\ell_5\ell_6)}\ge\sqrt{R/\ell_4}\to\infty$. This absorbs the cost $1/a$ of a character. For $j=6$ the displayed divergence is unavailable. That case can occur in the analysis with two preceding directions, where Chapter 10 uses a wide Euclidean cutoff. No positive lower bound for $R$ is used.
+
+\clearpage
+\subsection{Exceptional sets in Chapters 11--13}
+
+The proof requires frames along almost every \emph{whole} segment and in integration by parts with cutoffs. A set of zero measure can separate two regions. Replacing a capacity statement by one for almost every point could leave a contribution from the separating set.
+
+\critical{Corrected entropy.}
+On a compact limit of essential dimension $d$ write $W=\log w$ with $\m=w\mathcal H^d$ on a full-measure regular set. With $\Delta=\Div\nabla$ and $h(v)=\Delta v-\tr\Hess v$, the sign in 11.1 gives
+\[
+                \int W\Delta v\,\dd\m=-\int h(v)\,\dd\m .
+\]
+The heat entropy in 11.2 includes $-2P_t W$. The proof uses the commutator with two complementary heat times, requiring no initial global gradient of $W$. There is related work in \cite{arXiv-2610.41449}. Proposition 9.3 dominates the renormalized log heat kernel diagonal in every finite $L^p$. The bound $|G'|^2\le(N-d)(-I'/2-KI)$ for $G=P_t W$ follows by improved Bochner and bounds $G(2t)-G(t)$. By 9.3 a positive lower density at one endpoint persists on the full path. Use \cite[Theorem~6.5]{arXiv-2009.07956} for Euclidean regularity along the path in 11.5.
+
+\critical{The complex rows.}
+In dimension $d=3$ the horizontal restriction of the complex volume form must vanish before applying Proposition 12.3. In dimension five the existence of a four-dimensional complex subspace is automatic. The initial goal is rank $d-1$. The logarithmic estimate in 12.3 is for the squared norm $G$ of an exterior product of selected complex rows. At fixed regularization parameter $\eta$, the bound
+\[
+      F_\eta\ge
+          \max\{1,\log(e^2/(2\eta+C G))\}^{1/4}
+\]
+is transferred on small open balls with rows frozen at their centers, then on a countable exhaustion. Uniform Sobolev bounds imply positivity of $G$ quasi-everywhere. The inverse moment of order $32$ is a separate conclusion on each compact piece and would by itself only show positivity almost everywhere.
+
+\critical{The last row.}
+Theorem 13.1 still needs the normalized Gram estimate, allowing a singular unnormalized matrix. Minimize the heat-weighted gradient norm of the last row modulo the first $d-1$. The normal equations cancel differentiation of the minimizing coefficients. In 13.4 the projection $Y$ onto the last line is independent of those coefficients. The derivative of $w^2$ cancels the normal trace defect. The weighted energy $\Phi$ satisfies $\Phi\sim\theta_{\sqrt t}^2 E$ by 11.6. The polynomial bound on $w/\theta_{\sqrt t}$ is crucial since density might a priori vanish. The mixed estimate 13.3 gives $2J-C\le\log(\Phi(t_0)/\Phi(\tau))\le C_\epsilon+\epsilon J$. Thus neither energy can vanish and positivity of the density follows. Special scrutiny is warranted for the enlarged heat times in 13.3 and the two integrations by parts in 13.4.
+
+\clearpage
+\section{Testing real dimensions five and four}
+
+\critical{Rigidity in five dimensions.}
+In 14.2 the radial function $u=d(p,\cdot)^2/2$ has $\Delta u=5$ and $\Hess u=g$. In 11.8 polarization gives $\Gamma_2(u,v)=\Delta v\,\m$ by the commutator of $\Delta$ and the gradient of $u$. The nonnegative form $\Gamma_2-|\Hess|^2\m$ vanishes on $u$ since the rank is five. Thus $\Delta v=\tr\Hess v$. In 14.4 this kills $h$, and then 14.3 kills $R$ using cutoffs on each frame. The radial version precedes the global version. In 14.11 multiple poles give harmonic functions $u_p-u_q$ of constant gradient inner products. The distances of the poles are recovered from those products. A span of dimension at least three is excluded in a non-Euclidean blowup by the flat translation quotient calculation. This bounds the dimension of the exceptional set used in global integration.
+
+In 14.8 the Hodge Laplacian of $h\,\dd f_a$ equals $-(\Delta h)\dd f_a-2\Hess f_a(\nabla h,\cdot)$ for harmonic $f_a$. This gives harmonic limit components. In the first order elliptic system, a simple skew map commuting with the triple and killing the axis has rank both at most two and divisible by four. The harmonic gauge removes the remaining directions of the symbol.
+
+The last step of 14.1 uses $\chi(W)$ increasing from zero to one. With a capacity cutoff $\lambda=1-\zeta$ and a partition normalized by sums of squares, the derivative of $\chi$ contributes $-2\lambda^2\chi\chi'|h|^2\le0$. The remaining error is absorbed up to $2\int|\dd\zeta|^2$. One needs the chain rule of 14.12 only in the indicated directions. The argument does not assume that the log density has finite global Dirichlet energy.
+
+\critical{Nonexactness on the cover.}
+The ordinary orientation cover is used because the parallel line can change sign. The passages most worth independently checking are 15.4--15.6, which extend the local translations and control neighborhoods of the omitted set. Given the band primitive $D_r$ with $|D_r|\le Cr$, the final Stokes step in 15.7 is insensitive to the size of a putative global primitive $b$ of $B$. Move the derivative first to the cutoff and then from $D_r$ back to $b$ on the band. The cost is at most $C r^{-1}r$ times the band volume, tending to zero. This contradicts positive pairing with the parallel form.
+
+By compactly supported duality \cite[Thm.~3.35]{Hatcher}, an integral two-cycle with nonzero period gives an integral compactly supported three-class. Summing over sheets preserves the integral pairing with a form pulled back from downstairs. In 16.1 the periodic cylinder is used only for the auxiliary geometry. Subtracting the component containing $\dd r$ from the parallel rank-four two-form gives a nonzero parallel form pulled back from the slice. Its class on the slice survives on the unwrapped cylinder. This extra check is necessary because the class of $\dd r$ itself would disappear after unwrapping.
+
+\critical{Real dimension four.}
+In 17.1 an oriented moving ball gives a potential only up to sign. The even map $\Psi(z)=z^2/|z|$ has Jacobian $2$ off zero. The zero set is treated by locality. In the cylinder case the axial lifts are affine along the whole line. The slope is independent of the slice point up to sign by dividing the Lipschitz comparison by the axial parameter. This permits Stokes on the compact factor even when the potential itself grows on the cylinder.
+
+\clearpage
+\section{The angular lattice}
+
+\subsection{Why the diagonal heat kernel alone would be insufficient}
+
+Its value on a flat torus records lengths with multiplicity. The proof needs an \emph{embedded} period lattice in a moving frame. Chapter 18 uses cyclic integrals with separated differentiated kernels. The data encode the normalized heat kernel as a function of displacement. In a closed translation subgroup $G=K+\Lambda$, $K$ is the continuous vector kernel. On its orthogonal complement $\Lambda$ can have smaller rank than the dimension. At a fixed total heat time the Euclidean Gaussian and the positive coefficients of the Fourier series on the torus show that the maximum set in the original vector space is exactly $G$.
+
+\critical{Convergence before variation.}
+In 18.2--18.3 the normalization at a vertex has to be retained when another vertex is used for a weak factor. Each kernel on a fixed rescaled region has a strong limit, with strong gradient components tested in the nearly parallel frame. A Laplacian can be split into a pair of gradients at half time. The missing estimates outside the region use Gaussian tails. Products involving the derivative of the normalization are two normalized cycles sharing one vertex. Joining at two vertices would change the volume factors. The assertion needed is strong local convergence of the resulting coefficients against a weakly convergent connection. Replacing that assertion by pointwise identification of a formal flat expression would break the proof.
+
+\critical{Rechecking the sign in 18.4 and 20.5.}
+In the commutator $[V,P_t]$ one first differentiates $P_{t-u}VP_u$. The short-time Laplacian on the first half is integrated in $u$. This gives a boundary term at $u=0$ and a second term of opposite sign at the midpoint. For a frozen constant divergence the two cancel. In an orthonormal moving frame the bracket matrix on the normal space is $D=\Gamma_X-H(X)$, where $\Gamma_X$ is skew and $H(X)$ symmetric. To first order the change of subgroup is $I-\epsilon D$, so the change of a dual character is $I+\epsilon D^{\mathsf t}$. Adding the connection term leaves
+\[
+                          \nabla_X^\perp\lambda=-H(X)\lambda.
+\]
+For a one-dimensional period of length $r(t)$ this gives the correct derivative of $1/r(t)$. Passing from heat observations to basis vectors still requires an inverse on fixed-rank patches. First differentiate the kernel of the negative Hessian at zero, then the nondegenerate maxima in its orthogonal complement. This proves injectivity of the parameter differential, so finitely many observations suffice locally. The lattice ambiguity is discrete only after this localization.
+
+Using the smallest of the six lengths gives zero vector kernel and at least one period. The variation along a vertical field places every bracket with this period in the vector kernel. In dimension three the trace condition makes the matrix of the bracket symmetric, and a central direction gives rank at most one. The fourth length is used later and can have nonzero vector kernel.
+
+\clearpage
+\subsection{The integral on a finite polygon}
+
+Proposition 20.6 needs an integral cohomology class even when several different characters arrive at a vertex. Here is a direct way of checking the endpoint rule. For the local real three-bump $A$ and the torus $T$ use the relative pair
+\[
+                (\R^3\times T,\ \{|z|>1\}\times T).
+\]
+Relative degree-three homology is $\Z$ with generator $G$ the oriented ball over the origin of $T$. The class $A\wedge\alpha$ is integral for a constant integral one-form $\alpha$ on $T$. For a relative three-cycle $D$ choose a four-chain with boundary $D-kG$ modulo the exterior, and integrate $A\wedge\alpha$ modulo one. Different choices differ by a relative period. This assignment is additive both in $D$ and in the character and commutes with torus homomorphisms fixing the origin. A reflection in the real variables changes the sign. A phase translation of an angle need not fix the origin, so its motion must be included. With these conventions, endpoint balance cancels the relative integrals. The sum of the slant forms therefore has integral periods.
+
+\critical{Uniform error per step.}
+There are $O(a_i^{-1})$ steps with $a_i$ the fourth length in the three-dimensional base units. A bound $o(1)$ per step would not suffice. The scaled pairing carries an extra $a_i$. Three spatial derivatives cost $a_i^{-3}$ and the local mass is $O(a_i^3)$. Interpolation of the aligned coordinates costs $o(a_i)$ in the scaled pairing. Bounded angular phase motions at each step have vanishing leading term since $\Omega|_{\rm hor}=0$. A bounded error of order $a_i$ is permissible at the finitely many frame changes. The number of such changes is fixed after the limiting sample has been chosen.
+
+The estimates at arbitrary sequences of edge times in 20.4 are important. On an interval of length $a_i$ there is a time where the maximal function of the squared first derivatives is $O(a_i^{-4/3})$, from the integrated $3/4$ power. The rescaled squared derivative average is thus $O(a_i^{2/3})$. The harmonic norm of the entire class is tested against an orthonormal basis using bounded Betti numbers and the path integrals of the maximal functions of those basis forms. This gives $O(1/a_i)$, which suffices by (24.3).
+
+\critical{From periods to a linear assignment.}
+The coefficient matrix of the finite system in 20.7 is integral in the transported bases. Its real relations are spanned by integer ones. For a countable independent sample, all values are determined by the initial one and the remaining conditions cut out a nonempty affine subspace. Choose a finite subsystem of minimal dimension. Conditional independent repetitions realize the smallest dimension that occurs with positive probability. Two further sampled vertices then add no restriction almost surely. This establishes the measurable construction only for almost every pair, which is precisely what the subsequent argument uses.
+
+\clearpage
+\subsection{Rank, signs and disjoint graphs}
+
+At the first short scale let $A$ denote lattice covolume, $r$ its rank, $w_0$ the mass factor using probability measure on the torus. By 9.12, $w_0=w$. In 20.2 the short-time Fourier sum is asymptotic to $A(4\pi t)^{-r/2}$. First bound the weak derivative of $\log(w/A)$ in each heat direction by the diagonal commutator. Then use 11.7 to identify the derivative on measurable patches by the inverse calculation in 20.5. That calculation only needs the first variation in 18 and the local frames. This ordering avoids a possible singular derivative between patches. In 20.3 the normal projection combination has squared norm
+\[
+        \left|\tfrac r3\Pi_{\rm ver}-\Pi_{\rm ang}\right|^2
+                          =r-r^2/3\le2/3.
+\]
+This is the strict inequality in the test with the inverse Laplacian. After a bounded truncation, the ratio of the mean to the $L^2$ norm stays bounded away from zero. If the norm diverged, finiteness almost everywhere and Cauchy--Schwarz on the tail would force that ratio to zero. In particular $w_0/A$ is in $L^2$.
+
+\critical{One and two characters.}
+The endpoint four-period $j$ of 20.10 is preserved by transport. In rank two use the real combination $j(b_1)b_2-j(b_2)b_1$. An integral change of basis multiplies it by the determinant, hence only by a sign. In rank one use a generator. The scalar potential modulo sign becomes a single-valued pair of Sobolev functions under the even map $\Psi$. Pairing their differentials against the horizontal K\"ahler form gives twice a squared norm. Its integral vanishes because $J\nabla u$ is divergence-free on the smooth manifolds. Thus in rank one the angular line is $\R J\xi$, and in rank two the angular plane is the residual complex line $\mathcal W$.
+
+\critical{Why the weaker lattice minimum is sufficient.}
+Without an angular character the sum over a polygon gives a two-class. A sum of decomposable forms need not have square zero, as witnessed by $\dd x_1\wedge\dd x_2+\dd x_3\wedge\dd x_4$ on a flat torus. In 20.11 assume an offending assignment exists with positive probability. Take $h+1$ independent graphs where $h$ bounds $b_2$. With positive probability they all have nonzero limiting pairings. A mesh of size $r$ has $O(r^{-2})$ pairs of times for two distinct edges. Compression and the uniform cubic mass bound on the limit give probability $O(r^3)$ for any such pair to be within $2r$. Thus the finite compact graphs are pairwise disjoint almost surely. The supports upstairs are disjoint for all sufficiently large indices. In any nontrivial real linear relation among their classes, multiplication by a class with nonzero coefficient kills its square. That class is nonzero, integral and has bounded harmonic norm in the scaled units. This contradicts the square-zero minimum. The construction produces the nonconstant real potential with differential along the distinguished line used in Chapter 23.
+
+\clearpage
+\section{The two remaining angular ranks}
+
+\subsection{The surface factor and the trace in the compact case}
+
+The cylinder and compact case need different preliminary facts. In the cylinder $\R\times K$ the axial line has a global parallel unit generator. In the compact case the line is defined only up to sign and global control of the exceptional set is required.
+
+\critical{The cylinder in Chapters 19 and 21.}
+One delicate sign in Proposition 19.4 comes from inverting the squared gradient of the harmonic angle $z$. With $l=|\dd z|=1/t$, the intrinsic Hessian and the normal estimate of 19.3 give at least $2|\dd l|^2$ each in the Bochner bound. Consequently
+\[
+       \Delta_K(t^2)=-l^{-4}\Delta_K(l^2)+8l^{-4}|\dd l|^2\le0 .
+\]
+Across any hypothetical fixed orbit one uses the quadratic upper mass bound to get $\int_0^b\rho^{-1}=\infty$ for the orbit-space density. This forces a positive lower bound for $t$ near the orbit, contradicting equivariance of the extended angle. The later identification of $K$ as a closed oriented surface is essential to the Poisson and Stokes tests.
+
+On this surface $H(X)$ has eigenvalues $0,\pm |P||X_K|$ with $P$ the coefficient in (21.4), unrelated to the divisor. For $X=\nabla v$ the inequality
+\[
+               2\int |P|^2|X|^2\le\int(\Delta_K v)^2
+\]
+holds with integration in the axial variable against a bump of mass one on the left and a common normalization on $K$. This follows by retaining the normal block in the Bochner inequality. Lemma 21.4 applies both to $1/A$ and to the norm of the field in the last step. Only the product $|P|\,|\nabla v|$ needs a global bound. In the first application the derivative estimate uses the trace on a subspace of the three-dimensional normal space. Its absolute value is at most $|P||X_K|$ for any rank.
+
+\critical{Compact limit in Chapter 22.}
+The exponential bound in 9.3 on each ball, followed by differentiation of volume and Jensen's inequality, yields exponential integrability of $W-W_B$ in 22.1. The needed assertion is $|\sigma|=0$ quasi-everywhere off the frame regions for the line component of each test gradient. In 22.4 one first localizes to $|\sigma|>0$ and recovers a finite approximate value of the log density. In 22.3, 11.8 gives a noncollapsed cone up to constant normalization. Proposition 9.12 identifies the constant. Its proof uses convergence in total variation in 9.8, since weak convergence alone would allow holes in the projected measure. The surviving gradient splits a line. The remaining factor is a two-dimensional cone. Coclosedness eliminates the sector case at a point with positive line component. When the circle angle is strictly below $2\pi$, the axial function has a Lipschitz inverse on each of countably many pieces. Their finite one-dimensional measure and the cubic upper mass bound give zero capacity. The Euclidean case uses 13.5.
+
+\clearpage
+\subsection{Two integral identities in Chapter 23}
+
+In the compact limit write $T=\nabla v=\beta+\sigma\xi$ in plane and line components. Define $L v=\Div_{\m}\beta$ and $\widetilde L v=Lv+2a\cdot\beta$ with $a=\nabla_\xi\xi$. The divergence assertion uses the preceding trace statement for $\sigma$. For the weak ambient Hessian $S$, the line and normal formulas give
+\[
+       \widetilde L v-\Delta v=S(\nu,\nu)-S(\xi,\xi),
+                      \qquad \nu=-J\xi .
+\]
+The squared right side is bounded by $2|S^-|^2$, where $S^-=(S-J^*S)/2$.
+
+\critical{K\"ahler calculation.}
+On the smooth spaces let $\theta=\dd\dd^c v$, with $\dd^c v=-\dd v\circ J$. In a unitary frame $|\theta|^2=2|S^+|^2$ and $\theta\wedge\theta\wedge\omega=((\Delta v)^2-|\theta|^2)\omega^3/6$. Stokes and Ricci-flat Bochner give $2\int |S^-|^2=\int(\Delta v)^2$. In the limit only the upper bound is needed and it follows by weak lower semicontinuity. Expansion gives
+\[
+              2\int (\Delta v)\widetilde L v\ge\int|\widetilde L v|^2 .
+\]
+The weight in the other identity $\Div_{\m}(w^2\beta)=w^2\widetilde L v$ has exponent two. Use the potential $f$ from 20.11 and its $w^2\m$-mean $c$. Solve $\Delta u=w^2(f-c)$. Testing the divergence identity with $f-c$ makes the left side of the preceding inequality zero, since $\nabla f$ is in the line. Test again with $u$ to get $\beta=0$. The nonzero gradient length $s=|\nabla u|$ then satisfies $(\nabla s)_{\rm plane}=s a$ by symmetry of the Hessian. The zero trace of $s$ off frames passes by weak closure in the Sobolev space.
+
+\critical{The final field.}
+For rank three take the transported real kernel of $j$. There is no need to claim that it has a basis of lattice vectors. For rank two take the whole character plane. In (23.11) the symmetric trace-free block contributes zero to the plane trace because $R$ is antilinear. The derivative of $R$ contributes $-a\cdot Y$. The remaining line and measure terms cancel, leaving
+\[
+                       \Div_{\m}Y=2Q-a\cdot Y .
+\]
+The norm estimate uses the strict coefficient $1/\sqrt 2$ from the normal block, with separate cutoffs for the plane and line components of a test gradient. Only after getting $Y\in L^2$ can one remove the capacity cutoffs. Multiplication by the truncated $s$ and passage to the limit cancel the $a\cdot Y$ term and give $\int 2sQ=0$, impossible. On the cylinder $a=0$ and $Q=w_0$ is constant. A nonnegative axial bump gives the contradiction directly.
+
+\clearpage
+\section{Putting the scales together}
+
+Use the block containing $\ell_3$, with $k$ preceding lengths and final index $j$. Here are the alternatives that the argument actually needs.
+
+\begin{itemize}
+\item For $k=2$ the first two directions are isotropic and the compact factor lies in their rotation by $J$ by Chapter 10. Thus $j=3$ or $4$. In the former case the product is a flat plane times a circle. The frame built from the axial vectors and the parallel structures has no monodromy. The character is constant in this frame. A triangle near three equally spaced points, traversed in cyclic order, has its three velocities near the \emph{same} positive circle velocity. The last edge uses a shortest arc. A real component with strict sign on all three edges contradicts Proposition 20.6 since the weight is positive almost everywhere. Thus the new direction must fill the missing line in the rotated plane.
+\item For $k=0,1$ the final index $6$ contradicts fixed volume or the one-axis exclusion in Chapter 10. Chapters 15 and 16 exclude $5$. Chapter 17 treats $4$ by proving the complex plane assertion directly. When $j=3$ the angular results give exactly one next direction, the rotation of the distinguished line.
+\end{itemize}
+
+Consequently $\ell_5/\ell_4\to0$ and $\ell_5\ell_6\to0$. In the passage to any intermediate scale, the errors in the signed evaluation of $\omega^2/2$ must tend to zero in mean at that smaller scale. The maximal inequality in 24.2 is used \emph{after} passing to a slowly shrinking ball on the transition scale. The period estimate holds outside any prescribed negligible set in the sense of existence of a sequence of centers there. This implies a positive lower bound for the fraction of centers satisfying a fixed tolerance. It need not imply convergence at every center.
+
+\critical{Uniqueness and wall crossing.}
+In 25.2 the density bound for the pair of trimmed endpoints is $(1-2d)^{-6}$. Separate marginal bounds would not imply uniqueness. The continuous scale $s=\sqrt{M_3/M_5}$ lies strictly between the lengths asymptotically and has a positive limit at each fixed big rational wall. Uniform additive distance control for the \emph{actual} contractions permits comparison of two pullbacks of one map $Z\to S^4$. On the graph resolution the divisor discrepancy maps to points and has zero pairing. The lower bound by a positive multiple of $M_4$ retains the sign. Local finiteness and density of rational points on facets suffice.
+
+Finally $\alpha(P)(P)\ge\eta$ forces $\ell_5\ell_6$ bounded below and hence bounded diameter, since $\ell_2,\ell_3,\ell_4\ge\sqrt{\ell_5\ell_6}$. This is where the earlier bounded-diameter argument reenters the proof.
+
+\clearpage
+\section{What a verification of the smooth case would give}
+
+The companion \emph{Reduction to the smooth simply connected case in dimension three} treats projective $\Q$-factorial klt pairs over $\C$ with $\Delta\ge0$ and $K_X+\Delta\equiv0$. Its Theorem 1 is conditional. The order of the argument matters.
+
+\begin{enumerate}
+\item After the simply connected result one needs all smooth threefolds with trivial canonical bundle. Positive augmented irregularity is covered by Xu. Otherwise one can descend along the finite étale universal cover. Alternatively, 25.8 uses the same argument as 25.7 on the smooth quotient. The tensor with numerically trivial twist is pulled to the cover in 2.1, and numerical triviality implies torsion in 2.6. The finite group descent in the companion remains useful for singular index-one covers.
+\item For a terminal threefold with $K_X\sim0$ and $H^1(\mathcal O_X)=0$ use one projective smoothing. Over the same complete base, lift each \emph{finite} chain of elementary flops. Different chains may have different lengths. All geometric generic models are compared to the same initial smooth variety $Y$ up to small modification. Constancy of a polarized intersection number after a finite base change gives
+\[
+   \mathcal B(X)\le\mathcal B(Y),\qquad
+   \mathcal B(X)=\sup_{X',P}\inf_{E\ \mathrm{prime\ on}\ X'} P^2E.
+\]
+Here $P^3=1$ on ample rational rays of the small models $X'$. A prime can split, but the special cycle has \emph{positive integral} coefficients. Boundedness of $b(P)$ alone would give no such cycle with bounded coefficients. One first deduces the smooth cone assertion. The proof on the special fibre also uses finiteness of bounded polarizations.
+\item Index-one covers, small $\Q$-factorializations and crepant terminalizations handle the case of numerically trivial canonical class. With a boundary, use Xu for positive Iitaka dimension of $-K$. At Iitaka dimension zero run the program for the slightly increased boundary. The transformed effective semiample boundary on the final model vanishes. The equivalences used for the three cones require the good model input in dimension three.
+\end{enumerate}
+
+\critical{Limits of the check.}
+The accompanying script tests 182 exact identities or finite examples. Page comparisons check the distribution of the source. Neither can test the geometric existence statements. Independent readers should try to falsify the slice and filling argument in 6--7, the capacity and heat estimates in 12--14, and transport and removal of exceptional sets in 18--23. An unresolved failure in any one of these could invalidate 25.7. Even a complete threefold proof would not settle Question 1.5 of Li and Li for arbitrary dimension and arbitrary nef canonical class.
+
+\clearpage
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{1.6pt plus .5pt}
+
+\bibitem{arXiv-2006.11238} C. Birkar, \emph{Geometry of polarised varieties}, \href{https://arxiv.org/abs/2006.11238}{arXiv:2006.11238}.
+
+\bibitem{BFJ} S. Boucksom, C. Favre and M. Jonsson, \emph{Differentiability of volumes of divisors and a problem of Teissier}, J. Algebraic Geom. 18 (2009), 279--308.
+
+\bibitem{Ch} P. Chaudhuri, \emph{An inductive approach to generalized abundance using nef reduction}, C. R. Math. 361 (2023), 417--421, \href{https://doi.org/10.5802/crmath.420}{doi:10.5802/crmath.420}.
+
+\bibitem{arXiv-2009.07956} Q. Deng, \emph{H\"older continuity of tangent cones in $\RCD(K,N)$ spaces and applications to non-branching}, \href{https://arxiv.org/abs/2009.07956}{arXiv:2009.07956}.
+
+\bibitem{arXiv-2406.07307} C. Gachet, H.-Y. Lin, I. Stenger and L. Wang, \href{https://arxiv.org/html/2406.07307v2}{\emph{The effective cone conjecture for Calabi--Yau pairs}}.
+
+\bibitem{HJ} C. D. Hacon and C. Jiang, \emph{On Fujita invariants of subvarieties of a uniruled variety}, Algebraic Geometry 4 (2017), 304--310, \href{https://doi.org/10.14231/AG-2017-017}{doi:10.14231/AG-2017-017}.
+
+\bibitem{Hatcher} A. Hatcher, \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{\emph{Algebraic Topology}}, Cambridge University Press, 2002.
+
+\bibitem{arXiv-1605.05583} W. Jiang and A. Naber, \emph{\(L^2\) curvature bounds on manifolds with bounded Ricci curvature}, \href{https://arxiv.org/abs/1605.05583}{arXiv:1605.05583}.
+
+\bibitem{arXiv-1808.00438} V. Lazić and T. Peternell, \emph{On generalised abundance, I}, Publ. Res. Inst. Math. Sci. 56 (2020), 353--389, \href{https://arxiv.org/abs/1808.00438}{arXiv:1808.00438}.
+
+\bibitem{arXiv-1903.04390} G. Liu and G. Székelyhidi, \emph{Gromov--Hausdorff limits of Kähler manifolds with Ricci curvature bounded below, II}, \href{https://arxiv.org/abs/1903.04390}{arXiv:1903.04390}.
+
+\bibitem{OO} H. Ohta and K. Ono, \href{https://doi.org/10.4310/jdg/1121540338}{\emph{Simple singularities and symplectic fillings}}, J. Differential Geom. \textbf{69} (2005), 1--42.
+
+\bibitem{OAI} OpenAI, \emph{Numerical semiampleness of nef adjoint divisors}, \href{https://github.com/openai/math/tree/main/preprints/Numerical-Semiampleness-of-Nef-Adjoint-Divisors-October-3-2026}{preprint of 3 October 2026}, especially Sections 4--6.
+
+\bibitem{arXiv-2610.41449} T. Ren, \emph{The regular set of Ricci limit spaces}, \href{https://arxiv.org/abs/2610.41449}{arXiv:2610.41449}.
+
+\bibitem{arXiv-2610.29891} S. Sun and J. Zhang, \emph{On complete Ricci-flat Kähler manifolds}, \href{https://arxiv.org/abs/2610.29891}{arXiv:2610.29891}.
+
+\bibitem{Sz} B. Szendr\H oi, \href{https://arxiv.org/pdf/alg-geom/9708011}{\emph{Some finiteness results for Calabi--Yau threefolds}}, J. London Math. Soc. 60 (1999), 689--699.
+
+\bibitem{arXiv-alg-geom-9707008} P. M. H. Wilson, \emph{Flops, type III contractions and Gromov--Witten invariants on Calabi--Yau threefolds}, \href{https://arxiv.org/abs/alg-geom/9707008}{arXiv:alg-geom/9707008}.
+
+\end{thebibliography}
+
+\end{document}

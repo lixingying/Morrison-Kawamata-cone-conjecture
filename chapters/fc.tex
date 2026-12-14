@@ -1,0 +1,365 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\dvol}{\dd\mathrm{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\MF}{\mathcal M}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ph}{\Phi}
+\newcommand{\gi}{\gamma_i}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\oscB}{\operatorname{osc}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\volm}{\mathrm{vol}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\scal}[2]{(#1)^{-1}#2}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\dnu}{\dd\nu}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dm}{\dd\mathfrak m}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Test}{\mathrm{Test}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\grad}{\nabla}
+\newcommand{\Lipb}{\mathrm{Lip}}
+\newcommand{\oscmean}{\operatorname{osc}_2}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ent}{\mathcal N}
+\newcommand{\mm}{\mathcal W}
+\newcommand{\GI}{\mathcal I}
+\newcommand{\LipX}{\mathrm{Lip}(X)}
+\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
+\newcommand{\Nefc}{\operatorname{Nef}}
+\newcommand{\Mova}{\overline{\operatorname{Mov}}}
+\newcommand{\Reg}{\mathrm{reg}}
+\newcommand{\Tor}{\mathrm{tors}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\coneint}{\mathcal U}
+
+\section{The estimates to be proved}\label{fc:S1}
+
+Fix a smooth simply connected projective complex threefold $X$ with $K_X\sim0$. Work on its smooth projective minimal models $Y$, marked by strict transform. Put $V=N^1(X)_{\R}$, let $\Lambda$ be the numerical Cartier lattice, $C=\Psef(X)$ the closed pseudo-effective cone, $\coneint$ the interior of the closed movable cone, and $u=\vol^{1/3}$. For $P\in\coneint$ with $u(P)=1$ take intersections on a model on which $P$ is nef. Put
+\[
+   y_P(E)=P^2E,\qquad
+   b(P)=\inf_{0\ne E\in C\cap\Lambda}y_P(E),\qquad
+   |E|_P^2=2y_P(E)^2-PE^2.
+\]
+We will justify the use of these expressions on walls below. The last expression is a convenient normalization of the Hodge quadratic form.
+
+\begin{theorem}\label{fc:T1}\label{fc:th:main}
+There are constants $b_0<\infty$, $\delta>0$ and $\epsilon>0$ such that for $b(P)>b_0$ the following hold.
+\begin{enumerate}
+\item The quadratic form is positive definite, $|E|_P\le 2y_P(E)$ on $C$, and the open $|\cdot|_P$-ball about $P$ of radius $\epsilon$ is contained in $\coneint$.
+\item Every nonzero member of $\Lambda$ has norm at least $\epsilon$.
+\item For every incident cubic and each $w$ with $y_P(w)=0$, $|w|_P=1$,
+\[
+                               |w^3|\le 2-\delta .
+\]
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Inputs and attribution.}
+This chapter consolidates the arguments of \cite{ConeFurther,FlopChains,FlopDerivative} on which it is based. In particular the two-open gluing, the incidence induction and the surface estimate for a general ideal are taken from the supplied working papers \cite{FlopDerivative,FlopChains}. We give proofs here since the application requires their exact quantifiers. We need the following conclusions of Sections~\ref{flat:S2}, \ref{flat:S3} and \ref{flat:S10} and Theorem~\ref{flat:th:main}.
+\begin{enumerate}
+\item For ample normalized $P$ with $b(P)$ large,
+\[
+       0<c_0\le c(P)=c_2(Y)P\le 100,\qquad
+                 PE^2\ge-10 P^2E\quad(E\text{ prime}).
+\]
+For $R$ nef on that model with $P^2R=1$, one has $R^3\ge c_0'>0$ and $b(R/u(R))\ge c_0' b(P)$. The nef cone is rational polyhedral and all its nonzero boundary rays define only small contractions in the sense of their faces.
+\item When $P$ has rational direction, put $\xi=c_1(\OO_{\PP_Y(\OOm_Y)}(1))$ in the quotient convention. For large $b(P)$ the class $\xi+5P$ is ample over a very general sufficiently high $S\in|nP|$. Also $\vol(\xi+aP)\le 10a^3$ for $a>0$.
+\end{enumerate}
+
+For the numerical constant $100$, first fix a twist $4<a<\sqrt{100/6}$. The threshold estimate of Lemma~\ref{flat:lem:vol} and Proposition~\ref{flat:prop:surface} give $0<D_a^4P=6a^2-c(P)$ on every sufficiently late rational ray, by restricting to a general high surface. If necessary pass to a subsequence with convergent threshold. The twist $5$ in the second assertion is used separately for the estimate on prime divisors.
+Here and below sufficiently high means sufficiently large and divisible, on the fixed model with the fixed polarization. In the first assertion the prime inequality follows from the second assertion by adjunction on a resolution, as explained in Section~\ref{fc:sec:ideal}. One can pass from rational rays to real ample points by approximation. The same method and the conormal comparison in Section~\ref{flat:S4} give the uniformity for $R$.
+
+\section{Normalized lines}\label{fc:S2}
+
+We recall the local chamber structure in the big cone \cite{arXiv-alg-geom-9701006,BCHM,Kollar,arXiv-alg-geom-9707008}. Marked nef cones cover the movable interior, which consists of big classes. They form a locally finite rational polyhedral decomposition there, with adjacent chambers related by small flops. All models are smooth, with fixed Euler number $e=e(X)$. The volume in each chamber is its cubic. At a generic crossing from $Y$ to $Y^+$, use a list of numerical curve classes $\beta$ on the departing side, counting all the ordinary curves in a nodal local deformation, with multiplicities. For every marked divisor $D$, Wilson's formulas \cite[(2.1.1)--(2.1.2)]{arXiv-alg-geom-9707008} give
+\begin{equation}\label{fc:eq:wil}
+  (D^+)^3=D^3-\sum_\beta\beta(D)^3,\qquad
+  c_2(Y^+)D^+=c_2(Y)D+2\sum_\beta\beta(D).
+\end{equation}
+Here the individual $\beta$ are nonzero integral functionals, positive multiples of the same primitive normal. Each list is nonempty. These formulas imply that the volume is $C^2$ on $\coneint$ and $c$ continuous there. At a higher incidence use a gallery in the star of that face. In particular $y_P=\dd u_P$ and $PE^2=\dd^2\vol_P(E,E)/6$.
+
+A big nef $P$ on $Y$ is in $\coneint$ precisely when $P^2E>0$ for every prime $E$. Indeed for a big semiample class contracting no divisor the defining morphism is small or an isomorphism. A high twist of the direct image of any line bundle by an ample bundle is generated, so the corresponding twist upstairs has no fixed divisor. Apply this to both signs of a basis. Extend to real classes using the local rational faces and nonnegativity of nef mixed intersections on primes. Conversely write an interior point as $\epsilon' A+M$ for $A$ ample and $M$ in the closed movable cone. Then $PME,AME\ge0$ by moving away from $E$, so $P^2E\ge(\epsilon')^2 A^2E$. The functional $A^2$ is strictly positive on $C\setminus\{0\}$ by testing $A(A\pm tD)$ for a basis of $D$ and using Hodge index. This also proves strict positivity of $y_P$ there. The infimum is locally a finite minimum. A normalized big boundary point of the closed movable cone has zero derivative in the direction of a prime on a nef model. By continuity of the volume derivative in the big cone \cite{BFJ}, such a point cannot be approached with $b$ bounded below by a positive constant.
+
+At a rational ray in the interior the Hodge form is definite even at a wall. Take a high smooth surface $S$ pulled back from an ample system on the small contraction target and disjoint from the exceptional fibers. The complement maps properly with connected fibers to an affine threefold. The higher direct images of the constant real sheaf are supported at finitely many points and vanish above degree two. The affine base has the homotopy type of a complex of real dimension at most three \cite{Hamm}. Leray gives $H^4(Y\setminus S,\R)=0$. By Poincar\'e duality $H^2_c(Y\setminus S,\R)=0$, so restriction in degree two to $S$ is injective. Apply the surface Hodge index theorem.
+
+At arbitrary interior points the form is at first semidefinite by approximation. For a prime $E$, $|E|_P^2\le2y_P(E)^2+10y_P(E)$ when $b$ is large, including on walls, so $|E|_P\le2y_P(E)$ on $C$ by closure. Along any normalized arc $v$ parametrized by unit Hodge speed we have
+\begin{equation}\label{fc:eq:bound}
+     \left|(\log y_v(E))'\right|\le 2|E|_v/y_v(E)\le 4
+                      \qquad (0\ne E\in C),
+\end{equation}
+since $v^2v'=0$ and $v(v')^2=-1$. Use the integrated estimate also before reparametrization by multiplying by the speed. It holds for $\log b$ as well.
+
+Fix any $T>0$. At an ample point on a rational ray with sufficiently large $b$, general rational projective lines through the point can be followed in both directions up to Hodge length $T$, normalized by $u$. Indeed \eqref{fc:eq:bound} keeps $b$ above the threshold. For one such initial point and any fixed ample integral $A$ on its model, all the accessible $v$ up to this length lie in a compact subset of the big cone, by
+\[
+         3 A^2v\le \vol(v+A)\le(1+y_v(A))^3,\qquad u(v)=1.
+\]
+The lower bound uses the nef representative of $v$ on a common resolution together with the pullback of $A$. Indeed divisors of sections of the sum on the resolution push forward to effective representatives of the marked sum on the initial model. This gives the volume comparison with the nef sum, first for divisible multiples of rational classes, then by continuity. The intersection with the square of the pulled-back ample class is unchanged by projection. The upper bound is concavity. Strict positivity of $A^2$ on $C$ gives boundedness and the volume normalization ensures bigness at any limit. No boundary point of the movable cone is accessible by the preceding prime test. Only finitely many walls occur on this compact set. This allows dense rational choices avoiding higher incidences and crossing walls transversely, since the compact bound is independent of direction. The ray parameter is regular at the crossings by the rational-ray argument. This proves the continuation assertion.
+
+For a normalized projective line $v(t)$ use the Hodge parameter and set $l=(v')^3$, $z=c(v)$ inside chambers. Differentiating the two normalizations, and using the constant vector two-plane of $v,v'$, gives
+\begin{align}
+ v''&=2v+\tfrac12l v',&
+      l'&=\tfrac32(l^2-4),&
+ z''&=2z+\tfrac12l z'.\label{fc:eq:ode}
+\end{align}
+At a crossing the tangent is continuous, and for $a_\beta=-\beta(v')>0$ we have
+\begin{equation}\label{fc:eq:jump}
+        l_+-l_-=\sum_\beta a_\beta^3,\qquad
+                    z'_+-z'_-=-2\sum_\beta a_\beta .
+\end{equation}
+If $l>2$ the comparison equation for $l$ has blowup time $\frac16\log((l+2)/(l-2))$, and the jumps can only shorten the interval of existence. Reversal treats $l<-2$. Taking $T$ arbitrarily large and using density, we obtain $|w^3|\le2+o(1)$ on tangent unit vectors uniformly as $b\to\infty$. Decomposition along $v$ and polarization therefore bound the trilinear form by a constant $J$ in the Hodge norm. The homogeneous bound extends to each incident cubic on a wall by approximation. In particular
+\[
+                   |(|E|_v^2)'|\le (4+J)|E|_v^2
+\]
+at unit speed. This follows by differentiating $2y_v(E)^2-vE^2$ and works with a speed factor also at zero speed by the homogeneous bound. Integration on segments from nearby ample points proves definiteness on the high walls and uniform comparison of norms on arcs of bounded length staying above the threshold.
+
+\paragraph{A ball and a lattice minimum.}
+For $x=P+tw$, $F=\vol(x)$ and $g=F^{1/3}$, repeated use of \eqref{fc:eq:wil} gives, until exit from $\coneint$,
+\[
+                F''(t)\ge 6Pw^2+6tw^3\qquad(0\le t\le1).
+\]
+Indeed the crossings add nonnegative cubes of positive parts. At a nongeneric line use a small perturbation on each compact subinterval, with $C^2$ convergence. The initial cubic can be chosen incident to the starting point by extraction. If $|w|_P$ is sufficiently small, the lower bound for $F''$ and $F'(0)=3y_P(w)$ give $F\ge1/2$ throughout, and concavity gives $g\le1+|w|_P$. The squared speed of $x/g$ is
+\[
+             -\frac{g''}{2g}=\left(\frac{g'}g\right)^2-\frac{F''}{6F}.
+\]
+The total variation of $\log g$ is bounded since $g$ is concave. Thus the length stays bounded above independently of the starting point. By \eqref{fc:eq:bound} a sufficiently high start stays above the threshold, so there is no exit. This proves the uniform ball assertion.
+
+Let $P$ first be ample in the high region. On a rational ray $R$ in the relative interior of any nef facet of its model, normalize first to $R^3=1$. Both adjacent cubics are bounded in the common norm at $R$ by the input on the whole chamber. Their difference in \eqref{fc:eq:wil} therefore bounds the dual norm of the primitive integral normal by $(2J)^{1/3}$. For transport back, scale $R$ instead by $P^2R=1$. All mixed intersections of $P,R$ of degree three are at most one by Khovanskii--Teissier, and $R^3$ is bounded below uniformly. Along $(1-t)P+tR$ the formula for squared speed above and concavity therefore give bounded length. The input on the whole chamber and the norm comparison transfer the dual bound to $P$. The facet normals span the dual space of a pointed full-dimensional polyhedral chamber. A nonzero lattice vector has a nonzero integral pairing with one of them. This proves the lattice bound, and continuity extends it to walls. In rank one the high region can be taken empty throughout.
+
+\section{An ideal of curves on the initial model}\label{fc:sec:ideal}\label{fc:S3}
+
+In this section fix an ample $P$ on a rational ray, with $b(P)$ large. For a prime $D$ and a resolution $j:T\to D$ through its normalization set $x=P^2D$. The input on $\xi+5P$ implies
+\begin{equation}\label{fc:eq:con}
+                         K_Tj^*P\ge-10x .
+\end{equation}
+Indeed cut $T$ by a general pullback of $nP$, avoiding the finite exceptional images. The rank-two image of $j^*\OOm_Y$ in $\OOm_T$ has determinant degree on this cut at most that of $K_T$. Its twist by $5P$ has nonnegative degree there, by nefness of the twisted source. This proves \eqref{fc:eq:con}. Let $\delta_Z$ be the generic length of the normalization quotient along a curve $Z$ of $D$. Comparing the linear terms of the Hilbert polynomials on $T$ and $D$ gives
+\begin{equation}\label{fc:eq:delta}
+  \sum_{Z\subset D}\delta_Z\, PZ
+       =\tfrac12(PD^2-K_T j^*P)\le\tfrac12(x^2+10x).
+\end{equation}
+Here the higher direct images of the structure sheaf have finite support. The equality implies the prime bound used earlier.
+
+Let $\cI$ be a coherent ideal with quotient supported in dimension at most one. Write
+\[
+   L_Z=\operatorname{length}_{\OO_{Y,\eta_Z}}(\OO_{Y,\eta_Z}/\cI),
+                   \qquad B=\sum_Z L_Z\,PZ.
+\]
+For a very general smooth $S\in|nP|$ put $I=\cI\OO_S$, and $p:S_I=\operatorname{Bl}_I S\to S$, $I\OO_{S_I}=\OO_{S_I}(-F)$.
+\begin{lemma}\label{fc:T2}\label{fc:le:ideal}
+For $b(P)$ sufficiently large and $B\le1/100$, the divisor $p^*P-F$ is ample for $n$ sufficiently high. The choice of $n$ may depend on the entire ideal.
+\end{lemma}
+\begin{proof}
+We give the argument of \cite[Part~II]{FlopChains} for this fixed tolerance. For every integral curve $C'\subset S$ and its normalization $\widetilde C'$ there is a constant $k=k(Y,P)$ independent of $n,C'$ such that
+\begin{equation}\label{fc:eq:genus}
+         2g(\widetilde C')-2\ \ge\ (n-k)PC'.
+\end{equation}
+To recall why, fix $A=dP$ very ample and write $nP=mA$. Write $V_m=H^0(Y,mA)$, $M_m$ for the kernel of evaluation. For fixed large $a$ and all large $m$, $M_m(aA)$ is generated. Indeed it is $0$-regular with respect to $A$ by Serre vanishing and surjectivity of multiplication with $(a-1)A$, using the fixed evaluation sequence of that bundle twisted by $mA$. Enlarge $a$ to generate $T_Y(aA)$ and to have $H^1(Y,aA)=0$. The tangent bundle of the universal hypersurface $\mathcal S\subset Y\times V_m$ restricted to a fiber $S=(s=0)$ is an extension of $T_Y|_S$ by $M_m|_S$. After twisting by $aA$ it is generated. In fact for a section $v$ of $T_Y(aA)$, lift $-\dd s(v)$ on $S$ to a section of $(m+a)A$ on $Y$ and express this by multiplication of sections.
+
+Use the relative Hilbert schemes of integral curves, stratifying so that their normalizations form smooth families, by spreading out and Noetherian induction. Only countably many strata occur. At a very general parameter all relevant strata can be taken smooth over the parameter space by generic smoothness and further stratification. Take an \'etale slice there through the given point. The tangent map from the family of normalizations to $\mathcal S$ is generically injective along that fiber, as it is over the base and generically injective vertically. Its cokernel on the fiber is the normal sheaf of the map $\widetilde C'\to S$, by the two tangent sequences over the base. The degree of this rank-one sheaf, including torsion, is at least $-aAC'$ by the generation just proved. It equals $2g(\widetilde C')-2-nPC'$, proving \eqref{fc:eq:genus}.
+
+Set $x=PC'/n>0$ and $T_I(C')=\operatorname{length}(\OO_{\widetilde C'}/I\OO_{\widetilde C'})$. Resolve the ideal by point blowups. Write $w_j$ for the residual ideal multiplicities and $s_j$ for the successive strict-transform multiplicities of $C'$. Then
+\[
+   T_I(C')=\sum w_j s_j,\qquad
+   \sum w_j^2\le 2nB,\qquad
+   \sum s_j(s_j-1)\le n(x^2+kx).
+\]
+The first follows by total transforms. The sum of $w_j^2$ is the sum of the local multiplicities of the ideals, by intersecting two general generators of reductions on the resolution. Multiplicity is at most twice colength as verified below, and the surface colength is $nB$ by general slicing. The last estimate follows by adjunction, the genus drop at the successive points, \eqref{fc:eq:genus}, and surface Hodge index. Hence
+\[
+          \frac{T_I(C')}{nx}\le\frac{2B}{x}+
+                                      \sqrt{2B(1+k/x)}
+\]
+by $s_j\le 1+\sqrt{s_j(s_j-1)}$ and Cauchy--Schwarz. This is below $1/2$ once $x>M$ for some $M$ depending on the fixed data.
+
+For $x\le M$, $\OO_S(C')$ is the restriction of a line bundle $\OO_Y(D)$ by the Noether--Lefschetz theorem \cite[Theorem~1]{BN} for a sufficiently high cut. We have $x=P^2D$ and $PD^2=(C')^2/n\ge-kx$. Thus $|D|_P$ is bounded on this fixed model, with only finitely many possibilities for the line bundle since $H^1(Y,\OO_Y)=0$. By duality and Serre vanishing $H^1(Y,D-nP)=0$ for all of them when $n$ is high. Lift the defining section to $Y$. Its divisor $D$ is prime since $S$ is ample and the cut is integral. Hence $x\ge b(P)$.
+
+For each support curve $Z\subset D$ put $R=\OO_{Y,\eta_Z}$, $A'=\OO_{D,\eta_Z}$ with normalization $\overline{A'}$, and let $u_Z$ be the length of $\overline{A'}/\cI\overline{A'}$ over $R$. For all integers $j\ge1$,
+\[
+ j u_Z\le\operatorname{length}(R/\cI^j)+\delta_Z
+                  \le j^2 L_Z+\delta_Z .
+\]
+The first bound is by valuations on the normalization and the image of $A'$. For the second pass to the complete regular local ring in two variables, using a least-term monomial order. If the exponent $(i,l)$ survives modulo the initial ideal of $\cI^j$, then $(\lfloor i/j\rfloor,\lfloor l/j\rfloor)$ survives for $\cI$, by taking $j$th powers and multiplying by a monomial. Counting proves the bound, also giving the multiplicity estimate used above. Take $j=\max(1,\lceil\sqrt{\delta_Z/L_Z}\rceil)$ to get $u_Z\le L_Z+2\sqrt{L_Z\delta_Z}$.
+
+To allow $D$ to vary with $S$, choose a fixed sufficiently positive $A_0$ with $\cI(A_0)$ generated. A general section gives a divisor $G$ containing neither $D$ nor $C'$, with
+\[
+                D\cdot G=\sum_{Z\subset D}u_Z Z+R_0 ,
+\]
+where the sum is over the support curves in $D$ and $R_0$ contains no support curve. Indeed at the generic point a general section realizes the least valuation on every branch, and the colength of a principal parameter agrees with that on the normalization. The degree of $R_0$ is bounded in a fixed embedding by the finiteness above. By B\'ezout only boundedly many points of $S$ on the support curves meet $R_0$. Elsewhere $T_I(C')$ has local contribution at most $u_Z$ on $Z\subset D$, by restricting $G$ to the normalization and using the proper triple intersection. At a support point on $C'$ lying on a curve outside $D$, the triple intersection puts that point in $R_0$, since the cut avoids intersections of support curves.
+
+At any of the exceptional points the surface ideal contains a bounded power of the maximal ideal. Indeed the general cut meets each fixed support curve transversely, off the finite set where its structure sheaf with the ideal multiplicity fails to be Cohen--Macaulay or the reduced support fails to be smooth. The transverse length there is $L_Z$. The multiplicity of $C'$ at any support point is $O(\sqrt n)$ by the genus estimate, including the first point above each ideal support. Thus
+\[
+     T_I(C')\le n\sum_{Z\subset D}u_Z PZ+O(\sqrt n)
+             \le n\big(B+\sqrt{2B(x^2+10x)}\big)+O(\sqrt n)
+\]
+by \eqref{fc:eq:delta}. All constants are allowed to depend on the chosen model, $M$ and the ideal. Division by $nx$ bounds this ratio by $1/2$ for sufficiently large $n$. The zero-dimensional case is immediate since $S$ avoids a finite set.
+
+On the actual blowup the universal property identifies the ratio with the ratio of degrees of $F$ and $p^*P$ on nonvertical curves. On vertical curves $-F$ is relatively ample. Hence $\tfrac12p^*P-F$ is nef. A sufficiently large coefficient of $p^*P$ yields an ample class, so convexity proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{fc:T3}\label{fc:pr:surj}
+Choose $6<a<7$ with $aP$ rational. For $G_m=\Sym^m\OOm_Y\otimes\OO_Y(maP)$, and any ideals $\cI^m\subset\mathcal J_m$ as above, one has for all sufficiently divisible large $m$
+\[
+  H^1(Y,G_m)\twoheadrightarrow H^1(Y,G_m\otimes(\OO_Y/\mathcal J_m)),
+   \qquad
+  \limsup_m 120 m^{-5} h^1(Y,G_m)\le3500+|e|.
+\]
+\end{proposition}
+\begin{proof}
+On the projective bundle over $S_I$ the class $\xi+aP-F$ is ample. Indeed pull back $\xi+5P$ and $p^*P-F$ from the factors of the fiber product over $S$. Their sum is ample by the product embedding, and $(a-6)P$ is nef. On $S$ we obtain
+\[
+                    H^1(S,G_m|_S\otimes I^m(jS))=0
+                                \qquad(j\ge0).
+\]
+Use Serre vanishing on the projective bundle, followed by its projection and relative Serre vanishing on the blowup. The direct image of $\OO(-mF)$ there is the ordinary power $I^m$ for large $m$, by the Proj theorem for the ordinary Rees algebra. Uniformity in $j\ge0$ in Serre vanishing follows by cutting by the fixed globally generated bundle $\OO(S)$ and induction on dimension, using a section avoiding the associated points.
+
+Choose $S$ to avoid the associated points of all $\OO_Y/\cI^m$ simultaneously. Then $\cI^m\otimes\OO_S=I^m$, and the displayed vanishing injects $H^2(Y,G_m\otimes\cI^m)$ into the corresponding groups after arbitrarily high twists by $S$. They eventually vanish. The quotient $\mathcal J_m/\cI^m$ has support of dimension at most one, so this works also for $\mathcal J_m$, including the unit ideal, and gives the surjection. Now $h^1(G_m)\le h^0(G_m)-\chi(G_m)$. The leading coefficient for $120m^{-5}\chi(G_m)$ is $10a^3-5ac(P)-e$ by projective bundle Riemann--Roch. Apply the volume and Chern bounds of Section~\ref{fc:S1}.
+\end{proof}
+
+\section{A finite directed list of walls}\label{fc:sec:germ}\label{fc:S4}
+Consider a finite segment crossing facets transversely, with ample endpoints on their respective models, missing higher faces. Let $Y_0,\ldots,Y_N$ be the successive models. By directed we mean that in the fixed marking the departing normal of each crossed wall is positive at every earlier crossing and on the initial ray. This holds for the generic projective segments at issue, since each wall lies in a linear hyperplane. We allow a segment of arbitrary finite length for the following assertion.
+
+\begin{proposition}\label{fc:T4}\label{fc:pr:lines}
+There is a holomorphic deformation, over a pointed disk, of an open neighborhood of a compact union of curves on $Y_0$ having the following property. On the punctured disk all the generic ordinary lines for \eqref{fc:eq:wil} at all the walls occur as pairwise disjoint embedded copies of $\PP^1$ with normal bundle $\OO(-1)^{\oplus2}$. Their degrees against extensions of initial line bundles are the marked values $\beta$. After finite disk base change any selection of the lines, and their ordinary ideal-power thickenings for each fixed power, admit proper flat closures over the disk.
+\end{proposition}
+
+We detail the analytic argument from \cite[pp.~4--8, 14--31]{FlopDerivative}. All the constructions of representatives concern germs at the compact central sets. In each model take the complement of the largest open set which passes by consecutive isomorphisms to both ends of the diagram. These compact complements $Z_i$ have dimension at most one. They can be obtained by successive proper images and full inverse images of the exceptional sets. On either side of a step they are full inverse images of the same compact set.
+
+\subsection{Two charts and a resolved contraction}
+
+For a compact reduced union $Z$ of curves and points in a complex manifold, pick finitely many points meeting each component, including the isolated points. The punctured union is Stein by the Stein criterion for reduced curves \cite{Nar}, and closed in the manifold with those points removed. It has a Stein neighborhood $V_0$ there by \cite{Siu}. Let $V_1$ be a disjoint union of small coordinate balls about the chosen points. The intersection is Stein by the diagonal embedding into $V_0\times V_1$. The neighborhoods can be made arbitrarily small. Thus coherent cohomology on the germ along $Z$ vanishes in degrees at least two. This also holds for $Z$ inside the total space of a deformation.
+
+A holomorphic vector field on the overlap realizes a Kodaira--Spencer cocycle by gluing via its small complex-time flow. To make the gluing Hausdorff take smaller opens $W_j\Subset V_j$ still covering $Z$, and take $D\Subset V_0\cap V_1$ containing $\overline W_0\cap\overline W_1$. Glue at points of $W_0\cap D$ whose images are in $W_1$. The graph is relatively closed after shrinking the parameter disk, since no point on $\overline W_0\cap\partial D$ can move into $\overline W_1$. Use the flow at time one of a small linear combination for several parameters. In an existing family make this construction on its total space with vertical fields. The old family is retained at zero new parameters.
+
+For a connected small exceptional fiber $E$ on a given model with contraction $g:U\to T$ over a Stein germ $(T,o)$, the tangent cohomology $H^1(\langle E\rangle,T_U)$ on the neighborhood germ is the stalk of $R^1g_*T_U$, of finite length by properness and coherence. It is detected on a finite thickening $E'$ defined by $\mathfrak m_o^q\OO_U$ for large $q$. Indeed generators of this power give a surjection from a sum of copies of $T_U$ to $\mathfrak m_o^q T_U$. The kernel has zero second cohomology on the germ. Thus the image of $H^1(\mathfrak m_o^q T_U)$ in tangent cohomology vanishes since the latter is killed by $\mathfrak m_o^q$. This proves the detection. On the Stein overlap for $Z_i$, represent these restricted classes on $E'$ by cocycles and lift the sections to the overlap by Cartan's theorem B. For an existing family use the closed central overlap first, then extend vertically. Consequently one can realize a surjective Kodaira--Spencer map for this one resolved germ by adding parameters to a neighborhood of all of $Z_i$.
+
+\subsection{Extending the chain, including a prescribed parameter slice}
+
+We spell out why the perturbation can be made on any one model. Each contracted point is an isolated Gorenstein terminal threefold singularity, hence a compound Du Val hypersurface \cite{Kollar,KM}. Indeed $K$ descends trivially by normality, and the smooth small resolution is crepant. On a sufficiently small strictly pseudoconvex representative of the resolved germ, a deformation $\pi$ over a polydisk can be taken $1$-convex by \cite{Rie}, so has coherent higher direct images of coherent sheaves in positive degrees \cite{SiuDir,Lau}. For a line bundle with zero higher direct images under the central contraction, all higher cohomology vanishes on sufficiently small total representatives. To see this, the central case follows by Leray, using the Stein reduction, and for the other parameters apply induction along coordinate slices. Multiplication by the added parameter is surjective on the positive direct-image stalks at the origin by the restriction exact sequence. Coherence and Nakayama give vanishing, then use Leray over the polydisk. This also gives extension of sections from a coordinate slice. The assertion applies to the structure sheaf by rationality of the singularity.
+
+Lift four central hypersurface coordinates. Together with $\pi$ these define a proper map of germs, by taking a relatively compact neighborhood of the exceptional fiber whose boundary misses the inverse image of the central point and restricting over a smaller target neighborhood. Its reduced image is a hypersurface by Remmert's theorem and the embedding on the smooth central complement. The central equation occurs with multiplicity one, by smoothness over the base at a neighboring central regular point with unique preimage. Weierstrass preparation and completion of the square give a relative presentation
+\[
+                  x^2+\phi(y,z,w,b)=0
+\]
+where $b$ denotes the parameters. The singular locus of the fibers is finite over the base as a germ. The same holds for the locus of positive-dimensional fibers of the map from the resolution. Indeed both projections are proper and quasi-finite after shrinking, by isolation on the central fiber. The hypersurface and its nearby fibers are normal by the codimension estimate. The map and its fiber restrictions are bimeromorphic, with fibers of dimension at most one by upper semicontinuity. They are isomorphisms off the positive-dimensional fibers by normality. Here one can work over smaller representatives of the irreducible hypersurface germs, with all components meeting the region of the original embedding. The exceptional images are precisely the singular points, since a nontrivial birational morphism to a smooth germ from a smooth manifold would have a divisorial Jacobian locus.
+
+A high central embedding bundle extends holomorphically. First extend its topological class by a differentiable product near the compact fiber, then use the exponential sequence and the preceding vanishing for the structure sheaf. Choose the high bundle to have vanishing higher direct images. Lift its embedding sections by the same argument. Together with the contraction they give a relative embedding near the fiber, by differential injectivity on it, separation of its points and properness. Hence the map is projective as a germ. Reflection $x\mapsto-x$ composed with this map gives the opposite small resolution \cite[Proposition~2.2 and Example~2.3]{Kollar}. In fact a Weil divisor plus its reflection is Cartier by the norm to the smooth double-cover base. Thus the strict transform of a relatively ample divisor is relatively anti-ample. The opposite resolution is intrinsic since the direct images of multiples of the transformed negative divisor are determined by the common codimension-one open set, and their relative Proj recovers the resolution.
+
+At each step glue in these germs through annuli in the common target where both maps are isomorphisms. Use two nested neighborhoods with all exceptional images in the smaller one. The maps are defined through the separating boundaries, giving Hausdorff gluings. The construction works across a prescribed smooth parameter slice. Take the old target coordinates on that slice and extend their pullbacks as above. The restriction recovers its reduced hypersurface, and uniqueness of the monic Weierstrass polynomial retains the prepared equation on the slice. Thus reflection recovers the old opposite model there, also in the reverse direction. Starting on any one model and proceeding to both ends extends the diagram while retaining the old family. For tracking compact curves take proper images and full inverse images at each arrow, restricting to saturated representatives. These sets are proper over the base and their central supports lie in the indicated $Z_i$, so finitely many shrinkings suffice.
+
+\subsection{Obtaining the ordinary curves}
+
+By \cite[Theorems~2 and 5]{Lau}, at the germ of a single connected resolved exceptional fiber there is a versal base smooth of dimension $h^1$ of the tangent sheaf, with bijective Kodaira--Spencer map. Here one uses the arbitrary-dimensional case for sufficiently small neighborhoods of a one-dimensional exceptional set. For the relative contraction just constructed the parameters with a non-nodal singular point form a closed analytic subgerm. Impose the vanishing of the fiber Hessian determinant on the finite relative singular locus and project. The bad subgerm is proper by Wilson's local holomorphic deformation \cite[Proposition~1.1]{arXiv-alg-geom-9707007}, \cite[proof of Proposition~2.1]{arXiv-alg-geom-9707008}. The contractions agree under versality as germs by uniqueness of Stein reduction. In fact the exceptional sets stay inside every smaller representative near the central fiber, and the contracted sets are precisely its compact curves.
+
+On the complement the numerical labels are locally constant as a multiset. Over a fixed small closed Milnor ball the smooth resolved family is differentiably locally trivial by transversality to the boundary and Ehresmann's theorem. At each node the exceptional line has normal bundle $\OO(-1)^{\oplus2}$. Its unique local continuation exists by Kodaira's theorem \cite{Kod} since both $H^0$ and $H^1$ of that bundle vanish, and remains contracted by the Stein target. No second node can appear nearby since the nondegenerate critical point of the hypersurface equation continues uniquely by the implicit function theorem. Properness excludes any other new singular point. The complement of the proper analytic subgerm in the small base ball is connected. The multiset in the marked local homology is therefore the one on Wilson's deformation. This gives precisely the list used in \eqref{fc:eq:wil}.
+
+Starting with a constant disk, at one exceptional fiber add parameters realizing a surjective Kodaira--Spencer map as above, extending the diagram while retaining the old slice. The map to the versal base is submersive at the origin, hence its bad locus is proper. Earlier proper bad loci remain proper by restriction. A general line through the origin misses all these loci off the origin after shrinking. Iterate over the finitely many exceptional fibers. This gives a disk with each step ordinary away from zero.
+
+For the markings, a degree-two integral class on a central model extends uniquely as a topological class on a smaller total germ by a differentiable product near $Z_i$. Removing a closed analytic set of complex codimension at least two in a smooth space preserves $H^2$ with integer coefficients, by relative duality with closed-support homology. Apply this on the smooth total spaces and on their fibers to the relative exceptional sets. Transport therefore agrees with the marked divisor transport on the central fiber. A numerical class with zero pairing there has torsion first Chern class and cannot change a degree. An initial line bundle can also be extended holomorphically near the entire compact union. Here $H^2(\OO)$ vanishes by the two-chart cover, and the restriction $H^1(\OO_{\rm total})\to H^1(\OO_{\rm central})$ is surjective as a map of germ cohomologies by the parameter sequence. Apply the exponential sequence, adjusting by a topologically trivial bundle to recover the given initial bundle.
+
+\subsection{Removing the incidences}
+
+\begin{proof}[Completion of Proposition~\ref{fc:pr:lines}]
+At steps $i<j$ compare the arriving exceptional set of step $i$ with the full transport of the departing exceptional set of step $j$ back to that model through the intervening steps. Incidence is a closed analytic condition on the base by properness, and full transport commutes set-theoretically with restriction to fibers. Process pairs in increasing order of $j-i$. If the earlier incidences are absent away from zero, this transport is an isomorphism near the curves on all noncentral fibers. There is no common component of the two collections of lines, since the class at crossing $i$ has zero degree on the former and positive degree on the latter by directedness. Remove an incidence already confined to a proper subgerm by shrinking the disk.
+
+For a persistent incidence we recall the relative perturbation of \cite[pp.~29--31]{FlopDerivative}. Label the lines after a ramified disk base change, using finite monodromy of the ordinary sets. Their individual closures are proper analytic. Indeed the full transports are proper analytic, and one takes the components meeting the punctured disk, with reduced structure. These are flat by absence of parameter torsion. For each pair of lines the intersection of their closures has only finitely many possible limits of noncentral intersection points. Discard vertical components of the intersection. The remaining components have dimension one, being finite on the punctured fibers and proper, so meet the central fiber in a finite set.
+
+Write $t$ for the disk variable. In the two-chart construction on this total space, include the limiting intersection points among the punctures and keep $V_0$ away from the retained intersection locus. The punctured central union is still a closed Stein subspace in the resulting open manifold. In each coordinate ball of $V_1$ use product coordinates $(z,t)$ and prescribe a constant vertical vector $v_\alpha$ for each labeled line, independently in each ball. For a fixed sequence $t_j\ne0$ tending to zero require, at every intersection there, that the difference of the two vectors lie outside the tangent cone at zero of the image germ
+\[
+                   (s,s')\longmapsto a(s)-b(s')
+\]
+for parametrizations of the two curve germs in the $z$ coordinates. This map has isolated zero, so is finite onto its analytic image germ of dimension at most two. Its tangent cone is proper. The countably many conditions can be achieved simultaneously by Baire's theorem.
+
+On the overlap there are no noncentral intersections. The cokernel of restriction of the vertical tangent bundle to the direct sum of its restrictions on the closures is therefore supported over $t=0$. On a relatively compact Stein suboverlap a single power $t^m$ kills this cokernel by coherence. Here one may first shrink each Stein open to a relatively compact Stein sublevel, keeping the central compact union covered. The tuple of $t^m v_\alpha$ thus lifts to one vertical field on the overlap by Cartan's theorem B. Use its flow for a new parameter $s$, extending the perturbation to the chain as above.
+
+At fixed nonzero $t_j$ the normal velocities of the continuations are zero in chart zero and the projections of $t_j^m v_\alpha$ in chart one. They solve the transition equation, and any difference is a global section of the normal bundle, hence zero. By reparametrizing locally we may take these as the actual velocities at the collision. A collision tending to that point as $s\to0$, $s\ne0$, would give a difference $a(u)-b(u')$ which, divided by $s$, tends up to sign to the nonzero prescribed velocity difference. This contradicts the tangent cone condition, also for tangent branches. Properness now gives separation for sufficiently small nonzero $s$ at this $t_j$. The earlier nonincidences and nodal conditions persist in a neighborhood of each $(t_j,0)$, and the curves being compared are precisely the unique nearby continuations. The new incidence condition on the bidisk is consequently a proper analytic germ. Take a general line through the origin again and continue the finite induction.
+
+At the end, every departing line transports to the initial model through isomorphisms near it on the punctured fibers, and the resulting lines are pairwise disjoint. After labeling, take their reduced flat closures there. The flat closure of any fixed ordinary thickening of their union can be obtained by saturating the corresponding power of its closure ideal by the parameter. Coherence follows locally by Noetherianity, with compact support over the disk. The quotient is flat over the disk by absence of parameter torsion. This proves the proposition.
+\end{proof}
+
+\section{Counting small labels and bounding the tangent cubic}\label{fc:S5}
+
+\begin{lemma}\label{fc:T5}\label{fc:le:count}
+There is a number $N_0$ depending only on $e$ with the following property. On any sequence of finite directed segments starting at ample $P_i$ with $b(P_i)\to\infty$, if the sum of the initial degrees of a selected collection of labels tends to zero, the number selected is eventually at most $N_0$.
+\end{lemma}
+\begin{proof}
+It suffices to consider a fixed number $N$ with $2N>3500+|e|$, since all the initial degrees are positive. We may assume the $P_i$ have rational direction. In fact the finite transverse itineraries persist for small perturbations of the endpoints on each segment, so one can keep the asserted limits by continuity of the finitely many degrees and the initial minimum.
+
+On one initial model use Proposition~\ref{fc:pr:lines}. Denote the special fiber ideals of the flat closures of the selected union and its ordinary $m$th thickening by $\cI,\mathcal J_m$. They define algebraic ideals on the projective model by compactness of the central support and GAGA after extending by the unit ideal. Saturation gives $\cI^m\subset\mathcal J_m$ on restriction. The number $B$ in Lemma~\ref{fc:le:ideal} is exactly the sum of the selected $\beta(P_i)$ by flatness. For example compare the linear terms of the Euler characteristics after twisting by powers of an extended integral multiple of $P_i$. Thus the lemma applies on all sufficiently late models.
+
+Take $6<a<7$ admissible on each model. Proposition~\ref{fc:pr:surj} and semicontinuity on the proper flat thickenings bound $h^1(Y,G_m)$ from below by the sum of the first cohomologies on the $N$ separate ordinary thickenings. Here one extends the cotangent bundle by the relative cotangent bundle and the integral twisting line bundle as above. For a line of twist degree $d=a\beta(P_i)$ before multiplication by $m$, take the quotient retaining terms of normal order $k$ and number $j$ of conormal factors with $k+j<m$. In sheaf terms divide by the sum of
+\[
+       I_{\rm line}^{\,m-j}\,U^j\,\Sym^{m-j}\OOm,\qquad
+          0\le j\le m,\qquad U=\ker(\OOm\to\OOm_{\rm line}),
+\]
+with the twist understood. The first cohomology maps onto that of the quotient by the dimension of the support. Its graded pieces, by normal order and then conormal factors, have ranks $(k+1)(j+1)$ and slopes $k+3j-2m+md$, since the conormal is $\OO(1)^{\oplus2}$. This can be computed in two normal parameters and one tangent parameter. In the normalization $120m^{-5}$ the negative Euler characteristic tends to
+\[
+   120\int_{\substack{x,y\ge0\\x+y\le1}}
+               xy(2-d-x-3y)\,\dd x\,\dd y=2-5d .
+\]
+No termwise sign is needed. Taking first $m$ large and divisible on each fixed model gives $2N-5aB\le3500+|e|$. Taking the outer limit is a contradiction.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{fc:th:main}]
+Suppose the strict gap fails. For any fixed $T>1$, reverse the tangent if needed and use Section~\ref{fc:S2} to obtain generic normalized lines through ample points on rational rays with $l_i(0)\to2$. They exist up to $T+1$ with $b\to\infty$ uniformly there.
+
+By the lower comparison equation \eqref{fc:eq:ode}, the upward jumps and the uniform bound $|l_i|\le 2+o(1)$, one has $l_i\to2$ uniformly up to time $T+1$ including one-sided values. Integration of \eqref{fc:eq:ode} gives $\sum a_\beta^3\to0$ there. In particular the maximum $a_\beta$ tends to zero. For a label crossed at time $t_\beta\le T$,
+\[
+                 0<\beta(v_i(0))\le C_T a_\beta .
+\]
+Indeed the two columns $v_i,v_i'$ in their fixed vector plane evolve by the first-order system for $v_i''$ in \eqref{fc:eq:ode}, with continuous matching. Its coefficients are bounded, so the transition matrix and its inverse have bounded norms in coefficient coordinates on this time interval. Express $v_i(0)$ in the basis at $t_\beta$ and use $\beta(v_i(t_\beta))=0$.
+
+If the counts up to $T$ were unbounded, select a fixed number of labels exceeding the bound of Lemma~\ref{fc:le:count}, taking the endpoint slightly beyond $T$ in an open chamber. Their total initial degree tends to zero, a contradiction. Thus $\sum_{[0,T]}a_\beta\to0$. This use of the count requires only the selected labels on the candidate extremal arcs.
+
+To finish, take a nonnegative $\psi\in C^\infty_c(0,1)$ of integral one and put $\phi(t)=\psi(t/T)$. Test the equation for $z_i$ against $\phi$. The derivative jumps cost $o(1)$, and $\int_0^T|\dd l_i|=o(1)$ by the equation for $l_i$ and the cubic jump sum. Integrating by parts twice gives
+\[
+     2c_0T\le2\int_0^T z_i\phi
+         =\int_0^T z_i(\phi''+l_i\phi'/2)+o(1)
+         \le 100\big(T^{-1}\|\psi''\|_1+\|\psi'\|_1\big)+o(1).
+\]
+Choose $T$ large and then let $i\to\infty$. This contradiction proves strictness, including on walls by ample approximation and definiteness.
+
+\end{proof}

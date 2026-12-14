@@ -1,0 +1,208 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\dvol}{\dd\mathrm{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\MF}{\mathcal M}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ph}{\Phi}
+\newcommand{\gi}{\gamma_i}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\oscB}{\operatorname{osc}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\volm}{\mathrm{vol}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\scal}[2]{(#1)^{-1}#2}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\dnu}{\dd\nu}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dm}{\dd\mathfrak m}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Test}{\mathrm{Test}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\grad}{\nabla}
+\newcommand{\Lipb}{\mathrm{Lip}}
+\newcommand{\oscmean}{\operatorname{osc}_2}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ent}{\mathcal N}
+\newcommand{\mm}{\mathcal W}
+\newcommand{\GI}{\mathcal I}
+\newcommand{\LipX}{\mathrm{Lip}(X)}
+\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HHor}{\mathcal H}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\AAng}{\mathcal A}
+\newcommand{\Bun}{\mathcal B}
+\newcommand{\HA}{\mathsf H}
+\newcommand{\ori}{\mathfrak o}
+
+\section{The two angular directions}\label{gap4:S1}
+Let $(M_i,g_i)$ be closed connected Ricci-flat K\"ahler threefolds with a parallel complex volume form $\Omega_i$ normalized in unitary coframes. Write $\omega_i$ for the K\"ahler form. Write $L_i$ for diameter, $V_i$ for Riemannian volume, and $\lambda_{j,i}$ for the usual $L^2(g_i)$ harmonic minimum in degree $j$ on integral classes modulo torsion, allowing infinity. Let $\ell_{i,1}=L_i\ge\cdots\ge\ell_{i,6}$ be the lengths of Theorems~\ref{lengths:T1}--\ref{lengths:T2}. Pass to subsequences to compare each successive pair by a bounded ratio or separate them by a ratio tending to infinity. We write $\asymp$ and $\gg$ for these relations.
+
+First use diameter-one units and the volume probabilities $\m_i$, with limit $(X,\m)$ of essential dimension three. Put
+\[
+           \Lambda_{j,i}=L_i^j\lambda_{j,i}/\sqrt{V_i},\qquad
+                a_i=\ell_{i,4}/L_i .
+\]
+Then $a_i\to0$ and the first three lengths in these units stay bounded below. All formulas in this chapter on the manifolds use diameter-one units, including the normalization of the parallel forms.
+
+\begin{theorem}\label{gap4:T1}\label{gap4:th:angle}
+Suppose $b_3(M_i)$ stays bounded, $a_i\Lambda_{3,i}\to\infty$ and
+\begin{equation}\label{gap4:eq:two}
+             \ell_{i,4}\asymp\ell_{i,5}\gg\ell_{i,6}.
+\end{equation}
+Use the geometric conclusions of Chapter~\ref{ch:ang} on frames, paths and angular periods. At almost every point of $X$ the two angular directions in units $a_i$ are perpendicular to the complex span of the horizontal three-space.
+\end{theorem}
+
+To state the inputs precisely, the measured ambient space has real dimension six, with horizontal three-space $\HHor$ and normal three-space $\VV$. The degree-three test gives $\Omega|_{\HHor}=0$. Write
+\[
+ \HHor=\LL\oplus\R\xi,\quad \nu=-J\xi,\quad
+ \VV=\R\nu\oplus\WW,\qquad \WW=(\HHor+J\HHor)^\perp ,
+\]
+where $\LL,\WW$ are complex lines. Orient $\HHor$ by $e,Je,\xi$ with $e$ a unit vector of $\LL$. Reversal changes the signs of $\xi,\nu$.
+
+At a typical point $x$, in units $a_i$ and with the measure multiplied by $a_i^{-3}$, the local model of Section~\ref{ang:S2} is
+\[
+             \R^3\times T_x,\qquad w_0(x)\,\dd z\,\dd\mu_{T_x}.
+\]
+Here $\mu_{T_x}$ is Haar probability, $T_x=\AAng_x/\mathcal P_x$ is a flat two-torus, $\AAng_x\subset\VV_x$, and $\mathcal P_x$ is its period lattice. Its covolume is denoted by $A_x$. As in that reference these are measured limits after subsequences, with the three real directions represented by the lifted horizontal gradients. Set
+\[
+                    \Bun_x=\ori(\HHor_x)\otimes_\Z\mathcal P_x^\vee ,
+\]
+where $\ori$ denotes the integral orientation system. In an orientation the elements are angular covectors $\lambda$, identified with angular vectors by the metric.
+
+We use Lemmas~\ref{ang:T4}, \ref{ang:T6}, \ref{ang:T7} and Proposition~\ref{ang:T5} in their lattice form. Along almost every minimizing segment between independently sampled points there is continuous transport of bases of $\Bun$, including the horizontal orientation. There are measurable real-linear maps $F_x:\Bun_x\otimes\R\to\C$. For transported $b=o\otimes\lambda$, their evaluations are absolutely continuous on these segments, with the given endpoint values and derivative
+\begin{equation}\label{gap4:eq:F}
+       \eta_b(Y)=w_0\ip{\Omega}{(\iota_Y\vol_{\HHor,o})\wedge\lambda}
+\end{equation}
+at velocity $Y$. This holds simultaneously for a basis, so one may take real combinations with coefficients fixed along each segment. The proofs of those statements in Chapter~\ref{ch:ang} precede the final rank-one argument and work with the full lattice. The additional point needed to use them here is the following two-torus integrability estimate.
+
+\section{The ratio of the two mass factors}\label{gap4:S2}
+\begin{lemma}\label{gap4:T2}\label{gap4:le:ratio}
+In the preceding setting $w_0$ is bounded above and $w_0/A_x$ belongs to $L^{2p}(\m)$ for $1<p<\sqrt{3/2}$.
+\end{lemma}
+\begin{proof}
+We give the changes to Section~\ref{ang:S3}. Let $W_3=\log w_0$, $W_5=\log(w_0/A_x)$ and let $\HA(v)$ be the weak ambient Hessian of a test potential $v$ in Section~\ref{ang:S2}. Its Hilbert--Schmidt norm satisfies $\|\HA(v)\|_2\le\|\Delta v\|_2$, by integrated Bochner. Put
+\[
+          h(v)=\tr_{\VV}\HA(v),\qquad e(v)=\tr_{\AAng}\HA(v).
+\]
+For every bounded smooth $\Phi$ with bounded first derivatives one has
+\begin{equation}\label{gap4:eq:chain}
+ \int\Phi(W_3,W_5)\Delta v\,\dm
+   =-\int\left(\partial_1\Phi\,h(v)+
+                          \partial_2\Phi\,(h(v)-e(v))\right)\dm .
+\end{equation}
+The same identities hold for the two linear functions. Indeed, the limiting negative logarithm of $a_i^3 p_{s a_i^2}(x,x)$ at fixed $s>0$ in that argument now equals
+\[
+  Z_s=W_3+\tfrac32\log(4\pi s)
+         -\log\sum_{\lambda\in\mathcal P_x^\vee}
+                              e^{-4\pi^2s|\lambda|^2}.
+\]
+Subtract $\tfrac32\log(4\pi s)$ as $s\to\infty$ and $\tfrac52\log(4\pi s)$ as $s\downarrow0$. This gives $W_3,W_5$ respectively, since the short-time sum is asymptotic to $A_x/(4\pi s)$. The uniform centered $L^2$ estimates from the commutator, and convergence in measure to finite values, give the same weak $L^2$ passages as there.
+
+For the tensor on the right of the commutator computation, the angular part after the Euclidean projection is
+\[
+      2s\,\frac{\sum_{\lambda\in\mathcal P_x^\vee}
+          (2\pi)^2\lambda\otimes\lambda\, e^{-4\pi^2s|\lambda|^2}}
+                {\sum_{\lambda\in\mathcal P_x^\vee}e^{-4\pi^2s|\lambda|^2}}.
+\]
+This follows by differentiating the flat heat series. It tends to zero at infinity and to $\Pi_{\AAng}$ at zero by Gaussian Riemann sums. It is between zero and $\Pi_{\AAng}$ by the Fourier formula and the dual Gaussian sum, respectively. At fixed $s$ the local mean convergence of the integrated kernel in Lemma~\ref{ang:T2} uses smooth periodic lifts and integration by parts against bounded Laplacians. On a flat two-torus one uses sine and cosine for a pair of basis characters, or finite Fourier sums, in exactly this step. On each compact family of lattices these approximations have uniform bounds at fixed $s$ and time ratios away from the endpoints. The same Gaussian estimates handle small time ratios independently of the family. The argument on increasing comparison sets therefore gives \eqref{gap4:eq:chain}, first for test potentials and then for $v\in D(\Delta)$ by graph approximation. The linear identity for $W_3$ shows it differs by a constant from the logarithm of the rectifiable density by Chapter~\ref{ch:density}. That density is bounded above, so $w_0$ is bounded above.
+
+For $F=\exp(pW_5-(p/3)W_3)$ take $F_N=NF/(N+F)$. The coefficient tensor for the exponent in \eqref{gap4:eq:chain} is
+\[
+                 p\left(\tfrac23\Pi_{\VV}-\Pi_{\AAng}\right),
+\]
+of Hilbert--Schmidt norm $p\sqrt{2/3}<1$. The derivative of $F_N$ as a function of the exponent is at most $F_N$. Solve $\Delta v=F_N-\int F_N\,\dm$ and use \eqref{gap4:eq:chain}. We obtain
+\[
+                \left\|F_N-\int F_N\,\dm\right\|_2
+                     \le p\sqrt{2/3}\,\|F_N\|_2 .
+\]
+Thus $\int F_N\,\dm\ge c_p\|F_N\|_2$ for some $c_p>0$. Choose $T$ with $\m(F>T)^{1/2}<c_p/2$. The integral is at most $T+(c_p/2)\|F_N\|_2$, proving $F\in L^2$ by monotone convergence. Finally $(w_0/A_x)^p=F w_0^{p/3}$.
+\end{proof}
+
+\section{A real character with a sign}\label{gap4:S3}
+Define a real linear functional on $\Bun_x\otimes\R$ by
+\[
+     j_x(b)= w_0(x)\ip{\omega^2/2}{\vol_{\HHor,o}\wedge\lambda},
+                              \qquad b=o\otimes\lambda .
+\]
+Up to a common choice of sign this is $w_0\ip{\nu}{\lambda}$ with the orientation specified in Section~\ref{gap4:S1}.
+
+\begin{lemma}\label{gap4:T3}\label{gap4:le:j}
+The functional $j$ is preserved under basis transport on almost every segment in Section~\ref{gap4:S1}.
+\end{lemma}
+\begin{proof}
+The moving representative of Section~\ref{ang:S5} for an integral $b$ is a closed four-form on each product of a motion interval with $M_i$, compactly supported in the moving coordinate region. At the ends it is the real three-dimensional volume bump of integral one times the differential of the angular character of period one. Thus the end classes agree in real cohomology, using the transported orientation, by the homotopy formula. This is a statement for a single edge and needs no assumption of an integral assignment around a loop. At joins, changes of real orientation are included in $b$ and the compatible lifts differ by the small interpolations and phase motions there.
+
+In diameter-one units pair these representatives with the K\"ahler form, multiply by $a_i$ and divide by the total Riemannian volume in those units. At each endpoint the limit is $j_x(b)$. Indeed the four bounded scaled differentials contribute $a_i^{-4}$ and the probability on the chart is $a_i^3$ times the limiting measure in Section~\ref{gap4:S1}. The volume bump integrates to one and so does Haar probability. Strong convergence of the parallel contractions on the lifted gradients gives the displayed evaluation, since $*\omega=\omega^2/2$. Equality at the two ends proves the assertion on a basis. The statement holds along each such segment in the almost everywhere sense by applying the same argument to subsegments using bounded compression, as in Lemma~\ref{ang:T7}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gap4:th:angle}]
+For any integral basis $b_1,b_2$ of $\Bun_x$ form
+\[
+             b_x^*=j_x(b_1)b_2-j_x(b_2)b_1 .
+\]
+This real vector changes only by the sign of a basis determinant, and it is transported up to sign along the chosen edges by Lemma~\ref{gap4:le:j}. Its angular covector $\lambda_x^*$ satisfies
+\[
+        \lambda_x^*\perp\nu,\qquad
+        |\lambda_x^*|=\frac{w_0}{A_x}|\Pi_{\AAng}\nu| .
+\]
+Indeed the area of the parallelogram of the dual basis is $1/A_x$. In particular $\lambda_x^*$ is in $\WW$.
+
+The complex number $z=F_x(b_x^*)$ is well defined up to sign, and has absolutely continuous representatives along the segments with derivative given by \eqref{gap4:eq:F}. For a unit $e\in\LL$ that derivative one-form has
+\[
+      \eta(Je)=\mathrm i\,\eta(e),\qquad
+      \eta(\xi)=0,\qquad |\eta(e)|=w_0|\lambda_x^*| .
+\]
+These follow by evaluating $\Omega$ on $Je,\xi,\lambda_x^*$ and using complex linearity. By Lemma~\ref{gap4:le:ratio} the norm is in $L^2$. Use the even Lipschitz map $\Psi(z)=z^2/|z|$ for $z\ne0$ with $\Psi(0)=0$. Thus $U_1+\mathrm i U_2=\Psi(z)$ has both components in $W^{1,2}$ by Lemma~\ref{ang:T8}, and their derivative is $D\Psi_z\circ\eta$ off the zero set. On the zero set both the derivative and $\eta$ vanish almost everywhere. For the latter assertion use locality on each absolutely continuous edge and the last part of that lemma applied to the zero function, with the components of $\eta$ restricted to the zero set in a measurable sign.
+
+The real Jacobian of $\Psi$ is two off zero. It follows that
+\[
+       \omega_{\HHor}(\nabla U_1,\nabla U_2)=2w_0^2|\lambda_x^*|^2 .
+\]
+The integral of the left side is zero, first for heat tests by passing the corresponding Stokes identity from the closed K\"ahler manifolds, then by Sobolev approximation as in Section~\ref{ang:S7}. This proves $\Pi_{\AAng}\nu=0$ almost everywhere, hence $\AAng=\WW$.
+\end{proof}

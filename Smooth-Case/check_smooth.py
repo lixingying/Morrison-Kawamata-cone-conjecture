@@ -498,6 +498,475 @@ sid, coeff = symbols("sid coeff")
 check("excess of normal over skew squared norm",
       2*sid*coeff**2-2*sid**2*coeff**2, 2*sid*(1-sid)*coeff**2)
 
+# Chapter 2, ordinary jets. Check the exact jet ranks and determinant
+# exponents by two enumerations, allowing dimensions beyond the application.
+for n in range(1,11):
+    d = 2*n+1
+    for nk in range(1,21):
+        m = (n+1)*nk
+        Rjet = comb(m+d,d)
+        jet_ranks = [comb(j+d-1,d-1) for j in range(m+1)]
+        Cjet = sum(j*h for j,h in enumerate(jet_ranks))//d
+        if sum(jet_ranks)!=Rjet or Cjet!=comb(m+d,d+1) or 2*Cjet!=Rjet*nk:
+            raise ArithmeticError(("jet determinant",n,nk))
+        count = sum((m+nk-i)*comb(i+n-1,n-1) for i in range(m+nk))
+        if count != comb(m+nk+n,n+1):
+            raise ArithmeticError(("thickening count",n,nk))
+checks.append("jet ranks and canonical shift for 200 size and dimension pairs")
+checks.append("conormal ranks on 200 diagonal thickenings")
+check("relative cotangent convolution for i=0 through 100",
+    sum((sum(comb(i-h+2,2)*(h+1) for h in range(i+1))-comb(i+4,4))**2
+        for i in range(101)))
+qv, cv, rv, b1v = symbols("qv cv rv b1v")
+b2v = rv*qv-2*cv-b1v
+check("sum of two coefficient weights after the canonical correction",
+      (b1v+cv)+(b2v+cv),rv*qv)
+check("thickened-section bound for W of dimension 5",
+      F(7**6, factorial(6))*F(factorial(11), 6**11)*F(2,3),
+      F(7**6 * 8*9*10*11*7*2, 3*6**11))
+positive("rank fraction margin in dimension 3",
+    F(1,4)-F(5**4,factorial(4))*F(factorial(7),4**7)*F(27,6)*2*F(1,10**5)**3)
+positive("uniform margin using exp(1) below 11/4",
+    F(1,4)-F(11,4)*F(3,10)**2)
+# The fixed-flag coefficient identity uses the full leading constants.
+for n in range(2,51):
+    c1 = (F((n+2)**(n+1),factorial(n+1))*F(factorial(2*n+1),(n+1)**(2*n+1))
+          *F((2*n+8)**n,factorial(n)))
+    c2 = comb(2*n+1,n)*F(n+2,n+1)**(n+1)*F(2*n+8,n+1)**n
+    if c1!=c2 or c1*F(3,160)**n>=F(1,4):
+        raise ArithmeticError(("fixed flag coefficient",n))
+checks.append("fixed-flag coefficient and leading bound for dimensions 2 through 50")
+
+# On A^3 with coordinates x,y,z and one fibre parameter z, choose all
+# monomials of degree <=m times the same monomial. The jet determinant
+# is the corresponding monomial power. Verify it at a nonspecial point by
+# evaluating all Taylor coefficients and using a fraction-free determinant.
+def bareiss(A):
+    work=[row[:] for row in A]
+    last,sgn=1,1
+    for j in range(len(work)-1):
+        pivot=next((h for h in range(j,len(work)) if work[h][j]),None)
+        if pivot is None:
+            return 0
+        if pivot!=j:
+            work[j],work[pivot]=work[pivot],work[j]
+            sgn*=-1
+        v=work[j][j]
+        for h in range(j+1,len(work)):
+            for l in range(j+1,len(work)):
+                w,rem=divmod(v*work[h][l]-work[h][j]*work[j][l],last)
+                if rem:
+                    raise ArithmeticError("Bareiss division")
+                work[h][l]=w
+        last=v
+    return sgn*work[-1][-1]
+for m in (1,2,3,4):
+    point=(2,3,5)
+    idx=[row for row in product(range(m+1),repeat=3) if sum(row)<=m]
+    def jet_entry(r,s):
+        value=1
+        for h,d0 in enumerate(r):
+            e0=s[h]+h+1
+            if d0>e0:
+                return 0
+            value*=comb(e0,d0)*point[h]**(e0-d0)
+        return value
+    Ajet=[[jet_entry(r,s) for s in idx] for r in idx]
+    check("monomial jet determinant through order %d"%m, bareiss(Ajet),
+          (point[0]*point[1]**2*point[2]**3)**len(idx))
+
+# Chapter 1. The destination formula gives a lower bound for f'' on
+# each of two short intervals. Verify the rational endpoint bounds.
+s1,s2=F(1,10),F(1,20)
+check("one-sided cubic lower bound",1-3*s1*s1,F(97,100))
+check("one-sided slope loss",6*s1,F(3,5))
+positive("one-sided speed margin",4-(F(3,5)/(3*F(97,100)))**2-1/F(97,100))
+check("one-sided tangent coefficient bound",3/s1,30)
+positive("two-sided volume margin",1-3*s2*s2-30*s2**3-F(98,100))
+check("two-sided slope loss",6*s2+90*s2**2,F(525,1000))
+check("two-sided second derivative loss",6+180*s2,15)
+positive("two-sided speed margin",4-(F(525,1000)/(3*F(98,100)))**2-F(15,6)/F(98,100))
+positive("tangent radius after removing the radial part",s2-F(1,25)/(1-F(1,25)))
+
+# Concave function on the positive orthant, dual construction for n=3.
+# A tangent functional at u=(xyz)^(1/3)=1 has components 1/(3x_i).
+# Take z(t)=(1/3-t,1/3,1/3) with 1-3t=r^3. Then m=r, P=(r^-2,r,r).
+for i in range(1,99):
+    r=F(i,99)
+    z=[r**3/3,F(1,3),F(1,3)]
+    p=[r**(-2),r,r]
+    if p[0]*p[1]*p[2]!=1 or sum(u*v for u,v in zip(p,z))!=r:
+        raise ArithmeticError("dual ray normalization")
+    if any(z[j]!=r/(3*p[j]) for j in range(3)):
+        raise ArithmeticError("dual ray tangent")
+    if 3*(F(1,3)-(1-r**3)/3)!=r**3 or p[0]!=r**(-2):
+        raise ArithmeticError("dual ray parameter")
+checks.append("normalization and tangent of 98 orthant levels")
+# A genuine unipotent action on the cone of positive semidefinite forms
+# fixes alpha=the (2,2) entry. The top nilpotent coefficient belongs to
+# its kernel and gives an integral ray, violating the no-lattice assumption.
+a0,b0,d0,t0 = symbols("a0 b0 d0 t0")
+aT=a0+2*t0*b0+t0*t0*d0
+bT=b0+t0*d0
+check("test unipotent orbit preserves determinant",aT*d0-bT*bT,a0*d0-b0*b0)
+check("top nilpotent term of the test orbit",
+      aT.subs({"t0":2})-2*aT.subs({"t0":1})+a0,2*d0)
+
+# Chapter 23 in the shorter version. A completely general ambient Hessian.
+from itertools import permutations
+coords=range(6)
+symmetric=[[var('S%d%d'%(min(i,j),max(i,j))) for j in coords] for i in coords]
+j_sign=(1,-1,-1,1,1,-1)  # e,Je,xi,nu,B,JB with nu=-J xi
+jor=lambda i:i ^ 1
+real_kahler=[[j_sign[i]*int(jor(i)==j) for j in coords] for i in coords]
+jpull=[[j_sign[i]*j_sign[j]*symmetric[jor(i)][jor(j)] for j in coords] for i in coords]
+invar=[[(symmetric[i][j]+jpull[i][j])*F(1,2) for j in coords] for i in coords]
+anti=[[(symmetric[i][j]-jpull[i][j])*F(1,2) for j in coords] for i in coords]
+levi=[[j_sign[i]*symmetric[jor(i)][j]-j_sign[j]*symmetric[i][jor(j)] for j in coords] for i in coords]
+trace_S=sum(symmetric[i][i] for i in coords)
+check("orthogonal Kahler decomposition",hs(symmetric),hs(invar)+hs(anti))
+check("trace of d d^c",sum(dot(a,b) for a,b in zip(levi,real_kahler)),2*trace_S)
+check("norm of d d^c",hs(levi),4*hs(invar))
+def wedge6(x0,x1,x2):
+    w=0
+    for p in permutations(coords):
+        r=x2[p[4]][p[5]]
+        if r:
+            s=(-1)**sum(int(p[j]<p[i]) for i in coords for j in range(i+1,6))
+            w+=F(s*r,8)*x0[p[0]][p[1]]*x1[p[2]][p[3]]
+    return w
+# The displayed order uses xi,nu, opposite to the Kahler orientation.
+check("signed Kahler volume",wedge6(real_kahler,real_kahler,real_kahler),-6)
+check("exact four-form paired with omega",wedge6(levi,levi,real_kahler),
+      -(trace_S**2-F(1,2)*hs(levi)))
+remaining=2*sum(anti[i][j]**2 for i in coords for j in coords if (i,j) not in ((2,2),(3,3)))
+check("sharp anti-invariant entry loss",2*hs(anti)-(symmetric[2][2]-symmetric[3][3])**2,remaining)
+Lh,qh,kh,sigh,ab,ph= symbols("Lh qh kh sigh ab ph")
+Hnn=ab+(qh-kh)*sigh
+lap=Lh-2*qh*sigh+ph+Hnn+2*kh*sigh
+check("weighted plane trace",lap+Hnn-ph,Lh+2*ab)
+check("energy inequality polarisation",lap**2-(Hnn-ph)**2,2*lap*(Lh+2*ab)-(Lh+2*ab)**2)
+
+# Chapters 15 and 16. On the oriented five-space use 0 for the
+# distinguished parallel direction. beta=e1^e2 + e3^e4 in a unitary
+# basis for one of the hyperkahler structures on its orthogonal complement.
+from itertools import combinations
+beta15={(1,2):1,(3,4):1}
+def hodge_star_in_5(a):
+    out={}
+    for inds,val in a.items():
+        comp=tuple(k for k in range(5) if k not in inds)
+        sign=(-1)**sum(j>k for j in inds for k in comp)
+        out[comp]=val*sign
+    return out
+psi15=hodge_star_in_5(beta15)
+if psi15!={(0,1,2):1,(0,3,4):1} or hodge_star_in_5(psi15)!=beta15:
+    raise ArithmeticError("five-dimensional parallel star")
+checks.append("hyperkahler star and extension by the oriented line")
+def alt_value(a,i,j):
+    return a.get((i,j),0)-a.get((j,i),0)
+u15=symbols("u0 u1 u2 u3 u4")
+r15=norm2(u15)
+g15=[sum(u15[k]*alt_value(beta15,k,i) for k in range(5)) for i in range(5)]
+check("squared contraction",norm2(g15),r15-u15[0]**2)
+p15={(i,j):r15*alt_value(beta15,i,j)-u15[i]*g15[j]+u15[j]*g15[i] for i,j in combinations(range(5),2)}
+check("positive pairing of the projection",sum(p15[ij]*v for ij,v in beta15.items()),r15+u15[0]**2)
+check("norm of transverse projection",norm2(list(p15.values())),r15*(r15+u15[0]**2))
+# The spacing of the marks is in [20,21] in scaled units.
+positive("band cover margin",14-F(21,2)-F(21,10))
+positive("no triple in the band construction",2*20-2*14)
+positive("midpoint product axial margin",6-(14-F(20,2)))
+positive("inclusion in the larger products",30-6-F(21,2))
+
+# Earlier smooth-case version, Lemma 2.4. The first count is used in
+# Proposition 2.3 of this revision. The second was needed for c2.
+# The type j coefficient in the symmetric power has rank at least j+1.
+# The two normal variables of a smooth curve in a threefold have rank k+1.
+from math import comb
+for m2 in range(8,513):
+    for q2 in (1,2):
+        n2=m2//8
+        ranks2=[comb(3-q2+j-1,j)*comb(q2+m2-j-1,m2-j) for j in range(n2)]
+        if any(sz<j+1 for j,sz in enumerate(ranks2)):
+            raise ArithmeticError("rank of the negative-symbol block")
+        if sum((n2-j)*sz for j,sz in enumerate(ranks2))<comb(n2+2,3):
+            raise ArithmeticError("determinant order")
+        if sum(comb(n2-j+1,2)*sz for j,sz in enumerate(ranks2))<comb(n2+3,4):
+            raise ArithmeticError("rank of curve-jet quotient")
+checks.append("both possible ranks of the last quotient, degree 8 through 512")
+# Test the polynomial identities by differencing, including initial values.
+nj=var("nj")
+order2=lambda a:a*(a+1)*(a+2)*F(1,6)
+cost2=lambda a:order2(a)*(a+3)*F(1,4)
+check("discrete derivative of the determinant order",order2(nj)-order2(nj-1),nj*(nj+1)*F(1,2))
+check("discrete derivative of the curve rank",cost2(nj)-cost2(nj-1),order2(nj))
+check("initial values of the two counts",order2(0)+cost2(0))
+k2,j2,beta2,gap2,sm2=symbols("k2 j2 beta2 gap2 sm2")
+# Assume ad <= (1-4 beta)s. The degree estimate below uses beta*m=k+j+gap.
+check("slope loss for a retained curve symbol",
+      (2*k2+3*j2-4*(k2+j2+gap2))*sm2,
+      -(k2+j2+gap2)*sm2-(k2+3*gap2)*sm2)
+check("normalized curve obstruction, leading coefficient",
+      120*F(1,24)*beta2**4*beta2*sm2,5*beta2**5*sm2)
+check("normalized determinant order, leading coefficient",2*F(1,6)*beta2**3,F(1,3)*beta2**3)
+positive("universal curve obstruction",F(5,2)*F(1,8)**5)
+
+# Chapter 9: on R^k x K a fibre at distance s from the base point
+# violates 2 |v| > sqrt(s^2+|v|^2) up to |v|=s/sqrt(3).
+s9=var('s9')
+check("horizontal and vertical squared radii at the last contracted distance",
+      1-F(1,2)**2,F(3,4))
+check("product calculation at the largest contraction",s9**2+s9**2*F(1,3),s9**2*F(4,3))
+# Chapter 12: wedge cancellation. U is a complex derivative, represented
+# by its real and imaginary parts on a real vector; the derivative on
+# its rotation is i U. Use the Euclidean Hermitian pairing.
+wr,wi,ur,ui= symbols('wr wi ur ui')
+wu=wr*ur+wi*ui
+wJu=wi*ur-wr*ui
+check("Kato coefficient for the complex derivative",
+      (2*wu)**2+(2*wJu)**2,
+      2*(wr**2+wi**2)*(2*(ur**2+ui**2)))
+invH=var('invH')
+check("logarithmic remainder in the first branch",2-2*(1-invH*F(1,2)),invH)
+u12,q12= symbols("u12 q12")
+check("distance branch, after Young's inequality",u12**2+q12**2-2*u12*q12,(u12-q12)**2)
+p12=16
+e12=F(1,10**5)
+positive("margin in the oscillation test at radius R",
+         min(F(1,2*p12),F(1,4))-4*e12)
+positive("row derivative error dominated by the maximal estimate",p12-2)
+positive("bounded coefficient of the Hessian energy",p12-3)
+# Check the exponents on (Q,H) simultaneously for R=Q^p and F=H^(1/4).
+# Record Q^a H^b by the linear polynomial a*logq+b*logh.
+logq, logh = symbols("logq logh")
+logR, logF = p12*logq, F(1,4)*logh
+log_weight = -logq - F(1,2)*logh
+log_max = 2*(logF-logR)
+# In the energy inequality |dQ| is at most C sqrt(Q) U plus errors.
+check("weight of U^2 after using the interior logarithmic remainder",
+      2*(logF-logh-logq)+logq, log_weight-logh)
+check("relative logarithmic exponent of the absorbed distance error",
+      log_weight+logq-2*logR-log_max, -logh)
+# Control of R |dQ/Q|^2 * Q^-2 in the rough harmonic test.
+check("two weights in the test on changing rows",
+      (logR-4*logq+logq) + (logR-4*logq+2*(logq-logR)),
+      (p12-3)*logq + log_max + (p12-2)*logq-F(1,2)*logh) 
+
+# Chapter 2, Proposition 2.3, now applied directly to the conormal.
+positive("slope margin at order m/32", 1-F(3,32)-F(17,4*5))
+positive("fixed lower bound on normalized order", F(1,6*32**3))
+check("weights after allowing earlier Taylor terms",
+      (2*k2+3*j2)-(3*(k2+j2+gap2)), -k2-3*gap2)
+# The two cohomological estimates of Chapter 3 use different powers
+# of the scale. At a normalized ample P write D=aP+Dprim, t=-P Dprim^2.
+ya, tprim = symbols("ya tprim")
+pd2, hodge2, cone2 = ya**2-tprim, F(1,2)*ya**2+tprim, ya**2+tprim
+check("Hodge and geometric norms", cone2-hodge2,F(1,2)*ya**2)
+check("norm comparison at a primitive component", 2*hodge2-cone2, tprim)
+check("a square-zero class", (hodge2.subs({"tprim":ya**2})), F(3,2)*ya**2)
+check("second intersection at a nef destination", cone2+pd2, 2*ya**2)
+# Chapter 7, express the Hodge formula without normalizing P^3.
+# Test diagonal eigencoefficients for a Hermitian (1,1)-form at a
+# unitary frame. For homogeneous forms in this test P^3=6 dvol.
+d71,d72,d73 = symbols("d71 d72 d73")
+w2d = 2*(d71+d72+d73)
+wd2 = 2*(d71*d72+d71*d73+d72*d73)
+check("Hodge identity with unnormalized volume",F(3,12)*w2d**2-wd2,
+      d71**2+d72**2+d73**2)
+check("scale exponent of the squared harmonic two-norm",2*2-6,-2)
+check("scale exponent of the squared cubic operator",3*(6-2*2),6)
+# Whitney identity in two derivative slots. The four labels include
+# one redundant partition coordinate. No constraint on the 1-cochain
+# besides alternation.
+def check_whitney_slots():
+    n=4
+    def unit_sum(prefix,s):
+        vals=[var(prefix+str(i)) for i in range(n-1)]
+        return vals+[s-sum(vals)]
+    val,dx,dy=unit_sum("value7",1),unit_sum("x7",0),unit_sum("y7",0)
+    f={(i,j):var("f%d_%d"%(i,j)) for i in range(n) for j in range(i)}
+    def ab(i,j):
+        return 0 if i==j else f[i,j] if i>j else -f[j,i]
+    def wed(i,j):
+        return dx[i]*dy[j]-dx[j]*dy[i]
+    abc=sum(val[i]*(ab(i,j)+ab(j,k)+ab(k,i))*wed(j,k)
+            for i,j,k in product(range(n),repeat=3))
+    check("Whitney representative on an overlap",abc,
+          sum(ab(i,j)*wed(i,j) for i,j in product(range(n),repeat=2)))
+    wx=[var("vx"+str(i)) for i in range(n)]
+    wy=[var("vy"+str(i)) for i in range(n)]
+    check("cancellation in the bounded primitive",
+          sum(dx[i]*wy[i]-dy[i]*wx[i] for i in range(n))
+          +sum(val[i]*(dx[j]*(wy[i]-wy[j])-dy[j]*(wx[i]-wx[j]))
+               for i,j in product(range(n),repeat=2)))
+check_whitney_slots()
+# Chapter 20, real polygon. One spatial differential disappears.
+check("polygon three-form harmonic cost",-3+3-1,-1)
+check("polygon two-form harmonic cost",-2+3-1,0)
+check("mesh exponent for intersection of independent graphs",3-1-1,1)
+
+# Chapter 21. In an orthonormal oriented two-frame on the surface put
+# P=(p,q), JP=(-q,p). H_e=[[p,-q],[-q,-p]], H_Je=[[q,p],[p,-q]]
+# on the normal complex line. The axial eigenvalue is zero.
+cp,cq,cx,cy,cu,cv,cz = symbols("cp cq cx cy cu cv cz")
+aa = cp*cx+cq*cy
+bb = -cq*cx+cp*cy
+check("cylinder normal Hessian spectrum",cz*((cz-aa)*(cz+aa)-bb**2),
+      cz**3-cz*(cp**2+cq**2)*(cx**2+cy**2))
+check("cylinder normal Hessian squared norm",2*aa**2+2*bb**2,
+      2*(cp**2+cq**2)*(cx**2+cy**2))
+def cylinder_covariant_term(u,v,x,y):
+    a,b = cp*x+cq*y, -cq*x+cp*y
+    # R = diag(1,-1), hence R^{-1} H(X) R (u,v).
+    return (a*u-b*v, -b*u-a*v)
+check("cylinder trace with the antilinear rotation",
+      cylinder_covariant_term(cu,cv,1,0)[0]+cylinder_covariant_term(cu,cv,0,1)[1])
+# Derivative of y along arbitrary X, using unit (u,v) up to common scale.
+d1 = (cu**2-cv**2)*cp-2*cu*cv*cq
+d2 = (cu**2-cv**2)*cq+2*cu*cv*cp
+check("cylinder directional logarithmic derivative",
+      d1*cx+d2*cy,cu*(aa*cu+bb*cv)+cv*(bb*cu-aa*cv))
+check("cylinder scalar exponent",d1**2+d2**2,(cp**2+cq**2)*(cu**2+cv**2)**2)
+positive("squared absorption margin in the cylinder Poisson test",1-F(1,2))
+
+# Chapters 9 and 25. Two successive contractions are used for the
+# JOINT law of both endpoints. In affine coordinates the second contraction
+# has denominator 1-d. Work with its numerator to avoid division.
+trim=var("trim")
+X0,X1=symbols("X0 X1")
+midA=(1-trim)*X0+trim*X1
+second_num=(1-2*trim)*X1+trim*midA
+check("endpoint after two sequential contractions",
+      second_num,(1-trim)*(trim*X0+(1-trim)*X1))
+check("joint trim Jacobian in one dimension",(1-trim)**2-trim**2,1-2*trim)
+# Direct finite test for the interior thirds, including truncation.
+def test_intervals():
+    for den in (4,11,128):
+        q=F(1,den)
+        for d in (F(1,11),F(1,1024),F(1,10**6)):
+            t=d
+            count=0
+            while t<F(1,2):
+                h=min(t,q)
+                if t-h<0 or t+2*h>1:raise AssertionError(t)
+                t+=h
+                count+=1
+            if count>den//2+d.denominator.bit_length()+1:raise AssertionError(count)
+    checks.append("dyadic trimmed interval coverage in nine regimes")
+test_intervals()
+
+# Chapter 11. A Fourier test with a general vector field on the flat
+# three-torus. Suppress a common factor of i and use k+p+q=0.
+k11=symbols("k10 k11 k12")
+p11=symbols("p10 p11 p12")
+q11=[-x-y for x,y in zip(k11,p11)]
+v11=symbols("v10 v11 v12")
+check("Duhamel integrand for a vector field with nonzero divergence",
+      dot(v11,p11)*(dot(q11,q11)-dot(p11,p11)),
+      -dot(k11,p11)*dot(v11,q11)-dot(v11,p11)*dot(k11,q11)
+      -dot(k11,p11)*dot(k11,v11))
+It,Gt,St,Dt,dm,tt=symbols("It Gt St Dt dm tt")
+# S=E|Hess|^2, D=Edelta^2/(N-d)+K I, trace=I-G'.
+check("entropy derivative after multiplication by time",
+      2*tt*It-F(1,2)*dm-2*tt**2*(St+Dt)-2*tt*Gt,
+      -2*(tt**2*St-tt*(It-Gt)+F(1,4)*dm+tt**2*Dt))
+# Constant anisotropic Euclidean Gaussian at complementary times s,1-s,
+# covariance 2s(1-s) times inverse metric. Clear the scalar denominators.
+s11=var("s11")
+check("factor one half in the complementary heat tensor",
+      2*s11*(1-s11), F(1,2)*(2*s11)*(2-2*s11))
+
+# Chapter 14, first-order estimates. Use xi in slot 0 and the triple
+# of left multiplications by i,j,k in slots 1 through 4.
+def triple14(v):
+    s,a,b,c,d=v
+    return [[0,-b,a,-d,c],[0,-c,d,a,-b],[0,-d,-c,b,a]]
+
+A14=symmatrix(5,"H14")
+A14[0][0]=-sum(A14[j][j] for j in range(1,5))
+d_alpha14=[alternating_d([triple14(r)[j] for r in A14]) for j in range(3)]
+check("coercivity of the quaternionic harmonic errors on trace-free Hessians",
+      sum(norm2(m.values()) for m in d_alpha14),2*hs(A14)-norm2(A14[0]))
+
+# For a simple skew map M=u wedge v, the squared norm of its actions
+# on xi and on the triple determines M. This gives the rank test at
+# every symbol covector, including covectors not normal to the four-plane.
+u14=[var("a14%s"%j) for j in range(5)]
+v14=[var("b14%s"%j) for j in range(5)]
+M14=[[a*d-b*c for c,d in zip(u14,v14)] for a,b in zip(u14,v14)]
+def comm14(v,j):
+    return plus(mv(M14,triple14(v)[j]),times(-1,triple14(mv(M14,v))[j]))
+check("first-order symbol on decomposable two-forms",
+      2*norm2(M14[0])+sum(norm2(comm14(e,j)) for e in basis(5) for j in range(3)),
+      4*hs(M14))
+# The product rule applied to a coordinate one-form on a five-ball.
+F14=symmatrix(5,"f14")
+F14[0][0]=-sum(F14[j][j] for j in range(1,5))
+G14=symmatrix(5,"g14")
+comp14=[]
+for a in range(5):
+    a1=-sum(G14[i][i]*v14[a]+u14[i]*F14[i][a]-
+            G14[i][a]*v14[i]-u14[a]*F14[i][i] for i in range(5))
+    a2=-sum(G14[a][i]*v14[i]+u14[i]*F14[a][i] for i in range(5))
+    comp14.append(a1+a2+sum(G14[i][i] for i in range(5))*v14[a]+2*dot(F14[a],u14))
+check("Hodge Laplacian on a function times a harmonic differential",norm2(comp14))
+
+# Chapter 13, weighted energy. Work at one orthonormal frame. The first
+# d-1 rows df_j are e_j, with Hessian A_j and drift h_j=-trace A_j.
+# The last axis is Q. All entries of the frame Hessians are free.
+def verify_weighted_projection(d):
+    V=[var("v13%d"%i) for i in range(d)]
+    p=[var("p13%d"%i) for i in range(d)]
+    P=symmatrix(d,"P13")
+    A=[symmatrix(d,"A13%d"%j) for j in range(d-1)]
+    tr=lambda M: sum(r[j] for j,r in enumerate(M))
+    h=[-tr(B) for B in A]+[var("h13")]
+    H=symmatrix(d,"H13")
+    H[-1][-1]=-dot(h,V)-sum(H[i][i] for i in range(d-1))
+    F0=V[:-1]+[0]
+    Y=[0]*(d-1)+[V[-1]]
+    DPV=[[B[i][-1]*V[-1] for B in A]+
+          [sum(V[j]*A[j][i][-1] for j in range(d-1))] for i in range(d)]
+    DF=[plus(r[:-1]+[0],u) for r,u in zip(H,DPV)]
+    DY=[plus(r,times(-1,s)) for r,s in zip(H,DF)]
+    div=lambda X,D:tr(D)+dot(h,X)
+    check("weighted harmonic field splits, dimension %d"%d,
+          div(Y,DY)+div(F0,DF))
+    leading=dot(p,mv(DY,Y))+norm2(Y)*dot(h,p)
+    raw=-div(F0,DF)*dot(Y,p)+dot(Y,mv(DF,p))
+    # Exact error quadratic in V containing only derivatives of frame rows.
+    error=V[-1]**2*(sum(A[j][j][-1] for j in range(d-1))*p[-1]
+           +sum((h[j]-A[j][-1][-1])*p[j] for j in range(d-1)))
+    error-=V[-1]*sum(V[j]*dot(A[j][-1],p) for j in range(d-1))
+    check("normal drift cancels in the weighted projection, dimension %d"%d,
+          leading-raw,error)
+    a=var("af")
+    da=[var("dag%d"%j) for j in range(d)]
+    moved=a*(dot(F0,mv(DY,p))-div(Y,DY)*dot(F0,p))
+    moved+=(dot(da,F0)+2*a*dot(h,F0))*dot(Y,p)
+    moved-=(dot(da,Y)+2*a*dot(h,Y))*dot(F0,p)
+    # Divide the weighted divergence by w^2. In the coordinate rule one
+    # drift comes from the measure, two more from differentiating w^2.
+    def flux(X,DX,B,DB):
+        return ((a*tr(DX)+dot(da,X)+3*a*dot(h,X))*dot(B,p)
+              + a*dot(X,plus(mv(DB,p),mv(P,B))))
+    check("IBP with weight w^2 including mixed derivatives, dimension %d"%d,
+          moved-a*raw,flux(F0,DF,Y,DY)-flux(Y,DY,F0,DF))
+for d13 in (2,3,5):
+    verify_weighted_projection(d13)
+
+# Chapter 11. On the weighted ray r^(D-1) dr take u=r^2/2 and v=r^p.
+# Remove the common powers of r. This also tests the drop D -> 1.
+D11,pow11=symbols("radDim radPow")
+lap11=pow11*(pow11+D11-2)
+check("radial commutator on a weighted ray",
+    pow11*lap11-(pow11-2)*lap11,2*lap11)
+gam11=F(1,2)*pow11**2*(2*pow11-2)*(2*pow11+D11-4)-pow11*(pow11-2)*lap11
+check("weighted radial Bochner density",
+    gam11,pow11**2*((pow11-1)**2+D11-1))
+check("radial Bochner determinant after a dimension drop",
+    D11*gam11-lap11**2,pow11**2*(D11-1)*(pow11-2)**2)
+
 if __name__ == "__main__":
     for i, name in enumerate(checks,1):
         print("%2d  %s" % (i,name))

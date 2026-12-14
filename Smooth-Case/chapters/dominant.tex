@@ -1,0 +1,238 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\dvol}{\dd\mathrm{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\MF}{\mathcal M}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ph}{\Phi}
+\newcommand{\gi}{\gamma_i}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\oscB}{\operatorname{osc}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\volm}{\mathrm{vol}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\scal}[2]{(#1)^{-1}#2}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\dnu}{\dd\nu}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dm}{\dd\mathfrak m}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Test}{\mathrm{Test}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\grad}{\nabla}
+\newcommand{\Lipb}{\mathrm{Lip}}
+\newcommand{\oscmean}{\operatorname{osc}_2}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ent}{\mathcal N}
+\newcommand{\mm}{\mathcal W}
+\newcommand{\GI}{\mathcal I}
+\newcommand{\LipX}{\mathrm{Lip}(X)}
+\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
+\newcommand{\Mov}{\operatorname{Mov}}
+\newcommand{\pGH}{\mathrm{pGH}}
+\newcommand{\Hcal}{\mathcal H}
+
+\section{The class of a Euclidean chart}\label{dominant:S1}
+For a closed connected Riemannian manifold $M$ and $s>0$ use the distance divided by $s$ for the following construction. We allow $1\le k\le\dim M$. At a point $x$ with a sufficiently accurate pointed Euclidean approximation on a ball of radius $20$ in these units take continuous real coordinates $z$ on the ball of radius $12$, approximately preserving distances with $z(x)$ close to zero. They can be obtained by taking an approximation on a finite net and a partition of unity at slightly larger mesh. Fix a degree-one map $q:\R^k\to S^k$ constant off the unit ball, understood on the one-point compactification. The map $q\circ z$ extends by the constant outside the coordinate ball. It gives a class by pullback of the fundamental cohomology class of $S^k$. We use its image
+\[
+                  [\sigma(x,s)]_\pm\in
+                   \big(H^k(M,\Z)/\mathrm{torsion}\big)/\{\pm1\}.
+\]
+Zero is allowed.
+
+\begin{lemma}\label{dominant:T1}\label{dominant:le:chart}
+There is a tolerance $\eta_k>0$ for which the class is well defined and locally constant on
+\[
+     U_s(M)=\{x:d_{\pGH}((\ov B_{20s}(x),x)/s,
+                        (\ov B_{20}(0)\subset\R^k,0))<\eta_k\}.
+\]
+In fact the choices agree up to sign at two centers in this set at distance below $s$. The same conclusion on a common source holds for sufficiently accurate coordinate maps in two metrics uniformly close on the balls in units $s$, with ratio of the two chosen units sufficiently close to one. One of the maps may be pulled back by a continuous map which distorts distances by a sufficiently small additive error on the whole space in those units.
+\end{lemma}
+\begin{proof}
+Use ball distances induced from the ambient spaces. The map giving the coordinates can be required to have arbitrarily small distortion and centering error by first choosing the tolerance small. For two such choices the coordinates differ on the common inner ball of radius seven by an orthogonal transformation and a translation of size at most two, up to an error less than $1/4$. If this failed at arbitrarily small errors, take Euclidean limits on the first ball. Distance distortion tending to zero gives two distance preserving maps on its inner ball into $\R^k$. Each is the restriction of a rigid motion, as follows by comparison with the distances to an affine basis. The bound on the translation follows by evaluation at the centers. The same compactness argument allows the metric errors and pullbacks in the statement. The pullback ball contains the inner ball and the support of the second composite is inside the inner ball, by distortion control with the centers.
+
+Translate the second coordinates and apply the orthogonal change. Translation is a homotopy on the composite with the constant collar retained. An orthogonal change has the indicated degree on the one-point compactification. Linear interpolation of the two aligned coordinates on the inner ball keeps the outer collar of that ball outside the unit ball. This proves the comparison. Choose the chart and distance tolerances with a margin for these changes. In particular one may use any finer continuous coordinate approximation on the same ball, or coordinates on a smaller ball with an adequate collar, by making the comparison on a common inner region. Openness of $U_s$ follows from continuity of centered balls in a length space.
+\end{proof}
+
+\begin{theorem}\label{dominant:T2}\label{dominant:th:common}
+Let $(M_i,g_i)$ be closed connected Riemannian $n$-manifolds with $\Ric\ge0$, diameters $L_i$ and volume probabilities $\mu_i$. Suppose $s_i/L_i\to0$ and the pointed rescalings in units $s_i$ at random centers tend in probability to $\R^k$. Then there is one class $[\sigma_i]_\pm$ for each sufficiently large $i$ such that
+\[
+  \mu_i\{x\in U_{s_i}(M_i):[\sigma(x,s_i)]_\pm=[\sigma_i]_\pm\}
+                               \longrightarrow1 .
+\]
+\end{theorem}
+\begin{proof}
+Normalize diameters to one for the distance comparisons. Sample $x,y$ independently from $\mu_i$, and let $\gamma$ be their constant-speed minimizing segment on $[0,1]$, unique almost surely. Fix $0<d<1/10$. For $0\le t\le1/2$ fix $y$ and move $x$ a fraction $t$ of the way to $y$. Polar Jacobian comparison about $y$ gives density at most $(1-t)^{-n}\le 2^n$ relative to $\mu_i$ for $\gamma(t)$, since the radial cut locus is null. For $t\ge1/2$ fix $x$ instead. This proves bounded compression on the whole segment.
+
+With probability tending to one all of $\gamma([d,1-d])$ lies in $U_{s_i}(M_i)$. To see this, exclude pairs at distance below $\epsilon$. Their probability tends to zero uniformly as $\epsilon\downarrow0$. For example take balls along a segment from each center to distance at least $1/2$, at dyadic distances above $\epsilon$ and radii one quarter of the respective distances. These balls are disjoint, and each has at least a dimensional multiple of the mass of the $\epsilon$-ball by relative comparison. On the retained segments the H\"older estimate of Colding--Naber and Deng \cite[Theorem~1.1]{arXiv-2009.07956} makes the pointed geometry of the balls of radius $20s_i/L_i$, in their own units, equicontinuous in the parameter in $[d,1-d]$. The constants may depend on $\epsilon,d,n$. The radii are sufficiently small for the theorem. At a finite fixed mesh of times the desired Euclidean approximation with arbitrarily small fixed error holds with probability tending to one, by the marginal density bound. Take the mesh fine enough for $\eta_k$ and then let $\epsilon$ decrease. Lemma~\ref{dominant:le:chart} therefore gives the same class at the two trimmed ends with probability tending to one.
+
+For the joint law use \eqref{lengths:trim} with \(U=M_i\). The density bound is \((1-2d)^{-n}\) relative to \(\mu_i\otimes\mu_i\).
+
+Hence the probability that two \emph{independent} points are in $U_{s_i}$ with the same class has lower limit at least $(1-2d)^n$. Let $d\downarrow0$. If the masses for the individual classes are $p_{i,j}$, this probability is $\sum_jp_{i,j}^2\le\max_j p_{i,j}$. This proves the theorem.
+\end{proof}
+
+\section{Choosing a continuous length}\label{dominant:S2}
+We now take $n=6$ and use Riemannian volume of fixed total mass $V>0$. For the continuity assertion we also allow compact measured limits. Use a Lipschitz function $\chi$ on the nonnegative real axis with values in $[0,1]$, equal to one up to one and zero from two onwards. For $r>0$ let
+\[
+       v_r(x)=\int\chi(\dist(x,y)/r)\,\dvol(y),\qquad
+       \int \frac{v_r(x)}{v_r(x)+A_r}\,\dd\mu(x)=\frac12 ,
+              \qquad \mu=\dvol/V .
+\]
+This determines a unique $A_r>0$ for measures of full support. Put
+\[
+             M_j=\sup_{r>0} r^{-j} A_r\quad (j=3,4,5),
+                        \qquad s=\sqrt{M_3/M_5}.
+\]
+\begin{lemma}\label{dominant:T3}\label{dominant:le:scale}
+On closed six-manifolds with $\Ric\ge0$, using the lengths of Chapter~\ref{ch:lengths},
+\[
+         M_j\asymp\prod_{l>j}\ell_l,\qquad
+                              s\asymp\sqrt{\ell_4\ell_5}.
+\]
+The scale is continuous for compact measured Gromov--Hausdorff convergence with fixed mass $V$ to a full-support limit.
+\end{lemma}
+\begin{proof}
+On a set of probability at least $3/4$ one has $v_r\asymp\prod_l\min(r,\ell_l)$ for all $r$, by Theorem~\ref{lengths:T1} at radii $r,2r$. The same comparison holds for $A_r$ by testing the defining integral with sufficiently small and large multiples of this product. The maximum of the product divided by $r^j$ is attained between $\ell_{j+1}$ and $\ell_j$, proving the comparison.
+
+On compact intervals of positive radii the smoothed ball volumes converge uniformly at corresponding points. This follows by a compact realization, weak convergence and the common Lipschitz bounds for the kernels, or by a finite net argument. The defining integral therefore converges at each fixed positive argument, also for $r_i\to r>0$. Strict monotonicity gives convergence of the solutions. The upper bounds $A_r\le\min(V,C r^6)$ from total volume and Bishop comparison pass to the limit. Thus both ends of the supremum are uniformly negligible, proving the continuity.
+\end{proof}
+
+\section{A class detected by the K\"ahler form}\label{dominant:S3}
+Take a sequence of closed connected Ricci-flat K\"ahler threefolds with a parallel complex volume form, fixed positive Riemannian volume $V$, diameters tending to infinity, bounded $b_2+b_3$ and ordinary harmonic minima $\lambda_2^0$ and $\lambda_3$ bounded away from zero, with the square-zero restriction in degree two as in Chapter~\ref{ch:reallat}. Write $P_i$ for the K\"ahler classes and $p_{4,i}=\ell_{i,5}\ell_{i,6}$.
+
+\begin{proposition}\label{dominant:T4}\label{dominant:pr:dual}
+Under the hypotheses of Theorem~\ref{gap4:T5}, for $k=4$ and the lengths in Lemma~\ref{dominant:le:scale}, Theorem~\ref{dominant:th:common} applies. Choose the sign of its common class to have positive pairing with $P_i$. This is possible for large $i$, with
+\[
+              0<\ip{P_i}{\sigma_i}\asymp p_{4,i}\to0.
+\]
+\end{proposition}
+\begin{proof}
+The scale theorem in Chapter~\ref{ch:fourth} gives $\ell_{i,4}\gg\ell_{i,5}$, $p_{4,i}\to0$ and Euclidean convergence in probability with $s_i$ as chosen. In particular $s_i/L_i\to0$. Use the measurable quantity on the chart set
+\[
+           \frac{s_i^4|\ip{P_i}{\sigma(x,s_i)}|}
+                         {\vol B_{s_i}(x)},
+\]
+extended by zero. Measurability follows from Lemma~\ref{dominant:le:chart}. On the coordinate regions chosen in Theorem~\ref{gap4:T5} the quantity tends to the reciprocal of the Euclidean unit four-ball volume by the pairing calculation there. Indeed the compact bump in that calculation represents precisely the class in Lemma~\ref{dominant:le:chart}. This follows by using a degree-one map whose pullback of a normalized sphere volume represents the integral compactly supported generator in $\R^4$. Any other unit bump differs by a compactly supported exact form. The coordinates can be chosen on each fixed ball in the rescaled units. Thus the quantity lies between two fixed strictly positive constants on a fraction bounded below, since otherwise we could avoid that fraction on a subsequence by the negligible-set assertion of Chapter~\ref{ch:fourth}.
+
+By Chapter~\ref{ch:lengths}, on a set of arbitrarily large fixed probability one has $\vol B_{s_i}\asymp s_i^4 p_{4,i}$. Choose the loss small enough to meet both the preceding positive fraction and the set of probability tending to one carrying the common class. The quantity at these centers gives both estimates.
+\end{proof}
+
+\section{Comparison on a marked chamber and across one wall}\label{dominant:S4}
+Let $X$ be a smooth simply connected projective complex threefold with $K_X\sim0$, and use the marked projective flop models. We work in $V_X=N^1(X)_\R$ with lattice $\Lambda$ of Cartier classes. Use the notation of Chapter~\ref{ch:fc}, in particular
+\[
+ b(P)=\min_{0\ne E\in\Lambda\cap\Psef(X)} P^2E,\qquad
+ |E|_P^2=2(P^2E)^2-PE^2 ,
+\]
+for $P$ of volume one in the movable interior on a nef model. The cone $\Psef$ is closed.
+
+On an ample chamber use the Ricci-flat metric in $P$. Its volume is $1/6$ and the holomorphic volume form gives a common probability under all markings. Write $\alpha(P)$ for the functional on marked divisors obtained by integrating against the common integral four-class of the preceding construction, with positive sign on $P$. To define this pointwise we take the unique class up to sign with chart probability greater than $9/10$, whenever it exists and has nonzero pairing. All real two-classes are of type $(1,1)$. The usual $L^2$ norm squared is $\tfrac32(P^2E)^2-PE^2$ and the two norms differ by at most a factor $\sqrt 2$ on lengths.
+
+\begin{lemma}\label{dominant:T5}\label{dominant:le:uniform}
+For sufficiently large $b(P)$ on ample chambers the assignment is defined, with uniform bounds
+\begin{equation}\label{dominant:eq:size}
+     \alpha(P)(P)\asymp M_4(P),\qquad
+                M_4(P)\to0\quad\text{as }b(P)\to\infty ,
+\end{equation}
+where $M_4$ is given by the same formula as in Lemma~\ref{dominant:le:scale} with $j=4$. The class up to sign may also be required to occur with chart tolerance smaller than any fixed positive multiple of the initial tolerance, after increasing the minimum threshold.
+\end{lemma}
+\begin{proof}
+Along every sequence with $b\to\infty$, the diameter diverges and the degree-two minimum restricted to square-zero classes tends to infinity by Proposition~\ref{reallat:high}. The third Hodge lattice is unchanged by flops as in Section~\ref{frame:S1}. The Betti numbers in question are fixed. Thus Proposition~\ref{dominant:pr:dual} applies and $M_4\asymp p_4$ by Lemma~\ref{dominant:le:scale}. If a claimed uniform assertion failed for arbitrarily large minima we could take a sequence with the failure, contradicting these conclusions. Decreasing a fixed chart tolerance retains probability tending to one and picks the same class by the comparison of charts.
+\end{proof}
+
+\begin{lemma}\label{dominant:T6}\label{dominant:le:transport}
+Above a fixed threshold the assignment on ample points extends to a locally constant assignment on the high-minimum region of the entire normalized movable interior. The extensions are positive on the normalized points.
+\end{lemma}
+\begin{proof}
+First consider an ample point. Ricci-flat metrics vary smoothly with the class there by the implicit function theorem and $s$ is continuous by Lemma~\ref{dominant:le:scale}. Use a smaller fixed tolerance in Lemma~\ref{dominant:le:uniform}. For any sufficiently close ample class in the chamber there is a center in both sets of probability greater than $9/10$ since the volume probability stays fixed. Lemma~\ref{dominant:le:chart} compares their classes on this common manifold up to sign. The sign chosen by positive evaluation agrees by continuity at the given point. This proves local constancy.
+
+Next fix a rational ray in the relative interior of a common facet of two chambers above the threshold. Use normalized straight segments from nearby ample points in the two chambers tending to the wall point $P_0$. Let $\pi_\pm:Y_\pm\to Z$ be the corresponding small contractions. The wall metric $d_0$ on $Z$ is the completion of the Ricci-flat metric on its regular locus. After a fixed rescaling, the limiting class is the pullback of an ample integral class. The target is normal with trivial canonical class and canonical singularities, and the contractions are crepant. We use the smooth convergence on compact subsets of the common regular locus and the identification of its completion with $Z$ by the natural map, by \cite[Theorem~1.1]{arXiv-0710.4579} and \cite[Theorem~1.1 and Corollary~1.1]{arXiv-1404.0445}. For the topology see also \cite[Definition~2 and Theorem~4]{arXiv-2408.10747}. The approximation there can use the Ricci-flat metrics in the class of the pulled-back polarization plus $\epsilon$ times a fixed ample class. Their volume forms are fixed smooth positive forms up to bounded positive factors and the normalized potentials are uniformly bounded as in \cite{arXiv-0710.4579,arXiv-1404.0445}.
+
+We give a direct distance comparison for the \emph{actual} maps $\pi_\pm$. On one side write $d_i$ for the distances along any sequence approaching the wall, $D_i$ for the diameters and $\pi$ for the contraction. We claim
+\begin{equation}\label{dominant:eq:dist}
+                 \sup_{x,y}|d_i(x,y)-d_0(\pi x,\pi y)|\to 0 .
+\end{equation}
+The exceptional image is a finite set of points in this threefold problem. Enclose them in disjoint open neighborhoods with disjoint closures of total $d_0$-diameter less than $\delta$. Their inverse images have total probability at most $\epsilon$, where $\delta,\epsilon$ can be arbitrarily small. In fact the volume probability on the resolution is independent of $i$ and the exceptional fibers are null. Denote the inverse image of the closed complement by $F$, identified with a compact subset of the regular locus.
+
+Uniformly for $x,y\in F$ we have $d_i(x,y)\le d_0(\pi x,\pi y)+o(1)$ for these fixed neighborhoods. This follows by approximating the limiting distance by lengths in the regular locus. Uniformity follows by compactness, since nearby endpoints in $F$ can be joined by short paths in fixed smooth charts. Conversely take a minimizing path upstairs. From the first encounter with one of the closed neighborhoods downstairs to its last visit to that neighborhood, replace the entire part by a jump of cost at most the diameter of the neighborhood. Repeat in chronological order on the remaining tail. Each neighborhood is charged at most once. Smooth convergence on $F$ bounds the lengths of the retained parts from above in the limit metric by $1+o(1)$ times their lengths upstairs. Hence
+\[
+           d_0(\pi x,\pi y)\le(1+o(1))d_i(x,y)+\delta .
+\]
+For an arbitrary point upstairs, its distance to $F$ is at most $D_i\epsilon^{1/6}$ by Bishop comparison. A shortest path to $F$ projects into a single closed neighborhood until it reaches $F$. First fix $\epsilon$ so that $2\epsilon^{1/6}<1/2$. The upper comparison on $F$ bounds $D_i$ uniformly by the triangle inequality. We may now take $\epsilon,\delta$ arbitrarily small and use both comparisons on $F$ to obtain \eqref{dominant:eq:dist}. This proves the needed convergence on either side. The downstairs probability is the same by the holomorphic volume form. In particular $s$ has the same strictly positive limit $s_0$ on the two sides, and so does $M_4$.
+
+For detail on the common pullback, choose classes on the two segments sufficiently close to the wall. Use the common open set, of full probability, to choose a center carrying both classes with the smaller chart tolerance. At its image on $Z$ the ball of radius $20s_0$ in the limiting scale $s_0$ has a sufficiently accurate four-dimensional approximation. Indeed the approximation errors upstairs have a fixed margin and the distance distortions of the contractions divided by $s_0$ tend to zero. The contractions are surjective, and an outer radius error can be absorbed by moving points radially along minimizing segments. Take the continuous coordinate construction there and the associated map $Z\to S^4$. The pullbacks to either side represent the common classes upstairs up to sign, by Lemma~\ref{dominant:le:chart}. On a graph resolution of the two models the pulled-back divisors for the same marked class differ by exceptional divisors mapping to points in $Z$. A pulled-back four-class from $Z$ has zero pairing with each such divisor, since the map on the divisor is constant. Thus the two functionals on the marked lattice agree up to sign.
+
+Each side has a fixed functional on its segment near the wall by the ample assertion. Its limit evaluation on $P_0$ is positive by the lower estimate in \eqref{dominant:eq:size} and continuity of $M_4$ up to this fixed wall. Thus the signs agree.
+
+Finally work in a small convex affine neighborhood of the ray of any high point, entirely above the threshold after normalization, meeting only finitely many chambers. Each chamber interior in this neighborhood is connected. Any two incident chamber interiors can be joined by a general segment crossing facets, avoiding the remaining lower dimensional faces. At each crossing one can use a rational ray in the relative interior of that facet inside the neighborhood, by local rational polyhedrality. Hence all the ample assignments in the neighborhood coincide. They determine a unique locally constant extension by density. The fixed nonzero linear form is positive on a dense subset of an open cone and hence positive everywhere in it. No assertion of convergence at irrational walls is needed.
+\end{proof}
+
+\section{The bounded minimum in all Picard ranks}\label{dominant:S5}
+\begin{theorem}\label{dominant:T7}\label{dominant:th:threefold}
+Let \(X\) be a smooth simply connected projective threefold over \(\C\) with \(K_X\sim0\). With the estimates established above, the minimum \(b(P)\) is bounded, uniformly on the normalized movable interior of \(X\). In particular the effective movable cone conjecture holds for \(X\), and the effective nef cone conjecture holds on its smooth projective minimal models. The finiteness in \cite[Question~1.5]{arXiv-2609.03305} holds for this \(X\).
+
+\end{theorem}
+\begin{proof}
+We check the inputs of Theorem~\ref{core:th:main}.
+Lemma~\ref{flat:lem:eff} gives A. Theorem~\ref{fc:th:main} gives B.
+Lemmas~\ref{dominant:le:uniform} and~\ref{dominant:le:transport} give a locally constant integral functional whose positive values on ample classes are bounded after increasing the threshold.
+If this evaluation is at least $\eta>0$, then $\ell_5\ell_6$ is bounded below by \eqref{dominant:eq:size} and Lemma~\ref{dominant:le:scale}. Since $\ell_1\cdots\ell_6\asymp V$, $\ell_1$ is the diameter and $\ell_2,\ell_3,\ell_4\ge\sqrt{\ell_5\ell_6}$, the diameter is bounded.
+Proposition~\ref{reallat:high} now gives a big integral class of bounded degree. This is the last requirement of C. Theorem~\ref{core:th:main} proves the cone assertions.
+
+The effective covering gives finitely many unmarked log canonical targets by \cite[Remark~3.2]{arXiv-2609.03305}, since good minimal models exist in dimension three. Strict transform by a pseudo-automorphism preserves the section spaces. Conversely every smooth flop model of $X$ occurs as a smooth target. Take a very ample effective divisor on that model and pull it back by strict transform with a sufficiently small positive rational coefficient for klt. The section ring up to a Veronese is the ample ring on that model since $K_X\sim0$.
+\end{proof}
+
+\begin{corollary}\label{dominant:fpi}
+The same conclusion holds for a smooth projective complex threefold with finite fundamental group and numerically trivial canonical class.
+\end{corollary}
+\begin{proof}
+The universal cover is compact and has holonomy $\SU(3)$ by the Ricci-flat metric and the decomposition theorem \cite{Yau,Bea}. Thus $H^1(\mathcal O_X)=H^2(\mathcal O_X)=0$. Since $\chi(\mathcal O_X)=c_1c_2/24=0$, we have $h^0(K_X)=1$ by duality, so $K_X\sim0$. Removing a complex subvariety of codimension at least two does not change the fundamental group of a smooth variety, by general position. These facts therefore hold on every smooth flop model.
+
+In Lemma~\ref{flat:lem:coeff}, pull a tensor twisted by a numerically trivial line bundle to the universal cover. Its twist becomes trivial and the same Bochner contradiction applies. In Proposition~\ref{flat:prop:nef}, numerical triviality implies torsion since $\Pic^0=0$. The arguments for the Hodge lattices and bounded polarizations require only the two cohomology vanishings above. The period estimates use the parallel volume form, and the fundamental group estimate of Chapter~\ref{ch:pri} is local. Hence the proof of Theorem~\ref{dominant:th:threefold} applies directly.
+\end{proof}
+
+\paragraph{Scope of the conclusion.}
+
+The companion manuscript \emph{Reduction to the smooth simply connected case in dimension three} treats the separate implication to projective $\Q$-factorial klt Calabi--Yau threefold pairs. Its specialization step uses actual effective divisors, obtained by applying the converse degree estimate to the effective fundamental domain. The general source in \cite[Question~1.5]{arXiv-2609.03305} has $K_X$ nef, possibly of positive numerical dimension. The argument here does not settle that question in general. In higher dimension the argument in the dual cone still applies under its geometric hypotheses. The construction from the fourth length is specific to threefolds.

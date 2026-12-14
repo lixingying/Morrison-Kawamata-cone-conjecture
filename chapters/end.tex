@@ -1,0 +1,50 @@
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\Eff}{\operatorname{Eff}}
+\newcommand{\Mov}{\overline{\operatorname{Mov}}}
+\newcommand{\Psef}{\overline{\operatorname{Eff}}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Q}{\mathbb Q}
+
+\section{Assembly of the threefold argument}
+
+\begin{proof}[Proof of Theorem~\ref{intro:main}, subject to the results in this manuscript]
+For a smooth simply connected projective threefold with $K_X\sim0$, Theorem~\ref{dominant:th:threefold} bounds the minimum on the full pseudo-effective lattice. Theorem~\ref{flat:th:equiv}, using Proposition~\ref{smooth:criterion}, gives the movable assertion. Applying the reverse bound in Proposition~\ref{smooth:criterion} with actual effective Weil divisors gives a uniform bound for the prime-divisor minimum on this threefold. The bound may depend on the threefold.
+
+Theorem~\ref{smooth:main} now applies. In this step the estimate passes first to the smooth case with finite fundamental group and to a terminal index-one model by smoothing, with the positive irregularity cases handled as in that theorem. The passage through a crepant terminalization uses birational contractions. The finite quotient argument uses the pullback of the derivative of the volume. For nonzero boundary the reduction uses the threefold minimal model program and the cone results of Xu. This yields the effective movable assertion for the stated pair. The equivalence with the effective cone assertion and the implication for the nef cone follow from \cite[Theorems~1.4 and~6.1]{arXiv-2406.07307}.
+\end{proof}
+
+One can separate the proof into two independent implications. The first runs from the quantitative claims of Section~\ref{intro:review} to the bounded minimum on smooth models. The second runs from this bound to the pair statement. A counterexample among the indicated pairs would force a failure of one of these implications or one of its inputs. No such counterexample is constructed here.
+
+\section{Log canonical models and the two finiteness problems}
+
+Write $\mathcal C(X)$ for the isomorphism classes of targets
+\[
+        \operatorname{Proj}\bigoplus_{m\ge0}
+               H^0\!\left(X,\mathcal O_X(\lfloor m(K_X+D)\rfloor)\right)
+\]
+for klt boundaries $D$ in the sense of \cite{arXiv-2609.03305}, with nonnegative Iitaka dimension. Write $\mathcal C_{\rm sm}(X)$ for the smooth targets. Only the abstract target is counted.
+
+\begin{corollary}[Consequence of the proposed threefold statement]\label{end:li}
+For a smooth projective complex threefold with $K_X\equiv0$, $\mathcal C(X)$ is finite. In particular $\mathcal C_{\rm sm}(X)$ is finite.
+\end{corollary}
+\begin{proof}
+Here $K_X\sim_{\Q}0$. Apply Theorem~\ref{intro:main} with zero boundary and \cite[Remark~3.2]{arXiv-2609.03305}. The good minimal model input there holds in dimension three. A pseudo-automorphism identifies section spaces in codimension one and hence preserves the abstract target. Finiteness on a rational polyhedral covering cone follows by geography, as in the proof of Theorem~\ref{flat:th:equiv}.
+\end{proof}
+
+There are three different quantifiers in these results.
+\begin{enumerate}
+\item The action on the effective cone concerns a fixed pair and its numerical symmetry group. In the dream space formulation \cite[Theorem~1.6]{arXiv-2512.01516}, one assumes good models and local factoriality of canonical models. Theorem~1.7 there then gives descent to $\Q$-factorial birational contraction targets.
+\item The problem in \cite[Question~1.5]{arXiv-2609.03305} fixes the source and varies klt boundaries, asking only about smooth targets. When $K_X\sim0$, every smooth flop model is such a target. This gives the reverse implication for the smooth simply connected threefolds of Theorem~\ref{flat:th:equiv}.
+\item A general source in that question has $K_X$ nef, possibly of positive numerical dimension. It need not be a Calabi--Yau variety. The example with ample canonical bundle in \cite[Theorem~1.4]{arXiv-2609.03305} uses singular targets. A positive answer in the case $K_X\equiv0$ in dimension three would leave the general question open.
+\end{enumerate}
+
+\section{What survives in higher dimension}
+
+For a projective $\Q$-factorial klt pair of dimension $n$ with rational boundary and $K_X+\Delta\sim_\Q0$, the tentative target for the next step is the bound
+\begin{equation}\label{end:higher}
+    \sup_{Y,P}\ \inf_{\substack{E\text{ prime}\\\text{on }Y}} P^{n-1}E<\infty,
+        \qquad \vol(P)=1 .
+\end{equation}
+Use the marked small modifications and ample rational rays of Section~\ref{smooth:sec:degree}. Proposition~\ref{smooth:criterion} makes this precise for the effective cone. In particular, under the constructibility input, a failure of this cone assertion would force a sequence escaping every bounded-degree test by primes. Conversely, finding such a sequence on the models of one fixed pair would disprove the effective cone assertion for that pair. A sequence of different birational types would not have this consequence.
+
+The argument in dimension three uses a binary restriction of an intersection cubic, the change of a linear Chern functional under ordinary threefold flops, and the fixed primitive lattice in degree three. It also uses the special role of a four-dimensional real coordinate ball in a K\"ahler threefold. There is no proof here of the corresponding separation of scales or a replacement for the cubic estimate in higher dimension. In particular \eqref{end:higher} has not been deduced for $n\ge4$ by taking a three-dimensional section. Such a section generally changes both the canonical class and the symmetry group.

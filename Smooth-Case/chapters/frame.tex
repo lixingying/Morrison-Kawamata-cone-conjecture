@@ -1,0 +1,242 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\dvol}{\dd\mathrm{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+
+\section{The scale of the lattice test}\label{frame:S1}
+
+Write $\lambda_d(g)$ for the shortest Hodge norm of a nonzero integral class modulo torsion in degree $d$, with value $+\infty$ if the free group is zero. Write $\lambda_2^0$ for its restriction to nonzero classes with zero cup square as in Chapter~\ref{ch:reallat}. The Hodge norm is the ordinary, unnormalized $L^2$ norm of the harmonic representative. Let $(M_i,g_i,J_i)$ be connected compact Ricci-flat Kähler threefolds with $K_{M_i}\simeq\OO_{M_i}$. Assume
+\begin{equation}\label{frame:eq:latt}
+     \vol_{g_i}M_i=V>0,\qquad \diam_{g_i}M_i\longrightarrow\infty,\qquad
+     \inf_i\lambda_2^0(g_i)>0,\qquad
+     \inf_i\lambda_3(g_i)>0 .
+\end{equation}
+Allow \emph{arbitrary} $s_i>0$, and use the notation
+\[
+   h_i=s_i^{-2}g_i,\quad \omega_i=h_i(J_i\,\cdot,\cdot),\qquad
+   b_i=\vol_{h_i}B^{h_i}_1(p_i),\quad m_i=b_i^{-1}\dvol_{h_i}.
+\]
+Let $\Omega_i$ be the parallel complex volume form with the normalization of a unitary coframe, choosing its phase arbitrarily. We use real unit vectors $e_a$ in such a frame, so $|\Omega_i(e_1,e_2,e_3)|=1$ for an orthonormal Lagrangian frame.
+
+\begin{theorem}\label{frame:T1}\label{frame:th:main}
+Suppose $(M_i,h_i,p_i)$ converge in the pointed Gromov--Hausdorff sense to
+\[
+                       \R^j\times K,\qquad j\ge 1,\quad K\text{ compact}.
+\]
+The following conclusions hold.
+\begin{enumerate}
+\item If $j\ge2$, $K$ is a flat torus, allowing a point. The limiting measure is proportional to the product of Lebesgue and Haar measures.
+\item If $j=2$, the plane of the two splitting directions is isotropic for the Kähler form. The directions in $K$ are contained in its rotation by the complex structure. In particular $\dim K\le 2$.
+\item If $j=3$, the Euclidean three-plane contains a complex line.
+\item If $j=1$, then $b_i\to0$. For this assertion we use the interior estimate of Theorem~\ref{pri:T1}. 
+\end{enumerate}
+The linear algebra in (2) and (3) takes place in a real Euclidean space of dimension six with its standard $\SU(3)$ structure. It refers to the limits of evaluations on gradients of the indicated coordinates. We give a description in Sections~\ref{frame:sec:frame} and \ref{frame:sec:period}.
+\end{theorem}
+
+\paragraph{Flops.}
+For smooth projective flop models of a fixed simply connected smooth projective threefold with trivial canonical bundle, the third Hodge lattice is fixed. Here is the argument, also used in the project notes \cite{DegreeSupplements}. Indeed choose a smooth graph resolution with projections $p,q$ isomorphic over the common open set $U$. On either model the restriction on integral $H^3$ is injective by duality, since the third homology of the complementary curves vanishes. The graph map $q_*p^*$ and its transpose both restrict to the identity on $U$. They are inverse by this injectivity. They preserve Hodge types and are adjoint for the intersection pairings, hence give integral polarized Hodge isomorphisms. As $H^1=0$, degree three is primitive and its metric is determined by the Hodge structure and cup product. In degree two all classes are of type $(1,1)$ by contraction with a volume form and Bochner's theorem. Up to fixed volume conventions their norms come from the polar of the intersection cubic. Thus by Proposition~\ref{reallat:high} a sequence with \(b(P_i)\to\infty\) satisfies \eqref{frame:eq:latt}. See also \cite[Part~V]{FlopChains}.
+
+\section{Analytic preliminaries}\label{frame:sec:analysis}\label{frame:S2}
+
+Pass to pointed measured convergence, always with the measures $m_i$. By Ricci limit theory and the splitting theorem \cite{arXiv-1302.5555}, the measure on the product is $\dd x\,\dd\nu$ with a finite nonzero measure $\nu$ of full support on $K$. The factor is a compact $\RCD(0,N)$ space for some finite $N$, or a point. We use the ordinary product Dirichlet form. Our convention is $\Delta=\Div\nabla$ and $\Gamma(f,g)=\langle\dd f,\dd g\rangle$. We recall some details of approximation to specify the amount of regularity that the frame argument uses.
+
+On the product take finite sums of smooth compactly supported functions of $x\in\R^j$ times eigenfunctions of $-\Delta_K$. These functions and their Laplacians are bounded and Lipschitz. Indeed the compact factor has compact Sobolev embedding into $L^2$ by doubling and Poincaré, and its heat flow at positive time takes $L^2$ to bounded Lipschitz functions by the heat kernel and gradient bounds. This applies to eigenfunctions. This test space is dense in the form domain, by the spectral resolution on $K$ and the product formula. We use the usual Sobolev-to-Lipschitz property, meaning that a function of weak gradient at most one has a one-Lipschitz representative.
+
+\begin{lemma}\label{frame:T2}\label{frame:le:lift}
+For a test function $f$ as above one can choose smooth $f_i$ converging locally uniformly and strongly in $W^{1,2}$, with
+\[
+  |f_i|+|\nabla f_i|+|\Delta_i f_i|+|\nabla\Delta_i f_i|\le C_f,
+  \qquad
+  \int|\Hess f_i|^2\,\dd m_i\le C_f ,
+\]
+and $\Delta_i f_i\to\Delta f$ locally uniformly and strongly in $L^2$. The mixed scalar products of gradients of such approximations converge strongly in $L^2_{\loc}$ to the corresponding scalar products. For a Euclidean coordinate with cutoff, the Hessians converge to zero in $L^2$ on compact subsets of the region where the cutoff is one.
+\end{lemma}
+\begin{proof}
+Approximate $f-\Delta f$ by uniformly Lipschitz, uniformly bounded smooth functions $q_i$ of uniformly bounded support, converging to the datum under measured convergence. For instance use Lipschitz extension in a common metric realization on a large ball, a cutoff farther out and approximation in smooth charts with arbitrarily small loss of the Lipschitz bound. Solve $(1-\Delta_i)f_i=q_i$. The maximum principle and the gradient bound for the heat flow integrated against $e^{-t}\dd t$ give the uniform bounds for $f_i,\nabla f_i$, hence for the Laplacians and their gradients as well. By Mosco convergence \cite[Theorem~5.4]{arXiv-1605.07908} the resolvents converge strongly in $L^2$ and in energy, the latter also following by testing the equation with $f_i$. Equicontinuity gives the asserted uniform convergence on compact sets. The integrated Bochner identity bounds the Hessians.
+
+For clarity, on each fixed ball the scalar products of gradients are bounded in $W^{1,2}$ by the Hessian bounds. Local Rellich compactness applies with $m_i$. It also follows by approximation by averages on a finite small-ball net using the uniform Poincaré inequalities. The weak limit is determined by the identity for the Laplacian of a product, testing with approximations to compactly supported product tests. In this test one can use the global resolvent approximations. The tails are harmless by strong $L^2$ convergence and the uniform bounds. This proves the claimed strong convergence. Finally apply
+\[
+ \tfrac12\Delta_i|\nabla f_i|^2
+           =|\Hess f_i|^2+\langle\nabla f_i,\nabla\Delta_i f_i\rangle
+\]
+against a nonnegative smooth cutoff in the Euclidean variable, supported where $f$ is linear. Its approximants may be taken nonnegative, equal to zero outside a slightly larger compact region and with bounded gradients and Laplacians. Indeed compose the resolvent approximations to a cutoff with a smooth truncation zero below a small positive level and one above a larger level, and extend by zero across a collar where the truncation vanishes. In the first term after integration by parts use $|\nabla f_i|^2\to1$ and the zero integral of the cutoff Laplacian. In the last term move one derivative onto the cutoff and $f_i$, using $\Delta_i f_i\to0$ there. This proves the last assertion.
+\end{proof}
+
+On any fixed bounded cylinder we may also use functions pulled back from $K$ alone, or Euclidean coordinates alone, by taking a larger cutoff in the lemma. If two such approximations have the same limit on an open set, the $L^2$ norm of the difference of their gradients tends to zero on smaller compact sets. This follows either from the lemma or by one integration by parts with a cutoff. We always use the $h_i$ metric for tensor evaluations and the renormalized measures $m_i$ for local convergence.
+
+\section{Periods on the Euclidean factor}\label{frame:sec:basic}\label{frame:S3}
+
+Write $r_{i,a}$ for approximations to $x_a$ on a large cylinder, and $U_{i,a}=\nabla r_{i,a}$. The $U_{i,a}$ are bounded on each such cylinder and their Gram matrices converge strongly to the identity. Scalar evaluations of the parallel tensors $\omega_i$ and $\Omega_i$ on these fields converge strongly to constants on compact sets after extraction. In fact their gradients tend to zero in $L^2_{\loc}$, so this follows by Poincaré and a diagonal argument. Equivalently these constants are the values on an orthonormal $j$-frame in the standard real $\SU(3)$ space. To see this choose sample points where the finitely many evaluations and Gram entries approach their limits and pass to a limit of the frames in unitary coordinates. Denote the vectors by $u_a$ and write $\omega,\Omega,J$ for the algebraic structures on that space.
+
+The following two bounds on norms are useful. A bounded $h_i$-two-form supported in a ball of fixed radius has $g_i$-norm in $L^2$ at most
+\begin{equation}\label{frame:eq:scaling}
+    C s_i\sqrt{b_i}\longrightarrow0,\qquad
+        b_i\le \min\big(\vol B_1(0_{\R^6}),V s_i^{-6}\big).
+\end{equation}
+We used Lemma~\ref{reallat:le:small}, since \(s_i\sqrt{b_i}=s_i^{-2}\vol_{g_i}(B_{s_i}(p_i))^{1/2}\). In degree three the $L^2$ norm is unchanged under constant rescaling.
+
+Choose a smooth nonnegative top form $\rho(x)\,\dd x_1\wedge\cdots\wedge\dd x_j$ of integral one supported in the unit ball of $\R^j$. For fixed $R\ge1$ set
+\begin{equation}\label{frame:eq:bump}
+      B_{i,R}=R^{-j}\rho(r_i/R)
+              \dd r_{i,1}\wedge\cdots\wedge\dd r_{i,j}.
+\end{equation}
+Here and below use a cylinder that contains the indicated region and an outer collar. For example take a ball of radius $2R+2\diam K+10$ and use the coordinate approximation on a larger ball. On the outer collar the Euclidean norm exceeds $R$, and \eqref{frame:eq:bump} is extended by zero. It represents an integral class by pullback of the compactly supported generator, or by the regular fibre interpretation. This argument uses only maps defined near the support, with the outer boundary mapped away from the support.
+
+For $j=2$ one has $B_{i,1}\wedge B_{i,1}=0$ pointwise. Hence \eqref{frame:eq:scaling} and \eqref{frame:eq:latt} imply $[B_{i,1}]=0$ in real cohomology for large $i$. Pair with $\omega_i^2/2$ and divide the integral by $b_i$. Since $*(\omega_i^2/2)=\omega_i$, passage to the limit gives
+\[
+                       \nu(K)\,\omega(u_1,u_2)=0 .
+\]
+For $j=3$, use
+\[
+       \lim_{i\to\infty}\|B_{i,R}\|_{L^2(m_i)}^2
+               = R^{-j}\nu(K)\int_{\R^j}\rho^2\,\dd x .
+\]
+The integral here uses $h_i$ on forms. Since $b_i$ is bounded, for a sufficiently large fixed $R$ the ordinary degree-three Hodge norm is less than the lower bound in \eqref{frame:eq:latt}. The real class vanishes. Wedge with the parallel form $*_{h_i}\Omega_i$, divide by $b_i$ and pass to the limit. The result is $\Omega(u_1,u_2,u_3)=0$. Three real independent vectors in $\C^3$ have zero complex determinant exactly when they span a real three-plane containing a complex line. Indeed their complex span then has real dimension four, so the plane intersects its $J$-image in dimension two. This proves assertion (3) of Theorem~\ref{frame:th:main}.
+
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\section{A full frame on expanding balls}\label{sheet:sec:frame}\label{sheet:S2}\label{frame:sec:frame}\label{frame:S4}
+\begin{proposition}\label{sheet:T3}\label{sheet:pr:flat}
+Let closed Ricci-flat $n$-manifolds converge in pointed measured Gromov--Hausdorff sense to $(Z,d,m,o)$, normalizing by unit ball volumes. Suppose on expanding balls there are $n$ smooth vector fields $Y_{i,a}$ with uniformly bounded norms and divergences and with
+\[
+     \ip{Y_{i,a}}{Y_{i,c}}\to\delta_{ac}\quad\text{in }L^2_{\loc},
+          \qquad \nabla Y_{i,a}\to0\quad\text{in }L^2_{\loc}.
+\]
+Then $Z$ is the metric quotient of $\R^n$ by a closed additive subgroup acting by translations, and $m$ is proportional to Haar measure. If functions with uniformly bounded gradients have gradient components in the frame converging locally in mean square to fixed orthonormal vectors, their locally uniform limits are affine orthonormal coordinates on a Euclidean factor.
+\end{proposition}
+
+\begin{proof}
+We give the details of the action used in this assertion. We use the usual Ricci limit Dirichlet form with $\Gamma(f,f)=|\dd f|^2$, and write $W^{1,2}$ for its form domain. First construct operators
+\[
+                  D_a:W^{1,2}(Z)\longrightarrow L^2(Z).
+\]
+For real functions in the form domain we will prove
+\begin{align}
+   \Gamma(f,f)&=\sum_a (D_a f)^2,\qquad
+                 \int (D_a f)g=-\int fD_a g,\label{sheet:eq:dir}\\
+   \int (D_a f)(D_c g)&=\int (D_c f)(D_a g).
+                                                   \label{sheet:eq:comm}
+\end{align}
+Here and below use the normalized measures. Use the resolvent lifts of Lemma~\ref{frame:T2} for a countable dense family of $f=(1-\Delta)^{-1}q$ with bounded Lipschitz data of bounded support. The construction and bounds there apply to any Ricci limit, and these resolvents span a form core by the spectral theorem. Thus the $Y_{i,a} f_i$ are locally bounded in $W^{1,2}$ and converge after extraction strongly in $L^2_{\loc}$ by local Rellich compactness. This compactness follows also by approximation with averages on a finite net using uniform Poincaré inequalities. Let the limits be $D_a f$.
+
+For the first identity of \eqref{sheet:eq:dir} the Gram hypothesis identifies the sum of squares with the limit of $|\nabla f_i|^2$. The latter limit equals $\Gamma(f,f)$, for example by testing the product Laplacian identity against other resolvents, with the strong convergence of functions, Laplacians and energies. Equivalently, use the local lower bound for the energy measures and convergence of their total masses. For localization in the remaining identities use cutoffs equal to one on $B_R$ and with Lipschitz constant at most $2/R$, supported in $B_{2R}$. Integration by parts gives skew symmetry. For \eqref{sheet:eq:comm} integrate by parts in the antisymmetrized expression before passing to the limit. The bracket and the divergences tend to zero locally in $L^2$, so for fixed $R$ only the cutoff error remains. This is bounded by $C/R$ using global $L^2$ bounds for $f_i,g_i$ and their gradients. Let $R$ increase. The identities extend by continuity, and $D_a$ are local by the first identity. On bounded regions the same convergence of components holds for locally strong form approximations by density and the field bound, with an outer cutoff when necessary.
+
+We next realize $D_a$ by isometries. For a field $Y_{i,a}$ take its flow for bounded times, cutting it off outside expanding balls. All arguments on fixed bounded sets use only the original field. On such sets the Jacobians stay uniformly bounded above and below. Their deviation from one tends to zero in mean, by integrating the divergence along the flow. For fixed $R,T$ the mean over $B_R^2$ of
+\[
+       \sup_{|t|\le T}
+          |d(\phi_i^t x,\phi_i^t y)-d(x,y)|
+\]
+tends to zero. Indeed the absolute derivative is bounded by the integral of $|\nabla Y_{i,a}|$ along a minimizing segment, for almost every pair and time. Apply the segment inequality on a fixed larger ball and the Jacobian bounds.
+
+Here are details of passage to an action. For rational times take the joint measures of $(x,\phi_i^t x)$ on bounded sets, using vague convergence in pointed realizations. Bounded displacement gives full marginal measures $m$ in the limit. The distortion estimate implies that any two points in the support have equal distances in the two projections. Thus this support is the graph of an onto isometry, using completeness and full support of $m$. Flow compositions pass to the limit by taking joint measures of triples and using the graph property for each pair. The second pair has the same limit graph by the Jacobian bounds. Uniform bounded speed gives a continuous group for all times. Denote its pullback on functions by $U_a(t)$. This is a strongly continuous unitary group on $L^2$ preserving the form norm since it comes from measure preserving isometries. It is strongly continuous on $W^{1,2}$ as well, by weak continuity there and equality of norms.
+
+For the resolvents the fundamental theorem of calculus along trajectories passes to the limit to give
+\[
+                U_a(t) f-f=\int_0^t U_a(s)D_a f\,\dd s.
+\]
+Indeed test against a continuous function of bounded support, use the graph convergence and approximate $Y_{i,a}f_i$ in $L^2$ on the relevant ball by continuous functions of the limit with the Jacobian bound. Bounded speed extends graph convergence to every fixed time. The identity extends to the entire form domain. To check commutation, differentiate
+\[
+              \ip{D_c U_a(t) f}{U_a(t)g}_{L^2}.
+\]
+In the difference quotient of the first factor move $D_c$ to the other factor by skew symmetry. Strong form continuity and the $L^2$ derivative just proved give zero derivative by \eqref{sheet:eq:comm}. Thus $D_c U_a(t)=U_a(t)D_c$ on the form domain. Differentiation of $U_c(-s)U_a(t)U_c(s)f$ in $L^2$ now proves commutation of the groups. We obtain an isometric action $\tau_v$ of $\R^n$, whose pullback derivatives in the direction $v$ are $\sum v_aD_a$.
+
+The orbit map of any $p\in Z$ is one-Lipschitz. Indeed along $\tau_{tv}$ a one-Lipschitz function varies by at most $|t||v|$ by the derivative formula and \eqref{sheet:eq:dir}, first almost everywhere and then everywhere by continuity. Use local cutoffs on sufficiently large balls for distance functions. Conversely, for $C>1$ define
+\[
+             f_C(x)=\inf_{v\in\R^n}\{|v|+C d(x,\tau_v p)\}.
+\]
+This function is locally in the form domain, is $C$-Lipschitz, and varies along the action by at most the norm of the parameter change. The derivative formula in rational directions therefore gives $\sum(D_a f_C)^2\le1$. By the Sobolev-to-Lipschitz property it is one-Lipschitz. To apply the global property, cap at a large level and subtract that level, obtaining bounded support by the one-Lipschitz orbit bound. Thus $f_C(x)\le d(p,x)$. Let $C\to\infty$ and extract a bounded sequence of almost minimizing parameters. A limiting parameter sends $p$ to $x$ and has norm at most $d(p,x)$. This proves the metric quotient assertion. A closed additive subgroup consists of a linear subspace and a lattice in its orthogonal complement. Invariance gives Haar measure up to a constant. Finally the action derivative formula applies locally to the functions in the last assertion, either directly by integration on the approximants or by form convergence. Constant derivatives yield affine functions with coefficient vectors perpendicular to all periods. This proves the proposition.
+\end{proof}
+\section{Rotation and the transverse directions}\label{frame:sec:period}\label{frame:S5}
+
+For $j=2$ the two splitting vectors are orthogonal over $\C$ by Section~\ref{frame:sec:basic}. For $j\ge3$ there are always two complex independent splitting vectors. Indeed a real space of dimension at least three cannot be in a complex line. These choices yield a pair $a_i,b_i'$ of asymptotically complex orthonormal fields on growing balls. Explicitly use one of the $U_{i,a}$, and remove from the second its two limiting components along the first and its rotation, dividing by the positive limiting length of the remainder. Put
+\[
+                    c_i=\big(\Re\Omega_i(a_i,b_i',\cdot)\big)^\sharp .
+\]
+Together with their rotations, $a_i,b_i',c_i$ form an asymptotically orthonormal six-frame with covariant derivatives tending to zero in local $L^2$. We check the divergence hypothesis of Proposition~\ref{sheet:pr:flat}. Use harmonic approximations to the splitting coordinates on expanding balls, obtained by a diagonal choice. Interior gradient bounds are uniform and the Gram and Hessian limits follow by harmonic approximation and Bochner. These approximations give the same local gradient limits as Lemma~\ref{frame:le:lift} by integration by parts. A harmonic gradient and its rotation have zero divergence, the latter by skew symmetry. By alternation
+\[
+       \Omega_i(a_i,b_i',\cdot)=c\,\Omega_i(\nabla r_{i,1},\nabla r_{i,2},\cdot)
+\]
+after relabeling, for a constant $c$ bounded independently of $i$. Indeed a rotation of the first vector is complex dependent on it. The divergence of the metric dual on the right is zero since both Hessians are symmetric. Its real and imaginary parts give the last two fields up to sign.
+
+Apply Proposition~\ref{sheet:pr:flat}. The limiting coordinate directions are constant by Section~\ref{frame:sec:basic}. All unbounded Euclidean directions are accounted for by the $j$ coordinates since $K$ is compact. The remaining factor is a flat torus with Haar measure, proving (1).
+
+In particular the Euclidean directions and the torus tangent directions are now represented by orthogonal subspaces of the fixed six-dimensional space. To be explicit, in the original frame the components of gradients of approximations to functions pulled back from $K$ are given in the limit by the operators $D_a$ of Proposition~\ref{sheet:T3}. For a circle-valued character use the approximations of its real and imaginary parts, and divide the resulting complex-valued function by its modulus on a large compact cylinder. The modulus tends uniformly to one there. The pullback $\eta_i$ of the angular one-form of integral one has bounded norm and its frame components converge strongly in local $L^2$ to a constant vector $v$ by the derivative formula for the translation action. These vectors span the torus direction space. Evaluations on these forms and the Euclidean gradients converge to the corresponding constant evaluations of $\Omega$ and $\omega$, since the frames are asymptotically unitary with fixed phase.
+
+Take $j=2$ and use the three-form $B_{i,R}\wedge\eta_i$. It is integral by the compactly supported cup product on the cylinder followed by extension by zero. For any fixed character,
+\[
+    \limsup_i\|B_{i,R}\wedge\eta_i\|^2_{L^2(h_i)}
+        \ \le\ C R^{-2}\nu(K)|v|^2\int\rho^2\,\dd x .
+\]
+Here $L^2(h_i)$ uses ordinary volume. This follows from the convergence of evaluations and the upper bound for $b_i$. First choose $R$ large. Then for large $i$ the real cohomology class is zero by \eqref{frame:eq:latt}. Pairing with $*_{h_i}\Omega_i$ and dividing by $b_i$ gives
+\[
+                         \Omega(u_1,u_2,v)=0 .
+\]
+Thus $v$ belongs to the complex span of the two Euclidean directions. It is orthogonal to their real span, so belongs to the real span of $Ju_1,Ju_2$. This proves (2). In particular the assertion about the angular directions does not require any control on how fast the remaining dimensions shrink.
+
+\section{One Euclidean direction}\label{frame:sec:one}\label{frame:S6}
+
+Here the rotation of the linear coordinate supplies only one additional field. We prove (4) using a quantitative local exactness statement, and include the gluing details to explain the obstruction in the collapsed case.
+
+\begin{lemma}\label{frame:T4}\label{frame:le:exact}
+Let the limit be $\R\times K$ with $K$ compact. On a fixed large cylinder containing the support of $B_{i,1}$ let $\alpha_i=\dc r_{i,1}=-\dd r_{i,1}\circ J_i$. There cannot exist a fixed $\delta>0$ such that on every ball of radius $100\delta$ centered near the support one has
+\begin{equation}\label{frame:eq:exact}
+        \inf_f\|\alpha_i-\dd f\|_{L^2(m_i)}\longrightarrow0
+\end{equation}
+uniformly, with $f$ ranging over smooth functions on that ball. Use a cylinder large enough for all the balls, taking $\delta<1/100$.
+\end{lemma}
+
+\begin{proof}
+Suppose such a $\delta$ exists. Use a maximal $\delta$-separated set of centers in the closed unit strip, allowing a small fixed margin. By the unit strip we mean $|r_{i,1}|\le1$ in the chosen cylinder. The collar convention in \eqref{frame:eq:bump} ensures bounded distance to the base point. Use balls of radius $2\delta$ and a smooth partition $\rho_a$ on a neighborhood of the strip with derivatives bounded independently of $i$. The number of balls is bounded and the $m_i$-masses of balls of any fixed positive radius around these centers are bounded above and below by Bishop comparison. Take $f_a$ from \eqref{frame:eq:exact} with error tending to zero and normalize by means on the balls of radius $10\delta$. Poincaré gives local $L^2$ bounds. On edges between centers at distance at most $5\delta$ we have
+\[
+             f_a-f_b=c_{ab}+o_{W^{1,2}}(1)
+\]
+on both $7\delta$-balls, with bounded antisymmetric constants. Indeed use a ball of radius $14\delta$ about one of the centers containing both smaller balls, and the Poincaré inequality with enlargement. On every triangle the constants sum to $o(1)$ since a $2\delta$-ball around a vertex lies in the common domain where all three estimates hold, using the same enlarged comparison balls. Pass to a fixed finite simplicial complex of edges and triangles and a limiting real cocycle $c$. We may replace the constants by this limiting cocycle, with errors still tending to zero.
+
+Put $w_a=\sum_b\rho_b c_{ab}$ on the corresponding partition charts. Then $w_a-w_b=c_{ab}$ on overlaps, so $\tau_i=\dd w_a$ is a well-defined closed form. With $F_i=\sum_b\rho_b f_b$ we get
+\[
+                \alpha_i=\dd F_i+\tau_i+o_{L^2(m_i)}(1)
+\]
+on the strip. Indeed $F_i=f_a-w_a+o_{W^{1,2}}(1)$ on the chart. The space of real simplicial cocycles is spanned by a fixed finite set of integral ones, since its equations are integral. Their forms $\tau_i^{(l)}$ have uniformly bounded norm and integral periods, as is seen by adding the integer differences of the local primitives. Thus the forms $B_{i,1}\wedge\tau_i^{(l)}$ extended by zero are integral two-classes with $L^2(g_i)$ norm tending to zero by \eqref{frame:eq:scaling}. Each has zero wedge square because of the common axial differential, hence vanishes in real cohomology for large $i$. The same is true for the real linear combination using $c$, and $B_{i,1}\wedge\dd F_i$ is exact with the same support convention. Pair with $\omega_i^2/2$ and divide by $b_i$. The error is $o(1)$ by the $L^2$ estimate. Yet
+\[
+ \frac1{2b_i}\int B_{i,1}\wedge\alpha_i\wedge\omega_i^2
+        =\int\rho(r_{i,1})|\nabla r_{i,1}|^2\,\dd m_i
+                    \longrightarrow \nu(K)>0 .
+\]
+This proves the lemma.
+\end{proof}
+
+If $b_i$ is bounded below on a subsequence, the same lower bound up to a fixed factor holds on all unit balls in the fixed larger cylinder. The local primitive estimate Theorem~\ref{pri:T1} then gives \eqref{frame:eq:exact} at a uniform small radius, since $|\dd\alpha_i|\le 2|\Hess r_{i,1}|$ tends to zero in local $L^2(m_i)$. One may approximate the resulting Sobolev functions by smooth functions on slightly smaller balls. This contradiction proves (4).

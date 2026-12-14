@@ -1,0 +1,437 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\dvol}{\dd\mathrm{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\MF}{\mathcal M}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ph}{\Phi}
+\newcommand{\gi}{\gamma_i}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\oscB}{\operatorname{osc}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\volm}{\mathrm{vol}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\scal}[2]{(#1)^{-1}#2}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\dnu}{\dd\nu}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dm}{\dd\mathfrak m}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Test}{\mathrm{Test}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\grad}{\nabla}
+\newcommand{\Lipb}{\mathrm{Lip}}
+\newcommand{\oscmean}{\operatorname{osc}_2}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ent}{\mathcal N}
+\newcommand{\mm}{\mathcal W}
+\newcommand{\GI}{\mathcal I}
+\newcommand{\LipX}{\mathrm{Lip}(X)}
+\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
+\newcommand{\capx}{\operatorname{Cap}}
+\newcommand{\dbar}{\bar\partial}
+\newcommand{\fint}{\mathop{\rlap{\raise.20ex\hbox{\scriptsize$-$}}\!\int}\nolimits}
+\newcommand{\Gm}{\mathsf G}
+\newcommand{\pp}{\mathsf P}
+\newcommand{\J}{\mathsf J}
+\newcommand{\Et}{\mathsf E}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\Symm}{\operatorname{sym}}
+\newcommand{\dv}{\dd v}
+\newcommand{\op}{\operatorname{op}}
+
+\section{Rank at a Euclidean point}\label{cap:S1}
+
+Suppose that complete smooth Ricci-flat K\"ahler threefolds $M_i$, with a unit parallel complex volume form, converge in the pointed measured Gromov--Hausdorff sense to $(X,\dist,\m,o)$. The measures on $M_i$ can be constant multiples of Riemannian volume. We require the limit measure to be nonzero and locally finite. Let \(d\in\{3,5\}\) be the essential dimension of \(X\). Write \(\RR_d\) for the set where all measured tangents are Euclidean \(d\)-space with the usual normalized measure. We use the $W^{1,2}$ capacity with the full Sobolev norm. A property holds quasi-everywhere if it holds off a set of zero capacity.
+
+\begin{theorem}\label{cap:T1}\label{cap:th:main}
+For \(d=5\) there is a countable collection of real functions, each locally harmonic on a ball or a positive-time heat kernel with fixed pole, with the following property. Quasi-everywhere on $\RR_5$, some five of the functions, defined near the point, have strictly positive Gram determinant of their gradients there. Use the quasi-continuous representatives of the scalar products to compute the determinant.
+\end{theorem}
+
+For \(d=3\) the result of this chapter is Proposition~\ref{cap:pr:complex} below. It requires a condition on the limiting complex volume form and gives two real directions. Chapter~\ref{ch:lastdir} supplies the last direction at points of finite corrected entropy. No rate of convergence to a tangent space is assumed. The five-dimensional theorem only deals with $\RR_5$. It makes no assertion about the capacity of $X\setminus\RR_5$. Our motivation is to use locally defined orthonormal frames in integration by parts on a collapsed Calabi--Yau limit.
+
+The proof works with additional scalar products furnished by the parallel tensors upstairs. Given finitely many harmonic functions $f_j$ obtained as limits of $f_{i,j}$, take limits of
+\[
+ \ip{\dd f_{i,j}}{\dd f_{i,k}},\qquad
+ \ip{J_i\grad f_{i,j}}{\grad f_{i,k}},\qquad
+ |\partial f_{i,j}\wedge\partial f_{i,k}|^2 .
+\]
+They exist locally in strong $L^2$ after a subsequence and belong to $W^{1,2}_{\loc}$. The last quantities are computed using the complex structures on $M_i$. We first prove that on $\RR_5$ some pair has a positive last quantity quasi-everywhere. Thus there are two independent complex directions. The parallel tensors then give six ambient directions. A heat estimate will recover the rank of their projections onto the limit tangent space at the level of capacity.
+
+For \(d=3\) we assume, in this chapter, that the limiting complex volume form evaluated on any three horizontal gradients is zero almost everywhere. We may use a countable family of gradients spanning the tangent module, with all scalar evaluations taken on the same subsequence. The terminology is justified by adjoining any other lifted gradient to a real basis and taking the Gram determinant. Since the intrinsic rank is three, the additional gradient has zero orthogonal residual in the ambient six-space almost everywhere. Hence all the alternating evaluations on the additional gradients are determined by those on the basis. In particular the type projections of any harmonic triple have complex rank at most two almost everywhere. This is the one additional hypothesis in the three-dimensional argument.
+
+\subsection*{Conventions and compactness}
+We use the local calculus, convergence and capacity results of \cite{arXiv-1605.07908,arXiv-1703.04939,arXiv-1701.03906,arXiv-1903.04302,arXiv-1407.0809}. We recall the facts needed here. The limit is $\RCD(0,6)$. Balls are doubling and satisfy a scale invariant Poincar\'e inequality with dimensional constants. Locally bounded sequences in $W^{1,2}$ have locally strongly $L^2$ convergent subsequences on smaller balls. Energy is lower semicontinuous. Bounded $W^{1,2}$ functions have quasi-continuous representatives compatible with finite products and Lipschitz composition. An almost everywhere inequality of two such functions holds quasi-everywhere for their representatives. Strong $W^{1,2}$ convergence has a subsequence converging quasi-everywhere. These facts can be used locally after multiplying by Lipschitz cutoffs. For example, the sets where the absolute value of the representative exceeds $b>0$ have capacity at most $b^{-2}$ times the squared Sobolev norm.
+
+The notation $\fint_B$ denotes mean integral. Harmonic functions bounded on a slightly larger ball have interior gradient and mean squared Hessian bounds. On the smooth spaces these follow from the harmonic gradient estimate and
+\begin{equation}\label{cap:eq:bochner}
+ \tfrac12\Delta |\dd f|^2=|\Hess f|^2 .
+\end{equation}
+All scalar products considered above have local energy bounds by the product rule. For locally uniformly converging harmonic functions the gradient scalar products converge strongly in local $L^2$. Indeed by compactness they have limits, identified by the Laplacian of products and local convergence of the energy pairing. The same reasoning applies to functions with locally bounded gradients and Laplacians, using the integrated Bochner estimate on smaller balls. Heat kernels with poles in bounded sets at times in compact positive intervals are examples. All algebraic relations between the resulting bounded scalar functions pass to the limit and then hold quasi-everywhere. Throughout, countably many subselections can be made together.
+
+On balls converging to Euclidean balls, one can approximate linear coordinates on smaller concentric balls by harmonic functions with converging gradient products. This follows from local harmonic approximation, taking a radius with stable Dirichlet problem as in \cite{arXiv-1703.04939}. Equivalently, take harmonic replacements of approximations to the coordinates on a larger ball. The convergence on interior balls is uniform by the mean value and gradient estimates. We always leave room for this enlargement. In particular one can choose the harmonic functions on the original smooth sequence, take their limits and keep their gradient estimates. We will also use small rescalings of the limit balls. Assertions on such sequences, involving only mean integrals of the scalar products on finitely many fixed relative balls at each step, can be tested by a diagonal choice of smooth approximations.
+
+\section{Complex combinations at decreasing radii}\label{cap:S2}
+
+Write $f=(f_1,\ldots,f_d)$ for a real harmonic map. For complex row vectors $a\in\C^d$ use the Hermitian quadratic form
+\begin{equation}\label{cap:eq:mat}
+           A_B(a)=\fint_B|\dbar(a f)|^2 .
+\end{equation}
+On the limit the integrand denotes the scalar limit obtained above. The sum of the squared norms of the two type components is the squared norm of the complexified real differential.
+Put \(m=(d-1)/2\), \(k=m+1\), so that \(m+k=d\). We will make \(m\) rows approximately holomorphic. The other \(k\) rows supply a frame for the type projection.
+
+\begin{lemma}\label{cap:T2}\label{cap:le:dec}
+Fix an arbitrarily small $\epsilon>0$. There are $0<\theta<1/10$ and a tolerance for Euclidean approximation with the following consequence. Suppose balls $B_j=B_{\theta^j r_0}(x)$ and their fixed enlargements are within that tolerance of the corresponding Euclidean \(d\)-balls, in rescaled measured distance. Suppose $f$ is harmonic on the initial enlargement, is nearly a linear orthonormal coordinate map there, and is normalized to have mean real Gram matrix $I$ on $B_0$. The normalizations $f^{(j)}=L_j f$ to mean Gram matrix $I$ on $B_j$ exist, with $L_0=I$ and
+\begin{equation}\label{cap:eq:transport}
+  \|L_{j+1}L_j^{-1}\|,\ \|L_jL_{j+1}^{-1}\|\le\theta^{-\epsilon}.
+\end{equation}
+At step $j$ the form \eqref{cap:eq:mat} for $f^{(j)}$ has \(k\) eigenvalues bounded below by a fixed $c>0$. The sum of its \(m\) smallest eigenvalues is at most $C\theta^{3j/2}$. The real Gram matrix of $f^{(j)}$ is as close to $I$ in mean square on $B_j$ as prescribed in advance, by reducing the tolerances.
+\end{lemma}
+
+\begin{proof}
+Here are details of the scale induction. Use units with $B_j=B_1$, scaling the values as lengths, and require the map on $B_2$ to be within $\sigma$ in supremum norm of Euclidean coordinates up to translation and orthogonal change, in a measured approximation on $B_4$. A harmless change in the initial tolerances allows for normalization. In the infinitesimal-tolerance limit the real Gram matrix converges to $I$ on interior balls by harmonic compactness. Moreover the Hessians tend to zero in local mean square by \eqref{cap:eq:bochner}, testing against cutoffs with uniformly bounded Laplacian and subtracting a constant from $|\dd f|^2$. Such cutoffs on slightly larger balls are available under a Ricci lower bound \cite{CC}. Thus all the complex Gram entries tend to constants by Poincar\'e. Their limit comes from \(d\) real orthonormal covectors in a Hermitian three-space, by evaluation at good points. For \(d=5\) projection to either type has rank three. For \(d=3\) the vanishing assumption is a closed algebraic condition on the Gram entries, so in this comparison the projection has rank at most two and hence exactly two by real independence. Thus the \(k\)-th largest eigenvalue of \(A\) is uniformly positive by compactness, and the remaining \(m\) eigenvalues tend to zero.
+
+The real approximation condition propagates. For fixed $\sigma$ let the measured distance tolerance tend to zero. On the Euclidean limit the harmonic error from a linear map has interior second derivatives bounded by $C\sigma$ and first derivatives bounded by $C\sigma$. Taylor approximation on $B_{2\theta}$ followed by normalization on $B_\theta$ gives, in the new units, error at most $C\theta\sigma$. Indeed normalization of the mean Gram matrix changes the derivative at the center to within $C\theta\sigma$ of an orthogonal matrix. The normalizing matrix and its inverse have norms at most $1+C\sigma$. Choose $\theta$ small and then $\sigma$ small. Compactness gives the same conclusions with strict room in the desired bounds for sufficiently small distance tolerance. This also proves the assertion on the mean squared real Gram error. Comparisons in changing approximations are legitimate since the limiting identifications are Euclidean isometries.
+
+For the quantitative decay let $b$ be the square root of the sum of the \(m\) small eigenvalues at the current step. Use \(m\) orthonormal rows \(a_l\) realizing this sum. If $b=0$ the conclusion at the next step is immediate. Otherwise consider the $(0,1)$-forms
+\[
+                \beta_l=b^{-1}\dbar(a_l f),\qquad 1\le l\le m .
+\]
+They are rough harmonic on the smooth spaces, since $\Ric=0$, the differential of a harmonic function is harmonic and the type projection is parallel. For a statement on limit balls one first chooses the diagonal approximants with all mean errors negligible compared to $b^2$. The forms have total mean square one on $B_1$. By subharmonicity of their squared norms and the interior mean value inequality, they are bounded on $B_{3/4}$, with bounded gradient energy there by Caccioppoli on a slightly larger ball.
+
+Let the tolerances tend to zero for a fixed $\theta$. We choose \(k\) fixed linear combinations of $\dbar f_j$ after subselection to have limiting Gram matrix $I$ and gradient energy tending to zero on interior balls. Call them $E_a$. The contractions $\ip{\beta_l}{E_a}$ converge strongly in local $L^2$ on $B_{3/4}$. They tend to harmonic functions. Indeed their Laplacians are contractions of the first derivatives, tending to zero in $L^1$. One can test against compactly supported functions with convergent values and weakly convergent Laplacians, or use harmonic approximation and the energy pairing. In the Euclidean limit a test of the first kind is obtained by composing a smooth test function with the converging harmonic coordinates, with an outer cutoff in a collar on which the composition vanishes.
+
+In both dimensions the sum of the squared contractions recovers \(|\beta_l|^2\) in local \(L^1\), with error tending to zero. For \(d=5\) this follows by the convergence of the frame Gram matrix to the identity in measure and the interior bound. For \(d=3\) take the scalar limits on each individual ball first, at its fixed \(b>0\). Where the chosen two rows are independent, \(\beta_l\) belongs to their complex span by the rank condition above. Thus the same Gram argument applies there. On any strictly interior ball the exceptional fraction tends to zero, and the mean value bound for the normalized form bounds its contribution. Equivalently one may take smooth diagonal approximants for which every scalar integral in this comparison has error \(o(1)\) after the division by \(b^2\). No rank restriction on the type projections of three arbitrary gradients on the smooth approximants is required.
+
+Subtracting the values at the center of the limiting harmonic functions in these frames gives
+\[
+       \sum_l \fint_{B_\theta}
+              \left|\beta_l-\sum_a c_{la}E_a\right|^2
+                    \le C\theta^2+o(1)
+\]
+with bounded constants $c_{la}$. In the original rows this is a change of size $O(b)$. Here $b\to0$ by the type rank calculation. After the real normalization for the new ball the changed rows can be orthonormalized with bounded cost. The new sum of the \(m\) least eigenvalues is thus at most $(C\theta^2+o(1))b^2$. We choose $\theta$ initially so that this is at most $\theta^{3/2}b^2$ for small enough tolerances, with the absolute constants just obtained. The compactness argument proves the one-step assertion uniformly. Iteration proves the lemma.
+\end{proof}
+
+We state explicitly how we use this conclusion simultaneously at different centers. From now on take $\epsilon=10^{-5}$. We may work on a countable cover of $\RR_d$ by compact sets $S$ in balls with fixed harmonic coordinates $f$ for which the preceding estimates hold at all centers in $S$. To obtain the cover, fix successively smaller dyadic initial radii, impose closeness to Euclidean balls at every radius up to a fixed large multiple of the initial radius, and use a finer tolerance than the one required. The conditions with closed tolerances give closed sets locally, by continuity of rescaled pointed balls and measures, or one may take closures with a slightly enlarged tolerance. Restrict to bounded sets. Use finitely many centers in each bounded piece and choose harmonic approximations on larger balls about them as above. Nearby centers can use the same coordinates on the initial ball by restriction and translation, with bounded initial normalizations. The initial maps exist with the needed accuracy by compactness as the finer tolerance tends to zero. Each member of the cover can be further restricted to arbitrarily small compact pieces. In these local arguments fix the length unit and allow constants depending on the piece.
+
+\begin{lemma}\label{cap:T3}\label{cap:le:pairs}
+After such restriction, there are \(m\) complex coefficient rows \(a_l(x)\) on $S$, orthonormal and H\"older of exponent $1/2$, with
+\begin{align}
+  \sum_l\fint_{B_r(x)}|\dbar(a_l(x) f)|^2 &\le C r,\label{cap:eq:pair}\\
+ \left|\bigwedge_{l=1}^m\partial(a_l(x) f)\right|^2
+                        &\ge c r^{4\epsilon}
+    \quad\text{on a fraction at least $1-\tau$ of }B_r(x) . \label{cap:eq:lower}
+\end{align}
+Here $\tau>0$ can be prescribed in advance by reducing the tolerances in Lemma~\ref{cap:le:dec}. The coefficients inside each ball are constant, and $0<r<r_*$ with $r_*>0$ uniform on the piece.
+\end{lemma}
+\begin{proof}
+In the fixed coordinates the real mean Gram matrix at radius $r$ is bounded below by $c r^{2\epsilon}I$ by \eqref{cap:eq:transport}. The \(k\)-th largest eigenvalue of $A$ is at least $c r^{2\epsilon}$, and the \(m\) least are at most $C r^{3/2-2\epsilon}$. For the latter estimate use the \(m\)-dimensional subspace transported by $L_j$ and the bound on its inverse. Intermediate radii follow by inclusion, doubling and the min-max principle. The low eigenspaces at $r$ and $r/2$ have projections differing by at most $C r^{3/4-2\epsilon}$, by evaluating rows of the first space on the smaller ball and using its spectral gap. The same estimate compares centers within distance $r$ by using a common larger ball. Thus the limiting \(m\)-planes are H\"older, and we may use orthonormal rows given by projection of \(m\) fixed rows and Gram--Schmidt locally. The error in replacing the finite-scale plane by the limiting one is $O(r^{3/4-2\epsilon})$. Local boundedness of the unnormalized gradients proves \eqref{cap:eq:pair}.
+
+At the geometric radii a fraction arbitrarily close to one has real Gram matrix at least $c r^{2\epsilon}I$, by the normalized mean square estimate. For intermediate radii use the next larger geometric ball and doubling, taking the tolerance after fixing $\theta$. On a fraction arbitrarily close to one the antiholomorphic parts in \eqref{cap:eq:pair} have sum of squares $O(r)$. Every unit combination of the rows has full differential of squared norm at least $c r^{2\epsilon}$ at those points. Subtracting the contribution of the antiholomorphic part proves \eqref{cap:eq:lower}.
+\end{proof}
+
+\section{A logarithmic estimate}\label{cap:S3}
+
+Our purpose is to exclude complex rank below \(m\) on a set of positive capacity in $S$. There is a difficulty in applying the logarithm to \eqref{cap:eq:lower}. The rows depend on the center and the error in \eqref{cap:eq:pair} is an absolute estimate. The following construction only pays for derivatives of the varying rows where the exterior product is small.
+
+\subsection{Implicit choice of scale}
+Work first on the smooth approximations, writing $f$ for the approximating harmonic functions. Choose finite sets $S_i$ tending to $S$ in a common metric realization of the measured convergence. Extend the limiting rows as bounded H\"older functions to the common space, using the extension theorem for scalar Lipschitz functions in the square-root distance. The extension need not preserve orthonormality. On $M_i$ write $\rho=\dist(\cdot,S_i)$. There are approximating rows $a_l(y,R)$ with
+\begin{equation}\label{cap:eq:smoothrow}
+ |a_l(y,R)-a_l(y)|\le C R^{1/2},\qquad
+ |\dd_y a_l(y,R)|+|\partial_R a_l(y,R)|\le C R^{-1/2}.
+\end{equation}
+For example use Lipschitz partitions on maximal separated nets at successive dyadic radii and interpolate smoothly in log radius. Doubling bounds the overlap and gives \eqref{cap:eq:smoothrow}. One can keep the rows fixed for large radii. The estimates hold for weak spatial derivatives. Differentiations below can also be carried out by smoothing at a much smaller scale on each fixed smooth manifold.
+
+For constant rows $a=(a_1,\ldots,a_m)$ put
+\[
+           D_a=\lambda\,\bigwedge_{l=1}^m\partial(a_l f),
+        \qquad W_a=|D_a|^2 ,
+\]
+where $\lambda>0$ is a fixed sufficiently small constant. Write $W(y,R)=W_{a(y,R)}(y)$. Let $p=16$, $\chi(z)=(2z-1)_+^2$ for $0\le z\le1$, and $0<\eta<1/16$. Define a positive function $Q$ by
+\begin{equation}\label{cap:eq:implicit}
+    Q\big(1-\chi(\rho/Q^p)\big)=\eta+W(y,Q^p),\qquad
+                   R=Q^p,\quad z=\rho/R\le1 .
+\end{equation}
+Work in a fixed small neighborhood of $S_i$ such that $\rho\le 2^{-p-2}$ there. There is a unique solution with $\eta\le Q<1/2$. Indeed the left side increases from zero at $Q=\rho^{1/p}$ (with the evident convention at $\rho=0$) and has derivative
+\[
+            A=1-\chi(z)+pz\chi'(z)\ge1 .
+\]
+It is $1/2$ at $Q=1/2$. The derivative in $Q$ of the $W$ term is at most $C\lambda^2 Q^{p/2-1}$ by \eqref{cap:eq:smoothrow}, and $W\le C\lambda^2$. This proves the assertion and gives local Lipschitz regularity. Put $H=\log(e^2/Q)$.
+
+For each fixed $\eta$ we work sufficiently far along the approximating sequence. Estimates below will be independent of $\eta$. On every ball centered at $S_i$ of small radius $r$ in the range used below, the conclusions of Lemma~\ref{cap:le:pairs} hold for the extended rows at that center, up to changing fixed constants. Here and below the radii are bounded away from zero for fixed $\eta$. This follows by compactness and strong convergence of the scalar products. To transfer a lower bound on a fraction one can first use a smaller concentric ball and slightly reduce the lower bound. To transfer the integral upper bound one can use a larger ball.
+
+\subsection{Pointwise estimates}
+Use the following nonnegative quantities and one-form, with the rows evaluated at $(y,R)$ after taking the indicated constant-row derivatives.
+\[
+ L=\sum_j|\Hess f_j|,\quad
+ T=\sum_l|\nabla\dbar(a_l f)|,\quad
+ U=|\nabla D_a|,\quad
+ Z=\dd W_a,\quad
+ E=\sum_l|\dd[a_l(y,Q^p)]|.
+\]
+We have $U+T\le C L$. The constants below can depend on the local gradient bound. Direct differentiation gives
+\begin{align}
+  A\,\dd Q &= Z+E_1+E_2,\quad |E_1|\le C\sqrt Q\,E,\quad
+        |E_2|\le C(Q/R)\sqrt{\chi(z)},\label{cap:eq:DQ}\\
+ E&\le C R^{-1/2}+C R^{1/2}|\dd Q|/Q
+     \le C R^{-1/2}+ C R^{1/2}L/\sqrt Q .\label{cap:eq:E}
+\end{align}
+For the last bound move the $Q$ derivative of $W$ to the left as in the existence argument. In particular $|\dd Q|\le C(\sqrt Q L+Q/R)$.
+
+The Bochner and algebraic estimates that retain the logarithmic cancellation are
+\begin{align}
+      \Div Z&\ge 2U^2-C L(T+E),\label{cap:eq:divZ}\\
+      |Z|^2 &\le 2W U^2+C W U T,\qquad |Z|\le2\sqrt W U .
+                                                        \label{cap:eq:kato}
+\end{align}
+Here and below $W=W(y,R)$. To verify \eqref{cap:eq:divZ}, with fixed rows each $\partial(a_l f)$ is rough harmonic. For \(m=2\), in the rough Laplacian of their exterior product the cross derivatives pair a $(1,0)$ with a $(0,1)$ derivative. By symmetry of the Hessian the $(0,1)$ derivative of $\partial(a_l f)$ is bounded by $|\nabla\dbar(a_l f)|$. The derivative of the coefficients in the divergence of $Z$ has size at most $C LE$. For \eqref{cap:eq:kato}, in a real orthonormal frame paired by $J$ the $(0,1)$ part of $\nabla D_a$ has size at most $C T$. For a purely $(1,0)$ derivative the real part of the Hermitian contraction with $D_a$ has squared norm at most $WU^2/2$. Adding the other type and using its bound by $U$ as well gives the displayed estimate since $Z$ is twice the real part.
+
+\subsection{Reduction to level estimates}
+Let $b=1/2$, $F=H^{(1-b)/2}$. We prove a local energy estimate, using a cutoff $\zeta$ equal to one on a fixed smaller neighborhood of $S_i$ and supported in the neighborhood in question. Arrange that $\rho$ is bounded below uniformly where $\dd\zeta\ne0$. Then $Q$ is bounded below there as well. The constants in the following estimates are independent of $\eta$ and of the sufficiently late approximant. Put
+\[
+ \mathcal A=\int\zeta^2|\dd F|^2,\qquad
+ \mathcal B=\int_{\supp\zeta} Q^{-2}(E^2+T^2),\qquad
+ \mathcal D=\int_{\supp\zeta\cap\{z>1/2\}} R^{-2} H^{-b}.
+\]
+Integrals use the normalized smooth measure. We claim
+\begin{equation}\label{cap:eq:reduce}
+              \mathcal A\le C(1+\mathcal B)+C_*\mathcal D.
+\end{equation}
+Here and below $C_*$ denotes constants depending only on dimension and the fixed numerical choices $p,b,\chi$. In \eqref{cap:eq:divZ} test with $\zeta^2 Q^{-1}H^{-b}$. Terms with $\dd\zeta$ are bounded by a constant, using $\int L^2\le C$ on the working region. Terms with $Q^{-1}L(T+E)$ are bounded in integral by $C(1+\mathcal B)$. After integration by parts the main term on the right, including the factor $\zeta^2 Q^{-1}H^{-b}$, has integrand inside this factor
+\[
+          (1-b/H)\frac{|Z|^2+\ip{Z}{E_1+E_2}}{AQ}.
+\]
+By \eqref{cap:eq:kato}, $A\ge1$ and $W/Q\le1-\chi$, subtracting the $|Z|^2$ term from $2U^2$ leaves at least
+\[
+                   c(H^{-1}+\chi)U^2-C UT .
+\]
+The $E_1$ term is bounded by $C U E$, and the $E_2$ term is absorbed by half the $\chi U^2$ term at cost $C Q R^{-2}\mathbf 1_{\{z>1/2\}}$. It follows that
+\[
+            \int \zeta^2 Q^{-1}H^{-1-b} U^2
+                        \le C(1+\mathcal B)+C_*\mathcal D .
+\]
+The coefficient of $\mathcal D$ is universal by $|Z|\le2\sqrt W U$ and $|E_2|\le4(Q/R)\sqrt\chi$. Using \eqref{cap:eq:DQ} in $|\dd F|^2=C_b H^{-1-b}|\dd Q|^2/Q^2$ now gives \eqref{cap:eq:reduce}.
+
+\subsection{Level estimates and absorption}
+For every sufficiently large integer $k$ let
+\[
+     V_k=\{k\le H<k+1\},\quad r_k=e^{p(2-k)},\quad
+     \mathcal A_k=\int_{\{k/4<H<k\}}\zeta^2|\dd F|^2 .
+\]
+On $V_k$ the radius $R$ lies between $e^{-p}r_k$ and $r_k$, and $\rho\le r_k$. Thus for all sufficiently large $k$ the relevant sets are contained in $\{\zeta=1\}$. Only finitely many $V_k$ are nonempty for fixed $\eta$. Cover $V_k$ by balls of radius $2r_k$ about a maximal $r_k$-separated subset of $S_i$. Their fixed enlargements have bounded overlap. We always take $k$ large enough that the enlarged balls still have $\zeta=1$.
+
+On a fraction at least $1-2\tau$ of each such ball one has $H<k/4$. Indeed use \eqref{cap:eq:lower} with the rows at its center. If $H\ge k/4$, the rows in \eqref{cap:eq:implicit} differ from these by at most $C(r_k^{1/2}+e^{-pk/8})$, with a change in the constant to account for $e^{2p}$. At the same time $W\le Q\le e^{2-k/4}$. These bounds contradict the lower bound $c\lambda^2 r_k^{4\epsilon}$ there for large $k$, since $4p\epsilon<1/4$. The fraction assertion also applies on fixed larger concentric balls.
+
+Apply the scale invariant Sobolev--Poincar\'e inequality with output exponent $3$ to $F$ truncated between its values at $H=k/4$ and $H=k/2$. The gap is a constant multiple of $k^{(1-b)/2}$. Subtract the lower truncation level. The resulting function is supported on a fraction at most $2\tau$ of the ball. Its mean square is bounded by $(2\tau)^{1/3}$ times the square of its normalized $L^3$ norm, and the latter is bounded by $C_* r_k^2$ times the mean squared gradient on a fixed enlargement. In the last step one can subtract the mean and use that the zero set has relative measure at least $1/2$. We use here the ordinary local Sobolev inequality under nonnegative Ricci curvature \cite{SC}. Summing, for the union $U_k$ of the covering balls enlarged by any specified fixed factor,
+\begin{equation}\label{cap:eq:lev}
+      r_k^{-2}\m_i(U_k\cap\{H\ge k/2\})
+                      \le C_*\tau^{1/3} k^{b-1}\mathcal A_k .
+\end{equation}
+Here $\m_i$ denotes the smooth measure. Thus the cost in $\mathcal D$ on $V_k$ is at most $C_*\tau^{1/3}\mathcal A_k/k$. The bands in $\mathcal A_k$ have multiplicative width four. In particular for any $k_0$ large,
+\begin{equation}\label{cap:eq:Dcost}
+  \mathcal D\le C_{k_0}+ C_*\tau^{1/3}\mathcal A .
+\end{equation}
+Indeed at a given value of $H$ the sum of $1/k$ over $H<k<4H$ is bounded by a universal constant. We fix the small $\tau$ at the outset so that the contribution of \eqref{cap:eq:Dcost} to \eqref{cap:eq:reduce} is bounded by a constant plus $\mathcal A/4$. We use enlargements by fixed numerical factors throughout.
+
+It remains to estimate $\mathcal B$. By \eqref{cap:eq:E} and \eqref{cap:eq:lev},
+\begin{equation}\label{cap:eq:Ecost}
+ \int_{V_k} E^2
+    \le C r_k k^{b-1}\mathcal A_k + C r_k e^k\int_{V_k} L^2.
+\end{equation}
+For $T$, freeze the rows at the center of each covering ball $B$ and write $\beta_l=\dbar(a_l f)$ for those fixed rows. On $2B$ we have $|\beta_l|^2\le C r_k$ by \eqref{cap:eq:pair} on $4B$, rough harmonicity and the mean value estimate. On $B\cap V_k$ the pointwise squared error in $T$ from freezing is bounded by $C r_k L^2$ in the sense that
+\[
+                 T^2\le C\sum_l|\nabla\beta_l|^2+C r_k L^2 .
+\]
+Test the rough harmonic equations by the forms times the square of a cutoff. Take the cutoff to be a spatial cutoff between $B$ and $2B$ times the piecewise linear function of $H$ rising from zero at $k/2$ to one at $k$. The squared derivative of this last function is at most $C k^{b-1}|\dd F|^2$ on the intervening band and vanishes elsewhere. Thus by Caccioppoli, bounded overlap and \eqref{cap:eq:lev},
+\begin{equation}\label{cap:eq:Tcost}
+             \int_{V_k} T^2
+         \le C r_k k^{b-1}\mathcal A_k+C r_k\int_{V_k}L^2 .
+\end{equation}
+Since $Q^{-2}\le C e^{2k}$ on $V_k$ and $p=16$, the sum of the right sides of \eqref{cap:eq:Ecost} and \eqref{cap:eq:Tcost} with this extra factor, over $k\ge k_0$, is at most $C+C e^{-k_0}\mathcal A$. Below $k_0$, \eqref{cap:eq:E} and $T\le C L$ suffice. Increasing $k_0$ after fixing all local data, we obtain from \eqref{cap:eq:reduce}
+\begin{equation}\label{cap:eq:bounded}
+                         \mathcal A\le C .
+\end{equation}
+
+\subsection{Consequence for capacity}
+We can use \eqref{cap:eq:bounded} to bound $\zeta F$ locally in the full Sobolev norm. For the $L^2$ term use Poincar\'e and the fact that $F$ is bounded on a fraction of a fixed ball bounded away from zero. For instance use the fraction bound at a fixed large $k$ on a ball centered at $S_i$. The same argument works for $\zeta F$ on a fixed larger ball, since the cutoff derivative costs a bounded amount. Take cutoffs defined by $\rho$ with fixed inner and outer radii. At each fixed $\eta$ pass to the limit to get a Sobolev function $F_\eta$ including this cutoff, with uniformly bounded norm.
+
+We keep the same coefficient rows for both conclusions, including in dimension three. Write \(G_a(y)=|\bigwedge_l\partial(a_l f)(y)|^2\) for constant rows \(a\), computed from the limiting type Gram entries. For \(y\in S\) put \(G(y)=G_{a(y)}(y)\) using their quasi-continuous representatives and the continuous choice of rows. On the smooth spaces in \(\rho<\eta^p/2\) we have \(\chi=0\). By \eqref{cap:eq:smoothrow}, bounded gradients and the uniform bound for the rows,
+\[
+ Q\le \eta+C\lambda^2G_{a(y)}(y)+C\lambda^2 Q^p
+\]
+with the smooth Gram entries on the right. Fix \(\lambda\) sufficiently small at the outset to absorb the last term. On passing to the limit we get, quasi-everywhere on \(S\),
+\begin{equation}\label{cap:eq:FH}
+       F_\eta\ \ge\
+       \left(\max\left\{1,\log\frac{e^2}{2\eta+C G}\right\}\right)^{(1-b)/2}.
+\end{equation}
+To justify the last passage, cover \(S\) by finitely many open balls of radius \(h<\eta^p/10\) centred on \(S\), using the common metric realization. On twice each ball replace the continuous rows by their values at its centre at the cost of \(O(\sqrt h)\) in the denominator. For sufficiently large smooth index the cutoff is one and \(\rho<\eta^p/2\) there. For the frozen rows the inequality passes by strong local \(L^2\) convergence and then holds quasi-everywhere on the open ball by Sobolev comparison. Take a countable sequence \(h\downarrow0\) and use continuity of the polynomial expression in its row entries and bounded quasi-continuous Gram entries. This proves \eqref{cap:eq:FH}.
+
+In addition, for the same rows the opposite type parts vanish quasi-everywhere on \(S\). In fact on balls of radius \(h\) in the preceding cover, \eqref{cap:eq:pair} on the doubled ball and subharmonicity give squared norms at most \(Ch\) for the rows frozen at the centre. Apply the mean value estimate before taking the limit, at fixed \(h\). These inequalities again hold quasi-everywhere on the smaller open balls and one passes to the same countable limit.
+
+Taking \(\eta\downarrow0\) in \eqref{cap:eq:FH}, the capacity bound for the level sets of \(F_\eta\) implies \(G>0\) quasi-everywhere on \(S\). The real and imaginary parts of the \(m\) differentials therefore have real rank \(2m\) there. Indeed the differentials are of type \((1,0)\) with nonzero exterior product in a positive Hermitian Gram space, and the conjugates have the other type. All the required Gram relations hold on a common set of full capacity by polynomial identities for the original finite tuple. We have proved the following.
+\begin{proposition}\label{cap:T4}\label{cap:pr:complex}
+For the countably many local harmonic maps above, quasi-everywhere on \(\RR_d\) some such map has real gradient rank at least \(d-1\), and \(m\) of its components have nonzero exterior product of their \((1,0)\) differentials. In dimension three we assume the vanishing of the horizontal complex volume form.
+\end{proposition}
+
+\section{An estimate for the projected scalar products}\label{cap:S4}
+
+We prove an estimate on a smooth complete manifold of nonnegative Ricci curvature with dimension $n$. Use any constant multiple $\m$ of volume. Let $p_s(x,y)$ denote its heat kernel. For bounded compactly supported vector fields $U,V$ define
+\[
+ \mathcal J_s(U,V)(y)=
+     \frac{4s}{p_{2s}(y,y)}
+      \int (U_y p_s(x,y))(V_y p_s(x,y))\,\dd\m(x).
+\]
+The normalization makes $\mathcal J_s(U,V)=\ip{U}{V}$ on Euclidean space.
+
+\begin{lemma}\label{cap:T5}\label{cap:le:heat}
+For smooth compactly supported fields $U,V,D$ of supremum norm at most one,
+\begin{equation}\label{cap:eq:heat}
+ \left\|\frac1t\int_t^{2t}\mathcal J_s(U,V)\,\dd s\right\|_\infty\le C_n,\quad
+ \frac1t\int_t^{2t}\|D\mathcal J_s(U,V)\|_2^2\,\dd s
+       \le C_n(\|\nabla U\|_2^2+\|\nabla V\|_2^2+\|\nabla D\|_2^2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $w_t(y)=\m(B_{\sqrt t}(y))$, $K_s(x,y)=w_s(y)^{-1}\exp(-\dist(x,y)^2/(Cs))$, allowing a dimensional enlargement of $C$ at each use. We use
+\begin{equation}\label{cap:eq:pest}
+     p_s+\sqrt s|\dd_y p_s|+s|\Delta_y p_s|\le C K_s,
+                \qquad p_s(y,y)\ge c/w_s(y) .
+\end{equation}
+The first two upper estimates and the lower bound are standard \cite{arXiv-1407.5289}. For the Laplacian use
+$\Delta_y p_s=-\int\ip{\dd_z p_{s/2}(x,z)}{\dd_z p_{s/2}(y,z)}\,\dd\m(z)$.
+The kernels $K_s$ have bounded mass in each variable, and convolution of $K_s$ and $K_u$ is bounded by $C K_{s+u}$. These facts follow by doubling, reserving part of the exponential for the distance between the endpoints and integrating the shorter kernel. Either endpoint can be used for the volume factor, after enlarging $C$. This proves the supremum bound, even before time averaging.
+
+Set $a=\Div D$, $S=\Symm\nabla D$ and
+\[
+                C_s(x,y)=(D_x+D_y)p_s(x,y).
+\]
+The estimates we need are
+\begin{align}
+      \iint w_t(y)|C_s|^2\,\dd\m(x)\dd\m(y)
+           &\le C\|\nabla D\|_2^2,\qquad t/2\le s\le2t,\label{cap:eq:comone}\\
+ \int_t^{2t}\!\!\iint w_t(y)|\dd_y C_s|^2\,\dd\m(x)\dd\m(y)\,\dd s
+           &\le C\|\nabla D\|_2^2 .\label{cap:eq:comtwo}
+\end{align}
+For \eqref{cap:eq:comone} use the commutator identity
+\[
+ [D,P_s]=\int_0^s P_{s-u}[D,\Delta]P_u\,\dd u,\qquad
+ [D,\Delta]v=-\Div(2S\grad v)+\ip{\dd a}{\dd v}.
+\]
+The second formula follows by pairing with a test function and integrating by parts. The kernel on the left in the first identity, with input variable $x$, is $C_s(x,y)+a(x)p_s(x,y)$. Integrating the derivative of $a$ by parts on the right gives integrals of products of two gradient kernels against $2S-ag$, and a term with $-a p_{s-u}\Delta p_u$. For $u<s/2$ integrate this last term by parts in time using $\Delta p_u=\partial_u p_u$. The Laplacian is then on the longer-time factor, and the additional terms are an endpoint term and a convolution at $u=s/2$.
+
+To detail the bound, with $b_0=|\nabla D|$ all the terms are bounded by sums of $C b_0(x)K_s(x,y)$ and expressions of the form
+\[
+      C\int_{[0,s]}
+      \int K_{s-u}(y,z)b_0(z)K_u(z,x)\,\dd\m(z)\,\dd\gamma(u),
+\]
+where $\gamma$ has bounded mass, from the densities $1/s$, $1/\sqrt{u(s-u)}$ and an atom at $s/2$. Squaring by Cauchy--Schwarz gives a factor $C K_s(x,y)$ times the expression with $b_0^2$ in place of $b_0$. Since $w_t(y)K_s(x,y)\le C$ in the indicated time range, integrating in $x,y$ proves \eqref{cap:eq:comone}. These manipulations can first be performed on truncated time intervals, using the kernel approximation to the identity at the ends.
+
+For \eqref{cap:eq:comtwo} the heat equation gives
+\[
+     (\partial_s-\Delta_y) C_s=
+       \Div_y((ag-2S)\grad_y p_s)-a\Delta_y p_s .
+\]
+Multiply by $w_t(y) C_s$. Volume comparison gives the local Lipschitz bound $|\dd w_t|\le C w_t/\sqrt t$ by inclusion of nearby balls. In the energy inequality use \eqref{cap:eq:comone} and
+\[
+      \int\big(|\dd_y p_s|^2+t|\Delta_y p_s|^2\big)\,\dd\m(x)
+                         \le C/(t w_t(y)).
+\]
+In more detail the spatial derivative on $C_s$ from the divergence term and the derivative of the weight in the Laplacian term cost at most half the gradient energy plus $C\|\nabla D\|_2^2/t$ per time. The other contributions have this same latter bound by Cauchy--Schwarz. Integration from $t$ to $2t$ proves \eqref{cap:eq:comtwo}. One can insert spatial cutoffs tending to one on complete manifolds. The extra terms go to zero by the same energy estimate, with the cutoff squared as weight and the bound \eqref{cap:eq:comone}.
+
+Differentiate $\mathcal J_s$ along $D$. For the numerator use simultaneous differentiation in $x,y$, with the correction $a(x)$ under the integral for the $x$ integration by parts. We have
+\[
+    (D_x+D_y)(U_y p_s)=U_y C_s+[D,U]_y p_s .
+\]
+In the denominator use $p_{2s}(y,y)=\int p_s(x,y)^2\,\dd\m(x)$ and the identical simultaneous differentiation. At $s\in[t,2t]$ this gives
+\begin{align*}
+ |D\mathcal J_s(U,V)|^2
+ &\le C\big(|\nabla U|^2+|\nabla V|^2+|\nabla D|^2\big)(y)\\
+ &\quad+C w_t(y)\int
+       \big(|C_s|^2+t|\dd_y C_s|^2\big)\,\dd\m(x)
+       +C\int K_s(x,y)|a(x)|^2\,\dd\m(x).
+\end{align*}
+Here we used \eqref{cap:eq:pest} and Cauchy--Schwarz. The desired estimate follows by integration. Lipschitz cutoffs in the fields are allowed by approximation.
+\end{proof}
+
+\section{Recovery of the full rank}\label{cap:S5}
+
+Take a harmonic pair as in Proposition~\ref{cap:pr:complex}. On the smooth spaces form six real fields $e_1,\ldots,e_6$ locally from the two gradients, their images by $J$, the metric dual of the contraction of the real part of the complex volume form by the two gradients, and its image by $J$. Multiply by cutoffs equal to one on a smaller ball, using supports in the harmonic domain. The fields are bounded with bounded local gradient energy, uniformly in the approximation. Use compact supports in a fixed larger ball. Wherever the complex directions are independent these six fields form a basis, as one sees in a unitary basis with the first two vectors spanning their complex plane.
+
+Write $D_0$ for the real Gram determinant of the six fields. Fix a Lipschitz function $\psi$ of this determinant, supported in $D_0>\delta$ for some $\delta>0$. On the indicated support the real basis and its inverse have bounded norm. For $t>0$ define a six-by-six matrix on each manifold by
+\begin{equation}\label{cap:eq:matrix}
+       \psi(D_0)\,\frac1t\int_t^{2t}
+              \big(\mathcal J_s(e_a,e_b)\big)_{a,b=1}^6\,\dd s .
+\end{equation}
+The entries have bounded full $W^{1,2}$ norms independent of $t$ and of the manifold. Indeed apply Lemma~\ref{cap:le:heat} in all six directions and use the inverse bound. The cutoff derivative is controlled by the gradient energy of the fields. Take $\psi\ge0$.
+
+Here are details of the two passages to limits in this assertion. Include among the scalar limits the Gram matrix of the six fields and all $e_a p_s(x,\cdot)$ for a countable dense set of times $s>0$ and poles $x\in X$, using approximating poles. Also include the real gradient scalar products of these heat functions. Write $v_a$ for the measurable tangent field on $X$ obtained by projection of $e_a$. More explicitly, on a countable partition into measurable pieces choose five gradients of the limiting heat functions forming a real basis almost everywhere. Such bases exist because the gradients generate the tangent module. For instance heat regularizations of compactly supported Lipschitz functions converge in Sobolev norm to those functions and can be approximated locally with their gradients by finite combinations of kernels, by the kernel integral formula. The bounded scalar contractions of $e_a$ with the basis determine $v_a$, with $|v_a|$ at most the original bound. Positivity of all joint Gram matrices shows that the contractions with every other gradient in the collection agree with those of $v_a$. On pieces where $D_0>0$ the matrix $(\ip{v_a}{v_b})$ has rank five almost everywhere. Indeed the six-by-six field Gram matrix is invertible there and spans an ambient Euclidean space of dimension six. All joint Gram matrices have rank at most six. The five independent gradients therefore lie in this ambient space and the matrix in question is the Gram matrix after orthogonal projection onto their span.
+
+At fixed $t$ the limit of \eqref{cap:eq:matrix} is the same expression with the limiting kernels, projected fields $v_a$ and limiting determinant. It converges in local $L^2$ with bounded energy. To see the integral passage, restrict first to poles in a bounded ball and approximate by finite sums in the pole and time parameters. For poles and times converging in compact sets with time positive, the kernels converge uniformly on compact sets \cite{arXiv-1701.03906}. Differences at nearby parameters have locally small gradient in mean square, uniformly on the approximants. Test the difference of their Laplacians against the difference times a cutoff and use the local Laplacian and gradient bounds. Thus the scalar contractions are continuous in the parameters in local $L^2$ with uniform modulus for this passage. The tails are controlled by \eqref{cap:eq:pest}. This proves the asserted identification.
+
+We need also the following property at fixed $t$. Each column of the limiting matrix lies quasi-everywhere in the span in $\R^6$ of the countable vectors
+\begin{equation}\label{cap:eq:vectors}
+      \big(\ip{v_a}{\grad p_s(x,\cdot)}\big)_{a=1}^6
+\end{equation}
+with quasi-continuous scalar representatives. Indeed the finite sums just described can be taken bounded in local $W^{1,2}$ at fixed $t$. For poles on a compact set this follows from the uniform supremum and energy bounds for the contractions. For poles at distance $R_0$ from the working region these bounds have Gaussian decay up to a polynomial in $1+R_0$ by \eqref{cap:eq:pest}, volume comparison and the integrated interior Hessian bound. For the latter, test Bochner with a cutoff squared and integrate the gradient of the Laplacian by parts, bounding the Hessian energy on the smaller ball by the squared gradient and squared Laplacian integrals on a fixed larger ball. The denominator $p_{2s}(y,y)$ is locally uniformly positive and Lipschitz on the time interval. Finite sums approximating the integral with the pole weights given by the masses of partition sets of diameter at most one thus have the required bounds. Use convex combinations converging in local Sobolev norm by Mazur's lemma and then a subsequence converging quasi-everywhere. A linear subspace of $\R^6$ is closed, so the span property passes to the limit.
+
+As $t\downarrow0$ the limiting matrices converge in local $L^2$ to
+\begin{equation}\label{cap:eq:limitmatrix}
+               \psi(D_0)\big(\ip{v_a}{v_b}\big)_{a,b=1}^6.
+\end{equation}
+For clarity, the tensors
+\[
+       \frac{4s}{p_{2s}(y,y)}
+         \int \dd_y p_s(x,y)\otimes\dd_y p_s(x,y)\,\dd\m(x)
+\]
+are uniformly bounded and converge to the metric in local $L^2$ as $s\downarrow0$. We recall the argument, related to \cite{arXiv-1812.03712}. At a five-regular point rescale the radius $\sqrt s$ to one, normalizing the measure by the mass of that ball. The tensor, viewed as an endomorphism, has the same formula at time one. On the rescaled unit ball approximate the Euclidean coordinates by harmonic functions on a larger ball with gradient Gram matrix converging to $I$ in mean square. Kernels with bounded poles converge uniformly to Euclidean kernels. The gradients can be replaced in mean square by the Euclidean gradients expressed in the approximating coordinates. For this use the small uniform error of the functions, the bounded Laplacians, and integration by parts against the error times a cutoff. The replacement is uniform on compact sets of poles by subsequences. The tail of the integral is small by \eqref{cap:eq:pest}. The Euclidean integral gives $I$, since the time-one kernel squared divided by the time-two diagonal has covariance $I$ and the logarithmic gradient is $(x-y)/2$. The sum of the five coordinate tensors approaches the metric in mean square by the Gram convergence and the almost everywhere dimension five. Thus the mean squared error on the shrinking balls tends to zero at almost every center. Integrate in the center and use Fubini and doubling to obtain the local $L^2$ assertion. This proves \eqref{cap:eq:limitmatrix} also for the time averages.
+
+By the uniform Sobolev estimate for \eqref{cap:eq:matrix} and lower semicontinuity at fixed $t$, another application of Mazur's lemma shows that the columns in \eqref{cap:eq:limitmatrix} are in the span of \eqref{cap:eq:vectors} quasi-everywhere. The matrix has rank five quasi-everywhere on $\{\psi(D_0)>0\}$. One way to verify the lower bound is to use the sum of the principal minors of order five. On the support of the cutoff this sum is bounded below almost everywhere by $c_\delta\psi(D_0)^5$ by the ambient basis bound and projection onto a five-plane. The inequality passes to quasi-continuous representatives. Upper rank follows from the vanishing determinant. Consequently some five of the vectors \eqref{cap:eq:vectors} are independent. Their corresponding gradients have positive real Gram determinant, since the same joint Gram positivity holds quasi-everywhere. Take countably many cutoffs exhausting $D_0>0$, and use Proposition~\ref{cap:pr:complex} and countably many smaller balls. This proves Theorem~\ref{cap:th:main}. In fact the final five gradients can all be chosen from the heat functions.
+\hfill$\square$
+
+\begin{remark}\label{cap:T6}
+The passage through \eqref{cap:eq:matrix} uses simultaneous differentiation in both heat kernel variables. A bound obtained by differentiating just one variable by pointwise kernel estimates would in general have a negative power of $t$. Uniform energy as $t\downarrow0$ is what permits the last capacity argument.
+\end{remark}

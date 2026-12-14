@@ -1,0 +1,333 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+
+\section{Symmetric differentials of small degree}\label{flat:sec:high}\label{flat:S2}
+
+Let $X$ be a smooth simply connected complex projective threefold with $K_X\sim0$. This chapter concerns inputs A and B of Chapter~\ref{ch:intro}. For B we allow $X$ to vary. We use the general-flag and determinant arguments of \cite{DegreeCones,ConeFurther,RankTwoFlow}. For A we use the projective bundle over a product from \cite{OAI,ConeResearch}, with a determinant in characteristic zero. The bundles $\PP(E)$ parameterize one-dimensional quotients, and $\xi_E$ denotes the tautological class.
+
+Fix an ample $P$ with $P^3=1$, and write $b=b(P)$ as in Chapter~\ref{ch:intro}. Until the prime estimate is proved, take $P$ on a rational ray. This is sufficient by continuity of $b$ and the strict inequalities for any proposed violation, tested on its given prime. All tensor exponents clear the relevant denominators. Write
+\[
+ E=\OOm_X,\qquad
+ \tau_E=\inf\{t/m:\ m\ge1,\ t>0,\ tP\text{ Cartier},\
+                      \HH^0(X,\Sym^m E(tP))\ne0\}.
+\]
+
+\begin{lemma}\label{flat:T2}\label{flat:lem:coeff}
+For $E=\OOm_X$ or its dual, if a nonzero section of \(\Sym^d E\otimes B\) exists for \(d>0\) and a line bundle \(B\), then \(B\) is pseudo-effective and numerically nonzero. In particular \(P^2B\ge b(P)\).
+\end{lemma}
+
+\begin{proof}
+A nonzero morphism from a tensor power of \(\OOm_X\) to \(B\) is obtained by duality, using \(T_X\simeq\bigwedge^2\OOm_X\). The determinant of its image is pseudo-effective by Campana--P\u{a}un \cite[Theorem 1.3]{arXiv-1508.02456}, and the residual divisorial part is effective. Simple connectivity implies that a numerically trivial line bundle is trivial. The Ricci-flat metric has holonomy \(\SU(3)\), by the decomposition theorem and simple connectivity \cite{Bea,Yau}. The Bochner principle would give a nonzero invariant in a positive symmetric power of the standard representation or its dual, which is impossible.
+\end{proof}
+
+Choose a fixed smooth flag \(X\supset S\supset C\) cut by two general members of \(|lP|\) with \(l\) sufficiently large and divisible, so \(E|_C\) is semistable of degree zero. This follows by restriction \cite{Fle} from semistability for $P^2$ given by the Ricci-flat metric.
+
+On \(C\) tensor operations preserve semistability in characteristic zero, as does finite pullback. In particular \(\xi_E\) is nef on $\PP_C(E|_C)$.
+
+\begin{lemma}\label{flat:T3}\label{flat:lem:vol}
+One has $\tau_{\OOm_X}\le4$.
+\end{lemma}
+
+\begin{proof}
+Put \(r_j=\binom{j+2}{2}\). Repeated restriction to the flag and the bound by evaluation at one more point than the slope on \(C\) give
+\[
+ h^0(X,\Sym^j E(nP))\le r_j\big(n^3/6+O(n^2+1)\big)
+\]
+for \(n\ge0\) with \(nP\) integral, uniformly in \(j\). In fact the summands on \(C\) before summation are bounded by
+\((i+1)r_j((n-il)l^2+1)\) for \(0\le i\le n/l\), and vanish above this range. At each stage sufficiently negative twists have no sections by restriction to the moving curves of the flag.
+
+Apply this estimate to the conormal filtration of the diagonal of \(X\times X\). Take \(nP\) a large multiple of the fixed polarization and \(m=\lfloor n/(2+\gamma)\rfloor\) for \(\gamma>0\). Imposing order \(m\) on \(\OO(nP)\boxtimes\OO(nP)\) costs at most
+\[
+ \sum_{j<m}r_j\big((2n)^3/6+O(n^2)\big)
+   = \frac{8 n^6}{36(2+\gamma)^3}+O(n^5),
+\]
+whereas the space of sections has dimension \(n^6/36+O(n^5)\). The first nonzero normal coefficient of a surviving section gives a section of \(\Sym^j\OOm_X(2nP)\) with \(j\ge m\). Let \(\gamma\) decrease to zero.
+
+\end{proof}
+
+\subsection{Generating the symmetric bundle at the generic point}
+
+Suppose \(b=b(P)\to\infty\) and \(\tau_E\to z<\infty\). We claim that for every \(a>z\), eventually there are arbitrarily large \(m\) and \(t/m<a\) with \(\Sym^m E(tP)\) generated at the generic point. Generation of a line bundle over the generic plane alone would be weaker.
+
+Choose a section \(F\ne0\) of \(\Sym^m E(tP)\) with \(t/m\le a'<a\), where \(z<a'\). We can take powers on a fixed pair. Each factor of its plane form on the geometric generic fibre has multiplicity at most \(k=\lfloor t/b\rfloor\). Indeed, a horizontal prime has class \(j\xi_E+B\) with \(j>0\) and \(P^2B\ge b\) by Lemma~\ref{flat:lem:coeff}. Other components are vertical and have nonnegative base degree. Geometric generic factors are separable, and distinct primes have no common such factor.
+
+For a closed point of the generic plane let \(W\) be its closure and \(W_C\) the cut over the general flag curve. Then
+\begin{equation}\label{flat:eq:norm}
+                       \xi_E W_C\ge b l^2 .
+\end{equation}
+On the normalization of \(W\) the projection is finite flat of degree \(d\) off codimension two in \(X\). Indeed a positive-dimensional fibre over the generic point of a divisor would give a proper subset of dimension at least three, and finite torsion-free modules over a discrete valuation ring are free. Take the norm of the quotient to \(\OO(1)\). This gives a nonzero map \(\Sym^d E\to B\), with \(B\) the norm line. It is obtained by taking the determinant of multiplication by the image of a vector. Both extend across codimension two on the smooth base. On \(C\), chosen to avoid the exceptional set, \(\deg B|_C=\xi_E W_C\). Apply Lemma~\ref{flat:lem:coeff}.
+
+Let \(h\) be the largest point multiplicity on the geometric generic plane and choose \(W\) from a point attaining it. The order-\(k\) polar forms have no common curve. By Euler's homogeneous identity any common irreducible factor would divide every lower derivative, contradicting the multiplicity bound at its general smooth point. Realize all polars over \(C\) by contracting with sections of \(\Sym^k E^\vee|_C\otimes B_0\), where \(\deg B_0=2g(C)+1\). This bundle is generated by semistability and duality. The polar system on the threefold over \(C\) has class
+\((m-k)\xi_E+tP+B_0\). Its only fixed divisors can be whole fibres by the generic assertion, which holds on an open set. Remove them. Two general members then intersect properly, with multiplicity at least \((h-k)_+^2\) along each generic branch of \(W_C\). To see the order along the branch, use coordinates centered on the moving point over an étale open set. All lower fibre coefficients vanish identically there. Intersect with the nef class \(\xi_E\), whose cube over \(C\) is zero. This yields
+\[
+   (h-k)_+^2 b l^2\le 2(m-k)(t l^2+2g(C)+1).
+\]
+The flag may vary in an open set with \(l,g(C)\) fixed. Thus \(h/m\) can be made arbitrarily small by taking \(b\) large first and the exponent large on each fixed pair.
+
+Choose \(0<\lambda<1\) with \(a'/(1-\lambda)<a\), put \(j=\lfloor(1-\lambda)m\rfloor\), and take \(3h<\lambda m\). In a volume frame write the plane form as \(f\in\Sym^m U\) for a three-dimensional vector space \(U\). For each nonzero covector \(w\), the tensor \(f\otimes w^j\) is semistable for \(\SL(U)\). In fact for weights \(a_1\ge a_2\ge a_3\), summing to zero and nontrivial, a monomial of \(f\) uses the last vector at least \(m-h\) times by the multiplicity bound. Its weight is at most \(-(m-3h)|a_3|\), whereas all weights in \(\Sym^j U^\vee\) are at most \(j|a_3|\). The Hilbert--Mumford criterion \cite{GIT} gives an invariant homogeneous polynomial of some degree \(d>0\) nonvanishing at the tensor. It may be taken over \(\C\), since invariants commute with extension of scalars. Substitution of \(F\) and the variable covector gives a section of \(\Sym^{jd}E(dtP)\), using \(\det E\simeq\OO_X\). A finite collection and a common degree give a system with no base point on the geometric generic plane, of class \(M\xi_E+TP\) with \(T/M<a\).
+
+Over the function field, the resulting morphism of the plane is finite onto its image, since the induced line bundle is ample. The full \(M\)-Veronese ring is a finite graded module over the algebra generated by the system, by coherence of the finite pushforward and the graded section theorem. In the finitely many degrees of module generators, a common additional integral twist \(BP\) suffices to generate the corresponding bundles at the generic point. Multiplication now generates \(\Sym^{sM}E((sT+B)P)\) at the generic point for all sufficiently large \(s\). The additional cost per symmetric degree tends to zero.
+
+\section{The conormal on one general curve}\label{flat:sec:prime}
+
+\begin{proposition}\label{flat:prop:surface}
+There is an absolute $b_0$ such that if $b(P)>b_0$ and $B$ is a prime divisor, then
+\begin{equation}\label{flat:eq:prime}
+                 PB^2\ge -10P^2 B .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Suppose there were violations with $b\to\infty$. Pass to a subsequence with $\tau_E$ convergent. By Lemma~\ref{flat:lem:vol} and generic generation, on each late pair we have arbitrarily large $m$ with $G=\Sym^m E(tP)$ generated at the generic point, $t/m<17/4$. The determinant divisor $\Delta$ of $r_m=\binom{m+2}{2}$ independent sections satisfies
+\[
+      \Delta\sim r_m tP,\qquad
+      \mult_B\Delta\le r_m t/b.
+\]
+Here $\det E$ is trivial and all prime degrees are at least $b$.
+
+Cut $B$ with a sufficiently high general multiple $lP$ after choosing the determinant. Write $\gamma:\bar C\to X$ for the normalization of the resulting integral curve, $d=lP^2B$. The conormal map from $\gamma^*\OO_X(-B)$ to $\gamma^*E$ is generically injective and its source has degree $-lPB^2>10d$. Hence $\mu_{\max}(\gamma^*E)>10d$. Write $Q$ for the last semistable quotient of $\gamma^*E$, of slope $-s$, and $U$ for its kernel. Since the rank is three and the total degree is zero, $2s\ge\mu_{\max}(\gamma^*E)$, in particular $s>5d$.
+
+Put $\ell=\lfloor m/32\rfloor$. At a center on $\bar C$, take the Taylor expansion on $X$ of a section of $G$. In Taylor degree $k$ give a coefficient using $j$ factors from $U$ weight $k+j$, in an adapted frame at the center. Vanishing in all weights below $\ell$ is intrinsic. Losing a kernel factor in a change of frame costs at least one Taylor degree. To formalize this, filter the bundle $\gamma^*\mathcal P^{\ell-1}_X(G)$ of pulled-back principal parts by weight, then by increasing Taylor degree within each weight. A frame on the pulled-back bundle at the centers can be extended over the truncated diagonal locally on $\bar C$, for example by changing a frame on $X$ using the base parameter. The graded pieces for $k+j<\ell$ are
+\[
+     \Sym^k\gamma^*\OOm_X\otimes\Sym^j U
+                 \otimes\Sym^{m-j}Q\otimes\gamma^*\OO_X(tP).
+\]
+Their maximum slopes are at most
+\[
+                     (2k+3j-m)s+td<0
+\]
+by the slope filtration and semistability of tensor products in characteristic zero. Thus the jets of all global sections vanish in these weights.
+
+At any such point, the rows with $j<\ell$ in the evaluation determinant have order at least $\ell-j$. There are at least $j+1$ rows for each $j$, since the two ranks are one and two in some order and $j<m/2$. At a general point of the cut the ambient order of the determinant equals its multiplicity along $B$, since the cut avoids containment in all other components and meets the smooth part of $B$. Hence
+\[
+    \frac{r_m t}{b}\ \ge\ \mult_B\Delta\
+        \ge\sum_{j=0}^{\ell-1}(j+1)(\ell-j)=\binom{\ell+2}{3}.
+\]
+This is impossible for $b$ sufficiently large and then $m$ large. Approximation gives the assertion on all real ample rays.
+\end{proof}
+
+\section{Moving components of jet kernels}\label{flat:sec:jets}\label{flat:S7}
+
+We give a jet argument at a moving point. Seshadri constants are taken at smooth points.
+
+\begin{lemma}\label{flat:T15}\label{flat:lem:jets}
+Let \(M\) be smooth projective of dimension \(n\ge2\) and \(H\) an ample rational divisor. Let \(t>0\) be rational with \(H^n>((n+2)t)^n\). Suppose \(\eps(H;x)\le t\) at very general points. For a sufficiently large divisible \(k\) there is a covering family of integral \(V\subset M\), \(1\le f=\dim V<n\), each a component of the base locus of a nonzero subseries of \(|kH|\) with generic order at least \(kt\) along \(V\). For such a member, writing \(a\colon U\to V\) for a resolution,
+\begin{align}
+                 H^f V&\le H^n/t^{n-f}, \label{flat:eq:deg}\\
+ K_U\,a^*N_1\cdots a^*N_{f-1}
+ &\le \big(K_M+(n-f)H/t\big)|_V\,N_1\cdots N_{f-1}\label{flat:eq:adj}
+\end{align}
+for nef classes \(N_i\) on \(V\).
+
+\end{lemma}
+
+\begin{proof}
+As in \cite[\S4]{OAI} and \cite[p.~37]{ConeResearch}, let \(U_j(x)\) be the kernel of vanishing to order \(jkt\) at the moving mark \(x\), \(j=2,\ldots,n+2\). All are nonzero by asymptotic Riemann--Roch and the jet count. The base support at the mark for the first kernel contains a curve, by the inequality between degree and multiplicity and the definition of the Seshadri constant. On the open set where the kernels are bundles the dimensions at the mark are constructible. At the geometric generic mark the nested base loci therefore have a common component through the mark for two consecutive indices, by repetition of a dimension between one and \(n-1\). Spread this component over a generically finite cover of the mark space, étale after shrinking. Its incidence dominates the evaluation space since the members contain the marks.
+
+In local coordinates write a frame of sections of the higher kernel as \(u(x,y)\) with evaluation variable \(y\). Every mark derivative of order at most \(kt\) belongs at fixed mark to the lower kernel by differentiation along the moving diagonal. These derivatives vanish on the incidence. At a general smooth point of the incidence every \(y\)-direction lifts to its tangent space by generic smoothness. Differentiating the vanishing identities along such lifts gives vanishing of all mixed derivatives of total order at most \(kt\), by induction on the number of evaluation derivatives. Terms from the mark component of a lift have one fewer evaluation derivative. This proves the claimed generic order.
+
+For \eqref{flat:eq:deg}, intersect \(n-f\) general members successively, dropping components in the base locus before further intersection. No component discarded contains \(V\), since \(V\) is a base component and the intermediate dimensions are larger. The multiplicity at its generic point is at least \((kt)^{n-f}\) by the local intersection inequality in a regular local ring. Pair with \(H^f\). For \eqref{flat:eq:adj} the generic log canonical threshold of the base ideal at \(V\) is at most \((n-f)/(kt)\) by blowing up the generic smooth center. The ideal there is primary to the maximal ideal, so a place computing the threshold centers on \(V\). Average sufficiently many general members with this total coefficient. A log resolution and Bertini give a pair log canonical at the generic point with \(V\) a non-klt center. Apply Hacon--Jiang \cite[Theorem 2.6]{HJ} on the normalization. The effective boundary has nonnegative pairing with the nef product, and resolution-exceptional divisors pair to zero by projection. This proves \eqref{flat:eq:adj}.
+\end{proof}
+
+The degree bound works on any smooth ambient slice on which the restricted system has the indicated component and order. At a general point of $V$ the base support is locally $V$, and the ideal lies in $\cI_V^{kt}$. Restricting to a smooth slice where the local intersection with $V$ has a component $F$ of positive codimension in the slice at this point gives a nonzero system with generic order at least $kt$ along $F$.
+
+\section{A jet determinant in characteristic zero}\label{flat:sec:det}\label{flat:S9}
+
+We give a comparison motivated by \cite[\S6]{OAI}. It uses ordinary jets throughout. The choice of columns for the determinant will allow us to estimate its order from just the two base factors.
+
+Let $W$ be a smooth connected complex projective variety of dimension $n\ge1$. Let $L$ be an integral Cartier divisor, $B$ a rational Cartier divisor, and $q$ a positive integer. On
+\[
+ Z_W=\PP_{W\times W}\big(\OO(L_1)\oplus\OO(L_2)\big),
+ \qquad F=B_1+B_2+qM
+\]
+use the quotient convention, with $M$ the tautological class and subscripts denoting the two factors. The two coordinate sections of this bundle are called the axes. Put $d=2n+1$. For $k\ge1$ integral with $kB$ Cartier and integers $m,v\ge1$ put
+\[
+ R=\binom{m+d}{d},\quad \theta=\frac{m}{(d+1)k},\qquad
+ J_{m,v}=\sum_{i=0}^{m+v-1}(m+v-i)\,
+ h^0\big(W,\Sym^i\OOm_W\otimes\OO(k(2B+qL))\big).
+\]
+To generate $m$-jets means to surject onto the local quotient by the $(m+1)$-st power of the maximal ideal, with the indicated line bundle as coefficient.
+
+\begin{lemma}[An ordinary jet determinant]\label{flat:T20}\label{jet:compare}
+Suppose that $kF$ generates $m$-jets at some point off the axes. Then there are rational numbers $\lambda_1,\lambda_2\ge\theta$ with $\lambda_1+\lambda_2=q$ and a nonzero section
+\[
+ \sigma\in H^0(W\times W,Q_1\boxtimes Q_2),\qquad
+ Q_i=\OO_W\big(kR(B+\theta K_W+\lambda_i L)\big)
+\]
+such that at \emph{every} $x\in W$,
+\begin{equation}\label{jet:lower}
+              \ord_{(x,x)}\sigma\ge v(R-J_{m,v}).
+\end{equation}
+The divisors defining $Q_i$ have integral coefficients. Each left hand side is at most the sum of the maximum orders of sections of $Q_1,Q_2$ at $x$.
+\end{lemma}
+\begin{proof}
+Scale one summand of the bundle by $\C^\times$. From an eigenbasis of the full section space choose $R$ sections whose $m$-jets are independent at the specified point. Wedge these jets. The resulting nonzero eigensection belongs to the determinant of the principal parts bundle $\mathcal P^m(kF)$. By the filtration with terms $\Sym^j\OOm_{Z_W}\otimes\OO(kF)$ for $0\le j\le m$, the determinant has class
+\[
+ kR F+cK_{Z_W},\qquad
+ c=\sum_{j=1}^m\binom{j+d-1}{d}=\binom{m+d}{d+1}=kR\theta .
+\]
+Indeed symmetry gives each of the $d$ variables the same total exponent in degree $j$. The canonical class is
+\[
+ K_{Z_W}=-2M+(K_W+L)_1+(K_W+L)_2 .
+\]
+The degree in the fibre is therefore $b=kRq-2c\ge0$. After pushforward, its $b+1$ monomials have distinct weights. The canonical linearization can shift all weights by one common character, which does not change this decomposition. Thus the determinant has a single fibre monomial of bidegree $(b_1,b_2)$, $b_1+b_2=b$. Its coefficient is the claimed section $\sigma$, with $\lambda_i=(c+b_i)/(kR)$. Around any point off the axes this monomial is a unit in local frames.
+
+Over the diagonal take the section $T\simeq W$ given by addition $L\oplus L\to L$. It avoids the axes. The inverse image of the diagonal is $W\times\PP^1$ with $T$ constant in the second factor. Thus
+\[
+ 0\longrightarrow\OOm_W\longrightarrow N^*_{T/Z_W}
+                          \longrightarrow\OO_W\longrightarrow0 .
+\]
+As $T$ is regularly embedded, the restriction of $\OO(kF)$ to $\OO_{Z_W}/\mathcal I_T^{m+v}$ has a filtration with pieces
+\[
+ \Sym^i\OOm_W\otimes\OO(k(2B+qL)),\qquad
+                         0\le i\le j<m+v .
+\]
+Here $j$ indexes the power of the ideal and $i$ comes from filtering the $j$-th symmetric power of the conormal bundle. Hence the dimension of sections on this thickening is at most $J_{m,v}$.
+
+By a constant change of the $R$ chosen sections we can make at least $R-J_{m,v}$ vanish to order $m+v$ along $T$. The determinant changes only by a nonzero scalar. All Taylor coefficients through degree $m$ of each such column belong to $\mathcal I_T^v$, since each derivative costs at most one ideal power. This proves \eqref{jet:lower} because at the point over $(x,x)$ the monomial is a unit and smooth pullback preserves point orders.
+
+Finally take bases of sections of the $Q_i$ adapted to their vanishing orders at $x$. Leading forms are independent within each order, so the tensor products of leading forms are independent within each bidegree. Different bidegrees in disjoint parameters cannot cancel. The last assertion follows by K\"unneth.
+\end{proof}
+
+\section{Semiampleness of nef line bundles}\label{flat:sec:nef}\label{flat:S11}
+
+To identify the rational hull of the closed cone with the effective cone we need nonvanishing. We include the threefold specialization of the nef argument in \cite{OAI,ConeResearch}. This section uses the jet-kernel lemma and the determinant construction above, independently of the prime estimate.
+
+\begin{proposition}\label{flat:T24}\label{flat:prop:nef}
+On a smooth simply connected complex projective threefold \(X\) with \(K_X\sim0\), every nef Cartier divisor \(L\) is semiample.
+\end{proposition}
+
+Numerical triviality is clear by simple connectivity and bigness by base point freeness. If the nef reduction has dimension one or two, apply Chaudhuri \cite[Theorem 2 and Corollary 3]{Ch} with \(K_X=0\), using surface results \cite[Corollary C]{arXiv-1808.00438}. Numerical semiampleness is enough since numerical equivalence implies rational linear equivalence on \(X\). It remains to exclude a non-big nef class of maximal nef dimension. Thus for a contradiction assume
+\begin{equation}\label{flat:eq:maxnef}
+ L\not\equiv0,\qquad L^3=0,\qquad
+             LC>0\ \text{on all curves through very general points}.
+\end{equation}
+In particular \(L\) has no effective multiple, by threefold log abundance applied to a small positive effective boundary. Fix an integral very ample \(A\). Put \(\nu=\max\{i:L^i A^{3-i}>0\}\in\{1,2\}\) and \(\ell(B)=L^\nu A^{2-\nu} B\).
+
+\begin{lemma}\label{flat:T25}\label{flat:lem:list}
+The primes with \(\ell(B)=0\) form a finite list \(\mathcal B\). Their real span does not contain \(L\).
+\end{lemma}
+
+\begin{proof}
+Such a prime cannot move in a covering family. Otherwise let \(T\) be the minimal resolution of the normalization of a general member \(B\), and \(M=L|_T\) by pullback. On curves through very general points of \(T\) the class \(M\) has positive degree. Indeed a very general member is contained in none of the countably many exceptional closed sets on \(X\), so the same property holds on its resolution away from their inverse images and the exceptional locus. Also \(T\) is non-uniruled by non-uniruledness of \(X\). For \(\nu=1\) the identity \(LAB=0\) would give \(M\equiv0\) by Hodge index. For \(\nu=2\), \(M^2=0\), and \(LB^2\le0\) by the index theorem for \(Luv\). In this form \(L\) is isotropic outside the radical, since \(L^2A>0\), and \(B\) is orthogonal to it. The opposite inequality follows by using two distinct members. Thus \(K_T M\le LB^2=0\) by the conductor formula. Indeed, for $h:T\to B$ one has $h^*K_B=K_T+G$, $G\ge0$. Finite duality gives the effective conductor on the normalization. Its strict transform added to $K_T$ is nef on exceptional curves by minimality and adjunction, so the negativity lemma gives the formula. Now use $K_B=B|_B$.
+
+On the minimal surface \(T_0\) the canonical divisor is nef. Its pullback and all exceptional components in the canonical divisor formula must therefore be orthogonal to \(M\). This descends \(M\) numerically to a nef \(M_0\) on \(T_0\). If \(K_{T_0}\not\equiv0\), Hodge index gives proportionality to \(M_0\), which contradicts the very general point condition by surface abundance. If \(K_{T_0}\equiv0\), numerical semiampleness on surfaces \cite[Corollary C]{arXiv-1808.00438} gives the same contradiction.
+
+It follows that every nonzero effective integral divisor in \(\ker\ell\) has Iitaka dimension zero. A positive-dimensional linear system would have a moving part giving a covering family of primes of degree zero. Any dependence among the classes would give a rational dependence, and after clearing denominators two distinct linearly equivalent effective divisors supported on them. This proves finiteness. If \(L\) lay in their span it would be a rational combination. Run a klt threefold log minimal model program for a sufficiently small multiple of the reduced sum. It terminates with a semiample log canonical divisor of Iitaka dimension zero. A nowhere zero canonical form on \(X\) has trivial divisor on the endpoint since the program extracts no divisors. Hence the entire sum is contracted. On a common resolution the pullback of \(L\) is numerically a signed exceptional divisor over the endpoint. It is nef, hence this signed divisor is nonpositive by negativity. Pairing with the square of a pulled-back ample class from \(X\) is a contradiction.
+\end{proof}
+
+\subsection{Two copies with a nef line twist}
+
+Fix \(0<\lambda<10^{-5}\). Choose rational ample \(P=rL+sA\) with \(r\to\infty\), \(s>0\) and \(\lambda^3<P^3<2\lambda^3\). In this section \(P\) is not normalized to cube one. Then \(s\asymp r^{-\nu/(3-\nu)}\), and uniformly on curves through a very general point and primes outside \(\mathcal B\),
+\[
+                 PC\ge r,\qquad P^2 B\ge r^\nu s^{2-\nu}\longrightarrow\infty
+\]
+by integrality. On \(Z_L=\PP_{X\times X}(\OO(L_1)\oplus\OO(L_2))\) write \(M\) for the tautological class. Put \(H=P_1+P_2+q M\), where \(q\) is a fixed integer so large that \(140q\lambda^6> (9\cdot8)^7\), and take \(r>q\). Then \(M\) is nef, \(H\) is ample, and \(H^7\) is bounded above independently of \(r\) and exceeds \((9\cdot8)^7\). In fact the term linear in \(q\) is \(140q(P^3)^2\), and in the other terms use
+\(\pi_*M^{1+j}=\sum_{a+b=j} L_1^a L_2^b\) and \(qL\le P\) in nef order.
+
+\begin{lemma}\label{flat:T26}\label{flat:lem:linejets}
+For large \(r\) one has \(\eps(H;z)>8\) at very general \(z\in Z_L\).
+\end{lemma}
+
+\begin{proof}
+Otherwise apply Lemma~\ref{flat:lem:jets} with \(t=8\). For a general member \(V\) obtained there, a positive-dimensional proper general fibre component \(F\) of the projection to the image in a slot satisfies
+\[
+ H_0^d F\le H_0^4\le15qP^3<q,\qquad d=\dim F,
+\]
+in the ambient \(Z_0=\PP_X(\OO\oplus\OO(L))\), where \(H_0=P+qM_0\). Use the local restriction observation following Lemma~\ref{flat:lem:jets} and the projective bundle formula. All general incidence points can be taken off the axes. If \(F\) is generically finite over a curve or surface in the other copy of \(X\), the projection lower bound diverges. If it fills the bundle over its image \(W\), use the lower bound \(dqP^{d-1}W\), also excluding a point.
+
+The remaining possibility is a multisection over \(X\) of degree \(a>0\). Intersect with the two axes and push to \(X\) to obtain effective divisors \(B_1,B_2\) differing numerically by \(\pm aL\). Each axis \(S\) has \(H_0-qS\) nef, so
+\[
+              qP^2 B_i\le qH_0^2 S F\le H_0^3 F .
+\]
+Both divisors must be supported on \(\mathcal B\), contrary to Lemma~\ref{flat:lem:list}. Both fibre dimensions are thus zero or four. A full fibre for one projection forces the other dimension to be between one and three. Therefore both projections are generically finite, and the degree bound for \(V\) excludes dimensions one and two. Thus \(V\) is a threefold dominating both copies.
+
+On a resolution \(U\) write \(f_i\colon U\to X\) for the maps. Their degrees are bounded by \(H^3V/P^3\), and their ramification divisors \(J_i\sim K_U\) are effective. Since \(K_{Z_L}\) is minus the two axes, \eqref{flat:eq:adj} yields
+\[
+        P^2(f_i)_*J_i\le H^2J_i\le 4H^3V .
+\]
+Thus each finite normal Stein cover is unramified off \(\bigcup\mathcal B\), by purity. There are finitely many possibilities over \(X\), by finite generation of the fundamental group of the complement, the Riemann existence theorem and uniqueness of normalization.
+
+For any realized pair of these covers, choose a common smooth birational model. It is non-uniruled since it dominates \(X\) generically finitely. By Hanamura's theorem in the form \cite[Theorem 3.8]{arXiv-1509.00271}, on a suitable smooth model its birational group is a countable union of cosets of an abelian variety acting regularly. If the latter has no dense orbit, the closure of the graphs from a single coset has dimension at most five, also after projection to \(X\times X\). Indeed vary the second coordinate in an orbit of dimension at most two on the open sets of definition and take closures. Each individual graph is the closure of that part. Countably many such closed subsets cannot cover an open set of \(X\times X\). Dominance of evaluation thus forces some realized model to have a dense orbit. An orbit of an abelian variety is a quotient abelian variety. In particular the corresponding \(U\) is birational to an abelian threefold \(T\).
+
+Resolve further to obtain \(a\colon U\to T\). Write \(M_1=f_1^*L,\ N=a_*M_1\). The class \(N\) is pseudo-effective, hence nef on \(T\). It is big. Otherwise the connected kernel of the homomorphism defined by this line bundle on the abelian variety is positive-dimensional, and \(N\) is numerically trivial on its translates. Through a very general point in a general translate take a curve avoiding the codimension-two exceptional image, possible by general complete intersections in the translate or by the translate itself in dimension one. Its strict transform has zero \(M_1\)-degree, contrary to \eqref{flat:eq:maxnef} and generic finiteness.
+
+Every \(a\)-exceptional prime occurs in \(J_1\), since \(K_T\sim0\), \(h^0(K_U)=1\) and discrepancies over the smooth \(T\) are positive. Thus \(M_1^\nu (f_1^*A)^{2-\nu}\) pairs to zero with each such prime by the branch bound and the definition of \(\mathcal B\). Replacing \(a^*N\) by \(M_1\) modulo these primes gives
+\[
+              M_1^\nu (f_1^*A)^{2-\nu} a^*N=0 .
+\]
+This is impossible since \(a^*N\) is big and the product of the other two nef factors is numerically nonzero, as tested by \(f_1^*A\).
+\end{proof}
+
+\begin{proof}[Conclusion of Proposition~\ref{flat:prop:nef}]
+For sufficiently large \(r\), \(\eps(P;x)\ge\lambda/3\) at a very general point of \(X\), by \cite[Theorem 3.1]{arXiv-alg-geom-9408003} and the degree bounds outside the exceptional list. Use the ample class \(\rho^*P-(\lambda/4)J\) on the point blowup. By Lemma~\ref{flat:lem:linejets} the system of $kH$ generates $4k$-jets off the axes at a very general mark for sufficiently divisible $k$, since on the point blowup the pullback of $H$ minus four times the exceptional divisor is ample. Use Serre vanishing with one additional negative exceptional twist.
+
+Apply Lemma~\ref{jet:compare} to $W=X$, $B=P$, the given $L$, $m=4k$ and $v=k$. Then $\theta=1/2$, $K_X=0$. On the curve of a general flag cut by two high multiples of $P$, the symmetric powers of $\OOm_X$ are semistable of degree zero. Since $2P+qL\le 3P$ in nef order, the flag estimate as in Lemma~\ref{flat:lem:vol} gives
+\[
+ J_{4k,k}\le \binom{5k+3}{4}\left(\frac{27P^3}{6}k^3+O(k^2)\right)
+                      <\tfrac14\binom{4k+7}{7}
+\]
+for large $k$, since $P^3<2\lambda^3$ and $\lambda<10^{-5}$. Here the binomial counts the total rank, using $\sum_{i<b}(b-i)\binom{i+2}{2}=\binom{b+3}{4}$. The factor $P^3$ in the flag estimate accounts for the change of normalization.
+
+Each determinant factor has class $kR(P+\lambda_i L)$ with $0\le\lambda_i\le q$. Pair the strict transform of a section divisor with the square of the ample class on the blowup at $x$. Its order divided by $kR$ is at most $2P^3/(\lambda/4)^2<64\lambda$. The two orders together contradict \eqref{jet:lower}, which gives more than $3kR/4$ at $(x,x)$. This excludes \eqref{flat:eq:maxnef}.
+\end{proof}
+
+\section{Rational pseudo-effective classes in dimension three}\label{flat:sec:decomp}\label{flat:S12}
+
+Let $\rho$ be the Picard number. Use the marked models of Chapter~\ref{ch:intro}, with their common lattice and closed movable cone. We follow \cite[pp.~24--31]{DegreeCones}.
+
+\begin{lemma}\label{flat:T27}\label{flat:lem:big}
+For any big integral $D$ there is $1\le d\le 3^{\rho-1}$ such that $dN_\sigma(D)$ is integral, supported on at most $\rho-1$ primes, and $dP_\sigma(D)$ lies in the closed movable cone.
+
+\end{lemma}
+
+\begin{proof}
+Run a klt program for a small positive multiple of an effective rational representative of $D$ to a $\Q$-factorial model $Z$ where $D_Z$ is nef \cite{BCHM}. The canonical form has zero divisor on $Z$ and effective divisor on a resolution, so $Z$ is canonical. A crepant $\Q$-factorial terminalization $f:Y\to Z$ is a smooth flop model of $X$ \cite{BCHM,arXiv-0704.1013,Kollar}. The discrepancy inequality on a common resolution gives, on pushing to $Y$,
+\[
+                   D_Y=f^*D_Z+N,\qquad N\ge0\ \text{exceptional}.
+\]
+
+Let \(E_1,\dots,E_k\) be the exceptional primes. For a very ample \(A\) on \(Y\), \(f^*f_*A-A=\sum b_iE_i\) is effective by negativity and relatively anti-ample. For each \(i\) a general contracted member \(C_i\) of a covering family on \(E_i\) then has \(E_i C_i<0\), \(b_i>0\), and \(E_j C_i\ge0\) for \(j\ne i\). One can choose \(-E_i C_i\le3\). Indeed on the minimal resolution of the normalization of \(E_i\) one has \(\pi^*K_{E_i}=K_T+G,\ G\ge0\) as in the proof of Lemma~\ref{flat:lem:list}. For a curve center take a general fibre after Stein factorization on \(T\), of \(K_T\)-degree at least \(-2\). For a point center \(K_T\) has negative intersection with an ample class by testing on a general very ample curve on \(T\), so \(T\) has Kodaira dimension \(-\infty\). Use the strict transform of a general ruling fibre or of a general line on a minimal model. Their \(K_T\)-degrees are \(-2\) or \(-3\). They avoid the blowup centers and are not contained in \(G\).
+
+The matrix \(R=(-E_j C_i)_{ij}\) has nonpositive off-diagonal entries and \(Rb>0\). Conjugating by the diagonal of \(b_i\) gives positive row sums. Eliminating the first column preserves these signs and positive row sums in the Schur complement and can only decrease the remaining diagonal entries. The product of pivots gives
+\[
+           1\le d=\det R\le\prod_i R_{ii}\le 3^k,\qquad k\le\rho-1,
+\]
+where invertibility gives independence modulo pullbacks. Take $d=1$ if $k=0$. Intersecting with the $C_i$ and using Cramer's rule gives $dN$ integral. This is the entire asymptotic fixed part of $dD_Y$, since $D_Z$ is semiample and $f_*\OO_Y(mdN)=\OO_Z$. Strict transform preserves sections and fixed primes.
+
+\end{proof}
+
+\begin{lemma}\label{flat:T28}\label{flat:lem:eff}
+Every integral pseudo-effective class on \(X\) has an effective multiple.
+\end{lemma}
+
+\begin{proof}
+Take an integral representative \(D\) and a very ample \(A\). For each prime \(E\) let \(s_j=\sigma_E(jD+A)\) be the asymptotic fixed order. By Lemma~\ref{flat:lem:big}, \(s_j\in m^{-1}\Z\) for \(m=\operatorname{lcm}(1,\ldots,3^{\rho-1})\), and at most \(\rho-1\) primes occur at any step. The supports are nested by convexity and \(s_0=0\). The differences \(s_{j+1}-s_j\) are nondecreasing and bounded above, since \(s_j=O(j+1)\) by intersection with \(A^2\). Thus these differences are eventually constant. Their limiting values are \(\lim_j s_j/j=\sigma_E(D)\) by the definition of the boundary decomposition \cite{Nak}. Hence \(mN_\sigma(D)\) is integral effective, and \(mP_\sigma(D)\) is integral in the closed movable cone by passing to the limit. 
+
+Any integral $U$ in the closed movable cone can be made nef. If $U$ is not nef on $Y$, move toward $U+\delta A_Y$ for ample $A_Y$ and $\delta>0$ small. The first facet crossed from a general ample point has departing labels \(\beta\) with \(\beta(U)<0\). This flop decreases \(k_Y(U)\) by at least two. This nonnegative integer cannot decrease indefinitely by Lemma~\ref{core:le:envelope}. Proposition~\ref{flat:prop:nef} gives an effective multiple on the nef model, which transfers by strict transform. Apply this to \(mP_\sigma(D)\) and add back the fixed part.
+\end{proof}

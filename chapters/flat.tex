@@ -1,0 +1,940 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+
+\section{The second Chern degree}\label{flat:sec:start}\label{flat:S1}
+
+Let \(X\) be a smooth simply connected complex projective threefold with
+\(K_X\sim0\). For an ample real numerical class \(P\) with \(P^3=1\), set
+\[
+  b(P)=\inf_{0\ne D\in N^1(X)_{\Z}\cap\Psef(X)}P^2D,
+  \qquad c(P)=c_2(X)P,\qquad e(X)=\int_X c_3(T_X).
+\]
+Here \(\Psef\) denotes the closed pseudo-effective cone and the lattice is the image of the Cartier divisors. In particular the minimum tests classes which might lack an effective representative.
+
+\begin{theorem}\label{flat:T1}\label{flat:th:main}
+There are absolute constants \(b_0<\infty\) and \(c_0>0\) such that \(b(P)\ge b_0\) implies \(c(P)\ge c_0\).
+\end{theorem}
+
+The threefold, its deformation type and its Picard number may vary. A sequence contradicting the theorem would satisfy
+\begin{equation}\label{flat:eq:flat}
+            b(P)\longrightarrow\infty,\qquad c(P)\longrightarrow0 .
+\end{equation}
+We suppress the sequence index. The proof first shows that every fixed positive base twist makes the tautological bundles for \(\OOm_X\) and \(T_X\) ample eventually. The step from a general surface to all curves will use an elementary transformation on a resolution of a prime divisor. Next put \(Y=\PP_X(\OOm_X)\), with tautological class \(\xi\). We compare line bundles on \(Y\) and on
+\[
+   Z=\PP_{X\times X}\big((\OOm_X)_1\oplus(\OOm_X)_2\big)
+\]
+of dimensions five and eleven respectively. Their volumes can be made small on \(Y\) and large on \(Z\) at the same time. A separation of jets on \(Z\) forces a determinant to be nonzero. The diagonal forces it to vanish to too high an order for a bound obtained on \(Y\).
+
+\paragraph{Conventions.}
+Projective bundles parameterize one-dimensional quotients, so \(\pi_*\OO(m)=\Sym^m E\) for \(m\ge0\) on \(\PP(E)\). Additive line bundle notation is used, and pullbacks are often implicit. A polarization \emph{on a rational ray} is a positive real multiple of an integral class. We can assume this in \eqref{flat:eq:flat}, by approximation on each \(X\). Indeed \(P^2\) is strictly positive on the closed pseudo-effective cone away from zero, by numerical positivity against an ample polarization. One can also compare two nearby ample classes in nef order in both directions. We call \(a\) admissible if \(aP\) is rational. Tensor exponents always clear the relevant denominators. No uniformity of the denominators, the heights of the surface cuts, the degrees needed for generation or the primes of reduction is required.
+
+\paragraph{Sources and scope.}
+The general-surface estimates, volume comparison, propagation on curves and the thickening argument below develop the working notes \cite{DegreeCones,ConeFurther,RankTwoFlow}. We include the estimates we use, with some simplifications. The projective bundle over a product and the determinant argument are adapted from \cite{OAI,ConeResearch}. The numerical semiampleness conclusion of \cite{OAI} is not used to prove Theorem~\ref{flat:th:main}. Sections~\ref{flat:sec:nef}--\ref{flat:sec:lattice} give the threefold reduction in detail, using Lemma~\ref{smooth:movorb} for the orbit assertion.
+
+\section{Symmetric powers on high surfaces}\label{flat:sec:high}\label{flat:S2}
+
+Here \(P\) can also be big and nef on a rational ray inducing a small birational contraction. In that case use a base point free multiple pulled back from an ample class on the normal target. A general high cut avoids all contracted curves, and a general complete intersection curve lies in the isomorphism locus. Write \(E=\OOm_X\) or \(T_X\),
+\[
+  \pi_E\colon Y_E=\PP_X(E)\longrightarrow X,\qquad
+  D_a=\xi_E+aP,\qquad v_E(a)=\vol_{Y_E}(D_a),
+\]
+and let
+\[
+  \tau_E=\inf\{a>0:\HH^0(X,\Sym^m E(maP))\ne0\text{ for some }m\ge1\}.
+\]
+In this infimum \(maP\) must be Cartier.
+
+\begin{lemma}\label{flat:T2}\label{flat:lem:coeff}
+If a nonzero section of \(\Sym^d E\otimes B\) exists for \(d>0\) and a line bundle \(B\), then \(B\) is pseudo-effective and numerically nonzero. In particular \(P^2B\ge b(P)\).
+\end{lemma}
+
+\begin{proof}
+A nonzero morphism from a tensor power of \(\OOm_X\) to \(B\) is obtained by duality, using \(T_X\simeq\bigwedge^2\OOm_X\). The determinant of its image is pseudo-effective by Campana--P\u{a}un \cite[Theorem 1.3]{arXiv-1508.02456}, and the residual divisorial part is effective. Simple connectivity implies that a numerically trivial line bundle is trivial. The Ricci-flat metric has holonomy \(\SU(3)\), by the decomposition theorem and simple connectivity \cite{Bea,Yau}. The Bochner principle would give a nonzero invariant in a positive symmetric power of the standard representation or its dual, which is impossible.
+\end{proof}
+
+Choose a fixed smooth flag \(X\supset S\supset C\) cut by two general members of \(|lP|\) with \(l\) sufficiently large and divisible, so \(E|_C\) is semistable of degree zero. This follows by restriction \cite{Fle} from semistability for \(P^2\), which follows from the Ricci-flat metric by ample approximation. In the small case apply restriction on the target to the reflexive pushforward. Degrees of saturated subsheaves are preserved across the common open set. On \(C\) tensor operations preserve semistability in characteristic zero, as does finite pullback. In particular \(\xi_E\) is nef over \(C\).
+
+\begin{lemma}\label{flat:T3}\label{flat:lem:vol}
+One has \(\tau_{\OOm_X}\le4\) and
+\begin{equation}\label{flat:eq:coarse}
+ 0\le v_E(a_2)-v_E(a_1)\le10(a_2^3-a_1^3)
+      \qquad(0\le a_1\le a_2).
+\end{equation}
+In particular \(v_E(a)\le10(a^3-\tau_E^3)\) for \(a\ge\tau_E\).
+\end{lemma}
+
+\begin{proof}
+Put \(r_j=\binom{j+2}{2}\). Repeated restriction to the flag and the bound by evaluation at one more point than the slope on \(C\) give
+\[
+ h^0(X,\Sym^j E(nP))\le r_j\big(n^3/6+O(n^2+1)\big)
+\]
+for \(n\ge0\) with \(nP\) integral, uniformly in \(j\). In fact the summands on \(C\) before summation are bounded by
+\((i+1)r_j((n-il)l^2+1)\) for \(0\le i\le n/l\), and vanish above this range. At each stage sufficiently negative twists have no sections, by restriction or by the projection to the ample model.
+
+Apply this estimate to the conormal filtration of the diagonal of \(X\times X\). Take \(nP\) a large multiple of the fixed polarization and \(m=\lfloor n/(2+\gamma)\rfloor\) for \(\gamma>0\). Imposing order \(m\) on \(\OO(nP)\boxtimes\OO(nP)\) costs at most
+\[
+ \sum_{j<m}r_j\big((2n)^3/6+O(n^2)\big)
+   = \frac{8 n^6}{36(2+\gamma)^3}+O(n^5),
+\]
+whereas the space of sections has dimension \(n^6/36+O(n^5)\). The first nonzero normal coefficient of a surviving section gives a section of \(\Sym^j\OOm_X(2nP)\) with \(j\ge m\). Let \(\gamma\) decrease to zero.
+
+For \eqref{flat:eq:coarse}, on the surface the same flag gives
+\[
+ h^0(S,\Sym^m E(maP)|_S)\le m^4 l a^2/4+O(m^3)
+\]
+uniformly on a fixed bounded interval of \(a\ge0\). Subtract \(S\) successively from the upper twist down to the lower twist. Divide by \(m^5/120\) and take the Riemann sum in steps of \(l/m\), first at admissible endpoints with sufficiently divisible \(m\). Continuity of volume gives the assertion for real endpoints. The volume vanishes up to the threshold by its definition and continuity, including at zero since there are no untwisted sections.
+\end{proof}
+
+\subsection{Generating the symmetric bundle at the generic point}
+
+Suppose \(b=b(P)\to\infty\) and \(\tau_E\to z<\infty\). We claim that for every \(a>z\), eventually there are arbitrarily large \(m\) and \(t/m<a\) with \(\Sym^m E(tP)\) generated at the generic point. Generation of a line bundle over the generic plane alone would be weaker.
+
+Choose a section \(F\ne0\) of \(\Sym^m E(tP)\) with \(t/m\le a'<a\), where \(z<a'\). We can take powers on a fixed pair. Each factor of its plane form on the geometric generic fibre has multiplicity at most \(k=\lfloor t/b\rfloor\). Indeed, a horizontal prime has class \(j\xi_E+B\) with \(j>0\) and \(P^2B\ge b\) by Lemma~\ref{flat:lem:coeff}. Other components are vertical and have nonnegative base degree. Geometric generic factors are separable, and distinct primes have no common such factor.
+
+For a closed point of the generic plane let \(W\) be its closure and \(W_C\) the cut over the general flag curve. Then
+\begin{equation}\label{flat:eq:norm}
+                       \xi_E W_C\ge b l^2 .
+\end{equation}
+On the normalization of \(W\) the projection is finite flat of degree \(d\) off codimension two in \(X\). Indeed a positive-dimensional fibre over the generic point of a divisor would give a proper subset of dimension at least three, and finite torsion-free modules over a discrete valuation ring are free. Take the norm of the quotient to \(\OO(1)\). This gives a nonzero map \(\Sym^d E\to B\), with \(B\) the norm line. It is obtained by taking the determinant of multiplication by the image of a vector. Both extend across codimension two on the smooth base. On \(C\), chosen to avoid the exceptional set, \(\deg B|_C=\xi_E W_C\). Apply Lemma~\ref{flat:lem:coeff}.
+
+Let \(h\) be the largest point multiplicity on the geometric generic plane and choose \(W\) from a point attaining it. The order-\(k\) polar forms have no common curve. By Euler's homogeneous identity any common irreducible factor would divide every lower derivative, contradicting the multiplicity bound at its general smooth point. Realize all polars over \(C\) by contracting with sections of \(\Sym^k E^\vee|_C\otimes B_0\), where \(\deg B_0=2g(C)+1\). This bundle is generated by semistability and duality. The polar system on the threefold over \(C\) has class
+\((m-k)\xi_E+tP+B_0\). Its only fixed divisors can be whole fibres by the generic assertion, which holds on an open set. Remove them. Two general members then intersect properly, with multiplicity at least \((h-k)_+^2\) along each generic branch of \(W_C\). To see the order along the branch, use coordinates centered on the moving point over an étale open set. All lower fibre coefficients vanish identically there. Intersect with the nef class \(\xi_E\), whose cube over \(C\) is zero. This yields
+\[
+   (h-k)_+^2 b l^2\le 2(m-k)(t l^2+2g(C)+1).
+\]
+The flag may vary in an open set with \(l,g(C)\) fixed. Thus \(h/m\) can be made arbitrarily small by taking \(b\) large first and the exponent large on each fixed pair.
+
+Choose \(0<\lambda<1\) with \(a'/(1-\lambda)<a\), put \(j=\lfloor(1-\lambda)m\rfloor\), and take \(3h<\lambda m\). In a volume frame write the plane form as \(f\in\Sym^m U\) for a three-dimensional vector space \(U\). For each nonzero covector \(w\), the tensor \(f\otimes w^j\) is semistable for \(\SL(U)\). In fact for weights \(a_1\ge a_2\ge a_3\), summing to zero and nontrivial, a monomial of \(f\) uses the last vector at least \(m-h\) times by the multiplicity bound. Its weight is at most \(-(m-3h)|a_3|\), whereas all weights in \(\Sym^j U^\vee\) are at most \(j|a_3|\). The Hilbert--Mumford criterion \cite{GIT} gives an invariant homogeneous polynomial of some degree \(d>0\) nonvanishing at the tensor. It may be taken over \(\C\), since invariants commute with extension of scalars. Substitution of \(F\) and the variable covector gives a section of \(\Sym^{jd}E(dtP)\), using \(\det E\simeq\OO_X\). A finite collection and a common degree give a system with no base point on the geometric generic plane, of class \(M\xi_E+TP\) with \(T/M<a\).
+
+Over the function field, the resulting morphism of the plane is finite onto its image, since the induced line bundle is ample. The full \(M\)-Veronese ring is a finite graded module over the algebra generated by the system, by coherence of the finite pushforward and the graded section theorem. In the finitely many degrees of module generators, a common additional integral twist \(BP\) suffices to generate the corresponding bundles at the generic point. For a small contraction, push down and use the ample class on the target. Multiplication now generates \(\Sym^{sM}E((sT+B)P)\) at the generic point for all sufficiently large \(s\). The additional cost per symmetric degree tends to zero.
+
+Taking \(E=\OOm_X\) first bounds the tangent threshold as well. Use the surjection
+\[
+  \Sym^m \OOm_X\otimes\Sym^m \OOm_X
+          \longrightarrow\Sym^m\big(\textstyle\bigwedge^2\OOm_X\big)=\Sym^m T_X
+\]
+sending \(u^m\otimes v^m\) to \((u\wedge v)^m\), by polarization. In rank three all bivectors are decomposable. Thus the tangent thresholds stay bounded. We may always pass to a subsequence on which both thresholds converge.
+
+\subsection{Slopes on every prime and ampleness on a high cut}
+
+On a normal surface with polarization \(A\) use ordinary slopes
+\(\mu_A(G)=A c_1(G)/\rk G\), with \(\mu_{\min},\mu_{\max}\) the extreme slopes. We recall two facts for a big nef rational ray \(A\) on a smooth surface. With \(v=A^2\) and Harder--Narasimhan slopes \(\lambda_i\) of ranks \(r_i\), a torsion-free sheaf \(G\) satisfies
+\begin{equation}\label{flat:eq:bg}
+                   \ch_2(G)\le \sum_i r_i\lambda_i^2/(2v).
+\end{equation}
+This is Bogomolov--Gieseker and Hodge index. For the nef case take stable factors for the rational ray. An \(A\)-stable factor remains stable for \(A+\delta H\) with \(H\) ample and \(\delta>0\) sufficiently small, since potential subsheaves have \(H\)-slope bounded above and the \(A\)-slope gaps below its slope are discrete. Bogomolov--Gieseker therefore applies. Also degrees of saturated subsheaves of pulled-back vector bundles on a resolution of a normal surface are computed on the normalization, since the generic subspace determines the saturation and exceptional curves have zero degree.
+
+\begin{proposition}\label{flat:T4}\label{flat:prop:surface}
+Suppose \(b\to\infty\) and \(\tau_E\to z\). For every fixed \(a>z\), eventually the following hold.
+\begin{enumerate}
+\item On the normalization of every prime \(B\), one has
+\(\mu_{\min,A}(E|_{B^\nu})\ge -a P^2B\), where \(A\) is the pullback of \(P\).
+\item \(D_a\) is ample on \(Y_E|_S\) for a general smooth \(S\in|lP|\) of sufficiently large divisible height.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Choose \(z<a'<a\) and use generic generation with \(t/m<a'\). Set \(y=P^2 B\), and suppose the last semistable quotient \(Q\) on the normalization has slope \(-\sigma y\) with \(\sigma>a\), and kernel \(K\). Work off finitely many points where all the sheaves are bundles. Both \(E\) and \(\OOm_X\) there have maximum slope at most \(2\sigma y\), by duality, rank three and mean slope zero.
+
+Take the order \(J=\lfloor\gamma m\rfloor\) principal parts of \(\Sym^m E(tP)\) on \(X\) and pull them back to this open surface, with \(\gamma>0\) small enough that \(8\gamma<1-a'/a\). In Taylor degree \(i\) let \(p\) count the factors from the block representing \(Q\) in a frame adapted to \(K\). Terms of weight \(p-i\) at most a given number form a subbundle. A frame change preserves \(K\) at the center and any increase in \(p\) uses at least that much positive Taylor degree. The coordinate change has no constant term in the Taylor variables. Frames may first be adapted at the center only, by matrices independent of the Taylor variables. This works over nonnormal points too.
+
+Modulo weights at most \((1-2\gamma)m\), the graded pieces in increasing Taylor degree and the block filtration are
+\[
+  \Sym^i\OOm_X\otimes\Sym^p Q\otimes\Sym^{m-p}K\otimes\OO(tA),
+                \qquad p-i>(1-2\gamma)m .
+\]
+Their maximum slopes are at most
+\[
+ y\big((2i-p+2(m-p))\sigma+t\big)
+       \le y\big((-1+8\gamma)m\sigma+t\big)<0.
+\]
+For the tensor estimate restrict the semistable factors to a sufficiently general high curve on the normal surface by \cite{Fle} and use semistability in characteristic zero. For \(P\) inducing a small contraction use the normalization of the image of \(B\), on which the induced class is ample. The map of normalizations can contract curves over finitely many points. Push the saturated factors there and take reflexive hulls, preserving slopes and the generic filtration. Sections over the common open extend reflexively. This gives the same bound. In particular the displayed quotient of principal parts has no sections.
+
+Near the general smooth point of \(B\) extend an adapted frame. Every component with \(p\ge(1-\gamma/2)m\) of every global section then vanishes along \(B\) to order at least \(J+1\), by its transverse Taylor coefficients. There are at least \(c_\gamma r_m\) such rows for a constant \(c_\gamma>0\), since one can force that many copies of a single quotient vector. Taking the determinant of \(r_m\) generically independent sections yields a nonzero section of \(\OO(r_m tP)\). Its degree against \(P^2\) satisfies
+\[
+             r_m t\ge c_\gamma r_m(J+1)y
+                    \ge c_\gamma r_m\gamma m b,
+\]
+which is impossible eventually. This proves the first assertion.
+
+For the second use an intermediate bound with \(a\) replaced by \(a''\in(a',a)\). Fix one generically generating system as above. Only finitely many prime divisors occur in its failure locus. On a smooth resolution of each normalization, write \(A\) for the pullback of \(P\). For a semistable factor \(U\) of the pulled-back bundle, of rank \(r\) and slope \(\mu\), consider a rank \(d\) torsion-free quotient \(Q'\) on the smooth general cut \(C'\in|lA|\) induced from \(X\). The cut normalizes the cut on the prime, misses the singularities of the factors and is integral by Bertini. With \(v=A^2\) the elementary transform \(U'\) along the quotient gives
+\[
+ \ch_2(U)-\deg Q'+dl^2v/2=\ch_2(U')
+          \le r\mu^2/(2v)-dl\mu+dl^2v/2 .
+\]
+Indeed \(U(-C')\subset U'\subset U\) puts all slopes in \([\mu-lv,\mu]\), with sum counted with ranks \(r\mu-dlv\). Use \eqref{flat:eq:bg} and the secant line bound for the square. Thus
+\(\deg Q'\ge dl\mu+\ch_2(U)-r\mu^2/(2v)\). The error is fixed on this resolution. It follows that the minimum slope on each \(C'\), divided by \(lv\), is bounded below by \(-a''-O(1/l)\). The bound persists after finite pullback with degree scaling.
+
+On \(S\), every curve whose image meets the generating open has nonnegative degree upstairs for the smaller twist \(t/m\). Every other nonvertical curve lies over one of the cuts just treated, since a general \(S\) contains none of the residual curves of the failure locus. Vertical curves are positive. This proves nefness on \(Y_E|_S\) with a twist strictly less than \(a\). Increasing the twist gives ampleness by relative ampleness and ampleness of \(P|_S\).
+\end{proof}
+
+\section{Cohomology and curve symbols}\label{flat:sec:symbols}\label{flat:S3}
+
+The projective bundle formula gives
+\begin{equation}\label{flat:eq:poly}
+      D_a^5=10a^3-5ca+e_E,\qquad D_a^4P=6a^2-c,
+\end{equation}
+where \(c=c_2(X)P\), \(e_{\OOm_X}=-e(X)\) and \(e_{T_X}=e(X)\). In particular \(c\) stays bounded along all sequences with \(b\to\infty\), by Proposition~\ref{flat:prop:surface} applied to the cotangent bundle with \(a>4\). We use \(c_2(X)\ge0\) on the nef cone throughout, by Chern--Weil for a Ricci-flat metric and continuity.
+
+\begin{lemma}\label{flat:T5}\label{flat:lem:h}
+Assume \eqref{flat:eq:flat}, allowing also polarizations defining small contractions. Both thresholds tend to zero and \(e(X)=0\) eventually. For any fixed \(\delta>0\), eventually for each \(E\) and every admissible \(a\ge\delta\), with \(G_m(a)=\Sym^m E(maP)\), one has
+\begin{align}
+ \HH^2(X,G_m(a)\otimes I)&=0\quad(m\gg1\ \text{divisible}),\label{flat:eq:h2}\\
+ \limsup_m\frac{120}{m^5}h^1(X,G_m(a))&\le 5c\delta.\label{flat:eq:h1}
+\end{align}
+Here \(I=\OO_X\) or any ideal with quotient supported on the contracted fibres, possibly depending on \(m\). Limits in \(m\) can be taken through sufficiently divisible multiples on the fixed pair.
+\end{lemma}
+
+\begin{proof}
+First take a subsequence with limits \(z_E\) for the two thresholds. Whenever \(a>z_E\) with fixed positive margin, let \(S\) be as in Proposition~\ref{flat:prop:surface} for a slightly smaller twist. The first cohomology of \(G_m(a)|_S(jS)\) vanishes for every \(j\ge0\) and large divisible \(m\), by Kodaira vanishing on \(Y_E|_S\), since \(P|_S\) is ample. Successive positive twists by \(S\) inject the second cohomology in \eqref{flat:eq:h2} into that of arbitrarily large twists. The ideal does not affect the restriction. For fixed \(m,I\) the latter groups vanish by Serre vanishing, using Leray on the target in the small case since fibres have dimension at most one.
+
+Consequently \(h^0(G_m)\ge\chi(G_m)+h^1(G_m)\). Riemann--Roch on \(Y_E\), \eqref{flat:eq:poly} and Lemma~\ref{flat:lem:vol} give
+\[
+  e_E+\limsup_m\frac{120}{m^5}h^1(G_m(a))
+      \le v_E(a)-10a^3+5ca\le 5ca-10\tau_E^3 .
+\]
+Choose admissible \(a\) in a bounded interval strictly above both limits. Adding the two bounds forces both limits to vanish. The separate bounds and integrality imply \(e(X)=0\) eventually. For \eqref{flat:eq:h1}, take an admissible \(a_0\in(\delta/2,\delta)\). Apply the last inequality there. Adding \(S\) successively up to \(maP\) can only decrease \(h^1\), by the surface vanishing. Divisibility ensures integral steps. This gives the asserted bound even when \(a\) varies without an upper bound.
+\end{proof}
+
+Let \(\gamma\colon \ov C\to X\) be the normalization map of any integral curve \(C\). Set \(d=PC\) and
+\[
+ s=\max\big\{\mu_{\max}(\gamma^*\OOm_X),
+                      -\mu_{\min}(\gamma^*\OOm_X)\big\}.
+\]
+If \(s>0\), choose \(E\) between the two bundles so that \(\mu_{\min}(\gamma^*E)=-s\). Its last semistable quotient is a line \(L\) of degree \(-s\), since a rank-two quotient of slope \(-s\) would give a line of degree \(2s\) in the kernel. Thus \(s\) is a positive integer. Denote the kernel by \(U\). Write \(K\) for the rank-two kernel of the differential \(\gamma^*\OOm_X\to\OOm_{\ov C}\). Both \(K,U\) have maximum slope at most \(s\).
+
+\begin{lemma}[Weighted quotient]\label{flat:T6}\label{flat:lem:weighted}
+Suppose \(s>0\), \(ad\le s/3\), \(0<\alpha\le1/16\), and
+\[
+ \HH^2\big(X,G_m(a)\otimes\cI_C^{\lfloor\alpha m\rfloor}\big)=0
+\]
+for sufficiently divisible \(m\gg1\). Then
+\[
+  \liminf_m 120m^{-5}h^1(X,G_m(a))\ \ge\ (5/128)s\alpha^2.
+\]
+\end{lemma}
+
+\begin{proof}
+This uses the construction of \cite[pp.~78--79]{ConeFurther} on a curve of arbitrary genus. Pull the principal parts of \(G_m(a)\) of order \(\ell-1\), \(\ell=\lfloor\alpha m\rfloor\), back to \(\ov C\). In Taylor degree \(k\) count the number \(j\) of factors from \(U\) in a frame adapted at the center. Kill terms of weight \(k+j\ge m/8\). This is intrinsic, since each loss of a kernel factor costs at least one Taylor degree. It is also a quotient for the module structure from the evaluation variable, as multiplication by functions cannot decrease the weight.
+
+The thickened graph over \(\ov C\) is finite over \(X\) by properness and finite fibres. Map \(G_m(a)\) to the pushforward of the preceding quotient via the evaluation projection, by Taylor expansion. Its image \(V\) is killed by \(\cI_C^\ell\). The assumed vanishing and the dimension-one support of the kernel of the induced surjection from the restriction to the thickening imply
+\[
+             h^1(X,G_m(a))\ge h^1(X,V)\ge-\chi(V).
+\]
+Filter by vanishing in increasing \(k\), then increasing \(j\). The graded images embed into the finite pushforwards of
+\[
+  \Sym^k\gamma^*\OOm_X\otimes\Sym^j U\otimes L^{m-j}\otimes\OO(ma\gamma^*P).
+\]
+They have finite colength in the subbundles obtained by replacing \(\gamma^*\OOm_X\) by \(K\). Indeed at a general smooth point take two normal coordinates and one tangent coordinate, and extend an adapted frame from the curve. For a retained type \(j\) in degree \(k\), every lower degree of this same type was retained, so its coefficient vanishes to order \(k\) on the curve. The symbol uses only normal variables. Every such symbol occurs generically by taking the corresponding normal monomials as coefficients. The containment extends by torsion-freeness of the quotient by the stated subbundle, also after finite pushforward. This permits arbitrary singularities of \(C\).
+
+The rank on \(\ov C\) is \((k+1)(j+1)\), and the slope is at most
+\((k+2j-m)s+mad\le-sm/3\). Finite colength and the genus term can only improve the upper bound for the Euler characteristic. All \(k<\ell,\ j<m/16\) occur, so
+\[
+     -\chi(V)\ge (sm/3-1)\sum_{k<\ell,\, j<m/16}(k+1)(j+1).
+\]
+Taking the leading term proves the lemma.
+\end{proof}
+
+\begin{corollary}\label{flat:T7}\label{flat:cor:small}
+A sequence satisfying \eqref{flat:eq:flat} cannot consist of nontrivial small contractions.
+\end{corollary}
+
+\begin{proof}
+There is a contracted rational curve. For instance choose an effective rational divisor relatively anti-ample by adding a large pullback twist to a negative ample divisor, and apply the relative cone theorem with a small klt coefficient \cite{KM}. Its normalization gives a negative quotient of the cotangent bundle of degree at most \(-2\) via the differential. Thus \(s\ge2\), \(d=0\). Use Lemmas~\ref{flat:lem:h} and \ref{flat:lem:weighted} with \(a\) admissible in \([1,2]\) and fixed \(\alpha=1/16\).
+\end{proof}
+
+\section{An interior bound and a surface modification}\label{flat:sec:modify}\label{flat:S4}
+
+From here through the determinant argument assume \eqref{flat:eq:flat} with \(P\) ample on a rational ray. Use the Hodge norm
+\[
+       |D|_P^2=2(P^2D)^2-PD^2.
+\]
+For every prime \(B\), writing \(y=P^2B\), we have
+\begin{equation}\label{flat:eq:prime}
+                     PB^2\ge-o(1)y
+\end{equation}
+uniformly. Indeed the conormal map \(\OO(-B)\to\OOm_X\) restricted to the normalization is generically nonzero, and the maximum slope there is \(o(1)y\) by Proposition~\ref{flat:prop:surface} and Lemma~\ref{flat:lem:h}. At real ample classes one may approximate by rational rays individually with any prescribed precision on the proposed violating prime. The same argument gives \(PB^2\ge-O(1)y\) whenever \(b\to\infty\), even without \(c\to0\).
+
+\begin{lemma}\label{flat:T8}\label{flat:lem:compare}
+Suppose \(b(P)\to\infty\), \(P\) ample, \(R\) nef, \(P^2R=1\), and \(R^3\ge\delta>0\). Then eventually
+\(R^2 B\ge\eta P^2B\) for every pseudo-effective \(B\), for some \(\eta>0\).
+\end{lemma}
+
+\begin{proof}
+As in \cite[pp.~12--13]{DegreeCones}, it suffices to exclude primes with \(R^2T\to0\) for \(T=B/y\). Here \(y\ge b\), \(P^2T=1\), \(PT^2\ge-o(1)\) by the bounded version of \eqref{flat:eq:prime}, and \(PT^2\le1\). Hodge index gives
+\[
+ |PRT-1|^2\le(1-PR^2)(1-PT^2),\qquad 1\ge PR^2\ge\sqrt\delta.
+\]
+In particular \(PRT\) stays bounded and bounded away from zero. For each fixed \(n>0\), normalize \(L=P+nR\) to cube one. Its minimum is at least \(b/(1+n)^2\) by Khovanskii--Teissier and positivity. The normalized prime estimate shows \(LT^2\ge-o(1)\), since \(L^2T\) stays bounded and \(y\to\infty\). Thus \(\liminf RT^2\ge-1/n\) for all \(n\), and also \(RT^2\le (R^2T)^2/R^3\). So \(RT^2\to0\). Applying Hodge index at \(R\) by approximation gives
+\[
+ \left|PRT-\frac{PR^2\,R^2T}{R^3}\right|^2
+  \le \left(\frac{(PR^2)^2}{R^3}-1\right)
+       \left(\frac{(R^2T)^2}{R^3}-RT^2\right)\to0 ,
+\]
+a contradiction. Closure and linearity conclude the proof.
+\end{proof}
+
+\begin{lemma}\label{flat:T9}\label{flat:lem:ball}
+Under \eqref{flat:eq:flat} there is a fixed \(\epsilon>0\) such that eventually
+\[
+ P+\{v:|v|_P<\epsilon\}\subset\Amp(X).
+\]
+Consequently there is a constant \(A_0\) such that, for every prime \(B\) and integral curve \(C\),
+\begin{equation}\label{flat:eq:basic}
+          |B|_P\le A_0 y,\qquad |BC|\le A_0 yd,\qquad
+          |c_2(X)B|\le A_0 cy.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the affine section \(P^2R=1\) of the nef cone, let \(R=P+s v\) be a boundary point nearest to \(P\), with \(|v|_P=1\). The section is compact by Hodge index. Rank one needs no argument. Suppose \(s\to0\). Both \(P\pm s v\) are nef. Since \(P^2v=0,\ Pv^2=-1\), Khovanskii--Teissier gives
+\[
+ 1-3s^2\pm s^3v^3=(P\pm s v)^3\le(1-s^2)^2 .
+\]
+Thus \(|s^3v^3|\le s^2+s^4\), so \(R^3\to1\). Also \(0\le c_2(X)R\le2c\). Lemma~\ref{flat:lem:compare} gives \(b(R/(R^3)^{1/3})\to\infty\).
+
+In the big region the nef cone is locally rational polyhedral by klt perturbation and the cone theorem, and rational classes there are semiample by base point freeness \cite{KM,arXiv-alg-geom-9701006}. Take a nearby rational boundary ray in the same relative interior, inducing the same contracted curves. There is no contracted prime, since it would have zero \(R^2\)-degree. Approximation preserves the divergence of the minimum. For example, extend the short segment from the new point through \(R\) inside the same face, or write the new point as the midpoint of \(R\) and another nearby nef point. Then the new square dominates \(R^2/4\) on pseudo-effective classes. We obtain nontrivial small contractions contrary to Corollary~\ref{flat:cor:small}.
+
+The uniform radius in the affine section gives one in the full space by rescaling. Test \(P(P\pm\epsilon v/2)B\ge0\) for unit \(v\). The form \(Puv\) has diagonal entries \(1,-1,\ldots,-1\) in Hodge orthonormal coordinates starting at \(P\), so this bounds \(|B|_P\). Now test \(C\) and \(c_2(X)\) against the two perturbations in the direction of \(B\).
+\end{proof}
+
+For a prime \(B\) and a curve \(C\) set \(M=\mult_C B\). On a resolution of the normalization of \(B\) factoring through the blowup along the smooth part of \(C\) near its generic point, the conormal map for \(B\) vanishes along an effective divisor of \(P\)-degree at least \(M(M-1)d\). Indeed all first derivatives lie in \(\cI_C^{M-1}\) there and the exceptional divisor cuts the strict transform in degree \(M\) over the generic point of \(C\), counted with multiplicities. Pulling this Cartier divisor to the resolution counts all branches. By saturating the image and using the maximum slope bound as in \eqref{flat:eq:prime} we get
+\begin{equation}\label{flat:eq:mult}
+        M(M-1)d\le PB^2+o(1)y\le y^2+o(1)y .
+\end{equation}
+The term \(M=1\) is the reason for the next argument.
+
+\begin{proposition}\label{flat:T10}\label{flat:prop:transform}
+Fix \(\eta>0\). For all sufficiently late pairs and every integral curve with \(s\ge\eta d\), one has
+\begin{equation}\label{flat:eq:strongmult}
+              \mult_C B\le A_1 y/\sqrt d
+                     \qquad\text{for every prime }B .
+\end{equation}
+The constant \(A_1\) can be taken absolute.
+\end{proposition}
+
+\begin{proof}
+By \eqref{flat:eq:mult} we need only exclude \(M=1,\ d\ge y^2\). Suppose such choices occur along a subsequence. Let \(h\colon T\to B\) be the minimal resolution of the normalization and \(\Gamma\) the strict transform of \(C\). We have
+\begin{equation}\label{flat:eq:conductor}
+        h^*K_B=K_T+G,\qquad G\ge0,\qquad K_T\Gamma\le BC\le A_0yd .
+\end{equation}
+Indeed \(K_B=B|_B\) by adjunction. On the normalization the difference is the effective conductor by finite duality. Let \(\Delta\) be its strict transform. The divisor \(K_T+\Delta\) is nef on exceptional curves of this resolution by minimality and adjunction. The exceptional difference \(K_T+\Delta-h^*K_B\) is nonpositive by the negativity lemma. Since \(B\) is smooth at the generic point of \(C\), the divisor \(G\) does not contain \(\Gamma\). This proves \eqref{flat:eq:conductor}.
+
+Set \(A=h^*P\), \(A^2=y\), write \(E_T=h^*E\) with \(E\) chosen for the curve as in Section~\ref{flat:sec:symbols}, and \(W=\Sym^m E_T\) of rank \(r\). We have
+\begin{equation}\label{flat:eq:symbounds}
+ \max\{|\mu_{\min,A}(W)|,|\mu_{\max,A}(W)|\}\le \delta_X m y,
+ \qquad |\ch_2(W)|\le A_2 c r m^2 y ,
+\end{equation}
+where \(\delta_X\to0\) uniformly over all choices on the current pair. The first estimate follows from Proposition~\ref{flat:prop:surface} by taking tensor operations on the normal surface and then pulling back saturated subsheaves. For the second, if \(x_1+x_2+x_3=0\) are formal Chern roots, \(\ch_2(W)\) is half the sum of \((\sum a_i x_i)^2\) over \(\sum a_i=m,\ a_i\ge0\). By symmetry it is a multiple of \(\sum x_i^2\) with coefficient \(O(rm^2)\). Use \eqref{flat:eq:basic} and \(c_2(E)=c_2(X)\).
+
+Choose a large fixed \(L_0\) and put \(m=\lceil L_0 d/y\rceil\). On the normalization of \(\Gamma\) take the quotient of the restricted \(W\) by terms with more than \(\lfloor m/8\rfloor\) kernel factors in the sequence \(0\to U\to\gamma^*E\to L\to0\). This quotient \(Q\) has graded pieces
+\(\Sym^j U\otimes L^{m-j}\) for \(0\le j\le\lfloor m/8\rfloor\). Its rank \(r'\) satisfies \(r'\ge\kappa r\) for an absolute \(\kappa>0\), and
+\(\deg Q\le -msr'/2\). Write \(i\colon\ov C\to T\) for the finite map, let \(J\) be the image of \(W\to i_*Q\), and set \(W'=\ker(W\to J)\). The cokernel in \(i_*Q\) has finite length. Riemann--Roch on \(T\) and on \(\ov C\) gives
+\[
+ \ch_2(J)\le \deg Q+r'(1-g(\ov C)+K_T\Gamma/2)
+           \le -r'm\eta d/4 .
+\]
+The last step holds for large fixed \(L_0\), since \(m\ge L_0 y\), \(y\ge b\to\infty\) and \eqref{flat:eq:conductor} holds. This is where the choice of the minimal resolution matters.
+
+Since \(W(-\Gamma)\subset W'\subset W\), its slopes have absolute value at most \(\delta_X my+d\). Applying \eqref{flat:eq:bg} and \eqref{flat:eq:symbounds} yields
+\[
+   -A_2 c r m^2 y+\kappa r m\eta d/4
+              \le\ch_2(W')\le \frac{r}{2y}(\delta_X my+d)^2.
+\]
+Divide by \(r d^2/y\). For \(x=my/d\in[L_0,L_0+1]\) this reads
+\[
+       -A_2 c x^2+\kappa\eta x/4
+                       \le (1+\delta_X x)^2/2 .
+\]
+Choose \(L_0\) with \(\kappa\eta L_0/4>1\) in addition to the previous constraint, then pass to the limit. This is impossible.
+\end{proof}
+
+\section{From surfaces to all curves}\label{flat:sec:all}\label{flat:S5}
+
+\begin{lemma}\label{flat:T11}\label{flat:lem:multi}
+Fix \(\eta>0\), and assume \(s\ge\eta d\) for an integral curve on one of the sufficiently late pairs. For a very general smooth \(S\in|lP|\) of sufficiently large divisible height put \(Z_C=S\cap C\). Its \(ld\) points are distinct and smooth on \(C\). The multipoint Seshadri constant satisfies
+\begin{equation}\label{flat:eq:multi}
+ \eps(P|_S;Z_C)^{-1}\le A_3\left(\sqrt d+\sqrt{s/\sqrt d}\right),
+\end{equation}
+where \(A_3\) is independent of the pair and curve. The height may depend on both.
+\end{lemma}
+
+\begin{proof}
+We adapt \cite[pp.~75--77]{ConeFurther}. Use Brevik--Nollet \cite[Theorem 1]{BN} to identify \(\Pic(S)\) with \(\Pic(X)\), since \(lP\) is a sum of two very ample classes and \(K_X+lP\) is effective. For an integral curve \(B_S\subset S\) write \(B_S\sim B|_S\) and \(y=P^2 B>0\). For \(z\in Z_C\) set \(m_z=\mult_z B_S\), \(T_0=\sum m_z\). Adjunction after blowing up the distinct points gives
+\[
+ \sum m_z(m_z-1)\le lPB^2+l^2y+2\le ly^2+l^2y+2,\qquad
+ |B|_P^2\le 2y^2+ly+2/l .
+\]
+Take a small fixed \(\lambda>0\) with \(2\lambda^2+\lambda<\epsilon^2/2\), where \(\epsilon\) is from Lemma~\ref{flat:lem:ball}. If \(y\ge\lambda l\), Cauchy--Schwarz gives
+\(T_0^2\le ld(ly^2+l^2y+2+T_0)\). Thus \(T_0/(ly)=O(\sqrt d)\) for sufficiently large \(l\) depending on \(d\).
+
+If \(y<\lambda l\), then \(lP-B\) is ample by the norm bound. Kodaira vanishing and duality imply \(\HH^1(X,B-lP)=0\), so the section cutting out \(B_S\) lifts. Its divisor is prime since every prime meets the ample surface and the cut is integral. Denote this prime by \(B\). We now have \(y\ge b\), and write \(M=\mult_C B\). At all but at most
+\[
+                 N\le BC+Ms\le A_4 y(d+s/\sqrt d)
+\]
+points of \(Z_C\), the multiplicity \(m_z\) equals \(M\). Indeed the initial normal coefficient along the normalization of \(C\) is a nonzero section of \(\Sym^M K\otimes\gamma^*\OO(B)\). To check extension at singular points, all lower Taylor coefficients vanish on the normalization by generic vanishing, and the leading coefficient is conormal generically, hence everywhere by saturation. Its zero divisor has degree at most the maximum slope, namely at most \(BC+Ms\). At a transverse intersection with the surface, a nonzero leading normal form stays nonzero on the surface, using the equation of the surface as parameter along \(C\). This also works for \(M=0\). The second bound uses \eqref{flat:eq:basic} and \eqref{flat:eq:strongmult}.
+
+For the exceptional points use adjunction again. The sum \(T'\) of their multiplicities satisfies
+\((T')^2\le N(ly^2+l^2y+2+T')\). Since \(y<\lambda l\), for \(J=d+s/\sqrt d\) this implies
+\(T'\le A_5 y(J+l\sqrt J)\). Consequently
+\[
+       \frac{T_0}{ly}\le\frac{Md}{y}+A_5(J/l+\sqrt J)
+                    \le A_3\big(\sqrt d+\sqrt{s/\sqrt d}\big)
+\]
+after taking \(l\) large enough in terms of \(d,s\). The heights are uniform over the curves \(B_S\) being tested. The bound for the inverse Seshadri constant follows.
+\end{proof}
+
+\begin{proposition}\label{flat:T12}\label{flat:prop:all}
+Under \eqref{flat:eq:flat}, for every fixed \(\eta>0\), eventually
+\[
+            s<\eta PC \qquad\text{for every integral curve }C\subset X .
+\]
+In particular both tautological classes \(\xi_E+\eta P\) are ample. For every fixed \(B_0\), the restrictions to normalizations of all curves of \(P\)-degree at most \(B_0\) are semistable of degree zero eventually.
+\end{proposition}
+
+\begin{proof}
+Suppose \(s\ge\eta d\) on a sequence of curves. Then \(s\ge1\). Choose admissible \(a\) with \(s/(4d)<a<s/(3d)\). By \eqref{flat:eq:multi},
+\[
+   \frac{d}{s}\eps(P|_S;Z_C)^{-1}
+      \le A_3\left(d^{3/2}/s+d^{3/4}/\sqrt s\right)
+      \le A_\eta\sqrt s .
+\]
+Choose a rational \(\alpha\in[\theta/\sqrt s,2\theta/\sqrt s]\) with \(\theta>0\) sufficiently small depending only on \(\eta\) and the fixed constants. Thus \(\alpha\le1/16\) and
+\(\alpha/\eps(P|_S;Z_C)<s/(16d)\). Take the very general surface sufficiently high also for Proposition~\ref{flat:prop:surface} at a fixed twist less than \(\eta/8\). This order of choices is permitted by the uniform right side of \eqref{flat:eq:multi}.
+
+Let \(S'\to S\) be the blowup of \(Z_C\) and \(J'\) its total exceptional divisor. On the projective bundle of the pulled-back \(E|_S\), the class
+\[
+                         \xi_E+aP-\alpha J'
+\]
+is ample. Indeed it is a sum of pullbacks of ample classes from \(Y_E|_S\) and \(S'\), using the Seshadri bound and the positive margin in the twist. The map to their product is a closed immersion. Kodaira vanishing on this bundle, uniformly after adding nonnegative multiples of the nef class \(S|_S\), gives for large divisible \(m\)
+\[
+   \HH^1(S,G_m(a)|_S(jS)\otimes\cI_{Z_C,S}^{\alpha m})=0
+                                       \qquad(j\ge0).
+\]
+Here one uses the direct images of \(\OO(-\alpha m J')\) under the blowup. The defining section of \(S\) is a nonzerodivisor on the thickening of \(C\), by transversality at the smooth intersection points and invertibility elsewhere on \(C\). The restriction of \(\cI_C^{\alpha m}\) is \(\cI_{Z_C,S}^{\alpha m}\). Thus successive twists as in Lemma~\ref{flat:lem:h} give \(\HH^2(X,G_m(a)\otimes\cI_C^{\alpha m})=0\).
+
+By Lemma~\ref{flat:lem:weighted} the normalized first cohomology is bounded below by \(5\theta^2/128\). Lemma~\ref{flat:lem:h} with \(\delta=\eta/8\) contradicts this. This proves the curve estimate. Finite pullbacks preserve the scaled minimum slope on a smooth complex curve. Thus using the estimate first with \(\eta/2\) gives nefness for that twist on the whole projective bundle, and relative ampleness gives ampleness at \(\eta\). The last assertion follows from \(s=0\) or \(s\ge1\).
+\end{proof}
+
+\section{Curves through a very general point}\label{flat:sec:curves}\label{flat:S6}
+
+A covering family means a family of integral subvarieties with dominant evaluation. Whenever a constraint is proved for all covering families on a fixed variety, we use it at very general points by stratifying the countably many Hilbert schemes and excluding the closures of nondominating evaluation images. Numerical degrees are fixed in each flat family. The following statements apply to every fixed real degree bound \(B_0\), after passing sufficiently far along \eqref{flat:eq:flat}.
+
+\begin{lemma}\label{flat:T13}\label{flat:lem:ell}
+There are no rational curves of \(P\)-degree \(\le B_0\), and no covering family of curves of geometric genus one and \(P\)-degree \(\le B_0\).
+\end{lemma}
+
+\begin{proof}
+A rational curve would contradict Proposition~\ref{flat:prop:all} via the differential. Suppose that a family of normalizations of genus one covers. Use the proper moduli of unmarked genus-one stable maps in the fixed nonzero class \cite{arXiv-alg-geom-9608011}. In its closure every source is smooth of genus one. Indeed no rational component can map nontrivially, since its image would have degree at most \(B_0\). A nodal irreducible source has rational normalization, and any tree of contracted rational components would have an unstable leaf. Thus the \(j\)-invariant is a regular map to the affine line on this proper family and is constant on an irreducible component containing the family.
+
+Fix a representative elliptic curve \(B\). The scheme of maps \(B\to X\) of the given class is proper. For example resolve a limiting rational map from \(B\) times a smooth pointed parameter curve by point blowups. Any nonconstant exceptional component would give a rational curve of degree at most \(B_0\), by specialization of the degree. Hence the map descends to the original product by normality. This proves properness by the curve criterion, since the scheme of maps of fixed degree is of finite type and separated. Evaluation at a fixed point \(o\in B\) is dominant on some reduced irreducible component, allowing translations of \(B\).
+
+For each such map \(f\), the bundle \(f^*T_X\) is semistable of degree zero by Proposition~\ref{flat:prop:all} and finite pullback. Thus evaluation on \(\HH^0(B,f^*T_X)\) at \(o\) is injective. The component has dimension at least three and the tangent space at every point has dimension at most three. It follows that it is smooth and evaluation is étale. Properness and simple connectivity make this evaluation an isomorphism. Differentiating the universal map at \(o\) in a fixed nonzero tangent direction of \(B\) now gives a nowhere vanishing vector field on \(X\). Indeed the derivative along a translation vector is a nonzero section of \(f^*T_X\), so cannot vanish at \(o\). This contradicts holonomy.
+\end{proof}
+
+\begin{lemma}\label{flat:T14}\label{flat:lem:pc}
+Every covering family of curves on \(X\) has \(PC\ge1/8\) eventually.
+\end{lemma}
+
+\begin{proof}
+We use the propagation argument of \cite[pp.~7--8]{RankTwoFlow}. Parameterize distinct integral curves in a covering family with \(d<1/8\) by a smooth open \(T\) in the Hilbert scheme. After normalization and shrinking, their normalizations form a smooth proper family \(U\to T\) with evaluation \(f\colon U\to X\) submersive at the general point of each fibre. This follows by spreading the normalization of the generic curve and generic smoothness. For a section \(\sigma\ne0\) of \(mP\), any member \(C'\) of this open family and \(y,z\in C'\), one has
+\[
+                  \mult_z\sigma\ge\mult_y\sigma-md .
+\]
+Indeed the order \(j\) of \(f^*\sigma\) along the smooth fibre is the generic order along \(C'\) by submersivity. The initial normal coefficient is a nonzero section of the pulled-back \(mP\) tensored with a constant vector space, since the fibre has trivial normal bundle. At a point over \(y\) it vanishes to order at least \(\mult_y\sigma-j\), giving the claim by the degree.
+
+For a general member \(C\) and general \(x\in C\) take \(m\) large and divisible and choose \(\sigma\) of order \(>3m/4\) at \(x\) by the volume and the jet count. Propagating twice puts every good curve meeting \(C\) in the locus of multiplicity \(>m/2\). This locus contains no surface since a prime in it would have \(P^2\)-degree less than two. There are only finitely many good curves meeting \(C\). Hence \(f\) is quasi-finite along the entire fibre over \([C]\). It is birational, since otherwise a distinct good curve would pass through each general point of \(C\), impossible by finiteness and the finite intersection of two distinct curves. Here a general evaluation point avoids the non-isomorphism loci of the individual normalizations by dimension. On the quasi-finite locus \(f\) is an open immersion by Zariski's main theorem. Adjunction to the smooth fibre with trivial normal bundle and \(K_X\sim0\) gives genus one. This contradicts Lemma~\ref{flat:lem:ell}.
+\end{proof}
+
+\section{Moving components of jet kernels}\label{flat:sec:jets}\label{flat:S7}
+
+We recall a jet argument in a form that keeps track of a specified family. Seshadri constants are taken at smooth points.
+
+\begin{lemma}\label{flat:T15}\label{flat:lem:jets}
+Let \(M\) be smooth projective of dimension \(n\ge2\) and \(H\) an ample rational divisor. Let \(t>0\) be rational with \(H^n>((n+2)t)^n\). Suppose \(\eps(H;x)\le t\) at very general points. For a sufficiently large divisible \(k\) there is a covering family of integral \(V\subset M\), \(1\le f=\dim V<n\), each a component of the base locus of a nonzero subseries of \(|kH|\) with generic order at least \(kt\) along \(V\). For such a member, writing \(a\colon U\to V\) for a resolution,
+\begin{align}
+                 H^f V&\le H^n/t^{n-f}, \label{flat:eq:deg}\\
+ K_U\,a^*N_1\cdots a^*N_{f-1}
+ &\le \big(K_M+(n-f)H/t\big)|_V\,N_1\cdots N_{f-1}\label{flat:eq:adj}
+\end{align}
+for nef classes \(N_i\) on \(V\).
+
+If \eqref{flat:eq:deg} is impossible for covering members of dimension at least two and a specified covering family of curves has \(H\)-degree \(<t\), the curves of that family themselves satisfy \eqref{flat:eq:adj} at a general member.
+\end{lemma}
+
+\begin{proof}
+As in \cite[\S4]{OAI} and \cite[p.~37]{ConeResearch}, let \(U_j(x)\) be the kernel of vanishing to order \(jkt\) at the moving mark \(x\), \(j=2,\ldots,n+2\). All are nonzero by asymptotic Riemann--Roch and the jet count. The base support at the mark for the first kernel contains a curve, by the inequality between degree and multiplicity and the definition of the Seshadri constant. On the open set where the kernels are bundles the dimensions at the mark are constructible. At the geometric generic mark the nested base loci therefore have a common component through the mark for two consecutive indices, by repetition of a dimension between one and \(n-1\). Spread this component over a generically finite cover of the mark space, étale after shrinking. Its incidence dominates the evaluation space since the members contain the marks.
+
+In local coordinates write a frame of sections of the higher kernel as \(u(x,y)\) with evaluation variable \(y\). Every mark derivative of order at most \(kt\) belongs at fixed mark to the lower kernel by differentiation along the moving diagonal. These derivatives vanish on the incidence. At a general smooth point of the incidence every \(y\)-direction lifts to its tangent space by generic smoothness. Differentiating the vanishing identities along such lifts gives vanishing of all mixed derivatives of total order at most \(kt\), by induction on the number of evaluation derivatives. Terms from the mark component of a lift have one fewer evaluation derivative. This proves the claimed generic order.
+
+If the first kernel has local base dimension at least two at the general mark, the argument would produce a covering member of dimension at least two. Under the last hypothesis of the lemma this is impossible. A specified curve of degree \(<t\) through the mark is contained in all the base loci, so it is a common component. Use its marked incidence, taking a generically finite multisection over the marks if necessary. The same differentiation applies to general such members.
+
+For \eqref{flat:eq:deg}, intersect \(n-f\) general members successively, dropping components in the base locus before further intersection. No component discarded contains \(V\), since \(V\) is a base component and the intermediate dimensions are larger. The multiplicity at its generic point is at least \((kt)^{n-f}\) by the local intersection inequality in a regular local ring. Pair with \(H^f\). For \eqref{flat:eq:adj} the generic log canonical threshold of the base ideal at \(V\) is at most \((n-f)/(kt)\) by blowing up the generic smooth center. The ideal there is primary to the maximal ideal, so a place computing the threshold centers on \(V\). Average sufficiently many general members with this total coefficient. A log resolution and Bertini give a pair log canonical at the generic point with \(V\) a non-klt center. Apply Hacon--Jiang \cite[Theorem 2.6]{HJ} on the normalization. The effective boundary has nonnegative pairing with the nef product, and resolution-exceptional divisors pair to zero by projection. This proves \eqref{flat:eq:adj}.
+\end{proof}
+
+\paragraph{Two uses of the same local order.}
+The last paragraph of the proof works on any smooth ambient slice on which the restricted system has the indicated component and order. At a general point of \(V\) the base support is locally \(V\), and the base ideal is contained in \(\cI_V^{kt}\) there. Restricting to a smooth slice where the local intersection with \(V\) has a proper component \(F\) at the chosen point gives a nonzero system with generic order at least \(kt\) along \(F\). We also use \eqref{flat:eq:adj} on a smooth modification isomorphic near the generic point of \(V\), with the pulled-back system. The pullback of \(H\) is nef, which suffices for that argument. This lets the testing classes descend to the strict transform in the modified ambient space.
+
+\begin{lemma}[Horizontal subvarieties]\label{flat:T16}\label{flat:lem:chow}
+Let \(B=\OOm_X\) or \(\OO_X\oplus\OOm_X\), and let \(M\) denote the tautological class on \(\PP_X(B)\). Let \(W\) be a proper integral subvariety dominating \(X\), of relative dimension \(h\). In the second case suppose its generic fibre meets the locus where both blocks are nonzero. Then
+\[
+                        M^{h+1}P^2 W\ge b(P).
+\]
+\end{lemma}
+
+\begin{proof}
+We give the relative Chow form argument. Let \(T\) be the product over \(X\) of \(h+1\) copies of \(\PP_X(B^\vee)\), with tautological classes \(L_j\). Its points specify hyperplanes in the fibres of \(\PP_X(B)\). On \(W\times_X T\) impose the \(h+1\) incidence equations, of classes \(M+L_j\). They cut properly, since over each point of \(W\) they specify independent hyperplane conditions in separate factors. The incidence is integral. Its pushforward to \(T\) is an effective divisor, of class
+\[
+                     \pi_* (M^{h+1}[W])+a\sum_j L_j,
+\]
+with \(a>0\) the generic fibre degree. This follows by expanding the product and flat base change, and in particular proves that the pushforward has the indicated dimension. Write \(D\) for a divisor representing the first class on \(X\), using the Chow group of divisors. The resulting equation gives a nonzero section of
+\( \bigotimes_{j=1}^{h+1}\Sym^a B^\vee\otimes\OO(D)\).
+
+The coefficient line is pseudo-effective, by the tensor argument of Lemma~\ref{flat:lem:coeff} on a nonzero summand, allowing also the trivial summand. If it were numerically zero, it would be trivial. The equation would be parallel and invariant for \(\SU(3)\), hence for its complexification \(\SL_3\). The zero set on a general fibre of \(T\) determines the support of the original cycle. Indeed every tuple of hyperplanes through a point of that support meets it, whereas a general tuple through a point outside misses it, by dimension. The support would thus be \(\SL_3\)-invariant. This is impossible by transitivity on the plane, or on the open set of the second projective space with both blocks nonzero. Therefore \(P^2D\ge b(P)\), giving the assertion.
+\end{proof}
+
+\begin{lemma}\label{flat:T17}\label{flat:lem:surfK}
+Let \(F\) be a smooth projective surface with a surjective morphism to a smooth curve of genus at least two, and \(M\) a nef integral class with \(M^2=0\) positive on the general fibre. Then \(K_F M\ge1\).
+\end{lemma}
+
+\begin{proof}
+Use Stein factorization first. On a minimal model \(F_0\) the map to the curve descends, since rational curves map to points. Write \(M=M_0-\sum b_i E_i\) in terms of pullbacks and total exceptional classes for the successive blowups. Pushforwards of nef classes are nef, \(b_i\ge0\), and \(M_0^2=\sum b_i^2\). If \(F_0\) is nonruled, \(K_{F_0}\) is nef and \(K_F M=K_{F_0}M_0+\sum b_i\). Equality to zero forces all \(b_i=0\). A surface with numerically trivial canonical class cannot dominate such a curve, by the classification. Otherwise Hodge index forces \(K_{F_0}\) proportional to \(M_0\), and surface abundance gives an elliptic fibration. Its general fibre maps to a point on the high-genus curve, so is a fibre of the given fibration, contradicting positivity of \(M_0\) there.
+
+In the ruled case \(F_0\) is a ruled surface over the given curve of genus \(g\), by connectedness. Let \(m\) be the general fibre degree of \(M\). At each blowup \(0\le b_i\le m\), by intersecting the nef class at that stage with the strict transform of the fibre through the center, using the full fibre divisor with its multiplicities. The ruled surface intersection formula gives
+\[
+        K_F M=(2g-2)m+\sum_i(b_i-b_i^2/m)>0 .
+\]
+Integrality gives the claim in either case.
+\end{proof}
+
+\section{Two different jet scales}\label{flat:sec:two}\label{flat:S8}
+
+Set \(E=\OOm_X\), \(Y=\PP_X(E)\), and \(\xi=\xi_E\). Fix a sufficiently large integer \(q\), then on each sufficiently late pair choose \(u\) with \(uP\) rational and
+\[
+          q^{-3/4}\le u\le2q^{-3/4},\qquad D=uP+q\xi .
+\]
+All constants in \(O(\cdot)\) in this section are absolute unless indicated otherwise. Bounds in powers of \(q\) hold for every sufficiently large fixed \(q\) on a tail of the sequence depending on that \(q\). By Proposition~\ref{flat:prop:all}, \(D\) is ample and \(D-\tfrac12 uP\) is nef. Formula \eqref{flat:eq:poly} gives
+\begin{equation}\label{flat:eq:Dvol}
+            D^5=10q^2 u^3-5q^4 u c-q^5 e(X)\asymp q^{-1/4}.
+\end{equation}
+Choose a rational number \(t\) in \([(D^5)^{1/5}/16,(D^5)^{1/5}/12]\).
+
+\begin{proposition}\label{flat:T18}\label{flat:prop:Y}
+For every fixed \(B_0\), eventually no covering family of curves \(C'\) on \(Y\) has \(\xi C'=0\) and \(PC'\le B_0\). For \(D\) as above one has
+\(\eps(D;y)>t\) at very general \(y\in Y\).
+\end{proposition}
+
+\begin{proof}
+First exclude covering \(W\) of dimension \(2\le f\le4\) satisfying
+\[
+                         D^f W\le D^5/t^{5-f}=O(q^{-f/20}).
+\]
+Let \(r\) be its image dimension in \(X\). Write \(D=(u/2)P+q(\xi+(u/2q)P)\), a sum of nef terms. If \(r=0\) the degree is at least \(q^f\). If \(r=1\), the term of base degree one is at least \(q^{f-1}u/16\) by Lemma~\ref{flat:lem:pc} and fibre degree. For \(r=2\) the corresponding term is at least \(q^{f-2}(u/2)^2 b\). For \(r=3\) keep the term with two base factors. By Lemma~\ref{flat:lem:chow} it is at least \(q^{f-2}(u/2)^2 b\), since adding the small base twist to \(\xi\) adds a nonnegative multiple of the generic fibre degree in this product. These are contradictions.
+
+For the first assertion, given \(B_0\) choose the auxiliary \(q\) so large that \(u B_0<t/4\) uniformly. A proposed family then has \(DC'<t/4\). The last assertion of Lemma~\ref{flat:lem:jets} applies to that very family, since higher dimensional components have just been excluded. As \(K_Y=-3\xi\),
+\[
+                   2g(\ov C')-2\le4DC'/t<1 .
+\]
+The projection is nonconstant since \(\xi\) is ample on fibres. This contradicts Lemma~\ref{flat:lem:ell} on the projected curves. In particular this exclusion is valid for every \emph{fixed} degree bound, by taking a possibly larger auxiliary integer before passing to the tail.
+
+Now fix the original \(q\). If the Seshadri bound fails, Lemma~\ref{flat:lem:jets} produces a covering curve with
+\(DC'\le D^5/t^4=O(q^{-1/20})\).
+The base degree is bounded in terms of \(q\) by nefness of \(D-(u/2)P\). On such a projected curve \(E\) is semistable of degree zero after normalization, by Proposition~\ref{flat:prop:all}, so \(\xi C'\ge0\). This degree is an integer and is less than one for \(q\) large. The first assertion, with this fixed bound depending on \(q\), finishes the proof.
+\end{proof}
+
+\subsection{The elevenfold and its slices}
+
+Let
+\[
+ Z=\PP_{X\times X}(E_1\oplus E_2),\qquad M=c_1(\OO_Z(1)),\qquad
+ H=u(P_1+P_2)+qM .
+\]
+Here \(P_i,E_i\) are the two pullbacks. At a point off the two coordinate subbundles, called the axes, each block gives a point \(y_i\in Y\). Fixing \(y_1\) and taking the closure gives a smooth slice
+\[
+ Z_0=\PP_X(\OO\oplus E),\qquad H_0=uP+qM_0,\qquad M_0=c_1(\OO_{Z_0}(1)).
+\]
+The fixed quotient of the first block supplies the trivial summand. There is also a smooth birational model, isomorphic off the axes,
+\[
+              \widetilde Z=\PP_{Y\times Y}(\OO(\xi_1)\oplus\OO(\xi_2)).
+\]
+Its tautological class is the pullback of \(M\). On this model \(M-\xi_i\) are effective supported on the coordinate sections. The canonical classes are
+\begin{equation}\label{flat:eq:canonical}
+       K_Z=-6M,\quad K_{Z_0}=-4M_0,\quad
+       K_{\widetilde Z}=-2M-2\xi_1-2\xi_2 .
+\end{equation}
+
+The classes \(H,H_0\) are ample and remain nef after removing half the displayed base terms, by Proposition~\ref{flat:prop:all} and nefness of direct sums of nef bundles. More explicitly, add the same small base twist to both summands on every test curve. The quotient line receives a nonzero map from at least one block, so its degree is nonnegative after twisting. Increasing the base twist gives ampleness. The projective bundle formula gives
+\begin{align}
+     H_0^6&=20 q^3 u^3+o_X(1)\asymp q^{3/4},\label{flat:eq:6}\\
+     H^{11}&=\frac{11!}{3!3!5!}q^5u^6+o_X(1)\asymp q^{1/2}.\label{flat:eq:11}
+\end{align}
+The errors tend to zero for each fixed \(q\), uniformly over the indicated \(u\). Indeed every other surviving term involves \(c\) or \(e(X)\) in at least one slot. In particular \(H^{11}>(13\cdot12)^{11}\) for \(q\) sufficiently large on a sufficiently late tail.
+
+\begin{proposition}\label{flat:T19}\label{flat:prop:Z}
+One has \(\eps(H;z)>12\) at a very general point of \(Z\).
+\end{proposition}
+
+\begin{proof}
+Otherwise apply Lemma~\ref{flat:lem:jets} with step \(12\) to find a general covering member \(V\), \(f=\dim V\), satisfying
+\begin{equation}\label{flat:eq:smallV}
+                      H^f V\le H^{11}=O(q^{1/2}).
+\end{equation}
+The generic incidence point can be taken off the axes with all projections very general in their ambient varieties. Take either rational projection \(V\dashrightarrow Y\), and a component \(F\) of the general fibre through such a point, closed in the slice \(Z_0\). Suppose \(1\le h=\dim F\le5\). Restrict the base system to this slice. Near the chosen point its base support is the fibre locally, and its order is at least the original order along the component. The slice is not contained in the base support, since the fibre is proper there. By the local observation after Lemma~\ref{flat:lem:jets},
+\begin{equation}\label{flat:eq:Fbounds}
+ H_0^h F\le H_0^6=O(q^{3/4}),\qquad
+ K_{F^*}\le (-4M_0+6H_0)|_F
+\end{equation}
+where the latter notation means after pairing with any \(h-1\) nef factors pulled back from \(F\) to a resolution \(F^*\).
+
+\paragraph{Fibre analysis.}
+Let \(r\) be the dimension of the image of \(F\) in \(X\). For \(r=0\) the lower bound \(q^h\) is impossible. For \(r=2\) use the term with two base factors in the nef expansion to get at least \(q^{h-2}(u/2)^2 b\). For \(r=3\) the same lower bound follows from Lemma~\ref{flat:lem:chow}, as \(F\) meets the open set with both blocks nonzero. Thus \(r=1\). Write \(C\) for the projected curve. Its degree \(d\ge1/8\) by Lemma~\ref{flat:lem:pc}, and
+\[
+                    H_0^h F\ge q^{h-1}(u/2)d.
+\]
+This excludes \(h\ge3\) and bounds \(d\) in terms of \(q\). Hence \(E\) is semistable of degree zero on the normalization of \(C\) by Proposition~\ref{flat:prop:all}. It follows that \(M_0|_F\) is nef.
+
+If \(h=1\), the integer \(M_0F\) vanishes by \eqref{flat:eq:Fbounds}, since \(q\gg q^{3/4}\). The second block gives a nonconstant map of the normalization to \(Y\), with pulled-back \(\xi\) of degree at most \(M_0F\), by removing the base divisor of the block. This degree is nonnegative. We have a curve through a very general point of \(Y\) of zero tautological degree and bounded base degree, forbidden by Proposition~\ref{flat:prop:Y}.
+
+If \(h=2\), the integer \(M_0^2 F\) likewise vanishes. The normalization of \(C\) has genus at least two by Lemma~\ref{flat:lem:ell}. On \(F^*\) the class \(M_0\) is positive on a general fibre over this curve. But
+\[
+  K_{F^*} M_0\le 6H_0 M_0 F
+                   \le 6H_0^2 F/q=O(q^{-1/4})<1,
+\]
+contradicting Lemma~\ref{flat:lem:surfK}.
+
+Thus each of the two projections has fibre dimension zero or six. If one dimension is six, its general fibre fills the entire slice. Off the axes the subset is therefore the full inverse image of its projected image of dimension \(w<5\). In the other projection the fibre dimension is \(w+1\), already excluded. Both projections must be generically finite onto their images. In particular \(f\le5\).
+
+\paragraph{The two images.}
+Write \(V_i\subset Y\) for the closures of the projections and use the strict transform in \(\widetilde Z\) to compute intersections. Since \(D_i=uP_i+q\xi_i\) is nef, and \(H-D_i\) is a sum of a nef pullback and an effective divisor missing the generic point, one has
+\begin{equation}\label{flat:eq:mixed}
+       D^f V_i\le D_i^f[\widetilde V]\le H^f V .
+\end{equation}
+Indeed one replaces one nef factor at a time. The lower bounds used for \(Y\) now exclude image dimensions zero and two in \(X\), and also dominance over \(X\) for a proper subvariety of \(Y\), by Lemma~\ref{flat:lem:chow}. With image dimension one the degree is at least \(q^{f-1}u/16\), excluding \(f\ge3\). The base degree is bounded in terms of \(q\). For \(f=1\) integrality and semistability again force zero \(\xi\)-degree, excluded by Proposition~\ref{flat:prop:Y}.
+
+The only surface case left has both base images curves. Their normalizations have genus at least two and the restrictions of \(E\) are semistable of degree zero. Consequently \(M|_V\) is nef, since on every curve the two summands pull back from these curves or from points. By \eqref{flat:eq:smallV} we have \(M^2V=0\). On the resolution \(U\) of \(V\), \(M\) is positive on a general fibre over the first curve. Indeed the generically finite projection to \(V_1\) is nonconstant on a general such fibre, with positive \(\xi_1\)-degree there, and \(M-\xi_1\) is effective on the common resolution. Now \eqref{flat:eq:adj} on \(Z\) gives
+\[
+        K_U M\le11HM V\le11 H^2 V/q=O(q^{-1/2})<1 ,
+\]
+again contradicting Lemma~\ref{flat:lem:surfK}.
+
+\paragraph{Correspondences.}
+We must have \(f=5\) and both images equal to \(Y\). On a resolution \(U\) of the strict transform, let \(g_i\colon U\to Y\) be the generically finite maps. The ramification divisors \(J_i\sim K_U+3\xi_i\) are effective by the differential. Apply \eqref{flat:eq:adj} on \(\widetilde Z\), so that the four factors \(D_i\) descend to the strict transform. Using \eqref{flat:eq:canonical} we get, for example,
+\[
+ J_1 D_1^4\le (-2M+\xi_1-2\xi_2+6H)D_1^4[\widetilde V]
+                   \le 10 H^5 V .
+\]
+For the last bound use \(\xi_1\le M\) against the nef product and
+\(-\xi_2\le uP_2/q,\ -M\le u(P_1+P_2)/(2q)\) in nef order. Also \(u(P_1+P_2)\le2H\) in nef order. Replace \(D_1\) by \(H\) successively as in \eqref{flat:eq:mixed}. The same bound holds in the second slot.
+
+Every prime divisor on \(Y\) has \(D^4\)-degree tending to infinity for fixed \(q\), uniformly, by the vertical estimate with two base factors or Lemma~\ref{flat:lem:chow}. Thus \((g_i)_*J_i=0\). The finite normal Stein factors are étale by purity, since any divisorial ramification persists on the resolution at generic points. They are trivial by simple connectivity of \(Y\). Hence \(U\) gives a birational correspondence between the two copies of \(Y\).
+
+Every birational selfmap of \(Y\) induces a birational selfmap of \(X\). Indeed its composition with the bundle projection is constant along a general plane fibre, since \(X\) is non-uniruled \cite{BDPP}, and the inverse gives the inverse factorization. There are only countably many such maps of \(X\). They are isomorphisms in codimension one by minimality \cite{arXiv-0704.1013}, and the kernel of their action on the divisor lattice preserves an ample bundle up to a multiple. It therefore acts regularly by the section ring, and is finite by polarized automorphism theory and \(\HH^0(X,T_X)=0\). The countably many graphs cannot contain the image of a very general point of \(Z\) in \(X\times X\). This is the final contradiction.
+\end{proof}
+
+\section{The determinant in positive characteristic}\label{flat:sec:det}\label{flat:S9}
+
+Keep \(q\) large, then fix one sufficiently late pair and \(u\) as above. Fix a very general \(y\in Y\) as in Proposition~\ref{flat:prop:Y}. For the blowup \(\rho\) at \(y\) with exceptional divisor \(J\) we have
+\begin{equation}\label{flat:eq:blow}
+                             \rho^*D-tJ\ \text{ample}.
+\end{equation}
+Choose \(z\in Z\) off the axes with \(\eps(H;z)>12\). For some \(k_0\) with \(k_0uP\) integral the system of \(k_0 H\) generates \(12 k_0\)-jets at \(z\), by Serre vanishing on the point blowup with one additional negative exceptional twist. Transfer this system to \(\widetilde Z\) near \(z\). Take a fixed smooth flag \(X\supset S\supset C\) cut by two members of \(|lP|\) with \(E|_C\) semistable of degree zero. Choose a Cartier divisor \(G\) on \(X\) so ample that \(G+i\xi\) is globally generated on \(Y\) for every \(0\le i\le k_0q\), by generation of the finitely many bundles \(\Sym^i E(G)\).
+
+Spread these fixed data over a finitely generated integral \(\Z\)-algebra, including the trivialization of \(K_X\), points, the necessary sections, the flag and the point blowup. Shrink the base to preserve smoothness, \eqref{flat:eq:blow}, the specified jet surjection, the auxiliary generation and semistability on the fixed curve by openness. Work over algebraic closures of residue fields of arbitrarily large characteristic \(p\). All numerical intersections of the fixed classes persist. We require no general slope inequality in positive characteristic on moving curves. We use the same notation after reduction.
+
+\subsection{Full generic rank}
+
+Let \(m_0=\lfloor p/k_0\rfloor\), \(B=k_0m_0 uP+G\), and \(d=(p-k_0m_0)q\). Products of \(m_0\) sections of the fixed jet system generate \(12k_0m_0\)-jets. This follows by factoring monomials into ones of degree at most \(12k_0\) and ordering by initial degree, without division by factorials. Multiply by a section of \(dM+G_1+G_2\) nonvanishing at \(z\), using one of the two blocks. Thus
+\begin{equation}\label{flat:eq:gen}
+              pqM+B_1+B_2\quad\text{on }\widetilde Z
+\end{equation}
+generates the quotient of the local ring at \(z\) by the \(p\)-th powers of regular parameters. Its socle degree \(11(p-1)\) is at most \(12k_0m_0\) for large \(p\).
+
+Use the relative Frobenius \(F\colon Y\to Y'\), and denote Frobenius twists by primes. Set
+\[
+ \cE=F_*\OO_Y(B),\qquad s_0=p^5,\qquad N=s_0^2=p^{10},\qquad
+ U_a=\HH^0(Y,B+pa\xi)\quad(0\le a\le q).
+\]
+By projection formula there is a map on \(Y'\times Y'\)
+\begin{equation}\label{flat:eq:eval}
+ \bigoplus_{a+b=q} U_a\otimes U_b\otimes\OO(-a\xi'_1-b\xi'_2)
+                    \longrightarrow \cE\boxtimes\cE.
+\end{equation}
+Its generic rank is \(N\). In frames near the two points below \(z\), the sections in \eqref{flat:eq:gen} are polynomials in a fibre coordinate \(w\) with \(w(z)\ne0\). The weight \(j\) coefficient comes from the two spaces with twists \(j\xi,(pq-j)\xi\). The local quotient in \eqref{flat:eq:gen} is
+\(A[w]/(w^p-w(z)^p)\), with \(A\) the tensor product of the two base Frobenius fibre algebras. Project to the coefficient of \(1\) in its basis \(1,w,\ldots,w^{p-1}\). Exactly the weights \(j=pa\) survive with nonzero scalar multipliers. Surjectivity onto \(A\) proves the assertion.
+
+\subsection{A rank bound on the diagonal}
+
+On the diagonal of \(Y'\times Y'\), twisting by \(q\xi'\) makes all source twists in \eqref{flat:eq:eval} trivial. The target is the finite pushforward from \(\Delta_F=Y\times_{Y'}Y\) of
+\[
+                 \cL=\OO_{\Delta_F}(B_1+B_2+pq\xi_1),
+\]
+since \(p\xi_1=p\xi_2\) there. All columns restrict to global sections of this single sheaf. Thus the rank at each diagonal point is at most \(h^0(\Delta_F,\cL)\).
+
+For a vector bundle \(V\), denote by \(T_j(V)\) the degree \(j\) part of its symmetric algebra modulo \(p\)-th powers of local generators. The rank sum is \(p^{\rk V}\). The associated graded pieces for the ideal of the reduced diagonal are \(T_j(\OOm_Y)\), by parameter differences in smooth coordinates. The cotangent sequence of \(\pi\colon Y\to X\) then gives a further filtration with pieces
+\begin{equation}\label{flat:eq:pieces}
+ \pi^*T_i(\OOm_X)\otimes T_h(\Omega^1_{Y/X})\otimes\OO_Y(pq\xi+2B),
+\quad 0\le i\le3(p-1),\quad 0\le h\le2(p-1).
+\end{equation}
+Each pair occurs once, as follows by splitting the sequence locally and using the grading of the subbundle. Write \(r_i\) and \(d_h\) for the ranks of the two truncated factors in \eqref{flat:eq:pieces}.
+
+\begin{lemma}\label{flat:T20}\label{flat:lem:diag}
+For an absolute constant \(A_6\) one has
+\[
+              h^0(\Delta_F,\cL)\le (A_6 q^2u^3+o_p(1))p^{10}.
+\]
+The error may depend on all data fixed before reduction.
+\end{lemma}
+
+\begin{proof}
+The pushforward
+\[
+       V_h=\pi_*\big(T_h(\Omega^1_{Y/X})\otimes\OO_Y(pq\xi)\big)
+\]
+comes from a representation of \(\GL_3\) on the space of sections over the plane, by local trivialization of the bundle \(E\). Its rank is at most \(C_1(pq)^2d_h\) and each diagonal weight has coordinates of size at most \(C_1pq\), with an absolute \(C_1\). We give details to keep the rank estimate sharp.
+
+For the rank-two relative cotangent bundle \(V=\Omega^1_{Y/X}\), \(T_h(V)=\Sym^h V\) for \(h<p\). For \(p\le h\le2(p-1)\), complementary multiplication and rank-two duality give
+\[
+ T_h(V)\simeq\Sym^{2(p-1)-h}V\otimes(\det V)^{h-(p-1)} .
+\]
+Here the symmetric exponent on the right is less than \(p\), so dualization of this symmetric power has its usual characteristic-zero description. In both cases write \(T_h(V)=\Sym^a V\otimes(\det V)^b\), with \(a+1=d_h\), \(0\le a,b<p\). The Euler sequence embeds it, after twisting, into
+\[
+      \pi^*(\Sym^a E\otimes(\det E)^b)\otimes\OO_Y((pq-a-3b)\xi).
+\]
+This proves the weight bound after pushing down. For the rank, on a plane choose at most \(\binom{pq+2}{2}\) points where joint evaluation detects every form of degree \(pq-a-3b\), by choosing points successively. Evaluation of our sections at the same points is injective by the embedding, and at each point the fibre has dimension \(d_h\). This proves the stated rank bound. In particular no additional factor from the rank of \(\Sym^a E\) enters.
+
+Next the maximum slope on \(C\) of \(T_i(\OOm_X)\otimes V_h\) is \(O(1)\) uniformly in \(i,h,p\), for fixed \(q\) and flag. To see this, let \(F_C\) be absolute Frobenius. Consecutive Harder--Narasimhan slopes of \(F_C^*(E|_C)\) have gaps at most \(\max(2g(C)-2,0)\). A larger gap would force the second fundamental form of the preceding subbundle to the quotient tensored by \(\OOm_C\) to vanish. This subbundle has positive degree as the total degree is zero. It would descend under the canonical connection by Cartier descent \cite{Katz}, contradicting semistability of \(E|_C\). Hence all slopes of the rank-three pullback are bounded in absolute value by a constant depending only on \(g(C)\).
+
+After a line twist of bounded degree, \(F_C^*(E|_C)\) is therefore generated by sections, by Serre duality on the curve after subtracting any point. Two general sections give a trivial rank-two subbundle with line quotient, since the rank-drop condition has codimension two. Untwisting gives a full flag with line degrees bounded absolutely. Pull the indicated representation of \(\GL_3\) back by Frobenius. Relative to this flag its structure group reduces to a Borel group, whose representations have filtrations by characters by Lie--Kolchin. All weights of the tensor product are \(O(pq)\), including those of \(T_i\). This also holds for a scalar twist of the representation by the base field Frobenius. Each line degree in the induced filtration is \(O(pq)\). Pulling back any subbundle multiplies its slope by \(p\). This proves the claimed bound.
+
+The pushed-down piece of \eqref{flat:eq:pieces} has rank \(R_{ih}\le C_1 (pq)^2 r_i d_h\) and maximum slope on \(C\) at most
+\(M_p=2pu l^2+O(1)\), since \(B-puP\) ranges over a fixed finite list. Restricting along the fixed flag as in Lemma~\ref{flat:lem:vol}, only the terms with \((j+k)l^3\le M_p\) contribute. Each is at most \(R_{ih}(M_p+1)\), by evaluation at \(\lfloor M_p\rfloor+1\) points. Thus the section count is bounded by
+\[
+ R_{ih}(M_p+1)(1+M_p/l^3)^2
+                    \le R_{ih}p^3(8u^3+O(1/p)).
+\]
+This counts all sections of the original piece by the definition of the pushforward. Summing and using \(\sum_i r_i=p^3,\ \sum_h d_h=p^2\) proves the lemma.
+\end{proof}
+
+\subsection{Vanishing of the determinant}
+
+Since \(q^2u^3=O(q^{-1/4})\), the diagonal rank is below \(N/4\) for large fixed \(q\) and then large \(p\). Choose \(N\) generically independent columns of \eqref{flat:eq:eval}. Their determinant \(\sigma\) is a nonzero section of \(Q_1\boxtimes Q_2\), with
+\[
+            Q_i=(\det\cE)^{\otimes s_0}\otimes\OO_{Y'}(b_i\xi'),
+            \qquad 0\le b_i\le qN ,
+\]
+where \(b_i\) sums the weights in slot \(i\). At \((y',y')\) the determinant vanishes to order at least \(3N/4\), by constant row operations on local matrices.
+
+Identify numerical classes of the twist with the original ones. The diagonal filtration of \(F^*\cE\) with pieces \(\OO(B)\otimes T_j(\OOm_Y)\) gives
+\begin{equation}\label{flat:eq:det}
+       \frac{c_1(Q_i)}{N}=\frac Bp+\frac{p-1}{2p}K_Y+\frac{b_i}N\xi .
+\end{equation}
+Indeed among the truncated monomials the mean exponent of each variable is \((p-1)/2\). Here \(K_Y=-3\xi\), so the canonical correction has been retained.
+
+For any nonzero section \(w\) of \(Q_i\), pair its strict transform against the fourth power of \eqref{flat:eq:blow} on the twisted point blowup. We obtain
+\[
+ \frac{\ord_{y'} w}{N}
+       \le \frac{D^4 c_1(Q_i)/N}{t^4}
+       \le \frac{D^5+O(1/p)}{t^4}
+       \le 16^4 (D^5)^{1/5}+o_p(1).
+\]
+The middle inequality uses \(\xi D^4=4qu^3-4q^3uc-q^4 e(X)>0\) on a sufficiently late pair, by differentiating \eqref{flat:eq:Dvol} in \(q\) at fixed \(u\). It uses only numerical intersections and the bound \(b_i/N\le q\). Choose \(q\) originally large enough that the last expression is less than \(1/4\) for sufficiently large \(p\).
+
+Take bases in the two slots adapted to vanishing order at \(y'\). Their leading forms are independent within each degree. Tensor products of those forms are independent within each bidegree in the disjoint coordinate variables. Different bidegrees cannot cancel. By Künneth every nonzero section of \(Q_1\boxtimes Q_2\) therefore has order less than \(N/2\) at \((y',y')\). This contradicts the determinant lower bound and completes the proposed proof of Theorem~\ref{flat:th:main}. \qed
+
+\section{Consequences for the cone problem}\label{flat:sec:cone}\label{flat:S10}
+
+We record precisely what the lower bound supplies. The geometric reduction follows \cite[pp.~9--23, 53--66]{DegreeCones}. The key input when the Euler number vanishes is Theorem~\ref{flat:th:main}.
+
+\begin{corollary}\label{flat:T21}\label{flat:cor:slices}
+On any sequence of the above smooth simply connected threefolds with \(b(P)\to\infty\), every nonzero nef class is eventually big. Moreover the minima of \emph{all} cube-one nef classes on the same models tend uniformly to infinity. Thus the nef cones are eventually rational polyhedral and all nontrivial contractions induced by big nef rational classes are small.
+\end{corollary}
+
+\begin{proof}
+On the compact section \(P^2R=1\) of the nef cone suppose \(R^3\to0\) on a subsequence. For each fixed \(s\ge0\) the normalized \(P+sR\) has minimum at least \(b(P)/(1+s)^2\). So Theorem~\ref{flat:th:main} and \eqref{flat:eq:poly} with Proposition~\ref{flat:prop:surface} bound its second Chern degree above and below uniformly. Using \(s=0,1\), pass to a subsequence with \(c(P)\to c_*>0\), \(c_2(X)R\to c'\) and \(PR^2\to a\in[0,1]\). Then
+\[
+                   \frac{c_*+sc'}{(1+3s+3as^2)^{1/3}}
+\]
+lies between the same two positive constants for all \(s\ge0\). This is impossible as \(s\to\infty\), both for \(c'=0\) and \(c'>0\). Thus \(R^3\) has a uniform positive lower bound. Apply Lemma~\ref{flat:lem:compare} and \(R^3\le1\) for the uniform minimum. A contracted prime would have zero degree. Local rational polyhedrality in the big region and compactness of the section give global rational polyhedrality.
+\end{proof}
+\section{Semiampleness of nef line bundles}\label{flat:sec:nef}\label{flat:S11}
+
+To apply Proposition~\ref{smooth:criterion} with all the lattice points of the closed cone, we need nonvanishing. We include the threefold specialization of the nef argument in \cite{OAI,ConeResearch}. This section uses the jet-kernel lemma and the determinant construction above. Neither Theorem~\ref{flat:th:main} nor the cone implication is used here. In particular the argument does not assume that a nef cone is rational polyhedral.
+
+\begin{proposition}\label{flat:T24}\label{flat:prop:nef}
+On a smooth simply connected complex projective threefold \(X\) with \(K_X\sim0\), every nef Cartier divisor \(L\) is semiample.
+\end{proposition}
+
+Numerical triviality is clear by simple connectivity and bigness by base point freeness. If the nef reduction has dimension one or two, apply Chaudhuri \cite[Theorem 2 and Corollary 3]{Ch} with \(K_X=0\), using surface results \cite[Corollary C]{arXiv-1808.00438}. Numerical semiampleness is enough since numerical equivalence implies rational linear equivalence on \(X\). It remains to exclude a non-big nef class of maximal nef dimension. Thus for a contradiction assume
+\begin{equation}\label{flat:eq:maxnef}
+ L\not\equiv0,\qquad L^3=0,\qquad
+             LC>0\ \text{on all curves through very general points}.
+\end{equation}
+In particular \(L\) has no effective multiple, by threefold log abundance applied to a small positive effective boundary. Fix an integral very ample \(A\). Put \(\nu=\max\{i:L^i A^{3-i}>0\}\in\{1,2\}\) and \(\ell(B)=L^\nu A^{2-\nu} B\).
+
+\begin{lemma}\label{flat:T25}\label{flat:lem:list}
+The primes with \(\ell(B)=0\) form a finite list \(\mathcal B\). Their real span does not contain \(L\).
+\end{lemma}
+
+\begin{proof}
+Such a prime cannot move in a covering family. Otherwise let \(T\) be the minimal resolution of the normalization of a general member \(B\), and \(M=L|_T\) by pullback. On curves through very general points of \(T\) the class \(M\) has positive degree. Indeed a very general member is contained in none of the countably many exceptional closed sets on \(X\), so the same property holds on its resolution away from their inverse images and the exceptional locus. Also \(T\) is non-uniruled by non-uniruledness of \(X\). For \(\nu=1\) the identity \(LAB=0\) would give \(M\equiv0\) by Hodge index. For \(\nu=2\), \(M^2=0\), and \(LB^2\le0\) by the index theorem for \(Luv\). In this form \(L\) is isotropic outside the radical, since \(L^2A>0\), and \(B\) is orthogonal to it. The opposite inequality follows by using two distinct members. Thus \(K_T M\le LB^2=0\) by the conductor formula of \eqref{flat:eq:conductor}.
+
+On the minimal surface \(T_0\) the canonical divisor is nef. Its pullback and all exceptional components in the canonical divisor formula must therefore be orthogonal to \(M\). This descends \(M\) numerically to a nef \(M_0\) on \(T_0\). If \(K_{T_0}\not\equiv0\), Hodge index gives proportionality to \(M_0\), which contradicts the very general point condition by surface abundance. If \(K_{T_0}\equiv0\), numerical semiampleness on surfaces \cite[Corollary C]{arXiv-1808.00438} gives the same contradiction.
+
+It follows that every nonzero effective integral divisor in \(\ker\ell\) has Iitaka dimension zero. A positive-dimensional linear system would have a moving part giving a covering family of primes of degree zero. Any dependence among the classes would give a rational dependence, and after clearing denominators two distinct linearly equivalent effective divisors supported on them. This proves finiteness. If \(L\) lay in their span it would be a rational combination. Run a klt threefold log minimal model program for a sufficiently small multiple of the reduced sum. It terminates with a semiample log canonical divisor of Iitaka dimension zero. A nowhere zero canonical form on \(X\) has trivial divisor on the endpoint since the program extracts no divisors. Hence the entire sum is contracted. On a common resolution the pullback of \(L\) is numerically a signed exceptional divisor over the endpoint. It is nef, hence this signed divisor is nonpositive by negativity. Pairing with the square of a pulled-back ample class from \(X\) is a contradiction.
+\end{proof}
+
+\subsection{Two copies with a nef line twist}
+
+Fix \(0<\lambda<10^{-5}\). Choose rational ample \(P=rL+sA\) with \(r\to\infty\), \(s>0\) and \(\lambda^3<P^3<2\lambda^3\). In this section \(P\) is not normalized to cube one. Then \(s\asymp r^{-\nu/(3-\nu)}\), and uniformly on curves through a very general point and primes outside \(\mathcal B\),
+\[
+                 PC\ge r,\qquad P^2 B\ge r^\nu s^{2-\nu}\longrightarrow\infty
+\]
+by integrality. On \(Z_L=\PP_{X\times X}(\OO(L_1)\oplus\OO(L_2))\) write \(M\) for the tautological class. Put \(H=P_1+P_2+q M\), where \(q\) is a fixed integer so large that \(140q\lambda^6> (9\cdot8)^7\), and take \(r>q\). Then \(M\) is nef, \(H\) is ample, and \(H^7\) is bounded above independently of \(r\) and exceeds \((9\cdot8)^7\). In fact the term linear in \(q\) is \(140q(P^3)^2\), and in the other terms use
+\(\pi_*M^{1+j}=\sum_{a+b=j} L_1^a L_2^b\) and \(qL\le P\) in nef order.
+
+\begin{lemma}\label{flat:T26}\label{flat:lem:linejets}
+For large \(r\) one has \(\eps(H;z)>8\) at very general \(z\in Z_L\).
+\end{lemma}
+
+\begin{proof}
+Otherwise apply Lemma~\ref{flat:lem:jets} with \(t=8\). For a general member \(V\) obtained there, a positive-dimensional proper general fibre component \(F\) of the projection to the image in a slot satisfies
+\[
+ H_0^d F\le H_0^4\le15qP^3<q,\qquad d=\dim F,
+\]
+in the ambient \(Z_0=\PP_X(\OO\oplus\OO(L))\), where \(H_0=P+qM_0\). Use the local restriction observation following Lemma~\ref{flat:lem:jets} and the projective bundle formula. All general incidence points can be taken off the axes. If \(F\) is generically finite over a curve or surface in the other copy of \(X\), the projection lower bound diverges. If it fills the bundle over its image \(W\), use the lower bound \(dqP^{d-1}W\), also excluding a point.
+
+The remaining possibility is a multisection over \(X\) of degree \(a>0\). Intersect with the two axes and push to \(X\) to obtain effective divisors \(B_1,B_2\) differing numerically by \(\pm aL\). Each axis \(S\) has \(H_0-qS\) nef, so
+\[
+              qP^2 B_i\le qH_0^2 S F\le H_0^3 F .
+\]
+Both divisors must be supported on \(\mathcal B\), contrary to Lemma~\ref{flat:lem:list}. Both fibre dimensions are thus zero or four. A full fibre for one projection forces the other dimension to be between one and three. Therefore both projections are generically finite, and the degree bound for \(V\) excludes dimensions one and two. Thus \(V\) is a threefold dominating both copies.
+
+On a resolution \(U\) write \(f_i\colon U\to X\) for the maps. Their degrees are bounded by \(H^3V/P^3\), and their ramification divisors \(J_i\sim K_U\) are effective. Since \(K_{Z_L}\) is minus the two axes, \eqref{flat:eq:adj} yields
+\[
+        P^2(f_i)_*J_i\le H^2J_i\le 4H^3V .
+\]
+Thus each finite normal Stein cover is unramified off \(\bigcup\mathcal B\), by purity. There are finitely many possibilities over \(X\), by finite generation of the fundamental group of the complement, the Riemann existence theorem and uniqueness of normalization.
+
+For any realized pair of these covers, choose a common smooth birational model. It is non-uniruled since it dominates \(X\) generically finitely. By Hanamura's theorem in the form \cite[Theorem 3.8]{arXiv-1509.00271}, on a suitable smooth model its birational group is a countable union of cosets of an abelian variety acting regularly. If the latter has no dense orbit, the closure of the graphs from a single coset has dimension at most five, also after projection to \(X\times X\). Indeed vary the second coordinate in an orbit of dimension at most two on the open sets of definition and take closures. Each individual graph is the closure of that part. Countably many such closed subsets cannot cover an open set of \(X\times X\). Dominance of evaluation thus forces some realized model to have a dense orbit. An orbit of an abelian variety is a quotient abelian variety. In particular the corresponding \(U\) is birational to an abelian threefold \(T\).
+
+Resolve further to obtain \(a\colon U\to T\). Write \(M_1=f_1^*L,\ N=a_*M_1\). The class \(N\) is pseudo-effective, hence nef on \(T\). It is big. Otherwise the connected kernel of the homomorphism defined by this line bundle on the abelian variety is positive-dimensional, and \(N\) is numerically trivial on its translates. Through a very general point in a general translate take a curve avoiding the codimension-two exceptional image, possible by general complete intersections in the translate or by the translate itself in dimension one. Its strict transform has zero \(M_1\)-degree, contrary to \eqref{flat:eq:maxnef} and generic finiteness.
+
+Every \(a\)-exceptional prime occurs in \(J_1\), since \(K_T\sim0\), \(h^0(K_U)=1\) and discrepancies over the smooth \(T\) are positive. Thus \(M_1^\nu (f_1^*A)^{2-\nu}\) pairs to zero with each such prime by the branch bound and the definition of \(\mathcal B\). Replacing \(a^*N\) by \(M_1\) modulo these primes gives
+\[
+              M_1^\nu (f_1^*A)^{2-\nu} a^*N=0 .
+\]
+This is impossible since \(a^*N\) is big and the product of the other two nef factors is numerically nonzero, as tested by \(f_1^*A\).
+\end{proof}
+
+\begin{proof}[Conclusion of Proposition~\ref{flat:prop:nef}]
+For sufficiently large \(r\), \(\eps(P;x)\ge\lambda/3\) at a very general point of \(X\), by \cite[Theorem 3.1]{arXiv-alg-geom-9408003} and the degree bounds outside the exceptional list. Use the ample class \(\rho^*P-(\lambda/4)J\) on the point blowup. Choose a system giving \(8k_0\)-jets by \(k_0 H\) off the axes by Lemma~\ref{flat:lem:linejets}. Spread these fixed data and a fixed flag cut by two general members of \(|lP|\) on which \(\OOm_X\) is semistable in degree zero on the curve, as in Section~\ref{flat:sec:det}.
+
+We detail the substitutions in the determinant calculation. Use the base \(X\) instead of \(Y\), \(L\) in place of \(\xi\), \(B=k_0\lfloor p/k_0\rfloor P+G\) with \(G+iL\) generated for \(0\le i\le k_0q\), \(s_0=p^3\), and \(N=p^6\). The socle degree is now \(7(p-1)\le8 k_0\lfloor p/k_0\rfloor\). Projection to the constant residue class in the fibre coordinate as in \eqref{flat:eq:eval} gives full generic rank \(N\). The diagonal bound requires just
+\[
+          \sum_i h^0(X,T_i(\OOm_X)\otimes\OO_X(2B+pqL)).
+\]
+By the flag argument of Lemma~\ref{flat:lem:diag}, maximum slopes on its curve are at most \(3p l^2 P^3+O(1)\), since \(qL\le P\) numerically in nef order before reduction, and the truncated factors have maximum slope \(O(1)\). The curve twist subtracted in each flag step has degree \(l^3P^3\). Hence the sum is at most \((27P^3+o_p(1))p^6<N/4\), using \(\sum\rk T_i=p^3\).
+
+The two determinant factors satisfy \eqref{flat:eq:det} with \(K_X=0\) and \(0\le b_i\le qN\). Pairing a section on the blowup with the square of its ample test class bounds its order divided by \(N\) by
+\[
+           \frac{2P^3+O(1/p)}{(\lambda/4)^2}\le64\lambda+o_p(1).
+\]
+As at the end of Section~\ref{flat:sec:det}, the sum of the two upper bounds contradicts the diagonal order \(3N/4\). This excludes \eqref{flat:eq:maxnef}.
+\end{proof}
+
+\section{Rational pseudo-effective classes in dimension three}\label{flat:sec:decomp}\label{flat:S12}
+
+Keep \(X\) smooth simply connected with \(K_X\sim0\), and let \(\rho\) be its Picard number. We include the bounded-denominator argument of \cite[pp.~24--31]{DegreeCones}. Write \(\Lambda=N^1(X)_\Z\). Strict transform between small modifications identifies the numerical spaces, lattices and closed movable cones. In the present setting such modifications are smooth. Indeed they have canonical form with divisor zero, are crepant to \(X\) and terminal by comparison of discrepancies, and are connected by flops \cite{arXiv-0704.1013,Kollar}.
+
+\begin{lemma}\label{flat:T27}\label{flat:lem:big}
+For every big integral \(D\) there exist \(1\le d\le3^{\rho-1}\), a big integral movable class \(M\) and an effective integral divisor \(B\) such that \(dD=M+B\), and \(M\) has a big semiample transform on a smooth flop model. In the divisorial Zariski decomposition \(N_\sigma(D)=B/d\), \(P_\sigma(D)=M/d\), and \(\vol(D)=\vol(M)/d^3\).
+\end{lemma}
+
+\begin{proof}
+Run the minimal model program with scaling for a small positive klt multiple of an effective rational representative of \(D\) to a \(\Q\)-factorial model \(Z\) with \(D_Z\) big and nef \cite{BCHM}. It is canonical with \(K_Z\sim0\), since the original canonical form has zero divisor on \(Z\) and effective divisor on a common resolution. Take a crepant \(\Q\)-factorial terminalization \(f\colon Y\to Z\) \cite{BCHM}. The threefold \(Y\) is smooth, related to \(X\) by flops. On a common resolution the discrepancy inequality for the program, after cancelling the canonical terms and principal divisors, gives an effective exceptional difference of the pullbacks of \(D\) and \(D_Z\). Push to \(Y\) to get
+\[
+                      D_Y=f^* D_Z+N,\qquad N\ge0\ \text{exceptional}.
+\]
+
+Let \(E_1,\dots,E_k\) be the exceptional primes. For a very ample \(A\) on \(Y\), \(f^*f_*A-A=\sum b_iE_i\) is effective by negativity and relatively anti-ample. For each \(i\) a general contracted member \(C_i\) of a covering family on \(E_i\) then has \(E_i C_i<0\), \(b_i>0\), and \(E_j C_i\ge0\) for \(j\ne i\). One can choose \(-E_i C_i\le3\). Indeed on the minimal resolution of the normalization of \(E_i\) one has \(\pi^*K_{E_i}=K_T+G,\ G\ge0\) as in \eqref{flat:eq:conductor}. For a curve center take a general fibre after Stein factorization on \(T\), of \(K_T\)-degree at least \(-2\). For a point center \(K_T\) has negative intersection with an ample class by testing on a general very ample curve on \(T\), so \(T\) has Kodaira dimension \(-\infty\). Use the strict transform of a general ruling fibre or of a general line on a minimal model. Their \(K_T\)-degrees are \(-2\) or \(-3\). They avoid the blowup centers and are not contained in \(G\).
+
+The matrix \(R=(-E_j C_i)_{ij}\) has nonpositive off-diagonal entries and \(Rb>0\). Conjugating by the diagonal of \(b_i\) gives positive row sums. Eliminating the first column preserves these signs and positive row sums in the Schur complement and can only decrease the remaining diagonal entries. The product of pivots gives
+\[
+           1\le d=\det R\le\prod_i R_{ii}\le 3^k,\qquad k\le\rho-1,
+\]
+where invertibility gives independence modulo pullbacks. For \(k=0\) take \(d=1\). Intersect the displayed decomposition with the \(C_i\). By Cramer's rule \(dN\) is integral. Thus \(M_Y=f^*(dD_Z)\) is integral Cartier on the smooth \(Y\), big and nef, so semiample. Take strict transforms of it and \(dN\) on \(X\).
+
+For sufficiently divisible multiples the fixed divisor is exactly the corresponding multiple of \(dN\) on \(Y\), since \(f_*\OO_Y(mdN)=\OO_Z\) and \(md D_Z\) is then Cartier and base point free. Sections and fixed prime components are unchanged by strict transform. This proves all the assertions.
+\end{proof}
+
+\begin{lemma}\label{flat:T28}\label{flat:lem:eff}
+Every integral pseudo-effective class on \(X\) has an effective multiple.
+\end{lemma}
+
+\begin{proof}
+Take an integral representative \(D\) and a very ample \(A\). For each prime \(E\) let \(s_j=\sigma_E(jD+A)\) be the asymptotic fixed order. By Lemma~\ref{flat:lem:big}, \(s_j\in m^{-1}\Z\) for \(m=\operatorname{lcm}(1,\ldots,3^{\rho-1})\), and at most \(\rho-1\) primes occur at any step. The supports are nested by convexity and \(s_0=0\). The differences \(s_{j+1}-s_j\) are nondecreasing and bounded above, since \(s_j=O(j+1)\) by intersection with \(A^2\). Thus these differences are eventually constant. Their limiting values are \(\lim_j s_j/j=\sigma_E(D)\) by the definition of the boundary decomposition \cite{Nak}. Hence \(mN_\sigma(D)\) is integral effective, and \(mP_\sigma(D)\) is integral in the closed movable cone by passing to the limit. This argument needs no boundary sections.
+
+Every integral class \(U\) in the closed movable cone can be made nef by finitely many flops. On every smooth marked model \(Y\), let \(k_Y\) be the linear form \(c_2(Y)\). For a flop across a facet with primitive integral inward normal \(\ell\) on the departing model, Wilson's formula \cite[Proposition 2.1]{arXiv-alg-geom-9707008} gives
+\[
+                        k_{Y'}=k_Y+2a\ell,\qquad a\in\Z_{>0}.
+\]
+The form \(k_Y\) is nonnegative on the entire closed movable cone. For a rational interior destination follow a segment from a general ample point of \(Y\). Only finitely many chambers occur on this compact segment of big movable classes \cite[Theorem 2.6]{arXiv-alg-geom-9701006}. Interior crossings are small and, for a general start, occur across facets before the endpoint. The Chern degree of the destination decreases at each crossing and ends nonnegative on a nef model. Now pass to the closure.
+
+If \(U\) is not nef, \(U+\delta A_Y\) for a sufficiently small positive rational \(\delta\) and an ample \(A_Y\) is still non-nef and in the movable interior. The first crossing on a general segment to it has \(\ell(U)<0\). This flop decreases the nonnegative integer \(k_Y(U)\) by at least two. Repeat until \(U\) is nef. Proposition~\ref{flat:prop:nef} gives an effective multiple there, which transfers by strict transform. Apply this to \(mP_\sigma(D)\) and add back the fixed part.
+\end{proof}
+
+\section{The lattice argument and smooth canonical targets}\label{flat:sec:lattice}\label{flat:S13}
+
+We apply the second choice of test classes from Section~\ref{smooth:sec:degree}. For the remainder of the argument the minimum \(b\) on the smooth simply connected models always refers to the full pseudo-effective lattice set.
+
+\begin{theorem}\label{flat:T29}\label{flat:th:equiv}
+Let \(X\) be a smooth simply connected complex projective threefold with \(K_X\sim0\). With the constructibility input of Lemma~\ref{smooth:movorb}, the following assertions are equivalent.
+\begin{enumerate}
+\item The effective movable cone conjecture holds for \(X\).
+\item There are only finitely many smooth projective flop models up to isomorphism.
+\item There are only finitely many such models on which all nonzero nef classes are big and all nontrivial contractions from big nef rational classes are small.
+\item The minima \(b(P)\) are bounded on all ample cube-one rational rays on the marked flop models.
+\item The set \(\mathcal C_{\mathrm{sm}}(X)\) of smooth targets up to abstract isomorphism in \cite[Question 1.5]{arXiv-2609.03305} is finite.
+\item The set \(\mathcal C(X)\) of all unmarked log canonical targets of klt boundaries on \(X\) is finite.
+\end{enumerate}
+
+\end{theorem}
+
+\begin{proof}
+The first assertion implies the second by \cite[Theorem 1.4]{arXiv-2406.07307}. The second implies the third. If (4) fails, take a sequence with \(b(P)\to\infty\). Its models are smooth by the flop theorem, and simply connected by the isomorphism on open sets with complements of complex codimension at least two. By Corollary~\ref{flat:cor:slices} they eventually satisfy the conditions in (3). On any fixed such model the volume-one nef section is compact, since the cube is positive on the compact set of nef classes of norm one. Testing against one fixed ample integral divisor bounds \(b\) on the entire section. Hence the sequence requires infinitely many isomorphism classes, contradicting (3). This proves (3) implies (4).
+
+Now Lemma~\ref{flat:lem:eff} gives
+\[
+   \operatorname{Eff}(X)=\operatorname{cone}\bigl(\Psef(X)\cap\Lambda\bigr).
+\]
+Thus \(\mathcal D=(\Psef(X)\cap\Lambda)\setminus\{0\}\) is admissible in Proposition~\ref{smooth:criterion}. Strict transform preserves this set, and its minimum there agrees with \(b\) here, by the derivative formula. In particular (4) gives the effective cone assertion, using Lemma~\ref{smooth:movorb} for the big \emph{movable} Weil divisors obtained in that proposition. This implies (1) by \cite[Theorem~1.4]{arXiv-2406.07307}. The converse bound on the minimum for actual effective divisors now follows from the same proposition with \(\mathcal D_{\rm eff}\). This last step is needed before specialization to a singular fibre.
+
+\paragraph{Log canonical targets.}
+The first assertion implies the last by \cite[Remark 3.2]{arXiv-2609.03305}, using the good minimal model theorem in dimension three. Concretely, the effective cone covering above and finite geography on the polyhedral cone give finitely many canonical targets. The targets are unchanged by strict transform under a pseudo-automorphism, by the common codimension-one open set and the identification of section spaces. This is also the setting of the Morrison--Kawamata dream space criterion \cite[Theorem 1.6]{arXiv-2512.01516}. The last assertion implies (5). Conversely every smooth flop model \(X'\) is a smooth target in (5). Take the strict transform on \(X\) of a very ample effective divisor on \(X'\), with a sufficiently small positive rational coefficient for klt. As \(K_X\sim0\), the section ring up to a Veronese is the ample ring on \(X'\), by the isomorphism in codimension one. Thus (5) implies (2).
+\end{proof}

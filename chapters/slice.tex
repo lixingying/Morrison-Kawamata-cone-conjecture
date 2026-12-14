@@ -1,0 +1,163 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\bc}{\mathrm{BCOV}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\fint}{\mathop{\mkern2mu\textstyle\int\mkern-13mu-\mkern2mu}\limits}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dstar}{\mathrm d^*}
+\newcommand{\ov}{\overline}
+\newcommand{\hess}{\operatorname{Hess}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\cL}{\mathcal L}
+
+\section{The transverse model}\label{slice:S1}
+Consider compact connected Ricci-flat Kähler threefolds \((X_i,g_i,\omega_i)\) with trivial canonical bundle,
+\begin{equation}\label{slice:setup}
+     \vol(X_i)=1,\qquad \diam(X_i)\le D,\qquad b_2(X_i)\le b .
+\end{equation}
+The choice of volume normalization is immaterial. Use the Hodge norm, the unnormalized \(L^2\) norm of the harmonic representative. At a distance unit \(s_i\le1\) we will be interested in the regime
+\begin{equation}\label{slice:escape}
+  \lambda_i=\min\{\|u\|_{\mathrm{Hodge}}:
+                     0\ne u\in H^2(X_i,\Z)/\mathrm{torsion}\}
+                             ,\qquad \lambda_i/s_i\longrightarrow\infty .
+\end{equation}
+For a projective threefold with \(h^{2,0}=0\) the lattice here is the divisor lattice. If the Kähler class \(P\) is normalized by \(P^3=1\), then
+\(\|u\|_{\mathrm{Hodge}}^2=\frac32(P^2u)^2-Pu^2\).
+In particular the criterion concerns the same norm up to absolute factors as the one used in \cite[Part V]{FlopChains}. The setting is motivated also by the binary examples and obstructions of \cite[Part VIII]{EulerCones} and the period argument in \cite[Part B]{ThreefoldTests}. We will not assume any of the proposed reductions in these papers in the geometric arguments.
+
+Pass to a pointed Gromov--Hausdorff limit \(Z\) in these units. We use smooth convergence on the regular part, including convergence of the parallel complex structures after taking subsequences. Consider \(x\in Z\) with all tangent cones isometric to
+\begin{equation}\label{slice:model}
+                      \C\times(\C^2/\Gamma),\qquad
+                  1\ne\Gamma\subset\SU(2)\text{ finite}.
+\end{equation}
+These are the generic singular points in the sense of two-dimensional Hausdorff measure \cite[Theorem~1.15]{arXiv-1605.05583}. The complex line is the Euclidean factor, and is preserved by the limiting parallel complex structure. The transverse group preserves the induced complex volume form. If necessary choose orthogonal complex coordinates accordingly. Write \(G_\Gamma\) for the negative definite ADE intersection form of the minimal resolution of \(\C^2/\Gamma\).
+
+The main use of this model will be at the singular orbits of a cone. We will find a transverse slice with a negative definite intersection form, using harmonic approximations to the line projection. Even though the desired conclusion concerns a limit, the slice and the intersection pairing are constructed on the approximating smooth manifolds. The lower bound on the lattice minimum enters only at the end, to rule out additional closed components of the slice.
+
+\section{A packing estimate with varying radii}\label{slice:pack}\label{slice:S2}
+In this section work on any constant rescaling of a member of \eqref{slice:setup}, with diameter at least \(100\). All balls used below are in a fixed ball \(B_{20}(p)\). The factor \(100\) is for convenience. Volume ratios at all relevant radii have a lower bound depending only on \(D\), by Bishop--Gromov. The energy \(\int_{B_{20}(p)}|\Rm|^2\) is bounded uniformly by Jiang--Naber \cite[Theorem~1.6]{arXiv-1605.05583}. We use \(C\) for constants depending only on \(D,b\), allowing further dependence when indicated. Define
+\[
+ R(z)=\sup\{r\in(0,1/100]:\ \sup_{B_r(z)}|\Rm|\le r^{-2}\}.
+\]
+This is positive and 1-Lipschitz. A small fixed fraction of \(R(z)\) is a scale of smooth coordinates with all fixed-order estimates after rescaling. This follows from the curvature bound, noncollapse, the local injectivity radius estimate and elliptic regularity for Einstein metrics.
+
+\begin{lemma}\label{slice:T2}\label{slice:packing}
+If the balls \(B_{10r_j}(z_j)\) are disjoint, \(z_j\in B_4(p)\), \(R(z_j)\le r_j\le1\), then
+\[
+                            \sum_j r_j^2\le C .
+\]
+\end{lemma}
+\begin{proof}
+The balls with \(r_j\ge1/100\) are controlled by volume. For the others, with \(R=R(z_j)\), on \(B_R(z_j)\) the supremum of curvature is \(R^{-2}\). At a point approaching this supremum one needs a slightly larger controlled neighborhood. Here are details. Maximize
+\[
+             (2R-d(z_j,y))^2|\Rm|(y)
+\]
+on the closed ball of radius \(2R\). The maximum is at least one. At a maximizing point \(y\) put \(a=|\Rm|(y)^{-1/2}\le 2R-d(z_j,y)\). Then curvature is at most \(4a^{-2}\) on \(B_{a/2}(y)\), so interior derivative control and noncollapse give
+\[
+              (\delta a)^{-2}\int_{B_{\delta a}(y)}
+                           |\Rm|^2\ge c>0
+\]
+for fixed \(\delta\in(0,1/4)\), \(c\) depending only on \(D\).
+
+Apply the approximate monotonicity theorem of Chen--Donaldson \cite[Theorem~3]{arXiv-1104.0270} on \(B_{10r_j}(z_j)\). Either that ball carries homology in their sense, or \(\int_{B_{10r_j}(z_j)}|\Rm|^2\ge c' r_j^2\). In the latter case sum using the energy bound. In the former case there are at most \(b\) disjoint balls. Indeed a two-cycle independent of the boundary is detected by a two-class supported inside the ball, giving independent global pairings for disjoint domains, as in \cite{arXiv-1104.0270}. This proves the estimate.
+\end{proof}
+
+The use of disjoint balls of \emph{different} radii is important. A fixed-scale tubular volume bound alone would leave a sum over scales.
+
+\section{Images of small gradients}\label{slice:grad}\label{slice:S3}
+Let \(f:B_{16}(p)\to\C\) have harmonic components and \(|\dd f|\le C_0\). Norms of real differentials are Hilbert--Schmidt norms. Write \(\cL^2\) for planar area.
+
+\begin{proposition}\label{slice:T3}\label{slice:small}
+Uniformly under the hypotheses of Section~\ref{slice:pack}, for fixed \(C_0\),
+\[
+ \lim_{\delta\downarrow0}\,
+  \sup_f \cL^2\big(f(\{z\in\ov B_4(p):|\dd f(z)|\le\delta\})\big)=0 .
+\]
+\end{proposition}
+\begin{proof}
+First we have
+\begin{equation}\label{slice:l4}
+                   \int_{B_{10}(p)}|\nabla^2 f|^4\le C(C_0).
+\end{equation}
+For a real component \(u\) let \(H=\nabla^2u\). Integration of Bochner gives an interior \(L^2\) bound for \(H\). Ricci flatness gives \(\nabla^*\nabla H=\Rm*H\), where the star denotes a fixed contraction. For a Lipschitz cutoff \(\chi\) supported in \(B_{12}\), equal to one in \(B_{10}\), with bounded gradient, put \(A=\int\chi^2|H|^4\). Testing this equation against \(\chi^2H\) gives
+\[
+                 \int\chi^2|\nabla H|^2\le C(1+\sqrt A)
+\]
+by the curvature energy bound. Now integrate one derivative off a factor \(H=\nabla(\dd u)\) in \(A\). The cutoff term is bounded by \(C\sqrt A\) by the \(L^2\) bound, and the remaining terms by \(C\sqrt A(\int\chi^2|\nabla H|^2)^{1/2}\). Hence \(A\) is bounded. This proves \eqref{slice:l4}.
+
+Fix a very small \(a>0\) depending only on the regular coordinate scale above so that \(B_{10aR(z)}(z)\) lies inside a controlled chart. Fix \(\tau>0\) small and take \(0<\delta<\tau/4\). At a point \(z\) in the set under consideration let \(r(z)\) be the largest radius up to 1 on whose open ball \(|\dd f|\le\tau\).
+
+\smallskip\noindent
+\emph{First case.} Suppose \(r(z)\ge100R(z)\). Choose a disjoint subcollection of the balls \(B_{r(z)/10}(z)\) whose fivefold enlargements cover these centers. Lemma~\ref{slice:packing} at \(r_j=r(z_j)/100\) bounds \(\sum_j r(z_j)^2\). Each covering ball has image in a disk of radius \(\tau r(z_j)\) by integration along minimizing geodesics. The total area is at most \(C\tau^2\).
+
+\smallskip\noindent
+\emph{Second case.} Suppose \(r(z)<100R(z)\). For \(\delta\) sufficiently small depending on \(\tau\), there is \(c(\tau)>0\) such that
+\begin{equation}\label{slice:osc}
+           \int_{B_{aR(z)}(z)}|\nabla^2 f|^4\ge c(\tau)R(z)^2 .
+\end{equation}
+We explain why a lower bound on the smaller ball follows from oscillation on the larger one. If it fails, take \(\delta_j\to0\), rescale by \(R(z_j)\) to unit regularity scale at the center, subtract the central value and divide the functions by \(R(z_j)\). There is a point of gradient at least \(\tau\) within distance \(100\), since \(100R(z_j)\le1\). On the other hand the functions converge subsequentially on the ball of radius \(150\) of a noncollapsed Ricci-flat limit. They are uniformly Lipschitz, and convergence is smooth on compact regular subsets. On the controlled central chart the limiting Hessian vanishes, and the differential at the center vanishes, so the limit is constant there. The regular part of the ball connects to that chart by minimizing segments to the regular center, by regular convexity \cite{arXiv-1102.5003}. Unique continuation for harmonic functions on the regular part makes the limit constant there, and hence everywhere by density. Uniform convergence to a constant on the ball of radius \(120\) forces gradients to tend uniformly to zero on the ball of radius \(105\) by the scalar interior gradient estimate. This proves \eqref{slice:osc}.
+
+Choose disjoint balls \(B_{aR(z)}(z)\) whose fivefold enlargements cover the centers of the second case. By \eqref{slice:osc} and \eqref{slice:l4}, \(\sum R(z)^2\le C(\tau)\). In each regular chart, rescale both metric distances and function by \(R(z)^{-1}\), subtracting the central value. On a slightly larger chart these functions have uniform bounds on all fixed derivatives, by the harmonic equation. The images of points with \(|\dd f|\le\delta\) in the fivefold ball have area at most \(o_\delta(1)\) in these coordinates, uniformly. Otherwise take a smoothly convergent subsequence on a compact subchart containing them. The limiting images lie in the compact image of the critical set there, of area zero by Sard's theorem. More explicitly, every open neighborhood of that compact null set contains the images for all sufficiently late indices. Returning to unscaled coordinates costs \(R(z)^2\) in area. The total contribution of this case is bounded by \(C(\tau)o_\delta(1)\).
+
+First let \(\delta\to0\), then \(\tau\to0\). This proves the proposition.
+\end{proof}
+
+\section{A symplectic fibre in a product neighborhood}\label{slice:slice}\label{slice:S4}
+Consider a ball of radius \(20\) in Section~\ref{slice:pack} tending in pointed Gromov--Hausdorff distance to the corresponding ball in \eqref{slice:model}. We use only conclusions with fixed margins valid for every sufficiently close such ball. The complex structures are parallel and converge smoothly off the singular axis after taking subsequences. Choose the orientation of the complex coordinate \(z\) on the splitting line to make it holomorphic for the limit. Choose a complex valued harmonic function \(f\) on \(B_{16}\) approximating \(z\). One can solve the harmonic extension problem for the approximate coordinate on a slightly larger ball, or use the harmonic approximations to splitting functions in \cite{CC}. On passing to a slightly smaller ball the approximation is uniform and has a uniform gradient bound. We may start on larger balls to leave all margins in Proposition~\ref{slice:small}. On compact subsets of the regular locus the convergence to the coordinate is smooth. In particular
+\begin{equation}\label{slice:almost}
+                       \sup_{B_5}|\bar\partial f|\longrightarrow0.
+\end{equation}
+Indeed the \(L^2\) norm on \(B_6\) tends to zero by the gradient bound, smooth convergence and volume convergence. The Kähler identities and Bochner formula imply that the square norm of \(\bar\partial f\) is subharmonic, so the local mean value estimate gives \eqref{slice:almost}. The uniform conclusions here can equivalently be formulated by contradiction along balls approaching the product.
+
+Let \(\rho\) approximate distance to the axis, agreeing with a smooth transverse radial coordinate on the regular annulus \(1/8<\rho<2\), \(|f|<3\). Such a choice is possible by regular convergence and interpolation with a continuous approximation inside, taking the annulus with slightly wider margins. We work in the neighborhood
+\[
+              U=\{|f|<2,\ \rho\le1\}\ \text{ in }B_4.
+\]
+It is separated from the outer metric sphere by the product approximation. Its only included boundary is the side \(\rho=1\), where \(f\) is submersive. Properness over compact subdisks is understood throughout. On the regular annulus the joint coordinates with \(f\) instead of \(z\) still give a smooth product over a slightly smaller disk, by \(C^\infty\) convergence. Denote by \(W_w\) the full fibre in \(U\) at \(w\), oriented by base and ambient orientations.
+
+\begin{proposition}\label{slice:T4}\label{slice:symplectic}
+Given \(\epsilon>0\), for all balls sufficiently close to the product there is a set of values in \(|w|<1\) of area at least \(\pi-\epsilon\) for which the full fibre is smooth and symplectic with the prescribed orientation. The unique component with boundary is a minimal strong symplectic filling of the standard link of \(\C^2/\Gamma\), with intersection lattice \(G_\Gamma\).
+\end{proposition}
+\begin{proof}
+Take \(\delta>0\) in Proposition~\ref{slice:small} so that the image of \(\{|\dd f|\le\delta\}\) in the relevant ball costs less than \(\epsilon\) in area. Take \eqref{slice:almost} sufficiently small compared with \(\delta\). At all points of the remaining fibres the differential is surjective and its kernel is symplectic with the fibre orientation. Indeed the complex-linear part has norm bounded below, and the conclusion follows by compactness for normalized maps near a surjective complex-linear map to the line. This also gives a uniform positive lower bound, depending on \(\delta\), for the two-dimensional Jacobian along these fibres.
+
+Each fibre has one boundary component. Near it the symplectic form is smoothly close to the standard form on an annulus in \(\C^2/\Gamma\), with identifications as above. The annulus has zero real \(H^2\) and \(H^1\). Its form has a primitive close to the standard radial one, by using a bounded primitive operator on a fixed compact subannulus for the difference. For instance integrate in the radial direction and use Hodge theory on the spherical link. Thus the boundary is of strong contact type with the standard contact structure up to isotopy by Gray stability. The symplectic normal plane of the fibre is trivial via \(\dd f\), so the first Chern class of the fibre is zero by symplectic splitting and the trivial canonical bundle of the ambient manifold. This precludes exceptional symplectic spheres by adjunction. Ohta--Ono \cite{OO} identify the minimal filling of the link of a simple singularity up to symplectic deformation. In particular its intersection lattice is that of the minimal ADE resolution, as claimed.
+\end{proof}
+
+\begin{lemma}\label{slice:T5}\label{slice:noclosed}
+Under \eqref{slice:escape}, for all but a set of area tending to zero among these values there are no additional closed components. Here \(s=s_i\) denotes the unit in the original metric.
+\end{lemma}
+\begin{proof}
+Use an orthonormal basis \(u_1,\ldots,u_r\) of harmonic real two-forms in the rescaled metric. The shortest nonzero integral vector has norm \(\lambda_i/s\), by the scaling in real dimension six. For a closed component \(F\) the integral class Poincaré dual to \(F\) is nonzero, since the square of the Kähler form pairs positively with \(F\). By the Hodge star on six-manifolds,
+\[
+ \lambda_i/s \le
+       \left(\sum_{j=1}^r\left|\int_F *u_j\right|^2\right)^{1/2}
+                   \le\sum_{j=1}^r\int_{W_w}|u_j| .
+\]
+The integral of the last expression over base values in the disk is bounded by \(C b\) by coarea, the bound on the Jacobian, the local volume bound and Cauchy--Schwarz. Thus the area of the exceptional set is \(O(s/\lambda_i)\).
+\end{proof}
+
+\section{Transverse intersection numbers}\label{slice:flux}\label{slice:S5}
+On \(U\) let \(\alpha,\beta\) be closed smooth two-forms. Both are exact on a side collar, as it is a product with \(S^3/\Gamma\). Choose primitives there, multiply by a cutoff equal to one near the side and supported on the collar, and subtract their differentials, obtaining \(\alpha_0,\beta_0\) vanishing near the side. With \(\psi\) a smooth compactly supported two-form of integral one in the base disk, set
+\begin{equation}\label{slice:form}
+              I_U(\alpha,\beta)=\int_U \alpha_0\wedge\beta_0\wedge f^*\psi .
+\end{equation}
+Stokes' theorem makes this independent of the choice of \(\psi\), since two choices differ by a compactly supported exact form. The vanishing of \(H^1\) of the collar and Stokes give independence of primitives and representatives. In detail, two relative representatives differing by an exact form have a primitive of the difference which is closed on the side. Subtract the differential of a cutoff times its side potential to get a primitive vanishing near the side.
+
+For every regular value in the disk, the form \(I_U\) equals the intersection pairing of the restricted classes on its full fibre. To see this, choose \(\psi\) in a disk of regular values and integrate along the fibres. The boundary is a rational homology sphere, so relative and absolute cohomology in degree two agree over \(\R\). The resulting pairing is constant by Stokes. Thus whenever a connected filling fibre as above exists, \(I_U\) is negative semidefinite and factors through the dual ADE lattice. On integral classes its denominators divide the order of \(H_1(S^3/\Gamma,\Z)\).

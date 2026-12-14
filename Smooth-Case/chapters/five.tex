@@ -1,0 +1,460 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\dvol}{\dd\mathrm{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\MF}{\mathcal M}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ph}{\Phi}
+\newcommand{\gi}{\gamma_i}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\oscB}{\operatorname{osc}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\volm}{\mathrm{vol}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\scal}[2]{(#1)^{-1}#2}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\dnu}{\dd\nu}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dm}{\dd\mathfrak m}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Test}{\mathrm{Test}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\grad}{\nabla}
+\newcommand{\Lipb}{\mathrm{Lip}}
+\newcommand{\oscmean}{\operatorname{osc}_2}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ent}{\mathcal N}
+\newcommand{\mm}{\mathcal W}
+\newcommand{\GI}{\mathcal I}
+\newcommand{\LipX}{\mathrm{Lip}(X)}
+\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
+\newcommand{\fint}{\mathop{\rlap{\raise.20ex\hbox{\scriptsize$-$}}\!\int}\nolimits}
+\newcommand{\E}{\mathsf E}
+\newcommand{\Horz}{\mathsf H}
+\newcommand{\D}{\mathsf D}
+\newcommand{\Su}{\mathfrak{su}}
+\newcommand{\G}{\mathsf G}
+\newcommand{\bbv}{\mathsf b}
+\newcommand{\oo}{\mathrm o}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\trace}{\operatorname{tr}}
+\newcommand{\capacity}{\operatorname{Cap}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\II}{\mathsf I}
+\newcommand{\by}{\boldsymbol y}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\Riem}{\operatorname{Riem}}
+\newcommand{\Lloc}{L^2_{\loc}}
+\newcommand{\bH}{\mathbf H}
+\newcommand{\dual}{^\flat}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Symm}{\operatorname{sym}}
+
+\section{The problem and the results}\label{five:S1}
+
+All manifolds in the approximating sequence have real dimension six. They are closed, Ricci-flat and K\"ahler, with holonomy contained in $\SU(3)$. Allow arbitrary constant multiples of the volume measures. Let $(X,\dist,\m,o)$ be a pointed measured Gromov--Hausdorff limit, with $\m$ nonzero and locally finite. Use $\RR_5$ for points with all normalized measured tangents equal to Euclidean five-space. Write $\Sigma=X\setminus\RR_5$. Normalize Hausdorff measure to agree with Lebesgue measure in Euclidean space.
+
+\begin{theorem}\label{five:T1}\label{five:th:main}
+Assume $X$ compact of essential dimension five. Then
+\begin{enumerate}
+\item $\m=c\HHH^5$ for some $c>0$, and $(X,\dist,\HHH^5)$ is $\RCD(0,5)$.
+\item $\RR_5$ is open and smooth with its length metric locally induced by a Ricci-flat Riemannian metric. It has a parallel line distribution, locally with parallel unit generator $\xi$. The orthogonal four-plane distribution has a local parallel hyperk\"ahler triple. There is a globally defined parallel two-form on $\RR_5$ of rank four given by horizontal restriction of the limiting K\"ahler form, after a subselection.
+\item $\dim_{\mathrm H}\Sigma\le2$. Any tangent space splitting three real lines is Euclidean.
+\end{enumerate}
+\end{theorem}
+
+The parallel line can change sign. More precisely the regular holonomy preserves the horizontal restrictions of the K\"ahler and complex volume forms of an ambient six-dimensional Euclidean bundle with a unit normal defined up to sign. The sign character of the normal is the orientation character of the five-space. This information will matter for using global periods.
+
+Our purpose is to analyze a possible type of diameter-scale degeneration in the cone conjecture for threefolds. Theorem~\ref{five:th:main} itself does not use a divisor lattice, a bound on the topology, a curvature integral bound, or polarization. Compactness is used in the final integration. An intermediate statement also applies to certain noncompact limits.
+
+\begin{theorem}\label{five:T2}\label{five:th:radial}
+Suppose $X$ has essential dimension five and there is a point $p$ for which $u=\dist(p,\cdot)^2/2$ satisfies, locally on $X$,
+\begin{equation}\label{five:eq:radial}
+                  \Delta u=5,\qquad \Hess u=g .
+\end{equation}
+The Laplacian is understood distributionally, including at $p$. Then conclusions (1)--(3) of Theorem~\ref{five:th:main} hold. There is a pointed measured neighborhood of Euclidean five-space, with unit ball masses normalized to one, in which every such pointed space $(X,p)$ is Euclidean.
+\end{theorem}
+
+Here $g$ is the metric tensor of the tangent module and $\Delta=\Div\grad$. We will call a point satisfying \eqref{five:eq:radial} a pole in the argument below. We use three earlier results, stated here to make the dependencies explicit.
+\begin{itemize}
+\item In a limit as above, a sequence of full orthonormal frames in the limit in mean square, with covariant derivatives tending to zero locally in mean square and uniformly bounded norms and divergences on expanding balls, gives a flat translation quotient with Haar measure by Proposition~\ref{sheet:T3}.
+\item On a compact $\RCD(0,6)$ space of essential dimension five there is the log density identity and the corrected heat entropy inequality of Theorems~\ref{density:T1} and~\ref{density:T2}. Their precise use is in Sections~\ref{five:sec:poles} and~\ref{five:sec:global}.
+\item Corollary~\ref{lastdir:co:rank} gives five heat gradients of full rank quasi-everywhere on $\RR_5$ in the compact case. After noncollapse is proved it gives full rank quasi-everywhere on $\RR_5$ also for the pointed limits. Capacity is for the full $W^{1,2}$ norm.
+\end{itemize}
+The order of the proof is important. We do the local computation before making a claim about any exceptional set. The radial case gives noncollapse without any capacity assertion. We then prove regularity in this noncollapsed setting. This gives the gap needed to use the heat entropy on the original space. Only at the end do we integrate the local inequality there.
+
+\section{The projected connection}\label{five:sec:project}\label{five:S2}
+
+We work in essential dimension five. The calculus used is that of \cite{arXiv-1407.0809,arXiv-1412.0441,arXiv-1605.07908,arXiv-1703.04939,arXiv-1701.03906}. The measured limit is $\RCD(0,6)$. We give details of how we retain the sixth direction in weak derivatives. We use test gradients with bounded local gradient, bounded local Laplacian, and approximants on the smooth sequence with the same bounds and strongly converging Laplacians on interior balls. One can use positive-time heat kernels with a countable dense set of poles and times. They generate the tangent module. Indeed, gradients of heat regularizations generate it by convergence at time zero. The integral formula then gives generation by kernels using continuity in positive time and in the pole. Products of gradients converge strongly in local $L^2$ by the local Bochner bound, Rellich compactness and the Laplacian product rule. For the heat kernels, strong convergence of the Laplacians follows also by the semigroup identity at an earlier time and spectral convergence, or by local uniform kernel convergence and uniform bounds on the second time derivative from the spectral theorem. All cutoffs and compactness assertions in this section are local.
+
+One can add a harmonic function of bounded local gradient to any one such calculation by harmonic approximation on smaller balls \cite{arXiv-1703.04939}.
+
+Work on countably many interior balls. The strong convergence of gradients then identifies all extra scalar products. We use test functions on the limit in the usual sense of bounded Lipschitz functions in $D(\Delta)$ with $\Delta f\in W^{1,2}$, with the corresponding local convention.
+
+\subsection{Frames and weak coefficients}
+Take five such heat gradients $X_a=\grad f_a$, $1\le a\le5$, and let $D_0$ denote their Gram determinant. We use the region where $D_0>\delta>0$, with algebraic expressions cut off below a slightly smaller threshold. The determinant belongs locally to $W^{1,2}$ and is bounded. The region need not be open. We use it for almost everywhere calculations and use quasi-continuous representatives when choosing cutoffs. Gram--Schmidt gives a frame $e_1,\ldots,e_5$ of the horizontal space $\Horz=TX$. Upstairs form the corresponding frame and its unit normal $\nu$ using the ambient orientation. Symbols for approximating fields will often be the same as those for their coefficients in the limit. Smooth functions of the Gram entries, with cutoff at the lower threshold, have locally bounded $W^{1,2}$ norm on the approximants. The same holds for all scalar contractions of the frame, other test gradients and the parallel tensors $J,\Omega$, where $\Omega$ denotes a normalized complex volume form. We take strong $L^2_{\loc}$ limits of the scalar contractions by Rellich. They retain the algebraic identities.
+
+Adjoin a formal last unit vector $\nu$ to obtain $\E=\Horz\oplus\R\nu$. On overlaps the normal changes by the determinant of the orthonormal change of the first five rows. Indeed extra test gradients have zero normal component in the strong scalar limit. This follows from the real Gram matrices, since the tangent module has dimension five and the five gradients are independent on the chosen set. The ambient tensors therefore agree under this orthogonal change of frame. The bounded coefficients of the frame have weak covariant derivatives in the following precise sense. Take weak local $L^2$ limits of the six-by-six connection matrices in all six frame directions. Their entries exist after subselection by the Hessian bounds and the cutoffs. The following rules describe how to use them.
+\begin{enumerate}
+\item For a bounded scalar sequence with local energy bound and strong local $L^2$ limit, its differentiated components in horizontal directions converge weakly to the derivatives of the limit. Its component in the normal direction converges weakly to zero.
+\item For bounded fields or tensors made by the indicated contractions, differentiation of the limiting components uses this scalar rule and the weak connection matrices. In particular $J$ and $\Omega$ are parallel for these rules.
+\item The horizontal part of the connection in horizontal directions is the metric connection on $TX$.
+\end{enumerate}
+To prove the first rule, pair a derivative with a bounded test function and integrate by parts against the chosen cutoff frame vector upstairs. The divergence of that vector is bounded in local $L^2$ and its weak limit is the divergence of its horizontal projection, by testing with scalar functions having strongly converging gradients. In the normal case this is zero. Multiplication by the original strongly converging bounded scalar now gives the rule. A dense collection of tests suffices, for instance heat regularizations with spatial cutoffs. In the second rule all undifferentiated coefficients converge strongly and are locally bounded. The horizontal Christoffel coefficients in the third rule are determined by differentiation of the real gradient scalar products and symmetry of the Hessians. Explicitly twice $\Hess f(\grad a,\grad b)$ is
+\[
+ \grad a\,\ip{\dd f}{\dd b}+
+ \grad b\,\ip{\dd f}{\dd a}-
+ \grad f\,\ip{\dd a}{\dd b}.
+\]
+This also proves compatibility of the rules on overlaps. All uses of normalization may be implemented with bounded smooth functions agreeing with the indicated operations above the threshold. The derivative identities on that region follow by locality, or by multiplying throughout by a cutoff supported above the lower threshold. The formulas make no assertion that the full connection coefficients converge strongly.
+
+\subsection{The algebra at almost every point}
+Write $S$ for the connection in direction $\nu$ on the six-dimensional bundle in the frame above. It has no scalar derivative part. The preceding rules show that $S$ is skew and lies in $\Su(3)$ for the limiting $J,\Omega$. Define
+\[
+     S\nu=-h,\qquad B X=\nabla_X^{\E}\nu \quad(X\in\Horz).
+\]
+Here $h$ and $B$ are horizontal, locally in $L^2$ on the frame regions. For test gradients $X_a,X_b$, symmetry of the ambient Hessian gives
+\[
+         \ip{S X_a}{X_b}=-\ip{X_a}{B X_b}.
+\]
+Thus $B$ is skew, $S X=B X+\ip{h}{X}\nu$ on $\Horz$, and for any of the above test gradients the limiting six-dimensional Hessian has components
+\begin{equation}\label{five:eq:Hess}
+\begin{gathered}
+ \Hess^{\E} f\big|_{\Horz\times\Horz}=\Hess f,\qquad
+ \Hess^{\E} f(\nu,X)=\ip{B\grad f}{X},\\
+ \Hess^{\E} f(\nu,\nu)=\ip{h}{\grad f}=\Delta f-\tr\Hess f .
+\end{gathered}
+\end{equation}
+In particular $h$ is independent of the basis and defined almost everywhere. The tensor $B$ has only the sign change of the normal. For the trace formula one uses the convergence of the Laplacians. The formula extends in the limit to all $f\in D(\Delta)$ almost everywhere. Indeed heat regularization is dense in graph norm, the Hessian is continuous in this norm by integrated Bochner, and one can take almost everywhere convergent subsequences of gradients and traces. For the initial heat-regularized functions one uses the same proof with smooth approximating heat regularizations, or approximates in graph norm by combinations of the kernel functions.
+
+Put
+\[
+       \xi=J\nu,\quad \D=\Horz\cap\xi^\perp,\quad
+       h=q\xi+h_0,\qquad R=J|_{\D}\,B_{\D},
+\]
+where $B_{\D}$ is the $\D$-block. Commuting $S$ with $J$ gives $B\xi=-J h_0$ and $B_{\D}J=JB_{\D}$ on $\D$. Orthogonality of $S$ to $J$ as matrices gives $\tr R=-2q$. Consequently $R$ is symmetric and
+\begin{equation}\label{five:eq:shape}
+  \nabla_X\xi=R X\ (X\in\D),\quad
+  \nabla_\xi\xi=h_0,\qquad
+  \tr\nabla\xi+\ip{h}{\xi}=-q,\qquad
+  |R|^2\ge q^2.
+\end{equation}
+The derivatives here are horizontal. For example $\nabla_X\xi$ is the horizontal projection of $J B X$. The divergence expression in \eqref{five:eq:shape} also follows directly from the product formula for the divergence of a combination of gradients, using \eqref{five:eq:Hess}. In particular on multiplying by a bounded Sobolev function supported in a frame region it gives the measured divergence with the ordinary cutoff derivative added.
+
+\subsection{The integral inequality}
+The following estimate is local, including on pointed limits.
+\begin{proposition}\label{five:T3}\label{five:pr:div}
+For any bounded $\eta\in W^{1,2}$ supported in a compact region and zero almost everywhere outside one of the regions $D_0>\delta$, one has
+\begin{equation}\label{five:eq:div}
+       \int \eta^2\big(|R|^2+2|h_0|^2\big)\,\dm
+                          \le -2\int\eta\ip{\dd\eta}{h}\,\dm .
+\end{equation}
+In particular the integrand in parentheses bounds $|h|^2$ from below.
+\end{proposition}
+\begin{proof}
+Write $V=\eta\xi=\sum a_j\grad f_j$ with bounded Sobolev coefficients, extended by zero using the cutoff formulas. Approximate the coefficients on the smooth spaces by uniformly bounded functions strongly converging with their gradients in $L^2$. This is scalar Sobolev recovery under measured convergence \cite{arXiv-1605.07908}, with truncation and, when needed, an outer cutoff. Use $V_i=\sum a_{i,j}\grad f_{i,j}$. The exterior differential and measured divergence have strongly converging squared integrals. In fact the formulas are
+\[
+         \dd V\dual=\sum\dd a_j\wedge\dd f_j,\qquad
+         \Div V=\sum_j \big(\ip{\dd a_j}{\dd f_j}+a_j\Delta f_j\big).
+\]
+These only involve strongly converging first derivatives paired with bounded test gradients, and the bounded strongly converging Laplacians. Strong convergence of the products follows by approximating the coefficient gradients by bounded test combinations and using the Gram convergence. On the other hand the lower limit of $\int|\nabla V_i|^2$ bounds
+\[
+ \int\big(|\nabla V|^2+2|B V|^2+\ip{h}{V}^2\big)\,\dm
+\]
+by the projected components in \eqref{five:eq:Hess}. In this calculation the normal derivatives of the recovering scalars give zero. We may use lower semicontinuity after multiplying the frame by cutoffs identically one above the threshold and bounded by one. Outside the indicated region $V$ and its coefficient derivatives vanish almost everywhere.
+
+Apply the integrated one-form Bochner formula on the smooth spaces. In the limit the preceding lower bound is at most $\int(|\dd V\dual|^2+|\Div V|^2)\,\dm$. We have
+\[
+ \dd V\dual=\dd\eta\wedge\xi\dual+\eta\xi\dual\wedge h_0\dual,
+                       \qquad \Div V=\xi\eta-\eta q.
+\]
+Expansion using \eqref{five:eq:shape} cancels $|\dd\eta|^2$ and $\eta^2(|h_0|^2+q^2)$ and gives \eqref{five:eq:div}. All operations with Sobolev coefficients on a smooth space follow also by ordinary approximation in $W^{1,2}$.
+\end{proof}
+
+\section{Radial functions force the missing coefficients to vanish}\label{five:S3}
+\begin{proposition}\label{five:T4}\label{five:pr:radial}
+Under the hypotheses of Theorem~\ref{five:th:radial} one has $h=B=0$ almost everywhere.
+\end{proposition}
+\begin{proof}
+Apply Proposition~\ref{density:radial} with $j=d=5$. The trace now agrees with the Laplacian, so \eqref{five:eq:Hess} on the generating gradients gives $h=0$. In \eqref{five:eq:div} take spatial cutoffs times smooth determinant cutoffs. The right hand side is zero on every frame, hence $R=0$ almost everywhere by exhaustion. Since $B_{\D}=-J R$ and $B\xi=-J h_0$, this gives $B=0$.
+
+\end{proof}
+
+When $h=0$, \eqref{five:eq:Hess} gives $\Delta f=\tr\Hess f$ for every $f\in D(\Delta)$. By the characterization of noncollapse in \cite[Theorem~2.15]{arXiv-2502.20998}, the measure is proportional to $\HHH^5$ and after this constant change the space is $\RCD(0,5)$. This applies in particular to Proposition~\ref{five:pr:radial}.
+
+\section{Noncollapsed limits with zero coefficients}\label{five:sec:NC}\label{five:S4}
+
+We will show that a limit with $h=B=0$ has the claimed regularity. We first recall a useful restriction on splittings, valid even without the five-dimensional hypothesis.
+
+\begin{lemma}\label{five:T5}\label{five:le:flat}
+Suppose a pointed limit of the manifolds under consideration has three harmonic functions with constant orthonormal gradient Gram matrix. Then it is a flat translation quotient with Haar measure up to scale. If also the volume of every ball about a fixed point is a fixed positive multiple of the fifth power of its radius, it is Euclidean five-space.
+\end{lemma}
+\begin{proof}
+Approximate the three functions by harmonic functions on expanding balls. Local convergence of the gradients and Bochner imply that the Hessians tend to zero in local mean square. For instance use cutoffs with bounded Laplacian and subtract one from each squared gradient in the Bochner integral. The gradients are uniformly bounded on expanding balls after diagonal selection by the interior gradient bound and the linear growth of the functions. Among the three limit directions two are complex independent in the ambient frame sense. To see this, the pairings with $J$ tend to constants by Poincar\'e and the Hessian estimate, and the limiting algebra can be realized by three orthonormal vectors in $\C^3$. For the independent pair use the two gradients, their $J$ images and the duals of the contractions of the real and imaginary parts of the parallel complex volume form with the pair. Their Gram matrices tend to a constant positive definite matrix by the same argument. Divergences vanish by symmetry of the Hessians. Take constant linear combinations to normalize the frame and apply Proposition~\ref{sheet:T3}. A Euclidean space times a positive-dimensional flat torus has different small and large volume growth exponents, proving the last assertion.
+\end{proof}
+
+For a noncollapsed $\RCD(0,5)$ limit every tangent is a metric measure cone, with the stated ball growth and dimension five. Every tangent is again a limit of the original type by diagonalization. If it splits three lines, Lemma~\ref{five:le:flat} applies. Existence of one Euclidean tangent implies all are Euclidean by volume comparison, volume convergence and rigidity \cite{DPG}. Thus the stratification theorem \cite[Theorem~1.8]{DPG} gives $\dim_{\mathrm H}\Sigma\le2$. It follows that $\capacity(\Sigma)=0$. Indeed a radius $r\le1$ ball has a cutoff of squared Sobolev norm $O(r^3)$ by the upper volume bound. Use a covering with arbitrarily small sum of cubed radii and countable subadditivity, locally and then globally.
+
+\subsection{Local parallel tensors}
+On sufficiently Euclidean balls in a noncollapsed $\RCD(0,5)$ space, use the local orientation $\vartheta$ of \cite[Proposition~5.11]{arXiv-2412.19288}. It is a unit volume form whose contractions with test five-forms are Sobolev with derivative given by differentiating the test form. This is a local conclusion on a fixed smaller ball, and it applies with arbitrarily good Euclidean approximation. Reverse it if necessary. Use the normal sign in Section~\ref{five:sec:project} for which the orientation of the horizontal frame agrees with $\vartheta$ (with one fixed order convention for the normal). The sign is a Sobolev coefficient after localization to a determinant threshold. It has zero derivative there since it has values in $\{1,-1\}$. If $h=B=0$, the normal is parallel for the projected connection. Consequently we have a local unit parallel vector $\xi=J\nu$ and a parallel quaternionic triple $\II_1,\II_2,\II_3$ on $\D=\xi^\perp$. We extend each by zero on $\xi$. The first is the restriction of $J$ projected horizontally, the others come from the real and imaginary parts of $\iota_\nu\Omega$ with the signs and constant normalization for the quaternion identities. This follows by taking a unitary frame in $\C^3$ with first real direction $\nu$. On reversing the normal, $\xi,\II_2,\II_3$ reverse sign and $\II_1$ is unchanged. Denote the three two-forms by $\omega_j(X,Y)=\ip{\II_j X}{Y}$ and $\xi\dual$ by $\ell$. We choose the Hodge star convention with volume $\ell\wedge\omega_1^2/2$.
+
+We spell out the Sobolev meaning of these parallelism statements. After a bounded Sobolev cutoff supported above a determinant threshold the tensors have expressions in products of local test differentials with bounded Sobolev coefficients. Their covariant derivatives are the derivative of the cutoff times the tensor by Section~\ref{five:sec:project}. These statements extend to arbitrary compactly supported Lipschitz cutoffs in the ball, with convergence in the norms of the tensor and its covariant derivative. We will also use convergence for exterior derivatives and codifferentials of forms. The following elementary localization explains the extension.
+
+\begin{lemma}\label{five:T6}\label{five:le:patch}
+Let $K$ be compact and covered, up to zero capacity, by countably many positivity regions $\{\phi_j>0\}$ of bounded quasi-continuous Sobolev functions $\phi_j\ge0$. Given $\epsilon>0$ there is an open set $O$ of capacity less than $\epsilon$, and a finite subfamily whose sum is bounded below by a positive constant on $K\setminus O$. There is $0\le\zeta\le1$ in $W^{1,2}$ with $\zeta=1$ almost everywhere on $O$ and $\|\zeta\|_{W^{1,2}}^2<2\epsilon$.
+\end{lemma}
+\begin{proof}
+Include the exceptional set in a small open set and enlarge it so that all the functions are continuous on its complement, using a summable capacity budget. Take a finite subcover on the remaining compact set and use the minimum of the sum there. The last assertion follows from the definition of capacity and truncation.
+\end{proof}
+
+Apply the lemma to determinant cutoffs on the support of a local cutoff. This is possible by Corollary~\ref{lastdir:co:rank} in the noncollapsed case and the capacity bound on $\Sigma$. Multiply by $1-\zeta$ and use a finite Sobolev partition from the $\phi_j$, dividing by their sum truncated below the positive bound. Thus one may use the local expressions on finitely many frame regions. The errors on removing $1-\zeta$ tend to zero in $L^2$ for the tensors and their derivatives since the tensors are bounded. The same argument gives the product rule for contractions with test gradients, including a term from each differentiated test gradient. The latter error tends to zero by dominated convergence after a subsequence. The Sobolev coefficients on a frame region can in turn be approximated in $W^{1,2}$ and almost everywhere with uniform bound by test functions, using heat regularization and interior cutoffs. For forms use $\dd=\Alt\nabla$ and the negative contraction formula for the codifferential $\delta$ on test forms in a noncollapsed space \cite[Lemma~5.7]{arXiv-2412.19288}. Hence all such localized forms belong to the closure of test forms in the joint graph norms. These arguments apply also when a bounded Sobolev cutoff is used in place of a Lipschitz one, by the product rule. In particular the assertions give closedness and parallelism on the entire smaller ball in this sense. This extension is why mere almost everywhere independence of gradients would not have sufficed for our proof.
+
+\section{Regularity from the parallel tensors}\label{five:sec:reg}\label{five:S5}
+
+We isolate the analytic argument to describe its uniformity. In this section let $Z$ be a noncollapsed $\RCD(0,5)$ space. On a ball assume that it has $\xi,\ell,\II_j,\omega_j$ satisfying the above algebra and parallelism in the local Sobolev sense just proved. All operations use the metric to identify one-forms with vectors. A one-form $\alpha$ will be called harmonic here if it belongs locally to the closure in the joint graph norms and
+\begin{equation}\label{five:eq:hodge}
+     \int\big(\ip{\dd\alpha}{\dd\gamma}
+                        +(\delta\alpha)(\delta\gamma)\big)=0
+\end{equation}
+for compactly supported test one-forms $\gamma$. We may test with forms in the same closure with interior support.
+
+\begin{lemma}\label{five:T7}\label{five:le:hodge}
+For a harmonic function $f$ on this ball, the one-forms $\II_j\dd f$ are harmonic. Any harmonic one-form $\beta$ satisfies
+\begin{equation}\label{five:eq:cacc}
+      \int \zeta^2|\nabla\beta|^2\le C\int|\dd\zeta|^2|\beta|^2
+\end{equation}
+for interior Lipschitz cutoffs $\zeta$.
+\end{lemma}
+\begin{proof}
+Fix $j$, abbreviate $\II_j=I$, $\omega_j=\omega$, and put $\alpha=I\dd f$, $\phi=\xi f$. These have the asserted local regularity by the product rule. We have $\delta\alpha=0$ by symmetry of $\Hess f$. The following equality follows pointwise by linear algebra.
+\begin{equation}\label{five:eq:star}
+           *\dd\alpha=-\ell\wedge\dd\alpha-\dd\phi\wedge\omega .
+\end{equation}
+Indeed on $\D$ the two-form $\dd\alpha$ is the action of the symmetric block of $\Hess f$ on both arguments of $\omega$. Its self-dual part in four dimensions is half the trace of that block times $\omega$, as is seen by diagonalizing the block or decomposing symmetric matrices into their trace and trace-free parts. The trace is $-\xi\phi$ since $\Delta f=\tr\Hess f=0$ and $\xi$ is parallel. The mixed part of $\dd\alpha$ is $\ell\wedge I\dd\phi$. Using $*_4(v\wedge\omega)=Iv$ for horizontal four-plane covectors gives \eqref{five:eq:star}.
+
+The right side is closed weakly by $\dd\ell=\dd\omega=0$ and $\dd^2=0$. More explicitly integrate its wedge product with $\dd\gamma$ by parts using $\ell\wedge\alpha$ and $\phi\omega$ as primitives with the appropriate signs. The integral of a differential of a compactly supported four-form vanishes by \cite[Proposition~5.11]{arXiv-2412.19288}, or by contraction against the parallel volume form. Approximation in the graph norms just described justifies this use with a test $\gamma$. This proves \eqref{five:eq:hodge}. The exact form $\dd f$ and the parallel form $\ell$ are harmonic as well.
+
+Finally take $\gamma=\zeta^2\beta$ in \eqref{five:eq:hodge}. The product rules give
+\[
+       \int |\dd(\zeta\beta)|^2+|\delta(\zeta\beta)|^2
+                             = \int|\dd\zeta|^2|\beta|^2 .
+\]
+Use the integrated one-form Bochner inequality \cite{arXiv-1407.0809}, which bounds the squared norm of the covariant derivative by the left side. This yields \eqref{five:eq:cacc}.
+\end{proof}
+
+\begin{proposition}\label{five:T8}\label{five:pr:reg}
+There is a dimensional $\delta_*>0$ with the following property. Suppose a radius four ball in $Z$ is at Gromov--Hausdorff distance less than $\delta_*$ from the Euclidean ball of radius four, and the indicated parallel tensors are present on a concentric ball of radius $1/4$. On a fixed smaller ball the metric is smooth and Ricci-flat, with the indicated parallel tensors in the smooth sense. In harmonic charts one has uniform interior estimates for the metric and all derivatives. The conclusion is invariant under rescaling, interpreting the tensors with their unit normalizations in the rescaled metrics.
+\end{proposition}
+
+\begin{proof}
+Use the harmonic splitting functions $f=(f_1,\ldots,f_5)$ of \cite[Theorem~5.8]{arXiv-2412.19288}. They give a topological coordinate map on a smaller ball. All balls centered in the interior, down to arbitrarily small radii, are close to Euclidean at their own scale, by volume comparison and noncollapsed volume convergence and rigidity. We may prescribe the required closeness by taking $\delta_*$ small. We first prove a uniform scaled Morrey estimate for $\Hess f$.
+
+Write $G$ for the real gradient Gram matrix. We use the four harmonic errors given by
+\[
+     \beta_j=\dd f_{j+1}-\II_j\dd f_1\quad (1\le j\le3),
+                  \qquad \beta_4=\dd f_5-\ell .
+\]
+The algebra gives
+\begin{equation}\label{five:eq:inject}
+                    |\Hess f|^2\le C\sum_l|\nabla\beta_l|^2 .
+\end{equation}
+Indeed the linear map on five symmetric trace-free matrices on the left, taking them to the indicated derivative errors, has trivial kernel. If $A$ is the first matrix, $\II_j A$ must be symmetric for all $j$. This kills the mixed block with $\xi$ and makes the $\D$ block anticommute with all three quaternionic structures. A matrix anticommuting with the first two commutes with the third, so that block is zero. The zero trace kills the remaining entry and the other four matrices then vanish. The constant is uniform by orthogonal change of basis.
+
+At the initial fixed radius we can arrange that the mean squared Gram error from $I$ and the mean squared errors of the four forms are as small as desired. For the forms, apply one fixed orthogonal transformation to the coordinate functions. To justify this, as the balls tend to Euclidean balls the gradients have Gram matrix tending to $I$ and Hessians tending to zero in interior mean square by the splitting estimates. The contractions of the parallel tensors with these gradients have gradients tending to zero in mean square. Poincar\'e shows they converge to constant tensors in the Euclidean coordinates. These have the stated quaternionic algebra, so take an orthogonal basis with the first four directions in quaternionic order and the fifth equal to $\xi$. We may use the same initial normalization at every center in a sufficiently small fixed ball, by inclusion and doubling. All gradients have a uniform upper bound on the working ball.
+
+We give the improvement step. Use units of the current radius with the functions scaled as lengths. Suppose the gradients are bounded by a fixed large dimensional constant on $B_1$, and let
+\[
+       b_0^2=\fint_{B_1}\sum_l|\beta_l|^2,\qquad
+       e_0^2=\fint_{B_1}|G-I|^2 .
+\]
+For sufficiently small fixed $\theta>0$, if $b_0,e_0$ and the distance error from the Euclidean ball are small enough, there is a change of the last four rows obtained by adding linear combinations of the five functions with coefficients bounded by $C b_0$, such that the new error $b_1$ on $B_\theta$ satisfies
+\begin{equation}\label{five:eq:improve}
+                              b_1\le\theta^{3/4} b_0 .
+\end{equation}
+If $b_0=0$, take the identity change. Otherwise argue by contradiction with the errors tending to zero. By \eqref{five:eq:cacc} and \eqref{five:eq:inject}, $\Hess f$ has interior $L^2$ norm of order $b_0$ in normalized measure. The limits of the functions up to constants are orthonormal linear coordinates. For example they are harmonic with constant gradient norms on the Euclidean ball, so this follows by Bochner. Put $\gamma_l=\beta_l/b_0$. The norms $|\gamma_l|$ have uniform interior $W^{1,2}$ bounds, hence converge strongly in interior $L^2$ along a subsequence. The components against the coordinate gradients also converge strongly in $L^2$. Indeed first truncate each form radially at a fixed norm, so that its components are bounded in $W^{1,2}$ by the product rule. Then remove the truncation using uniform integrability of $|\gamma_l|^2$. The same argument with $G\to I$ recovers squared norms in $L^1$ from these components.
+
+The limiting components are harmonic. For $h$ an interior test function, test \eqref{five:eq:hodge} with $h\,\dd f_a$ and integrate once more to obtain
+\[
+ \int\ip{\gamma_l}{\dd f_a}\Delta h
+       =-2\int\Hess f_a(\nabla h,\gamma_l^\sharp).
+\]
+Indeed $\delta(\dd h\wedge\dd f_a)+\dd(-\ip{\dd h}{\dd f_a})$ equals
+$-(\Delta h)\dd f_a-2\Hess f_a(\nabla h,\cdot)$ by the trace and product rules. Take $h$ to be a smooth compactly supported function of the centered coordinates on a smaller limit ball. A spatial cutoff outside the support has the composition zero on its collar by uniform convergence. The Laplacian converges strongly by the Gram bound and harmonicity. The right hand side tends to zero by Cauchy--Schwarz.
+
+The constant terms at the center of these four limiting forms are bounded and subtracting them gives mean squared error at most $C\theta^2$ on $B_\theta$, by the Euclidean interior estimates. The constant terms are removed upstairs in the sequence by changing rows $2,3,4,5$, respectively, by the corresponding coordinate combinations times $-b_0$. This gives $b_1^2/b_0^2\le C\theta^2+o(1)$, proving \eqref{five:eq:improve} by fixing $\theta$ small first.
+
+For iteration one needs no repeated normalization of the Gram matrix. On $B_{1/2}$ the mean squared oscillation of $G$ about its average is at most $C b_0^2$ by \eqref{five:eq:inject}, \eqref{five:eq:cacc} and Poincar\'e, using an interior ball slightly smaller if necessary. Its average there differs from $I$ by at most $C e_0$. More precisely the change of the averages between any two fixed interior radii is at most $C_\theta b_0$. Use the average on the half ball as the quantity to track. After the row change the new half-ball average (at the next scale) still changes by at most $C_\theta b_0$, and the mean squared oscillation on the whole next ball is at most $C_\theta b_0^2$. The sum of the $b_j$ is bounded by $b_0/(1-\theta^{3/4})$. Choosing the initial errors sufficiently small keeps all the hypotheses of the step in force, including the gradient bound since the products of the row changes and their inverses stay uniformly close to the identity. The estimates hold at every center in the indicated smaller ball. Applying \eqref{five:eq:cacc} and returning to the initial functions gives
+\begin{equation}\label{five:eq:morrey}
+        \int_{B_r(y)}|\Hess f|^2\,\dd\HHH^5\le C r^{3+3/2}.
+\end{equation}
+By Poincar\'e and the Campanato estimate, the initial Gram matrix has a $C^{0,3/4}$ representative uniformly close to $I$. The same regularity holds for the components of the parallel tensors evaluated on the gradients. For instance the estimate follows by summing the mean oscillations on dyadic balls and comparing overlapping balls at the size of the distance between two centers.
+
+We justify the metric and differentiable interpretation of these coordinates. They are locally bi-Lipschitz with uniform bounds on a smaller ball. Indeed after rescaling at any center to arbitrarily small radii, the Gram estimates make the functions normalized by the Gram matrix at the center increasingly accurate splitting maps. To see the metric estimate directly, suppose for a sequence of such charts and distances $r\downarrow0$ the normalized distance ratio of two points fails to approach one. Rescale by $r$ and use the centered functions divided by $r$. On expanding balls the limiting functions have identity Gram matrix and are harmonic by \eqref{five:eq:morrey} and the uniform estimates. The limit is noncollapsed of dimension five. The five harmonic functions have vanishing Hessians by Bochner and constant gradient products. They preserve distances. Indeed take an optimal geodesic test plan between normalized volumes of bounded balls. By the second differentiation formula of Gigli and Tamanini \cite{arXiv-1802.02463} the functions are affine along almost every geodesic in the plan. The sum of their squared derivatives equals the squared speed since their gradients form an orthonormal basis almost everywhere. One can also integrate this equality using the velocity of the Wasserstein geodesic and its kinetic energy. Thus the Euclidean length of the image segment equals the distance of its endpoints. Shrink balls around any pair of points and use continuity. This contradicts the failure of the distance ratio assertion. For radii bounded away from zero one only needs an interior neighborhood of a fixed sufficiently small radius in this argument.
+
+The uniform infinitesimal distance formula just proved implies equality of lengths with the continuous metric of coefficient matrix $g_{ab}=(G^{-1})_{ab}$ in the coordinates. For example subdivide curves or use metric derivatives, and use the chart homeomorphism on interior balls. The charts contain uniform smaller coordinate balls at interior points by the bi-Lipschitz bound and openness. Hausdorff measure there has the usual Riemannian density for this continuous metric by local linear comparison. Gradients and Sobolev spaces agree with the coordinate versions, by approximation and the infinitesimal distance formula. In particular $g$ and the tensor components belong to $W^{1,2}\cap C^{0,3/4}$. Their derivative energies satisfy \eqref{five:eq:morrey} up to constants in coordinate balls. The metric connection agrees with the Christoffel formula almost everywhere by the gradient-product formula of Section~\ref{five:sec:project} in this basis. Thus the parallel tensors are parallel for the Christoffel symbols in $L^2$.
+
+There is a first order elliptic system for $U=(g,\xi,\II_1,\II_2,\II_3)$. Write $A^i(U)\partial_i U=0$ for the parallelism equations and the harmonic gauge $g^{ij}\Gamma^k_{ij}=0$, which holds weakly and hence almost everywhere. To check injectivity of the symbol, take an orthonormal basis at a point with symbol covector $e^1$. Let $H$ be the symmetric metric variation. For $a>1$ the Christoffel symbol in direction $a$ is the skew map
+\[
+ Z\longmapsto \tfrac12\big(e^1(Z)H(e_a,\cdot)^\sharp-H(e_a,Z)e_1\big).
+\]
+In the kernel this map kills $\xi$ and commutes with all three $\II_j$. A nonzero such map has rank at least four since its image in $\D$ is quaternionic. The display has rank at most two. Thus $H_{ab}=0$ for $a,b>1$. The gauge gives $H_{1j}=\delta_{1j}\tr H/2$, so $H=0$. The equations in direction one now kill all remaining variations.
+
+In particular $U$ solves
+\[
+  \partial_i\big((A^i)^t A^j\partial_j U\big)=0
+\]
+with $C^{0,3/4}$ coefficients and a uniform Legendre--Hadamard bound by compactness. Interior Schauder estimates for divergence systems \cite[Theorem~10.4]{ACMnotes} give $C^{1,3/4}$. Difference quotients and the same estimates give all higher interior bounds. In detail, on a sufficiently small ball the energy is coercive on zero boundary values by freezing coefficients and using Plancherel. Testing the difference equation with a squared cutoff times the quotient gives local $W^{1,2}$ bounds for first derivatives. The differentiated system has divergence data of class $C^{0,3/4}$, and the argument iterates. In the smooth metric, $\xi$ splits off a line locally and the triple gives a parallel holomorphic volume form on the four-plane factor. Hence the metric is Ricci-flat.
+
+\end{proof}
+
+\begin{corollary}\label{five:T9}\label{five:co:zero}
+For a limit of essential dimension five with $h=B=0$, conclusions (1)--(3) of Theorem~\ref{five:th:main} hold. The smooth estimates of Proposition~\ref{five:pr:reg} apply uniformly on sufficiently Euclidean balls.
+\end{corollary}
+\begin{proof}
+Use the trace characterization, the splitting and capacity arguments of Section~\ref{five:sec:NC}, and Proposition~\ref{five:pr:reg}. The local geometric statements at points of $\RR_5$ give open smooth neighborhoods there. The horizontal two-form from $J$ is intrinsic to the chosen limits of the scalar contractions and is unchanged on changing the normal sign.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{five:th:radial}]
+Proposition~\ref{five:pr:radial} and Corollary~\ref{five:co:zero} prove all but the gap. Integrating $\Delta u=5$ against radial cutoffs and using $|\dd u|^2=2u$ gives
+\begin{equation}\label{five:eq:fifth}
+                       \m(B_r(p))=c_p r^5\qquad(r>0).
+\end{equation}
+Indeed the radial pushforward measure $\sigma$ satisfies $\int (r\psi'+5\psi)\,\dd\sigma=0$ on positive radii, and there is no atom at the origin. When the pointed space is sufficiently close to Euclidean five-space on a fixed large ball, Proposition~\ref{five:pr:reg} applies at $p$. Its density for $\HHH^5$ is then one. By \eqref{five:eq:fifth} it has maximal volume at all radii, so the space is Euclidean by volume rigidity \cite{DPG}. This proves the gap.
+\end{proof}
+
+\section{Poles from heat entropy}\label{five:sec:poles}\label{five:S6}
+
+We return to the compact space of Theorem~\ref{five:th:main}, before noncollapse is known. Normalize $\m(X)=1$. We state the facts needed from Chapter~\ref{ch:density}. Write $w$ for the almost everywhere positive finite five-dimensional density, $W=\log w$, $p_t$ for the heat kernel and $P_t$ for the heat semigroup. Let
+\begin{align*}
+ f&=-\log p_t(x,\cdot),\qquad \GI=\int p_t(x,\cdot)|\dd f|^2\,\dm,\\
+ \mm(t,x)&=\int p_t(x,\cdot) f\,\dm-\tfrac52(1+\log(4\pi t))
+                   +t\GI-\tfrac52-2P_t W(x).
+\end{align*}
+We have $W\in L^2$, $\m(B_r(x))\le C_X r^5$ for every center, and $\mm(t,x)$ is continuous in $x$ at positive time. The function $W_*(x)=-\lim_{t\downarrow0}\mm(t,x)$ is upper semicontinuous, possibly $-\infty$, and agrees with $W$ almost everywhere. For $0<a<b$,
+\begin{equation}\label{five:eq:md}
+ 2\int_a^b t\int p_t(x,\cdot)
+  \left(\left|\Hess f-\frac{g}{2t}\right|^2+
+                    |\Delta f-\tr\Hess f|^2\right)\,\dm\,\dd t
+                   \le\mm(a,x)-\mm(b,x).
+\end{equation}
+
+\begin{lemma}\label{five:T10}\label{five:le:pole}
+Take points $x_i$ and radii $r_i\downarrow0$ such that for all fixed $0<a<b$ the drop in \eqref{five:eq:md} from $a r_i^2$ to $b r_i^2$ at $x_i$ tends to zero. In any measured limit of these rescalings, the limit point $p$ of $x_i$ satisfies \eqref{five:eq:radial}. This holds even if the essential dimension of the new limit is smaller than five.
+\end{lemma}
+\begin{proof}
+Apply Proposition~\ref{density:radial}, using \eqref{five:eq:md}. In particular the five in the Laplacian comes from the trace before passage to the limit.
+
+\end{proof}
+
+We record two elementary dimension observations. Limits of these rescalings have essential dimension at most five. Indeed, approaching a regular point of a higher-dimensional limit by rescalings would give more than five functions with almost orthonormal gradients in mean square on a ball of $X$. Use harmonic approximation and convergence of Gram matrices, contradicting the almost everywhere rank bound. The same argument shows that spaces of dimension at most four cannot converge to Euclidean five-space. All iterated limits in this argument are limits of closed smooth six-manifolds of the specified type by diagonalization.
+
+At every point with $W_*>-\infty$ the hypothesis of Lemma~\ref{five:le:pole} holds along every sequence of radii. Thus if one tangent is Euclidean five-space, all are. Indeed any other tangents approaching Euclidean five-space have dimension five and are excluded by the gap in Theorem~\ref{five:th:radial}. The set of normalized tangents is compact and connected, as the nested intersection of the closures of connected tails of the continuous rescaling path. We use pointed measured convergence and normalization by unit ball mass. Sphere boundaries have measure zero by volume comparison.
+
+\begin{proposition}\label{five:T11}\label{five:pr:polar}
+The set $\{W_*>-\infty\}\setminus\RR_5$ has Hausdorff dimension at most two and has zero $W^{1,2}$ capacity.
+\end{proposition}
+\begin{proof}
+By the preceding observation no point of this set has any Euclidean five-dimensional tangent. Exhaust the set by countably many pieces on which at all sufficiently small radii the rescalings stay a fixed distance from Euclidean five-space. The pieces are Borel, using the continuity of rescalings. If the assertion on dimension fails, choose an exponent $s>2$ strictly below the dimension of one such piece. By Frostman's lemma take a finite nonzero measure $\lambda$ carried by it with $\lambda(B_r)\le C r^s$. By Egorov and restriction to a compact subset of positive measure, we can assume $\mm(t,x)$ converges uniformly to its finite limit there. It suffices to use a sequence of times decreasing to zero by monotonicity.
+
+Choose $r_i\downarrow0$ and $x_i$ in the compact set so that
+\[
+         \lambda(B_r(y))\le 2(r/r_i)^s\lambda(B_{r_i}(x_i))
+                   \quad(0<r\le r_i)
+\]
+for centers $y$ in the set. Indeed take approximate maxima of the mass divided by radius to the power $s$ among balls with radii below a vanishing bound. Restrict to the closed radius $r_i$ ball and divide by the mass of the open ball. The rescaled measures have bounded mass by a finite covering by half-radius balls and doubling of the underlying metric. A subsequential weak limit in the rescaled unit ball has mass at least one and satisfies a bound $C' r^s$ on small balls. Its support has dimension at least $s$.
+
+By uniform convergence and Lemma~\ref{five:le:pole}, every point of this support and the base point are poles in the same limit $Y$. The space stays away from Euclidean five-space. For poles $p,q$ write $u_p=\dist(p,\cdot)^2/2$. The gradient of $u_p-u_q$ is parallel in the sense that its Hessian vanishes. It is harmonic and the squared gradient is constant by the product rule. Its value is $\dist(p,q)^2$, by approaching $q$ and using $|\dd u_p|=\dist(p,\cdot)$ almost everywhere. All pairwise inner products for these differences are likewise constant. Thus the poles embed isometrically into a Euclidean vector space of dimension at most the tangent module rank, by sending each to the gradient difference from one fixed pole and using the constant scalar products. One may first use a countable dense subset. If this span has dimension at least three, Lemma~\ref{five:le:flat} and the volume formula \eqref{five:eq:fifth} give Euclidean five-space. This is impossible. A span of dimension at most two contradicts the dimension of the support. This proves the dimension assertion. Since $\m(B_r)\le C_X r^5$, the same cutoff argument as in Section~\ref{five:sec:NC} gives zero capacity.
+\end{proof}
+
+\section{Renormalization and global integration}\label{five:sec:global}\label{five:S7}
+
+The function $W$ need not be known in advance to have a global square-integrable derivative. We establish the precise chain rule required for the cutoffs. Use \eqref{density:eq:vec} on vector fields formed from test functions with bounded Laplacian.
+
+For $D=\grad u\cdot\grad$ with one such test function $u$, let $h_u=\Delta u-\tr\Hess u$. Applying \eqref{density:eq:vec} to $V=g_0\grad u$ yields, distributionally,
+\begin{equation}\label{five:eq:DW}
+             DW=h_u,\qquad
+       -\int W\Div(g_0\grad u)\,\dm=\int g_0 h_u\,\dm .
+\end{equation}
+In particular $h_u\in L^2$. By \eqref{five:eq:Hess}, $h_u=\ip{h}{\grad u}$ almost everywhere.
+
+\begin{lemma}\label{five:T12}\label{five:le:chain}
+For bounded $C^1$ functions $\chi$ with bounded derivative, constant near $-\infty$, one has
+\[
+                      D\chi(W)=\chi'(W)h_u
+\]
+distributionally. If $\sigma$ is a bounded Sobolev function vanishing off a frame region $D_0>\delta$, then $\sigma\chi(W)\in W^{1,2}$ and
+\begin{equation}\label{five:eq:chain}
+       \dd(\sigma\chi(W))=\chi(W)\dd\sigma+
+                       \sigma\chi'(W)h\dual .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first assertion follows from Lemma~\ref{density:ren} and \eqref{five:eq:DW}.
+
+Testing the resulting equation with $\sigma$, by bounded Sobolev approximation, gives
+\[
+ \int \sigma\chi(W)\Delta u\,\dm
+   =-\int\ip{\chi(W)\dd\sigma+\sigma\chi'(W)h\dual}{\dd u}\,\dm.
+\]
+The vector on the right is in $L^2$ since $h$ is square integrable on the frame region. Using the eigenfunctions for $u$ gives membership in $W^{1,2}$ by the spectral theorem. The derivative equals the indicated one-form, as is seen by using products of $\sigma$ with scalar tests in the directional equations, with the generating gradients $D$. This proves \eqref{five:eq:chain}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{five:th:main}]
+Fix $k>0$. Let $\chi$ be a smooth nondecreasing function, zero up to $-k-1$, one from $-k$ on, with values in $[0,1]$. The set
+\[
+                         K=\{W_*\ge-k-1\}
+\]
+is compact. By Proposition~\ref{five:pr:polar} and Corollary~\ref{lastdir:co:rank} it is covered quasi-everywhere by the determinant regions. Apply Lemma~\ref{five:le:patch} to bounded Sobolev cutoffs supported above determinant thresholds and use $\zeta$ from that lemma. Normalize the finite subfamily to functions $\sigma_j$ with $\sum_j\sigma_j^2=1$ on $K\setminus O$ and at most one elsewhere. For example divide by the square root of the sum of squares truncated below a small positive constant. Put $\lambda=1-\zeta$.
+
+Apply Proposition~\ref{five:pr:div} to $\eta_j=\sigma_j\lambda\chi(W)$ and sum. These functions are allowed by Lemma~\ref{five:le:chain}. The derivatives of the normalization cancel where $\lambda\chi(W)$ is nonzero, by locality. We use $W=W_*$ almost everywhere. The derivatives of $\chi$ give the nonpositive term $-2\lambda^2\chi\chi'|h|^2$. Writing $A=|R|^2+2|h_0|^2\ge|h|^2$, we obtain
+\[
+   \int\lambda^2\chi(W)^2 A\,\dm
+     \le -2\int\lambda\chi(W)^2\ip{\dd\lambda}{h}\,\dm
+     \le \tfrac12\int\lambda^2\chi(W)^2 A\,\dm
+                                 +2\int|\dd\zeta|^2\,\dm .
+\]
+All integrands with $\chi(W)\lambda$ are supported up to null sets in the selected finite union, so there is no global integrability assumption here. Let the capacity budget tend to zero, using an almost everywhere converging subsequence and Fatou. Then $A=0$ almost everywhere on $\{W\ge-k\}$. Let $k\to\infty$. Since $W$ is finite almost everywhere, $h=0$, $R=0$ and hence $B=0$. Corollary~\ref{five:co:zero} proves the theorem.
+\end{proof}

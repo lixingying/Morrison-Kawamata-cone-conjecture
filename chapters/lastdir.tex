@@ -1,0 +1,315 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\dvol}{\dd\mathrm{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\MF}{\mathcal M}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ph}{\Phi}
+\newcommand{\gi}{\gamma_i}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\oscB}{\operatorname{osc}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\volm}{\mathrm{vol}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\scal}[2]{(#1)^{-1}#2}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\dnu}{\dd\nu}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dm}{\dd\mathfrak m}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Test}{\mathrm{Test}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\grad}{\nabla}
+\newcommand{\Lipb}{\mathrm{Lip}}
+\newcommand{\oscmean}{\operatorname{osc}_2}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ent}{\mathcal N}
+\newcommand{\mm}{\mathcal W}
+\newcommand{\GI}{\mathcal I}
+\newcommand{\LipX}{\mathrm{Lip}(X)}
+\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
+\newcommand{\fint}{\mathop{\rlap{\raise.20ex\hbox{\scriptsize$-$}}\!\int}\nolimits}
+\newcommand{\bB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\aE}{\mathcal E}
+\newcommand{\la}{\lambda}
+\newcommand{\capc}{\operatorname{Cap}}
+\newcommand{\mc}{\mathcal M}
+
+\section{Statement and conventions}\label{lastdir:sec:statement}\label{lastdir:S1}
+Let $(X,\dist,\m)$ be a compact $\RCD(0,N)$ space with probability measure, $N<\infty$, and essential dimension $d\ge 2$. Use the nonpositive Laplacian and denote the heat kernel based at $x$ by $p_t$. We use the results of Chapter~\ref{ch:density} about $W$, the logarithm of the rectifiable density relative to Hausdorff measure in dimension $d$. Specifically we use
+\begin{align}
+  &W\in L^2(\m),\qquad W\le C_X,\qquad
+           \int W\Delta v\,\dm=\int\tr\Hess v\,\dm ,
+                                 \qquad v\in D(\Delta),\label{lastdir:eq:density}\\
+  &\int_0^1 t\int p_t\big(\delta\log p_t\big)^2\,\dm\,\dd t<\infty
+           \quad\text{at a center of finite corrected entropy}.
+                              \label{lastdir:eq:entropy}
+\end{align}
+Here $\delta v=\Delta v-\tr\Hess v$. Finite corrected entropy refers to a finite limit as $t\downarrow0$ of $\mathcal W(t,x)$ in that chapter. In case $d=N$ one has $\delta v=0$. We write $h(\grad v)=\delta v$, and identify differentials and gradients. The field $h$ need only be measurable. The linear functional is well defined almost everywhere on choosing countably many test gradients generating the tangent module and using the product rule on gradient frames, as in Chapter~\ref{ch:five}. Equivalently this follows from the dimensional Bochner inequality by applying it to rational linear combinations and using the tensorial defect in \cite{arXiv-1412.0441}. We only use
+\[
+  \delta\log p_t=\delta p_t/p_t,\qquad
+                   \int h(\dd p_t)\,\dm=-\partial_t P_t W(x).
+\]
+The latter follows from \eqref{lastdir:eq:density}. We can include a gradient for any fixed time in the measurable identities, then use Fubini for time integration.
+
+Let $v=(v_1,\ldots,v_d)$ be harmonic on a ball about $x$. Write $G$ for its gradient Gram matrix and $G_r$ for the mean of $G$ on $B_r(x)$. The condition on the coordinates at $x$ is the following. For all sufficiently small $r$, $G_r$ is positive definite and
+\begin{equation}\label{lastdir:eq:normalize}
+ \lim_{r\downarrow0}\fint_{B_r(x)}
+       |G_r^{-1/2}G G_r^{-1/2}-I|^2\,\dm=0 .
+\end{equation}
+It is important that the condition allows a singular limiting matrix before normalization.
+
+\begin{theorem}\label{lastdir:T1}\label{lastdir:th:main}
+Fix a tuple as above on an open ball. Outside a set of zero $W^{1,2}$ capacity the following assertion holds at each Euclidean regular point $x$ of finite corrected entropy where \eqref{lastdir:eq:normalize} holds. If the precise matrix $G(x)$ has rank at least $d-1$, it has rank $d$.
+\end{theorem}
+
+The proof uses the fact that the trace of a symmetric endomorphism of a line determines it. The last direction is found by minimizing a heat-weighted squared gradient, allowing the minimizing coefficients to depend on time. Normalizing the whole frame in the final estimate would introduce derivatives of the inverse of the small eigenvalue.
+
+\section{Localization and estimates at the center}\label{lastdir:sec:est}\label{lastdir:S2}
+
+The entries of $G$ are locally bounded Sobolev functions by the harmonic gradient estimate and Bochner inequality \cite{arXiv-1407.0809,arXiv-1412.0441}. We take their precise representatives at points of mean square convergence to these values, which excludes at most a set of zero capacity \cite{arXiv-1703.00752}. We work on countably many smaller balls. By reordering the rows write $v=(f_1,\ldots,f_{d-1},u)=(f,u)$ where the Gram matrix $A$ of $\dd f$ has $A(x)>0$.
+
+We will use the following convention throughout. Take a bounded Lipschitz cutoff $\lambda$ supported in a smaller harmonic ball, equal to one on a neighborhood of the working center, with bounded Laplacian. Such cutoffs exist on $\RCD$ spaces \cite{arXiv-1405.2222}. Use
+\[
+       [g]_t=\int \lambda p_t g\,\dm .
+\]
+Quantities on the harmonic ball may be localized by further cutoffs equal to one on a neighborhood of $\supp\lambda$. An error $O_*(t)$ is bounded by $C\exp(-c/t)$, also after any fixed polynomial loss with a smaller $c$. Terms supported away from $x$ obtained by differentiating $\lambda$ are such errors for all the bounded fields, locally square-integrable derivatives and locally finite measures below. For Hessians of $p_t$ on an annulus use the local integrated Bochner inequality with a cutoff on a slightly larger annulus, using also the Gaussian Laplacian bound. All regularized fields and functions on the harmonic ball in the proof can first be restricted by these cutoffs.
+
+For a harmonic function $v_0$ let $\bB_{v_0}=\frac12\Delta|\dd v_0|^2$ on the harmonic ball, a nonnegative Radon measure dominating $|\Hess v_0|^2\m$. Write $\bB_{v_0,v_1}$ for its polarization. In estimates under integration,
+\[
+       |\bB_{v_0,v_1}|\le\sqrt{\bB_{v_0}\bB_{v_1}}
+\]
+means the pointwise inequality for densities with respect to the sum of the two diagonal measures. Put
+\[
+ T=\sum_j|\Hess f_j|,\qquad
+ D(t)=\sum_j\int \lambda p_t\,\dd\bB_{f_j}.
+\]
+For any fixed $c_0>0$ and small $t_0>0$ we have
+\begin{align}
+ &\int_0^{t_0} [T^2]_{c_0t}\,\dd t
+       \le C\int_0^{t_0}D(c_0 t)\,\dd t <\infty,\label{lastdir:eq:T2}\\
+ &\int_0^{t_0}t^{-1/2}[T]_{c_0t}\,\dd t<\infty
+                    \quad\text{outside a set of zero capacity}.\label{lastdir:eq:T1}
+\end{align}
+For the first estimate differentiate $[\tr A]_t$ and integrate by parts, obtaining $2D(t)+O_*(t)$. The quantity being differentiated is bounded. For the second extend a cutoff of $T$ on the harmonic ball by zero to an $L^2$ function $T_0\ge0$. The integral of $s^{-1/2}e^{-s} P_sT_0$ from zero to infinity is a constant multiple of $(1-\Delta)^{-1/2}T_0$. By the spectral theorem the positive-time truncations converge in $W^{1,2}$. They are continuous, so the monotone limit is finite quasi-everywhere. This proves \eqref{lastdir:eq:T1}.
+
+We list heat estimates used in the argument. With $r_t(y)=\dist(x,y)/\sqrt{t}$ one has
+\begin{equation}\label{lastdir:eq:heat}
+ (1+r_t)^a\big(p_t+\sqrt t|\dd p_t|+t|\Delta p_t|\big)
+                        \le C_a p_{ct}
+\end{equation}
+for any fixed $a>0$ and sufficiently large fixed $c$, by Gaussian bounds \cite{arXiv-1407.5289} and the kernel semigroup formula for the Laplacian. We also use the heat Poincar\'e inequality
+\[
+             P_t(g^2)-(P_tg)^2\le 2t P_t(|\dd g|^2)
+\]
+at every center, by differentiating $P_{t-s}((P_sg)^2)$ and using the heat gradient inequality. In the localized version all spatial cutoff terms are $O_*(t)$. In particular fix a sufficiently small $\gamma>0$ in terms of $A(x)$, and take a smooth cutoff $\chi$ on the bounded range of $A$, equal to one near $A(x)$, supported where $A\ge \gamma I$. We may take it to be one on $A\ge 3\gamma I$. Then
+\begin{equation}\label{lastdir:eq:bad}
+     [1_{\{\chi\ne1\}}]_{ct}
+                   \le C t D(ct)+O_*(t),\qquad
+                         |\dd\chi|\le C T .
+\end{equation}
+Indeed $[A]_{ct}\to A(x)$ and $|\dd A|\le C T$. In what follows $c\ge1$ in estimates can take finitely many fixed values. These changes of time will not affect the integrability arguments.
+
+\section{The minimizing residual}\label{lastdir:sec:res}\label{lastdir:S3}
+Choose $b=b(t)\in\R^{d-1}$ minimizing
+\[
+ E(t)=[|V|^2]_t,\qquad z=u-b\cdot f,\qquad V=\grad z .
+\]
+Thus $U=(\ip{\dd f_j}{V})_j$ satisfies $[U]_t=0$. The coefficients are bounded and continuously differentiable at small positive times by the normal equations and $[A]_t\to A(x)>0$. Below $V_t,U_t,z_t$ indicate the time of choice of the row when needed, and $V,U,z$ use time $t$ by default. Spatial derivatives are taken at fixed row.
+
+\begin{lemma}\label{lastdir:T2}\label{lastdir:le:power}
+For small $t$ there are constants $C,a>0$ with
+\begin{equation}\label{lastdir:eq:power}
+  E(t)\ge C^{-1}t^a,\quad E(ct)\asymp E(t),\quad
+     |V_t(y)|^2\le C E(t)(1+r_t(y))^a
+\end{equation}
+almost everywhere on a neighborhood of $\supp\lambda$, increasing $a$ as needed. Moreover
+\begin{align}
+ &\frac{[|U|^2]_t}{E(t)}\longrightarrow0,\qquad
+              \frac{[|U_t|^2]_{ct}}{E(t)}\longrightarrow0,\label{lastdir:eq:U0}\\
+ &E'(t)=2\int\lambda p_t\,\dd\bB_{z_t}+O_*(t),\qquad
+   |b'(t)|\le C\sqrt{D(t)\int\lambda p_t\,\dd\bB_{z_t}}+O_*(t).
+                                      \label{lastdir:eq:env}
+\end{align}
+\end{lemma}
+\begin{proof}
+Condition \eqref{lastdir:eq:normalize} and doubling give
+$(1-o(1))G_r\le G_{r/2}\le (1+o(1))G_r$ as quadratic forms, also at all intermediate radii. For all rows simultaneously, energy means on concentric balls therefore differ by at most a fixed factor times a fixed power of the ratio of the radii. They are bounded below by a positive power of the radius times the squared row norm. By Gaussian estimates the heat quadratic form is comparable to $G_{\sqrt t}$, and a row realizes its energy on all fixed multiples of $\sqrt t$ up to fixed factors. Taking minima proves the first two estimates in \eqref{lastdir:eq:power}. The subharmonic mean value estimate for squared gradients on successively larger balls gives the third, using local gradient bounds away from the center.
+
+In fact on every fixed multiple of the scale, the heat Gram forms, normalized using $G_{\sqrt t}$, tend to the identity. The corresponding normalized pointwise Gram matrices tend to the identity in heat mean square. This follows on bounded multiples from \eqref{lastdir:eq:normalize}, and the Gaussian tails are uniform by the polynomial comparison and mean value bound just proved for arbitrary rows. The $f_j$ and $z_t/\sqrt{E(t)}$ have bounded row lengths in this normalization. Their cross entries have mean zero at time $t$, giving \eqref{lastdir:eq:U0} even on changing the heat time by a fixed factor. Lastly differentiate the minimum with the minimizing row held fixed, using the normal equations, and differentiate $[U]_t=0$ including its row change. Integration by parts in both identities gives \eqref{lastdir:eq:env}, by the polarization estimate for $\bB$.
+\end{proof}
+
+Define
+\[
+  L(t)=E(t)^{-1}\int\lambda p_t\,\dd\bB_{z_t},\qquad
+       J(\tau)=\int_\tau^{t_0}L(t)\,\dd t \quad (0<\tau<t_0).
+\]
+Thus $\log(E(t_0)/E(\tau))=2J(\tau)+O(1)$ by \eqref{lastdir:eq:env}. All estimates will be uniform as $\tau\downarrow0$. For $c\ge1$ fixed,
+\begin{align}
+    &|b(t)-b(ct)|\le C\sqrt{E(t)},\nonumber\\
+    & E(t)^{-1}\int\lambda p_{ct}\,\dd\bB_{z_t}
+                            \le C(L(ct)+D(ct)).\label{lastdir:eq:enlarged}
+\end{align}
+For the first bound compare the gradients of the two rows at heat time $ct$ using $[A]_{ct}\ge\gamma I$, \eqref{lastdir:eq:power} and their two energies. The second follows by polarization. We take $t_0$ small enough that all the required estimates apply also at the finitely many enlargements of $t_0$.
+
+\begin{lemma}\label{lastdir:T3}\label{lastdir:le:mixed}
+For each fixed $c\ge1$ and every $\eps>0$,
+\begin{equation}\label{lastdir:eq:mixed}
+      \int_\tau^{t_0}\frac{[|\dd U_t|^2]_{ct}}{E(t)}\,\dd t
+                   \le C_{\eps,c}+\eps J(\tau).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First take $c=1$. Differentiate $M(t)=[|U_t|^2]_t/E(t)$. Before division by $E(t)$, the derivative of the numerator is
+\[
+  2[|\dd U|^2]_t+4\sum_j\int \lambda p_t U_j\,\dd\bB_{f_j,z}
+                    -2[U\cdot A b']_t+O_*(t).
+\]
+In this measure formula we use the precise representatives. Bochner measures do not charge capacity-zero sets, by the local Sobolev bound on the function whose Laplacian defines each positive measure. The polynomial supremum estimate for $V$ applies to contractions also quasi-everywhere, by localization on balls. The absolute value of the measure term divided by $E(t)$ is bounded by
+\[
+            C\sqrt{D(ct)(L(ct)+D(ct))}
+\]
+by \eqref{lastdir:eq:heat}, \eqref{lastdir:eq:power}, \eqref{lastdir:eq:enlarged} and polarization. The row term after division is at most $C\sqrt{D(t)L(t)}+O_*(t)$ by \eqref{lastdir:eq:env}. Both cost at most $C_\eps+\eps J(\tau)$ on integration, by \eqref{lastdir:eq:T2}. For the derivative of $1/E(t)$ the cost is bounded by the integral of $2M(t)L(t)+O_*(t)$, with $M(t)\to0$ by \eqref{lastdir:eq:U0}. Splitting off a fixed interval away from zero proves the same estimate for this term. The integrated derivative of $M$ is bounded. This proves the assertion for $c=1$ with arbitrary small coefficient by starting with smaller coefficients. For general $c$ compare $\dd U_t$ and $\dd U_{ct}$. Their difference is bounded by $C\sqrt{E(t)}T$ by \eqref{lastdir:eq:enlarged}. Use \eqref{lastdir:eq:T2} and change variables, observing $c\tau\ge\tau$.
+\end{proof}
+
+\section{Cancellation in one remaining dimension}\label{lastdir:sec:cancel}\label{lastdir:S4}
+
+Where $A$ is uniformly positive definite let $P$ be the orthogonal projection onto the span of $\dd f$, and $Q=I-P$. In formulas using the cutoff $\chi$ of \eqref{lastdir:eq:bad}, take a second cutoff with positive margin so that all expressions are bounded Sobolev combinations of test gradients there. This is possible by the Gram formula. We have
+\begin{align}
+ F=PV,\quad Y=QV,\qquad
+ |\nabla P|&\le C T,\qquad |h(PD)|\le C T|D|,\nonumber\\
+ |F|&\le C|U|,\qquad |\nabla F|\le C\big(|\dd U|+T|V|\big).
+                                                  \label{lastdir:eq:proj}
+\end{align}
+Indeed $F=\sum_j(A^{-1}U)_j\grad f_j$ and $h(\dd f_j)=-\tr\Hess f_j$. We write $\Div$ for measured divergence, so that
+$\Div F=\tr\nabla F+h(F)$ by the same formula and the product rule.
+
+\begin{lemma}\label{lastdir:T4}\label{lastdir:le:cancel}
+With $p=p_t$,
+\begin{align}
+  &\left|\int\lambda\chi\big(\Hess z(V,\dd p)+|Y|^2 h(\dd p)\big)\,\dm\right|
+       \nonumber\\
+  &\hspace{10mm}\le C\int\lambda
+             \big(T|V|^2+|U|\,|\dd U|\big)|\dd p|\,\dm+O_*(t).
+                                                  \label{lastdir:eq:cancel}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write $H=\Hess z$. By symmetry $|H(F,\cdot)|\le |F|(|\nabla F|+C T|V|)$, since $P\nabla V=\nabla F-(\nabla P)V$. In the term $H(Y,\dd p)$ the normal-normal block is a scalar because $Q$ has rank one. We have
+\[
+ \tr_Q H=-h(V)-\Div F+O(T|V|),\qquad
+       H(Y,P\dd p)=\ip{\nabla_Y F}{\dd p}+O(T|V|^2|\dd p|).
+\]
+Here $\tr H=-h(V)$ by harmonicity. The normal-normal contribution is $(\tr_Q H)Yp$. In it $h(V)Yp$ differs from $|Y|^2 h(\dd p)$ by at most $C T|V|^2|\dd p|$ by \eqref{lastdir:eq:proj} and the rank-one identity.
+
+To control the two remaining terms integrate by parts. With $a=\lambda\chi$,
+\begin{align*}
+ \int a\big(-(\Div F)Yp+\ip{\nabla_Y F}{\dd p}\big)\,\dm
+ &=\int a\big(\ip{\nabla_F Y}{\dd p}-(\Div Y)Fp\big)\,\dm\\
+ &\quad+\int ((Fa)Yp-(Ya)Fp)\,\dm .
+\end{align*}
+The two copies of $\Hess p(F,Y)$ have opposite signs. Moreover $\Div Y=-\Div F$, and $|\nabla_F Y|$ is bounded by $|H(F,\cdot)|+|F||\nabla F|$. This gives \eqref{lastdir:eq:cancel} by \eqref{lastdir:eq:proj} and $|\dd\chi|\le CT$. All product rules used here are valid for bounded Sobolev coefficients by approximation in the scalar Sobolev norm with a uniform bound, using the explicit finite sums for $F,Y$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lastdir:th:main}]
+By integration by parts,
+\[
+        \tfrac12 E'(t)=-\int\lambda\Hess z(V,\dd p)\,\dm+O_*(t).
+\]
+The part with factor $1-\chi$ divided by $E(t)$ is bounded by
+\[
+       C\sqrt{(L(ct)+D(ct))D(ct)}+O_*(t)
+\]
+using Cauchy--Schwarz with \eqref{lastdir:eq:bad}, \eqref{lastdir:eq:heat}, \eqref{lastdir:eq:power} and \eqref{lastdir:eq:enlarged}. This costs $C_\eps+\eps J(\tau)$ in absolute integral. The first term on the right of \eqref{lastdir:eq:cancel} divided by $E(t)$ costs a bounded amount by \eqref{lastdir:eq:T1}. For the other term use \eqref{lastdir:eq:heat} and heat Poincar\'e. Since $[U]_t=0$ we have
+\begin{equation}\label{lastdir:eq:center}
+        [|U|^2]_{ct}\le C t[|\dd U|^2]_{ct}+O_*(t)
+\end{equation}
+for sufficiently large fixed $c$. Indeed subtract the mean at $ct$ and bound that constant by the mean deviation under $p_t\le C p_{ct}$, using $[\mathbf1]_t=1+O_*(t)$. Thus the cost is bounded by \eqref{lastdir:eq:mixed} up to a constant factor.
+
+It remains to replace $\lambda\chi |Y|^2/E(t)$ by one against $h(\dd p)$. We show
+\begin{equation}\label{lastdir:eq:osc}
+    \int_\tau^{t_0}\frac1t
+       \int p_t\left|\lambda\chi\frac{|Y|^2}{E(t)}-1\right|^2\,\dm\,\dd t
+                \le C+C J(\tau).
+\end{equation}
+First replace $\chi|Y|^2$ by $|V|^2$. The centered estimate for $|V|^2$ follows from heat Poincar\'e and
+\[
+     [|\dd |V|^2|^2]_t
+             \le C E(t)^2\big(L(ct)+D(ct)\big),
+\]
+using \eqref{lastdir:eq:power} and \eqref{lastdir:eq:enlarged}. The cutoff error follows by \eqref{lastdir:eq:bad} at an enlarged time, again using \eqref{lastdir:eq:power}. On the good part $|V|^2-|Y|^2=|F|^2\le C|U|^2$. Use \eqref{lastdir:eq:power} on two of the four factors in $|U|^4$, then \eqref{lastdir:eq:center} and \eqref{lastdir:eq:mixed} on the other two. This proves \eqref{lastdir:eq:osc}. By \eqref{lastdir:eq:entropy} and Cauchy--Schwarz the resulting integrated error against $h(\dd p)$ is at most $C\sqrt{1+J(\tau)}$.
+
+Combining these estimates gives for any $\eps>0$
+\[
+ J(\tau)\le\int_\tau^{t_0}\!\!\int h(\dd p_t)\,\dm\,\dd t
+                      +C_\eps+\eps J(\tau)
+            =P_\tau W(x)-P_{t_0}W(x)+C_\eps+\eps J(\tau).
+\]
+The upper bound on $W$ suffices. Thus $J(\tau)$ stays bounded and $\liminf_{t\downarrow0}E(t)>0$. The heat Gram matrix tends to the precise $G(x)$ by Gaussian localization. Its limiting Schur complement relative to $A(x)$ is positive, proving the assertion.
+\end{proof}
+
+\section{Three-dimensional Calabi--Yau limits}\label{lastdir:sec:cy}\label{lastdir:S5}
+
+Use measured Gromov--Hausdorff limits of closed Ricci-flat K\"ahler threefolds carrying parallel complex volume forms of standard norm, with probability measures and compact limit $X$. Suppose the essential dimension is three. We use the limiting scalar contractions of gradients with the K\"ahler and volume forms as in Chapters~\ref{ch:cap} and~\ref{ch:five}. The horizontal plane means the image of the tangent space in the ambient Hermitian three-space almost everywhere. We impose
+\begin{equation}\label{lastdir:eq:omega}
+                     \Omega|_{TX}=0\qquad\m\text{-almost everywhere}.
+\end{equation}
+This says that the horizontal space contains a complex line. The following application also depends on the logarithmic capacity estimate of Chapter~\ref{ch:cap}.
+
+\begin{corollary}\label{lastdir:T5}\label{lastdir:co:rank}
+Under \eqref{lastdir:eq:omega}, countably many local harmonic triples have full gradient rank quasi-everywhere on the set of Euclidean regular points of finite corrected entropy. One can also use the countable collection of positive-time heat gradients with dense times and poles.
+\end{corollary}
+\begin{proof}
+Use the countable harmonic triples of Proposition~\ref{cap:pr:complex}. Each piece in the construction has a fixed triple with real mean Gram normalizations on concentric balls as in Lemma~\ref{cap:le:dec}. For a regular centre in this piece, we verify \eqref{lastdir:eq:normalize}. Take an arbitrary sequence of radii tending to zero, and use the normalized functions in the rescaled length units, centred in value at the base point. Successive normalizing matrices and their inverses have norms bounded by \(\theta^{-\epsilon}\) at fixed ratio \(\theta\), with \(\epsilon=10^{-5}\). For intermediate radii the comparison of the real Gram matrices follows by inclusion and doubling, using the two neighbouring geometric radii. On every fixed larger ball the harmonic gradient estimate and the normalization bounds thus give a gradient bound and growth at most \(C R^{1+\epsilon}\) to radius \(R\ge1\). A limit is an entire harmonic tuple on Euclidean space of subquadratic growth, hence affine. The gradients converge strongly locally \cite{arXiv-1703.04939}, with uniform bounds. The mean normalization forces the limiting Gram matrix to be the identity. This proves \eqref{lastdir:eq:normalize}.
+
+On each such piece the rank is already at least two quasi-everywhere, by the single complex row of Proposition~\ref{cap:pr:complex}. Theorem~\ref{lastdir:th:main} therefore supplies the third direction at points of finite corrected entropy.
+
+Finally any harmonic gradient localized in an interior ball can be treated as a gradient of a scalar in $D(\Delta)$ by multiplication of the scalar by a cutoff. Heat regularization converges in the Laplacian graph norm, hence in the gradient and Hessian norms by Bochner. At positive times finite combinations of the countable heat kernels give the same approximation by the semigroup law and continuity in the pole in $L^2$ at half the time. Norms of differences of gradients then tend to zero in $W^{1,2}$ by the norm derivative estimate. A subsequence gives convergence of these norms quasi-everywhere. This transfers the rank assertion to heat gradients.
+\end{proof}
+
+The corollary concerns the Euclidean regular set. It gives no permission to discard a half-space boundary or a stratum where the corrected entropy diverges.

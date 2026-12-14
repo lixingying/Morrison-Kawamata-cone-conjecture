@@ -1,0 +1,375 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\bc}{\mathrm{BCOV}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\fint}{\mathop{\mkern2mu\textstyle\int\mkern-13mu-\mkern2mu}\limits}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dstar}{\mathrm d^*}
+\newcommand{\ov}{\overline}
+\newcommand{\hess}{\operatorname{Hess}}
+\newcommand{\dc}{\dd^c}
+\newcommand{\ddc}{\dd\dd^c}
+\newcommand{\db}{\bar\partial}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Area}{\operatorname{Area}}
+
+\section{The local hypothesis}\label{kah:S1}
+
+Let \((Z,p)\) be a pointed Gromov--Hausdorff limit of complete Ricci-flat Kähler manifolds of complex dimension \(n\ge2\), with a positive lower bound for the volumes of the unit balls at the base points. Pass to a subsequence to fix a limiting complex structure and Kähler form \(\omega\) on the metric regular set \(\cR\). Put \(N=2n\) and use the limit Riemannian measure. Balls and open sets refer to \(Z\), with the intersection with \(\cR\) understood for differential equations. Write \(\dc=i(\db-\partial)\) and \(\Delta=\mathrm{div}\nabla\). With these choices \(\ddc(|z|^2/4)\) is the standard Kähler form on Euclidean space and \(\Delta(|z|^2/4)=n\).
+
+\begin{theorem}\label{kah:T1}\label{kah:main}
+Suppose that on \(B_\rho(x)\cap\cR\) there is a real one-form \(a\in L^2\) satisfying
+\begin{equation}\label{kah:hyp}
+                              \dd a=\omega
+\end{equation}
+in distributions. Then at all sufficiently small scales \(s>0\) there is a real Lipschitz function \(u_s\) on \(B_{2s}(x)\), smooth on its regular part, with
+\[
+ \ddc u_s=\omega,\qquad
+ \sup_{B_{2s}(x)} |u_s-d(x,\cdot)^2/4|=o(s^2),\qquad
+                         \Lip(u_s)\le C s.
+\]
+On \(B_s(x)\cap\cR\) every distributionally \(\db\)-closed \(L^2\) form \(e\) of type \((0,1)\) given on \(B_{2s}(x)\cap\cR\) admits a solution of
+\[
+             \db f=e,\qquad \|f\|_{L^2(B_s(x))}\le C s\|e\|_{L^2(B_{2s}(x))}.
+\]
+Moreover a neighborhood of \(x\) is a normal complex analytic space with sheaf of functions the continuous functions holomorphic on \(\cR\).
+\end{theorem}
+
+All three assertions apply at each point of \(B_\rho(x)\), possibly with different thresholds for the scale. The estimates do not require a uniform primitive on the approximating manifolds. The direction from the limit to a potential is important here. One may have nonzero Kähler periods on compact curves of the approximating manifolds at arbitrarily small scales.
+
+The local question in \cite[Question~5.1]{arXiv-2610.29891} motivates this argument. We impose Ricci flatness and \eqref{kah:hyp}. These are extra hypotheses. A cone limit itself carries a distinguished potential, and the analytic structure of tangent cones is known by Liu and Székelyhidi \cite{arXiv-1903.04390}. We use their result in the last step. The method of constructing holomorphic functions follows \cite{arXiv-1507.05082,arXiv-1903.04390}. We include details of the passage from the regular set to a neighborhood, because the analytic structure on \(Z\) is part of the conclusion.
+
+\section{One-forms across the singular set}\label{kah:regularity}\label{kah:S2}
+
+We recall the background used below. The regular set is open with smooth convergence in regularity charts by Einstein regularity \cite{And,arXiv-1406.6534}. The space \(Z\) is an \(\mathrm{RCD}(0,N)\) space. We use volume comparison, local scale invariant Sobolev and Poincaré inequalities, the Sobolev-to-Lipschitz property and volume convergence \cite{CC,CC1,RCD}. These statements apply on bounded regions with constants determined by dimension and local noncollapse, and also after rescaling down to smaller balls. In particular the volume of each such ball of radius \(r\le1\) is comparable to \(r^N\). The singular set \(\Sigma=Z\setminus\cR\) has locally finite \(\cH^{N-4}\) measure. On compact subsets its \(\delta\)-neighborhood has volume \(O(\delta^4)\) by \cite[Theorem~1.15 and Remark~1.16]{arXiv-1605.05583}. Thus it has zero Sobolev \(2\)-capacity locally. The scalar Sobolev spaces used here can be computed on the regular set. Indeed first truncate a finite-energy function in value and then use cutoffs of vanishing energy near \(\Sigma\), followed by ordinary approximation on \(\cR\). All local applications can use a smaller ball.
+
+We give an extension argument at the critical codimension four. Use cutoffs on concentric balls of radii \(r,2r\) with
+\[
+               |\dd\chi|\le C/r,\qquad |\Delta\chi|\le C/r^2
+\]
+in the weak sense \cite[Lemma~3.1]{arXiv-1405.2222}. Equivalently one may heat regularize a Lipschitz cutoff between slightly intermediate radii, average over times between \(c r^2\) and \(2c r^2\) and compose with a scalar cutoff. The heat displacement estimate from Laplacian comparison makes the uniform change before composition \(O(\sqrt c)\). The gradient contraction and the heat equation give the displayed bounds. Cover the singular set in a compact region by balls of radius \(\delta\) with doubled balls of bounded overlap. Products of the complementary cutoffs give \(\eta_\delta\) vanishing near this part of \(\Sigma\), equal to one outside the \(3\delta\)-neighborhood, with
+\begin{equation}\label{kah:cutoff}
+   \|\dd\eta_\delta\|_2=O(\delta),\qquad
+   \|\Delta\eta_\delta\|_2=O(1).
+\end{equation}
+The Laplacian product rule handles the overlap terms.
+
+For functions and one-forms we use either the real operator \(D=\dd+\dstar\), or \(D=\sqrt2(\db+\db^*)\) on functions and \((0,1)\)-forms. The adjoint without a weight is the metric adjoint. The Bochner identity on \(\cR\) in these degrees is \(D^*D=\nabla^*\nabla\), by Ricci flatness and the Kähler identities. The symbol bound is \(|[D,\chi]\alpha|\le C|\dd\chi|\,|\alpha|\).
+
+\begin{lemma}\label{kah:T2}\label{kah:domain}
+If \(\alpha,D\alpha\) are locally \(L^2\) up to \(\Sigma\) on an open set, with the equation understood only on the regular set, then \(\alpha\) is locally in the \(W^{1,2}\) closure of sections cut off away from \(\Sigma\). In particular the integrated Bochner identity holds for compactly supported such sections.
+\end{lemma}
+\begin{proof}
+Multiply by a cutoff compactly supported in the open set and extend by zero, denoting the result again by \(\alpha\). Solve
+\[
+          (1+\nabla^*\nabla)w=\alpha+D^*D\alpha
+\]
+in the completion of \(C_c^\infty(\cR)\) for the norm \(\|w\|_2^2+\|\nabla w\|_2^2\) under a square root. The right side is a bounded functional by the integrated Bochner formula on compact tests. Then \(v=\alpha-w\) is in \(L^2\) globally and solves \((1+\nabla^*\nabla)v=0\) on \(\cR\). Elliptic regularity and Kato's inequality give \(\Delta |v|\ge |v|\) there.
+
+This scalar inequality holds against all nonnegative compactly supported Lipschitz tests with bounded Laplacian on \(Z\). Indeed first multiply a test by \(\eta_\delta\). Off \(\Sigma\) local elliptic regularity permits these tests in the distribution inequality by approximation. The term with \(\Delta\eta_\delta\) tends to zero by \eqref{kah:cutoff} and absolute continuity of the integral of \(|v|^2\). The gradient terms tend to zero as well. Now take a nonnegative compactly supported Lipschitz \(\zeta\) and \(\psi=(1-\Delta)^{-1}\zeta\). This is nonnegative, bounded and Lipschitz by its heat integral and gradient contraction, with bounded Laplacian. Both \(\psi\) and its gradient are in \(L^2\). Test with \(\chi_R\psi\) for the ball cutoffs at radii \(R,2R\) and let \(R\to\infty\). The derivative errors vanish by Cauchy--Schwarz. The result is \(\int |v|\zeta\le0\). Thus \(v=0\), proving the assertion.
+\end{proof}
+
+We will use the following consequences, including for rescaled balls in \(Z\).
+\begin{lemma}\label{kah:T3}\label{kah:moser}
+Suppose \(\alpha,D\alpha\in L^2\) on \(B_{2r}(y)\cap\cR\), and
+\[
+                |D\alpha|\le (A/r)|\alpha|+B .
+\]
+Then
+\[
+       \|\alpha\|_{L^\infty(B_r(y))}
+          \le C_A\big(r^{-N/2}\|\alpha\|_{L^2(B_{2r}(y))}+r B\big).
+\]
+For a function \(f\in L^2(B_{2r}(y))\) with \(\db f\) in \(L^2\) and \(\Delta f\) bounded on the regular part, one has
+\[
+ \|f\|_{L^\infty(B_r)}+r\|\dd f\|_{L^\infty(B_r)}
+    \le C\big(r^{-N/2}\|f\|_{L^2(B_{2r})}+r^2\|\Delta f\|_{L^\infty(B_{2r})}\big).
+\]
+The second assertion also holds for a function in \(W^{1,2}\) with bounded Laplacian.
+\end{lemma}
+
+\begin{proof}
+Rescale to \(r=1\). Write \(F=D\alpha\) and use the weak identity
+\(\int\langle\nabla\alpha,\nabla z\rangle=\int\langle F,Dz\rangle\)
+for compactly supported \(W^{1,2}\) tests, by Lemma~\ref{kah:domain}. For \(p\ge2\) take
+\(z=\chi^2 h^{p-2}\alpha\), \(h=(|\alpha|^2+B^2+\lambda^2)^{1/2}\), \(\lambda>0\), initially truncating \(h\) at a large level in the multiplier. The derivative of this multiplier gives a nonnegative term on the left after taking real parts. Since \(|F|\le(A+1)h\), Cauchy's inequality followed by removal of the truncation gives
+\[
+   \int |\dd(\chi h^{p/2})|^2
+        \le C(A+1)^2 p^4 \int (\chi^2+|\dd\chi|^2)h^p .
+\]
+For the truncation one uses \(|\dd h|\le|\nabla\alpha|\) and bounds the right side by the untruncated integral, at each exponent already known to be integrable. The local Sobolev inequality, iteration at exponents \(2(N/(N-2))^j\) on balls decreasing from radius two to one and \(\lambda\downarrow0\) give the first assertion.
+
+For the function use Lemma~\ref{kah:domain} first, then the scalar Caccioppoli inequality on slightly smaller balls, with tests cut off from the singular set by Sobolev approximation. Apply the first assertion to \(\dd f\), whose exterior derivative vanishes and whose codifferential is \(-\Delta f\). Apply it once more to \(f\) using the gradient bound. One may use any fixed finite number of intermediate radii.
+\end{proof}
+
+\section{An approximate potential at a small scale}\label{kah:first}\label{kah:S3}
+
+We give the argument at a fixed center satisfying \eqref{kah:hyp}. It is useful to take primitives modulo gradients. Let \(D_a(r)\) be the \(L^2\) distance on the regular part of \(B_r(x)\) from \(a\) to the closure of gradients of real \(W^{1,2}\) functions. The residual after projection is coclosed, still has derivative \(\omega\) and is smooth in the interior on \(\cR\). We claim
+\begin{equation}\label{kah:prim}
+                              D_a(r)=O(r^{N/2+1}).
+\end{equation}
+Here and in the proof of the next lemma we use the following elementary observation. On a cone with the vertex removed, a bounded closed one-form on the regular part of a vertex ball has a Lipschitz primitive on smaller balls. Indeed write it as \(b_t\,\dd t+\gamma_t\) in polar coordinates. In the link metric \(|\gamma_t|\le C t\). Since \(\partial_t\gamma_t=\dd_Y b_t\), the integral of \(b_t\) from zero to \(t\) gives a primitive, by distributions on the regular link. It extends by the zero-capacity and Sobolev-to-Lipschitz properties. For \(L^2\) approximation of its gradient on smaller balls one can cut the function off near the singular set and the vertex and smooth it on regular charts.
+
+For \(\epsilon>0\) fixed we have, for all sufficiently small \(r\),
+\[
+                 D_a(r/2)\le\epsilon D_a(r)+C_\epsilon r^{N/2+1}.
+\]
+Otherwise take \(r_j\downarrow0\) with \(D_a(r_j)/r_j^{N/2+1}\to\infty\) and \(D_a(r_j/2)>\epsilon D_a(r_j)\). Rescale the balls to unit radius and normalize the residuals to have \(L^2\) norm one. Their derivatives now have uniformly vanishing supremum norm, since the unnormalized derivative is the Kähler form. They are coclosed. Lemmas~\ref{kah:domain} and \ref{kah:moser} give uniform interior \(W^{1,2}\) and supremum bounds. By convergence to a tangent cone \cite{CC,CC1}, smooth regular convergence and volume convergence, the residuals converge after extraction strongly in \(L^2\) on interior balls to a bounded closed one-form on the regular cone. More explicitly the convergence is strong on compact regular subdomains by Rellich's theorem, and the supremum bound makes the remaining mass small on an exhaustion. Approximate the primitive on the cone as above. Transferring the approximating functions in regular charts contradicts the distance lower bound on the half ball. Taking \(\epsilon<2^{-N/2-1}\) and iterating proves \eqref{kah:prim}. This argument is the fixed-center version of the one-form estimate in Chapter~\ref{ch:pri}.
+
+\begin{lemma}\label{kah:T4}\label{kah:init}
+In the metrics rescaled by \(s^{-2}\), with Kähler form also rescaled, one can find on \(B_4(x)\) a uniformly Lipschitz function \(u\) and on the regular part a smooth real one-form \(a_0\), such that
+\[
+ \left\|u-\tfrac14 d(x,\cdot)^2\right\|_\infty+\|a_0\|_\infty=o(1),
+ \qquad \ddc u=\omega-\dd a_0,\qquad
+                \db^*a_0^{0,1}=0 .
+\]
+All distances and forms in this statement use the rescaled metric, and \(s\to0\). The function is smooth on the regular part.
+\end{lemma}
+
+\begin{proof}
+It suffices to work along any sequence tending to a tangent cone. By \eqref{kah:prim} there are coclosed primitives of the rescaled form of bounded \(L^2\) norm on \(B_{10}\). Take \(v=d(x,\cdot)^2/4\) and solve the scalar Dirichlet problem on \(B_8\) with \(\Delta u=n\), \(u-v\in W^{1,2}_0(B_8)\). The Sobolev inequality for functions with zero boundary values is uniform here, using the Poincaré inequality on a larger ball with a definite exterior volume fraction by cone convergence. In particular the variational solution exists.
+
+For details of the approximation, \(\sigma=n-\Delta v\) is a nonnegative measure by Laplacian comparison and its mass on \(B_8\) tends to zero. Indeed test by a radial cutoff equal to one on \(B_8\), supported inside \(B_9\), and use \(|\dd d(x,\cdot)|=1\) almost everywhere and volume convergence to the cone. The weak maximum principle gives \(u\le16\), since \(v-16\) belongs to \(W^{1,2}_0(B_8)\) by truncation. A uniform lower bound follows by the Sobolev inequality and truncation. In fact if \(w=16-u\) and \(A_k=\{w>k\}\), testing by \((w-k)_+\) gives
+\[
+        (h-k)|A_h|^{(N-2)/(2N)}
+                      \le C n |A_k|^{(N+2)/(2N)}\quad(h>k\ge0).
+\]
+Iteration at \(k_j=K(1-2^{-j})\) for fixed large \(K\) bounds \(w\) above. We use only this uniform bound. Testing \(\Delta(u-v)=\sigma\) by the bounded difference yields \(\|\dd(u-v)\|_2^2=o(1)\). One may approximate the test by uniformly bounded compactly supported Sobolev approximants and bound each pairing by its supremum times the mass. Poincaré and Lemma~\ref{kah:moser} yield \(u-v\to0\) uniformly on \(B_7\), with uniformly bounded gradients for \(u\). On compact regular subsets off the vertex the convergence of \(u\) to the cone potential is smooth by the equation.
+
+For a coclosed primitive \(a'\) as above, subtract \(\dc u\) and project off gradients on \(B_5\) to obtain \(a_0\). Before this projection the difference is bounded on \(B_6\) by Lemma~\ref{kah:moser}. Its limit on the regular cone is closed, since \(\ddc v\) there is the Kähler form. In fact \(a'\) has interior \(W^{1,2}\) bounds by Lemma~\ref{kah:domain} and the integrated Bochner formula. The same approximation by gradients on the cone as in \eqref{kah:prim} proves \(\|a_0\|_{L^2(B_5)}\to0\). On the regular set \(a_0\) is coclosed and \(\dd a_0\) is of type \((1,1)\) with zero trace by \(\Delta u=n\). These two scalar equations give \(\db^* a_0^{0,1}=0\), while the type gives \(\db a_0^{0,1}=0\). Now apply Lemma~\ref{kah:moser} to \(a_0^{0,1}\) to finish.
+\end{proof}
+
+\section{Coercivity from an approximate potential}\label{kah:weight}\label{kah:S4}
+
+In the next two sections use the scale of Lemma~\ref{kah:init}. On an open subset \(U\subset B_4\) let \(u\) be real and Lipschitz with bound \(M\), smooth on the regular part. Assume
+\begin{equation}\label{kah:approx}
+        \ddc u=\omega-\dd a,\qquad
+         a\text{ real},\qquad \|a^{0,1}\|_\infty\le\eps .
+\end{equation}
+Take \(r=h-u\) for a constant \(h\) and assume \(r\le4\). All the defining functions used below have their positive superlevel sets relatively compact in the metric domain of definition, away from the outer sphere. More generally it suffices that \(\{r\ge t\}\Subset U\) for each \(t>0\). Write \(U_\delta=\{r>\delta\}\). Take \(b=10^4\). For \(p=b,b+10\) use the weight
+\[
+ \phi_p=-p\log r+\psi,\qquad
+       \|z\|_p^2=\int |z|^2 r^p e^{-\psi}
+\]
+on \(U_\delta\), where \(\psi=0\) unless stated otherwise. We allow a bounded Lipschitz \(\psi\), smooth and plurisubharmonic on the regular part. The subscript denotes a weight, with the exponent in \(L^2\) always two. Denote the weighted adjoint by \(\db_p^*\).
+
+\begin{lemma}\label{kah:T5}\label{kah:coercive}
+For \(0<\delta\le1\) and \(\eps^2/\delta\) sufficiently small, every compactly supported smooth \((0,1)\)-form on \(U_\delta\cap\cR\) satisfies
+\begin{equation}\label{kah:coer}
+ Q_p(\alpha):=\|\db\alpha\|_p^2+\|\db_p^*\alpha\|_p^2
+ \ \ge\ \frac p8\int
+       \left(\frac{|\alpha|^2}{r}
+            +\frac{|\,\partial r\cdot\alpha\,|^2}{r^2}\right) r^p e^{-\psi}.
+\end{equation}
+Here \(\partial r\cdot\alpha=\sum r_j\alpha_{\bar j}\) in a unitary frame. The smallness threshold does not depend on \(\psi\). The estimate also holds for forms with support compact in \(U_\delta\) and in the joint \(L^2\) domain on its regular part.
+\end{lemma}
+\begin{proof}
+In unitary coordinates with \(\omega=i\sum\dd z^j\wedge\dd\bar z^j\) at the point, the weighted Bochner formula is
+\[
+ Q_p(\alpha)=\|\nabla^{0,1}\alpha\|_p^2+
+      \int\sum_{j,k}(\phi_p)_{j\bar k}
+                    \alpha_{\bar j}\ov{\alpha_{\bar k}}\,r^p e^{-\psi}.
+\]
+It follows by expanding the squares and commuting covariant derivatives, with zero Ricci term. See also \cite[Lemma~2.1]{arXiv-2610.29891}. The two terms in the Hessian from \(-p\log r\) are \(p u_{j\bar k}/r\) and \(p r_j r_{\bar k}/r^2\). Since \(\ddc=2i\partial\db\), the metric part of the first term gives \(p|\alpha|^2/(2r)\).
+
+To estimate the error integrate by parts in
+\[
+        \int\sum_{j,k}(\nabla_j a_{\bar k})\alpha_{\bar j}
+                    \ov{\alpha_{\bar k}}\,r^{p-1} e^{-\psi}.
+\]
+The derivative on the first factor of \(\alpha\), together with the derivative of the weight \(r^p e^{-\psi}\), gives the weighted divergence \(-\db_p^*\alpha\). On the conjugated factor it gives the conjugate of an antiholomorphic derivative. The remaining derivative hits \(1/r\). The other term in \(\dd a\) is handled by conjugation. Thus the absolute error in the formula for \(Q_p\) is at most
+\[
+ C_n p\eps \int \frac{|\alpha|}{r}
+    \left(|\db_p^*\alpha|+|\nabla^{0,1}\alpha|
+                      +\frac{|\,\partial r\cdot\alpha\,|}{r}\right)r^p e^{-\psi}.
+\]
+Apply Cauchy's inequality, spending at most \(Q_p/2\), half the antiholomorphic derivative term and half the normal term. The remaining cost is bounded by
+\(C_n p^2\eps^2\delta^{-1}\int|\alpha|^2r^{p-1}e^{-\psi}\).
+Absorption proves \eqref{kah:coer}. For the last assertion use Lemma~\ref{kah:domain} and approximation, since for fixed \(\delta>0\) and fixed \(\psi\) the gradient of the weight exponent is bounded and the weighted and unweighted norms are equivalent.
+\end{proof}
+
+\section{The interior error of a solution by duality}\label{kah:dual}\label{kah:S5}
+
+Let \(e\) be an \(L^2\) form for the weight \(b\) on \(U_\delta\) with \(\db e=0\). Suppose first it is smooth on the regular part. By \eqref{kah:coer}, the functional
+\[
+    (\db_b^*\alpha,\db\alpha)\longmapsto (e,\alpha)_b
+\]
+on the image of compactly supported smooth forms has norm at most \(C\|e\|_b\). Extend it and represent it by \(f,\gamma\) in the corresponding weighted Hilbert spaces of functions and \((0,2)\)-forms. Thus on the regular part
+\begin{equation}\label{kah:weak}
+ e=\db f+\db_b^*\gamma,\qquad
+                 \|f\|_b+\|\gamma\|_b\le C\|e\|_b .
+\end{equation}
+These are distribution identities. With \(\xi=e-\db f\) we have
+\begin{equation}\label{kah:orth}
+                    \db\xi=0,\qquad \db_b^*\xi=0 .
+\end{equation}
+In particular \(f\) is smooth on the regular set by the scalar elliptic equation \(\db_b^*\db f=\db_b^*e\).
+
+One point needs care before using a cutoff which reaches the metric singularities. The distribution identity \eqref{kah:weak} by itself only bounds \(f\) in \(L^2\), with no a priori bound for \(\db f\) up to those singularities. We verify the required interior regularity.
+
+\begin{lemma}\label{kah:T6}\label{kah:scalar}
+If \(f,e\) are locally in \(L^2\) up to \(\Sigma\), \(V\) is smooth on the regular part with locally bounded value and gradient, and
+\[
+                    \db_V^*(\db f-e)=0
+\]
+on the regular part with weight \(\exp(-V)\), then \(f\) belongs to \(W^{1,2}_{\loc}\) across \(\Sigma\), and the weak equation holds for compactly supported \(W^{1,2}\) tests.
+\end{lemma}
+\begin{proof}
+We first record a scalar fact. If \(g\in L^2(Z)\) and \((1-\Delta)g\), initially on compact regular tests, extends to a bounded functional on \(W^{1,2}(Z)\), then \(g\in W^{1,2}(Z)\). Indeed use the Friedrichs solution and subtract. The difference solves the homogeneous equation in the regular part, so the Kato argument with \eqref{kah:cutoff} in Lemma~\ref{kah:domain} kills it.
+
+For the weighted equation one must avoid differentiating the first-order coefficients twice. Put \(w=e^{-V}\) locally. The equation is \(\db^*(w\db f)=\db^*(w e)\). On the regular part it gives
+\[
+                    -\tfrac12\Delta(w f)
+                        =\db^*(w e+f\db w).
+\]
+The right hand side belongs locally to \(W^{-1,2}\). Multiply \(wf\) by a compactly supported Lipschitz cutoff with bounded Laplacian on a somewhat larger ball. The extra term involving the first derivative of \(wf\) is in \(W^{-1,2}\), by writing it in divergence form and using the Laplacian bound. This computation can first be made on the regular set using local elliptic regularity for the cutoff. The scalar fact proves the assertion locally for \(wf\), hence for \(f\). Zero capacity and density extend the weak identity.
+\end{proof}
+
+\begin{lemma}\label{kah:T7}\label{kah:error}
+With \(\delta<1/4\), the solution \eqref{kah:weak} satisfies
+\begin{equation}\label{kah:resid}
+          \int_{U_{3\delta}}|\xi|^2 r^{b+9} e^{-\psi}
+                             \le C_M\delta^6 \|e\|_b^2 .
+\end{equation}
+The same statements hold for \(e\) that is merely distributionally closed on the regular set and in the indicated weighted \(L^2\) space.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{kah:scalar} the equation \(\db_b^*(e-\db f)=0\) can be tested with a squared cutoff times \(f\). Use a cutoff supported where \(r> \delta\), equal to one above \(2\delta\) and with derivative bounded by \(C M/\delta\). The weighted Caccioppoli inequality and \eqref{kah:weak} give
+\[
+       \int_{U_{2\delta}}|\xi|^2 r^b e^{-\psi}
+                         \le C_M\delta^{-2}\|e\|_b^2 .
+\]
+Let \(\chi\) now go from zero to one between \(2\delta\) and \(3\delta\). Apply \eqref{kah:coer} with the \emph{second} exponent \(p=b+10\) to \(\chi\xi\). This is permitted by \eqref{kah:orth} and the joint domain assertion in Lemma~\ref{kah:coercive}. Off the derivative of \(\chi\) the only error on the left of \eqref{kah:coer} is the change in adjoint,
+\[
+                      \db_{b+10}^*\xi=-10\,\partial r\cdot\xi/r .
+\]
+After squaring with a factor two, this term is absorbed since \(200<(b+10)/8\). The cutoff terms are at most
+\[
+ C_M \delta^{-2}(3\delta)^{10}
+      \int_{U_{2\delta}}|\xi|^2 r^b e^{-\psi}
+                            \le C_M'\delta^6 \|e\|_b^2 .
+\]
+This gives \eqref{kah:resid}. The proof with only \(L^2\) data works directly in distributions. The residual is smooth on the regular part by the two first-order equations.
+\end{proof}
+
+\section{Iteration and the weighted estimate}\label{kah:S6}
+
+Take \(\psi=0\) and \(e=a^{0,1}\) in \eqref{kah:approx}, so \(\db e=0\). We include the hypothesis
+\begin{equation}\label{kah:induct}
+                              |\db^* e|\le\eps .
+\end{equation}
+It holds initially with zero. We start with \(h=2\), the data of Lemma~\ref{kah:init} and \(M\) larger by two than the initial Lipschitz bound. Put
+\[
+          \delta=\eps,\qquad \tau=\frac1{20(b+N+20)},\qquad
+                        l=\eps^\tau .
+\]
+We always take the initial \(\eps>0\) sufficiently small. At later steps the domain is a preceding sublevel and contains a metric collar of each new positive superlevel set as specified below.
+
+In \(\{r>l\}\) one has
+\begin{equation}\label{kah:sup}
+     \|\xi\|_\infty+\|\db^*\xi\|_\infty\le\eps^2,\qquad
+           \|f\|_\infty+\|\dd f\|_\infty\le C_M\eps^{2/3}.
+\end{equation}
+Indeed \(\|e\|_b\le C\eps\). On balls of radii comparable to \(l\), small enough depending on \(M\) and contained in \(\{r>l/2\}\), the ordinary \(L^2\) norm of \(\xi\) is at most \(C_M\eps^4 l^{-(b+9)/2}\) by Lemma~\ref{kah:error}. Also \(|\db^*\xi|\le C_M|\xi|/l\) by \eqref{kah:orth}. Lemma~\ref{kah:moser} gives a supremum bound \(C_M\eps^4 l^{-(b+9+N)/2}\) on \(\{r>3l/4\}\). This proves the first assertion with room to spare. For \(f\), its \(L^2\) norm on such balls is bounded by \(C_M\eps l^{-b/2}\). We have \(\Delta f=-2\db^*(e-\xi)\). The bound \eqref{kah:induct}, preserved by the first assertion of \eqref{kah:sup}, gives a bound \(4\eps\) on the Laplacian on \(\{r>3l/4\}\). Thus the function estimate at radius comparable to \(l\) is bounded by \(C_M(\eps l^{-(b+N)/2-1}+l\eps)\), proving \eqref{kah:sup} under \eqref{kah:induct}.
+
+On the smaller domain define
+\[
+  a'=a-\dd\Re f-\dc\Im f,\quad u'=u+\Im f,\quad
+                  h'=h-4l,\quad \eps'=\eps^2 .
+\]
+Since \((\dd\Re f+\dc\Im f)^{0,1}=\db f\), we have \((a')^{0,1}=\xi\) and \(\ddc u'=\omega-\dd a'\). The assumptions are preserved. The new domain may be taken to be \(\{r>2l\}\), with \(r'=h'-u'\le r-3l\). In particular the next positive superlevels are relatively compact inside it. To make explicit the Lipschitz control in this construction, keep the functions defined on \(B_4\) by extending the \emph{increments} in \(u\) only. Multiply \(\Im f\) by a scalar cutoff of \(r/l\) equal to zero up to \(5/4\) and one from \(2\) onwards, and extend by zero. The added function has norm and Lipschitz constant at most \(C_M\eps^{2/3}/l\) by \eqref{kah:sup} and the Sobolev-to-Lipschitz property. Its smooth equation is used only on \(\{r>2l\}\). These global Lipschitz representatives on the ball ensure that the balls used for \eqref{kah:sup} stay in the preceding domains. Equivalently one can do all the extensions on a slightly larger initial ball, with the increments supported in \(B_3\) since \(u\) stays uniformly close to \(d(x,\cdot)^2/4\) and \(h\le2\).
+
+Both the loss in \(h\) and the sum of the Lipschitz costs tend to zero with the initial \(\eps\), by \(\eps_{j+1}=\eps_j^2\). Thus \(M\) suffices throughout, and all the domains contain \(B_2(x)\). There the functions converge uniformly to a Lipschitz function \(\hat u\) with \(\ddc\hat u=\omega\) on the regular set in distributions, since the \(a_j\) tend uniformly to zero. Tracing this equation gives smoothness on \(\cR\) by elliptic regularity. The initial \(\eps\) tends to zero as the scale decreases. Scaling back proves the first assertion of Theorem~\ref{kah:main}.
+
+\begin{proposition}\label{kah:T8}\label{kah:solve}
+In the unit scale above use this exact potential on \(B_2(x)\) and set \(r=1/2-\hat u\). On \(V=\{r>0\}\) let \(\psi\) be bounded Lipschitz and plurisubharmonic and smooth on the regular set. For every closed \((0,1)\)-form \(e\) in \(L^2(V\cap\cR,r^b e^{-\psi})\), where closed means \(\db e=0\), one has a solution of \(\db f=e\) with
+\begin{equation}\label{kah:solvest}
+         \int_V |f|^2 r^b e^{-\psi}
+                   \le C\int_V |e|^2 r^b e^{-\psi}.
+\end{equation}
+The constant is independent of \(\psi\).
+\end{proposition}
+\begin{proof}
+Apply \eqref{kah:weak} and Lemma~\ref{kah:error} with the exact potential on \(V_\delta\) for \(\delta\downarrow0\). Extend \(f_\delta\) by zero as an \(L^2\) function to \(V\) and take a weak limit in the weighted space. On every compact regular subdomain the residual tends to zero by \eqref{kah:resid}. This proves the assertion. For \(\psi=0\) the weight is bounded above and is uniformly positive on \(B_1\), proving the second assertion of Theorem~\ref{kah:main}.
+\end{proof}
+
+\section{Holomorphic functions on the limit}\label{kah:functions}\label{kah:S7}
+
+Here we prove the analytic assertion of Theorem~\ref{kah:main}. Take as \(\cO\) the sheaf in that assertion. Every holomorphic function on the regular set which is locally \(L^2\) up to \(\Sigma\) has a unique locally Lipschitz extension. Indeed use Lemma~\ref{kah:domain} for functions with \(\db f=0\) and Lemma~\ref{kah:moser}. We frequently use the same argument on varying balls. Also the regular part of a connected open set is connected. Otherwise the bounded indicator of a component would have zero weak differential on the open set by zero capacity, hence would be constant by local Poincaré.
+
+\begin{lemma}\label{kah:T9}\label{kah:coordinates}
+At any \(y\in B_\rho(x)\) there are arbitrarily small radii \(a>0\) and \(n\) functions in \(\cO(B_a(y))\) forming a map \(F\) with \(F(y)=0\), \(\inf_{\partial B_{a/2}(y)}|F|>0\). These may be chosen to have full complex differential rank on a dense open subset of the regular part.
+\end{lemma}
+\begin{proof}
+Rescale a sequence to a tangent cone at \(y\). By \cite[Theorem~1 and the construction in \S2]{arXiv-1903.04390} there are finitely many continuous functions holomorphic on the regular cone which embed the cone in affine space and separate the vertex from its sphere of radius \(1/2\). They give full rank at some regular point in the unit ball. Subtract their values at the vertex and project generically to \(\C^n\), retaining separation from that sphere and full rank at the chosen point. Indeed the functions are Lipschitz on compact sets as above, and the sphere has zero \(\cH^{2n}\) measure by the cone volume formula. The set of linear maps vanishing on any one nonzero vector has real codimension \(2n\). Over patches where one coordinate is bounded away from zero one can solve for one column of the matrix by a Lipschitz formula, giving measure zero for the union of these bad sets.
+
+On the rescaled balls in \(Z\) we can approximate these cone functions by elements of \(\cO(B_1)\). To see this, cut off each function near the cone singular set and vertex with vanishing \(W^{1,2}\) cost on a slightly larger ball containing \(\ov B_2\), with an outer cutoff beyond \(B_2\). Approximate the cutoffs smoothly on the regular set. Transfer back by regular convergence and extend by zero. By choosing the cutoffs progressively along a subsequence, the resulting functions converge in \(L^2\) on the balls, with \(\db\) tending to zero there in \(L^2\). Correct on \(B_1\) by the second assertion already proved. The corrected functions converge uniformly on compact subballs by Lemma~\ref{kah:moser}, volume convergence and full support. They converge smoothly on compact regular subsets by elliptic regularity. Subtracting their values at \(y\) proves the separation property. The differential rank assertion follows by the identity theorem and connectedness of the regular part of the ball.
+\end{proof}
+
+\begin{lemma}\label{kah:T10}\label{kah:separate}
+The holomorphic functions on \(V\) in Proposition~\ref{kah:solve} separate points.
+\end{lemma}
+\begin{proof}
+For distinct \(y_1,y_2\in V\) use Lemma~\ref{kah:coordinates} at each in disjoint relatively compact balls in \(V\). In the respective half balls let \(g_i=|F_i|^2\), where the boundary values are bounded below by \(4c_i>0\). Let \(\chi_i\) be one up to \(c_i\) and zero from \(2c_i\) onwards, smooth with values in \([0,1]\). Use the functions
+\[
+      \psi_\delta=A\hat u
+             + n\sum_{i=1}^2\chi_i(g_i)\log(g_i+\delta),
+                     \qquad 0<\delta<1 ,
+\]
+extending the cutoff terms by zero. They are bounded Lipschitz for fixed \(\delta\) and smooth on the regular set. They are plurisubharmonic there with \(A\) independent of \(\delta\). Indeed the logarithm without cutoff is plurisubharmonic, and all complex Hessian errors in the transition regions are uniformly bounded in metric norm since \(F_i\) are Lipschitz and holomorphic. Apply Proposition~\ref{kah:solve} to \(e=\db\chi_1(g_1)\). Its right hand side in \eqref{kah:solvest} stays bounded. By weak compactness, first for each fixed larger value of \(\delta\) and then by monotone convergence, we obtain a solution \(f\) integrable in squared norm against the limiting weight. Near both points it is holomorphic on the regular part and extends continuously as above. It must vanish at both, since \(g_i\le C d(y_i,\cdot)^2\) and \(d(y_i,\cdot)^{-2n}\) is not locally integrable by volume comparison. Now \(\chi_1(g_1)-f\) separates the points.
+\end{proof}
+
+\section{A finite local projection}\label{kah:normal}\label{kah:S8}
+
+We detail the passage to an analytic space so that no compactness or projectivity of \(Z\) is required. Around a point \(y\) of \(V\) take the map of Lemma~\ref{kah:coordinates} with its ball contained in \(V\). Take a small Euclidean ball \(B\) about zero disjoint from the image of the half-ball boundary. The component \(U\) containing \(y\) of the preimage of \(B\) in the half ball is open, by local path connectedness. Then \(F:U\to B\) is proper, since the component is relatively closed in the preimage and the half-ball closure is compact. Its differential has full rank on a dense part of \(U\cap\cR\).
+
+Put \(E=F(U\cap\Sigma)\). This is relatively closed and locally of finite \(\cH^{2n-4}\) measure, by properness and local Lipschitz bounds. Over \(B\setminus E\) the map is a proper holomorphic map of manifolds, with finite fibres. Indeed a positive-dimensional compact analytic fibre there would have a positive-dimensional compact irreducible component, on which the functions of Lemma~\ref{kah:separate} would be constant. Its image is the whole connected complement of \(E\) by the proper mapping theorem and full rank. Denote the generic degree by \(d>0\).
+
+For \(g\in\cO(U)\) let \(P_g(z,T)\) be the monic degree \(d\) polynomial with roots \(g\) on a general fibre over \(z\). Its coefficients are holomorphic over \(B\setminus E\), first off the branch locus by symmetric functions and then across it by local boundedness. They extend holomorphically over \(B\), again by local boundedness and the size of \(E\). For the latter extension one can use cutoffs of arbitrarily small \(W^{1,1}\) cost and the distributional Cauchy--Riemann equations. The identity \(P_g(F,g)=0\) holds throughout \(U\) by density. In fact the preimage of the generic unbranched set is dense, by full rank on a dense open part. Any finite list of points of a fibre can be separated simultaneously by one \(g\), using a generic linear combination in Lemma~\ref{kah:separate}. This proves that all fibres have at most \(d\) points.
+
+Now choose \(g\) separating the points of one unbranched degree \(d\) fibre outside \(E\). The map \((F,g)\) has image precisely the reduced analytic hypersurface
+\[
+                         H=\{P_g(z,T)=0\}\subset B\times\C.
+\]
+Indeed the discriminant is nonzero generically, all roots at any point are limits of generic roots, and the map is proper. The hypersurface is irreducible by connectedness of \(U\cap\cR\) and the identity theorem applied to the preimages of its irreducible components. It is enough here to work over a smaller ball with finitely many components, or to note that the locally finite components have full-dimensional image under the finite projection and each consumes at least one sheet.
+
+Let \(\widetilde H\to H\) be the normalization. On the open subset over the complement of the discriminant and \(E\), the map from \(U\) lifts biholomorphically. It extends to a continuous map \(U\to\widetilde H\) holomorphic on the regular set. For precision, the finite normal space over a sufficiently small base neighborhood can be realized in its product with a finite-dimensional complex space using local generators of the finite analytic algebra. Over the complement of the discriminant the roots give local holomorphic graphs, so the lift there is defined even over \(E\) by the normalization isomorphism. The coordinate functions of the lift are locally bounded by finiteness, and extend first on \(U\cap\cR\) across the pullback of the discriminant by the Riemann extension theorem, then continuously across \(\Sigma\) by Lemmas~\ref{kah:domain} and \ref{kah:moser}. The equations and the patching identities hold by continuity. This construction uses the standard finite normalization theorem \cite{GR}.
+
+The lift is onto by properness and density. Every function in \(\cO(U)\) descends to a holomorphic function on \(\widetilde H\). In fact over the complement of the discriminant its values on the separate sheets are holomorphic even across \(E\). To see this on a small ball with distinct roots, use the inverse branches off \(E\), local boundedness by properness and the same removability argument on that ball. Normality then extends across the discriminant, again by local boundedness. By continuity the descended function pulls back to the original one. This gives injectivity of the lift by Lemma~\ref{kah:separate}. A proper continuous bijection here is a homeomorphism. The same local argument with bounded functions on smaller neighborhoods identifies the sheaves, since the lift is now a homeomorphism. Conversely, pullbacks of holomorphic functions are continuous and holomorphic on the regular part by construction. This proves the remaining assertion of Theorem~\ref{kah:main}.
+
+\section{A sufficient condition on approximating balls}\label{kah:S9}
+
+Here is a way that the hypothesis may arise without exactness on a single approximant. On a smooth ball define
+\[
+   \mathcal E(\alpha;B)=
+       \inf_{\theta}\|\alpha-\dd\theta\|_{L^2(B)}
+\]
+over smooth one-forms defined on a neighborhood of the closed ball. The norm is taken in the given metric.
+\begin{corollary}\label{kah:T11}\label{kah:suff}
+Let \(x_i\to x\) on a sequence giving the limit above. If
+\[
+                   \liminf_i \mathcal E(\omega_i;B_R(x_i))=0
+\]
+for some fixed \(R>0\), Theorem~\ref{kah:main} applies near \(x\).
+\end{corollary}
+\begin{proof}
+Use a subsequence and choose \(\theta_i\) with \(\dd\theta_i-\omega_i\to0\) in \(L^2\) there. The interior estimate of Theorem~\ref{pri:T1} gives one-forms with the same exterior derivative on a fixed smaller ball and uniformly bounded \(L^2\) norms, since the derivatives have bounded norms. A weak limit on a regular exhaustion of this smaller ball is an \(L^2\) primitive of \(\omega\).
+\end{proof}
+
+In particular exactness on a common radius suffices. The corollary can also be used on rescaled balls with the norms and Kähler forms in the rescaled metrics. If the distance in the original metric on \(B_{R s_i}(x_i)\) is \(o(s_i^n)\), the distance in the rescaled metric at scale \(s_i\) goes to zero.

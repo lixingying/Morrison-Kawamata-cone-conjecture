@@ -1,0 +1,121 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\dvol}{\dd\mathrm{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\MF}{\mathcal M}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ph}{\Phi}
+\newcommand{\gi}{\gamma_i}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\oscB}{\operatorname{osc}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\volm}{\mathrm{vol}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\scal}[2]{(#1)^{-1}#2}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\dnu}{\dd\nu}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dm}{\dd\mathfrak m}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Test}{\mathrm{Test}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\grad}{\nabla}
+\newcommand{\Lipb}{\mathrm{Lip}}
+\newcommand{\oscmean}{\operatorname{osc}_2}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ent}{\mathcal N}
+\newcommand{\mm}{\mathcal W}
+\newcommand{\GI}{\mathcal I}
+\newcommand{\LipX}{\mathrm{Lip}(X)}
+\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
+\newcommand{\muo}{\mu}
+
+\section{The restriction to one ball}
+Let $M$ be a closed connected $n$-dimensional Riemannian manifold of nonnegative Ricci curvature, $p\in M$, $0<R\le\diam M$, and $V_x(t)=\vol B_t(x)$.
+We localize Theorems~\ref{lengths:th:main} and~\ref{lengths:th:seq}. The comparison between two sets needed here already holds in \(B_R(p)\) by Proposition~\ref{lengths:pr:flow}.
+
+\begin{theorem}\label{localvol:T3}\label{localvol:th:lengths}
+There are
+\[
+                   R=l_1\ge\cdots\ge l_n>0
+\]
+with product comparable to $V_p(R)$ up to dimensional constants, such that, for any $0<\epsilon<1$, outside a subset of $B_R(p)$ of volume at most $\epsilon V_p(R)$ one has
+\[
+                V_x(t)\asymp_{n,\epsilon}
+                       \prod_{j=1}^n\min(t,l_j)
+                           \qquad (0<t\le R).
+\]
+The list is independent of $\epsilon$. In a sequence of pointed manifolds in the $R$ units, with a limit of essential dimension $d<n$, the list can be used with
+\[
+              l_d\asymp R,\qquad l_{d+1}/R\longrightarrow0 ,
+\]
+where the lower comparison constant here may depend on the convergent sequence.
+\end{theorem}
+\begin{proof}
+We indicate precisely the change of starting ball in Proposition~\ref{lengths:T10}. Use $R=1$. Start with any sequence of sets of fixed positive fraction in $B_1(p)$ and a pointed limit normalized with the measures $\mu$. In that proposition take as first step the unit-ball step with $k$ the essential dimension of the pointed limit. It yields a smaller Euclidean-scale ball retaining a fixed positive fraction of the sets, with the $k$-power volume estimates up to scale one. To see the initial positive fraction, pass to the weak limit of the restricted measures, dominated by the limit measure and with fixed positive mass. The unit sphere is null by volume comparison. Take an interior density point of the restricted measures of positive density with Euclidean tangent and positive finite rectifiable density. The diagonal choice of slowly shrinking balls in Lemma~\ref{lengths:T6} therefore applies. The subsequent steps are all local, with the unit-ball version at each step. Concretely a Euclidean limit of dimension less than $n$ gives a next scale with a compact nontrivial factor and the preceding power law down to that scale, by Lemmas~\ref{lengths:T8}--\ref{lengths:T9}. Pick a ball there with a retained positive fraction. This increases the dimension. At dimension $n$ the absolute comparison at small radii follows by volume convergence and Bishop comparison. The resulting product comparisons hold for $t\le1$ at some centers of the original sets. The initial block has size $k$ and is followed, if $k<n$, by a scale tending to zero.
+
+This proves the individual comparison for all but any fixed fraction with uniform constants, by contradiction as in Section~\ref{lengths:S5}. To make the list common use the functions
+\[
+            A_j(x)=\sup_{0<t\le 1} V_x(t)/t^j
+                \qquad (0\le j\le n)
+\]
+and their medians on the ball. Proposition~\ref{lengths:pr:flow} bounds each function above and below by fixed multiples of its median outside an arbitrarily small fraction, by comparing each tail with the opposite half. For the product function the corresponding suprema are exactly $\prod_{a>j}l_a$, and the product function is the minimum of these numbers times $t^j$ over $j$. Choose one individual list from a point satisfying the simultaneous median and individual comparisons with fixed dimensional errors. Its tail products compare to the medians. This proves the asserted common comparison and the product bound, using doubling at scale one. The initial block claim follows by rerunning the sequential selection inside the sets where the common comparisons hold with fixed constants. The two lists there are comparable entrywise by the suprema and successive division.
+\end{proof}
+
+\section{Application to the vertical space}\label{localvol:S3}
+We use the notation of Chapter~\ref{ch:nil}. Suppose closed Ricci-flat $n$-manifolds have an arbitrary pointed measured limit with unit ball normalizations, of essential dimension $d<n$. On a bounded open region take limit frames with the assumptions of Section~\ref{nil:S1} locally, in particular bounded norms and divergences, locally bounded derivative energies, and $d$ lifted gradients spanning the horizontal space on the relevant determinant pieces. In the vertical space $V$ let
+\[
+                  [v,w]=\nabla^{E}_v w-\nabla^{E}_w v
+\]
+be the limit bracket of Chapter~\ref{ch:nil}.
+\begin{corollary}\label{localvol:T4}\label{localvol:co:bracket}
+At almost every point of the frame pieces this bracket has a nonzero central vector. In vertical dimension three its image has dimension at most one and is central.
+\end{corollary}
+\begin{proof}
+Work on an interior ball, with measure normalized by the mass of a fixed larger ball. If necessary reduce the radius so it is less than the diameters. Take $b_i=l_{n,i}$ from Theorem~\ref{localvol:th:lengths} on the larger ball, so $b_i\to0$. At this scale the point selection of Lemma~\ref{nil:T2} applies with the local sets of the theorem. Indeed for each exceptional fraction $1/j$ pass to the weak limit of the measures restricted to the corresponding good sets. The densities of these limits are between zero and one relative to the normalized measure, with integral at least $1-1/j$ on the ball. Hence at almost every point one of them has positive Lebesgue value. For this fixed $j$ use the point selection by the maximal inequality for the frame errors and $b_i^2$ times the squared derivative norms. In the selected units the limit is a Euclidean translation quotient by the frame criterion of Proposition~\ref{sheet:T3}. Its unit-normalized ball volumes are bounded below by $c_j r^n$ and above by $C_j r^n$ for $0<r\le1$, and above by $C_j r^{n-1}$ for all $r\ge1$. For each fixed $r$ the required comparison is within the original ball scale for large $i$. The translation subgroup has zero vector part and a nonzero lattice in the vertical space.
+
+By Proposition~\ref{nil:T4} every vertical bracket operator kills this lattice. To clarify locality of that proposition, cut off the tuples on a wider ball and test against functions supported on the inner one. The cyclic estimates use Gaussian bounds and doubling with the ball normalization. Terms crossing the gap between the two balls have the Gaussian tail at scale $b_i$, including the time-integrated bounds after the endpoint integration by parts. The determinant localizations are unchanged. Countably many balls and thresholds suffice. In rank three write $[v,w]=A(v\times w)$ for a local orientation. The vertical trace condition gives $A=A^*$, and the cross products with a central vector span its perpendicular plane. Thus $A$ kills that plane and its image is central.
+\end{proof}

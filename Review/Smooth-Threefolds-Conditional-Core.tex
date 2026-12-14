@@ -3,7 +3,7 @@
 \usepackage{lmodern,mathtools,amssymb,amsthm}
 \usepackage[scale=.98]{sourcesans}
 \usepackage{microtype}
-\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=16pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
 \usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
 \definecolor{ink}{HTML}{163049}
 \definecolor{sea}{HTML}{11676D}
@@ -71,7 +71,7 @@
 \notetitle{CONDITIONAL ARGUMENT}{The smooth threefold case\\of the cone conjecture}{A reduction to three geometric assertions}
 
 \noindent
-We isolate the part of the proposed proof that turns estimates on divisor classes into a rational polyhedral fundamental domain. The main step is a contradiction on a single projective line. An integral linear functional travels to the two ends of a long interval. Translating the two endpoints to a compact set produces a group fixing a rational supporting hyperplane. A strict estimate on the intersection cubic forces this hyperplane to meet the cone in just one ray.
+We reduce a bound on divisor degrees to a local estimate on prime divisors and an integral functional. The decisive move is along a line in the dual cone. On a certain compact set, moving in one extra dual direction would increase a ratio past its maximum. This avoids both the strict bound on the intersection cubic and the counting of curves along a sequence of flops.
 
 \smallskip\noindent
 \textbf{Status.} This note proves the implication below. It treats \inp{A}, \inp{B} and \inp{C} as hypotheses. Section~\ref{sec:checks} identifies exactly where the longer research draft attempts to prove them. No smoothing or reduction for singular pairs enters this implication.
@@ -101,15 +101,14 @@ Write $|E|_P^2=G_P(E,E)$ and use a star for the dual norm when $G_P>0$. Wall val
 \paragraph{\inp{A}\quad Effectivity.}
 Every element of $\D$ belongs to $\Eff(X)$.
 
-\paragraph{\inp{B}\quad Intersection estimates.}
-There are $K\ge1$ and $0\le a<1$ such that on every ample chamber at $P\in\Hi$,
-\begin{align}
-  |E|_P&\le K y_P(E)\quad\text{for each prime divisor }E, \label{outer}\\
-  |w^3|&\le2a\quad\text{if }y_P(w)=0,\quad |w|_P=1 .\label{strict}
-\end{align}
+\paragraph{\inp{B}\quad A prime divisor estimate.}
+There is $K\ge1$ such that at each ample $P\in\Hi$ on every marked model,
+\begin{equation}\label{outer}
+       |E|_P\le K y_P(E)\qquad\text{for every prime divisor }E .
+\end{equation}
 
 \paragraph{\inp{C}\quad An integral functional.}
-There is a locally constant map $\alpha:\Hi\to\Lambda^\vee\setminus\{0\}$. On the ample points of $\Hi$ its value $\tau(P)=\alpha(P)(P)$ satisfies $0<\tau(P)\le H$ for a constant $H$. For each $B>B_0$ and $\eta>0$ there is a number $T(B,\eta)$ such that every ample $P$ with
+There is a locally constant map $\alpha:\Hi\to\Lambda^\vee\setminus\{0\}$. On the ample points of $\Hi$ its value $\tau(P)=\alpha(P)(P)$ satisfies $\tau(P)>0$. For each $B>B_0$ and $\eta>0$ there is a number $T(B,\eta)$ such that every ample $P$ with
 \[
                  b(P)\ge B,\qquad \tau(P)\ge\eta
 \]
@@ -192,146 +191,139 @@ The conditions on $\tau$ in \inp{C} extend to all of $\Hi$. For the sign, a nonz
 \end{equation}
 for a compact subset of $\M$ by Proposition~\ref{pr:compact}.
 
-\section{Two different rates on a line}\label{sec:rates}
+As $b$ is continuous and invariant, this implies $\tau(P)\to0$ when $b(P)\to\infty$.
 
-By Lemma~\ref{le:envelope} and continuity, \eqref{outer} and \eqref{strict} extend to every incident chamber at a point of $\Hi$. Inequality \eqref{outer} holds on $C$ by the triangle inequality and closure.
+\section{A neighborhood from the prime estimate}\label{sec:ball}
 
-Consider a projective line oriented in either direction and normalized to $u(v)=1$. Use arclength $t$ for $G$. A prime denotes $\diff/\diff t$. Then
-\[
-    v^2v'=0,\qquad v(v')^2=-1,\qquad
-    v''=2v+\tfrac12 l v',\qquad l=(v')^3,\quad |l|\le 2a .
-\]
-The third identity follows by differentiating the first two, since $v''$ is in the span of $v,v'$. These equations hold on each chamber interval. The position and velocity match continuously at the finitely many crossings on a compact arc. On a face one can use either incident cubic restricted to the line. For $E\in C\setminus0$,
-\begin{equation}\label{height}
-       |(\log y_v(E))'|
-       =2|G_v(v',E)|/y_v(E)\le2K.
-\end{equation}
-The same integrated bound holds for $\log b$.
+Here we need only \inp{B}. By continuity, the triangle inequality and closure, \eqref{outer} holds on $C$ at every point of $\Hi$.
 
-\paragraph{A ball and a dual estimate.}
-Increase the lower threshold to $B_1>B_0$. There is a uniform $\epsilon>0$ such that at $b(P)\ge B_1$,
+\begin{lemma}\label{le:short}
+There are $\epsilon>0$ and $B_1>B_0$ such that whenever $b(P)>B_1$,
 \begin{equation}\label{ball}
- y_P(w)=0,\quad |w|_P<\epsilon
- \quad\Longrightarrow\quad P+w\text{ lies on a ray of }\Hi
- \text{ connected to }P\text{ there}.
+   |E|_P<\epsilon\quad\Longrightarrow\quad
+   P+E\in\U,\quad \frac{P+E}{u(P+E)}
+       \text{ is in the component of $P$ in }\Hi .
 \end{equation}
-Indeed start the normalized line at $P$ in any unit tangent direction $w_0$. For a short uniform time $s>0$, \eqref{height} keeps $b>B_0$ with a fixed margin. The bounded coefficients of the equation for $v$ keep $v,v'$ bounded in the initial basis. They have limits at any finite endpoint. The volume remains one and the wall observation prevents an exit from $\M$. Positive definiteness then continues the parametrization. In that basis $v(t)=(1+O(t^2),t+O(t^2))$, uniformly for $0\le t\le s$. This proves \eqref{ball}. By local constancy the functional there is $\alpha(P)$. Applying positivity to both signs of $w$ gives
-\begin{equation}\label{dual}
-        |\alpha(P)|_P^*\le (1+\epsilon^{-1})\,\tau(P).
-\end{equation}
-More generally \eqref{dual} holds with any functional nonnegative on $C$ in place of $\alpha(P)$.
-
-\paragraph{Expansion along the line.}
-Write the ends of the chord in the projective interior of $C$ as $[D]$ forward and $[A]$ backward, normalized by $D+A=v(0)$. Write
-\[
-   v(t)=p(t)D+q(t)A,\qquad R=p'/p,\qquad S=-q'/q.
-\]
-Here $p(0)=q(0)=1$. As $p/q$ increases and $y_v(v')=0$, both $R,S$ are positive. Direct substitution gives
-\begin{align}
- y_v(D)&=\frac{S}{(R+S)p},&
- y_v(A)&=\frac{R}{(R+S)q},\label{ends}\\
- R'&=2+lR/2-R^2,& S'&=-2+lS/2+S^2.\label{ric}
-\end{align}
-In the chart $y_v=1$ the ends are $v+v'/S$ and $v-v'/R$. Thus $R,S$ are bounded above on $b\ge B_1$ by \eqref{ball}. Choose $c>1$ with $2-ac-c^2>0$, possible precisely because $a<1$. While $R\le c$, its derivative is bounded below by this positive constant. Reading the equation for $S$ backwards gives the same assertion. For a uniform $t_0$ this proves on any forward arc in $b\ge B_1$
-\begin{equation}\label{rates}
-        p(t)\ge e^{c(t-t_0)},\qquad q(t)\le e^{-c(t-t_0)} .
-\end{equation}
-
-\paragraph{Transverse directions.}
-Let $L=\operatorname{span}(D,A)$, and let $h_t$ be the quotient norm on $V/L$ induced by $G_v$. Then
-\begin{equation}\label{transverse}
-       e^{-at}h_0\le h_t\le e^{at}h_0 .
-\end{equation}
-Indeed the orthogonal representative $Z(t)$ of a fixed coset has derivative in $L$ and is tangent to $\M$. Thus $(|Z|_v^2)'=-v'Z^2$. For orthonormal tangent vectors $x,y$ one has $|xy^2|\le2a$, by adding the two cubics of $(x\pm\sqrt3 y)/2$ and using \eqref{strict} on these and $x$. The sum is $(x^3+9xy^2)/4$. Integration gives \eqref{transverse}. The same bounds hold on the dual of the quotient, the subspace of covectors vanishing on $L$ with the restricted dual norm.
-
-\begin{lemma}\label{le:strict}
-At points $P_i$ with $b(P_i)\to\infty$, use orthonormal coordinates for $G_{P_i}$ taking $P_i$ to $e=(1,0,\ldots,0)$. Every Hausdorff limit of the sections $\mathcal B_i=C\cap\{y_{P_i}=1\}$ in those coordinates is strictly convex. In particular the largest diameter of a proper exposed face of the section tends to zero.
+All intersection cubics incident at $P$ have bounded trilinear norm for $G_P$.
 \end{lemma}
 \begin{proof}
-The sections lie in a fixed ball and contain a fixed relative ball about $e$ by \eqref{outer} and \eqref{ball}. The hyperplane is fixed because $y_{P_i}=G_{P_i}(P_i,\cdot)$. Radial endpoints from $e$ converge by convexity. If a limiting boundary segment has distinct ends $d_1,d_2$, take chords through $e$ pointing to its midpoint $d$. Normalize $D_i+A_i=e$. Then $D_i\to\theta d$ with $0<\theta<1$. Choose $E_{ij}\in C$ tending to $\theta d_j$ in the same coordinates. Thus $E_{i1}+E_{i2}=2D_i+o(1)$. The initial quotient norm of $E_{i1}$ is bounded below since the chord meets the supporting hyperplane of the segment only at $d$ in this chart.
-
-The normalized chords exist up to any fixed forward time $t$ with $b\to\infty$, by \eqref{height} and the same continuation argument as for \eqref{ball}. The covectors $y_{v(t)}$ are uniformly bounded in the initial coordinates for fixed $t$, by \eqref{height} on a spanning set in the inner ball. Thus for some $\kappa>0$,
+Fix an incident model $Y$. Choose $y_P(w)=0$, $|w|_P=1$, put $A=w_Y^3$ and follow $x=P+tw$ for $t\ge0$ while $v=x/u(x)\in\Hi$. For $f(t)=\vol(x)$, Lemma~\ref{le:envelope} and concavity of $u$ give
+\begin{equation}\label{eq:short}
+      1\ge f(t)\ge 1-3t^2+At^3,\qquad
+          f''(t)\ge -6+6At,\qquad f'(t)\le0 .
+\end{equation}
+In particular $f'(t)\ge -6t+3At^2$. Direct differentiation gives
 \[
-  \kappa e^{-at}
-  \le h_t([E_{i1}])\le K y_{v(t)}(E_{i1})
-  \le 2K y_{v(t)}(D_i)+o(1)\le 2K e^{-c(t-t_0)}+o(1).
+     |\dot v|_v^2=\left(\frac{f'}{3f}\right)^2-\frac{f''}{6f},
+      \qquad
+     \left|\frac{\diff}{\diff t}\log y_v(D)\right|
+        =\frac{2|G_v(\dot v,D)|}{y_v(D)}\le 2K|\dot v|_v
+         \quad(0\ne D\in C).
 \]
-First take $i\to\infty$, then $t\to\infty$. This contradicts $c>a$. A sequence of proper exposed faces of diameter bounded below would give such a segment by taking limits of the faces' unit supporting normals.
+The integrated bound holds for $\log b$ as well by taking minima.
+
+First choose the sign with $A\ge0$. Until $t=1/10$ these inequalities give $f\ge0.97$, $|f'|\le0.6$, $|\dot v|_v\le2$. If $b(P)>B_1=e^{K}B_0$ the entire interval is available. Indeed the bounds keep $b>B_0$ with a fixed margin and the limit at a first exit is big, so the wall observation excludes exit from $\U$. Hence $A\le30$ by \eqref{eq:short} at $t=1/10$. This gives $|w_Y^3|\le30$ for either sign. Decomposition along $P$ and polarization bound the trilinear norm.
+
+Now take either sign. Up to $t=1/20$ we have $f\ge0.98$, $|f'|\le0.525$, $f''\ge-15$ and again $|\dot v|_v\le2$. The same argument continues the segment throughout. Decomposing a displacement into its radial and tangent parts gives \eqref{ball}, for instance with $\epsilon=1/25$.
 \end{proof}
 
-\section{A line with two exits}\label{sec:exits}
-
-Assume $b(P_i)\to\infty$. In rank one the normalized section consists of one point, so write $r=\dim V\ge2$. Use the coordinates of Lemma~\ref{le:strict}. Pass to a Hausdorff limit $\mathcal B$. Choose $\delta>0$ with $2\delta<c-a$, then $B>B_1$ so large that every proper exposed face at $b\ge B$ has diameter at most $\delta$ in the corresponding chart.
-
-Write $\alpha_i=\alpha(P_i)$ and $\tau_i=\alpha_i(P_i)$. If $r\ge3$, choose a unit tangent $w_i$ in $\ker\alpha_i$. In rank two choose its sign so that $\alpha_i(w_i)\ge0$. Pass to a limit of $w_i$. In rank at least three use both directions of this one line. In rank two use only the forward direction. Call any chosen forward endpoint in the chart $d_i$ and its limit $d$. Then
-\[
-              \alpha_i(d_i)\ge\tau_i.
-\]
-The two endpoints when used are distinct in the limit by \eqref{ball}.
-
-\paragraph{First exit.}
-In each chosen direction stop at the first $Q_i$ with $b=B$. Such a point exists. Otherwise the normalized line continues for all positive time with constant functional $\alpha_i$, and \eqref{rates} makes $\alpha_i(v(t))$ unbounded since $\alpha_i(D_i)>0$. This contradicts \inp{C}. The exit times tend to infinity by \eqref{height}. In the initial chart the ray of $Q_i$ therefore tends to $d$ by \eqref{rates}.
-
-Take $E_i\in\D$ with $y_{Q_i}(E_i)=B$. Then
-\begin{equation}\label{contact}
-                  E_i/y_{P_i}(E_i)\longrightarrow d .
+With \inp{C}, write $\alpha_P=\alpha(P)$. After increasing $B_0$ to $B_1$, the assignment satisfies
+\begin{equation}\label{eq:drdom}
+       \alpha_P(E)\le K'\tau(P)y_P(E)\qquad(E\in C)
 \end{equation}
-Indeed $y_{Q_i}(P_i)\ge1$ by concavity. Normalize $y_{Q_i}$ to unit norm in the initial coordinates. Each limit is nonzero, nonnegative on $\mathcal B$, and vanishes at $d$ since $y_{Q_i}(D_i)\to0$ and $D_i$ is a multiple of $d_i$ bounded away from zero. It also vanishes at any limit on the left of \eqref{contact}, since $y_{P_i}(E_i)\to\infty$. Strict convexity proves \eqref{contact}. By \eqref{dual} at $P_i$, the $\alpha_i/\tau_i$ are bounded. Their values at $d_i$ are at least one. Thus $\alpha_i(E_i)>0$ for large $i$. Integrality and \eqref{dual} at the exit give
-\begin{equation}\label{lower}
-       1\le\alpha_i(E_i)\le (1+\epsilon^{-1}) K B\,\alpha_i(Q_i).
-\end{equation}
-
-\paragraph{One fixed functional.}
-By \eqref{compact} choose $g_i\in\Gamma$ putting $g_i Q_i$ in a fixed compact subset of $\M$. The integral covectors $\alpha_i g_i^{-1}$ have bounded norm there by \eqref{dual} and $\tau\le H$. Pass to a subsequence to make them constant, say $\alpha^+$ for the first direction and $\alpha^-$ for the second if used.
-
-For $r\ge3$ the stabilizer of $\alpha^+$ in $\Gamma$ is infinite. In fact the projective distance between the two exits, measured by the logarithm of the cross ratio with the two ends, tends to infinity by \eqref{rates}. This distance is invariant under $\Gamma$ and bounded on compact subsets of the projective interior of $C$. The latter assertion follows by using an affine compact section, in which points of such a subset stay a positive distance from the boundary. Thus $g_i^-(g_i^+)^{-1}$ takes infinitely many values. Each such transformation $h$ satisfies $\alpha^-h=\alpha^+$, so the ratios $h_1^{-1}h$ fix $\alpha^+$.
-
-\paragraph{The limiting inward line.}
-Use just the first exit, and put $\alpha=\alpha^+$. Extract so that $g_iQ_i\to Q\in\M$ and the rays of $g_iP_i$ tend to $[D]$. The latter is on $\partial C$ by the same distance argument. Moreover $\alpha(D)=0$. Indeed $g_iP_i$ must tend to infinity in any fixed norm, since otherwise a convergent subsequence would have volume one on the boundary of $C$. But $\alpha(g_iP_i)=\tau_i\le H$. On the other hand $\alpha(Q)>0$ by \eqref{lower}.
-
-Every ray from $[Q]$ toward $[D]$, excluding $[D]$, is a limit of rays on the transported segments. It is big. Its normalization lies in $\M$ with $b\ge B$ by the wall observation. The carried functional on the segments is $\alpha$, so \eqref{dual} passes to the limit with $\alpha$. This requires no equivariance. We get an infinite normalized chord $v(t)$ from $Q$ with
-\begin{equation}\label{decay}
-       |\alpha|_{v(t)}^*\le(1+\epsilon^{-1})\alpha(v(t)),
-       \qquad \alpha(v(t))=q(t)\alpha(Q)=O(e^{-ct}).
-\end{equation}
-Here the forward and backward ends $D,A$ have been rescaled to sum to $Q$. The chord has infinite length because a finite limiting time would give a bounded volume-one representative on $\partial C$ by the equation for $v$.
-
-\paragraph{Only one ray.}
-Choose a supporting covector $\zeta$ nonnegative on $C$ with $\zeta(D)=0$, scaled to $\zeta(Q)=\alpha(Q)$. Then $\zeta-\alpha$ annihilates $L=\operatorname{span}(D,A)$. Its dual norm is $O(e^{-ct})$ along the chord by \eqref{ball} and \eqref{decay}. By \eqref{transverse} and $c>a$, it vanishes. In particular $\alpha\ge0$ on $C$.
-
-For $E\in C\cap\ker\alpha$, $E\ne0$, the points $E/y_v(E)$ and $D/y_v(D)$ lie on the same proper exposed face. The diameter bound in the chart at $v$ gives
+with $K'=2K/\epsilon$. Indeed for $y_P(E)=1$ we have $|E|_P\le K$, so the same functional is positive on $P-E/K'$ by \eqref{ball}. Also if $gP$ belongs to a compact subset of $\M$ at fixed $\tau(P)=\eta$, there are only finitely many transported integral covectors $\alpha_P g^{-1}$. For each vector $e$ of a lattice basis use $gP\pm d e\in C$ for one uniform $d>0$ and apply \eqref{eq:drdom} to the inverse images to bound both signs of $\alpha_P g^{-1}(e)$.
+\section{A ray in the dual cone}\label{sec:drray}
+Write $r=\dim V$ and $C^\circ$ for the big cone. We apply the argument of the companion note \emph{A dual ray criterion for bounded lattice minima}, giving the details here. For $z\in(C^\vee)^\circ$ put
 \[
- \left|\frac{\diff}{\diff t}\log\frac{y_v(E)}{y_v(D)}\right|
- =2\left|G_v\left(v',\frac{E}{y_v(E)}-\frac{D}{y_v(D)}\right)\right|
- \le 2\delta .
+                 m(z)=\min_{u(P)=1}z(P)
 \]
-Consequently $|E|_v\le K y_v(E)=O_E(e^{-(c-2\delta)t})$ by \eqref{ends} and \eqref{rates}. Since $c-2\delta>a$, \eqref{transverse} forces $E\in L$. This proves
-\begin{equation}\label{ray}
-                C\cap\ker\alpha=\R_{\ge0}D .
+and denote the minimizer by $P(z)$. Existence follows from compactness of bounded sections of $C$ by $z$. A minimizer is movable. Removing a nonzero negative part preserves volume and decreases the pairing \cite{Nak}. Differentiation along the level of $u$ gives the first assertion below and the wall observation gives the second.
+\[
+               z=m(z)y_{P(z)},\qquad P(z)\in\M.
+\]
+Two distinct minimizers would give a segment of classes of volume one between them by concavity, since a larger volume would lower the minimum by rescaling. This contradicts the negative definite tangent Hessian of $u$ at either minimizer by Lemma~\ref{le:envelope}. The minimizer is continuous by the same compactness and uniqueness. Conversely $m(y_P)=1$ and $P(y_P)=P$ for $P\in\M$.
+
+Suppose $b(P_i)\to\infty$. Rank one is immediate, so $r\ge2$. Fix $B>B_0$ and choose
+\begin{equation}\label{eq:drsmall}
+                        0<\eta<1/(K'B).
 \end{equation}
+We may assume $b(P_i)>B$ and $0<\tau(P_i)<\eta$. Set $y_i=y_{P_i}$ and $\alpha_i=\alpha_{P_i}$. Take $y_i,\alpha_i$ linearly independent after a small perturbation. Indeed perturb $y_i$ to an interior dual vector $z$ and replace $P_i$ by $P(z)$. The assignment stays fixed and the derivative has the ray of $z$.
 
-\paragraph{Rationality.}
-In rank two the kernel is a rational line. In higher rank let $G$ be the infinite stabilizer found above. Every element has all eigenvalues of modulus one. Otherwise its determinant has modulus one, so both it and its inverse have spectral radius greater than one. Each has an eigenvector in $C$ for its spectral radius by the cone form of Perron--Frobenius. To see this, add a small rank-one map taking $C\setminus0$ into the interior. Normalization on a compact section gives a fixed point in the interior, and the order interval between the negative and positive of that vector is a norm ball proving maximality of the eigenvalue. Pass to the limit. The two expanding eigenvectors are killed by $\alpha$ and give distinct rays, contradicting \eqref{ray}.
-
-The integral characteristic polynomials of elements of $G$ now form a finite set. Choose a modulus large enough to distinguish them by their coefficients. The kernel of reduction modulo this integer in $G$ is infinite, and each of its members has characteristic polynomial $(t-1)^r$. Choose $I+N\ne I$ in the kernel. For maximal $k$ with $N^k\ne0$ take an integral interior $z$ with $N^kz\ne0$. Then
+\paragraph{Reaching a fixed level.}
+Starting at $y_i$, follow
 \[
-        \lim_{m\to\infty}m^{-k}(I+N)^m z=N^kz/k!\in C\cap\ker\alpha
+        z(t)=y_i-t\alpha_i,\qquad
+        P_t=P(z(t)),\qquad m_t=m(z(t)).
 \]
-is nonzero and rational. Thus in every rank the ray has a positive integral representative $D_0$. On the limiting chord we obtain the contradiction
+There is a finite first time $t_*>0$ on the boundary of $C^\vee$, since $\alpha_i(P_i)>0$. Also $z_*=z(t_*)\ne0$ by independence. Before that time
 \[
-           0<B\le b(v(t))\le y_{v(t)}(D_0)\longrightarrow0 .
+       0<m_t\le z(t)(P_i)=1-t\tau(P_i)\le1 .
 \]
-This proves boundedness of $b$ using only \inp{B} and \inp{C}.
+We claim that $\alpha_i(P_t)$ reaches $\eta$ while $b(P_t)>B$ and the assignment is still $\alpha_i$.
 
+Indeed, before or at that level there can be no first contact with $b=B$. Up to and including such a contact the assignment stays $\alpha_i$ by local constancy. At a minimizing $E\in\D$ we would have $\alpha_i(E)\le K'\eta B<1$, so $\alpha_i(E)\le0$ by integrality. But then
+\[
+        B=y_{P_t}(E)=\frac{y_i(E)-t\alpha_i(E)}{m_t}
+                              \ge b(P_i)>B .
+\]
+
+If the level is never reached, take $0\ne D\in C$ with $z_*(D)=0$. Since $\alpha_i(D)=y_i(D)/t_*>0$, inequality \eqref{eq:drdom} on $D$ gives
+\[
+ m_t\le K'\eta(t_*-t),\qquad
+             y_i(P_t)=m_t+t\alpha_i(P_t)\le 1+t_*\eta .
+\]
+Thus for this fixed $i$ the $P_t$ stay in a compact section of $\{u=1\}$. As $t\uparrow t_*$ a limit point would be killed by the nonzero dual vector $z_*$, impossible since $u$ is zero on the boundary. This proves the claim.
+
+\paragraph{Fixing the functional.}
+Write $Q_i$ for the points reached, $t_i$ for their times and $m_i=m_{t_i}$. By \eqref{compact}, translate the entire configuration for each $i$ to put $Q_i$ in one compact subset of $\M$. Covectors are transported by the inverse. By the finiteness observation we can pass to a subsequence with one transported covector $\alpha$. Each transported assignment is defined by transporting the map itself, so no equivariance is used. Keeping the notation for the transported points gives
+\begin{equation}\label{eq:drfix}
+             y_{P_i}=m_i y_{Q_i}+t_i\alpha,\qquad
+             0<m_i\le1,\quad t_i>0,\quad \alpha(Q_i)=\eta .
+\end{equation}
+For any fixed $E\in\D$ the left hand side applied to $E$ tends to infinity, while $m_i y_{Q_i}(E)$ is bounded. Thus $\alpha(E)>0$ for every $E\in\D$. Also $t_i\to\infty$. By density of rational rays $\alpha\in C^\vee$. Evaluating at $P_i$ gives $0<\alpha(P_i)\le1/t_i$, so $\alpha$ is on the boundary since $u(P_i)=1$. Hence
+\begin{equation}\label{eq:drF}
+  F=C\cap\ker\alpha\ne\{0\},\qquad F\cap\Lambda=\{0\},\qquad
+                         \dim F\le r-2 .
+\end{equation}
+Here $\dim F$ denotes the dimension of its span. A full dimensional cone in the rational hyperplane $\ker\alpha$ would contain a nonzero lattice point. This already rules out rank two.
+
+\section{A compact set on which a ratio cannot be maximal}\label{sec:drgroup}
+
+Fix one transported assignment $\widetilde\alpha_P$ and its point $Q=Q_i$ in \eqref{eq:drfix}. Let $p=y_Q$ and $W=\operatorname{span}F$. Keep the restriction of the derivative to $W$ fixed up to scale. Consider
+\[
+ S=\{P\in\M:b(P)>B,\ \widetilde\alpha_P=\alpha,\ \alpha(P)=\eta,\
+                       y_P|_W\in\R_{>0}\,p|_W\}.
+\]
+This contains $Q$. It is closed in $\M$. Indeed each of its points satisfies $b(P)\ge1/(K'\eta)>B$ by \eqref{eq:drdom} and the strict positivity of the integral $\alpha$ on $\D$. Local constancy preserves the assignment at a limit, and both restrictions stay strictly positive on $F\setminus0$.
+
+\paragraph{Compactness.}
+Take a sequence $P_j\in S$. By \eqref{compact} and the finiteness observation for the transported assignment, choose $g_j\in\Gamma$ with $R_j=g_jP_j$ in a compact subset of $\M$ and, after extraction, $\alpha g_j^{-1}$ constant. There is $c\ge1$ with $y_{R_i}\le c y_{R_j}$ on $C$ for all $i,j$ by compactness. Write $y_{P_j}|_W=a_jp|_W$. Order each pair so $a_j\le a_i$. Then $h=g_i^{-1}g_j$ fixes $\alpha$, preserves $F$, and for $v\in F$
+\[
+ a_i p(hv)=y_{R_i}(g_jv)\le c y_{R_j}(g_jv)=c a_j p(v).
+\]
+Fix $l>c$ and an integer $q>l+1$. For this $h$ there is $M>0$ with
+\[
+             p(hv)\le l p(v)+M\alpha(v)\qquad (v\in C).
+\]
+On the compact section $p=1$ the inequality without the last term holds near $F$, and $\alpha$ is bounded below by a positive constant off that neighborhood.
+
+If $g_i,g_j$ agree modulo $q$, then $N=(h-I)/q$ preserves $\Lambda$. Put $z=p+M\alpha/(l-1)$, so $z h\le l z$ on $C$. The symmetric convex hull of $\{v\in C:z(v)\le1\}$ is a compact unit ball for which $\|h\|\le l$. Thus $\|N\|<1$. Since $N^n$ is integral, $N$ is nilpotent. If $N\ne0$, choose $x\in C^\circ\cap\Lambda$ with $N^kx\ne0$ for the highest nonzero power $k\ge1$. Then $n^{-k}h^nx$ tends to $q^kN^kx/k!\in F$, contradicting \eqref{eq:drF}. Thus $g_i=g_j$. Only finitely many $g_j$ occur, proving compactness of $S$.
+
+\paragraph{An extra direction.}
+Choose $0\ne D\in F$ and $v\in\ker\alpha\setminus W$, possible by \eqref{eq:drF}. Maximize $y_P(v)/y_P(D)$ on $S$. At a maximizer write $y=y_P$ and choose $\lambda$ vanishing on $W$ with $\lambda(v)=1$. For
+\[
+                     z=y+s\alpha+t\lambda
+\]
+with $s,t$ small, $P(z)$ stays in the same open patch with $b>B$ and assignment $\alpha$. Also $y_{P(z)}=z/m(z)$ still restricts to a positive multiple of $p$ on $W$.
+
+At $t=0$ the function $s\mapsto\alpha(P(y+s\alpha))$ is strictly decreasing near zero. Indeed the minimizers at two distinct parameters differ, since a common minimizer would make the dual vectors proportional, impossible by evaluation on $D$. Adding the two strict minimizing inequalities gives the assertion. Fix small opposite values of $s$ giving values on opposite sides of $\eta$. This persists for sufficiently small $t>0$. By continuity some intervening $s$ gives equality, so $P(z)\in S$. Yet
+\[
+     \frac{y_{P(z)}(v)}{y_{P(z)}(D)}=\frac{y(v)+t}{y(D)}>\frac{y(v)}{y(D)} .
+\]
+This contradiction proves boundedness of $b$ under \inp{B} and \inp{C}.
 \section{From the minimum to a fundamental domain}\label{sec:hull}
 
 Write $b(P)\le B$ on $\M$, enlarging $B$ if necessary. We include this step since boundedness of a minimum on a real cone does not by itself imply finiteness of the chambers.
-
-For each $z\in\operatorname{int} C^\vee$ the number
-\[
-             m(z)=\min_{R\text{ big}}\frac{z(R)}{u(R)}
-\]
-is attained at some $P\in\M$, and $z=m(z)y_P$. Indeed maximize $u$ on the compact section $z=1$. The maximizer is big and has zero divisorial negative part, since removing a nonzero negative part preserves volume and lowers $z$ \cite{Nak}. Thus it is movable. Differentiate at the maximizer and normalize. The derivative has no zero on a prime, so the wall observation puts $P$ in $\M$.
 
 Every $y\in C^\vee$ satisfying $y(E)\ge1$ on $\D$ is strictly positive on $C\setminus0$. Otherwise take $0\ne R\in C\cap\ker y$. Since $y$ is positive on primes, the negative part of $R$ is again zero, so $R\in\Mov(X)$. Fix $z\in\operatorname{int} C^\vee$ and put $y_\epsilon=y+\epsilon z=m(y_\epsilon)y_{P_\epsilon}$. By \eqref{free},
 \[
@@ -381,28 +373,26 @@ In rank two, to bound $b$ it suffices that on $\{b>B_0\}$ there is a locally con
 In the only remaining case of Proposition~\ref{prop:two}, a whole terminal interval toward an irrational endpoint belongs to one component. Its covector is fixed and vanishes on the limiting ray after division by the norm of $P$. This is impossible for a nonzero integral covector in dimension two.
 \end{proof}
 
-This removes both the strict cubic bound and the compactness hypothesis on positive levels of $\tau$ from the final rank-two implication. The geometric construction of a covector may still use estimates from the longer proof. In higher rank a rational hyperplane can contain an irrational ray, which is why Section~\ref{sec:exits} proves uniqueness of the ray and obtains an infinite stabilizer.
+Thus the final rank-two implication needs neither input \inp{B} nor compactness on the positive levels of $\tau$. In higher rank a rational hyperplane can contain an irrational ray. Section~\ref{sec:drgroup} uses the resulting extra direction in the dual space.
+
 \section{How to check the three inputs}\label{sec:checks}
 
-The references to chapters here use the 279-page version of \emph{The cone conjecture in dimension three}. They identify the proposed proofs to be examined independently.
+The chapter references here are to the 25-chapter draft on smooth simply connected threefolds. They locate the proposed arguments for independent verification.
 
 \paragraph{\inp{A}\quad The boundary of the closed cone.}
-Lemma~3.26 reduces this to nonvanishing for nef integral divisors on smooth flop models. It uses a bounded denominator for the negative part of a big integral divisor, then decreases the nonnegative second Chern degree by directed flops. The nonvanishing argument itself is Proposition~3.22. This input is first used at the end of Section~\ref{sec:hull}. Boundedness of the minimum tests the full lattice in the closed cone even before effectivity is known.
+Lemma~2.10 reduces this to nonvanishing for nef integral divisors on smooth flop models. It uses a bounded denominator for the negative part of a big integral divisor, then decreases the nonnegative second Chern degree by directed flops. The nonvanishing argument itself is Proposition~2.6. This input first enters at the end of Section~\ref{sec:hull}. The minimum is defined on the full lattice in the closed cone.
 
-\paragraph{\inp{B}\quad Two estimates on ample chambers.}
-Theorem~4.1 gives more than \eqref{outer} and \eqref{strict}. The key strict inequality uses a lower bound on the second Chern degree and control of the number of small curve classes in a deformation of a finite directed sequence of flops, counted with their splitting multiplicities. If \eqref{strict} held only with $a=1$, then \eqref{rates} would give no rate $c>1$ by this argument. The strict comparison with \eqref{transverse} would be lost.
+\paragraph{\inp{B}\quad The estimate on prime divisors.}
+Proposition~2.3 gives $PE^2\ge-10 P^2E$ for primes when $b(P)$ is large. Then $P^2E\ge b(P)$ gives \eqref{outer}. Theorem~3.2 applies Lemma~\ref{le:short} to bound the real intersection cubic. The separate sign argument of Proposition~3.1 applies to any class with zero square on one marked model. It gives the lower bound for integral two-classes with zero real cup square in Proposition~8.3.
 
 \paragraph{\inp{C}\quad Where the analytic work enters.}
-In the proposed construction a degree-four integral class pairs with the divisor lattice. Theorem~31.2 and Proposition~32.4 give a positive value comparable to $\ell_5\ell_6$, where $\ell_1\ge\cdots\ge\ell_6$ are the six lengths defined by typical ball volumes of the Ricci-flat metric of class $P$. Lemmas~32.5--32.6 concern constancy under perturbations, including passage across a rational flopping wall. Local constancy on \emph{each open chamber separately} would not suffice.
+In the proposed construction a degree-four integral class pairs with the divisor lattice. Theorem~24.2 and Proposition~25.4 give a positive value comparable to $\ell_5\ell_6$, where $\ell_1\ge\cdots\ge\ell_6$ are the six lengths defined by typical ball volumes of the Ricci-flat metric in class $P$. Lemmas~25.5--25.6 concern constancy under perturbations, including passage across a rational flopping wall.
 
-For clarity the last condition of \inp{C} follows from the following proposed estimates. If $\tau(P)\ge\eta$, then $\ell_5\ell_6$ is bounded below. Since $\ell_1$ is the diameter, $\prod_j\ell_j$ is comparable to the fixed volume, and $\ell_2,\ell_3,\ell_4\ge\sqrt{\ell_5\ell_6}$, the diameter is bounded. The lattice bound of Theorem~4.1 gives a positive lower bound on the least harmonic norm of a nonzero integral two-class modulo torsion. Indeed $H^2(X,\R)$ consists of $(1,1)$-classes and the K\"ahler star gives
-\[
-                \|F\|_{L^2}^2=\tfrac32 (P^2 F)^2-PF^2 .
-\]
-Now Theorem~10.1 would approximate $P$ in $|\cdot|_P$ by an integral class divided by a bounded positive integer. By \eqref{ball} an approximation within a sufficiently small fixed error gives a big integral class of bounded degree. One can raise the common threshold before applying this argument. For a sequence with $b\to\infty$ the bounded-degree class alone contradicts the definition of $b$. This use of approximation therefore precedes the construction of the functional on collapsing metrics.
+For the last condition of \inp{C}, a lower bound on $\tau(P)$ gives one on $\ell_5\ell_6$. Since $\ell_1$ is the diameter, $\prod_j\ell_j$ is comparable to the fixed volume and $\ell_2,\ell_3,\ell_4\ge\sqrt{\ell_5\ell_6}$, this bounds the diameter. Theorem~8.1 uses the real cubic bound to approximate $P$ in $|\cdot|_P$ by an integral class divided by a bounded positive integer. By \eqref{ball}, a sufficiently small fixed error gives a big integral class of bounded degree. This already excludes bounded diameter when $b\to\infty$. The estimate must be proved before constructing the functional in a collapse.
 
 \paragraph{Scope.}
-Simple connectivity and trivial canonical bundle give the Hodge restrictions here and in Proposition~\ref{pr:compact}. The proof on the projective line is independent of these assumptions. The separate note \emph{Reduction to the smooth simply connected case in dimension three} treats the passage from the smooth cone statement to projective $\Q$-factorial klt threefold pairs. For this $X$, the effective assertion also gives finitely many unmarked log canonical targets, by finite geography on a covering cone \cite[Remark~3.2]{arXiv-2609.03305}. A pseudo-automorphism preserves the section rings by strict transform. This addresses only the indicated Calabi--Yau case of Question~1.5 in that paper.
+Simple connectivity and trivial canonical bundle give the Hodge restrictions here and in Proposition~\ref{pr:compact}. The dual argument is independent of these assumptions. The separate note \emph{Reduction to the smooth simply connected case in dimension three} treats the passage from the smooth cone statement to projective $\Q$-factorial klt threefold pairs. For this $X$, the effective assertion also gives finitely many unmarked log canonical targets, by finite geography on a covering cone \cite[Remark~3.2]{arXiv-2609.03305}. A pseudo-automorphism preserves the section rings by strict transform. This addresses only the indicated Calabi--Yau case of Question~1.5 in that paper.
+\clearpage
 \begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{1.5pt plus .5pt}
 
 \bibitem{arXiv-2006.11238} C. Birkar, \emph{Geometry of polarised varieties}, \href{https://arxiv.org/abs/2006.11238}{arXiv:2006.11238}.

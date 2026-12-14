@@ -1,0 +1,129 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\bc}{\mathrm{BCOV}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\fint}{\mathop{\mkern2mu\textstyle\int\mkern-13mu-\mkern2mu}\limits}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dstar}{\mathrm d^*}
+\newcommand{\ov}{\overline}
+\newcommand{\hess}{\operatorname{Hess}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\cL}{\mathcal L}
+
+\section{The transverse model}\label{slice:S1}
+Consider compact connected Ricci-flat Kähler threefolds \((X_i,g_i,\omega_i)\) with trivial canonical bundle,
+\begin{equation}\label{slice:setup}
+     \vol(X_i)=1,\qquad \diam(X_i)\le D .
+\end{equation}
+The choice of volume normalization is immaterial. Use distance units $s_i\le1$. The setting is motivated by \cite[Part~V]{FlopChains}, the binary examples in \cite[Part~VIII]{EulerCones} and the period argument in \cite[Part~B]{ThreefoldTests}.
+
+Pass to a pointed Gromov--Hausdorff limit \(Z\) in these units. We use smooth convergence on the regular part, including convergence of the parallel complex structures after taking subsequences. Consider \(x\in Z\) with all tangent cones isometric to
+\begin{equation}\label{slice:model}
+                      \C\times(\C^2/\Gamma),\qquad
+                  1\ne\Gamma\subset\SU(2)\text{ finite}.
+\end{equation}
+These are the generic singular points in the sense of two-dimensional Hausdorff measure \cite[Theorem~1.15]{arXiv-1605.05583}. The complex line is the Euclidean factor, and is preserved by the limiting parallel complex structure. The transverse group preserves the induced complex volume form. If necessary choose orthogonal complex coordinates accordingly. Write \(G_\Gamma\) for the negative definite ADE intersection form of the minimal resolution of \(\C^2/\Gamma\).
+
+The main use of this model will be at the singular orbits of a cone. We will find a transverse slice with a negative definite intersection form, using harmonic approximations to the line projection. Even though the desired conclusion concerns a limit, the slice and the intersection pairing are constructed on the approximating smooth manifolds. The component with boundary is treated here. For the exclusion of extra closed components see Lemma~\ref{slice:noclosed} in Chapter~\ref{ch:short2}.
+
+\section{Smooth charts with a packing bound}\label{slice:pack}\label{slice:S2}
+
+Let $(M^n,g)$ be a complete smooth Ricci-flat manifold with $n\ge5$ and $\vol B_1(p)\ge v>0$. All constants below may depend on $n,v$. We use the neck decomposition, the estimates on its packing measure and the harmonic radius comparison in \cite[Theorems~7.1 and~3.10, Lemma~3.11]{arXiv-1605.05583}. All three results apply to the constant sequence with limit $M$. For the decomposition choose $\tau$ small, then $\delta$ small enough for the other two results with these parameters. Relative volume comparison supplies uniform lower volume bounds at all the centers and scales in a bounded region.
+
+\begin{lemma}\label{slice:T2}\label{slice:packing}
+There is a choice $0<R(z)\le1/100$ for every $z\in\ov B_4(p)$ with two properties.
+\begin{enumerate}
+\item In units $R(z)$, a fixed neighborhood of $z$ has a smooth chart with uniform bounds on the metric and its inverse and on each fixed number of their derivatives.
+\item If the balls $B_{10R(z_j)}(z_j)$ are disjoint, then $\sum_j R(z_j)^{n-4}\le C$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use finitely many unit balls, bounded in number by volume comparison, and assign each point to one covering piece in one decomposition. In each unit ball the pieces are regular balls $B_b$ with harmonic radius greater than $2b$ at their centers, and regions $\mathcal N_a\cap B_a$ in necks of outer radius $2a$. The sum of $b^{n-4}$ and $a^{n-4}$ over the pieces is bounded. The smooth case has no remaining singular set. On a regular ball take $R=b$, truncated at $1/100$. On a neck take $R=d(z,\mathcal C)$ with the same truncation, where $\mathcal C$ is its set of centers. The distance is positive and at most $a$. The harmonic radius is at least half this distance by the cited comparison. Interior Einstein estimates in harmonic coordinates give the first assertion for both types of piece.
+
+The balls with $R=1/100$ are dealt with by volume. A regular piece can supply at most one of the remaining disjoint balls. The same is true on a neck for radii $R\ge a/10$. On a neck with $R<a/10$ choose the nearest center $x$. Its excluded radius $r_x$ is at most $R$. The associated packing measure $\mu_a$ gives
+\[
+   \mu_a(B_{2R}(x))\ge cR^{n-4},
+   \qquad B_{2R}(x)\subset B_{10R}(z)\cap B_{1.4a}.
+\]
+Here the ball of radius $4R$ about $x$ lies inside the neck's outer ball. All the selected centers lie in $B_{1.1a}$. Take a maximal $a/10$-separated subset of them. Its cardinality is bounded by doubling, and the $a/3$ balls at that subset cover the disjoint $B_{2R}(x)$. Each has measure at most $Ca^{n-4}$ by the upper estimate since $r_x<a/10$ and its double is inside $B_{2a}$. Summation first on a single neck, then over the decomposition, proves the claim.
+\end{proof}
+
+\section{A uniform estimate for critical values}\label{slice:grad}\label{slice:S3}
+
+\begin{proposition}\label{slice:T3}\label{slice:small}
+In the setting of Section~\ref{slice:pack} let $n-4\le k\le n$ and let $f:B_{16}(p)\to\R^k$ have harmonic components and $|\dd f|\le C_0$. Write
+\[
+   \sigma_f(z)=\min_{|v|=1}|\dd(v\cdot f)(z)| .
+\]
+Then
+\[
+    \lim_{\delta\downarrow0}\ \sup_{M,p,f}
+       \mathcal L^k\big(f(\{z\in\ov B_4(p):\sigma_f(z)\le\delta\})\big)=0 ,
+\]
+where $n,k$, the volume lower bound and $C_0$ are fixed.
+\end{proposition}
+
+\begin{proof}
+First,
+\begin{equation}\label{slice:l4}
+                     \int_{B_{10}(p)}|\nabla^2 f|^4\le C .
+\end{equation}
+For a real component $u$ put $H=\nabla^2 u$. Interior Bochner gives an $L^2$ bound on $B_{12}$. Test $\nabla^*\nabla H=\Rm*H$ against $\chi^2 H$ with a bounded Lipschitz cutoff supported there, equal to one on $B_{10}$. Put $E=\int\chi^2|H|^4$. The curvature estimate \cite[Theorem~1.6]{arXiv-1605.05583} gives $\int\chi^2|\nabla H|^2\le C(1+\sqrt E)$. Integrate one derivative off a factor $H=\nabla\dd u$ in $E$. The bounded gradient and Cauchy--Schwarz give
+\[
+        E\le C\sqrt E\left(1+\left(\int\chi^2|\nabla H|^2\right)^{1/2}\right),
+\]
+which proves \eqref{slice:l4}.
+
+At each point in the set being mapped choose a unit minimizing vector $v_z$ and put $R=R(z)$ from Lemma~\ref{slice:packing}. Fix $0<\tau<1$. Consider first the points at which
+\[
+                 \sup_{B_{60R}(z)}|\dd(v_z\cdot f)|\le\tau .
+\]
+Choose disjoint balls $B_{10R}(z)$ whose fivefold enlargements cover these points. The image of each enlargement lies in a box of width at most $100\tau R$ in direction $v_z$ and at most $100 C_0 R$ in the perpendicular directions, by integration on radial segments. Their total image measure is at most $C\tau\sum R^k\le C'\tau$.
+
+Fix $\gamma>0$ so small that $B_{10\gamma R}(z)$ is inside the smooth chart with a fixed margin. For all the remaining points, provided $\delta$ is sufficiently small depending on $\tau$, we claim
+\begin{equation}\label{slice:osc}
+          \int_{B_{\gamma R}(z)}|\nabla^2 f|^4\ge c(\tau)R^{n-4}.
+\end{equation}
+Otherwise take a sequence with $\delta\to0$ and ratio tending to zero. Rescale distances by $R^{-1}$ and take $u=(v_z\cdot(f-f(z)))/R$. We can take a noncollapsed limit on balls of radius $100$ in these units, with convergence of $u$ locally uniform and smooth on compact regular subsets. The central chart gives a regular center and a limiting harmonic function with zero Hessian there on an open ball and zero differential at the center. The limit is constant on this ball. By regular geodesics to the center \cite{arXiv-1102.5003}, the regular part of the limiting open ball of radius $90$ is connected. Unique continuation and density give constancy on the whole ball. The scalar interior gradient estimate then gives $\sup_{B_{60}}|\dd u|\to0$, a contradiction.
+
+Now choose disjoint $B_{\gamma R}(z)$ with fivefold enlargements covering the remaining set. Equations \eqref{slice:l4} and \eqref{slice:osc} give $\sum R^{n-4}\le C(\tau)$. In units $R$, after subtracting the central value and dividing the map by $R$, the images of points with $\sigma_f\le\delta$ in the enlarged ball have measure $o_\delta(1)$ uniformly. Indeed the harmonic maps are smoothly precompact in the charts on a larger compact subdomain. Along any convergent sequence, the indicated images are eventually in every open neighborhood of the compact set of critical values on that subdomain. This set has measure zero by Sard's theorem. Returning to the original units costs $R^k$. The second contribution is at most $C(\tau)o_\delta(1)$. Let $\delta\to0$, then $\tau\to0$.
+\end{proof}
+
+\section{A symplectic fibre in a product neighborhood}\label{slice:slice}\label{slice:S4}
+Return to manifolds as in \eqref{slice:setup}, in distance units $s_i\le1$. Bishop comparison gives the local volume lower bound with a constant depending only on $D$. Consider a ball of radius \(20\) in these units tending in pointed Gromov--Hausdorff distance to the corresponding ball in \eqref{slice:model}. We use only conclusions with fixed margins valid for every sufficiently close such ball. The complex structures are parallel and converge smoothly off the singular axis after taking subsequences. Choose the orientation of the complex coordinate \(z\) on the splitting line to make it holomorphic for the limit. Choose a complex valued harmonic function \(f\) on \(B_{16}\) approximating \(z\). One can solve the harmonic extension problem for the approximate coordinate on a slightly larger ball, or use the harmonic approximations to splitting functions in \cite{CC}. On passing to a slightly smaller ball the approximation is uniform and has a uniform gradient bound. We may start on larger balls to leave all margins in Proposition~\ref{slice:small}. On compact subsets of the regular locus the convergence to the coordinate is smooth. In particular
+\begin{equation}\label{slice:almost}
+                       \sup_{B_5}|\bar\partial f|\longrightarrow0.
+\end{equation}
+Indeed the \(L^2\) norm on \(B_6\) tends to zero by the gradient bound, smooth convergence and volume convergence. The Kähler identities and Bochner formula imply that the square norm of \(\bar\partial f\) is subharmonic, so the local mean value estimate gives \eqref{slice:almost}. The uniform conclusions here can equivalently be formulated by contradiction along balls approaching the product.
+
+Let \(\rho\) approximate distance to the axis, agreeing with a smooth transverse radial coordinate on the regular annulus \(1/8<\rho<2\), \(|f|<3\). Such a choice is possible by regular convergence and interpolation with a continuous approximation inside, taking the annulus with slightly wider margins. We work in the neighborhood
+\[
+              U=\{|f|<2,\ \rho\le1\}\ \text{ in }B_4.
+\]
+It is separated from the outer metric sphere by the product approximation. Its only included boundary is the side \(\rho=1\), where \(f\) is submersive. Properness over compact subdisks is understood throughout. On the regular annulus the joint coordinates with \(f\) instead of \(z\) still give a smooth product over a slightly smaller disk, by \(C^\infty\) convergence. Denote by \(W_w\) the full fibre in \(U\) at \(w\), oriented by base and ambient orientations.
+
+\begin{proposition}\label{slice:T4}\label{slice:symplectic}
+Given \(\epsilon>0\), for all balls sufficiently close to the product there is a set of values in \(|w|<1\) of area at least \(\pi-\epsilon\) for which the full fibre is smooth and symplectic with the prescribed orientation. The unique component with boundary is a minimal strong symplectic filling of the standard link of \(\C^2/\Gamma\), with intersection lattice \(G_\Gamma\).
+\end{proposition}
+\begin{proof}
+Take \(\delta>0\) in Proposition~\ref{slice:small} with $n=6$, $k=2$, so that the image of $\{\sigma_f\le\delta\}$ in the relevant ball costs less than \(\epsilon\) in area. Take \eqref{slice:almost} sufficiently small compared with \(\delta\). At all points of the remaining fibres the differential is surjective and its kernel is symplectic with the fibre orientation. Indeed the complex-linear part has norm bounded below, and the conclusion follows by compactness for normalized maps near a surjective complex-linear map to the line. This also gives a uniform positive lower bound, depending on \(\delta\), for the two-dimensional Jacobian along these fibres.
+
+Each fibre has one boundary component. Near it the symplectic form is smoothly close to the standard form on an annulus in \(\C^2/\Gamma\), with identifications as above. The annulus has zero real \(H^2\) and \(H^1\). Its form has a primitive close to the standard radial one, by using a bounded primitive operator on a fixed compact subannulus for the difference. For instance integrate in the radial direction and use Hodge theory on the spherical link. Thus the boundary is of strong contact type with the standard contact structure up to isotopy by Gray stability. The symplectic normal plane of the fibre is trivial via \(\dd f\), so the first Chern class of the fibre is zero by symplectic splitting and the trivial canonical bundle of the ambient manifold. This precludes exceptional symplectic spheres by adjunction. Ohta--Ono \cite{OO} identify the minimal filling of the link of a simple singularity up to symplectic deformation. In particular its intersection lattice is that of the minimal ADE resolution, as claimed.
+\end{proof}

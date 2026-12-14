@@ -1,0 +1,143 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\dvol}{\dd\mathrm{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\MF}{\mathcal M}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ph}{\Phi}
+\newcommand{\gi}{\gamma_i}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\oscB}{\operatorname{osc}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\volm}{\mathrm{vol}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\scal}[2]{(#1)^{-1}#2}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\dnu}{\dd\nu}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dm}{\dd\mathfrak m}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Test}{\mathrm{Test}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\grad}{\nabla}
+\newcommand{\Lipb}{\mathrm{Lip}}
+\newcommand{\oscmean}{\operatorname{osc}_2}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ent}{\mathcal N}
+\newcommand{\mm}{\mathcal W}
+\newcommand{\GI}{\mathcal I}
+\newcommand{\LipX}{\mathrm{Lip}(X)}
+\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
+
+\section{A noncollapsed approximation statement}\label{reallat:S1}
+Let $(M,g,\omega)$ be a closed connected Ricci-flat K\"ahler threefold with holomorphically trivial canonical bundle. Use the ordinary harmonic $L^2(g)$ norm on cohomology. Write $J_3(g)$ for the norm of the real cubic as in Chapter~\ref{ch:short2}.
+
+\begin{theorem}\label{reallat:T1}\label{reallat:th:approx}
+Given $D,J<\infty$ and $\delta>0$, there exists $N<\infty$ as follows. If
+\[
+ \vol_g(M)=1/6,\quad\diam_g M\le D,\quad J_3(g)\le J,
+\]
+there are an integral class $\alpha$ and an integer $1\le m\le N$ such that
+\[
+                   \|[\omega]-\alpha/m\|_{L^2(g)}<\delta.
+\]
+\end{theorem}
+
+The assertion is specific to the location of $[\omega]$ in the lattice. A bounded shortest vector in an arbitrary Euclidean lattice would give no such conclusion for a prescribed unit vector.
+
+Theorem~\ref{short2:main} applies after a fixed change of volume normalization. In the proof we now approximate a real cocycle on the limit by a rational one.
+
+\section{Quantitative use of the nerve}\label{reallat:S2}
+\begin{proof}[Proof of Theorem~\ref{reallat:th:approx}]
+Assume the assertion fails and take a sequence with no such approximation for $m\le i$. Pass to a compact limit $Z$ with smooth convergence on its regular part $Z^o$ with local potentials by Theorem~\ref{short2:main}. Use the finite cocycle $c$ of \eqref{short2:nervepot} on all of $Z$. We have smooth partitions on the approximants converging uniformly and smoothly on compact regular sets, with a common Lipschitz bound as in Section~\ref{short2:S2}. On $Z^o$ write $\omega-\tau(c)=\dd A$ with $A$ bounded by \eqref{short2:nerveA}.
+
+By the zero two-capacity of the singular set, there are smooth cutoffs $\chi$ compactly supported in $Z^o$ with $1-\chi$ and $\dd\chi$ arbitrarily small in $L^2$. Thus $\dd(\chi A)$ approximates $\omega-\tau(c)$ in $L^2$. Approximate $c$ by a rational cocycle $c'$ on this fixed finite nerve, using that its equations have integer coefficients. Choose $\chi,c'$ so that
+\[
+           \|\omega-\tau(c')-\dd(\chi A)\|_{L^2(Z^o)}<\delta/2.
+\]
+On $M_i$ use the corresponding Whitney forms $\tau_i(c')$ and transfer the fixed compactly supported one-form by the regular charts. The $L^2$ norms of the differences converge. Indeed on regular compacta this follows by smooth convergence and the uniform bounds make the loss off a regular exhaustion arbitrarily small by volume convergence. Taking harmonic projection gives the desired strict inequality upstairs for large $i$. Multiplication by a single common denominator $m$ of $c'$ gives an integral class, by the nerve pullback formula in Section~\ref{short2:S2}. This contradicts the choice of the sequence.
+\end{proof}
+
+\section{What happens when the diameter diverges}\label{reallat:S3}
+\begin{lemma}\label{reallat:T3}\label{reallat:le:small}
+Let $M_i$ be closed connected Ricci-flat six-manifolds of fixed positive volume with $L_i=\diam M_i\to\infty$. For every fixed $R>0$,
+\[
+    \sup_{x\in M_i,\ s>0} s^{-2}\vol B_{Rs}(x)^{1/2}\longrightarrow0 .
+\]
+\end{lemma}
+\begin{proof}
+The small and large scales are bounded by $C_Rs$ and $Cs^{-2}$ respectively, by Bishop comparison and total volume. For every fixed radius $A$ one has $\sup_x\vol B_A(x)\to0$. Indeed along a minimizing segment of length at least $L_i/2$ starting at $x$, take centers at distances $2^j A$ for $j\ge1$. The balls of radii $2^{j-2}A$ there are disjoint and each has volume bounded below by a dimensional multiple of $\vol B_A(x)$ by relative volume comparison. This proves the uniform estimate.
+\end{proof}
+
+Write $\lambda_2^0(g)$ for the least harmonic norm among nonzero real images of integral two-classes with zero cup square in $H^4(M,\mathbb R)$, using $+\infty$ for an empty set. If $\lambda_2^0\ge\eta>0$ then any such square-zero integral two-test of bounded pointwise norm in $s^{-2}g_i$, supported on a bounded ball there, has zero real class for large $i$. This is uniform in the choice of scale for fixed bounds on the radius and norm. Likewise, in the local notation of Chapter~\ref{ch:cyl}, $\lambda_2^0 s^2/\sqrt{\vol B_s}\to\infty$ at every scale.
+
+\section{An application in arbitrary Picard rank}\label{reallat:S4}
+Fix a simply connected smooth projective complex threefold $X$ with $K_X\sim0$ and its marked smooth projective flop models. On a model $Y$ write $\Lambda=N^1(Y)_\Z$ for the image of the Cartier divisors, and use
+\[
+ P^3=1,\quad P\text{ ample},\qquad
+ b(P)=\inf_{0\ne E\in\Lambda\cap\Psef(Y)}P^2E,\qquad
+ |E|_P^2=2(P^2E)^2-PE^2 .
+\]
+The cone $\Psef$ is closed. All real two-classes have type $(1,1)$ by the triviality of the canonical bundle, simple connectivity and Serre duality. The harmonic norm for the Ricci-flat metric $g_P$ satisfies
+\[
+ \|E\|_{L^2(g_P)}^2=\tfrac32(P^2E)^2-PE^2,
+ \qquad \|E\|_{L^2(g_P)}\le |E|_P\le \sqrt 2\,\|E\|_{L^2(g_P)} .
+\]
+
+\begin{proposition}\label{reallat:high}
+Fix \(X\) as above. On ample points above a fixed threshold for \(b(P)\), $J_3(g_P)$ has a uniform upper bound, and every nonzero integral two-class modulo torsion with zero real cup square has harmonic norm at least $\sqrt{3/2}\,b(P)$. For each \(D_0<\infty\), the points here with \(\diam(g_P)\le D_0\) admit a big integral class \(D\) with \(P^2 D\) bounded uniformly in terms of \(D_0\) and \(X\). In particular
+\[
+         b(P_i)\longrightarrow\infty\quad\Longrightarrow\quad
+         \diam(g_{P_i})\longrightarrow\infty .
+\]
+\end{proposition}
+\begin{proof}
+Proposition~\ref{fc:square} gives the lower bound by the displayed Hodge formula. By the norm comparison Theorem~\ref{fc:th:main} gives a uniform cubic bound and a fixed ball about \(P\), for \(|\cdot|_P\), contained in the movable interior. Here the integral two-classes modulo torsion are exactly \(\Lambda\) by the Lefschetz theorem on \((1,1)\)-classes. Choose \(\delta\) in Theorem~\ref{reallat:th:approx} so that \(\sqrt2\delta\) is smaller than the ball radius and smaller than \(1/2\). Then \(D=\alpha\) in that theorem is big and
+\[
+      P^2 D\le m(1+\sqrt2\delta)\le 2N ,
+\]
+where $N$ depends on $D_0$ and $X$. This bounds $b(P)$ for bounded diameter.
+\end{proof}

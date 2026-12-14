@@ -1,0 +1,275 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\dvol}{\dd\mathrm{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\MF}{\mathcal M}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ph}{\Phi}
+\newcommand{\gi}{\gamma_i}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\oscB}{\operatorname{osc}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\volm}{\mathrm{vol}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\scal}[2]{(#1)^{-1}#2}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\dnu}{\dd\nu}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dm}{\dd\mathfrak m}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Test}{\mathrm{Test}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\grad}{\nabla}
+\newcommand{\Lipb}{\mathrm{Lip}}
+\newcommand{\oscmean}{\operatorname{osc}_2}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ent}{\mathcal N}
+\newcommand{\mm}{\mathcal W}
+\newcommand{\GI}{\mathcal I}
+\newcommand{\LipX}{\mathrm{Lip}(X)}
+\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
+\newcommand{\dual}{^{\flat}}
+\newcommand{\HHv}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\Iso}{\operatorname{Iso}}
+\newcommand{\ess}{\operatorname{ess}}
+
+\section{The assertion}\label{cyl3:S1}
+Take closed connected Ricci-flat K\"ahler threefolds $(M_i,g_i)$ with parallel complex volume forms, and measure lengths in units $s_i>0$. Set
+\[
+          h_i=s_i^{-2}g_i,\qquad B_i=\vol_{g_i} B_{s_i}(p_i),
+               \qquad \m_i=B_i^{-1}\dvol_{g_i}.
+\]
+Assume pointed measured convergence to
+\[
+                      \R\times K,\qquad \dd r\,\dd\nu,
+\]
+where $K$ is compact of essential dimension two. As usual $\lambda_{j,i}$ denotes the first minimum of the integral lattice modulo torsion in the $L^2(g_i)$ norm of harmonic forms of real degree $j$, with empty minimum $+\infty$. For the first minimum restricted to classes of zero real cup square write $\lambda^0_{2,i}$. We suppose
+\begin{equation}\label{cyl3:eq:latt}
+             \lambda^0_{2,i}s_i^2/\sqrt{B_i}\longrightarrow\infty,\qquad
+             \lambda_{3,i}s_i^3/\sqrt{B_i}\longrightarrow\infty .
+\end{equation}
+
+Use the horizontal space $H=\R T\oplus TK$ with $T=\partial_r$ as a real three-plane in the ambient $\SU(3)$ space almost everywhere, in the sense of Section~\ref{cyl:S2}. The K\"ahler form is $\omega$ and the complex volume form $\Omega$. Limit tensors use subselection.
+\begin{theorem}\label{cyl3:T1}\label{cyl3:th:main}
+
+\begin{enumerate}
+\item $TK$ is a complex line and $JT$ is normal to $H$ almost everywhere.
+\item The normal bracket is zero. The normal direction $JT$ is parallel in the localized ambient connection.
+\item $\nu$ is proportional to $\HHH^2$. The space $K$ is a nonnegatively curved Alexandrov surface homeomorphic to the sphere, or a flat two-torus.
+\end{enumerate}
+\end{theorem}
+
+\section{Inputs and the axial rotation}\label{cyl3:sec:input}\label{cyl3:S2}
+First, $\Omega_H=0$ almost everywhere. Indeed at a regular Lebesgue point with nonzero evaluation, a degree-one bump in three almost Euclidean coordinates has nonzero pairing with a component of the parallel complex volume form after passing first to the limit and then to the tangent. At each fixed small radius the bump gives an integral three-class of norm $O(\sqrt{B_i}s_i^{-3})$, which contradicts \eqref{cyl3:eq:latt}. The test is local with an exterior collar. Consequently the real three-plane $H$ contains a complex line, by the determinant criterion. We also use Lemma~\ref{cyl:T3} in degree one on $K$. Writing
+\[
+                   Y=(JT)_H,\qquad t=|Y|\le1 ,
+\]
+no closed one-form represented by local Lipschitz primitives on $K$ can have nonzero integral pairing with $Y$. Indeed $Y\dual=\iota_T\omega_H$ is independent of $r$ and coclosed, so the degree-one partition observation of Section~\ref{cyl:S3} applies.
+
+We list the analytic inputs used below.
+\begin{enumerate}
+\item We use the standard $\RCD$ calculus and scalar approximation results \cite{arXiv-1407.0809,arXiv-1605.07908}. By splitting $K$ is $\RCD(0,5)$. The upper mass bound of Theorem~\ref{density:T1} gives $\nu(B_a(y))\le C_K a^2$ for small $a$ at every point.
+\item We use the localized ambient connection in Section~\ref{nil:S6} and Section~\ref{five:S2}. For the vertical space $\VV=H^\perp$ the operators $S_v=\nabla^E_v$ in adapted frames belong to $\mathfrak{su}(3)$, with no scalar part. For vertical $v,w$ and horizontal $X$ write
+\begin{equation}\label{cyl3:eq:conn}
+ (S_vX)_H=\BB_v X=(\nabla^E_X v)_H,\qquad
+          \HHv_{vw}=-(S_v w)_H=\HHv_{wv}.
+\end{equation}
+The $\BB_v$ are skew. The trace defect $\Delta f-\tr\Hess f$ for a scalar test equals $\ip{\sum_a\HHv_{aa}}{\nabla f}$ in an orthonormal vertical basis. Since the axial coordinate has lifts with Hessians tending to zero in local $L^2$, $T$ and $JT$ are parallel for the ambient connection. By Corollary~\ref{localvol:T4} the vertical bracket $[v,w]=S_vw-S_wv$ has image of dimension at most one. In particular we are using the fine-scale heat variation in Chapter~\ref{ch:nil}, in its local form.
+\item For any local harmonic function $v$ on $K$ we will use
+\begin{equation}\label{cyl3:eq:hod}
+ \frac12\Delta_K |\dd v|^2\ge
+ \left(|\Hess_K v|^2+\sum_{a,b}|\ip{\HHv_{ab}}{\nabla v}|^2\right)\nu
+\end{equation}
+in the measure sense. When the normal coefficients can depend on the axial variable, read the inequality on the product, multiplying the left measure by axial Lebesgue measure and using the product measure on the right. Lift $v$ independently of the axial coordinate, and use local harmonic approximations on the original manifolds \cite{arXiv-1703.04939}. Their gradients converge strongly in energy and are uniformly bounded on smaller balls. The identities $\Delta|\dd v_i|^2/2=|\Hess v_i|^2$ pass to the limit as measures by interior cutoffs and tests approximated with bounded Laplacians. Indeed the gradient squares converge strongly and have locally bounded Sobolev norms by the smooth identity and interior estimates. The limiting horizontal block is the intrinsic Hessian by the gradient product rule. The normal block is the pairing in \eqref{cyl3:eq:hod}. Use lower semicontinuity in the components, testing the squared norm against bounded combinations of frame tensors with Gram cutoffs, and exhaust the frame regions. The singular part of the limit measure is nonnegative.
+\end{enumerate}
+
+\begin{lemma}\label{cyl3:T2}\label{cyl3:le:flow}
+The field $Y$ generates a continuous one-parameter group of measure-preserving isometries of $K$. Its orbits have speed at most one.
+\end{lemma}
+\begin{proof}
+For real Laplace eigenfunctions $f,g$ on $K$ we have
+\[
+                   \int_K (Yf)\Delta g+(Yg)\Delta f\,\dd\nu=0 .
+\]
+To verify this use the smooth divergence-free fields $J_i\nabla r_i$ on a strip, where $r_i$ are the approximations in Lemma~\ref{frame:T2}. Their derivatives tend to zero in local mean square. Test with lifts of $f,g$ times the same smooth axial cutoff. On the smooth spaces integration by parts leaves just the symmetric derivative of the field applied to the gradients, up to the common factor $-2$. The cutoff can be implemented by smooth composition with $r_i$ and an outer collar. Use strong convergence of the lifted gradients and Laplacians. In the limit the terms with second axial derivative of the cutoff integrate to zero by $\int_K Y(fg)=0$. This proves the claim.
+
+The derivation $Y$ therefore acts by a skew matrix on each eigenspace. In fact it is skew by zero divergence, and distinct eigenvalues give zero cross terms by the displayed identity. Evaluate a real orthonormal eigenbasis on $K$ and push the measure forward to the product of the compact coordinate ranges, viewed inside a countable product of lines. Exponentiating the matrices preserves this law. For finitely many whole eigenspaces, the integral of the derivative of any smooth function of the coordinates along the matrix field is zero by the chain rule and $\Div Y=0$. Apply this also after the finite matrix flow and differentiate the integral. This proves invariance in the product, hence invariance of the support. Since eigenfunctions separate points by uniform heat approximation, the evaluation map is a homeomorphism onto the support. This gives a continuous action on $K$.
+
+The pullbacks commute with the heat semigroup and are multiplicative. They preserve squared gradient lengths by the semigroup formula for the energy density, or by polarization and testing the Dirichlet energy of products. Hence they preserve the metric by Sobolev-to-Lipschitz and the same assertion for inverses. Finite spectral sums approximate one-Lipschitz functions uniformly with Lipschitz constants at most $1+o(1)$ by heat smoothing and then truncation at fixed positive time. The derivative bound $|Yf|\le\Lip(f)$ holds everywhere for finite sums by continuity. Apply it to these approximations to get the speed assertion. The generator on Lipschitz functions agrees in $L^2$ with $Y$ by approximation in $W^{1,2}$ and closedness of the generator.
+\end{proof}
+
+\section{The orbit space}\label{cyl3:S3}
+Assume $Y$ is nonzero in $L^2$. Its flow has closure a positive-dimensional torus $G$ by the Lie group theorem \cite{arXiv-1609.02098}. The quotient $Q=K/G$ is $\RCD(0,5)$ for the pushforward of $\nu$, and almost every stabilizer is trivial. Indeed the quotient and principal orbit theorems of \cite{arXiv-1704.05428} apply. The principal stabilizer of an effective abelian action fixes almost every point and hence every point. We recall the elementary dimension and coordinate details, so a Lipschitz orbit bound in all torus directions is unnecessary.
+
+Near a free orbit there are Lipschitz equivariant functions into $G$ with $G$ acting by translation. For each basis character take the same character on the orbit, approximate uniformly there by Lipschitz functions, extend the approximants and average with the character to obtain an equivariant complex function nonzero on this orbit. Divide by the modulus on a smaller invariant neighborhood. The orbit is homeomorphic to $G$ by compactness. If $Q$ is a point, a character nonconstant along the flow thus gives a Lipschitz circle-valued function with constant nonzero angular derivative on $Y$. Its angle differential contradicts Section~\ref{cyl3:sec:input}.
+
+Otherwise, writing $k$ for the essential dimension of $Q$, on such a neighborhood the map consisting of the equivariant function and the quotient map is Lipschitz into $G\times Q$. The image measure is the product of Haar probability and the quotient measure there, by invariance. On the rectifiable pieces of $Q$ this product is absolutely continuous in dimension $\dim G+k$. Since $\nu$ is concentrated on countably many two-dimensional rectifiable pieces, $\dim G+k\le2$. Thus $G$ is a circle and $Q$ is a circle or compact interval \cite{arXiv-1505.00420}. Use the flow parameter as the group coordinate, of period $P>0$. In an interior length coordinate $x$ on $Q$ the quotient measure is $\rho(x)\,\dd x$, with $\rho$ positive and locally Lipschitz by the one-dimensional curvature-dimension inequality.
+
+Every interior orbit is free. To see this, take a short minimizing segment of $Q$ with the given point in its interior and free orbits at the two ends. Lift to a minimizing geodesic between the end orbits realizing their quotient distance. Any stabilizer at the intermediate point can be applied to the second part. The resulting concatenation still realizes the quotient distance, so nonbranching \cite{arXiv-2009.07956} forces the second part to be fixed. This proves the assertion.
+
+If there is no fixed orbit, there is a global Lipschitz circle-valued function transforming by a nonzero character. In fact over an interval take a geodesic realizing the distance of the end orbits as a continuous section. Over a circle take local sections on consecutive arcs and match at the endpoints by rotations, allowing a continuous interpolating rotation on the last arc. In the interval case take a positive multiple of both finite stabilizer orders at the ends. The corresponding character on orbits based at the section gives a continuous equivariant function, by the compact quotient description from the section times $G$. In the circle case use the first character. Approximate by a Lipschitz equivariant function and normalize as above. This again contradicts Section~\ref{cyl3:sec:input}. It suffices to rule out an interval with a fixed point over $x=0$.
+
+\section{Coordinates over the interior}\label{cyl3:S4}
+Write $Q=[0,a]$ and use the letter $x$ also for the quotient coordinate on $K$. Then $|\dd x|=1$ almost everywhere in the interior by the distance function property since $x$ is the distance to the initial orbit. In a local equivariant circle coordinate $z_0$ the measure is $\rho(x)\,\dd x\,\dd z_0/P$ by invariance.
+
+On any sufficiently small open subinterval in the interior choose $z_0$ Lipschitz equivariant of period $P$, using local real lifts in differential expressions. We have
+\[
+                 Yx=0,\qquad Yz_0=1,\qquad t\ge 1/\Lip(z_0)
+\]
+almost everywhere, with the last bound using the circle metric of period $P$. These identities follow by differentiation of the action, using Lemma~\ref{cyl3:le:flow} in local charts. The scalars $t$ and $\alpha=\ip{\dd z_0}{\dd x}$ are invariant, hence measurable functions of $x$. Replace $z_0$ by
+\[
+                   z=z_0-\int_{x_*}^{x}\alpha(u)\,\dd u
+                           \pmod P .
+\]
+Then
+\begin{equation}\label{cyl3:eq:z}
+          \dd z=t^{-2}Y\dual,\qquad
+            |\dd z|=1/t,\qquad \Delta z=0 .
+\end{equation}
+The first two follow from the two-dimensional tangent space. For the third use the divergence-free field $Y$ and invariance of $t$, testing first on local lifts with compact supports and integrating along orbits. The corrected coordinates from different subintervals differ by constants on overlaps by the vanishing derivative. Thus they patch, after adding constants, on the interval $0<x<a$ to a locally Lipschitz circle coordinate, equivariant for the first character.
+
+On compact substrips a real lift of $z$ is Lipschitz harmonic with locally square-integrable Hessian. Thus $t^2=|\dd z|^{-2}$ is locally Sobolev, and $Y=t^2\nabla z$ has its intrinsic derivative by the product rule. An invariant Sobolev function corresponds locally to an ordinary one-dimensional Sobolev function of $x$, with the same derivative norm. To see this, approximate by Lipschitz functions and average over the circle. Use $|\dd x|=1$ and the locally positive continuous density. In particular $Yt=0$.
+
+\section{Superharmonicity of the squared speed}\label{cyl3:S5}
+\begin{lemma}\label{cyl3:T3}\label{cyl3:le:normal}
+On the interior strips $\nabla Y$ is skew and
+\begin{equation}\label{cyl3:eq:norm}
+                    \sum_{a,b}|\ip{\HHv_{ab}}{Y}|^2
+                                  \ge |\nabla Y|^2
+\end{equation}
+almost everywhere.
+\end{lemma}
+\begin{proof}
+All operations are on the determinant regions of Section~\ref{cyl3:sec:input}. Set $s=(1-t^2)^{1/2}$. On $s=0$, $JT$ is horizontal, so $\nabla Y=0$ there by locality in the parallel equation. On $0<t<1$ write
+\[
+          X=Y/t=t JT+s w,\qquad n=s JT-t w ,
+\]
+where $w$ is a unit vector in the complex orthogonal complement of $T,JT$. The remaining horizontal direction in $TK$ is $e=Jw$ up to sign. Indeed it is perpendicular to $JT,w$ and $\Omega(T,X,\cdot)$ vanishes on it, so it belongs to the complex span of $T,w$. Complete the frame of the four-dimensional orthogonal complement by $B,C=JB$ with the volume normalization. Then $n,B,C$ are the vertical directions. Use additional positive thresholds for $s,t$ when making the frame changes.
+
+Each $S_a$ fixes $T,JT$ infinitesimally and acts by $\mathfrak{su}(2)$ on the complement. In the indicated frame its action is
+\begin{align*}
+  S_a w&=A_a e+D_a B+E_a C,&
+  S_a e&=-A_a w-E_a B+D_a C,\\
+  S_a B&=-D_a w+E_a e-A_a C,&
+  S_a C&=-E_a w-D_a e+A_a B .
+\end{align*}
+This follows by complex linearity, skewness and zero complex trace. Thus
+\[
+   \HHv_{an}=t A_a e,\qquad
+   \HHv_{aB}=sD_a X-E_a e,\qquad
+   \HHv_{aC}=sE_a X+D_a e .
+\]
+By symmetry,
+\begin{equation}\label{cyl3:eq:sym}
+ D_n=E_n=A_B=A_C=0,\qquad E_B=D_C,\qquad D_B=-E_C .
+\end{equation}
+Now $[B,C]=0$ and on the plane of $B,C$ the two columns $[n,B],[n,C]$ are the columns of
+\[
+               \begin{pmatrix}
+                     tD_B&A_n+tE_B\\
+                     -A_n+tE_B&-tD_B
+               \end{pmatrix}.
+\]
+This is where the bracket estimate enters. It gives zero determinant, so
+\begin{equation}\label{cyl3:eq:zero}
+                       A_n^2=t^2(D_B^2+E_B^2).
+\end{equation}
+Since $JT=Y+s n$ is parallel, $\nabla Y=-s\BB_n$. The block $\BB_n$ rotates $X,e$ infinitesimally with coefficient $s A_n$. This proves skewness and gives
+\[
+   |\nabla Y|^2=2s^4 A_n^2,\qquad
+   \sum_{a,b}|\ip{\HHv_{ab}}{Y}|^2
+              =2s^2 t^2(D_B^2+E_B^2)=2s^2 A_n^2 .
+\]
+This proves \eqref{cyl3:eq:norm}.
+\end{proof}
+
+\begin{proposition}\label{cyl3:T4}\label{cyl3:pr:fixed}
+There can be no fixed orbit over $x=0$.
+\end{proposition}
+\begin{proof}
+Use a real lift of $z$ and write $l=|\dd z|=t^{-1}\ge1$. The two-dimensional Hessian has squared norm at least $2|\dd l|^2$. In fact its column along the unit gradient is $\dd l$ and is perpendicular to this gradient by $Yt=0$. Symmetry therefore counts its squared norm twice. Similarly the skew endomorphism $\nabla Y$ has squared norm $2|\dd t|^2$. By \eqref{cyl3:eq:z} and Lemma~\ref{cyl3:le:normal}, the normal term in \eqref{cyl3:eq:hod} is at least $2t^{-4}|\dd t|^2=2|\dd l|^2$. Dropping all other nonnegative terms, and testing with an axial bump if necessary, gives
+\[
+         \tfrac12\Delta_K l^2\ge4|\dd l|^2\nu .
+\]
+The chain rule with the decreasing function $u\mapsto u^{-1}$ now gives
+\[
+       \Delta_K(t^2)=-l^{-4}\Delta_K(l^2)+8l^{-4}|\dd l|^2\nu\le0 .
+\]
+These measure inequalities are local on the open strip, where $l$ is locally bounded and bounded below. Testing by nonnegative functions of $x$ shows that $\rho(t^2)'$ has a nonincreasing representative there.
+
+If the initial orbit is a fixed point $p$, its distance coordinate is $x$, hence
+\[
+                     \int_0^b \rho(x)\,\dd x\le C b^2 .
+\]
+On $(b/2,b)$ Cauchy--Schwarz gives a fixed positive lower bound for the integral of $1/\rho$. Consequently $\int_0^b 1/\rho=\infty$. A positive value of $\rho(t^2)'$ anywhere in the interior at a Lebesgue point now contradicts boundedness of $t^2$ by integration toward zero. Thus $t^2$ is nonincreasing. It is bounded below near $x=0$ by a positive number, since it is bounded below on inner strips.
+
+The circle-valued function $\exp(2\pi\sqrt{-1}\,z/P)$ therefore has bounded gradient in a punctured neighborhood of $p$. It extends as a Sobolev function with bounded gradient across $p$. Indeed multiply its real and imaginary parts by cutoffs vanishing on $B_b(p)$ and equal to one outside $B_{2b}(p)$, with gradient $O(b^{-1})$. The volume bound gives bounded energy, hence weak Sobolev compactness, and the gradient is identified off the null point by locality. Local Sobolev-to-Lipschitz gives a continuous extension. The modulus is one and equivariance persists at $p$ by continuity, impossible at a fixed point. This proves the proposition.
+\end{proof}
+
+It follows that $Y=0$. Since the three-plane contains a complex line, and $JT$ is vertical, the complex line is precisely $TK$.
+
+\section{The complex surface directions}\label{cyl3:S6}
+We finish the proof of Theorem~\ref{cyl3:th:main}. Take $n=JT$, $w=X$ any unit vector of $TK$, $e=Jw$, and $B,C$ as before. The same matrix formulas apply with $s=1,t=0$. Symmetry gives
+\[
+                D_n=E_n=0,\qquad E_B=D_C,\qquad D_B=-E_C .
+\]
+Also $A_n=0$ since $n$ is parallel and $\BB_n=0$. Thus $[n,B]=[n,C]=0$ and $[B,C]=A_B B+A_C C$. Centrality of the image gives $A_B=A_C=0$. The vertical bracket vanishes. Furthermore $\sum_a\HHv_{aa}=0$ by the displayed identities. In particular
+\[
+                         \Delta_K u=\tr\Hess_K u
+\]
+for Laplacian tests on $K$, using the product and interior cutoffs. The trace identity extends by approximation in graph norm. The improved Bochner inequality \cite{arXiv-1412.0441} therefore gives $\RCD(0,2)$, using $|\Hess u|^2\ge(\Delta u)^2/2$ and the Bochner characterization. Since the essential dimension is two, $\nu$ is proportional to $\HHH^2$ by rectifiability and the noncollapse theorem \cite{arXiv-2110.02420}. The theorem of Lytchak and Stadler \cite{arXiv-1812.08225} makes $K$ a nonnegatively curved Alexandrov surface, possibly at this stage with boundary.
+
+For the topology, $\sigma=\omega_H|_{TK}$ is a unit two-form almost everywhere with
+\[
+                   \int_K\ip{\sigma}{\dd A}\,\dd\nu=0
+\]
+for every elementary Lipschitz one-form $A$. This follows from the horizontal coclosedness in Lemma~\ref{cyl:T4}, or directly by testing on a strip. We explain why $H^2(K,\R)\ne0$ without assuming orientability. Take an interior Euclidean regular point and a sufficiently Euclidean ball about it. Use the harmonic coordinate homeomorphism on an inner region in \cite[Theorem~5.8]{arXiv-2412.19288}, with positive absolute Jacobian almost everywhere. The area formula and the displayed identity make the sign of $\sigma$ in these coordinates constant almost everywhere on a connected inner coordinate disk. Indeed testing against coordinate one-forms with smooth compactly supported coefficients says that both distributional derivatives of that sign are zero. Consequently there is a Lipschitz map $K\to S^2$ constant off the disk, obtained by composing the chart with a smooth degree-one bump, whose pullback of the sphere area form pairs nontrivially with $\sigma$.
+
+If $H^2(K,\R)=0$, this pairing must vanish. One justification is to represent the sphere area class by an alternating real cocycle of a finite triangulation and a smooth partition supported in open stars. Its finite form agrees with the normalized area form modulo a smooth derivative by ordinary de Rham theory. Pull back the partition and refine the cover on $K$. The pulled-back real cocycle becomes a coboundary after finite refinement since a compact topological surface with or without boundary is triangulable and its real \v Cech and singular cohomology agree. The interpolation calculation of Section~\ref{cyl:S2} now makes the pulled-back form exact with an elementary Lipschitz primitive. All smooth primitives on the sphere can be expressed as finite sums of smooth coefficients times differentials by a smooth partition. This contradicts the nonzero pairing.
+
+Thus $K$ is closed and orientable. A closed orientable surface of nonnegative Alexandrov curvature is either a topological sphere or a flat torus. For instance, if the fundamental group is infinite the complete universal cover contains a line by cocompactness. Apply the splitting theorem there. The transverse factor is a line since the cover is a simply connected surface without boundary. The resulting orientable compact flat quotient is a torus. In the finite fundamental group case use the classification of surfaces. This completes the proof.

@@ -1,0 +1,256 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\dvol}{\dd\mathrm{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\MF}{\mathcal M}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ph}{\Phi}
+\newcommand{\gi}{\gamma_i}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\oscB}{\operatorname{osc}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\volm}{\mathrm{vol}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\scal}[2]{(#1)^{-1}#2}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\dnu}{\dd\nu}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dm}{\dd\mathfrak m}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Test}{\mathrm{Test}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\grad}{\nabla}
+\newcommand{\Lipb}{\mathrm{Lip}}
+\newcommand{\oscmean}{\operatorname{osc}_2}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ent}{\mathcal N}
+\newcommand{\mm}{\mathcal W}
+\newcommand{\GI}{\mathcal I}
+\newcommand{\LipX}{\mathrm{Lip}(X)}
+\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
+\newcommand{\Hor}{\mathcal U}
+\newcommand{\Ver}{\mathcal V}
+\newcommand{\Lin}{\mathcal L}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\Ang}{\mathcal A}
+\newcommand{\Bun}{\mathcal B}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\HessA}{\mathsf H}
+\newcommand{\dual}{^\flat}
+\newcommand{\fint}{\mathop{\rlap{\raise.20ex\hbox{\scriptsize$-$}}\!\int}\nolimits}
+\newcommand{\RZ}{\R/\Z}
+\newcommand{\volor}{\mathrm{or}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\trK}{\operatorname{tr}_K}
+\newcommand{\HHv}{\mathsf H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\sg}{\sigma}
+
+\section{The cylinder}\label{sph:S1}
+Take closed connected Ricci-flat K\"ahler threefolds $M_i$ with parallel complex volume forms of standard norm and bounded third Betti numbers. Write $g_i$ for the original metrics and use units $s_i>0$. Set
+\[
+ h_i=s_i^{-2}g_i,\qquad B_i=\vol_{g_i}B_{s_i}(p_i),\qquad
+           \m_i=B_i^{-1}\dvol_{g_i}.
+\]
+Suppose there is pointed measured Gromov--Hausdorff convergence to
+\[
+                    Y=\R\times K,\qquad\dm=\dd r\,\dd\nu,
+\]
+where $K$ is compact of essential dimension two. With ordinary Hodge minima $\lambda_{j,i}$ on integral cohomology modulo torsion for $g_i$ and the square-zero minimum $\lambda^0_{2,i}$ of Chapter~\ref{ch:reallat}, assume
+\begin{equation}\label{sph:eq:min}
+           \Lambda^0_{2,i}=\frac{s_i^2\lambda^0_{2,i}}{\sqrt{B_i}}\to\infty,
+           \qquad \Lambda_{3,i}=\frac{s_i^3\lambda_{3,i}}{\sqrt{B_i}}\to\infty .
+\end{equation}
+Use the local comparison lengths of Corollary~\ref{localvol:th:lengths} on balls of fixed size in $h_i$, with the first three directions of size comparable to one on bounded regions. Write $a_i\to0$ for the fourth length in these units and assume
+\begin{equation}\label{sph:eq:rate}
+                           a_i\Lambda_{3,i}\to\infty .
+\end{equation}
+More explicitly, the estimates on the three short lengths $a_i\ge b_i\ge c_i$ used here are
+\begin{equation}\label{sph:eq:volume}
+   \m_i(B^{h_i}_t(z))\asymp_{R,\epsilon}
+           t^3\prod_{u\in\{a_i,b_i,c_i\}}\min(1,t/u),
+                          \qquad 0<t\le1 ,
+\end{equation}
+outside sets of mass at most $\epsilon$ in each fixed $R$-ball, with factors counted with multiplicity. One may use these estimates as the definition of the comparison lengths. Estimates from different fixed balls centered at $p_i$ agree up to constants by testing on their common part. For the application to globally selected centers we check these estimates directly below.
+
+Use the conclusions of Theorem~\ref{cyl3:T1}. Thus the axial unit field $T=\partial_r$ and its rotation $n=JT$ are parallel in the measured real six-space $\EE$ of the limit. The horizontal tangent space $\Hor=\R T\oplus TK$ contains the complex line $TK$. The normal space is
+\[
+       \Ver=\R n\oplus\WW,\qquad
+                 \WW=(\Hor+J\Hor)^\perp .
+\]
+The space $K$ is an oriented closed nonnegatively curved Alexandrov surface, with $\nu$ proportional to $\HHH^2$. Its orientation is given by the horizontal K\"ahler form. The assumption on the square-zero minimum in \eqref{sph:eq:min} is used in this input.
+
+At the first short scale $a_i$, the typical products are $\R^3\times T_y$ with $T_y$ a flat torus. We use the period lattice $\Lambda_y$ and angular subspace $\Ang_y\subset\Ver_y$ of Section~\ref{ang:S2}. The rank is the size of the first block of comparable short lengths, after extraction.
+\begin{theorem}\label{sph:T1}\label{sph:th:main}
+Under the above assumptions, we have
+\[
+                        \Ang_y=\R n_y
+                           \qquad\text{almost everywhere}.
+\]
+In particular $b_i=o(a_i)$.
+\end{theorem}
+
+The field calculation is shared with Chapter~\ref{ch:flux3}. Its only local hypotheses are recorded below. The other main inputs are the recovery and variation of the angular data Lemmas~\ref{nil:T2}--\ref{nil:T3} and Proposition~\ref{nil:T4} and the polygon argument Sections~\ref{ang:S4}--\ref{ang:S6}. We give the localization, the control at singular points of the surface and the treatment of higher rank transport.
+
+\section{The normal derivative on test gradients}\label{sph:sec:H}\label{sph:S2}
+We describe the coefficients of the ambient Hessian. For a horizontal vector $X$ denote the normal-normal Hessian block by $\HHv(X)$, a self-adjoint endomorphism of $\Ver$. In the notation of Section~\ref{nil:S6} it has entries $\ip{H_{ab}}{X}$. The horizontal-to-normal mixed terms of a lifted Hessian vanish in the limiting connection. In fact $T,n$ are parallel, the normal bracket is zero, and the matrix formulas in Section~\ref{cyl3:S6} give the following form. For a unit $B\in\WW$, $C=JB$,
+\begin{equation}\label{sph:eq:H}
+ \HHv(T)=0,\qquad \HHv(X)n=0,\qquad
+ \HHv(X)|_{\WW}=
+        \begin{pmatrix} P\cdot X& JP\cdot X\\
+                         JP\cdot X&-P\cdot X\end{pmatrix}
+                       \quad (X\in TK).
+\end{equation}
+Here $P\in TK$ depends on the unit frame but $|P|$ does not. To check the formulas, the horizontal skew parts $B_a$ kill $T$, so only their rotations of $TK$ remain. The $\mathfrak{su}(3)$ trace and the vanishing bracket matrix of Corollary~\ref{nil:T6} make all these rotations zero since $\HHv(T)=0$. Symmetry of $H_{ab}$ and $S_a C=JS_aB$ give \eqref{sph:eq:H}. In particular the horizontal and normal bundles are preserved by horizontal differentiation, and the tangent connection on $K$ is the ordinary intrinsic one. We use these statements with determinant cutoffs in frames as in Chapter~\ref{ch:five}. The ambient tensors $J,\Omega$ have their parallel derivative rules there.
+
+\begin{lemma}\label{sph:T2}\label{sph:le:energy}
+On bounded open strips a countable family of heat gradient frames covers quasi-every point. For a heat test $v$ on $K$, regarded as a function on the strip, put $X=\nabla v$. Then
+\begin{equation}\label{sph:bound}
+     2|P|^2|X|^2=|\HHv(X)|^2
+                  \le \Gamma_{2,K}^{\rm ac}(v) ,
+    \qquad
+    \int_K\Gamma_{2,K}^{\rm ac}(v)\,\dd\nu\le\int_K(\Delta_K v)^2\,\dd\nu .
+\end{equation}
+Here $\Gamma_{2,K}^{\rm ac}$ is the density of the absolutely continuous part of the Bochner measure relative to $\nu$.
+\end{lemma}
+\begin{proof}
+The cylinder is noncollapsed $\RCD(0,3)$ up to a constant normalization by Theorem~\ref{cyl3:T1} and its proof. Use Corollary~\ref{lastdir:co:rank} with $d=3$ on this pointed limit. A nonregular point of the closed Alexandrov surface has angle strictly smaller than $2\pi$. There are only countably many such points since each carries a positive atom of the finite curvature measure. Their products with bounded axial intervals have zero capacity by a logarithmic cutoff in the surface distance and an axial cutoff, using $\nu(B_t)\le C t^2$.
+
+For \eqref{sph:bound} use \eqref{sph:eq:H} and the ambient Bochner inequality as in \eqref{cyl3:eq:hod}. For heat tests in place of harmonic functions, lift after an axial cutoff on a wider strip. The extra term in $\Gamma_2$ passes by strong convergence of the gradients and Laplacians after integration by parts. Equivalently take finite sums of product heat functions and approximate the localized test in graph norm. For clarity the integrated expression against a smooth test weight $\phi$ is
+\[
+ \tfrac12\int|\dd v|^2\Delta\phi\,\dm+
+ \int(\phi\Delta v+\ip{\dd\phi}{\dd v})\Delta v\,\dm .
+\]
+It is continuous in that norm for fixed bounded weight with bounded gradient and Laplacian. Use products of test weights on the two factors, or their heat regularizations. Lower semicontinuity of the squared normal block gives the inequality of measures on the inner strip, where the left Bochner measure is $\dd r$ times the surface one. Integrating over $K$ gives the last bound.
+\end{proof}
+
+\section{Transport on a strip}\label{sph:sec:transport}\label{sph:S3}
+
+Use open bounded strips $(-R,R)\times K$ and allow larger strips for the constructions. The horizontal space is oriented using $T$ and the K\"ahler orientation of the surface. All measures and norms on the approximating spaces here are in $h_i,\m_i$ unless specified otherwise.
+
+We apply the construction of Sections~\ref{ang:S2} and~\ref{ang:S4}--\ref{ang:S6}. We detail the local version. At scale $a_i$ the typical product with measure divided by $a_i^3$ is
+\[
+    \R^3\times\Ang_y/\Lambda_y,\qquad
+                            w_0(y)\,\dd x\,\dd\mu_y ,
+\]
+where $\mu_y$ is Haar probability and $0<w_0<\infty$. This follows from \eqref{sph:eq:volume} and the local frame argument. Local weak limits and strong convergence of the bounded coefficient data use the same compactness on fixed balls as Corollary~\ref{localvol:T4}. For heat kernels on the noncompact limit use fixed positive times with poles in bounded regions. On larger strips the lifts have the usual uniform gradient and Laplacian bounds, including gradients of the Laplacians. These bounds follow by semigroup splitting, the local Gaussian estimates and doubling. The scalar observations for the diagonal logarithms are used only with bounded smooth truncations, for which the local derivative estimates of Section~\ref{ang:S2} suffice. For instance the commutator estimate uses local maximal functions, with the contribution from outside a larger fixed ball exponentially small in $1/a_i^2$. One can use the heat fields globally in this estimate, since they and their derivatives of the orders entering the integral have global bounded or $L^2$ bounds at fixed time with poles in the bounded region. No global bound on the centered logarithms on a long cylinder is required.
+
+Sample vertices in the strip with normalized restricted measure, using the approximating laws on a bounded region converging to that strip with bounded densities. These can be obtained by restricting the measures in a common realization since the strip has null boundary. All segments stay in a larger bounded region and the limiting segments stay in the original strip by the product structure. Bounded compression has constants depending on the strip. Lemma~\ref{sph:le:energy} supplies full frames along almost every segment without any assumption about the rest of the limit. The finite frame cover, maximal estimates and small-scale transport of Lemma~\ref{ang:T4} therefore apply. The six-fields with angular data have continuous Gram and tensor values in the chosen frames along the paths. Orientations agree with the one just specified, since the axial gradient and the surface K\"ahler form give that orientation along the full-rank paths.
+
+In the polygon argument use an orthonormal harmonic three-basis for the whole $M_i$ with $L^2(\m_i)$ norms one in $h_i$ units. Their local maximal function integrals along the polygons are bounded as in Section~\ref{ang:S4}. The closed integral three-class constructed in Proposition~\ref{ang:T5} has harmonic norm $O(1/a_i)$ in these units, which is $o(\Lambda_{3,i})$ by \eqref{sph:eq:rate}. This proves the same polygon identity, including at vertices with multiple incident edges. We obtain measurable real-linear maps
+\[
+                  F_y:\Lambda_y^*\otimes\R\longrightarrow\C .
+\]
+In what follows we identify angular covectors with vectors by the metric. If $\lambda$ is a continuously transported dual lattice vector along an edge, then
+\begin{equation}\label{sph:eq:dev}
+      \frac{\dd}{\dd t}F_{\gamma(t)}(\lambda(t))=
+              w_0\ip{\Omega}{(\iota_{\dot\gamma}\vol_{\Hor})\wedge\lambda}.
+\end{equation}
+The values are absolutely continuous along almost every edge, including the endpoints, in these bases by Lemmas~\ref{ang:T6} and~\ref{ang:T7}. For the restriction to a strip one uses the same conditional measure contraction argument for a fixed interior subdivision time. The conclusion extends along each such edge to all real constant combinations in a transported basis. We will also use the scalar assertion of Lemma~\ref{ang:T8}: an integrable squared bound on the derivative along these edges, by a scalar function times speed, gives local $W^{1,2}$ regularity and identifies the weak differential when the derivative is specified by a one-form. This follows on interior balls by exactly the segment argument there. The initial $L^2$ bound uses bounded compression and bounded diameter on the strip.
+
+\begin{lemma}\label{sph:T3}\label{sph:le:var}
+In the normal metric connection, the transport of any angular covector along almost every such edge obeys
+\begin{equation}\label{sph:eq:dual}
+                \nabla^\perp_{\dot\gamma}\lambda
+                               =-\HHv(\dot\gamma)\lambda .
+\end{equation}
+The mass factor $w_0$ is almost everywhere a positive constant.
+\end{lemma}
+\begin{proof}
+Apply the local assertion of Lemma~\ref{ang:transport} on the bounded strips just considered. The first variation is local here since the marked-point test is supported in the strip, the ends of the time integral have the uniform estimates following \eqref{nil:eq:tail}, and the remaining Gaussian tails outside a slightly larger strip vanish. For the endpoint estimate in this localization integrate the insertion coefficient only on the larger strip. Farther away the same majorant carries a factor $C\exp(-c/a_i^2)$, which absorbs the polynomial volume growth bound from doubling on annuli. The fixed-time heat fields with poles in a bounded region and their first derivatives have bounded $L^2$ norms by smoothing and Bochner. Thus no uniform bound on the total mass of the smooth spaces in strip units is needed. With $H=\HHv$ this proves \eqref{sph:eq:dual}.
+
+For the mass use Proposition~\ref{lengths:mass} on any enclosing ball with $s_i=a_i$. The required lower comparison follows from \eqref{sph:eq:volume}. Thus $w_0$ is the rectifiable density on the cylinder, constant by Theorem~\ref{cyl3:T1} and its proof.
+
+\end{proof}
+
+\section{A scalar estimate on the strip}\label{sph:S4}
+Work on one bounded open strip. We give a form of the estimate in Lemma~\ref{flux3:le:norm} that only involves test gradients on $K$. This will let us use the same angular field in both cases.
+
+\begin{lemma}\label{sph:scalar}
+Suppose $y\ge0$ is measurable and finite almost everywhere. In the sense of Section~\ref{sph:sec:transport} suppose $y_N=\min(y,N)$ for each positive integer $N$ is absolutely continuous on almost all segments with derivative given by a measurable one-form $\zeta_N$, and
+\[
+        \zeta_N(T)=0,\qquad
+        |\zeta_N|\le c y_N |P|+M,\qquad
+        c<\sqrt2,\quad M\in L^2 .
+\]
+Then $y$ is a function of the surface variable and belongs to $L^2(K,\nu)$.
+\end{lemma}
+\begin{proof}
+On each frame margin $|P|$ is square integrable, by the local Hessian bounds of a spanning family with bounded inverse. Apply the scalar criterion of Lemma~\ref{ang:T8} after multiplication by a frame cutoff. This gives the local Sobolev rule for $y_N$ with differential $\zeta_N$. In the axial direction the rule holds globally in distributions. Indeed on compact substrips remove a set of arbitrarily small capacity and use a finite partition on frame margins by Lemma~\ref{sph:le:energy}, as in Section~\ref{five:sec:NC}. Derivatives of the partition cancel. The capacity cost tends to zero by $|y_N|\le N$. This proves $\partial_r y_N=0$, hence the assertion about dependence by testing with products.
+
+Let $X=\nabla v$ for a heat test on $K$. Use a nonnegative smooth axial bump $\chi$ of integral one, and divide the measure on $K$ by its total mass here. With $d\mu=\chi\,\dd r\,\dd\nu/\nu(K)$ we have
+\[
+              \int y_N\Delta_K v\,d\mu=-\int\zeta_N(X)\,d\mu .
+\]
+Indeed use the same partition and integration by parts with $\chi X$, whose divergence is $\chi\Delta_K v$. The right side is integrable by \eqref{sph:bound} so the cutoffs can be removed. Hence
+\[
+ \left|\int y_N\Delta_K v\,d\mu\right|
+    \le \frac{c}{\sqrt2}\|y_N\|_{2,\mu}\|\Delta_K v\|_{2,\mu}
+                      +\|M\|_{2,\mu}\|\dd v\|_{2,\mu}.
+\]
+Extend by graph norm density and solve $\Delta_K v=y_N-\int y_N\,d\mu$. Poincar\'e gives $\|y_N-\int y_N\,d\mu\|_2\le(c/\sqrt2)\|y_N\|_2+C$. If the norms diverged, the mean divided by the norm would have positive lower limit. This is impossible since
+$\int y_N\,d\mu\le R+\mu(y>R)^{1/2}\|y_N\|_2$
+for every $R$. Monotone convergence proves the lemma.
+\end{proof}
+
+\section{The angular ranks}\label{sph:S5}
+Let $A$ be the covolume of the period lattice. Along the edges the logarithmic derivative of $A$ is the trace of $\HHv$ on $\Ang$, by \eqref{sph:eq:dual} applied to the exterior product of a basis of the dual lattice. For a velocity $X$ the eigenvalues of $\HHv(X)$ are $0,\pm |P||X_K|$ by \eqref{sph:eq:H}, so the trace on any subspace has absolute value at most $|P||X_K|$. Apply Lemma~\ref{sph:scalar} to $y=A^{-1}$ with $c=1$ and $M=0$. Thus $w_0/A$ and $w_0/\sqrt A$ are square integrable on bounded strips since $w_0$ is constant.
+
+The signed character calculation of Section~\ref{ang:S7} now applies, with the orientation given by the surface and the axis. The proof of Lemma~\ref{gap4:le:j} uses the same endpoint pairing in local units, that is, with $\m_i$ in place of the probability measure. The two scalar functions obtained using $\Psi$ have locally square integrable derivatives by the preceding bound. Their axial derivatives vanish since $\xi=T$ in the notation of Chapter~\ref{ch:ang}. Hence they belong to $W^{1,2}(K)$ by product slicing. The last integral in that calculation is taken over $K$ and vanishes by the coclosedness in Section~\ref{cyl3:S6}. We obtain
+\[
+    \dim\Ang=1\ \Longrightarrow\ \Ang=\R n,\qquad
+    \dim\Ang=2\ \Longrightarrow\ \Ang=\WW .
+\]
+
+Suppose the rank is two or three. In rank two $A$ is now constant, by vanishing of the trace on $\WW$ along almost every segment. In rank three the real kernel of $j$ is the transported plane $\WW$. Thus we can use \eqref{sph:eq:dev} on $\WW$ in both cases, even when the plane has no integral basis. The contradiction is given by the common field computation of Sections~\ref{flux3:sec:field}--\ref{flux3:divsec}. We give the precise substitutions so that the compact proof does not enter this step.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{sph:th:main}]
+In the notation there take $\LL=TK$, $\xi=T$, $a=q=k=0$ and set the constant normalization $A$ in the definition of the field equal to one. Thus $Q=w_0$. The isometry $R$ is parallel since $T,JT$ are parallel and the horizontal and normal spaces are preserved. Equation~\eqref{flux3:eq:Y} on the strip reads
+\[
+       \nabla_X Y=R^{-1}\HHv(X)R\,Y+w_0 X_K .
+\]
+This follows directly by differentiating the real part of \eqref{sph:eq:dev} against solutions of \eqref{sph:eq:dual}. By \eqref{sph:eq:H} we can apply Lemma~\ref{sph:scalar} to $|Y|$ with $c=1$ and $M=w_0$. The plane trace of the first term is zero as in \eqref{flux3:eq:divY}. Thus $\Div_{\m}Y=2w_0$ on frame margins by the localized bounded-field argument just after that equation. The same calculation uses only $|P|\in L^2$ on each margin and $Y\in L^2$ globally on the strip. Test with a nonzero nonnegative smooth axial bump. The frame partition and capacity cutoffs used in Lemma~\ref{sph:scalar} are valid since $Y\in L^2$. The bump gradient is perpendicular to $Y$, a contradiction. This excludes both ranks.
+\end{proof}

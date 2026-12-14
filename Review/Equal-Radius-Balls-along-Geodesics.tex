@@ -1,0 +1,163 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{Volumes along geodesics}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={Equal-radius balls along geodesics}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\begin{document}
+\notetitle{METRIC ESTIMATE}{Equal-radius balls along geodesics}{Exponential integrability of the largest logarithmic volume ratio}
+
+\noindent
+Choose two points independently in a ball, with normalized reference measure. How much can the volume of a ball change as its center moves along the entire minimizing segment, including the endpoints? We give an exponential moment estimate for the oscillation of the logarithm, simultaneously at every radius. The exponent depends only on the synthetic dimension bound. In particular the result applies to collapsed limits and to the manifolds before collapse.
+
+\section{A moment estimate}
+
+On a complete $\RCD(K,N)$ space with full support and measure $m$, $1<N<\infty$, write
+\[
+ \rho(x,y)=\sup_{s>0}\left|\log\frac{m(B_s(x))}{m(B_s(y))}\right|,\qquad
+ H(x,y)=\sup_{a,b\in[0,1]}\rho(\gamma(a),\gamma(b))
+\]
+on pairs with a unique constant-speed minimizing segment $\gamma$ from $x$ to $y$. For almost sure uniqueness and measure contraction we use \cite[Corollaries~1.4 and~1.5]{GRS}. These quantities are measurable by testing countable dense parameters and radii. The segment varies continuously on this set of pairs by properness. Put $H=0$ on its null complement. Write $K_-=\max\{-K,0\}$.
+
+\begin{theorem}\label{lengths:T3}\label{lengths:pr:flow}
+There are $c_N>0$ and $C_N<\infty$ such that on each ball $U=B_R(p)$
+\begin{equation}\label{lengths:eq:expvol}
+   \frac{1}{m(U)^2}\int_{U\times U}\exp(c_N H(x,y))\,\dd m(x)\,\dd m(y)
+                               \le C_N\exp(C_N R\sqrt{K_-}) .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Logarithmic cost of approaching the endpoints.} Take a unique segment of length at most $2R$. Choose $0<q\le1/4$ with $q^{-1}\le C_N(1+R\sqrt{K_-})$ and $K_-(6qR)^2\le N-1$. Let $0<t\le1/2$ and $h=\min(t,q)$. On $[t-h,t+2h]$ the segment is still unique, of length $l\le6qR$. Unless it is constant, scale this piece to length one. The rescaled space is $\RCD(-(N-1),N)$. By Deng \cite[Theorem~5.9(1)]{arXiv-2009.07956} all equal-radius balls centered on the middle third have comparable volumes for radii up to a dimensional constant in these units. Use a fixed trimming fraction $1/20$ there and a bounded number of parameter steps. Larger radii are handled by containment and Bishop comparison, since for $s\ge c l$ the ratio $m(B_{s+l})/m(B_s)$ at a fixed center is bounded by $(1+l/s)^N\exp(C_N l\sqrt{K_-})$.
+
+Thus $\rho$ between any two points with parameters in $[t,t+h]$ is at most $C_N$. Starting at $0<d<1/10$ the steps double the parameter until it reaches $q$, then add $q$. Stop at $1/2$ and argue from the other end as well. This gives
+\[
+ \sup_{a,b\in[d,1-d]}\rho(\gamma(a),\gamma(b))
+             \le C_N\big(1+R\sqrt{K_-}+\log(1/d)\big)=:L_d .
+\]
+
+\emph{The law of two new endpoints.} Sample $x,y$ independently with law $m|_U/m(U)$, and put $\nu=m/m(U)$ on the ambient space. Then
+\begin{equation}\label{lengths:trim}
+ \operatorname{Law}(\gamma(d),\gamma(1-d))\le
+    (1-2d)^{-N}\exp(C_N d R\sqrt{K_-})\,\nu\otimes\nu .
+\end{equation}
+Indeed contract $x$ a fraction $d$ towards $y$ using measure contraction. In the resulting product bound keep the restriction to pairs at distance at most $2R$. Now contract $y$ by $d/(1-d)$ towards the new first point. Uniqueness gives precisely the indicated subsegment. Each contraction by $\theta$ costs at most $(1-\theta)^{-N}\exp(C_N\theta R\sqrt{K_-})$ by the measure contraction formula and $\sinh((1-\theta)b)\ge(1-\theta)e^{-\theta b}\sinh b$ for $b\ge0$. This proves the joint bound.
+
+Both new points belong to $(1+2d)U$ and have $H\le L_d$. By \eqref{lengths:trim}, the $\nu\otimes\nu$ mass of $\{H\le L_d\}$ in the enlarged product is at least $(1-2d)^N\exp(-C_N dR\sqrt{K_-})$. The extra product mass is at most $(1+2d)^{2N}\exp(C_N dR\sqrt{K_-})-1$ by Bishop comparison. Hence
+\[
+             \Pr\{H(x,y)>L_d\}\le C_N d(1+R\sqrt{K_-}),
+\]
+using the trivial bound one if $dR\sqrt{K_-}>1$. Take $d=e^{-j}$, $j\ge3$, and sum the exponential tails with $c_N$ sufficiently small. This proves \eqref{lengths:eq:expvol}.
+\end{proof}
+
+\paragraph{Why both endpoints matter.}
+Two separate bounds on the marginal densities would give no estimate for the probability of a bad pair. The sequential contractions above retain the product bound. In particular, for $K\ge0$, if the sampling law on $U\times U$ has density at most $A$ relative to the product probability, then outside a set of probability at most $\eta$ the comparison factor is at most $(C_N A/\eta)^{1/c_N}$. No independence of the edges is needed to apply this to each edge of a finite polygon.
+
+\section{Consequences for densities and heat kernels}
+
+Write $d$ for the essential dimension of a nontrivial space. At almost every point,
+\[
+         w(x)=\lim_{s\downarrow0}\frac{m(B_s(x))}{\omega_d s^d}
+                                      \in(0,\infty)
+\]
+by rectifiability and constancy of the dimension \cite{arXiv-1701.03906,arXiv-1804.07128}. Here $\omega_d$ is Euclidean unit ball volume. Put $W=\log w$ almost everywhere. Along almost every segment as in the theorem, the lower $d$-density is positive and the upper $d$-density is finite at \emph{all} points, since one endpoint has this property and $H<\infty$.
+
+\begin{corollary}
+For $F=W$ or $F=\log m(B_s(\cdot))$ with arbitrary fixed $s>0$, set $F_U=m(U)^{-1}\int_U F\,\dd m$. Then
+\[
+       \frac{1}{m(U)}\int_U e^{c_N|F-F_U|}\,\dd m
+                          \le C_N e^{C_N R\sqrt{K_-}} .
+\]
+For $K\ge0$, all these functions have uniformly bounded mean oscillation. Moreover $w^\sigma$ is a Muckenhoupt $A_2$ weight relative to $m$ for $|\sigma|\le c_N$.
+\end{corollary}
+\begin{proof}
+We have $|F(x)-F(y)|\le\rho(x,y)\le H(x,y)$ almost everywhere. Fixing one typical $y$ first gives integrability of $F$ on $U$. Jensen's inequality gives the displayed bound. For the last conclusion integrate $e^{\sigma(W(x)-W(y))}$ in \eqref{lengths:eq:expvol}. This bounds the product of the averages of $w^\sigma$ and $w^{-\sigma}$.
+\end{proof}
+
+\begin{corollary}
+Let $p_t$ denote the heat kernel with respect to $m$. On every bounded ball,
+\[
+       -\log\!\big((4\pi t)^{d/2}p_t(x,x)\big)
+                 \longrightarrow W(x)\quad\text{in every finite }L^p
+\]
+as $t\downarrow0$. For $K=0$ the centered logarithms have exponential moments with a uniform dimensional bound on every ball at every positive time.
+\end{corollary}
+\begin{proof}
+The pointwise limit almost everywhere follows by the Euclidean measured tangent and heat kernel convergence \cite{arXiv-1701.03906}. On the diagonal $p_t(x,x)m(B_{\sqrt t}(x))$ is bounded above and below by positive constants depending only on $N$ for $tK_-\le1$, by the heat kernel bounds \cite{arXiv-1407.5289} after scaling. This gives the centered estimate by the preceding corollary. Fix a point $z$ of finite pointwise limit with $\exp(c_N\rho(\cdot,z))$ integrable on the ball. The absolute value of the logarithm is at most a fixed constant plus $\rho(\cdot,z)$ for small times. Dominated convergence applies.
+\end{proof}
+
+\section{Using one list of lengths}
+
+Suppose a closed Riemannian $n$-manifold of nonnegative Ricci curvature is equipped with its volume probability $\mu$. Take $N=\max(n,2)$. Suppose that on a set of measure at least $1/2$ each point $z$ admits a list of positive numbers $\ell_j(z)$ for which all radius-$r$ ball volumes there agree up to a fixed multiplicative factor $A$ with
+\[
+                         \prod_{j=1}^n\min(r,\ell_j(z)).
+\]
+Then one can fix a \emph{single} list with a random comparison factor whose $c_N$-moment is at most $4 C_N A^{c_N}$. Indeed take a ball containing the manifold. By \eqref{lengths:eq:expvol} one can choose an admissible $z$ with $\int \exp(c_N\rho(x,z))\,\dd\mu(x)\le4 C_N$. Keep the list at $z$ and use the factor $A\exp(\rho(x,z))$ at $x$. Thus a polynomial dependence on the reciprocal of the exceptional probability suffices. The existence of individual lists uses a separate geometric argument in Chapter 9 of the threefold manuscript.
+
+\paragraph{An upper bound on the possible exponent.}
+For an integer $N\ge2$, the half-line with $m=x^{N-1}\dd x$ is $\RCD(0,N)$. Indeed its Sobolev energy is quadratic by the one-dimensional formula, first away from zero and then by relaxation. Along a monotone optimal transport $T$, the $N$-th root of the weighted Jacobian $(T(x)/x)^{N-1}T'(x)$ is concave under interpolation from the identity to $T$ by concavity of the geometric mean. This gives the curvature-dimension inequality, initially for positive smooth densities on compact intervals in the interior and then by approximation. On the ball $U=(0,1)$ small-radius comparison gives $H(x,y)\ge (N-1)|\log(x/y)|$. The moment is infinite for $c_N\ge N/(N-1)$, even just testing $1/2<y<1$ and $x\downarrow0$.
+\begin{thebibliography}{99}\small\raggedright
+
+\bibitem{arXiv-1701.03906} L. Ambrosio, S. Honda and D. Tewodrose, \emph{Short-time behavior of the heat kernel and Weyl's law on $\RCD^*(K,N)$-spaces}, \href{https://arxiv.org/abs/1701.03906}{arXiv:1701.03906}.
+
+\bibitem{arXiv-1804.07128} E. Bruè and D. Semola, \emph{Constancy of the dimension for $\RCD(K,N)$ spaces via regularity of Lagrangian flows}, \href{https://arxiv.org/abs/1804.07128}{arXiv:1804.07128}.
+
+\bibitem{arXiv-2009.07956} Q. Deng, \emph{H\"older continuity of tangent cones in $\RCD(K,N)$ spaces and applications to non-branching}, \href{https://arxiv.org/abs/2009.07956}{arXiv:2009.07956}.
+
+\bibitem{GRS} N. Gigli, T. Rajala and K.-T. Sturm, \emph{Optimal maps and exponentiation on finite dimensional spaces with Ricci curvature bounded from below}, \href{https://arxiv.org/abs/1305.4849}{arXiv:1305.4849}.
+
+\bibitem{arXiv-1407.5289} R. Jiang, H. Li and H. Zhang, \emph{Heat kernel bounds on metric measure spaces and some applications}, \href{https://arxiv.org/abs/1407.5289}{arXiv:1407.5289}.
+
+\end{thebibliography}
+
+\end{document}

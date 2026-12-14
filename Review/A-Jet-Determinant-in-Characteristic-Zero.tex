@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{Ordinary jets and the diagonal}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={A jet determinant in characteristic zero}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\vol}{\operatorname{vol}}
+\begin{document}
+\notetitle{PROOF SIMPLIFICATION}{A jet determinant\\in characteristic zero}{A comparison on the projective bundle over two copies}
+\noindent
+An argument for the cone conjecture in dimension three uses two determinant comparisons. One concerns the projectivized cotangent bundle of a Calabi--Yau threefold. The other concerns a nef line bundle on the threefold itself. We give a common proof over $\C$. The key is a choice of weight vectors for the sections whose ordinary jets are wedged. This forces a single monomial in the fibre, leaving a genuine section of an external product on the base. To obtain a sufficiently high vanishing order we restrict the original sections to a thickening of a section over the diagonal, keeping an extra $v$ Taylor degrees.
+
+The motivation is the Frobenius comparison in \cite[\S6]{OAI} and \cite[Theorem~9.1]{LA}. Section~\ref{jet:finite} deduces the finite-data assertion used there under its stated bounds. The argument is local to this step of those preprints. It does not verify their other assertions or prove the cone conjecture on its own.
+
+\section{A comparison valid at every diagonal point}
+Let $W$ be a smooth connected complex projective variety of dimension $n\ge1$. Let $L$ be an integral Cartier divisor, $B$ a rational Cartier divisor, and $q$ a positive integer. On
+\[
+ Z_W=\PP_{W\times W}\big(\OO(L_1)\oplus\OO(L_2)\big),
+ \qquad F=B_1+B_2+qM
+\]
+use the quotient convention, with $M$ the tautological class and subscripts denoting the two factors. The two coordinate sections of this bundle are called the axes. Put $d=2n+1$. For $k\ge1$ integral with $kB$ Cartier and integers $m,v\ge1$ put
+\[
+ R=\binom{m+d}{d},\quad \theta=\frac{m}{(d+1)k},\qquad
+ J_{m,v}=\sum_{i=0}^{m+v-1}(m+v-i)\,
+ h^0\big(W,\Sym^i\OOm_W\otimes\OO(k(2B+qL))\big).
+\]
+To generate $m$-jets means to surject onto the local quotient by the $(m+1)$-st power of the maximal ideal, with the indicated line bundle as coefficient.
+
+\begin{lemma}[An ordinary jet determinant]\label{jet:compare}
+Suppose that $kF$ generates $m$-jets at some point off the axes. Then there are rational numbers $\lambda_1,\lambda_2\ge\theta$ with $\lambda_1+\lambda_2=q$ and a nonzero section
+\[
+ \sigma\in H^0(W\times W,Q_1\boxtimes Q_2),\qquad
+ Q_i=\OO_W\big(kR(B+\theta K_W+\lambda_i L)\big)
+\]
+such that at \emph{every} $x\in W$,
+\begin{equation}\label{jet:lower}
+              \ord_{(x,x)}\sigma\ge v(R-J_{m,v}).
+\end{equation}
+The divisors defining $Q_i$ have integral coefficients. Each left hand side is at most the sum of the maximum orders of sections of $Q_1,Q_2$ at $x$.
+\end{lemma}
+\begin{proof}
+Scale one summand of the bundle by $\C^\times$. From an eigenbasis of the full section space choose $R$ sections whose $m$-jets are independent at the specified point. Wedge these jets. The resulting nonzero eigensection belongs to the determinant of the principal parts bundle $\mathcal P^m(kF)$. By the filtration with terms $\Sym^j\OOm_{Z_W}\otimes\OO(kF)$ for $0\le j\le m$, the determinant has class
+\[
+ kR F+cK_{Z_W},\qquad
+ c=\sum_{j=1}^m\binom{j+d-1}{d}=\binom{m+d}{d+1}=kR\theta .
+\]
+Indeed symmetry gives each of the $d$ variables the same total exponent in degree $j$. The canonical class is
+\[
+ K_{Z_W}=-2M+(K_W+L)_1+(K_W+L)_2 .
+\]
+The degree in the fibre is therefore $b=kRq-2c\ge0$. After pushforward, its $b+1$ monomials have distinct weights. The canonical linearization can shift all weights by one common character, which does not change this decomposition. Thus the determinant has a single fibre monomial of bidegree $(b_1,b_2)$, $b_1+b_2=b$. Its coefficient is the claimed section $\sigma$, with $\lambda_i=(c+b_i)/(kR)$. Around any point off the axes this monomial is a unit in local frames.
+
+Over the diagonal take the section $T\simeq W$ given by addition $L\oplus L\to L$. It avoids the axes. The inverse image of the diagonal is $W\times\PP^1$ with $T$ constant in the second factor. Thus
+\[
+ 0\longrightarrow\OOm_W\longrightarrow N^*_{T/Z_W}
+                          \longrightarrow\OO_W\longrightarrow0 .
+\]
+As $T$ is regularly embedded, the restriction of $\OO(kF)$ to $\OO_{Z_W}/\mathcal I_T^{m+v}$ has a filtration with pieces
+\[
+ \Sym^i\OOm_W\otimes\OO(k(2B+qL)),\qquad
+                         0\le i\le j<m+v .
+\]
+Here $j$ indexes the power of the ideal and $i$ comes from filtering the $j$-th symmetric power of the conormal bundle. Hence the dimension of sections on this thickening is at most $J_{m,v}$.
+
+By a constant change of the $R$ chosen sections we can make at least $R-J_{m,v}$ vanish to order $m+v$ along $T$. The determinant changes only by a nonzero scalar. All Taylor coefficients through degree $m$ of each such column belong to $\mathcal I_T^v$, since each derivative costs at most one ideal power. This proves \eqref{jet:lower} because at the point over $(x,x)$ the monomial is a unit and smooth pullback preserves point orders.
+
+Finally take bases of sections of the $Q_i$ adapted to their vanishing orders at $x$. Leading forms are independent within each order, so the tensor products of leading forms are independent within each bidegree. Different bidegrees in disjoint parameters cannot cancel. The last assertion follows by K\"unneth.
+\end{proof}
+
+\begin{remark}\label{jet:filtration}
+One can add the contributions from all $v$. Use a basis of the chosen span adapted to its filtration by powers of $\mathcal I_T$. Each column of order $j$ contributes at least $(j-m)_+$ to the determinant order. Thus the right side of \eqref{jet:lower} can be increased to $\sum_{v\ge1}(R-J_{m,v})_+$. We need only $v=k$.
+\end{remark}
+
+\section{The comparison for a fixed flag}\label{jet:finite}
+
+In this section write $H$ for an ample rational divisor on $W$ and $w=H^n$. Fix a smooth integral flag
+\[
+   W=W_0\supset W_1\supset\cdots\supset W_{n-1}=C,\qquad
+   W_i\in |l_i H|_{W_{i-1}} .
+\]
+The $l_i$ are fixed positive integers clearing denominators. Put $\Lambda=\prod l_i$, so $[C]=\Lambda H^{n-1}$. Write $\mu_{\max}$ and $\mu_{\min}$ for the extreme Harder--Narasimhan slopes on $C$.
+
+\begin{lemma}\label{jet:flag}
+Let $G$ vary with $k$ among vector bundles with $\mu_{\max}(G|_C)\le k A\Lambda w$ for a fixed $A>0$. Then
+\[
+ h^0(W,G)\le \rk G\left(\frac{A^n w}{n!} k^n+O(k^{n-1})\right).
+\]
+The error inside the parentheses is independent of $G$.
+\end{lemma}
+\begin{proof}
+Restrict repeatedly along the flag after successively subtracting each member. This bounds the dimension by the sum of the dimensions on $C$ twisted by $-\sum b_i l_i H$ with nonnegative integer $b_i$. Each remainder vanishes after sufficiently many subtractions by ampleness. By the slope bound a summand vanishes if $\sum b_i l_i>kA$. Otherwise evaluation at one more point than the integer part of the slope bound gives at most
+\[
+             \rk G\left((kA-\textstyle\sum b_i l_i)\Lambda w+1\right)
+\]
+sections. The Riemann sum of $(A-\sum l_i x_i)_+$ on the positive orthant has integral $A^n/(n!\Lambda)$ and error $O(1/k)$, since the function is Lipschitz with bounded support there. This gives the assertion.
+\end{proof}
+
+\begin{proposition}\label{jet:fixed}
+Suppose $n\ge2$ and for some $\epsilon>0$ one has
+\[
+ 80\epsilon<3/4,\quad w\le(2\epsilon)^n,\quad
+ \mu_{\min}(\OOm_W|_C)\ge0,\quad
+ K_WH^{n-1}\le2w,\quad (2B+qL)H^{n-1}\le4w .
+\]
+Suppose there is a point $x\in W$ such that every nonzero section of $a(B+K_W/2+\lambda L)$ has order at most $40\epsilon a$ at $x$ whenever $a$ is a positive integer clearing denominators and $0\le\lambda\le q$ is rational. Then no $k_0 F$ with $k_0 B$ integral generates $(n+1)k_0$-jets at any point off the axes.
+\end{proposition}
+\begin{proof}
+If such jets are generated then the same holds for every multiple $k$ of $k_0$ with $m=(n+1)k$. In local frames, factor each monomial of degree at most $m$ into $k/k_0$ monomials of degree at most $(n+1)k_0$. Products of lifts have the specified initial monomials, giving surjectivity by the degree filtration.
+
+Apply Lemma~\ref{jet:compare} with $v=k$ and $\theta=1/2$. The normalized upper bound on the order of $\sigma$ at $(x,x)$ is $80\epsilon$, in units $kR$. We show $J_{m,k}<R/4$ for large $k$.
+
+The maximum slope of $\OOm_W|_C$ is at most its degree, hence at most $2\Lambda w$. For $i<(n+2)k$ each bundle in $J_{m,k}$ satisfies Lemma~\ref{jet:flag} with $A=2n+8$, using the slope inequality for symmetric powers over a complex curve. This inequality follows by filtering tensor powers by Harder--Narasimhan factors and using semistability of tensor products in characteristic zero. The sum of the ranks with their multiplicities is
+\[
+ \sum_{i=0}^{m+k-1}(m+k-i)\binom{n+i-1}{n-1}
+                        =\binom{m+k+n}{n+1}.
+\]
+Consequently
+\begin{align*}
+ \limsup_{k\to\infty}\frac{J_{m,k}}R
+ &\le w\binom{2n+1}{n}
+       \left(\frac{n+2}{n+1}\right)^{n+1}
+       \left(\frac{2n+8}{n+1}\right)^n\\
+ &\le \mathrm e(32\epsilon)^n
+       <\mathrm e(3/10)^2<\tfrac14 .
+\end{align*}
+Here the two central binomial coefficients in the odd row are equal, so each is at most $4^n$, and $(2n+8)/(n+1)\le4$. Now \eqref{jet:lower} gives order greater than $3kR/4$, a contradiction.
+\end{proof}
+
+\paragraph{Application to the finite-data assertions.}
+In \cite[Theorem~9.1]{LA} and \cite[\S6]{OAI}, take $L$ to be the line bundle denoted there by $S$, and $B$ their base twist. The required section bound follows directly on the point blowup $\rho$ with exceptional divisor $E$. The curve class $\gamma$ there pairs nonnegatively with effective divisors by the projection formula for its specified complete intersection. Pair the strict transform of the zero divisor with $\gamma$ and use
+\[
+  \rho^*(B+K_W/2+\lambda L)\cdot\gamma\le40\epsilon E\cdot\gamma,\qquad
+                          E\cdot\gamma>0.
+\]
+All hypotheses of Proposition~\ref{jet:fixed} now hold. The prescribed jets through order $(2n+2)k_0$ imply the smaller order used here. This proves the asserted incompatibility of the data.
+
+\section{Two comparisons on a Calabi--Yau threefold}
+
+Here we separate the determinant calculation from the harder geometry of finding the two jet scales. The statements in this section are conditional on specified numerical and local positivity assumptions. Let $X$ be a smooth complex projective threefold with $K_X\sim0$, and suppose $\OOm_X$ is semistable of degree zero on a smooth curve in a fixed complete-intersection flag for the given polarization. General sufficiently high divisible cuts have this property by the Ricci-flat metric and restriction \cite{Yau,Fle}.
+
+\subsection{A nef line bundle}
+
+Take $W=X$, a nef Cartier divisor $L$, and $B=H=P$ ample rational with $P-qL$ nef. Suppose
+\[
+ 0<\epsilon<10^{-5},\qquad P^3<2\epsilon^3,\qquad
+ \rho^*P-\tfrac14\epsilon E\ \text{nef}
+\]
+on a point blowup as above. The flag and intersection conditions of Proposition~\ref{jet:fixed} hold. A section of $a(P+\lambda L)$ for $0\le\lambda\le q$ has order at that point divided by $a$ at most
+\[
+       \frac{P^2(P+\lambda L)}{(\epsilon/4)^2}
+                      \le\frac{2P^3}{(\epsilon/4)^2}<64\epsilon .
+\]
+This follows by pairing its strict transform with the square of the nef test class. Apply Proposition~\ref{jet:fixed} with parameter $2\epsilon$. Thus no allowed $kF$ generates $4k$-jets off the axes. In particular this contradicts $8k$-jet generation, the bound obtained in the nef argument in the accompanying manuscript.
+
+\subsection{The cotangent bundle}
+
+Let $W=\PP_X(\OOm_X)$ with projection $\pi$, tautological class $L$, and $K_W=-3L$. Use an ample $P$ on a rational ray with $P^3=1$. Fix $u>0$ with $uP$ rational, write $B=uP$ also for its pullback, and put $D=B+qL$. We use the following numerical hypotheses,
+\begin{equation}\label{jet:point}
+ D^4L\ge0,\qquad \rho^*D-tE\ \text{nef},\qquad
+              t>0,\qquad D^5/t^4<1/4
+\end{equation}
+on the blowup of some point $x\in W$. Here $D$ is ample in the application. In this case $B$ is pulled back from a threefold. The estimate of $J_{m,k}$ therefore takes place on $X$ after a fibre calculation.
+
+\begin{proposition}\label{jet:bundle}
+Under \eqref{jet:point}, for $q^2u^3$ smaller than an absolute positive constant there is no $k_0F$ generating $6k_0$-jets away from the axes, for any $k_0$ with $k_0B$ Cartier.
+\end{proposition}
+\begin{proof}
+Again take multiples $k$ and $m=6k$, $v=k$, $\theta=1/2$. Then $Q_i/(kR)$ in additive notation equals $B+(\lambda_i-3/2)L$, with $\lambda_i\le q-1/2$. Pairing strict transforms with $(\rho^*D-tE)^4$ gives
+\[
+ \frac{\ord_x s_i}{kR}\le
+   \frac{D^4(B+(\lambda_i-3/2)L)}{t^4}
+                  \le D^5/t^4<1/4
+\]
+for each nonzero section $s_i$ of $Q_i$. It remains to bound the diagonal term.
+
+Filter $\Sym^i\OOm_W$ by the cotangent sequence of $\pi$. For $a+h=i$ the terms, after twisting by $k(2B+qL)$ and pushing down individually, are
+\[
+ \Sym^a\OOm_X\otimes V_h\otimes\OO_X(2kuP),
+ \qquad V_h=\pi_*(\Sym^h\Omega^1_{W/X}\otimes\OO_W(kqL)).
+\]
+The relative Euler sequence embeds $V_h$ into
+$\Sym^h\OOm_X\otimes\Sym^{kq-h}\OOm_X$, with the bundle zero for $h>kq$. The embedding has locally free quotient since it is induced from one fixed inclusion of representations in local frames. It gives the needed upper slope bound of zero on the flag curve before the line twist.
+
+For the rank use at most $\binom{kq+2}{2}$ points of a fibre plane at which evaluations detect all polynomials of degree $kq-h$ in homogeneous coordinates. Such points exist by successively reducing the evaluation kernel. Under the Euler embedding these evaluations also detect every section of the twisted symmetric relative cotangent bundle on the fibre. Its fibre dimension at a point is $h+1$, so
+\[
+                    \rk V_h\le(h+1)\binom{kq+2}{2}.
+\]
+The ranks of the factors $\Sym^a\OOm_X$ are $\binom{a+2}{2}$. Summing their products with $h+1$ over $a+h=i$ gives $\binom{i+4}{4}$. Apply the flag estimate on $X$ with twist $2kuP$. One may take $H=lP$ integral in Lemma~\ref{jet:flag}, with $A=2u/l$. We get
+\begin{align*}
+ J_{6k,k}
+ &\le\binom{7k+5}{6}\binom{kq+2}{2}
+       \left(\frac{8u^3}{6}k^3+O(k^2)\right),\\
+ \limsup_{k\to\infty}\frac{J_{6k,k}}{\binom{6k+11}{11}}
+ &\le\frac{7^6}{6!}\frac{11!}{6^{11}}\frac{2}{3}\,q^2u^3 .
+\end{align*}
+All data are fixed for this limit. For sufficiently small $q^2u^3$ the ratio is eventually below $1/4$. Lemma~\ref{jet:compare} gives the contradiction.
+\end{proof}
+
+\paragraph{Where this applies.}
+On the smooth modification $\PP_{W\times W}(\OO(L_1)\oplus\OO(L_2))$ of the elevenfold $\PP_{X\times X}((\OOm_X)_1\oplus(\OOm_X)_2)$, the class $F$ is the pullback of the corresponding polarization. The map is an isomorphism off the two coordinate subbundles. Jets generated there pull back unchanged. In the proposed cone argument $u$ lies between $q^{-3/4}$ and $2q^{-3/4}$, so $q^2u^3\le8q^{-1/4}$. On the indicated sequence $D^5$ is comparable to $q^{-1/4}$ and $t\ge (D^5)^{1/5}/16$. The resulting upper bound $16^4(D^5)^{1/5}$ tends to zero when $q$ is taken large first and the polarized threefold is then chosen sufficiently far along the sequence. The construction of such jet and intersection estimates is a separate geometric assertion.
+
+\begin{thebibliography}{99}\small\raggedright
+
+\bibitem{Fle} H. Flenner, \emph{Restrictions of semistable bundles on projective varieties}, Comment. Math. Helv. 59 (1984), 635--650.
+
+\bibitem{LA} OpenAI, \emph{Log abundance in characteristic zero}, \href{https://github.com/openai/math/tree/main/preprints/Log-abundance-in-characteristic-zero-September-24-2026}{preprint of 24 September 2026}, Theorem~9.1.
+
+\bibitem{OAI} OpenAI, \emph{Numerical semiampleness of nef adjoint divisors}, \href{https://github.com/openai/math/tree/main/preprints/Numerical-Semiampleness-of-Nef-Adjoint-Divisors-October-3-2026}{preprint of 3 October 2026}, especially Sections 4--6.
+
+\bibitem{Yau} S.-T. Yau, \emph{On the Ricci curvature of a compact Kähler manifold and the complex Monge--Ampère equation, I}, Comm. Pure Appl. Math. 31 (1978), 339--411.
+
+\end{thebibliography}
+
+\end{document}

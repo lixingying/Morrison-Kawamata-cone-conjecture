@@ -1,0 +1,342 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\dvol}{\dd\mathrm{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\MF}{\mathcal M}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ph}{\Phi}
+\newcommand{\gi}{\gamma_i}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\oscB}{\operatorname{osc}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\volm}{\mathrm{vol}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\scal}[2]{(#1)^{-1}#2}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\dnu}{\dd\nu}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dm}{\dd\mathfrak m}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Test}{\mathrm{Test}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\grad}{\nabla}
+\newcommand{\Lipb}{\mathrm{Lip}}
+\newcommand{\oscmean}{\operatorname{osc}_2}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ent}{\mathcal N}
+\newcommand{\mm}{\mathcal W}
+\newcommand{\GI}{\mathcal I}
+\newcommand{\LipX}{\mathrm{Lip}(X)}
+\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
+\newcommand{\fint}{\mathop{\rlap{\raise.20ex\hbox{\scriptsize$-$}}\!\int}\nolimits}
+\newcommand{\sW}{\mathsf W}
+\newcommand{\Ss}{\mathcal S}
+\newcommand{\HHaus}{\mathcal H}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\OOO}{\mathrm{O}}
+\newcommand{\vB}{\vartheta}
+\newcommand{\Cov}{\mathcal U}
+\newcommand{\act}{\mathcal F}
+\newcommand{\Ricci}{\mathrm{Ric}}
+\newcommand{\inj}{\mathrm{inj}}
+\newcommand{\Isom}{\mathrm{Isom}}
+\newcommand{\sing}{\mathrm{sing}}
+\newcommand{\Harm}{\mathscr H}
+\newcommand{\ray}{\gamma}
+
+\section{Statement}\label{fivep:S1}
+
+Let $(M_i,g_i)$ be closed connected Ricci-flat K\"ahler threefolds carrying unit parallel complex volume forms. Write $L_i=\diam(M_i,g_i)$, $V_i=\vol(M_i,g_i)$ and
+\[
+         \lambda_2(g_i)=\min\big\{\|\alpha\|_{L^2(g_i)}:
+       \alpha\ne0\text{ harmonic},\
+       [\alpha]\in\operatorname{im}\big(H^2(M_i,\Z)\to H^2(M_i,\R)\big)
+                      \big\},
+\]
+with the empty minimum equal to infinity. We normalize measures to probability. The metric in diameter units is $h_i=L_i^{-2}g_i$.
+
+\begin{theorem}\label{fivep:T1}\label{fivep:th:main}
+Suppose $(M_i,h_i)$ have a measured Gromov--Hausdorff limit $X$ of essential dimension five. Then for all sufficiently large $i$ there exist closed real two-forms on $M_i$ representing nonzero integral classes in real cohomology, with norms pointwise bounded in $h_i$ by a constant independent of $i$. In particular
+\begin{equation}\label{fivep:eq:final}
+                         \lambda_2(g_i)\le C V_i^{1/2} L_i^{-2}.
+\end{equation}
+\end{theorem}
+
+For volume one, this excludes such a limit if $L_i\to\infty$ and the second Hodge minimum tends to infinity, or even if it stays bounded below. Neither a lower bound for the volumes in diameter units nor a polarization is assumed. The assertion involves one possible essential dimension. It gives no estimate of this kind for an arbitrary lower-dimensional limit.
+
+We use Theorem~\ref{five:T1}, Lemma~\ref{five:T5}, Proposition~\ref{five:T8} and the proof of Corollary~\ref{five:T9}. To specify the inputs, $X$ is a noncollapsed $\RCD(0,5)$ space after changing the normalization of its measure. Use $m=\HHaus^5$ with Euclidean normalization and $U=\RR_5(X)$ for the points with only Euclidean tangents. The set $U$ is smooth, open, Ricci-flat and has full measure. On $U$ there is a parallel two-form $\omega$ of rank four obtained by horizontal restriction of the limiting K\"ahler form. At each point the tangent five-space is the hyperplane perpendicular to a unit vector $\nu$ in a six-space with $\SU(3)$ structure. The line of $\nu$ is parallel with sign character given by the orientation character of $U$. There is a local parallel unit vector $\xi=J\nu$. Its orthogonal complement has the local parallel hyperk\"ahler triple given by that structure, the first form being $\omega$. The other two and $\xi$ change sign with $\nu$. The following two uniform facts are important.
+\begin{enumerate}
+\item On sufficiently Euclidean balls there are smooth interior harmonic charts with all metric estimates in the rescaled units. The proof of Proposition~\ref{five:T8} applies to any noncollapsed $\RCD(0,5)$ ball carrying the same parallel tensors locally in the indicated Sobolev sense. On $X$ the conclusion applies with no additional assumption on the ball beyond Euclidean approximation.
+\item Any pointed iterated limit of the original manifolds with a splitting by three lines is a flat translation quotient by Lemma~\ref{five:T5}. In particular a metric measure cone with this splitting and fifth-power volume growth is Euclidean.
+\end{enumerate}
+The proof below includes the argument for the orientation cover. We do not assume that a completion of a Riemannian cover of a smooth locus has a synthetic Ricci bound.
+
+\section{Blowups and the size of the singular set}\label{fivep:sec:blow}\label{fivep:S2}
+
+We use the standard volume convergence, Bishop comparison, stratification and volume cone rigidity for noncollapsed $\RCD$ spaces \cite{DPG,arXiv-1512.03113}. For $S=X\setminus U$ one has $\dim_{\mathrm H}S\le2$. At small radii $m(B_r(x))$ is between $v r^5$ and $\omega_5 r^5$ for some $v>0$, where $\omega_5$ is the Euclidean unit ball volume. The lower bound follows by comparison with a ball containing $X$. A blowup with radii tending to zero and possibly varying centers is noncollapsed of dimension five, with the same volume bounds in the limit. It is a diagonal limit of the original type. A regular point in the blowup has arbitrarily Euclidean balls, hence convergence from $X$ is smooth locally there by the uniform estimates, after choice of harmonic charts. Indeed smooth compactness of the coefficients on a smaller chart yields its limit metric, and the distances identify that chart with an open subset of the pointed limit. Such charts also imply smooth convergence on compact subsets of the regular set in the usual local manifold sense. One can pass from finitely many converging charts to embeddings on smaller subsets by embedding with cutoff coordinate functions and projecting the resulting nearby graphs in a tubular neighborhood. The chart transitions have uniform interior derivative bounds since they are isometries between the controlled metrics. The parallel tensors converge locally after subselection, in the case of signed tensors with a local orientation choice. Limits of singular points stay singular. The same statements hold on iterated blowups. Three-line splitting and the noncollapsed stratification theorem again give a singular set of Hausdorff dimension at most two.
+
+We need a volume bound for tubular neighborhoods. For every $\epsilon>0$, on $X$ one has
+\begin{equation}\label{fivep:eq:vol}
+              m(N_r S)\le C_\epsilon r^{3-\epsilon},\quad 0<r\le1 .
+\end{equation}
+We give details of the covering argument, related to \cite{arXiv-1907.02735}. It works also locally on the blowups just described. Put
+$\vB_x(r)=m(B_r(x))/(\omega_5 r^5)$. At scale $r$ use the drop
+\[
+                         \vB_x(r/A)-\vB_x(Ar)
+\]
+for large fixed $A$. Call the scale good at $x$ if the drop is at most $\eta$, a small positive constant. Fix $0<\theta<1/10$. For suitable $A,\eta$ and all sufficiently small $r$, in any radius $r$ ball the singular points good at $r$ are covered by at most $C_0\theta^{-2}$ balls of radius $\theta r$, with $C_0$ independent of $\theta$. To see this, argue by contradiction with $A\to\infty$, $\eta\to0$, $r\to0$ and take a separated set. In rescaled units the limiting separated points are all vertices of volume cones at all radii by comparison and volume convergence. They are all singular. Such points lie in a Euclidean space of dimension at most two in the following sense. The functions $u_p=\dist(p,\cdot)^2/2$ at these vertices satisfy $\Delta u_p=5$, $\Hess u_p=g$ by volume cone rigidity and the cone calculus. Equivalently the Laplacian identity follows by equality in Laplacian comparison tested radially, and the Hessian identity by Bochner and the trace equality. The differences have constant gradient products, and $|\dd(u_p-u_q)|=\dist(p,q)$ by approaching $q$. Taking differences from a fixed vertex gives an isometric embedding of the vertices into a Euclidean space of gradients. A span of dimension three or more would give Euclidean five-space by Lemma~\ref{five:T5}, a contradiction. This proves the packing claim. The same proof works for rescalings of a fixed blowup using its uniform estimates.
+
+On scales $r_0\theta^j$ there are at most a fixed number $B$ of bad scales at each point by comparison, since each radial interval is counted only a bounded number of times. Partition by the good and bad patterns up to level $j$. For one pattern iterate the preceding cover, using a doubling bound $C_\theta$ in a bad step. There are at most $C_B(1+j)^B$ patterns. Choose $\theta$ so small that $C_0\le\theta^{-\epsilon/2}$, and absorb the polynomial and the finitely many bad steps into the remaining loss. This yields a covering by $O_\epsilon(r^{-2-\epsilon})$ balls, proving \eqref{fivep:eq:vol}.
+
+The intrinsic length distance on $U$ agrees with the restriction of the distance of $X$. One proof is to take optimal geodesic plans between normalized small balls about a pair of regular points. They have bounded compression at intermediate times, with a bound allowed to depend on the two balls. The probability of approaching $S$ within $r$ is $O(r^{-1}m(N_{2r}S))$ by the speed bound and integration over time, for $r$ smaller than the endpoint distances to $S$. Thus almost every path stays in $U$. Let the balls shrink and add short connections in the smooth endpoint charts. The same local length approximation holds on the complete blowup spaces.
+
+\section{Flat quotient cones}\label{fivep:sec:cones}\label{fivep:S3}
+
+Suppose $Y$ is one of the blowups with a volume cone vertex $o$, at all positive radii. Write $Y^*$ for its smooth regular part. On $Y^*$ the curvature annihilates the radial vector $\grad u_o$ and the parallel line. These vectors are independent on a dense open subset. Otherwise on a nonempty open set the derivative of the radial vector would take values in the parallel line, contrary to $\Hess u_o=g$. There remain only three dimensions, and a curvature tensor in three dimensions with zero Ricci contraction vanishes. By continuity $Y^*$ is flat.
+
+\begin{lemma}\label{fivep:T2}\label{fivep:le:quot}
+The cone $Y$ is isometric to $\R^5/G$ with $G$ finite orthogonal fixing the chosen origin. In suitable coordinates $(s,w)\in\R\oplus\C^2$ each $g\in G$ has the form
+\begin{equation}\label{fivep:eq:G}
+          (s,w)\longmapsto (\epsilon_g s,A_g w),
+     \qquad A_g\in\mathrm U(2),\quad \det_\C A_g=\epsilon_g=\pm1.
+\end{equation}
+The subgroup $G^+$ preserving orientation acts freely on the unit sphere in $\C^2$, apart from the identity.
+\end{lemma}
+\begin{proof}
+We include a developing argument for the possible incomplete flat regular set. Write $S_Y=Y\setminus Y^*$. At a regular point $p$ identify $T_pY^*$ with $\R^5$. For vectors whose geodesic exists in $Y^*$ through time one, $\exp_p$ is a local isometry. We first choose $p$ so that the closed set of excluded vectors has Hausdorff dimension strictly below four.
+
+Use base points in a fixed relatively compact smooth ball and velocities of norm at most $D$, first for a fixed positive integer $D$. On the tangent bundle let $b$ be the minimum distance to $S_Y$ during $[0,1]$, set to zero if the geodesic ceases to exist there. A geodesic that stops in finite time tends to the singular set by completeness of $Y$. The phase volume of $b<r$ on this bounded set is $O_D(r^{2-\epsilon})$. Indeed before stopping, a trajectory coming within $r$ spends at least $c_D r$ time in $N_{2r}S_Y$, for small $r$, by the speed bound and the initial separation. Apply Liouville measure preservation on the domain of the geodesic flow and \eqref{fivep:eq:vol} on a fixed larger ball. For each $p$ the function $b$ is one-Lipschitz in velocity. It is continuous also at a stopping trajectory by continuous dependence at earlier times, and on the open surviving domain the bound follows from the flat Jacobi equation at times at most one. This gives the full bound by joining velocities by a segment and using that $b$ is zero on the excluded set.
+
+By Fubini, Markov's inequality and summation over dyadic $r$, for almost every $p$ the volume of the $r$ neighborhood of the excluded velocities of norm at most $D$ is $O_{p,D}(r^{2-2\epsilon})$. Use the phase estimate with bound $D+1$. Choose $\epsilon<1/2$ and then one $p$ for all $D$. The excluded set has the required dimension. If there is no singular set the same conclusion holds with no exclusions.
+
+The complement of any such closed set has the Euclidean intrinsic distance. Indeed almost every small translate of a segment misses the set by the dimension bound, and one adds short endpoint segments in the open complement. This proves also local connectedness of the complement in balls. Hence $\exp_p$ extends to a one-Lipschitz map $P:\R^5\to Y$. It is a local isometry wherever its value is regular. In fact on a small ball mapping into a flat chart the map on the surviving vectors is a single Euclidean motion in that chart by connectedness, and it extends by continuity. Every finite piecewise smooth path in $Y^*$ lifts starting at any preimage, since the local isometric lift has a limit at a finite endpoint and the image there is regular. Thus all regular values occur.
+
+Two preimages of a regular value are related by a Euclidean motion $g$ with $P g=P$. First obtain the motion on a small ball. Equality extends on the common surviving domain by connectedness and local isometric continuation, then everywhere by density. The group of such motions is closed and discrete by local injectivity near any preimage of a regular point, and acts properly. The quotient distance on regular values coincides with the given distance by path lifting and the length approximation from Section~\ref{fivep:sec:blow}. The quotient is complete and the regular values are dense, so it gives all of $Y$.
+
+To see finiteness take a lift $z$ of the cone vertex. For any finite collection of distinct orbit points of $z$, the corresponding translates of a Dirichlet region intersected with a radius $R$ ball centered at $z$ have disjoint interiors, using representatives modulo the stabilizer. More explicitly, the Dirichlet region for the orbit of $z$ inside $B_R(z)$ has volume at least the volume of $B_R(o)$, since it maps onto it by a one-Lipschitz map. Its translates for distinct orbit points lie in $B_{R+C}(z)$ for a fixed finite collection. Fifth-power growth followed by $R\to\infty$ bounds the size of every such collection. The stabilizer is finite by properness. Equality of the small and large volume ratios at $o$ now shows that the entire group fixes $z$, since the ratios are respectively the inverses of the stabilizer order and group order.
+
+Finally lift the parallel tensors on the regular set. The preimage of this set is connected by the preceding dimension estimate. The parallel line is a constant line, say the real coordinate $s$, and the horizontal two-form gives a constant complex structure on its orthogonal complement. The unit complex two-form on this complement, obtained by choosing the normal sign, transforms by the same sign as the line. This gives \eqref{fivep:eq:G}. In particular $G^+$ acts through $\SU(2)$ on the four-plane. A nonidentity element of $\SU(2)$ has no nonzero fixed vector. This proves the last assertion.
+\end{proof}
+
+\section{Lifting the geometry by the parallel flow}\label{fivep:S4}
+
+Let $Z$ be the completion, for the intrinsic length metric, of a connected component $U'$ of the orientation cover of $U$. If $U$ is orientable we simply take one copy and $Z=X$. Otherwise there is an involution $\iota$ on $Z$ interchanging the two orientations. Write $\pi:Z\to X$ for the projection. In the latter case
+\begin{equation}\label{fivep:eq:distquot}
+    d_X(\pi x,\pi y)=\min\{d_Z(x,y),d_Z(x,\iota y)\}.
+\end{equation}
+It follows first on $U'$ from length approximation on $U$ and path lifting. The preimage of a ball about a regular point is covered by the two balls of the same radius about its lifts, up to an arbitrarily small enlargement. This gives total boundedness and proves the assertions on completion, including surjectivity. The completion is a compact geodesic space. Points above $U$ still have ordinary covering neighborhoods. Use the measure $m'$ given by smooth volume on $U'$ and zero on $S'=\pi^{-1}S$. The measure of a ball is between the measure of its projected ball and twice this measure, by \eqref{fivep:eq:distquot} and symmetry. Thus $Z$ is Ahlfors five-regular at bounded scales. Also $m'=\HHaus^5$ since $S'$ has the same covering bound as $S$ up to a constant factor. We have
+\[
+                         m'(N_r S')\le C_\epsilon r^{3-\epsilon}.
+\]
+
+\begin{lemma}\label{fivep:T3}\label{fivep:le:flow}
+The signed unit parallel field $\xi$ on $U'$ generates a one-parameter group $\Phi_t$ of isometries of $Z$, of speed at most one, agreeing with the smooth flow where it exists in $U'$. In the double cover case $\iota\Phi_t=\Phi_{-t}\iota$.
+\end{lemma}
+\begin{proof}
+On any compact set of initial points in $U'$, the subset whose smooth trajectories meet $N_r S'$ in a fixed finite time interval, including those that stop, has volume $O(r^{2-\epsilon})$. This follows as in the phase estimate of Lemma~\ref{fivep:le:quot}, now by unit speed and volume preservation on the smooth flow domain. The minimum distance to $S'$ up to the time bound, extended by zero at stopping points, is locally one-Lipschitz in the initial data. Indeed the flow is locally isometric while defined, and the continuity at stopping points follows by using earlier times. Thus the bad initial set of trajectories stopping in the interval has Hausdorff dimension at most $3+\epsilon<4$. Take a countable union for all finite intervals and both time directions.
+
+The complement of this set is dense, invariant, and paths between its points can be approximated in length by paths missing the bad set. For a fixed finite interval one can perturb polygonal paths in finitely many smooth charts, using the dimension bound as for segments in Lemma~\ref{fivep:le:quot}. The same works for the countable union, or one can use the closed bad set for the particular time interval in question. The flow preserves the length of these paths. This proves distance nonincrease, then equality by the inverse, on the dense invariant set. The extensions by continuity give the claimed isometries, with the group law and reversal identity inherited from the smooth flow.
+\end{proof}
+
+We next study rescalings with centers $z_i$ in $Z$ and $r_i\to0$ for which the rescalings at $x_i=\pi z_i$ on $X$ tend to a metric measure cone with vertex the limiting center, as in Lemma~\ref{fivep:le:quot}. Write $C=\R^5/G$ for this cone. This includes all ordinary tangents. We retain pointed limits on $Z$ by the uniform covering bounds. In the double cover case the distance to $\iota z_i$ in the rescaled units either tends to infinity after subselection or stays bounded. In the first case every fixed ball projects isometrically to the corresponding ball in the base for all sufficiently large $i$, by \eqref{fivep:eq:distquot}. In particular the limiting regular base has an orientation inherited from the cover, using smooth convergence on compact subsets and subselection. In the bounded case the involution has a limit and the metric quotient is $C$. The projection is locally a smooth covering over the regular part $C^*$ in the limit. Indeed a slightly larger contractible smooth chart around each point persists in the base, and a path exiting it has a definite length cost in a smaller chart. Over any compact collection of charts the cover is the ordinary orientation cover, with the same transitions by smooth convergence. Use exhaustion for the entire regular set. All lifts of $C^*$ are dense in the limiting total space by the quotient formula. Volume convergence on this smooth region is ordinary, and no mass can be supported on the preimage of the singular set, by the projected measure bound. The rescaled flows $\Phi_{r_i t}$ converge after subselection to isometries for all real $t$, by equicontinuity on bounded sets, the unit speed bound and a diagonal argument. They agree with the lifted parallel field as long as a trajectory stays over the regular region, by smooth convergence.
+
+\begin{proposition}\label{fivep:T4}\label{fivep:pr:lift}
+Every such pointed limit on $Z$ is isometric to $\R^5/G^+$ with its natural volume, and the limiting flow translates the real coordinate. In particular the singular set of a non-Euclidean tangent of $Z$ is exactly its real axis.
+\end{proposition}
+\begin{proof}
+In the case of one copy or lifts separating to infinity this follows already, since $C^*$ is orientable in those cases and hence $G=G^+$. The orientation character of a loop for each $g$ is its determinant. Such loops exist by connectedness of the complement of the fixed subspaces. Consider the bounded-separation case for the double cover.
+
+The intrinsic completion of the lifted regular cone is $\R^5/G^+$ when $G\ne G^+$, and two copies of $C$ otherwise. This follows from the ordinary orientation cover of the flat quotient away from the fixed loci, which have codimension at least three by \eqref{fivep:eq:G}. Each component of this completion maps one-Lipschitzly into the limit on $Z$, since regular paths give upper bounds for distance there. These maps together are onto. Indeed on each component the projection to $C$ is proper, so the joint image is closed and contains the dense regular lifts. They intertwine the deck actions by continuity. They also intertwine the limiting flow with translations, using opposite signed coordinates on opposite sheets. To see this, for a dense set of $w\in\C^2$ the entire real line through $(0,w)$ lies over $C^*$. In fact the fixed four-plane coordinates of the nonidentity elements form only a finite union of proper subspaces, by \eqref{fivep:eq:G}. Apply the result about trajectories and then continuity.
+
+There can be no further identification above a singular point. Two distinct lifts in the model could only be identified with each other, hence by deck interchange. Translating their common image shows for every $t$ that the base images of $(s+t,w)$ and $(s-t,w)$ coincide. The real coordinates imply $s=0$, and for $t\ne0$ there must be a sign-reversing element fixing $w$. This would already identify the two model lifts. In the case of two separate copies there is no such element, so the two closed images would be disjoint, contrary to connectedness. In the connected case we have proved a homeomorphism by properness.
+
+Finally the homeomorphism preserves distances. Off the fixed points of the involution, projection is locally isometric in both spaces by the metric quotient formula. A minimizing segment in the limit avoiding the fixed set therefore gives a path of the same length in the model. If it passes through a fixed point, the distances of both endpoints to that point equal the corresponding base distances in either space. This gives the required reverse inequality. The volume assertion follows from the regular lifts. Lemma~\ref{fivep:le:quot} gives the assertion about the axis.
+\end{proof}
+
+\section{A Ricci bound on the completed cover}\label{fivep:sec:cover}\label{fivep:S5}
+
+\begin{proposition}\label{fivep:T5}\label{fivep:pr:RCD}
+The space $(Z,d_Z,m')$ is noncollapsed $\RCD(0,5)$. On its Euclidean regular set the metric is smooth Ricci-flat. The field $\xi$ and the hyperk\"ahler triple extend as smooth parallel tensors on that open set, with the uniform interior estimates of Proposition~\ref{five:T8}.
+\end{proposition}
+\begin{proof}
+We give the argument since a general finite ramified cover need not preserve a lower Ricci bound. The Sobolev space on $Z$ agrees with the finite-energy Sobolev space on $U'$. Indeed $S'$ has zero capacity by the covering bound. Truncate a function on $U'$ to bounded values, multiply by cutoffs zero near $S'$ and approximate in the smooth region. Cutoffs supported near $S'$ with gradient bounded by $C/r$ have energy $O_\epsilon(r^{1-\epsilon})$. This proves the density assertion, and the reverse energy bound follows on smooth interior charts. In particular the energy is quadratic. The Sobolev-to-Lipschitz property follows from the smooth one on interior balls and the fact that $Z$ is the intrinsic completion.
+
+We have a Sobolev inequality with exponent $10/3$. For a function $u$ on $Z$ apply the Sobolev inequality on $X$ to the descended function
+\[
+             v(x)=\left(\sum_{z\in\pi^{-1}x}|u(z)|^2\right)^{1/2}
+                       \qquad (x\in U).
+\]
+It has gradient bounded by the analogous norm of the gradients, by smooth localization and the zero capacity of $S$. This also yields the scaled inequality for functions supported in small balls, by projecting the ball. In an equivalent local form, on balls of radius $r$ the $L^{10/3}$ norm with normalized ball volume is bounded by a constant times the normalized $L^2$ norm plus $r$ times the normalized gradient $L^2$ norm, for functions supported in the ball. We use the usual Sobolev inequality for five-regular doubling Poincar\'e spaces on the base \cite{HK}. Compactness of the $W^{1,2}$ embedding into $L^2(Z)$ follows by Rellich on compact smooth subsets and the uniform $L^{10/3}$ bound to control the omitted set.
+
+Let $u$ be a Laplace eigenfunction with $\Delta u=-\lambda u$. It is bounded by the Sobolev inequality and iteration, using the equation against truncated powers. More explicitly the estimate for $|u|^{p/2}$ at each $p\ge2$ bounds its squared gradient integral by $C p(1+\lambda)\|u\|_p^p$ whenever the latter norm is finite. Iterating with $p$ multiplied by $5/3$ has a finite product of norm constants. We next prove a bound on its mean oscillation. Write
+\[
+                E(z,r)=\left(\fint_{B_r(z)}
+                           |u-u_{B_r(z)}|^2\,\dd m'\right)^{1/2}.
+\]
+For some fixed small $\theta>0$, some $A,\eta$ and all sufficiently small $r$,
+\begin{equation}\label{fivep:eq:decay}
+     E(z,\theta r)\le\theta^{3/4}E(z,r)+C r^2\|\Delta u\|_\infty
+       \quad\text{if}\quad
+       \vB_{\pi z}(r/A)-\vB_{\pi z}(Ar)\le\eta .
+\end{equation}
+
+To prove this, if it fails for fixed $\theta$, take violations with $A,C\to\infty$, $\eta\to0$ and radii tending to zero. The base converges in rescaled units to a cone as above. The covering limits are precisely those of Proposition~\ref{fivep:pr:lift}. Subtract the unit ball averages after rescaling and divide by the unit ball oscillation. This is nonzero in a violation. The normalized functions have unit mean square and Laplacians tending to zero in supremum norm, since the smaller-ball oscillation is bounded by a dimensional multiple depending on $\theta$ of the larger one by doubling. On interior balls they have uniform gradient energy by testing the equation with a squared cutoff times the function. The local Sobolev inequality gives a uniform $L^{10/3}$ bound there. On the lifts of the regular base, smooth convergence and ordinary interior estimates give local $L^2$ compactness. There is no loss of $L^2$ mass on a smaller ball near the remaining set by the higher integrability and the volume bound projected onto the converging base. Equivalently take increasing compact interiors of the regular part of the limit of full limiting volume and use volume convergence.
+
+The limiting harmonic function on the lifted smooth part extends weakly harmonically over the missing fixed subspaces of the model, by its bounded interior energy and their zero capacity. This can be seen after lifting to $\R^5$, testing away from the subspaces first and using cutoffs. It gives a harmonic function on the Euclidean ball with bounded normalized $L^2$ norm on an interior ball. The normalized averages on concentric quotient balls are the same as those of the lift. Consequently its oscillation on $B_\theta$ is at most $C_0\theta$, with $C_0$ absolute. Taking $C_0\theta<\theta^{3/4}$ gives the contradiction by strong interior $L^2$ convergence. This proves \eqref{fivep:eq:decay}.
+
+Iterate \eqref{fivep:eq:decay} at each center on the scales $r_0\theta^j$. At the bounded number of bad scales use $E(z,\theta r)\le C_\theta E(z,r)$. The geometric series of rescaled forcing terms converges. Thus uniformly in $z$
+\begin{equation}\label{fivep:eq:osc}
+                    E(z,r)\le C_u r^{3/4} .
+\end{equation}
+Testing on $B_{2r}$ with the mean subtracted gives
+$\int_{B_r(z)}|\dd u|^2\le C_u r^{5-2+3/2}$ by \eqref{fivep:eq:osc} and boundedness of $\Delta u$. The covering bound for $S'$ gives
+\begin{equation}\label{fivep:eq:loss}
+              r^{-2}\int_{N_{2r}S'}|\dd u|^2\,\dd m'
+                              \le C_{u,\epsilon} r^{1/2-\epsilon}.
+\end{equation}
+
+On $U'$ the norm $w=|\dd u|$ satisfies $\Delta w\ge-\lambda w$ weakly by Bochner and Kato, using regularization at zero. Test by $w$ times a squared cutoff vanishing on $N_r S'$ and one off $N_{2r} S'$. Inequality \eqref{fivep:eq:loss} gives finite energy of $w$, by absorption of the derivative on the cutoff. Thus $w\in W^{1,2}(Z)$. The inequality extends to $Z$ by cutoff and zero capacity. The Sobolev iteration for this nonnegative subsolution gives a global bound for $w$.
+
+We have verified the hypotheses of Honda--Sun \cite[Corollary~5.4]{arXiv-2502.20998} for the compact almost smooth space with smooth part $U'$. Thus it is $\mathrm{BE}(0,5)$, hence $\RCD(0,5)$ by the Sobolev-to-Lipschitz property and compactness \cite[Definition~2.12]{arXiv-2502.20998}. The measure is $\HHaus^5$ as noted above. Finally the bounded parallel tensors on $U'$ extend in the local Sobolev graph sense needed in Proposition~\ref{five:T8}. Multiply by the same capacity cutoffs and use ordinary smooth approximation on compact subsets of $U'$. The error in the covariant derivative tends to zero in $L^2$ because the tensors are bounded. Smooth compactly supported objects in $U'$ can be written locally as combinations of test functions and their differentials using smooth coordinates with cutoffs. The volume form extends in the same way. Apply Proposition~\ref{five:T8} directly to this noncollapsed space and these extended tensors on sufficiently Euclidean balls. This includes balls about a regular point of $Z$ projecting to $S$. Thus we obtain the smoothness and the uniform interior estimates there without assuming smooth convergence on such balls in the proof of \eqref{fivep:eq:decay}. The extended isometries $\Phi_t$ there agree locally with the ordinary flow of the extended field by continuity and smooth uniqueness, for instance by approximating by the dense trajectories of Lemma~\ref{fivep:le:flow}. 
+\end{proof}
+
+\section{Primitives at the singular orbits}\label{fivep:sec:primitive}\label{fivep:S6}
+
+Put $Z^*=\RR_5(Z)$ and $T=Z\setminus Z^*$. A point of $T$ has only non-Euclidean tangents by noncollapsed volume rigidity. Proposition~\ref{fivep:pr:lift} shows that each is $\R\times(\R^4/H)$, with $H\subset\SU(2)$ a nontrivial finite group acting freely on $S^3$. Its flow is translation in the first coordinate. The groups have bounded orders by the lower volume bound.
+
+\begin{lemma}\label{fivep:T6}\label{fivep:le:orbit}
+Near each $q\in T$, the set $T$ is a single embedded orbit segment of $\Phi_t$. There are local flow coordinates, homeomorphic to an interval times a four-dimensional pointed space $(P,p)$, which identify the orbit with the interval times $p$. Off $p$ the local quotient $P$ carries a smooth Riemannian metric and the map onto it is a Riemannian submersion on the regular part. For any sequence $r_i\downarrow0$, after subselection the annuli of $P$ rescaled by $r_i^{-1}$ converge smoothly on compact subannuli to those of $\R^4/H$ for some such $H$.
+\end{lemma}
+\begin{proof}
+The orbit through $q$ is locally bi-Lipschitz in time, since
+$d_Z(q,\Phi_t q)/|t|\to1$ by the tangent with flow description, and the maps are isometries. It consists of singular points. If there were other singular points tending to $q$ off a fixed small orbit segment, choose closest points on the segment and translate these to $q$. The minimizing parameters are interior and tend to zero. Rescale at $q$ by the inverse of the minimum distances. We obtain a singular point at distance one from $q$ minimizing its distance to the whole limiting real axis at the origin. Singularity persists by Proposition~\ref{fivep:pr:RCD} and its uniform regularity. This is impossible since the singular set of the limit is exactly the axis.
+
+Here are details concerning the local quotient. On a small orbit segment extend its time coordinate to a Lipschitz function $b$ on $Z$. Average $b(\Phi_t z)$ with a smooth compactly supported probability density in a smaller time interval. The resulting function has derivative one along the orbit at $q$ and a continuous flow derivative nearby, by differentiating the translated density. Its level through $q$ is a local section. The hitting time is Lipschitz on a smaller neighborhood since the flow derivative is bounded below by a positive constant. Thus we have a bi-Lipschitz local product with a section using the restricted distance. On the section the local quotient distance can equivalently be used. It is
+\[
+                d_P([x],[y])=\inf_{|t|\le a}d_Z(x,\Phi_t y)
+\]
+for representatives in the section near $q$ and a fixed small $a$. Shrink the neighborhood so that any minimizer has $|t|<a/4$, by separation along the orbit at $q$. This proves the triangle inequality by composition and gives local equivalence to the section distance by the Lipschitz hitting time. The infimum can equally be computed with nearby representatives along the same short orbits. On smooth flow charts this is the local Riemannian quotient, since $\xi$ is a unit parallel field. Away from $p$ small quotient neighborhoods are such charts, using the section to exclude returns. Denote by $\rho$ the distance of a quotient point to $p$.
+
+After rescaling, the quotient distances on bounded sets converge to the distances modulo translation on the tangent. Indeed for representatives within rescaled distance $D$ of $q$, minimizing times in the original units are at most $C D r_i$ by the lower bound on displacement at $q$. Every quotient point in a bounded rescaled ball admits such a representative. Consequently convergence with the flows proves the distance assertion and gives the limiting quotient $\R^4/H$. On compact subannuli choose representatives in a bounded region staying away from the limiting real axis. These regions converge smoothly by Proposition~\ref{fivep:pr:RCD}, and the fields converge smoothly by parallelism. Local transverse disks and their flow charts therefore converge smoothly with their quotient metrics. On compact subsets this gives smooth annular convergence. More explicitly, choose finitely many relatively compact flow boxes around transverse disks covering a larger limiting annulus and lift them using smooth convergence on the total spaces. Shrinking the disks, there are no extra returns in these charts, since times are bounded in the rescaled units and in the limit only zero fixes a representative. Transition maps on overlaps are obtained by intersection with transverse disks and converge smoothly by the implicit function theorem. The ordinary finite-chart compactness argument, or projection of the cutoff coordinate embeddings, gives annular embeddings containing any prescribed smaller compact subannulus.
+\end{proof}
+
+\begin{lemma}\label{fivep:T7}\label{fivep:le:primitive}
+The parallel form $\omega$ on $U$ lifts to a smooth bounded parallel form $\omega'$ on $Z^*$. Every point of $Z$ has arbitrarily small neighborhoods on whose intersection with $Z^*$ this form has a smooth bounded primitive. On the same intersections every smooth closed real one-form is exact. For a bounded one-form its primitive can be taken locally Lipschitz up to the missing set.
+\end{lemma}
+\begin{proof}
+The extension is part of Proposition~\ref{fivep:pr:RCD}. On $Z^*$ it is invariant under the parallel flow and annihilates its generator, so in the coordinates of Lemma~\ref{fivep:le:orbit} it descends to a smooth bounded closed form $\sigma$ on $P\setminus\{p\}$. We explain how to apply smooth annular convergence without assuming smoothness of distance spheres.
+
+On the punctured neighborhood there exists a smooth radius $s$ with $s/\rho\to1$, $|\dd s|\to1$ and with $s/r$ tending in smooth annular charts to the Euclidean quotient radius as $r\downarrow0$, after the same subselections as in the lemma. To construct it, at each sufficiently small dyadic $r$ use an annular embedding on a larger band, say with radii $1/8$ to $8$ in units of $r$, and take the model radius times $r$ there. The metric errors in any fixed number of derivatives can be made to tend to zero as $r\to0$, as can the uniform errors in the rescaled distance, by subsequence compactness and a diagonal choice. Denote these local radii by $s_r$. Use weights given by a fixed smooth bump of $s_r/r$, positive on $[1/2,2]$ and supported in $(1/4,4)$, extended by zero and normalized to sum to one. Take their weighted average of the $s_r$. On common bands the rescaled radius functions converge smoothly to the same function. Indeed the transitions have locally bounded derivatives of all orders by the smooth metric bounds in both charts and the isometry equation. Any limiting transition preserves the radial distance by the uniform distance approximations. Only boundedly many weights overlap. These facts prove the assertions for $s$.
+
+It follows that the punctured neighborhood $0<s<s_0$ is smoothly a product of an interval with a link $N$ diffeomorphic to $S^3/H$. Use the flow of $\grad s/|\dd s|^2$ on compact bands to identify the levels, and use a sufficiently small annular chart to identify one level. The bands in units of their radii have uniformly controlled smooth geometry, including their levels and smaller interior collars. In particular $H^1(N,\R)=H^2(N,\R)=0$ by the finite sphere covering. The topological product of the orbit interval with this punctured neighborhood has vanishing first real cohomology. This proves the one-form assertion by the smooth de Rham theorem. A bounded primitive derivative gives a locally Lipschitz function for the length distance. This estimate extends locally up to the missing set with the distance of $Z$ since paths inside small balls can be approximated in length by regular paths in slightly larger balls by the length argument of Section~\ref{fivep:sec:blow}, since $T\subset S'$ and $Z$ is now $\RCD(0,5)$. Here and below the smaller neighborhoods have closure inside the ones used for the estimates.
+
+On a band $r/3<s<3r$ take a primitive $\alpha_r$ of $\sigma$ with $|\alpha_r|\le C r$ on the band. To see the bound, on the middle level in units of $r$ use a primitive of the restricted form given by the Hodge inverse on the compact three-dimensional link with the rescaled metric. The bound for a primitive in supremum norm follows from the $W^{1,p_0}$ estimate with $p_0>3$ for $\delta\Delta_{\rm H}^{-1}$ on two-forms. The inverse estimates are uniform by smooth compactness and vanishing second cohomology, or one can use a fixed smooth link metric in the converging charts. Extend by integrating the radial component of the form in the product given by the level flow, with uniform estimates in these units. In returning to the original metric the two-form in rescaled units has size $O(r^2)$ and a one-form gains the factor $1/r$, giving the bound.
+
+Use the dyadic bands to patch these primitives. On a collar of each seam $s=r$, the primitives from the two adjacent bands differ by $\dd b_r$, with $|b_r|\le Cr^2$ after subtracting a constant, by vanishing first cohomology and intrinsic diameter $O(r)$ of a slightly larger collar. Pass from one primitive to the next by adding $\dd(\chi_r b_r)$ for a cutoff changing across the collar, $|\dd\chi_r|\le C/r$. The transition collars can be disjoint. This gives a primitive bounded by $Cs$ throughout the punctured neighborhood. Pulling back gives the required primitive on the orbit neighborhood. Smooth points use ordinary coordinate balls.
+\end{proof}
+
+We will use the local data downstairs. In the double cover case $\omega'$ is invariant under $\iota$ by its definition on the dense ordinary lifts. Choose an invariant neighborhood at a fixed point, or two disjoint neighborhoods interchanged by $\iota$ at a nonfixed orbit. Local primitives on the smooth part upstairs can be restricted and averaged to give invariant ones. This needs no special invariant product structure, since one can intersect a neighborhood with its image after choosing the primitive. The same procedure gives local invariant primitives of closed invariant one-forms on the smooth part, with local Lipschitz bounds for bounded forms. In particular the data restrict and descend on $U$. Invariant Lipschitz functions descend locally to Lipschitz functions on $X$ by \eqref{fivep:eq:distquot}. A function arising this way with zero differential on $U$ is locally constant on $X$, by the local length approximation on $U$. These assertions also hold in the orientable case.
+
+\section{A class detected by the horizontal form}\label{fivep:sec:detect}\label{fivep:S7}
+
+We construct the particular degree-two class needed in the proof. We include details to distinguish a real parallel form on the smooth locus from an integral class on a smooth approximant.
+
+\begin{proposition}\label{fivep:T8}\label{fivep:pr:detect}
+There is a finite open cover $(O_a)$ of $X$ with nerve $\mathcal N$, a Lipschitz partition of unity $\lambda_a$ with $\supp\lambda_a\subset O_a$, smooth on $U$, and an integral alternating simplicial two-cocycle $c$ on $\mathcal N$ such that
+\begin{equation}\label{fivep:eq:detect}
+   \int_U \ip{\sum_{a,b,d}c_{abd}\lambda_a\dd\lambda_b\wedge
+                               \dd\lambda_d}{\omega}\,\dd m\ne0 .
+\end{equation}
+The partition can be taken to be smooth functions of finitely many positive-time heat functions.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{fivep:le:primitive} and descent we can start with finitely many open sets with smooth bounded one-forms $A_a$ on their intersections with $U$, $\dd A_a=\omega$. They are restrictions of smooth invariant forms upstairs on the smooth part. On overlaps the differences are locally $\dd F_{ab}=A_b-A_a$ for locally Lipschitz functions on the base smooth on $U$, by the same lemma. Choose antisymmetric functions. After a finite refinement we can ensure these choices on the whole overlap and then ensure
+\begin{equation}\label{fivep:eq:cech}
+                 c_{abd}=F_{ab}+F_{bd}+F_{da}
+\end{equation}
+is constant on each triple overlap. Indeed the sums are locally constant by the last paragraph of Section~\ref{fivep:sec:primitive}. For the refinements first take smaller closed sets in the given open sets with interiors still covering. On each compact intersection of closed sets there is a finite auxiliary cover with the required local choices, and a Lebesgue number. Refine by small open sets with closures in the respective interiors and diameter less than all those numbers. Their intersections lie inside a single auxiliary neighborhood for the relevant indices. Use this procedure separately for pairs and then triples, carrying forward the pair functions in the second refinement. Use zero differences for repeated parent indices. All relevant bounds are uniform on the refined closures. Equation \eqref{fivep:eq:cech} gives a real simplicial cocycle on the resulting nerve by cancellation on quadruple overlaps.
+
+Take a partition as in the statement. For existence, begin with nonnegative Lipschitz bumps supported inside the $O_a$ with sum bounded below. Approximate uniformly by small positive-time heat regularizations. Use a smooth scalar cutoff vanishing below a small positive threshold, retaining supports inside the respective $O_a$, and normalize the sum. These functions are smooth on $U$ by interior heat regularity. One may use finite linear combinations of kernels with poles and positive times in a fixed countable dense collection, by the kernel integral formula and uniform approximation at each fixed positive time.
+
+Write $\Psi_c=\sum c_{abd}\lambda_a\dd\lambda_b\wedge\dd\lambda_d$, summing over ordered triples. The bounded one-form
+\[
+     B=\sum_a\lambda_a A_a+\sum_{a,b}\lambda_a F_{ab}\dd\lambda_b
+\]
+on $U$ satisfies
+\begin{equation}\label{fivep:eq:stokes}
+                          \dd B=\omega+\Psi_c .
+\end{equation}
+For the computation use $\sum\lambda_a=1$ and $\sum\dd\lambda_a=0$. The terms with $\dd F_{ab}$ cancel the differentiated partition terms from the first sum. The remaining term is $\sum F_{ab}\dd\lambda_a\wedge\dd\lambda_b=\Psi_c$. Since $\omega$ is parallel and $B$ bounded, \eqref{fivep:eq:vol} permits integration by parts against $\omega$ on $U$ by a cutoff at distance $r$ from $S$. The error is at most $C r^{-1}m(N_{2r}S)$. Thus
+\[
+                     \int_U\ip{\Psi_c}{\omega}\,\dd m
+                                  =-\int_U|\omega|^2\,\dd m\ne0 .
+\]
+No orientation is required for this metric pairing. The cocycle condition is a finite rational linear system. By linearity of the pairing, approximate the real cocycle by a rational one with nonzero pairing and clear denominators. This proves the proposition.
+\end{proof}
+
+\section{Transfer to the approximating manifolds}\label{fivep:S8}
+
+We use the elementary degree-two partition construction on a smooth manifold. For a smooth partition $\mu_a$ whose support intersections give simplices of a fixed finite nerve and an integral alternating simplicial two-cocycle $c$, the smooth form
+\begin{equation}\label{fivep:eq:Whit}
+                      \sum_{a,b,d}c_{abd}\mu_a\dd\mu_b\wedge\dd\mu_d
+\end{equation}
+is closed and has integral periods. For completeness on each simplex the polynomial form in the barycentric coordinates is closed by the cocycle relation and $\sum\dd\mu_a=0$, and its integral on an oriented two-simplex is the corresponding value of $c$. Alternatively one can check integrality directly by primitives. On $\{\mu_a>0\}$ take the one-form $\sum_{b,d}c_{abd}\mu_b\dd\mu_d$. Its differential is \eqref{fivep:eq:Whit}. On a pair overlap the primitive for $b$ minus that for $a$ is the differential of $-\sum_d c_{abd}\mu_d$, by the cocycle equation. The cyclic sum of these functions on triple overlaps is $-c_{abd}$ with the respective triple indices. Thus exponentiation with factor $2\pi\sqrt{-1}$ gives circle transition functions and the primitives give a connection with the required normalized curvature, up to the choice of dual line bundle. These computations work even if the cover is not good.
+
+\begin{proof}[Proof of Theorem~\ref{fivep:th:main}]
+Pass to a subsequence along which the horizontal K\"ahler form of Section~\ref{five:S2} is fixed. Use Proposition~\ref{fivep:pr:detect}. Lift the partition by using exactly the finite kernel formulas with converging poles and the same positive heat times for $h_i$ in probability normalization. Choose the poles in the collection used to obtain the scalar contraction limits, or include them by strong gradient convergence. The kernels converge locally uniformly, with bounded gradients \cite{arXiv-1701.03906,arXiv-1407.5289}. Hence for large $i$ the same normalization is possible, the functions $\mu_{i,a}$ are smooth with uniformly bounded derivatives of order one and their support intersections have no simplex outside the nerve. For the last statement the initial cutoffs can be taken with a strict margin on the complements of the cover elements. Otherwise a forbidden intersection would give a point in all the corresponding open sets in the limit. Define $\Psi_i$ by \eqref{fivep:eq:Whit}. The forms have uniform pointwise bounds in $h_i$.
+
+For the K\"ahler forms $\omega_i$ of $h_i$ one has
+\begin{equation}\label{fivep:eq:transfer}
+     \int_{M_i}\ip{\Psi_i}{\omega_i}_{h_i}\,
+                       \frac{\dd\vol_{h_i}}{\vol_{h_i}(M_i)}
+       \longrightarrow \frac1{m(X)}
+                  \int_U\ip{\Psi_c}{\omega}\,\dd m .
+\end{equation}
+In fact the pairings of the wedge products of the heat differentials with $\omega_i$ are scalar contractions of the gradients with $J_i$. Their strong local $L^2$ convergence is precisely the contraction compactness used for the projected connection in Chapter~\ref{ch:five}. Equivalently they have bounded gradient energy by the Bochner estimate for the heat functions, and any extra heat gradient has zero normal component in the limit by the five-dimensional real Gram matrices. The chain rule and uniform convergence of the coefficient functions give \eqref{fivep:eq:transfer}. The same argument works for any fixed finite collection of positive heat times. Compact convergence is valid here since the diameters are one.
+
+By \eqref{fivep:eq:detect} the limit is nonzero. Since $\omega_i$ is coclosed, the integral would vanish for an exact form. Thus $\Psi_i$ represents a nonzero integral class in real cohomology. This proves the asserted bound on the chosen subsequence. If there were no eventual uniform bound, take a subsequence on which the infimum of the supremum norm in the assertion tends to infinity. The same proof provides a further subsequence with a uniform bound, a contradiction. Finally the two-form norm in $g_i$ is $L_i^{-2}$ times that in $h_i$, and harmonic projection decreases the $L^2$ norm. This proves \eqref{fivep:eq:final}.
+\end{proof}

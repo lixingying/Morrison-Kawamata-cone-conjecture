@@ -1,0 +1,242 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{Lattice minima}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={A dual ray criterion for bounded lattice minima}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Eff}{\operatorname{Eff}}
+\newcommand{\Mov}{\overline{\operatorname{Mov}}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\PsAut}{\operatorname{PsAut}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Hi}{\mathcal H}
+\newcommand{\diff}{\mathrm d}
+\newcommand{\inp}[1]{\textsf{\textbf{\color{sea}#1}}}
+\begin{document}
+\notetitle{CONVEX GEOMETRY}{A dual ray criterion\\for bounded lattice minima}{A maximum argument for the cone conjecture}
+
+\noindent
+We give a criterion for bounding the least degree of a nonzero lattice point in a convex cone. The main idea is to move the derivative of a homogeneous function along a straight line. A locally constant integral functional then becomes a single supporting functional after a change of marking. Keeping the derivative on its contact face fixed up to scale gives a compact set on which a continuous ratio cannot have a maximum. The argument uses only first derivatives. In the threefold application it removes the need for a strict estimate on the cubic, including the simultaneous deformation and counting of curves in a chain of flops.
+
+\paragraph{Scope.}
+The convex assertion is proved here. Its application to the Morrison--Kawamata conjecture requires geometric hypotheses. In particular the existence and control of the integral functional in that application are separate problems.
+
+\section{A criterion in arbitrary dimension}\label{sec:dr}
+
+Let $V$ be a real vector space of dimension $r$ with full lattice $\Lambda$. Let $C\subset V$ be a closed pointed convex cone with nonempty interior $C^\circ$. Put
+\[
+   \D=(C\cap\Lambda)\setminus\{0\},\qquad
+   C^\vee=\{z\in V^*:z(C)\ge0\}.
+\]
+Let $u:C\to\R_{\ge0}$ be continuous, concave and homogeneous of degree one, positive exactly on $C^\circ$ and $C^1$ there. Write $y_P=\diff u_P$ and put
+\[
+ \M=\{P\in C^\circ:u(P)=1,\ y_P\in (C^\vee)^\circ\},\qquad
+ b(P)=\min_{E\in\D}y_P(E)\quad(P\in\M).
+\]
+Thus $y_P(P)=u(P)$ and $y_P\ge u$ on $C$, with the latter inequality understood pointwise. The minimum is continuous since locally only finitely many points need testing. Assume that for every $z\in(C^\vee)^\circ$ the minimum of $z$ on $\{u=1\}$ has a unique minimizer.
+
+Let $\Gamma\subset\GL(\Lambda)$ preserve $C$ and $u$. It acts on $\M$ preserving $b$.
+\begin{theorem}\label{th:dr}
+For some $B_0>0$, suppose $\Hi=\{P\in\M:b(P)>B_0\}$ carries a locally constant map $P\mapsto\alpha_P\in\Lambda^\vee$. Write $\tau(P)=\alpha_P(P)$. Assume
+\begin{enumerate}
+\item for a constant $K>0$ one has
+\begin{equation}\label{eq:drdom}
+     \tau(P)>0,\qquad \alpha_P(E)\le K\tau(P)y_P(E)
+                     \qquad(P\in\Hi,\ E\in C),
+\end{equation}
+\item for some $B>B_0$ and $0<\eta<1/(KB)$ the single level
+\begin{equation}\label{eq:drcompact}
+       \{P\in\Hi:b(P)> B,\ \tau(P)=\eta\}
+\end{equation}
+is contained in $\Gamma L$ for a compact $L\subset\M$.
+\end{enumerate}
+Then $b$ is bounded where $b>B$ and $\tau<\eta$. In particular $b$ is bounded on all of $\M$ if $\tau(P)\to0$ as $b(P)\to\infty$, or if the compactness condition holds with $\tau\ge\eta$. No equivariance of the assignment is required.
+\end{theorem}
+
+If $gP$ is in a fixed compact subset of $\M$ and $\tau(P)=\eta$ is fixed, only finitely many $\alpha_Pg^{-1}$ can occur. Indeed for each vector $e$ of a lattice basis, $gP\pm\epsilon e$ lie in $C$ for one uniform $\epsilon>0$. Apply \eqref{eq:drdom} after transport to these vectors and subtract $\eta$ to bound both signs of $\alpha_Pg^{-1}(e)$. For the superlevel variant, $b$ is bounded on $\Gamma L$ by continuity and invariance.
+\section{A ray in the dual cone}\label{sec:drray}
+For $z\in(C^\vee)^\circ$ put
+\[
+                 m(z)=\min_{u(P)=1}z(P)
+\]
+and denote the minimizer by $P(z)$. Existence follows from compactness of bounded sections of $C$ by $z$. The minimizer is continuous by the same compactness and uniqueness. Differentiation along the level of $u$ gives
+\[
+               z=m(z)y_{P(z)},\qquad P(z)\in\M.
+\]
+Conversely $m(y_P)=1$ and $P(y_P)=P$ for $P\in\M$.
+
+Suppose $b(P_i)\to\infty$ for points with $b(P_i)>B$ and $0<\tau(P_i)<\eta$. Rank one is immediate, so $r\ge2$. Set $y_i=y_{P_i}$ and $\alpha_i=\alpha_{P_i}$. Take $y_i,\alpha_i$ linearly independent after a small perturbation. Indeed perturb $y_i$ to an interior dual vector $z$ and replace $P_i$ by $P(z)$. The assignment stays fixed and the derivative has the ray of $z$.
+
+\paragraph{Reaching a fixed level.}
+Starting at $y_i$, follow
+\[
+        z(t)=y_i-t\alpha_i,\qquad
+        P_t=P(z(t)),\qquad m_t=m(z(t)).
+\]
+There is a finite first time $t_*>0$ on the boundary of $C^\vee$, since $\alpha_i(P_i)>0$. Also $z_*=z(t_*)\ne0$ by independence. Before that time
+\[
+       0<m_t\le z(t)(P_i)=1-t\tau(P_i)\le1 .
+\]
+We claim that $\alpha_i(P_t)$ reaches $\eta$ while $b(P_t)>B$ and the assignment is still $\alpha_i$.
+
+Indeed, before or at that level there can be no first contact with $b=B$. Up to and including such a contact the assignment stays $\alpha_i$ by local constancy. At a minimizing $E\in\D$ we would have $\alpha_i(E)\le K\eta B<1$, so $\alpha_i(E)\le0$ by integrality. But then
+\[
+        B=y_{P_t}(E)=\frac{y_i(E)-t\alpha_i(E)}{m_t}
+                              \ge b(P_i)>B .
+\]
+
+If the level is never reached, take $0\ne D\in C$ with $z_*(D)=0$. Since $\alpha_i(D)=y_i(D)/t_*>0$, inequality \eqref{eq:drdom} on $D$ gives
+\[
+ m_t\le K\eta(t_*-t),\qquad
+             y_i(P_t)=m_t+t\alpha_i(P_t)\le 1+t_*\eta .
+\]
+Thus for this fixed $i$ the $P_t$ stay in a compact section of $\{u=1\}$. As $t\uparrow t_*$ a limit point would be killed by the nonzero dual vector $z_*$, impossible since $u$ is zero on the boundary. This proves the claim.
+
+\paragraph{Fixing the functional.}
+Write $Q_i$ for the points reached, $t_i$ for their times and $m_i=m_{t_i}$. By \eqref{eq:drcompact}, translate the entire configuration for each $i$ to put $Q_i$ in one compact subset of $\M$. Covectors are transported by the inverse. By the finiteness observation we can pass to a subsequence with one transported covector $\alpha$. Each transported assignment is defined by transporting the map itself, so no equivariance is used. Keeping the notation for the transported points gives
+\begin{equation}\label{eq:drfix}
+             y_{P_i}=m_i y_{Q_i}+t_i\alpha,\qquad
+             0<m_i\le1,\quad t_i>0,\quad \alpha(Q_i)=\eta .
+\end{equation}
+For any fixed $E\in\D$ the left hand side applied to $E$ tends to infinity, while $m_i y_{Q_i}(E)$ is bounded. Thus $\alpha(E)>0$ for every $E\in\D$. Also $t_i\to\infty$. By density of rational rays $\alpha\in C^\vee$. Evaluating at $P_i$ gives $0<\alpha(P_i)\le1/t_i$, so $\alpha$ is on the boundary since $u(P_i)=1$. Hence
+\begin{equation}\label{eq:drF}
+  F=C\cap\ker\alpha\ne\{0\},\qquad F\cap\Lambda=\{0\},\qquad
+                         \dim F\le r-2 .
+\end{equation}
+Here $\dim F$ denotes the dimension of its span. A full dimensional cone in the rational hyperplane $\ker\alpha$ would contain a nonzero lattice point. This already rules out rank two.
+
+\section{A compact set on which a ratio cannot be maximal}\label{sec:drgroup}
+
+Fix one transported assignment $\widetilde\alpha_P$ and its point $Q=Q_i$ in \eqref{eq:drfix}. Let $p=y_Q$ and $W=\operatorname{span}F$. Keep the restriction of the derivative to $W$ fixed up to scale. Consider
+\[
+ S=\{P\in\M:b(P)>B,\ \widetilde\alpha_P=\alpha,\ \alpha(P)=\eta,\
+                       y_P|_W\in\R_{>0}\,p|_W\}.
+\]
+This contains $Q$. It is closed in $\M$. Indeed each of its points satisfies $b(P)\ge1/(K\eta)>B$ by \eqref{eq:drdom} and the strict positivity of the integral $\alpha$ on $\D$. Local constancy preserves the assignment at a limit, and both restrictions stay strictly positive on $F\setminus0$.
+
+\paragraph{Compactness.}
+Take a sequence $P_j\in S$. By \eqref{eq:drcompact} and the finiteness observation for the transported assignment, choose $g_j\in\Gamma$ with $R_j=g_jP_j$ in a compact subset of $\M$ and, after extraction, $\alpha g_j^{-1}$ constant. There is $c\ge1$ with $y_{R_i}\le c y_{R_j}$ on $C$ for all $i,j$ by compactness. Write $y_{P_j}|_W=a_jp|_W$. Order each pair so $a_j\le a_i$. Then $h=g_i^{-1}g_j$ fixes $\alpha$, preserves $F$, and for $v\in F$
+\[
+ a_i p(hv)=y_{R_i}(g_jv)\le c y_{R_j}(g_jv)=c a_j p(v).
+\]
+Fix $l>c$ and an integer $q>l+1$. For this $h$ there is $M>0$ with
+\[
+             p(hv)\le l p(v)+M\alpha(v)\qquad (v\in C).
+\]
+On the compact section $p=1$ the inequality without the last term holds near $F$, and $\alpha$ is bounded below by a positive constant off that neighborhood.
+
+If $g_i,g_j$ agree modulo $q$, then $N=(h-I)/q$ preserves $\Lambda$. Put $z=p+M\alpha/(l-1)$, so $z h\le l z$ on $C$. The symmetric convex hull of $\{v\in C:z(v)\le1\}$ is a compact unit ball for which $\|h\|\le l$. Thus $\|N\|<1$. Since $N^n$ is integral, $N$ is nilpotent. If $N\ne0$, choose $x\in C^\circ\cap\Lambda$ with $N^kx\ne0$ for the highest nonzero power $k\ge1$. Then $n^{-k}h^nx$ tends to $q^kN^kx/k!\in F$, contradicting \eqref{eq:drF}. Thus $g_i=g_j$. Only finitely many $g_j$ occur, proving compactness of $S$.
+
+\paragraph{An extra direction.}
+Choose $0\ne D\in F$ and $v\in\ker\alpha\setminus W$, possible by \eqref{eq:drF}. Maximize $y_P(v)/y_P(D)$ on $S$. At a maximizer write $y=y_P$ and choose $\lambda$ vanishing on $W$ with $\lambda(v)=1$. For
+\[
+                     z=y+s\alpha+t\lambda
+\]
+with $s,t$ small, $P(z)$ stays in the same open patch with $b>B$ and assignment $\alpha$. Also $y_{P(z)}=z/m(z)$ still restricts to a positive multiple of $p$ on $W$.
+
+At $t=0$ the function $s\mapsto\alpha(P(y+s\alpha))$ is strictly decreasing near zero. Indeed the minimizers at two distinct parameters differ, since a common minimizer would make the dual vectors proportional, impossible by evaluation on $D$. Adding the two strict minimizing inequalities gives the assertion. Fix small opposite values of $s$ giving values on opposite sides of $\eta$. This persists for sufficiently small $t>0$. By continuity some intervening $s$ gives equality, so $P(z)\in S$. Yet
+\[
+     \frac{y_{P(z)}(v)}{y_{P(z)}(D)}=\frac{y(v)+t}{y(D)}>\frac{y(v)}{y(D)} .
+\]
+This proves the bound below the chosen level, and hence Theorem~\ref{th:dr}. \qed
+\section{Divisors on smooth projective varieties}
+
+\begin{proposition}\label{pr:reg}
+Let $X$ be smooth and projective over $\C$, of dimension $n\ge2$. Take its numerical Cartier lattice, real divisor space, closed pseudo-effective cone $C$ and $u=\vol^{1/n}$. The uniqueness hypothesis holds. The space $\M$ is the volume-one slice of the interior of the closed movable cone.
+\end{proposition}
+\begin{proof}
+Differentiability on the big cone and the derivative formula are due to Boucksom, Favre and Jonsson \cite{BFJ}. A minimizer for an interior dual vector is movable in the closed sense. Indeed removing a nonzero negative part preserves volume and decreases the pairing \cite{Nak}. Strict concavity between distinct rays of big movable classes gives uniqueness \cite[Theorem~1.6]{LX}. The description of $\M$ follows from \cite[Theorem~1.7]{LX} and the derivative formula. In detail, on the movable interior the derivative lies in the interior of the dual cone. Conversely the derivative at any point of $\M$ gives a positive product also attained on the movable interior up to scaling. The equality of the two normalized classes follows from uniqueness.
+
+\end{proof}
+
+\paragraph{An elementary sufficient condition for domination.}
+For $b$ above a fixed threshold suppose that for every $E\in C$ with $y_P(E)=1$ the rays through
+\begin{equation}\label{eq:back}
+                      P-tE\qquad(0\le t\le\epsilon)
+\end{equation}
+stay in the domain of the locally constant assignment after normalization. Positivity gives $\alpha_P(E)<\tau(P)/\epsilon$. This is \eqref{eq:drdom} after rescaling $E$. One can increase the threshold in Theorem~\ref{th:dr} to use this test.
+
+\paragraph{What remains in dimension three.}
+In the smooth simply connected case with $K_X\sim0$, the intended functional is given by an integral four-class. The level condition requires compactness modulo pseudo-automorphisms where its pairing with the polarization has a positive lower bound. A bound for the degree of a big integral class there suffices by the polarized boundedness argument. The neighborhood in \eqref{eq:back} only needs uniform control on short segments. The strict inequality $|w^3|\le2-\delta$ on primitive unit tangent vectors, used in the earlier argument to control arbitrarily long segments, plays no role. Finally the passage from bounded minima to the rational hull and the passage from the rational hull to the effective cone require their own algebraic arguments.
+
+\clearpage
+\section{Checking the convex theorem in Lean}
+
+The companion file \texttt{DualRay.lean} formalizes the abstract convex statement over a finite dimensional real normed space with a full discrete lattice. The assumptions are grouped in \texttt{Gauge}, \texttt{Gauge.Assignment} and \texttt{Gauge.CompactUpTo}. The function is defined on the ambient space with no restriction outside $C$. A strictly positive dual form is included in the cone data. Its existence follows by separation for closed pointed cones in finite dimension. The group can be replaced by the individual transformations in the compactness assumption.
+
+\paragraph{Statements.}
+The first conclusion of Theorem~\ref{th:dr} is \texttt{Gauge.below}. The two global conclusions are \texttt{Gauge.bounded} and \texttt{Gauge.bounded\_of\_one\_superlevel}. The short displacement test and compactness for all positive superlevels give \texttt{Gauge.bounded\_of\_step}. Only the rescaled endpoint in the same connected component above the original cutoff is required. The cutoff for taking the step may be higher.
+
+\paragraph{How the formal proof differs.}
+One can argue separately for each of the finitely many transported covectors $\alpha$. If some test $E$ has $\alpha(E)\le0$, equation \eqref{eq:drfix} immediately bounds the starting minimum. If $\alpha$ is positive on every test, the compact slice argument forces $\alpha$ into the dual interior. Comparison with $y_{Q_i}$ on $C$ gives $\alpha\ge c_0 y_{Q_i}$ for some uniform $c_0>0$. Thus $t_i\le1/c_0$ by evaluation at $P_i$. A fixed lattice test in \eqref{eq:drfix} again bounds $b(P_i)$. This is the argument of \texttt{Data.single\_bound}.
+
+For the integral contraction the formal proof works directly with $v=x-y$ for $x,y\in C$. Under $N$, use the new decomposition $(hx+y)/q-(hy+x)/q$. The cost $z(x)+z(y)$ decreases by a factor at most $(l+1)/q$. To detect a final nonzero difference it suffices to observe that a sequence bounded below cannot have all its sufficiently late differences bounded above by a strictly negative constant. The precise induction is in \texttt{Cone.returns\_dif} and \texttt{Cone.undo\_dif}.
+
+\paragraph{Boundary of the verification.}
+The Lean statement ends at boundedness of the minimum. The application to volumes in Section~4, the production of the integral functional, the analytic estimates on Ricci-flat metrics and the construction of fundamental domains are outside this formalization.
+\begin{thebibliography}{99}\small\raggedright
+
+\bibitem{BFJ} S. Boucksom, C. Favre and M. Jonsson, \emph{Differentiability of volumes of divisors and a problem of Teissier}, J. Algebraic Geom. 18 (2009), 279--308.
+
+\bibitem{LX} B. Lehmann and J. Xiao, \href{https://msp.org/ant/2019/13-6/ant-v13-n6-p01-s.pdf}{\emph{Positivity functions for curves on algebraic varieties}}, Algebra Number Theory 13 (2019), doi:10.2140/ant.2019.13.1243.
+
+\bibitem{Nak} N. Nakayama, \emph{Zariski-decomposition and abundance}, MSJ Memoirs 14, 2004.
+
+\end{thebibliography}
+
+\end{document}

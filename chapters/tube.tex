@@ -1,0 +1,213 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\dvol}{\dd\mathrm{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\MF}{\mathcal M}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ph}{\Phi}
+\newcommand{\gi}{\gamma_i}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\oscB}{\operatorname{osc}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\volm}{\mathrm{vol}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\scal}[2]{(#1)^{-1}#2}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\dnu}{\dd\nu}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dm}{\dd\mathfrak m}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Test}{\mathrm{Test}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\grad}{\nabla}
+\newcommand{\Lipb}{\mathrm{Lip}}
+\newcommand{\oscmean}{\operatorname{osc}_2}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ent}{\mathcal N}
+\newcommand{\mm}{\mathcal W}
+\newcommand{\GI}{\mathcal I}
+\newcommand{\LipX}{\mathrm{Lip}(X)}
+\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
+\newcommand{\fint}{\mathop{\rlap{\raise.20ex\hbox{\scriptsize$-$}}\!\int}\nolimits}
+\newcommand{\dual}{^\flat}
+\newcommand{\capc}{\operatorname{Cap}}
+\newcommand{\dgh}{\mathrm{d}_{\mathrm{GH}}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\M}{\mathcal M}
+\newcommand{\HHcal}{\mathcal H}
+\newcommand{\OOthree}{\mathrm O(3)}
+\newcommand{\SOthree}{\mathrm{SO}(3)}
+
+\section{Statement}\label{tube:sec:setting}\label{tube:S1}
+
+Let $M_i$ be connected closed Ricci-flat K\"ahler threefolds with parallel complex volume forms of standard norm. Use metrics of diameter one, probability measures $\m_i$ proportional to volume and the unitary normalization of the K\"ahler forms $\omega_i$. Suppose we have measured Gromov--Hausdorff convergence to a compact space $(X,\dist,\m)$ of essential dimension three. Use scalar contractions as in Section~\ref{five:S2} and assume
+\begin{equation}\label{tube:eq:omega}
+                              \Omega_H=0
+\end{equation}
+almost everywhere. Then the horizontal restriction $\omega_H$ of the K\"ahler form is the area form on a complex line $\LL$ in the tangent three-space. In an oriented frame put $\xi\dual=*\omega_H$. Write $\RR_3$ for the points having only Euclidean three-dimensional tangents and $w$ for the density of $\m$ relative to three-dimensional Hausdorff measure. We use the bounds of Chapter~\ref{ch:density}, namely $w\le C_X$ almost everywhere and $\m(B_r)\le C_Xr^3$ everywhere.
+
+Write $\lambda_{2,i}$ for the minimum of the $L^2(\m_i)$ norms of harmonic representatives of nonzero integral classes modulo torsion in degree two, in these diameter units. Use infinity for the zero lattice. Assume
+\begin{equation}\label{tube:eq:escape}
+                             \lambda_{2,i}\to\infty .
+\end{equation}
+In terms of the unnormalized Hodge norm for original metrics of diameter $D_i$ and volume $V_i$, the multiplier to obtain the present length is $D_i^2/\sqrt{V_i}$.
+
+A frame region uses three heat gradients above a positive threshold for their Gram determinant. Local Sobolev statements on such regions mean statements after multiplication by bounded Sobolev cutoffs with margin at a slightly lower positive threshold. Use countably many gradients with dense positive times and poles. The capacity below is that of $W^{1,2}$ with the $L^2$ term in the norm.
+\begin{theorem}\label{tube:T1}\label{tube:th:main}
+There is a nonnegative Lipschitz function $f$ on $X$.
+
+On oriented frame regions there is a signed choice $F$ with $|F|=f$, locally Sobolev in the indicated sense, satisfying
+\begin{equation}\label{tube:eq:dF}
+                 \dd F=w\,\xi\dual
+\end{equation}
+almost everywhere. In particular $|\dd f|=w$ almost everywhere, and $\m\{f=0\}=0$.
+
+\end{theorem}
+
+\section{Integrating a motion of maps to a sphere}\label{tube:sec:motion}\label{tube:S2}
+For a Lipschitz two-form written as a sum of products of functions and differentials use the functional
+\[
+             T(b\,\dd u\wedge\dd v)=
+                    \int_X b\,\omega_H(\dd u,\dd v)\,\dm .
+\]
+Here and below the metric identifies vectors and covectors in contractions. The analogous $T_i$ uses $\omega_i$ on $M_i$. The functionals vanish on exact forms by integration by parts, using parallelism on $M_i$ and scalar product convergence on heat functions. The assertion extends to Lipschitz entries by heat approximation with uniformly bounded gradients. We use products with an interval, taking the first argument of a three-form in the direction of increasing time. Thus on a three-form $\beta$ on $[0,1]\times X$ the functional is $\int_0^1 T(\iota_{\partial_s}\beta)\,\dd s$. For pullbacks by a Lipschitz map all entries can equivalently be evaluated with almost everywhere scalar space and time derivatives.
+
+Take the round $S^3$ with oriented smooth volume form $A$ of integral one. Let $\OOthree$ act on the sphere fixing both poles, by the usual action in the first three coordinates. For a Lipschitz homotopy $H$ of maps $X\to S^3$ write
+\[
+               I(H)=([0,1]\times T)(H^* A).
+\]
+It is additive under concatenation and changes sign on reversal. If the motion is supported in $U$ and the time and space Lipschitz constants are $L_0,L_1$ respectively, then
+\begin{equation}\label{tube:eq:estimate}
+                       |I(H)|\le C L_0 L_1^2\,\m(U).
+\end{equation}
+A motion is supported in $U$ if the map is stationary outside it.
+
+\begin{lemma}\label{tube:T2}\label{tube:le:period}
+Every Lipschitz loop of maps has $I(H)=0$. There is a real function $\mathcal F$ on Lipschitz maps from $X$ to $S^3$ with
+\begin{equation}\label{tube:eq:motion}
+ \mathcal F(H(0,\cdot))-\mathcal F(H(1,\cdot))=I(H),\qquad
+    \mathcal F(R\phi)=(\det R)\mathcal F(\phi)\quad (R\in\OOthree).
+\end{equation}
+It is zero on constant maps.
+\end{lemma}
+\begin{proof}
+Approximate a loop by uniformly Lipschitz maps $H_i:S^1\times M_i\to S^3$ converging uniformly under the metric approximations. In a common isometric realization one can extend the four scalar components by the Lipschitz extension formula, restrict them and project radially to the sphere. One can also smooth them at each fixed index with uniformly bounded Lipschitz cost by local Euclidean convolution in sufficiently small metric charts, choosing the uniform errors after fixing a smooth partition. The two-form $\int_{S^1}\iota_{\partial_s}H_i^*A\,\dd s$ is closed, represents an integral class by integration over the product with the oriented circle, and has uniformly bounded pointwise norm. Its harmonic representative has bounded norm in $L^2(\m_i)$. By \eqref{tube:eq:escape} the real class is zero for large $i$, so evaluation by $T_i$ vanishes.
+
+Here are details of continuity in this step. For uniformly Lipschitz scalar functions converging uniformly in the common realization, the evaluations by $T_i$ converge. Indeed we can replace either differentiated argument by a uniform approximation at cost bounded by a constant times the uniform error, by moving that derivative onto the coefficient using closedness. The constant uses only the other Lipschitz bounds. Thus it suffices to treat positive-time heat regularizations of the arguments, for which we have convergence by the scalar contraction construction and heat convergence \cite{arXiv-1701.03906}. The regularization errors in supremum norm are $O(\sqrt{t})$ by the Gaussian estimate, with Lipschitz constants bounded by the original ones. For the product with the circle the same integration by parts works, using also periodicity. One may first convolve in the circle variable at fixed positive scale. The time derivatives then converge uniformly and the spatial assertion applies, by expanding the smooth form in the four ambient coordinates. On the limit, integration by parts for the product follows first for finite sums of separated variables, then by convolution in time, which converges in the local first derivative norms with uniform Lipschitz bounds. These observations prove the required convergence. They also show continuity on a closed interval with prescribed endpoint maps. For varying endpoint maps the integration by parts estimate has an additional boundary term bounded by the same supremum error and the other Lipschitz bounds.
+
+One can now define $\mathcal F$ up to a constant on each Lipschitz homotopy class by the first equation of \eqref{tube:eq:motion}. It is unchanged under proper rotations. Indeed moving by a smooth rotation path gives the pullback of a closed smooth two-form on $S^3$, by the homotopy formula and invariance of $A$. This two-form is exact, and $T$ kills its pullback. Fix a reflection $R_0$ and replace $\mathcal F(\phi)$ by $(\mathcal F(\phi)-\mathcal F(R_0\phi))/2$. Because $R_0^*A=-A$, this preserves the first equation and gives the second one. The value on constant maps follows at once.
+\end{proof}
+
+\section{Small balls and the absolute value}\label{tube:sec:small}\label{tube:S3}
+Fix a smooth degree-one map $\psi:\R^3\to S^3$ constant at a pole for $|v|\ge1/10$, equivariant for $\OOthree$. For example use polar coordinates and a smooth radial function increasing from zero to $\pi$ with the usual linear behavior at zero and constant at $\pi$ past the specified radius, choosing the orientation accordingly. Put $\psi^* A=\rho(v)\,\dd v_1\wedge\dd v_2\wedge\dd v_3$ so $\int\rho=1$.
+
+At scale $r$ about $x$, use a Lipschitz map $b$ into $\R^3$, centered at zero, on $B_{4r}(x)$ with a fixed Lipschitz bound. Distance coordinates below can always use a dimensional bound. Where another fixed bound is needed, comparison constants may depend on it. Require it to be a metric approximation with additive error $\eta r$, with image $\eta r$ dense on $B_{(4-\eta)r}(0)$. In this section $\eta$ is a sufficiently small fixed positive number. The map
+\[
+                \phi_{x,r,b}=\psi(b/r)
+\]
+on $B_{2r}(x)$ extends by the fixed pole, with a collar of constancy. Denote its value under $\mathcal F$ by $a(x,r,b)$. Maps $b$ exist at all sufficiently small scales at each point of $\RR_3$. For instance use harmonic approximations on slightly larger balls or Lipschitz approximate coordinates obtained by distances to three far coordinate points on a larger Euclidean model. The latter construction uses a large fixed multiple of $r$ and a correspondingly smaller metric tolerance.
+
+\begin{lemma}\label{tube:T3}\label{tube:le:compare}
+Suppose $r/2\le r'\le r$ and $\dist(x,y)\le r/4$. With coordinate maps as above at the two scales there is a sign $\sigma$ such that
+\begin{equation}\label{tube:eq:compare}
+          |a(x,r,b)-\sigma a(y,r',b')|
+                              \le C r^{-2}\m(B_{3r}(x))\le C_X r .
+\end{equation}
+The sign is positive when the coordinate maps differ on the overlap by a sufficiently small error in these units after an orientation-preserving Euclidean motion.
+\end{lemma}
+\begin{proof}
+On a common ball of radius $r$ about $x$ the two maps agree to within $o_\eta(1)r$ up to orthogonal transformation and translation. Indeed compare their values on the center and three approximate coordinate points at distance $r/2$. These values determine all the other coordinates to the asserted accuracy by comparing four squared distances. Use \eqref{tube:eq:motion} for the orthogonal change and interpolate the two centered coordinate expressions, including their different centers, with the scale interpolated between $r$ and $r'$. On the outer collar of this common ball both centers stay a definite distance away and the interpolated maps to $S^3$ are constant. The time Lipschitz bound is uniform, and the spatial bound is $C/r$. Now apply \eqref{tube:eq:estimate}.
+\end{proof}
+
+Consequently $|a(x,r,b)|$ has a limit $f_0(x)$ at each point of $\RR_3$, independent of the choices, with
+\begin{equation}\label{tube:eq:dyad}
+                   \big|\,|a(x,r,b)|-f_0(x)\big|\le C_X r
+\end{equation}
+whenever good maps are available on all smaller scales as well. This follows by summing a dyadic series and comparing intermediate scales. We next verify that this gives a Lipschitz representative on all of $X$.
+
+\begin{lemma}\label{tube:T4}\label{tube:le:lip}
+There is a Lipschitz function $f\ge0$ on $X$ equal almost everywhere to $f_0$.
+\end{lemma}
+\begin{proof}
+For almost every pair of endpoints the minimizing geodesic lies in $\RR_3$, by \cite[Theorem~6.5]{arXiv-2009.07956}. On each closed interior subsegment the required Euclidean approximation holds uniformly on all sufficiently small scales, by the H\"older estimate for small balls along geodesics in \cite{arXiv-2009.07956}. In detail, fix a small tolerance for the larger metric balls used in constructing the maps. A finite net of times in the subsegment suffices by the uniform H\"older estimate. At each of these finitely many points all sufficiently small rescalings have the specified accuracy with half the tolerance. Equations \eqref{tube:eq:compare}--\eqref{tube:eq:dyad} with $r$ four times the distance give a uniform Lipschitz estimate along the interior of this geodesic.
+
+For the endpoints we give the measure argument. Consider independently sampled endpoints of law $\m$. At times $t\le1/2$ the geodesic evaluation measure is bounded by $C\m$ by measure contraction with the final endpoint fixed, and similarly near the other end. We use uniqueness for almost every pair. The sets on which the larger metric ball approximations hold for all radii below $s$ can be chosen measurable, for instance by using closed stricter bounds at rational radii. These sets exhaust full measure as $s\downarrow0$. Thus along a sequence of deterministic times tending sufficiently fast to zero the points at those times and the reflected times admit approximations at every scale up to $8t\diam X$, almost surely, by summability of the exceptional probabilities. At the endpoints themselves the assertion holds eventually. Another use of \eqref{tube:eq:compare}--\eqref{tube:eq:dyad} includes both endpoints in the estimate. The resulting Lipschitz inequality for almost every pair gives the extension from a full measure set, for example by selecting a countable dense set of mutually good endpoints which also work against almost every other point.
+\end{proof}
+
+\section{The signed derivative on a gradient frame}\label{tube:sec:oriented}\label{tube:S4}
+
+Let $g=(g_1,g_2,g_3)$ be a tuple of positive-time heat functions, $G$ its Gram matrix, with quasi-continuous representatives. These functions have bounded gradients and Laplacians, and $G$ is bounded and in $W^{1,2}$.
+\begin{lemma}\label{tube:T5}\label{tube:le:charts}
+Outside an open set of arbitrarily small capacity, on each fixed closed threshold $G\ge\delta I$, the maps
+\[
+                    b_x(y)=G(x)^{-1/2}(g(y)-g(x))
+\]
+are metric approximations as above at all sufficiently small radii, uniformly, with Lipschitz bound depending on the tuple and threshold and error ratio tending to zero. The matrices $G(x)$ are continuous there in the relative topology.
+\end{lemma}
+\begin{proof}
+Off such an open set the heat averages $P_tG,P_t(G_{ab}^2)$ converge uniformly to their precise values as $t\downarrow0$. We recall a proof of this capacitary assertion. For a scalar Sobolev function $u$, $\sup_{0<t\le1}|P_tu|$ has bounded $W^{1,2}$ norm by $C\|u\|_{W^{1,2}}$. Indeed take finite maxima first. The derivative is bounded by $\sup_t P_t|\dd u|$ by the heat gradient inequality. The $L^2$ maximal estimates follow by Gaussian bounds and doubling, using the centered maximal inequality. Pass to countable dense times by weak compactness. Approximate $u$ sufficiently rapidly in the Sobolev norm by continuous heat regularizations, and remove open superlevels of these heat maxima applied to the errors with summable capacities. This gives the assertion, including continuity, up to an additional set of arbitrarily small capacity.
+
+Consequently on each rescaled ball of fixed radius at these centers the mean squared difference of $G$ from its center value tends uniformly to zero, by the lower heat kernel bound. The rescaled functions $b_x/r$ are uniformly Lipschitz on the threshold and have Laplacians tending uniformly to zero in rescaled units. Any limit gives three entire harmonic functions with orthonormal gradients by convergence in energy. The limit splits three lines by harmonic splitting \cite{CC,arXiv-1302.5555}, and has dimension at most three by test gradient convergence. Thus it is Euclidean with the indicated coordinates, proving the uniform assertion.
+\end{proof}
+
+On each such set the signed limits
+\[
+                  F_g(x)=\lim_{r\downarrow0}a(x,r,b_x)
+\]
+exist by the positive-sign comparison. Restrict to the full measure set where $f=f_0$. Then $|F_g|=f$, and $F_g$ is locally Lipschitz on the set, with a constant depending also on the tuple and threshold on distances below a threshold that can depend on the choice of exceptional set. Indeed for close points the two expressions differ only by translations and a linear change tending to the identity by continuity of $G$. Use \eqref{tube:eq:compare} and sum as for \eqref{tube:eq:dyad}.
+
+We record explicitly the limiting differentiation. At almost every $x$ of such a set the measured Euclidean rescalings in coordinates $b_x$ with measures $r^{-3}\m$ have limit $w(x)\dd v$, and the contractions of $\omega_H$ on these coordinates converge in local mean to the constant two-form $\omega_x$ in the orthonormalized frame. The mass assertion follows from the density and Euclidean regularity. For the contractions use differentiation of the scalar entries and the fixed matrix $G(x)^{-1/2}$. Let points $y_j$ in the same set approach $x$, with $h_j=\dist(x,y_j)>0$ and $b_x(y_j)/h_j\to e$, a unit vector. Compare the two signed values using scale $\epsilon h_j$ at both ends, $0<\epsilon<1/10$ fixed. In the $b_x$ chart translate the center of the bump from zero to $b_x(y_j)$ on a straight segment. This is supported in $B_{2h_j}(x)$ with room for a collar. The change of matrix to that for $b_{y_j}$ at the other end costs $o_{j}(h_j)$ at fixed $\epsilon$, since the linear changes approach the identity and the map is constant off a ball of radius $C\epsilon h_j$. For the translation, \eqref{tube:eq:motion} gives, in the rescaled limit, the change in the value divided by $h_j$ as
+\[
+ w(x)\int_0^1\int_{\R^3}\epsilon^{-3}
+       \rho((v-se)/\epsilon)\,
+            (*\omega_x)(e)\,\dd v\,\dd s
+                        =w(x)(*\omega_x)(e).
+\]
+The sign follows since the derivative of the translated argument is $-e/\epsilon$ and \eqref{tube:eq:motion} takes initial value minus final value. The formula follows by expanding the determinant of the three differentials of the translated coordinates, with the two spatial slots contracted by $\omega_H$. Only the converging scalar contractions, the measures and the uniformly converging coordinates occur in the integral. The dyadic comparison at the endpoints costs at most $C_X\epsilon h_j$ in the original value. Letting $\epsilon\downarrow0$ proves the differential formula on the set.
+
+For the Sobolev interpretation extend the bounded signed values from each such set by the real Lipschitz extension formula with a possibly large global constant and truncate at $\|f\|_\infty$. At almost every point of the set the differential of this extension equals the formula just obtained. One can use differentiability in Lipschitz charts on rectifiable pieces \cite{arXiv-1405.2222,arXiv-1407.0809}. Indeed $x$ is a density point, $b_x$ has identity differential Gram there, and every limiting direction is attained by approaching points of the set. Equivalently the difference from the linear expression in $g$ has zero first-order oscillation along the set and so has zero differential there by locality and differentiation. In particular the gradient of the extension on the set is bounded independently of the exceptional set.
+
+Multiply by a bounded Sobolev cutoff supported above an inner threshold and by one minus a capacity cutoff equal to one on the omitted open set. The possibly large extension gradient occurs only where the other factors vanish. The product rule, uniform boundedness, and the capacity cost tending to zero now give the Sobolev product assertion by weak compactness. The derivative of the signed factor where localized is the one stated, since the only additional term besides the prescribed cutoff derivative tends to zero in $L^2$. This gives \eqref{tube:eq:dF}. On overlaps an orientation change of determinant sign $-1$ changes the sign of the resulting derivative. One may simply work on one frame region at a time. The zero set of $f$ is null by locality on the signed expressions since $w>0$ almost everywhere. This proves Theorem~\ref{tube:th:main}.

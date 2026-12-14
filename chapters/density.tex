@@ -1,0 +1,331 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\dvol}{\dd\mathrm{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\MF}{\mathcal M}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ph}{\Phi}
+\newcommand{\gi}{\gamma_i}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\oscB}{\operatorname{osc}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\volm}{\mathrm{vol}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\scal}[2]{(#1)^{-1}#2}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\dnu}{\dd\nu}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dm}{\dd\mathfrak m}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Test}{\mathrm{Test}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\grad}{\nabla}
+\newcommand{\Lipb}{\mathrm{Lip}}
+\newcommand{\oscmean}{\operatorname{osc}_2}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ent}{\mathcal N}
+\newcommand{\mm}{\mathcal W}
+\newcommand{\GI}{\mathcal I}
+\newcommand{\LipX}{\mathrm{Lip}(X)}
+\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
+
+\section{Statements}\label{density:S1}
+
+Ren \cite[Theorem~1.3 and Section~3]{arXiv-2610.41449} obtains a local distributional formula for the logarithmic density and a volume-corrected heat entropy on complete finite-dimensional spaces. The trace identity and the corrected entropy used here overlap with that work. We give a compact-space proof by a diagonal heat commutator, including the estimates on that commutator needed for changing scales. We use a second heat average to control ball volumes at all centers.
+
+Let $(X,\dist,\m)$ be a compact nontrivial $\RCD(K,N)$ space of full support, $1<N<\infty$, and normalize $\m(X)=1$. We write $d$ for the essential dimension and $\omega_d$ for the volume of the Euclidean unit ball in that dimension. At $\m$-almost every point the number
+\[
+    w(x)=\lim_{r\downarrow0}\frac{\m(B_r(x))}{\omega_d r^d}
+\]
+exists and belongs to $(0,\infty)$, by rectifiability, the density theorem and constancy of the dimension \cite{arXiv-1701.03906,arXiv-1804.07128}. Use the Hausdorff normalization agreeing with Lebesgue measure. On the regular set of full measure, $\m=w\mathcal H^d$. Set $W=\log w$ almost everywhere. Our convention is $\Delta=\Div\grad$ and $P_t=\exp(t\Delta)$, with heat kernel $p_t$ relative to $\m$.
+
+\begin{theorem}\label{density:T1}\label{density:th:upper}
+One has $W\in L^2(\m)$ and
+\begin{equation}\label{density:eq:traceid}
+                  \int_X W\Delta u\,\dm=\int_X \tr(\Hess u)\,\dm
+                         \qquad (u\in D(\Delta)).
+\end{equation}
+Moreover $W$ has an upper semicontinuous representative, allowed to take the value $-\infty$ on a null set. There is a finite constant $C_X$ such that
+\begin{equation}\label{density:eq:ball}
+                      \m(B_r(x))\le C_X r^d
+                            \qquad (x\in X,\ r>0).
+\end{equation}
+\end{theorem}
+
+The constant in \eqref{density:eq:ball} is not asserted to be uniform under collapse. For instance even the density of probability on a thin flat torus of fixed diameter can be large. There is no lower bound by a positive multiple of $r^d$ in this assertion.
+
+Fix $x$, write $p=p_t(x,\cdot)$, $f=-\log p$, and put
+\begin{align}
+ I(t,x)&=\int p|\dd f|^2\,\dm,\qquad G(t,x)=P_t W(x),\nonumber\\
+ \Ent(t,x)&=\int p f\,\dm-\frac d2(1+\log(4\pi t)),\label{density:eq:defN}\\
+ \mm(t,x)&=\Ent(t,x)+t I(t,x)-\frac d2-2G(t,x).\label{density:eq:defW}
+\end{align}
+We use $g$ for the metric tensor on the tangent module, with $|g|_{\HS}^2=d$ almost everywhere. Write $\delta f=\Delta f-\tr(\Hess f)$.
+
+\begin{theorem}\label{density:T2}\label{density:th:entropy}
+At positive times one has
+\begin{equation}\label{density:eq:entropy}
+ \partial_t\mm(t,x)
+   \le -2t\int p\left(
+      \left|\Hess f-\frac{g}{2t}\right|_{\HS}^2
+          +\frac{(\delta f)^2}{N-d}
+                   \right)\dm -2Kt I(t,x) .
+\end{equation}
+When $N=d$ we omit the quotient and $\delta f=0$. In particular $\mm$ is nonincreasing if $K\ge0$. At almost every point $\mm(0+,x)=-W(x)$. For $0<t\le1$ and every $x$,
+\begin{equation}\label{density:eq:comparison}
+ \left|\Ent(t,x)-\log\frac{\m(B_{\sqrt t}(x))}{t^{d/2}}\right|\le C,\qquad
+                   \Ent(t,x)-C\le G(t,x)\le \tfrac12\Ent(t,x)+C_X .
+\end{equation}
+\end{theorem}
+
+Unless specified, constants $C$ can depend on $K,N$ and an upper diameter bound. We allow $C_X$ to depend also on the particular space. The heat kernel tensor used below is related to the pullback metrics in \cite{arXiv-1812.03712}. Its two gradients are taken at complementary times and it includes a diagonal denominator. The proof uses no regularity of an open set of full measure, and it does not assume $W$ has a square-integrable gradient.
+
+\section{Heat estimates and a tensor}\label{density:S2}
+
+We use the standard second order calculus of \cite{arXiv-1407.0809,arXiv-1412.0441}. In particular the differential of $\ip{\grad u}{\grad v}$ is given by the two Hessian contractions for test functions. Integrated Bochner gives
+\begin{equation}\label{density:eq:B}
+                 \int|\Hess u|_{\HS}^2\,\dm
+                 \le\int\big((\Delta u)^2-K|\dd u|^2\big)\,\dm .
+\end{equation}
+By test functions we mean bounded Lipschitz functions in $D(\Delta)$ with $\Delta u\in W^{1,2}$. For the heat identities it is enough initially to use finite sums of eigenfunctions. We record the analytic estimates to keep track of uniformity near the two ends of a time integral.
+
+Write $v_r(x)=\m(B_r(x))$. For $0<s\le 2$ we use the Gaussian and gradient estimates \cite{arXiv-1407.5289,arXiv-1812.03712}, in particular
+\begin{align}
+ \frac{\exp(-C\dist(x,y)^2/s)}{C v_{\sqrt s}(y)}
+ &\le p_s(x,y)\le\frac{C\exp(-\dist(x,y)^2/(Cs))}{v_{\sqrt s}(y)},
+            \label{density:eq:gauss}\\
+ |\dd_y p_s(x,y)|&\le
+             \frac{C\exp(-\dist(x,y)^2/(Cs))}
+                             {\sqrt s\, v_{\sqrt s}(y)} .\label{density:eq:grad}
+\end{align}
+They imply $\int_X |\dd_y p_s(x,y)|\,\dm(x)\le C/\sqrt s$ by doubling and annular summation. We also use
+\begin{equation}\label{density:eq:lap}
+ |\Delta_y p_s(x,y)|\le
+                  \frac C{s\sqrt{v_{\sqrt s}(x)v_{\sqrt s}(y)}}.
+\end{equation}
+For this apply $\|\Delta P_{s/2}\|_{2\to2}\le C/s$ to the pairing of the two time-$s/4$ kernels. Doubling compares equal-radius ball masses at $x,y$ up to a polynomial factor in $1+\dist(x,y)/r$. For each fixed positive time the kernels have bounded Laplacian and are test functions by heat regularization. Time derivatives on compact subintervals can also be taken by the spectral theorem.
+
+Define the symmetric tensor at $y$
+\begin{equation}\label{density:eq:tensor}
+ \Tt_t(y)=\int_0^t\!\!\int_X
+       \frac{\dd_y p_s(x,y)\odot\dd_y p_{t-s}(x,y)}
+                       {p_t(x,x)}\,\dm(x)\,\dd s ,
+\end{equation}
+where $\odot$ is symmetrized tensor product. Use also the one-form
+\begin{equation}\label{density:eq:K}
+ \Kk_t(y)=\int_0^t\!\!\int_X
+       \frac{p_{t-s}(x,y)\,\dd_y p_s(x,y)}
+                       {p_t(x,x)}\,\dm(x)\,\dd s .
+\end{equation}
+
+\begin{lemma}\label{density:T3}\label{density:le:uniform}
+For $0<t\le1$,
+\[
+       \|\Tt_t\|_\infty\le C,\quad
+       \|\Kk_t\|_\infty\le C\sqrt t,\quad
+       \left|\int\ip{\dd a}{\Kk_t}\,\dm\right|\le C\|a\|_1
+                       \quad(a\in W^{1,2}).
+\]
+\end{lemma}
+\begin{proof}
+For $s\le t/2$ the longer-time factor, divided by $p_t(x,x)$, is bounded by $C$ for the kernel and $C/\sqrt t$ for its gradient, by \eqref{density:eq:gauss}--\eqref{density:eq:grad} and doubling. Integrate the shorter-time factor in $x$. For $s\ge t/2$ interchange the roles of the times. This proves the first two bounds, also with pointwise absolute values under both integrals. For $\Tt_t$ the parts with $s/t\notin[\epsilon,1-\epsilon]$ have norm at most $C\sqrt\epsilon$, and the part with $\dist(x,y)>R\sqrt t$ is bounded by $C\exp(-R^2/C)$ for $R\ge1$.
+
+For the third estimate integrate in $y$ by parts with the time interval first truncated away from both ends. The product of the two gradients has already been estimated. It remains to bound the pairing with $a$ of the integral of
+\[
+                   \frac{p_{t-s}(x,y)\Delta_y p_s(x,y)}{p_t(x,x)} .
+\]
+For $s\ge t/2$ its absolute integral in $x$ is at most $C/t$, using \eqref{density:eq:lap} for the longer time and the shorter-time Gaussian to absorb the polynomial volume ratio. For $s\le t/2$ replace $\Delta_y p_s$ by $\partial_s p_s$ and integrate by parts in $s$. The resulting integral has the Laplacian on the longer-time kernel. The boundary terms have the form $\int p_s(x,y)p_{t-s}(x,y)/p_t(x,x)\,\dm(x)$, bounded uniformly at every time by the same estimates. Removing the truncation on the original gradient integral gives the claim.
+\end{proof}
+
+\begin{lemma}\label{density:T4}\label{density:le:limit}
+As $t\downarrow0$, $2\Tt_t\to g$ strongly in $L^2$ of two-tensors.
+\end{lemma}
+\begin{proof}
+Fix a $d$-regular point $o$. Divide distances by $\sqrt t$ and the measure by $v_{\sqrt t}(o)$. In these units $\Tt_t$ as an endomorphism is the time-one expression. It is also unchanged by the constant renormalization of the measure when kernels are changed accordingly. The pointed spaces converge to $\R^d$ with a constant multiple of Lebesgue measure. We verify convergence of the mean squared tensor error over the rescaled unit ball. We give details since the two gradient factors in \eqref{density:eq:tensor} have a common integration variable.
+
+Take any sequence of rescalings, writing $p^i$ for their kernels. On fixed bounded balls we may use coordinates $F_i^1,\ldots,F_i^d$ converging locally uniformly to the Euclidean coordinates, with bounded gradients and Laplacians there and
+\begin{equation}\label{density:eq:gram}
+          \ip{\dd F_i^j}{\dd F_i^l}\longrightarrow\delta_{jl}
+                                 \quad\text{in local mean square}.
+\end{equation}
+For instance choose points tending to $2e_j$ and $0$, with $e_j$ the standard basis, and take the difference of the logarithms of their time-one kernels plus one. This uses local uniform kernel convergence \cite{arXiv-1701.03906}, the Euclidean kernel formula and \eqref{density:eq:gauss}--\eqref{density:eq:lap} on the rescalings. For \eqref{density:eq:gram}, on each fixed region the products of gradients are bounded locally in $W^{1,2}$ by \eqref{density:eq:B} and the Hessian product rule. For this estimate one can modify the logarithm smoothly below the local positive lower bound, keeping bounded derivatives and taking the modified function to vanish at zero. The resulting global Laplacian and gradient $L^2$ bounds on rescalings follow from the heat kernel semigroup formula and the gradient bound. Local Rellich compactness applies by doubling and Poincar\'e. The limits of the products are determined by the Laplacian product rule. Indeed the functions and their products converge locally uniformly with locally bounded Laplacians. Their Laplacians converge weakly to the corresponding Euclidean Laplacians by local stability of the Laplacian under measured convergence, or by testing against heat regularizations as in \cite{arXiv-1605.07908,arXiv-1812.03712}. For the latter verification one can test against a fixed positive-time kernel with a converging pole, moving its Laplacian to the other side. Gaussian bounds, the uniform global $L^2$ bounds of the modified functions and their Laplacians, and weak spectral convergence for the heat operator justify the passage. Equivalently the local statement follows after cutoff by test functions on larger balls. This proves \eqref{density:eq:gram}.
+
+In \eqref{density:eq:tensor} in these units truncate to $\epsilon<s<1-\epsilon$ and to $x$ on a sufficiently large fixed ball, with a continuous cutoff. The omitted terms are small uniformly by Lemma~\ref{density:le:uniform}. For each fixed such time and poles $x_i$ in the ball, replace $\dd_y p^i_s(x_i,y)$ by
+\[
+           \sum_j(\partial_j p^{\R^d}_s)(F_i(x_i),F_i(y))\dd F_i^j(y)
+\]
+with error tending to zero in local $L^2$. The Euclidean kernels here are relative to the limiting measure. The corresponding functions differ by $o(1)$ uniformly on bounded sets and have bounded Laplacians there. Test the difference of their Laplacians against the difference times a cutoff to obtain the gradient assertion. Uniformity over the indicated poles follows by subsequences. Thus one may replace both factors under the integral, with convergence in local $L^1$ by Cauchy--Schwarz and dominated convergence. The coefficient integrals converge to the corresponding Euclidean ones by measured convergence and uniform kernel convergence.
+
+On Euclidean space $p_s(x,y)p_{1-s}(x,y)\dm(x)/p_1(x,x)$ is a Gaussian probability in $x$ of mean $y$ and covariance $2s(1-s)I$. The logarithmic gradients in $y$ are $(x-y)/(2s)$ and $(x-y)/(2(1-s))$. The resulting full coefficient matrix is $I/2$. Letting the truncations recede gives convergence in mean norm of $2\Tt_1-\sum_j\dd F_i^j\otimes\dd F_i^j$ to zero on rescaled unit balls. The sum converges to the metric in mean norm since the tangent dimension is $d$ almost everywhere and the Gram matrix converges to $I$. The pointwise uniform bounds give the mean square assertion as well.
+
+Returning to the original units, average $|2\Tt_t-g|^2$ on $B_{\sqrt t}(o)$ and integrate in $o$. Dominated convergence gives zero in the limit. Fubini and doubling bound the full integral of the squared error by a constant times this averaged integral.
+\end{proof}
+
+\section{An identity for the logarithm of the density}\label{density:S3}
+
+Let $u$ be a finite sum of eigenfunctions, $a=\Delta u$, $D v=\ip{\grad u}{\grad v}$. We claim that
+\begin{equation}\label{density:eq:comm}
+    -\int a(x)\log p_t(x,x)\,\dd\m(x)
+        =2\int\ip{\Hess u}{\Tt_t}\,\dm+\int\ip{\dd a}{\Kk_t}\,\dm .
+\end{equation}
+Here is a direct commutator calculation. Put $v=p_s(x,\cdot)$ and $z=p_{t-s}(x,\cdot)$. For $0<s<t$,
+\begin{align*}
+ \frac{\dd}{\dd s}\int (D v)z\,\dm
+      &=\int (D\Delta v)z-(D v)\Delta z\,\dm\\
+      &=\int 2\Hess u(\grad v,\grad z)+z\ip{\dd a}{\dd v}\,\dm .
+\end{align*}
+Indeed, using $D^*=-D-a$, integrate the first term in the first line by parts twice to get $\int\ip{\dd v}{\dd(Dz+az)}\,\dm$. The other term gives $\int\ip{\dd (Dv)}{\dd z}\,\dm$. The two Hessian terms of $v,z$ combine into $D\ip{\dd v}{\dd z}$ which cancels the term $a\ip{\dd v}{\dd z}$ on integration. These operations use only the test function product and Hessian rules.
+
+The endpoint difference is
+\[
+                D[p_t(\cdot,\cdot)|_{\diag}](x)+a(x)p_t(x,x)
+\]
+in the integrated sense. To verify it, write the starting integral on the left as $P_{t-s}(D p_s(x,\cdot))(x)$ and also as $-P_s(D p_{t-s}(x,\cdot)+a p_{t-s}(x,\cdot))(x)$. At the two ends the differentiated variable is on a kernel at time tending to $t$. For more detail, in a real orthonormal eigenbasis $\phi_j$ of $-\Delta$ with eigenvalues $\lambda_j$, the first expression is
+\[
+             \sum_j e^{-s\lambda_j}\phi_j(x)\,P_{t-s}(D\phi_j)(x).
+\]
+As $s\uparrow t$ it tends in $L^2$ to $\frac12D\sum_j e^{-t\lambda_j}\phi_j^2$. The analogous limit for the second expression at $s\downarrow0$ has the opposite sign and the extra term $-a p_t(x,x)$. Termwise passage is justified by polynomial eigenfunction and gradient bounds and the heat trace bound, immediate from \eqref{density:eq:gauss}--\eqref{density:eq:grad} applied at times $(1+\lambda_j)^{-1}$. The diagonal series represents $p_t(x,x)$ by the semigroup law. Divide the integrated difference by $p_t(x,x)$ pointwise in $x$ before integrating in $x$. This fixed denominator is bounded away from zero. Since $\int a\,\dm=0$, integration by parts in $x$ gives \eqref{density:eq:comm}. Absolute convergence on the right follows from Lemma~\ref{density:le:uniform}.
+
+For these $u$ we have $\|\Hess u\|_2\le C\|a\|_2$ by \eqref{density:eq:B} and the spectral gap. Thus \eqref{density:eq:comm} and Lemma~\ref{density:le:uniform} give
+\[
+  \left\|\log p_t(\cdot,\cdot)|_{\diag}
+           -\int_X\log p_t(x,x)\,\dd\m(x)\right\|_2\le C
+                       \qquad(0<t\le1)
+\]
+by duality, since the functions $a$ are dense in the mean-zero subspace. On the other hand, almost everywhere,
+\begin{equation}\label{density:eq:diag}
+             \log p_t(x,x)+\tfrac d2\log(4\pi t)\longrightarrow -W(x)
+\end{equation}
+by the Euclidean heat kernel limit \cite{arXiv-1701.03906}. The means of the left side stay bounded as $t\downarrow0$. Otherwise the centered $L^2$ estimate would contradict convergence in measure to a finite function. We conclude $W\in L^2$ and weak $L^2$ convergence in \eqref{density:eq:diag}.
+
+Now send $t\downarrow0$ in \eqref{density:eq:comm}. The last term tends to zero for fixed $u$ by the small bound for $\Kk_t$. Lemma~\ref{density:le:limit} gives \eqref{density:eq:traceid}. It extends by spectral approximation in graph norm to all $u\in D(\Delta)$ by \eqref{density:eq:B}.
+
+\section{Entropy with the density correction}\label{density:S4}
+
+All quantities below are evaluated at strictly positive heat time. On the compact space $p$ is then bounded away from zero. Thus $f=-\log p$ is a test function and the chain and integration by parts rules give
+\begin{align}
+   \partial_t\Ent&=I-d/(2t),&
+   \int p\Delta f\,\dm&=I,\label{density:eq:N'}\\
+   \partial_tG&=\int W\Delta p\,\dm=\int\tr(\Hess p)\,\dm
+                            =\int p\,\delta f\,\dm .\label{density:eq:G'}
+\end{align}
+The last equality uses $\Hess p=p(\dd f\otimes\dd f-\Hess f)$. In particular
+\begin{equation}\label{density:eq:IG}
+                 \int p\,\tr(\Hess f)\,\dm=I-\partial_t G .
+\end{equation}
+
+For completeness the Fisher information derivative is
+\[
+                        \partial_t I=-2\int p\,\dd\Gamma_2(f).
+\]
+Here $\Gamma_2(f)=\frac12\Delta|\dd f|^2-\ip{\dd f}{\dd\Delta f}\m$ as a measure. Indeed $f_t=\Delta f-|\dd f|^2$, where the subscript here denotes differentiation, and
+$\int p\ip{\dd f}{\dd|\dd f|^2}\,\dm=\int\Delta p\,|\dd f|^2\,\dm$. Differentiating $I$ gives the displayed formula. All differentiations can be made on compact time intervals away from zero by heat regularization. Use the improved Bochner inequality \cite{arXiv-1412.0441}
+\[
+        \Gamma_2(f)\ge\left(K|\dd f|^2+
+            |\Hess f|_{\HS}^2+\frac{(\delta f)^2}{N-d}\right)\m
+\]
+with the convention in Theorem~\ref{density:th:entropy}. Differentiate \eqref{density:eq:defW} and apply \eqref{density:eq:IG}. This gives
+\begin{align*}
+ \partial_t\mm
+    &=2I-d/(2t)+t\partial_t I-2\partial_tG\\
+    &\le -2t\int p\left(
+        |\Hess f|_{\HS}^2-\frac1t\tr(\Hess f)+\frac d{4t^2}
+                           +\frac{(\delta f)^2}{N-d}\right)\dm-2KtI .
+\end{align*}
+This is \eqref{density:eq:entropy}. It explains the coefficient two of the density correction.
+
+The Gaussian estimates give the first part of \eqref{density:eq:comparison}. In fact the heat expectation of $\dist(x,\cdot)^2/t$ is uniformly bounded and the logarithmic difference between $p$ and $1/v_{\sqrt t}(x)$ is bounded by $C(1+\dist(x,\cdot)^2/t)$. We also have $tI\le C$ for $0<t\le1$, for example by integrating the Li--Yau inequality. Alternatively, since $\partial_t I\le -2K I$, integrate $I$ between $t/2$ and $t$ and use \eqref{density:eq:N'} and the first entropy comparison at the two times, together with doubling. In particular $\partial_t\mm\le C$ on this time range, so $\mm(0+,x)$ exists, possibly infinite. Since $\mm(1,x)$ is bounded on $X$, the positive-time functions $\mm(t,x)$ are bounded below by $-C_X$.
+
+At almost every $x$, $\Ent(t,x)\to W(x)$ by the Euclidean heat kernel limit, with tails controlled by the same Gaussian estimates. The heat average $G(t,x)$ tends to $W(x)$ at Lebesgue points by Gaussian bounds and differentiation. Also $tI\to d/2$ there. For a direct verification, integrate \eqref{density:eq:N'} over $[t,\lambda t]$ and $[t/\lambda,t]$ for fixed $\lambda>1$. Both integrals of $I$ tend to $(d/2)\log\lambda$. Use that $e^{2Kt}I$ is nonincreasing, then let $\lambda\downarrow1$. It follows that
+\[
+                         \mm(0+,x)=-W(x)\qquad\m\text{-a.e.}
+\]
+In particular $W\le C_X$ almost everywhere. For fixed $t>0$ the functions in \eqref{density:eq:defW} are continuous in $x$ by the continuous heat kernel and semigroup law. For the gradient integral, $p_t(x,\cdot)$ depends continuously on $x$ in $W^{1,2}$ by first smoothing for time $t/2$ and using continuity in $L^2$ at time $t/2$. The limit $\mm(0+,\cdot)$ is lower semicontinuous since $\mm(t,\cdot)-Ct$ increases as $t$ decreases to zero. This gives the asserted representative.
+
+\section{An estimate at every center}\label{density:S5}
+
+The inequality $\mm(t,x)\ge-C_X$ and the bound on $tI$ give $2G(t,x)\le\Ent(t,x)+C_X$. For the other direction one cannot directly use a pointwise lower bound on $W$. We use a second heat time.
+
+For every $0<\epsilon<1$, every $0<s\le1$, and almost every $y$,
+\[
+        \Ent(\epsilon s,y)-2G(\epsilon s,y)
+                                      \le -W(y)+C .
+\]
+This follows from the time-zero value and $\partial_t\mm\le C$. Average relative to $p_s(x,y)\,\dd\m(y)$. The semigroup property gives
+\[
+          P_s[\Ent(\epsilon s,\cdot)](x)
+                        \le 2G((1+\epsilon)s,x)-G(s,x)+C .
+\]
+The left side differs from $\Ent(s,x)$ by at most $C_\epsilon$. Indeed compare the two logarithms of ball measures by doubling, at a cost bounded by $C_\epsilon+C\log(1+\dist(x,y)/\sqrt s)$, which has bounded heat average. Therefore, putting $\lambda=1+\epsilon$,
+\begin{equation}\label{density:eq:iterate}
+       G(\lambda s,x)\ge \tfrac12 G(s,x)+\tfrac12\Ent(s,x)-C_\epsilon.
+\end{equation}
+For each $t\le1$ use $s=t/\lambda^j$ for $j=1,2,\ldots$. By the first comparison and doubling,
+\[
+                |\Ent(t/\lambda^j,x)-\Ent(t,x)|\le C(j+1).
+\]
+By \eqref{density:eq:gauss} and Bishop comparison $|G(t/\lambda^j,x)|\le C_X t^{-N/2}\lambda^{jN/2}\|W\|_1$. Choose $\epsilon$ so small that $\lambda^{N/2}<2$. Iterating \eqref{density:eq:iterate}, the contribution from the innermost time tends to zero and the entropy coefficients $2^{-j}$ sum to one. This gives $\Ent(t,x)\le G(t,x)+C$. It completes \eqref{density:eq:comparison} and, since $G\le C_X$, proves \eqref{density:eq:ball}.
+
+We record two consequences for the small-scale geometry. The estimates imply
+\[
+             \mm(t,x)\le -\Ent(t,x)+C,\qquad
+             \m(B_{\sqrt t}(x))\le C t^{d/2}e^{-\mm(t,x)}.
+\]
+Thus $\mm(0+,x)=+\infty$ forces vanishing upper $d$-density. If $K\ge0$, on every interval $[a,b]$ of positive times one has
+\[
+  2\int_a^b\!\!\int_X t\,p_t(x,y)
+     \left(\left|\Hess_y(-\log p_t)-\frac{g}{2t}\right|_{\HS}^2+
+               \frac{(\delta_y(-\log p_t))^2}{N-d}\right)
+                    \dd\m(y)\,\dd t\le\mm(a,x)-\mm(b,x).
+\]
+In particular the integral tends to zero on shrinking intervals at any center with finite time-zero limit. The estimate gives no dimension bound on the set of points with infinite time-zero limit by itself. For applications to collapsed Calabi--Yau metrics this distinction matters in integration by parts near the singular set.
+
+\begin{corollary}\label{density:paths}
+If \(K\ge0\), then for \(\m\otimes\m\)-almost every pair the entire minimizing segment consists of regular Euclidean points with finite corrected entropy \(\mm(0+,\cdot)\).
+\end{corollary}
+\begin{proof}
+Almost every pair has a unique minimizing segment, which is in the \(d\)-regular set by \cite[Theorem~6.5]{arXiv-2009.07956}. The endpoints have positive finite \(d\)-density almost surely. So does the midpoint, by the measure contraction bound. On every compact interior subsegment containing the midpoint, volumes of balls of the same sufficiently small radius are uniformly comparable to those at the midpoint, by \cite[Theorem~5.9(1)]{arXiv-2009.07956} as in Section~\ref{lengths:sec:flow}. A countable exhaustion therefore gives a positive lower \(d\)-density at every interior point. The estimate preceding the corollary rules out infinite corrected entropy at all these points as well as at the endpoints.
+\end{proof}

@@ -1,0 +1,303 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\dvol}{\dd\mathrm{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\MF}{\mathcal M}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ph}{\Phi}
+\newcommand{\gi}{\gamma_i}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\oscB}{\operatorname{osc}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\volm}{\mathrm{vol}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\scal}[2]{(#1)^{-1}#2}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\dnu}{\dd\nu}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dm}{\dd\mathfrak m}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Test}{\mathrm{Test}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\grad}{\nabla}
+\newcommand{\Lipb}{\mathrm{Lip}}
+\newcommand{\oscmean}{\operatorname{osc}_2}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ent}{\mathcal N}
+\newcommand{\mm}{\mathcal W}
+\newcommand{\GI}{\mathcal I}
+\newcommand{\LipX}{\mathrm{Lip}(X)}
+\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\Hor}{\mathcal H}
+\newcommand{\dual}{^\flat}
+\newcommand{\AAng}{\mathcal A}
+\newcommand{\HessA}{\mathsf H}
+\newcommand{\Lt}{\widehat L}
+
+\section{Setting}\label{flux3:S1}
+Let $(M_i,g_i)$ be connected closed Ricci-flat K\"ahler threefolds with parallel complex volume forms, of diameter one and with volume probabilities $\m_i$. Suppose the second and third Betti numbers are bounded. Let $\Lambda_{j,i}$ be the minimum $L^2(\m_i)$ norm of harmonic representatives of nonzero integral classes modulo torsion in degree $j$, allowing infinity. Use $\Lambda^0_{2,i}$ for the restriction to classes with zero real cup square. Suppose there is measured Gromov--Hausdorff convergence to $(X,\m)$ of essential dimension three. With the fourth typical length $a_i$ from Chapter~\ref{ch:lengths}, suppose
+\[
+                  \Lambda^0_{2,i}\longrightarrow\infty,\qquad
+                  a_i\Lambda_{3,i}\longrightarrow\infty .
+\]
+\begin{theorem}\label{flux3:T1}\label{flux3:th:main}
+The first torus in units $a_i$ has dimension one. Equivalently the fifth typical length is of smaller order than the fourth.
+\end{theorem}
+This proves the rank restriction used in Corollary~\ref{gap4:T4}. The second Betti bound enters only in Theorem~\ref{tube:T1}.
+
+Suppose the number of angular directions is $m=2$ or $3$. We list the inputs used below.
+\begin{enumerate}
+\item Use the measured frame construction, the signed angular transport on almost all geodesic segments, and the scalar derivative criterion of Sections~\ref{ang:S1}--\ref{ang:S7}. The horizontal three-space $\Hor$ in the measured real six-space contains a complex line $\LL$. Locally orient it by $(e,Je,\xi)$ with $e$ unit in $\LL$. Write $\nu=-J\xi$. The normal space is $\VV=\R\nu\oplus\WW$ with $\WW$ a complex line. These identifications involve the parallel forms $\omega,\Omega$, with $\Omega$ normalized as the product of three unitary coordinate differentials.
+\item Write $w_0$ for the mass in the product model in Section~\ref{ang:S2}, using Haar probability, and $w=\dd\m/\dd\HHH^3$. In both ranks we have a transported real plane of angular covectors equal to $\WW$ under the metric identification. There is a scalar $A>0$ such that
+\begin{equation}\label{flux3:eq:ratio}
+    w_0=w,\quad 0<w\le C_X,\quad w_0/A\in L^2(\m),\quad
+                          Q=w_0/\sqrt A\in L^2(\m).
+\end{equation}
+For $m=2$ take the whole angular covector space and let $A$ be the area of the period lattice, using Theorem~\ref{ang:T1}. Then \eqref{flux3:eq:ratio} follows from Lemma~\ref{ang:T2} and Proposition~\ref{ang:T3}. For $m=3$ take $A=1$ and the kernel of the parallel real functional $j$ of Lemma~\ref{gap4:le:j}. This kernel is $\WW$ and need not have an integral basis. Restrict the real-linear extension of the angular potential to this plane. All statements apply along almost every segment in the sense of Lemma~\ref{ang:T7}.
+\item By Proposition~\ref{nil:T4} the bracket of two vertical directions has image in the vector kernel of the translation subgroup at this scale. Indeed this holds when the second vector is a period or belongs to the vector kernel, and these span the whole normal space. The vector kernel is $\R\nu$ when $m=2$ and zero when $m=3$. We use the resulting local connection identities of Corollary~\ref{nil:T6}. For transport of angular covectors we use Lemma~\ref{ang:transport}.
+\item We use the nonconstant Lipschitz scalar $f$ of Theorem~\ref{tube:T1} with $\dd f=\pm w\xi^\flat$ almost everywhere, and the transverse trace criterion Theorem~\ref{bmo:T4}. We detail the hypotheses for this criterion below.
+\end{enumerate}
+
+All norms and integrals below are on $(X,\m)$ unless indicated. We use $\Delta=\Div_{\m}\nabla$ and the second order calculus of \cite{arXiv-1407.0809,arXiv-1605.07908}. A test gradient is the gradient of a finite linear combination of positive time heat kernels from the countable, dense collection in Chapter~\ref{ch:ang}. Its potential will be called a test. These potentials form a core for $D(\Delta)$ in graph norm. Frame regions are positive thresholds in the Gram determinants of triples of test gradients, with room for a larger region at a smaller threshold. Local scalar Sobolev formulas are understood after multiplication by bounded Sobolev cutoffs on those regions. Capacity refers to the full $W^{1,2}$ norm.
+
+\section{The gradient along the line}\label{flux3:S2}
+For a test gradient $T=\nabla v$, write $T=\beta+\sigma\xi$ with $\beta\in\LL$. The mixed and normal blocks of its limiting ambient Hessian are $B_\alpha T$ and $H(T)$, where $\alpha$ indexes an orthonormal normal frame $\nu,B,C=JB$. Put $h\cdot T=\tr H(T)$, $h=a+h_z\xi$ with $a\in\LL$, $q=h_z-k$, $r=k-q$, where $k$ is half the trace of the vertical bracket matrix. By Section~\ref{nil:S6} and the image condition one has
+\begin{align}
+ \nabla_E\xi&=-qE\ (E\in\LL),\quad
+ \nabla_\xi\xi=a,\quad \Div_{\m}\xi=r,\quad \dd\log w=h^\flat ,
+                                                          \label{flux3:eq:line}\\
+ H(\xi)&=\diag(-r,k,k),\nonumber\\
+ H(E)&=\begin{pmatrix}
+        a\cdot E&p\cdot E&Jp\cdot E\\
+        p\cdot E&P\cdot E&JP\cdot E\\
+        Jp\cdot E&JP\cdot E&-P\cdot E
+        \end{pmatrix} ,\qquad p,P\in\LL .\label{flux3:eq:normal}
+\end{align}
+Here $E\in\LL$. For the logarithm one uses the chain rule for truncations on frames. Write $K(X)$ for the trace-free part of the $\WW$ block of $H(X)$. Thus
+\begin{equation}\label{flux3:eq:budget}
+ K(\xi)=0,\qquad
+ |K(T)|_{\rm op}=|P||\beta|\le |H(T)|_{\HS}/\sqrt2,\qquad
+                  \|H(T)\|_{2,\HS}\le\|\Delta v\|_2 .
+\end{equation}
+The last inequality uses weak lower semicontinuity in the ambient Bochner estimate.
+
+We need two consequences of these identities. First,
+\begin{equation}\label{flux3:eq:est}
+ |\sigma|,\ |\beta|\in W^{1,2},\quad
+ (|a|+|q|)|T|+|k\sigma|+|\dd\sigma|+|P||\beta|\le C A_v,
+ \qquad \|A_v\|_2\le\|\Delta v\|_2 ,
+\end{equation}
+where on frames $A_v^2$ is the absolutely continuous density of $\Gamma_2(v)$, bounding
+$|\nabla T|^2+|H(T)|^2+2\sum|B_\alpha T|^2$. Indeed the blocks bound $|k\sigma|$, $|a\cdot\beta+q\sigma|$, $|q\beta-\sigma a|$ and $|Ja\cdot\beta|$. Pair the third vector with $\beta$ and add $\sigma$ times the second signed scalar to bound $|q||T|^2$. The bound on $|a||T|$ follows using the components parallel and perpendicular to $\beta$ or directly if $|\sigma|\ge |T|/2$. Differentiate the decomposition of $T$ on the frames and use \eqref{flux3:eq:line}. The global scalar assertions for the norms follow by restriction to almost all segments and Lemma~\ref{ang:T8}. The derivative of $|\beta|$ obeys the same bound.
+
+Second, we use the following trace property for each of these gradients,
+\begin{equation}\label{flux3:eq:trace}
+    |\sigma|=0\quad\text{quasi-everywhere off the union of frame regions}.
+\end{equation}
+Indeed \eqref{flux3:eq:est} gives $|\sigma||h|\le C A_v$ since $h_z=q+k$. The chain rule for bounded truncations of $\log w$ on frames follows from Lemma~\ref{density:ren} as in Section~\ref{five:S7}. Multiplying such a truncation by a smooth cutoff in $|\sigma|$ vanishing below a positive threshold gives the global product rule by Lemma~\ref{ang:T8}. Indeed on almost every segment the finitely many frames with margins give the local rule and \eqref{flux3:eq:est} gives a square integrable bound for the product derivative at the fixed threshold. These are the assumptions of Theorem~\ref{bmo:T4} for the transverse component $|\sigma|$. That result uses the rank assertion of Corollary~\ref{lastdir:co:rank} at regular points of finite corrected entropy and the split case of the tangent calculation. It has no dependence on the Poisson equation below.
+
+We record a cutoff convention. For $g=|\sigma|$ one may localize a bounded field proportional to $g$ to finitely many frames by first cutting off at $g=\delta,2\delta$ with slope at most $2/\delta$, then using \eqref{flux3:eq:trace}. Indeed outside an open set of arbitrarily small capacity, take the Gram functions and $g$ continuous in the relative topology and remove the exceptional set. The compact remainder where $g\ge\delta$ has a finite covering by frame thresholds with margins. Use the corresponding Sobolev cutoffs divided by their sum truncated below a small positive number, and multiply by one minus a capacity cutoff for the open set. The frame partition derivatives cancel in a sum of intrinsic expressions. The capacity derivative cost vanishes for bounded coefficients paired with a fixed $L^2$ field. The cost of the initial cutoff is controlled by $4|\dd g|$ on a shrinking band when the factor $g$ is present. In particular the global measured divergences for tests are
+\begin{equation}\label{flux3:eq:split}
+   L v=\Div_{\m}\beta,\qquad Z v=\Div_{\m}(\sigma\xi)
+           =\xi\sigma+r\sigma,\qquad L v+Z v=\Delta v .
+\end{equation}
+
+Indeed the formula for $Z$ follows by applying the cutoffs to $\sigma\xi$ and differentiating in the frames, using \eqref{flux3:eq:est} also for the term $r\sigma$. Subtraction gives $L$ globally. In a frame $L v$ is just the plane trace of $\nabla\beta$, since the remaining trace $-a\cdot\beta$ cancels the density term.
+
+\section{One Poisson equation}\label{flux3:S3}
+\begin{lemma}\label{flux3:T2}\label{flux3:le:poisson}
+There is a nonconstant $u\in D(\Delta)$ with $\nabla u$ in the line $\R\xi$ almost everywhere. Its gradient length $s$ belongs to $W^{1,2}$, vanishes quasi-everywhere off the frames, and satisfies
+\[
+                      (\nabla s)_{\LL}=s a .
+\]
+\end{lemma}
+\begin{proof}
+Put $\Lt v=L v+2a\cdot\beta$. We prove the inequality
+\begin{equation}\label{flux3:eq:plane}
+                \int \Delta v\,\Lt v\,\dm\ \ge\
+                                 \tfrac12\int |\Lt v|^2\,\dm .
+\end{equation}
+
+For a test write $S$ for its limiting ambient Hessian, and $S^\pm=(S\pm J^*S)/2$ where $J^*S(U,V)=S(JU,JV)$. By \eqref{flux3:eq:line} and \eqref{flux3:eq:normal},
+\begin{align*}
+  \tr_{\LL}S &= L v-2q\sigma,\quad
+  S(\nu,\nu)=a\cdot\beta+(q-k)\sigma,\quad
+  \tr_{\WW} S=2k\sigma,\\
+  \Lt v &=\Delta v+S(\nu,\nu)-S(\xi,\xi) .
+\end{align*}
+In fact $\tr S=\Delta v$. The last difference has square at most $2|S^-|^2$ since $\nu=-J\xi$.
+
+On each smooth approximant with Hessian $S_i$ of the lifted test $v_i$ we have
+\[
+           2\int |S_i^-|^2\,\dm_i=\int(\Delta v_i)^2\,\dm_i .
+\]
+To see this put $\theta=\dd\dc v_i$ with $\dc v_i=-\dd v_i\circ J$. It has K\"ahler trace $\Delta v_i$ and squared two-form norm $2|S_i^+|^2$. In a unitary eigenbasis,
+\[
+  \theta\wedge\theta\wedge\omega_i=
+         \big((\Delta v_i)^2-|\theta|^2\big)\,\omega_i^3/6 .
+\]
+The left side is exact. Subtract the resulting identity for $S_i^+$ from the integrated Ricci-flat Bochner formula for $S_i$. By weak lower semicontinuity in the six-frames and exhaustion of the margins we obtain
+\[
+           \|\Lt v-\Delta v\|_2^2\le 2\|S^-\|_2^2\le\|\Delta v\|_2^2.
+\]
+Here $J$ has strongly converging components on each margin and the lifted Laplacians converge strongly. Expanding proves \eqref{flux3:eq:plane}. By \eqref{flux3:eq:est} and graph norm density it holds throughout $D(\Delta)$.
+
+There is also the global identity
+\begin{equation}\label{flux3:eq:wt}
+                   \Div_{\m}(w^2\beta)=w^2\Lt v .
+\end{equation}
+Here is a verification avoiding any trace condition on the plane component. For a test, the scalar $w^2$ obeys the global directional formula
+\[
+        \int w^2(\phi\,\Delta v+\ip{\dd\phi}{T})\,\dm
+                   =-2\int \phi w^2 h\cdot T\,\dm
+\]
+for bounded Sobolev $\phi$, by \eqref{density:dirwt}.
+
+The same directional formula for $\sigma\xi$ follows directly on the frames with \eqref{flux3:eq:trace} and the indicated cutoffs, using $|\sigma h|\le C A_v$. Subtraction proves \eqref{flux3:eq:wt}. This argument extends to general $v\in D(\Delta)$ by approximation in that norm.
+
+Let $c$ be the mean of $f$ for the measure $w^2\m$ after normalization, and solve
+\[
+                              \Delta u=w^2(f-c).
+\]
+The right side is bounded, of mean zero and nonzero. Compactness and the spectral gap give a solution. By \eqref{flux3:eq:wt} tested against $f-c$ we get $\int\Delta u\,\Lt u\,\dm=0$ since $\nabla f$ is in the line. Now \eqref{flux3:eq:plane} gives $\Lt u=0$. Testing \eqref{flux3:eq:wt} against $u$ proves $\beta=0$ for this solution. The equation for the plane derivative of $s$ follows from Hessian symmetry applied to $\nabla u=\sigma\xi$ on the frames. Finally approximate $u$ in graph norm by tests. Their line component lengths are bounded in $W^{1,2}$ by \eqref{flux3:eq:est} and converge in $L^2$ to $s$. The Sobolev subspace of functions vanishing quasi-everywhere on the fixed exceptional set is weakly closed, giving the trace assertion.
+\end{proof}
+
+\section{The field from angular periods}\label{flux3:sec:field}\label{flux3:S4}
+The calculation in this section is local. It also applies on a bounded strip in Chapter~\ref{ch:sph}, where the plane is tangent to the surface and the distinguished line is axial. It does not use the Poisson equation or a global bound for the normal connection.
+
+On almost every minimizing segment between independent samples from $\m$, use the transported orientation and angular character basis of Sections~\ref{ang:S4}--\ref{ang:S6}. We briefly recall the differential interpretation. If $\lambda$ is a transported real angular covector in the distinguished plane $\WW$, regarded as a vector there, then along such a segment with velocity $X$,
+\begin{equation}\label{flux3:eq:parallel}
+            \nabla^{\WW}_X\lambda=-H_{\WW}(X)\lambda .
+\end{equation}
+The connection is the projection of the ambient metric connection onto $\WW$. This is \eqref{ang:transport-eq} projected to the transported real plane. The sign from the horizontal orientation is locally constant in each oriented patch and does not change the equation. All coefficients of this derivative are square integrable on each fixed frame margin.
+
+Use the real part of the linear angular potential of Lemmas~\ref{ang:T6}--\ref{ang:T7}, evaluated on the oriented angular covectors and restricted to the transported real plane $\WW$. Denote its metric representing vector by $U\in\WW$. Along almost all these segments its evaluations at the endpoints and almost everywhere in time are related by
+\[
+       \frac{\dd}{\dd t}\ip{U}{\lambda}
+                  =w_0\ip{R X_{\LL}}{\lambda},\qquad
+       \ip{R E}{\lambda}=\Re\Omega(JE,\xi,\lambda)
+                  \quad(E\in\LL).
+\]
+Here $R:\LL\to\WW$ is an isometry with $RJ=-JR$. Both $R$ and $U$ change sign upon reversal of orientation. In particular
+\[
+                 Y=A^{-1/2}R^{-1}U,\qquad y=|Y|
+\]
+are independent of all basis choices. The factor $A^{-1/2}$ removes the scalar part of $H_{\WW}$.
+
+We give the connection term explicitly. The ambient derivative of $\xi$ paired with $\nu$ is $\ip{B_\nu\xi}{X}=-\ip{Ja}{X}$ by Section~\ref{nil:S6}. Thus its component in the complex line of $\xi$ is $\ip{Ja}{X}J\xi$. Differentiating $R$ using the projected connections of the other two complex lines gives $\nabla_X R=\ip{Ja}{X}RJ$. Indeed the off-diagonal terms between complex lines have zero evaluation in the alternating complex volume form. Consequently
+\begin{equation}\label{flux3:eq:Y}
+    \nabla^{\LL}_X Y
+       = R^{-1}K(X)R\,Y+Q X_{\LL}-\ip{Ja}{X}JY .
+\end{equation}
+The sign of the first term follows by moving the derivative of $\lambda$ in \eqref{flux3:eq:parallel} to the other side. The equation is first a derivative along almost all segments in frames. Its right side has zero value on $\xi$.
+
+In particular along the segments $y$ is absolutely continuous, with derivative the evaluation of a form $\zeta$ given, for $y>0$, by
+\begin{equation}\label{flux3:eq:zeta}
+       \zeta(X)=y\,\ip{K(X)\widehat U}{\widehat U}
+                         +Q\ip{X}{\widehat Y},\qquad
+           \widehat U=U/|U|,\quad \widehat Y=Y/|Y|.
+\end{equation}
+Set $\zeta=0$ when $y=0$ by one-dimensional locality. In particular $\zeta(\xi)=0$. For $y_N=\min(y,N)$ use $\zeta_N=1_{\{y<N\}}\zeta$ as its derivative along segments. On each frame margin $y_N$ is locally Sobolev with differential $\zeta_N$. This follows by using a frame cutoff and Lemma~\ref{ang:T8}, since $|P|$ is in $L^2$ on the margin and $Q$ is in $L^2$ globally. There is no assertion that $P$ has finite global energy.
+
+\section{An integral estimate for the norm}\label{flux3:S5}
+\begin{lemma}\label{flux3:T3}\label{flux3:le:norm}
+The field $Y$ belongs to $L^2(X,\m)$.
+\end{lemma}
+\begin{proof}
+For each test $v$ we claim
+\begin{equation}\label{flux3:eq:dir}
+                    \int y_N\Delta v\,\dm
+                       =-\int\zeta_N(\nabla v)\,\dm .
+\end{equation}
+For the contribution $Z v$ of \eqref{flux3:eq:split}, use the frame margins and the $|\sigma|$ and capacity cutoffs following \eqref{flux3:eq:trace}. The integrand on the right vanishes since $\zeta_N(\xi)=0$. The cutoff costs tend to zero using boundedness of $y_N$ and $\sigma$ and \eqref{flux3:eq:est}.
+
+For the contribution $L v$ use $\chi_\delta$ equal to zero for $|\beta|\le\delta$, one for $|\beta|\ge2\delta$ with slope at most $2/\delta$ in $|\beta|$. The product $\chi_\delta y_N$ is globally Sobolev, with differential
+\[
+                    y_N\dd\chi_\delta+\chi_\delta\zeta_N .
+\]
+Indeed along almost all segments the derivative is given by this product rule, and its norm is bounded by $N|\dd\chi_\delta|+CN A_v/\delta+Q$, using \eqref{flux3:eq:est}. Apply the scalar criterion Lemma~\ref{ang:T8}. Test $\Div_{\m}\beta=L v$ against that product, then let $\delta$ decrease to zero. The cutoff term costs at most $4N|\dd|\beta||$ on a shrinking band. The omitted set $\{\beta=0\}$ has $L v=0$ almost everywhere by the frame formula and locality. This proves \eqref{flux3:eq:dir} without a global frame assumption for $\beta$.
+
+By \eqref{flux3:eq:budget} and \eqref{flux3:eq:zeta},
+\begin{equation}\label{flux3:eq:sharp}
+ \left|\int y_N\Delta v\,\dm\right|
+       \le 2^{-1/2}\|y_N\|_2\|\Delta v\|_2+\|Q\|_2\|\dd v\|_2 .
+\end{equation}
+The inequality extends by graph norm density to all $v\in D(\Delta)$. Put $m_N=\int y_N\,\dm$ and solve $\Delta v=y_N-m_N$. Poincar\'e gives
+\[
+               \|y_N-m_N\|_2\le 2^{-1/2}\|y_N\|_2+C_X\|Q\|_2 .
+\]
+If $\|y_N\|_2$ were unbounded, along that subsequence $m_N/\|y_N\|_2$ would have positive lower limit. But
+$m_N\le R_0+\m\{y>R_0\}^{1/2}\|y_N\|_2$
+for every $R_0>0$, and $y$ is finite almost everywhere. This is impossible. Monotone convergence proves the lemma.
+\end{proof}
+
+\section{The sign of the divergence}\label{flux3:divsec}\label{flux3:S6}
+On frame margins \eqref{flux3:eq:Y} gives the local identity
+\begin{equation}\label{flux3:eq:divY}
+                   \Div_{\m}Y=2Q-a\cdot Y .
+\end{equation}
+Indeed the normal-to-plane contribution in the intrinsic trace is
+$\ip{\nabla_\xi Y}{\xi}=-a\cdot Y$ and the density adds $a\cdot Y$. In the plane trace of \eqref{flux3:eq:Y} the final term contributes $-a\cdot Y$. The $K$ term has zero trace in this contraction. Take $B=Re$, $C=JB$, so $R(Je)=-C$. Then
+$K(e)B-K(Je)C=0$ by \eqref{flux3:eq:normal}. This gives \eqref{flux3:eq:divY}.
+
+Here are details for the weak identity. Replace $Y$ by $Y_j=\psi(y/j)Y$ where $\psi$ is smooth, equal to one up to one and zero from two onwards. Scalar products with test gradients have the predicted localized Sobolev derivatives. This follows from \eqref{flux3:eq:Y}, the metric rule, and the scalar criterion of Chapter~\ref{ch:ang} with a frame cutoff. For fixed $j$ the derivative bound on the margin is a constant times the sum of $1+Q+|P|+|a|+|q|$ and the Hessian norm of the test. In computing the component in $\xi$ use \eqref{flux3:eq:line}. Express $Y_j$ in the heat gradient basis and apply the divergence product rule. The resulting identity has the extra term $\ip{\dd(\psi(y/j))}{Y}$ bounded by
+\[
+                      C\,1_{\{y\ge j\}}\big(|P|\,y+Q\big).
+\]
+This tends locally on margins to zero in $L^1$ by Lemma~\ref{flux3:le:norm}. The same local integrability holds for $a\cdot Y$. Thus \eqref{flux3:eq:divY} holds against bounded Sobolev functions localized in the frames, by $L^2$ convergence of $Y_j$ and these $L^1$ bounds.
+
+Use now $s$ from Lemma~\ref{flux3:le:poisson}. Multiplication by $s$ cancels the last term in \eqref{flux3:eq:divY}. To justify the global conclusion take first $s_M=\min(s,M)$, and test with $s_M$ times the cutoffs following \eqref{flux3:eq:trace}, using $s$ in place of $|\sigma|$. At fixed $M$ the capacity cost tends to zero by $Y\in L^2$. The cutoff at small $s$ costs at most $4y|\dd s|$ on a shrinking band. In the other terms one has $s_M|a|\le s|a|\le|\dd s|$, so they are integrable by Lemma~\ref{flux3:le:norm}. The trace property used here is that of $s$ itself. After removal of both cutoffs,
+\[
+       2\int s_M Q\,\dm
+            =\int\big(s_M a\cdot Y-\ip{\dd s_M}{Y}\big)\,\dm .
+\]
+As $M\to\infty$ the right side tends to zero by $(\nabla s)_{\LL}=s a$. The left side tends to a strictly positive number since $Q>0$ almost everywhere and $u$ is nonconstant. This proves Theorem~\ref{flux3:th:main}.
+
+\medskip
+The argument needs a transported real plane. When all three angular directions occur, its definition uses only the kernel of a parallel real functional. In both cases the trace-free block on the two-plane gives the strict coefficient $2^{-1/2}$ in \eqref{flux3:eq:sharp}.

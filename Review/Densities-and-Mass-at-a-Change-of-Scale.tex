@@ -1,0 +1,349 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{Densities under convergence}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={Densities and mass at a change of scale}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\tr}{tr}
+
+\begin{document}
+\notetitle{METRIC GEOMETRY}{Densities and mass at a change of scale}{Uniform control of ball volumes at typical centers under measured convergence}
+
+\noindent
+When a sequence collapses, the measure on a compact factor that appears on magnification has a natural normalization. We determine its total mass. When the essential dimension stays fixed we obtain convergence of the logarithmic densities, with an estimate uniform over the entire radius interval down to zero. The main device is to control the projected measures in total variation before selecting centers.
+
+\section{Two stability statements}
+Let $(X_i,d_i,m_i,p_i)\to (X,d,m,p)$ in the pointed measured Gromov--Hausdorff sense. All spaces are nontrivial complete $\RCD(K,N)$ spaces of full support with $1<N<\infty$ fixed. We can increase $N$ when splitting off lines. Write $k$ for the essential dimension of $X$, $\omega_k$ for Euclidean unit ball volume and
+\[
+   v_r(x)=\frac{m(B_r(x))}{\omega_k r^k},\qquad
+   v^i_r(z)=\frac{m_i(B_r(z))}{\omega_k r^k},\qquad
+   w(x)=\lim_{r\downarrow0}v_r(x).
+\]
+The exponent on the approximating spaces is also $k$, whatever their dimension. At almost every $x$ the tangent is Euclidean and $0<w(x)<\infty$ by \cite{arXiv-1804.07128,arXiv-1701.03906}. At these points the rescaling with measure divided by $r^k$ tends to $(\R^k,w(x)\,\dd z)$.
+
+In a common metric realization take $x_i,x$ with laws the normalized restrictions of $m_i,m$ to $B_R(p_i),B_R(p)$, with fixed $0<R<\infty$. Use any couplings for which $x_i$ and $x$ approach one another in probability. Such couplings exist by weak convergence since spheres of positive radius are null. All additional random choices may depend on the sampled points.
+ 
+\begin{theorem}[The volume profile]\label{dl:prof}
+For $0<T<\infty$ and every finite $a\ge1$,
+\[
+ \left\|\sup_{0<r\le T}
+      \left(\log\frac{v^i_r(x_i)}{v_r(x)}\right)_{\!+}\right\|_{L^a}
+                          \longrightarrow0 .
+\]
+If the $X_i$ have essential dimension $k$, absolute values can replace positive parts. In particular in this case $\log w_i(x_i)\to\log w(x)$ in every such $L^a$, with $w_i$ defined as for $w$.
+\end{theorem}
+
+The one-sided version allows collapse. For example, on a flat product with a shrinking circle of probability mass one, the volume ratios at a fixed center become arbitrarily small below the circle scale.
+
+\begin{theorem}[The mass of a compact factor]\label{dl:mass}
+Choose any random $s_i>0$ tending to zero in probability. Write
+\[
+      Z_i=\left(X_i,s_i^{-1}d_i,\frac{m_i}{m_i(B_{s_i}(x_i))},x_i\right),
+      \qquad \theta_i=v^i_{s_i}(x_i).
+\]
+The joint laws of $(Z_i,\theta_i,x,w(x))$ are tight. In any limiting law write $(Z,\theta,x,w(x))$ for the resulting variables. Almost surely on $\{\theta>0\}$ we have an isomorphism of pointed measured spaces
+\begin{equation}\label{dl:product}
+     (Z,\omega_k\theta\,m_Z)
+       \simeq \big(\R^k\times L,\dd z\otimes\sigma,(0,o)\big),
+     \quad L\ \text{compact},\qquad \sigma(L)=w(x).
+\end{equation}
+Here $m_Z$ denotes the limiting unit-ball normalization, and the left side retains the metric and base point of $Z$. In particular $\theta\le w(x)$, with equality exactly when $L$ is a point.
+\end{theorem}
+
+Thus multiplying the original mass by $s_i^{-k}$ recovers the actual density of the large-scale limit as the total transverse mass. A single positive finite unit-ball mass in the limiting law suffices. The statement also applies to the measures obtained by reweighting the sampling laws by uniformly bounded probability densities. Indeed, each is a sublaw up to a fixed factor. For scales given only under the new law, extend that sublaw to the original ball coupling by assigning scale $1/i$ on the remaining mass. The joint limits inherit the domination.
+
+\paragraph{What the normalizations detect.}
+For a compact fiber with probability measure $\mu_L$, the product after division of the original measure by $s_i^k$ has measure $w(x)\,\dd z\,\dd\mu_L$. Its mass on the unit ball divided by $\omega_k$ is
+\[
+  \theta=\int_L (1-d_L(o,y)^2)_+^{k/2}\,\dd\sigma(y).
+\]
+This explains why normalizing at the unit ball alone loses information. At large radii the ratio tends to the full mass by dominated convergence.
+
+\paragraph{A preliminary observation.}
+The condition \eqref{dl:product}, with $w(x)$ replaced by a real variable $c>0$, defines a relatively closed set $\mathcal P$ of triples $(Z,\theta,c)$ for $\theta,c>0$ when the factors are points or $\RCD(0,N)$ spaces. Indeed $\sigma(B_1(o))\ge\theta$. If $D=\max d_L(o,\cdot)>2$, use a farthest point as center. The ball $B_1(o)$ lies in the annulus of radii $D-1,D+1$, so $\theta\le C_N c/D$ by Bishop comparison. Hence along convergent triples the factors have bounded diameter and uniformly controlled masses. Compactness, stability and convergence of products give the assertion. We use any compatible metric on these triples, with pointed measured convergence in the first coordinate.
+
+\section{Harmonic coordinates and projected measures}
+Consider first a pointed sequence tending to $(\R^k,|\cdot|,c\,\dd z,0)$, with $c>0$. We suppress $p_i$ when writing balls in $X_i$. Take harmonic approximations $F_i$ of the coordinates on $B_4$, restricting from larger balls, with uniform convergence to the limiting coordinates. On $B_3$ we have
+\[
+ \Lip F_i\le C,\qquad G_i=(\ip{\nabla F_i^a}{\nabla F_i^b})\to I
+    \ \text{in }L^2,\qquad \int_{B_3}|\Hess F_i|^2\,\dd m_i\le C .
+\]
+These follow from harmonic approximation and stability \cite[Corollaries~4.5, 4.12 and Theorem~4.6]{arXiv-1703.04939}, interior gradient estimates, and the local Bochner inequality with cutoff. See also \cite{BPSmap,arXiv-1407.0809}.
+
+\paragraph{Splitting at smaller scales.}
+For $z_i\in B_1$ outside sets of $m_i$-mass tending to zero, at every scale $u_i\downarrow0$ any unit-ball-normalized limit based at $z_i$ splits as $\R^k\times L$, and the maps
+\[
+                        (F_i-F_i(z_i))/u_i
+\]
+limit to the projection. Indeed impose that the centered maximal function of $1_{B_3}|G_i-I|^2$ at radii at most one is below a threshold tending to zero sufficiently slowly. This costs $o(1)$ mass by local doubling. On expanding balls the limiting coordinates are harmonic with identity Gram matrix, by the same local stability results. The lower Ricci bound in the limit is zero.
+
+Here is a direct way to obtain the required lines. A harmonic component $h$ with $|\dd h|=1$ almost everywhere is one-Lipschitz. Fix a point $o$ and $\lambda>0$. Put $A(r)=\int_{B_r(o)}\exp(\lambda h)\,\dd m$. Testing $\Delta e^{\lambda h}=\lambda^2e^{\lambda h}$ with radial cutoffs gives $\lambda A(r)\le A'(r)$ almost everywhere by using a linear taper of width tending to zero. The singular part of $\dd A$ is nonnegative. Hence
+\[
+      A(R)\ge e^{\lambda(R-\epsilon)} A(\epsilon)\qquad(0<\epsilon<R).
+\]
+Taking $\lambda\to\infty$ and then $\epsilon\downarrow0$ gives $\max_{\overline B_R(o)} h=h(o)+R$. Use $-h$ as well. Opposite maximizing segments concatenate to a minimizing segment through $o$. Properness yields a line calibrated by $h$. Apply measured splitting \cite{arXiv-1302.5555}. Comparison with points arbitrarily far on the line shows $h-h(o)$ equals the line coordinate. The other components are constant along that factor by orthogonality, the product calculus and continuity. Iterate on the second factor.
+
+\paragraph{Measure of the projection.}
+For $\nu_i=(F_i)_*(1_{B_2}m_i)$ one has
+\begin{equation}\label{dl:tv}
+                   |\nu_i-c\,\dd z|(B_{3/2}(0))\to0 .
+\end{equation}
+Indeed let $\psi_i$ be a Lipschitz spatial cutoff in $B_3$ equal to one on $B_2$, times a smooth Gram cutoff equal to one near $I$ and supported close to $I$. The distributional derivatives of $(F_i)_*(\psi_i m_i)$ are measures of uniformly bounded mass. In slot $a$ integrate by parts upstairs against
+\[
+               \psi_i\sum_b(G_i^{-1})_{ab}\nabla F_i^b .
+\]
+The divergence is bounded in $L^1$ by the Hessian bound and the product rule, extending the cut-off inverse by zero. Mollification and compactness in bounded variation show that these pushforwards have densities precompact in $L^1$. In $B_{3/2}(0)$ the spatial cutoff adds no mass eventually by uniform coordinate convergence. The Gram cutoff discards $o(1)$ mass. Weak convergence to $c\,\dd z$ there now proves \eqref{dl:tv}.
+
+Consequently, outside a further $o(1)$ mass of centers $z_i\in B_1$,
+\begin{equation}\label{dl:all}
+   \sup_{0<t\le1/4}t^{-k}\,|\nu_i-c\,\dd z|(B_t(F_i(z_i)))=o(1).
+\end{equation}
+The Euclidean weak maximal inequality applied to the variation in \eqref{dl:tv} gives an exceptional set of Lebesgue measure $o(1)$ with a slowly decreasing threshold. It has $\nu_i$-mass $o(1)$ by the same formula. All balls in \eqref{dl:all} lie inside $B_{3/2}(0)$ eventually. Call the centers retained in both steps good.
+
+\section{The last contraction and the conserved mass}
+For a good center $z_i$ put
+\[
+ q_i=q_i(z_i)=\max\{d_i(z_i,y):y\in\overline B_2,\ 
+                      2|F_i(y)-F_i(z_i)|\le d_i(z_i,y)\}.
+\]
+Include $y=z_i$, so zero is allowed. This Borel function tends uniformly to zero by coordinate convergence. We have
+\begin{equation}\label{dl:inv}
+ d_i(z_i,y)\le\max(q_i,2|F_i(y)-F_i(z_i)|)\qquad(y\in\overline B_2).
+\end{equation}
+In any rescaling by $u_i\to0$ with $q_i/u_i\to b<\infty$, the split limit in unit-ball normalization satisfies
+\[
+              \sqrt{|v|^2+d_L(o,l)^2}\le\max(b,2|v|)
+                    \qquad ((v,l)\in\R^k\times L).
+\]
+
+Taking $|v|=b/2$ gives $d_L(o,l)\le\sqrt3 b/2$. Equality for the maximum follows from a maximizing point in the definition of $q_i$ when $b>0$. In particular $L$ is compact. If the approximants have essential dimension $k$, then $q_i=0$ at every good center for all large $i$. Otherwise rescale by $q_i>0$. The nontrivial factor would increase the essential dimension above $k$, contrary to lower semicontinuity \cite[Theorem~2.6]{BPSmap}.
+
+For any $u_i\to0$ with $q_i=O(u_i)$, we can use $u_i^{-k}m_i$ directly. Indeed \eqref{dl:all} and the Lipschitz bound give
+\begin{equation}\label{dl:upper}
+     m_i(B_t(z_i))\le C t^k\qquad(0<t\le1)
+\end{equation}
+even without a restriction on $q_i$. For the lower bound the preimage in $B_2$ of $B_{u_i}(F_i(z_i))$ lies in $B_{C u_i}(z_i)$ by \eqref{dl:inv}. Apply \eqref{dl:all} and doubling. The limit thus has measure $\dd z\otimes\sigma$. For any continuous compactly supported test of the projected variable the whole preimage in $B_2$ remains in a bounded rescaled ball by \eqref{dl:inv}. Hence the projected limit measure is exactly $c\,\dd z$ by \eqref{dl:all}, and
+\begin{equation}\label{dl:factor}
+                           \sigma(L)=c.
+\end{equation}
+In particular when $q_i=o(u_i)$ the limit is Euclidean with this normalization.
+
+For arbitrary good centers and arbitrary $u_i\to0$, we still have
+\begin{equation}\label{dl:sharp}
+                   \limsup_i v^i_{u_i}(z_i)\le c .
+\end{equation}
+In the normalized split limit the projection is one-Lipschitz. By compactness this places $F_i(B_{u_i}(z_i))$ inside $B_{(1+o(1))u_i}(F_i(z_i))$. Apply \eqref{dl:all}. If the approximants have essential dimension $k$, equality holds as an ordinary limit by the preceding paragraph.
+
+\section{From Euclidean to general limits}
+We prove the profile assertion in probability. On every interval $[\epsilon,T]$ the log ratios converge to zero uniformly in probability by pointed measured convergence, continuity in center and radius and the coupling. Indeed one can pass to convergent centers along any sequence with vanishing coupling error, then use a finite mesh and the nullity of spheres.
+
+Thus a failure would, on a subsequence of events of probability bounded below, give radii $s_i\le a_i\downarrow0$ violating the desired bound by a fixed tolerance. Radii can be selected measurably from the rationals. We may replace $v_{s_i}(x)$ by $w(x)$ after decreasing the tolerance, since the supremum of the log error over $0<s\le a_i$ tends to zero almost surely.
+
+\paragraph{Localizing an event.}
+Here and below take a weak limit of the laws of $x$ restricted to the offending events, as subprobabilities. The limit is nonzero and dominated by normalized ball measure. Choose an interior point $y$ of positive relative density for it, at which the measured tangent and density assertions hold and $w$ is approximately continuous, with $c=w(y)>0$. Choose $y_i\to y$. There are $r_i\downarrow0$ sufficiently slow that the following hold simultaneously.
+\begin{itemize}
+\item The spaces $(X_i,r_i^{-1}d_i,r_i^{-k}m_i,y_i)$ tend to $(\R^k,|\cdot|,c\,\dd z,0)$, and $a_i=o(r_i)$.
+\item A portion of the events of probability at least $c_0r_i^k$ lies over $x_i\in B_{r_i}(y_i)$ with $w(x)=c+o(1)$ uniformly on that portion, for a fixed $c_0>0$.
+\end{itemize}
+To see this, first choose a sequence of fixed small radii $r$. Use $x\in B_{r/2}(y)$, discarding points where $|w(x)-c|$ exceeds a slowly decreasing tolerance. Approximate continuity and the fixed marginal of $x$ make the discarded mass $o(r^k)$. At fixed $r$ take $i$ large enough for weak convergence and for the probability of coupling error greater than $r/4$ to be negligible compared with $r^k$. Then diagonalize. In the rescaled unit ball the selected events have a first-coordinate sublaw, after division by $r_i^k$, dominated by a fixed multiple of the rescaled measure. In particular we may require good centers.
+
+Apply \eqref{dl:sharp} in these rescalings at $u_i=s_i/r_i$, choosing any retained sample in the portion. The ratio is unchanged by the simultaneous scaling of distance and mass. This is a contradiction for the positive part, and for the absolute error when dimensions agree. This proves convergence in probability in Theorem~\ref{dl:prof}.
+
+\paragraph{Higher moments.}
+On a ball with normalized sampling law, the oscillation between two independent samples of the whole logarithmic volume profile has a bounded exponential moment. We include the estimate below. The triangle inequality applied separately to the two coordinates of independent copies of our coupling therefore gives a uniform exponential moment for $|D_i-D_i'|$, where $D_i$ denotes either supremum in Theorem~\ref{dl:prof} in its stated range. These suprema are finite almost surely by rectifiable densities and lower semicontinuity of dimension. Since $\Pr(D_i'\le1)\to1$, the variables $D_i$ themselves have a uniform exponential moment for large $i$. This concludes the proof.
+
+\section{Excluding a loss of mass at an intermediate scale}
+We prove Theorem~\ref{dl:mass}. The variables $Z_i$ are tight by pointed compactness, since we may ignore a probability tending to zero on which $s_i>1$. The upper profile bound and $v_{s_i}(x)\to w(x)$ in probability give tightness of $\theta_i$. The other marginals are fixed. The law along any convergent subsequence keeps the stated relation between $x$ and $w(x)$.
+
+Suppose a positive portion of the limiting law with $\theta>0$ lies outside $\mathcal P$. By relative closedness, along a subsequence we have events of probability bounded below on which both $\theta_i,w(x)$ are bounded above and away from zero, $s_i\le a_i\downarrow0$, and the triples have distance bounded below from $\mathcal P$. Apply the localization just proved. In these Euclidean rescalings write $u_i=s_i/r_i$ and continue to write $m_i,d_i$ for the rescaled measures and distances. The triples $Z_i,\theta_i,w(x)$ have not changed.
+
+Among good centers of the selected portion we necessarily have $u_i/q_i\to0$ uniformly. Otherwise take a sequence with $q_i=O(u_i)$. By \eqref{dl:factor} the triple converges on a subsequence to $\mathcal P$ since $w(x)\to c$. This contradicts the separation. In particular $q_i>0$ on this portion eventually. It follows that there are measurable sets $E_i$ of good centers of uniformly positive mass in $B_1$, and numbers $\epsilon_i\downarrow0$, $b_0>0$, such that at each $z\in E_i$ some $0<t\le\epsilon_i q_i(z)$ satisfies
+\begin{equation}\label{dl:low}
+                        m_i(B_t(z))\ge b_0 t^k.
+\end{equation}
+Indeed one may take a union of rational-radius tests after doubling $\epsilon_i$ and halving the lower bound. The mass follows by the domination of the localized laws.
+
+Choose $z_i\in E_i$ at which every ball of radius at most one contains a fixed positive fraction of $E_i$. For details let the fraction threshold be $\beta$. At each failure use a witnessing ball of one fifth the failing radius. Select disjoint witnesses whose fivefold enlargements cover the failures. The mass of $E_i$ in their union of enlargements is at most $C\beta m_i(B_2)$ by doubling and disjointness. Choose $\beta$ small.
+
+Put $q=q_i(z_i)$. In units of $q$, with measure divided by $q^k$, pass to a product limit as in \eqref{dl:factor}. Since the second factor has radius $\sqrt3/2$ about its marked point, the limit has essential dimension $j>k$. Also
+\[
+                     \sup_{z\in B_q(z_i)\cap E_i} q_i(z)\le Cq .
+\]
+Indeed otherwise rescale about $z_i$ by some $q_i(z)\gg q$. Then the two centers coalesce and the coordinates limit to a Euclidean isometry. The maximizing pair at $z$ has distance one and projected distance at most $1/2$, which is impossible.
+
+Consequently a fixed positive fraction of the unit ball in these new units satisfies \eqref{dl:low} at some radius at most $C\epsilon_i$, with the same lower constant. This contradicts Theorem~\ref{dl:prof} for convergence to the $j$-dimensional product. In fact the supremum over $0<t\le1$ of the ball mass divided by $t^j$ is tight at these random centers by the upper profile bound and positive finite limiting density. Multiplication by $(C\epsilon_i)^{j-k}$ forces the corresponding supremum with exponent $k$ over $0<t\le C\epsilon_i$ to tend to zero in probability. This proves \eqref{dl:product}. The equality criterion follows from the unit-ball formula and full support.
+\clearpage
+
+\section{An application at every Euclidean regular point}
+Let $X$ now be compact with the preceding curvature and dimension bounds. Put $W=\log w$ almost everywhere. For a fixed pole $x$ write $p_t=p_t(x,\cdot)$ for the heat kernel of $\Delta=\Div\nabla$, $P_t$ for the heat operator, and
+\begin{align*}
+  \mathcal N(t)&=-\int p_t\log p_t\,\dd m-\tfrac k2(1+\log(4\pi t)),\\
+  I(t)&=\int p_t|\dd\log p_t|^2\,\dd m,\qquad G(t)=P_t W(x),\\
+  \mathcal M(t)&=\mathcal N(t)+t I(t)-k/2-2G(t).
+\end{align*}
+We use Ren's logarithmic density identity \cite[Theorem~1.3]{arXiv-2610.41449}. On compact spaces a heat commutator proof is also given in Chapter~11 of the companion threefold manuscript. We use no cone assertion.
+
+\begin{corollary}\label{dl:point}
+If every tangent at $x$ is Euclidean of dimension $k$, then
+\[
+       \lim_{r\downarrow0}\frac{m(B_r(x))}{\omega_k r^k}
+               = \exp(-\mathcal M(0+))\in[0,\infty).
+\]
+In particular the density exists even at a regular point not assumed to be a Lebesgue point of $W$. Zero corresponds to $\mathcal M(0+)=+\infty$.
+\end{corollary}
+\begin{proof}
+For any $r\downarrow0$ use distances divided by $r$ and measure divided by $r^k v_r(x)$. The limit is $\R^k$ with Lebesgue measure by measured splitting. The logarithmic density in these units is $W-\log v_r(x)$. Theorem~\ref{dl:prof} gives convergence to zero in every finite $L^a$ on each fixed ball. The exponential oscillation estimate gives bounded mean absolute deviations on all original balls. Doubling therefore bounds the mean of $|W-\log v_r(x)|$ on $B_{2^l r}(x)$ by $C(1+l)$ for $l\ge0$. Gaussian bounds and summation on annuli give
+\[
+                         G(r^2)=\log v_r(x)+o(1).
+\]
+By heat kernel convergence and Gaussian tails \cite{arXiv-1701.03906,arXiv-1407.5289} also $\mathcal N(r^2)=\log v_r(x)+o(1)$. The same holds at any fixed multiple of this time with the same leading term, since $v_{Ar}(x)/v_r(x)\to1$ for fixed $A>0$.
+
+For clarity we recall the entropy calculation. Write $f=-\log p_t$ and $\delta f=\Delta f-\tr\Hess f$. Positive-time heat kernels on a compact space are test functions bounded below by a positive constant, locally uniformly in time. The chain rule, integration by parts and the density identity with the test $p_t$ give
+\[
+ \mathcal N'= I-\frac{k}{2t},\qquad
+ G'=\int\tr\Hess p_t\,\dd m=\int p_t\,\delta f\,\dd m,\qquad
+ I'=-2\int p_t\,\dd\Gamma_2(f).
+\]
+Here $\Gamma_2(f)=\tfrac12\Delta|\dd f|^2-\ip{\dd f}{\dd\Delta f}m$ is the Bochner measure. The last formula follows by differentiating with $\partial_t f=\Delta f-|\dd f|^2$. In particular $e^{2Kt} I(t)$ is nonincreasing. Integrate the first identity on $[t,At]$ and $[t/A,t]$ for $A>1$. The integrals of $I$ on both intervals tend to $(k/2)\log A$ by the entropy asymptotics. The monotonicity just noted and $A\downarrow1$ yield $t I(t)\to k/2$.
+
+The improved Bochner inequality \cite{arXiv-1412.0441}, with $N$ increased above $k$ if necessary, and $\int p_t\tr\Hess f\,\dd m=I-G'$ imply
+\[
+  \mathcal M'(t)\le
+  -2t\int p_t\left(\left|\Hess f-\frac{g}{2t}\right|^2+
+               \frac{|\delta f|^2}{N-k}\right)\dd m -2Kt I(t),
+\]
+where $g$ is the metric tensor of squared norm $k$. Thus $\mathcal M'$ is bounded above near zero. The limit exists in $\R\cup\{+\infty\}$. As $\mathcal M(r^2)=-\log v_r(x)+o(1)$, the assertion follows.
+\end{proof}
+
+\clearpage
+\section{The moment estimate used above}
+
+On a complete $\RCD(K,N)$ space with full support and measure $m$, $1<N<\infty$, write
+\[
+ \rho(x,y)=\sup_{s>0}\left|\log\frac{m(B_s(x))}{m(B_s(y))}\right|,\qquad
+ H(x,y)=\sup_{a,b\in[0,1]}\rho(\gamma(a),\gamma(b))
+\]
+on pairs with a unique constant-speed minimizing segment $\gamma$ from $x$ to $y$. For almost sure uniqueness and measure contraction we use \cite[Corollaries~1.4 and~1.5]{GRS}. These quantities are measurable by testing countable dense parameters and radii. The segment varies continuously on this set of pairs by properness. Put $H=0$ on its null complement. Write $K_-=\max\{-K,0\}$.
+
+\begin{proposition}\label{lengths:T3}\label{lengths:pr:flow}
+There are $c_N>0$ and $C_N<\infty$ such that on each ball $U=B_R(p)$
+\begin{equation}\label{lengths:eq:expvol}
+   \frac{1}{m(U)^2}\int_{U\times U}\exp(c_N H(x,y))\,\dd m(x)\,\dd m(y)
+                               \le C_N\exp(C_N R\sqrt{K_-}) .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First take a unique segment of length at most $2R$. Choose $0<q\le1/4$ with $q^{-1}\le C_N(1+R\sqrt{K_-})$ and $K_-(6qR)^2\le N-1$. Let $0<t\le1/2$ and $h=\min(t,q)$. On $[t-h,t+2h]$ the segment is still unique, of length $l\le6qR$. Unless it is constant, scale this piece to length one. The rescaled space is $\RCD(-(N-1),N)$. By Deng \cite[Theorem~5.9(1)]{arXiv-2009.07956} all equal-radius balls centered on the middle third have comparable volumes for radii up to a dimensional constant in these units. Use a fixed trimming fraction $1/20$ there and a bounded number of parameter steps. Larger radii are handled by containment and Bishop comparison, since for $s\ge c l$ the ratio $m(B_{s+l})/m(B_s)$ at a fixed center is bounded by $(1+l/s)^N\exp(C_N l\sqrt{K_-})$.
+
+Thus $\rho$ between any two points with parameters in $[t,t+h]$ is at most $C_N$. Starting at $0<d<1/10$ the steps double the parameter until it reaches $q$, then add $q$. Stop at $1/2$ and argue from the other end as well. This gives
+\[
+ \sup_{a,b\in[d,1-d]}\rho(\gamma(a),\gamma(b))
+             \le C_N\big(1+R\sqrt{K_-}+\log(1/d)\big)=:L_d .
+\]
+
+Sample $x,y$ independently with law $m|_U/m(U)$, and put $\nu=m/m(U)$ on the ambient space. Then
+\begin{equation}\label{lengths:trim}
+ \operatorname{Law}(\gamma(d),\gamma(1-d))\le
+    (1-2d)^{-N}\exp(C_N d R\sqrt{K_-})\,\nu\otimes\nu .
+\end{equation}
+Indeed contract $x$ a fraction $d$ towards $y$ using measure contraction. In the resulting product bound keep the restriction to pairs at distance at most $2R$. Now contract $y$ by $d/(1-d)$ towards the new first point. Uniqueness gives precisely the indicated subsegment. Each contraction by $\theta$ costs at most $(1-\theta)^{-N}\exp(C_N\theta R\sqrt{K_-})$ by the measure contraction formula and $\sinh((1-\theta)b)\ge(1-\theta)e^{-\theta b}\sinh b$ for $b\ge0$. This proves the joint bound.
+
+Both new points belong to $(1+2d)U$ and have $H\le L_d$. By \eqref{lengths:trim}, the $\nu\otimes\nu$ mass of $\{H\le L_d\}$ in the enlarged product is at least $(1-2d)^N\exp(-C_N dR\sqrt{K_-})$. The extra product mass is at most $(1+2d)^{2N}\exp(C_N dR\sqrt{K_-})-1$ by Bishop comparison. Hence
+\[
+             \Pr\{H(x,y)>L_d\}\le C_N d(1+R\sqrt{K_-}),
+\]
+using the trivial bound one if $dR\sqrt{K_-}>1$. Take $d=e^{-j}$, $j\ge3$, and sum the exponential tails with $c_N$ sufficiently small. This proves \eqref{lengths:eq:expvol}.
+\end{proof}
+
+\clearpage
+\section{Two checks on the constants}
+Take a unit flat $k$-torus of volume one and a second flat $h$-torus $L$ of arbitrary volume $A$. Multiply distances in the latter by $b_i\to0$, and on the product use Riemannian volume times $c/(A b_i^h)$. The limiting density is $c$. If $s_i/b_i\to\lambda\in(0,\infty)$, rescaling the product as in Theorem~\ref{dl:mass} with the original mass divided by $s_i^k$ gives
+\[
+        \R^k\times(\lambda^{-1}L),\qquad
+        \dd z\otimes\frac{c\lambda^h}{A}\,\dd\mathrm{vol}_{\lambda^{-1}L}.
+\]
+The transverse mass equals $c$ for every $\lambda$. The normalized unit-ball ratio is strictly smaller. For $s_i\to0$ with $s_i/b_i\to\infty$ the transverse space is a point and the ratio tends to $c$. For $s_i/b_i\to0$ it tends to zero, with Euclidean dimension $k+h$ after normalization by the unit ball.
+
+On a fixed compact flat $k$-torus with measure $c\,\dd\mathrm{vol}$ the heat kernel with respect to that measure is the ordinary kernel divided by $c$. Thus $\mathcal N(0+)=\log c$ and $G(t)=\log c$, giving $\mathcal M(0+)=-\log c$. The sign in Corollary~\ref{dl:point} agrees with this direct normalization.
+\begin{thebibliography}{99}\small\raggedright
+
+\bibitem{arXiv-1703.04939} L. Ambrosio and S. Honda, \emph{Local spectral convergence in $\RCD^*(K,N)$ spaces}, \href{https://arxiv.org/abs/1703.04939}{arXiv:1703.04939}.
+
+\bibitem{arXiv-1701.03906} L. Ambrosio, S. Honda and D. Tewodrose, \emph{Short-time behavior of the heat kernel and Weyl's law on $\RCD^*(K,N)$-spaces}, \href{https://arxiv.org/abs/1701.03906}{arXiv:1701.03906}.
+
+\bibitem{arXiv-1804.07128} E. Bruè and D. Semola, \emph{Constancy of the dimension for $\RCD(K,N)$ spaces via regularity of Lagrangian flows}, \href{https://arxiv.org/abs/1804.07128}{arXiv:1804.07128}.
+
+\bibitem{BPSmap} E. Bruè, E. Pasqualetto and D. Semola, \emph{Rectifiability of $\RCD(K,N)$ spaces via $\delta$-splitting maps}, \href{https://arxiv.org/abs/2001.07911}{arXiv:2001.07911}.
+
+\bibitem{arXiv-2009.07956} Q. Deng, \emph{H\"older continuity of tangent cones in $\RCD(K,N)$ spaces and applications to non-branching}, \href{https://arxiv.org/abs/2009.07956}{arXiv:2009.07956}.
+
+\bibitem{arXiv-1407.0809} N. Gigli, \emph{Nonsmooth differential geometry. An approach tailored for spaces with Ricci curvature bounded from below}, \href{https://arxiv.org/abs/1407.0809}{arXiv:1407.0809}.
+
+\bibitem{arXiv-1302.5555} N. Gigli, \emph{The splitting theorem in non-smooth context}, \href{https://arxiv.org/abs/1302.5555}{arXiv:1302.5555}.
+
+\bibitem{GRS} N. Gigli, T. Rajala and K.-T. Sturm, \emph{Optimal maps and exponentiation on finite dimensional spaces with Ricci curvature bounded from below}, \href{https://arxiv.org/abs/1305.4849}{arXiv:1305.4849}.
+
+\bibitem{arXiv-1412.0441} B.-X. Han, \emph{Ricci tensor on $\RCD^*(K,N)$ spaces}, \href{https://arxiv.org/abs/1412.0441}{arXiv:1412.0441}.
+
+\bibitem{arXiv-1407.5289} R. Jiang, H. Li and H. Zhang, \emph{Heat kernel bounds on metric measure spaces and some applications}, \href{https://arxiv.org/abs/1407.5289}{arXiv:1407.5289}.
+
+\bibitem{arXiv-2610.41449} T. Ren, \emph{The regular set of Ricci limit spaces}, \href{https://arxiv.org/abs/2610.41449}{arXiv:2610.41449}.
+
+\end{thebibliography}
+
+\end{document}

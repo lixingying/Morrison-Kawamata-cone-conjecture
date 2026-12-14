@@ -1,0 +1,285 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\dvol}{\dd\mathrm{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\MF}{\mathcal M}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ph}{\Phi}
+\newcommand{\gi}{\gamma_i}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\oscB}{\operatorname{osc}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\volm}{\mathrm{vol}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\scal}[2]{(#1)^{-1}#2}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\dnu}{\dd\nu}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dm}{\dd\mathfrak m}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Test}{\mathrm{Test}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\grad}{\nabla}
+\newcommand{\Lipb}{\mathrm{Lip}}
+\newcommand{\oscmean}{\operatorname{osc}_2}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ent}{\mathcal N}
+\newcommand{\mm}{\mathcal W}
+\newcommand{\GI}{\mathcal I}
+\newcommand{\LipX}{\mathrm{Lip}(X)}
+\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
+\newcommand{\Hor}{\mathcal H}
+\newcommand{\bF}{\mathcal F}
+\newcommand{\Dist}{\mathfrak d}
+\newcommand{\Bump}{\mathcal B}
+\newcommand{\At}{\mathsf A}
+\newcommand{\ipvol}{\mathrm{vol}}
+\newcommand{\Zed}{\mathcal Z}
+
+\section{A complex period test}\label{sweep:S1}
+Consider closed connected Ricci-flat K\"ahler threefolds with parallel complex volume forms. For $R_i,B_i>0$ set
+\[
+ h_i=R_i^{-2}g_i,\qquad \m_i=B_i^{-1}\dvol_{g_i},
+ \qquad \Lambda_{k,i}=R_i^k\lambda_{k,i}/\sqrt{B_i}.
+\]
+Here $\lambda_{k,i}$ is the ordinary integral Hodge minimum for $g_i$. Thus $\Lambda_{k,i}$ is the same minimum with lengths in $h_i$ and integration against $\m_i$. Use K\"ahler forms $\omega_i$ and parallel complex volume forms $\Omega_i$ in $h_i$ units, with the unitary normalization. Suppose these measured spaces converge to a limit $(X,\dist,\m)$ of essential dimension $d=4$. Allow compact convergence and also pointed convergence to $\R\times K$ with product measure $\dd t\,\dd\nu$ and compact $K$ in dimension four. Write $\Hor$ for the horizontal $d$-plane and $w$ for the density relative to $\HHH^d$.
+
+\begin{theorem}\label{sweep:T1}\label{sweep:th:main}
+Let $d=4$ and $\Lambda_{3,i}\to\infty$. For either type of limit, on every subsequence giving limiting tensors, the plane $\Hor$ is complex almost everywhere. Equivalently,
+\[
+     \Omega_{\Hor}=0,\qquad \left|\omega_{\Hor}^2/2\right|=1
+                                     \quad\m\text{-almost everywhere}.
+\]
+Here the subscripts denote horizontal restriction. The proof uses the upper volume estimate in Theorem~\ref{density:T1}.
+\end{theorem}
+
+Write $\Theta_i=\Omega_i$. Under the hypothesis $\Lambda_{d-1,i}\to\infty$. Hence a closed integral $(d-1)$-form supported in a fixed ball with uniformly bounded pointwise norm has zero real class for large $i$. The assertion will be used on fixed finite diagrams, before decreasing any chart radii.
+
+\section{Preliminaries on the limit}\label{sweep:sec:limit}\label{sweep:S2}
+We use the calculus and convergence of finite-dimensional $\RCD$ spaces \cite{arXiv-1605.07908,arXiv-1407.0809,arXiv-1405.2222,arXiv-1701.03906,arXiv-1804.07128}. Our spaces have synthetic Ricci curvature at least zero and dimension bound six. In the cylindrical case $K$ has essential dimension three and is also a compact finite-dimensional $\RCD$ space, by splitting. With the Euclidean normalization of Hausdorff measure we have
+\begin{equation}\label{sweep:eq:mass}
+   \m(B_r(x))\le C r^d\quad(0<r\le1),\qquad
+    w(x)=\lim_{r\downarrow0}\frac{\m(B_r(x))}{\omega_d r^d}
+                            \in(0,\infty)\quad\m\text{-a.e.}
+\end{equation}
+Here $\omega_d$ is the volume of the Euclidean unit $d$-ball. The upper estimate uses Chapter~\ref{ch:density}, applied to $K$ in the product case. The density and Euclidean tangents almost everywhere are the usual rectifiability and dimension results. In the product case $w$ equals the three-dimensional density of $\nu$ on $K$ almost everywhere, by integrating in $t$.
+
+We recall the details of the tensor limit needed in this argument. Take a countable family of test functions with bounded gradients, generating the tangent module on bounded regions, for instance heat regularizations. They admit lifts converging locally uniformly with strongly converging gradients, locally bounded gradients and locally bounded $L^2$ Hessians on the approximants. For global bounded Lipschitz functions with compact support one can first approximate uniformly and in energy by heat regularizations of positive fixed times. Lift the initial functions with bounded Lipschitz constants using finite nets, use heat convergence and the gradient estimate, and take a diagonal sequence of times tending to zero. This gives smooth local lifts with bounded gradients and strong gradient convergence, including for any finite list. In this last statement no Hessian estimate is required. One may use Lipschitz extensions and outer cutoffs beforehand. For a fixed positive time the Hessian bound follows from Bochner and the semigroup bound on the Laplacian.
+
+Gram entries of the original test gradients and their contractions with $\omega_i,\Omega_i$ have locally bounded Sobolev norms by parallelism, hence have strong local $L^2$ limits after extraction. Indeed use the product rule and the preceding uniform bounds on gradients. At almost every point they are the evaluations of the standard pair on vectors in $\R^6$ with the prescribed Gram entries. This follows by compactness of the possible evaluations on every finite list, then by the consistency of Gram relations and a diagonal argument. A rank-$d$ tuple determines the restrictions, since its Gram data determine the coefficients of every other horizontal vector. These statements extend to any fixed finite list of Lipschitz functions with strong smooth lifts as above. For instance approximate their differentials in $L^2$ on bounded regions by bounded combinations of the generating gradients. These combinations lift with converging norms and pairings by strong convergence, so the same error bound holds upstairs. Approximate one slot at a time. This proves convergence of integrals of the bounded contractions, also with uniformly converging scalar factors. The tensors $\omega_{\Hor},\Omega_{\Hor}$ are thus well defined after one subsequence.
+
+In particular, for real locally Lipschitz functions with at least one compactly supported in the noncompact case,
+\begin{equation}\label{sweep:eq:stokes}
+             \int_X\omega_{\Hor}(\grad u,\grad v)\,\dm=0 .
+\end{equation}
+This is Stokes on $M_i$ since $\omega_i$ is parallel, using outer cutoffs when necessary. Likewise $\Omega_{\Hor}$ is coclosed when tested on elementary forms with compact support. For a complex form paired against a real form we extend the real inner product linearly in the complex slot.
+
+On the cylinder $T=\partial_t$ is a parallel axis, and the tensors are translation invariant. Here are details of the latter statement. Lift the line coordinate on a bounded strip by functions $t_i$ with bounded gradients and Hessians tending to zero in local mean square. This is the harmonic splitting construction, or use the heat lifts with vanishing limiting Hessian energy by the local Bochner formula for a linear harmonic function in Chapter~\ref{ch:frame}. Products of tests on the compact factor and axial cutoffs suffice for the other slots. For a test $f$ independent of $t$ inside the strip and $T_i=\grad t_i$,
+\[
+       \nabla_{T_i}\grad f_i
+          =\grad\ip{T_i}{\grad f_i}
+                         -\Hess t_i(\grad f_i,\cdot)^\sharp .
+\]
+The scalar product tends strongly to zero. Integrate by parts against the other slots of the parallel tensor and a smooth test cutoff. Their derivatives are bounded in local $L^2$. This proves the distributional invariance, by exhaustion. Also, by \eqref{sweep:eq:stokes} with an axial factor of integral one and the other entry the line coordinate on its support,
+\begin{equation}\label{sweep:eq:axial}
+ \int_K\omega_{\Hor}(T,\grad v)\,\dnu=0,\qquad
+ \int_K\omega_{\Hor}(\grad u,\grad v)\,\dnu=0
+\end{equation}
+for functions on $K$. For the second identity use an axial cutoff on one entry, with derivative of integral zero, and the other entry independent of $t$ on its support.
+
+\section{Equations on coordinate balls}\label{sweep:S3}
+Fix a smooth degree-one map $q:\R^d\to S^d$ constant outside the unit ball. Use
+\[
+ q(v)=\big(\sin\theta(|v|)\,v/|v|,\cos\theta(|v|)\big)
+\]
+with $\theta$ increasing from zero to $\pi$, linear near zero and constant near one. With the corresponding orientation and normalized round volume $\rho$, the pullback is a radial bump of integral one. For $A\in\mathrm O(d)$ the transform of $q$ by $A$ multiplies the volume form by $\det A$.
+
+A vertex is a ball $B_{10r}(x)$ in $X$, $0<r<1/100$, with a Lipschitz map $f$ to $\R^d$ on a neighborhood of its closure, such that $q\circ f$ can be extended by the constant, with $|f|>1$ by a positive margin on a collar of the boundary. In the comparisons we use maps centered near zero in units of $r$ with images outside the unit ball off $B_{2r}(x)$. Denote the resulting sphere map by $q_f$. We allow the following arrows from $f$ to $g$. On a common region containing the supports with a collar take a Lipschitz homotopy $F_\theta$ of coordinates, piecewise smooth in the parameter $0\le\theta\le1$, from $f$ to $A g$, remaining outside the unit ball by a margin in the outer collar. The maps are extended after composition with $q$. In fact we restrict the arrows to straight interpolation between the indicated endpoint tuples. Set $\epsilon=\det A$ and
+\begin{equation}\label{sweep:eq:arrow}
+ \begin{split}
+    \beta_F&=\int_0^1
+           \iota_{\partial_\theta}(q\circ F)^*\rho\,\dd\theta,\\
+        I_F&=\int_X\ip{\Theta_{\Hor}}{\beta_F}\,\dm .
+ \end{split}
+\end{equation}
+The spatial $(d-1)$-form is given by the usual alternating sum, with one parameter derivative and $d-1$ spatial differentials. It vanishes in the collar and is extended by zero. The regions and collars may be chosen as metric balls with strict margins. All formulas thus make sense using only Lipschitz functions and almost everywhere gradients.
+
+\begin{lemma}\label{sweep:T2}\label{sweep:le:graph}
+There are complex values $\bF(f)$ on all vertices satisfying for every such arrow
+\[
+                      \epsilon \bF(g)-\bF(f)= I_F .
+\]
+\end{lemma}
+\begin{proof}
+Consider first a finite list of arrows and a linear relation on their left sides with integral coefficients $n_F$. Lift all coordinates of the vertices to the smooth manifolds as in Section~\ref{sweep:sec:limit}, using the same lifts in every occurrence. First extend the individual coordinates spatially, using cutoffs outside slightly larger regions. The required equalities of the coordinate expressions on the common regions use just the two endpoint tuples. For the interpolation use the linear formula on these lifts. It is harmless if they satisfy a limiting translation or dilation relation only approximately. Compact convergence on the finitely many collars ensures the same constant extensions for large $i$. The lifted $(d-1)$-form $\beta_{F,i}$ is smooth and
+\[
+            \dd\beta_{F,i}=\epsilon q_{g,i}^*\rho-q_{f,i}^*\rho .
+\]
+Hence $\sum n_F\beta_{F,i}$ is closed.
+
+For a smooth singular integral $(d-1)$-cycle $Z$ on $M_i$, the trace of $Z$ under the homotopy is a $d$-chain on $S^d$. Choose a cap for each endpoint cycle $(q_{f,i})_*Z$ once and for all, using $H_{d-1}(S^d,\Z)=0$. Add the starting cap and subtract the transformed arriving cap to obtain a cycle. Its integral of $\rho$ is an integer, and the integral on the transformed cap is $\epsilon$ times the original integral. The cap terms therefore cancel in the sum. This proves integrality, including orientation changes.
+
+Its $h_i$ norm is bounded on a fixed ball containing its support, independently of $i$ for this finite list. Consequently its real class is zero for large $i$. Pair against $\Theta_i$ with $\m_i$. The integral vanishes since $\Theta_i$ is coclosed and $\m_i$ is a constant multiple of Riemannian volume. Passing to the limit gives $\sum n_F I_F=0$. The passage in \eqref{sweep:eq:arrow} follows from the scalar and gradient convergence of Section~\ref{sweep:sec:limit}, dominated in the parameter integral.
+
+All dependencies on a finite list are spanned by integral ones since the matrix has integer entries. Therefore the assignment of $I_F$ to the row $\epsilon e_g-e_f$ is linear on the span of all those rows in the free real vector space on the vertices. Extend it to the entire vector space. Evaluation on the basis gives the lemma, with no measurability assertion for this linear extension.
+
+\end{proof}
+
+\section{A Lipschitz function up to sign}\label{sweep:sec:sign}\label{sweep:S4}
+On $\C/\{\pm1\}$ use the distance
+$\Dist([u],[v])=\min(|u-v|,|u+v|)$. It is complete. We now use charts that are sufficiently accurate Euclidean approximations. Call a tuple at $(x,r)$ admissible if it has distortion at most $\delta$ in the metric divided by $r$ on $B_{10r}(x)$, satisfies $|f(x)|<\delta$, has Lipschitz constant at most $C_0/r$, and approximates the corresponding Euclidean ball within $\delta$ on its inner ball of radius nine. Fix $C_0$ sufficiently large dimensionally. All sufficiently Euclidean balls at a regular point admit such coordinates, for instance by taking the distances to $d$ points at large coordinate distances and subtracting their center values. For this construction one requires Euclidean approximation on a sufficiently large \emph{fixed} enlargement. Lipschitz extensions handle the collar. One may use a prescribed larger Lipschitz bound in individual comparisons.
+
+\begin{lemma}\label{sweep:T3}\label{sweep:le:value}
+For sufficiently small $\delta$, the limit
+\[
+                 z(x)=\lim_{r\to0}[\bF(f_{x,r})]
+\]
+exists at each Euclidean regular point, is independent of admissible coordinates, and agrees almost everywhere with a Lipschitz map $X\to\C/\{\pm1\}$. The global Lipschitz bound is uniform along the cylinder.
+\end{lemma}
+\begin{proof}
+At two admissible centers of distance at most $r/8$ and radii $r,r'$ with $1\le r'/r\le2$, there is an arrow with
+\begin{equation}\label{sweep:eq:close}
+                     |I_F|\le C r .
+\end{equation}
+Indeed, up to an orthogonal change the two coordinate systems in common units differ on $B_{6r}(x)$ by a translation of length less than $1/4$ and a uniformly small error. Otherwise pass to the limit with errors tending to zero. Two distance-preserving coordinates there differ by a rigid motion, determined by the distances to an affine basis, and the translation bound follows by evaluation at the centers. Linear interpolation to the orthogonally changed second tuple, including the radius ratio, stays outside the unit ball on an outer collar in this common ball. The spatial derivatives are bounded by $C/r$, the parameter derivative by $C$, and \eqref{sweep:eq:mass} proves \eqref{sweep:eq:close}. This also applies if the coordinates only have the required distortion on a slightly larger common ball with the specified constant margins. For charts with a shared oriented approximation no sign change is needed.
+
+Apply Lemma~\ref{sweep:le:graph} and sum \eqref{sweep:eq:close} at dyadic scales at a regular point. The same comparison at intermediate scales gives the claimed independence. The error in the distance $\Dist$ is bounded by $Cr$ for all sufficiently small $r$ at that center. These statements are compatible with any fixed larger Lipschitz bound by comparison to the original coordinates.
+
+We give a detail about uniformity along a segment. For almost every independent pair of points a minimizing segment between them has the following property. At every sufficiently small common radius $r$, all centers on the segment have the required Euclidean charts. In the cylindrical case sample from large bounded convex strips with normalized product measure, and exhaust the space. Such a strip is closed and geodesically convex with the product metric. Almost every pair has a unique segment. At any fixed parameter its law has bounded density by measure contraction, with bound $2^6$ using the farther endpoint in the interpolation. Thus at a countable dense set of times the point is regular almost surely. The H\"older estimate for small balls along interior segments \cite[Theorem~1.1]{arXiv-2009.07956} gives the required uniform approximation on $[d,1-d]$ for each $0<d<1/4$, by a finite mesh of such times.
+
+To include the ends, the law of the pair of trimmed endpoints is bounded above by $(1-2d)^{-6}$ times the product law. Indeed move the first point a fraction $d$ toward the second, then the second a fraction $d/(1-d)$ toward the new first point. Apply measure contraction to the dominating product law successively, as in \eqref{lengths:trim}. The segment for the new pair is the given subsegment almost surely. Hence the set of pairs with uniform Euclidean approximation at all sufficiently small radii on the whole segment has product probability at least $(1-2d)^6$. Let $d\downarrow0$. This argument uses the approximation property, which may be tested by the distance to a Euclidean ball, at countably many times and radii by continuity.
+
+Chain the charts at common radius $r$ at steps at most $r/8$ along such a segment of length $l$. Summing \eqref{sweep:eq:close} gives a distance at most $C(l+r)$. Letting $r$ tend to zero gives the Lipschitz estimate for almost all pairs. To avoid any measurability issue for the extension in Lemma~\ref{sweep:le:graph}, choose a countable dense set of regular points with the preceding pair property and with the same property against almost every other point. Such a set exists by independent sampling, using a full-support probability equivalent to $\m$. Extend from these points by completeness. The extension agrees with $z$ on a full-measure set, as required.
+\end{proof}
+
+\section{Computing the differential}\label{sweep:sec:diff}\label{sweep:S5}
+At a regular point with an oriented orthonormal basis of $\Hor$ set
+\[
+      \eta_x(Y)=-w(x)
+       \ip{\Theta_{\Hor}}{\iota_Y\ipvol_{\Hor}}.
+\]
+Changing orientation changes its sign. Define
+\[
+   \Psi(u)=\begin{cases}u^2/|u|&u\ne0,\\ 0&u=0.\end{cases}
+      \qquad U_1+\mathrm i U_2=\Psi(z).
+\]
+The map $\Psi$ is even and Lipschitz. Off zero its real Jacobian determinant is two. We use the continuous representative for $z$ from Lemma~\ref{sweep:le:value}.
+
+\begin{proposition}\label{sweep:T4}\label{sweep:pr:diff}
+At almost every point with $z\ne[0]$,
+\begin{equation}\label{sweep:eq:deriv}
+   \dd(U_1+\mathrm i U_2)=D\Psi_u\circ\eta_x
+\end{equation}
+for a lift $u$ of $z(x)$ and a choice of orientation. On the zero set $\eta=0$ almost everywhere.
+\end{proposition}
+
+\begin{proof}
+Choose a $d$-tuple $a$ from a countable generating family of bounded Lipschitz heat tests with locally bounded Laplacian. At a Lebesgue point of its Gram matrix $G$ with $G(x)$ invertible put
+\[
+   A_x=G(x)^{-1/2},\qquad f_{x,r}=A_x(a-a(x))/r .
+\]
+Use the orientation induced by $\dd(A_x a)$ at $x$. At a Euclidean regular point the scaled functions converge up to orthogonal transformations to Euclidean coordinates. Indeed they have bounded gradients, scaled Laplacians tending to zero and Gram matrix tending in mean to the identity on every fixed rescaled ball. Hence limits are harmonic with constant unit gradients by energy convergence, and linear by Bochner. We impose the same Lebesgue conditions on the tensor contractions, and the density condition \eqref{sweep:eq:mass}.
+
+Retaining the orientation, the complex values $\bF(f_{x,r})$ have a limit $u_x$. Indeed in each change of radius by a factor between one and two the arrow can use the identity orthogonal matrix. We have the stronger estimate
+\begin{equation}\label{sweep:eq:radial}
+                       \bF(f_{x,r})=u_x+o(r).
+\end{equation}
+For a single such change the integral divided by $r$ tends to zero. After scaling by $r$ the limit is the Euclidean calculation with constant tensor coefficients, measure $w(x)\,\dd y$ and a dilation of the radial bump. Its integrand is odd in $y$. The convergence follows directly from the formula for the integrand, which pairs $\Theta_{\Hor}$ with $d-1$ differentials of the tuple, multiplied by a bounded function of the chart coordinates and of the radius ratio. The scalar contractions converge in local mean and the coordinate pushforwards of $r^{-d}\m$ tend to $w(x)$ times Lebesgue measure. This holds uniformly over the bounded interval of ratios by subsequences. Dyadic summation proves \eqref{sweep:eq:radial}.
+
+We give the uniformity needed when the center varies. Exhaust up to a null set by measurable bounded pieces on which $A_x$ is continuous, the tuple Lipschitz bounds in the scaled charts are uniform and the errors just used go to zero uniformly. This follows by Lusin's and Egorov's theorems. For example in the single radius comparison the errors are measurable integrals of the explicit formula, with a supremum over rational radii and ratios on the admissible ranges, since the integrals are continuous in the radii there. The same reduction applies to distortion errors. This construction does not involve the values of the chosen linear extension. Thus the error in \eqref{sweep:eq:radial} is uniform on each piece, by the sum of the absolute bounds on these integrals. We can in addition work in the full-measure set where $[u_x]=z(x)$.
+
+Now let $y\to x$ within one such piece, with $r=16\dist(x,y)$. Compare $f_{x,r}$ and $f_{y,r}$ using identity orientation and linear interpolation. Writing $b=A_x(a(y)-a(x))/r$, this converges in the scaled picture, up to extraction of $b$, to the translation $v\mapsto v-\theta b$. Indeed $A_y A_x^{-1}\to I$, and all coefficients of the interpolations converge accordingly. The common collar has a margin. The scaled integral has constant limiting contractions and its bump at every time integrates to one for Lebesgue measure. The parameter derivative is $-b$. Together with \eqref{sweep:eq:radial} this gives
+\begin{equation}\label{sweep:eq:linear}
+    u_y-u_x
+        =\eta_x\left((A_x\dd a_x)^{-1}
+                         A_x(a(y)-a(x))\right)+o(\dist(x,y)).
+\end{equation}
+Here $A_x\dd a_x$ denotes the orthogonal identification with $\R^d$. The error formula follows for every sequence in the piece since every subsequential translation vector gives this same first-order comparison.
+
+At density points of the piece, equation \eqref{sweep:eq:linear} determines the differential of the Lipschitz functions $U_j$ by rectifiable differentiability and locality. This proves \eqref{sweep:eq:deriv} at nonzero values. At density points of the intersection of the piece with the zero set, \eqref{sweep:eq:linear} forces the linear map on the right to vanish since the rescaled images of that intersection have full Euclidean measure in the limit. This proves the last assertion. Countably many tuples and pieces suffice.
+\end{proof}
+
+\section{The complex plane test}\label{sweep:S6}
+Let $L$ be a complex line contained in $\Hor$, which exists by dimension. Write $\Hor=L\oplus P$ with $P$ a real two-plane. Let $e,Je$ be an orthonormal pair in $L$, and $b,c$ an orthonormal pair in $P$. Set $\sigma=|\Omega(e,b,c)|$. The formula in unitary coordinates gives
+\[
+       \sigma^2=1-\omega(b,c)^2,\qquad
+       \eta(Je)=\mathrm i\,\eta(e),\qquad
+       |\eta(e)|=w\sigma,\qquad \eta|_P=0 .
+\]
+For example decompose $c$ into its $Jb$ component and its component orthogonal to $b,Jb$ in $L^\perp$. Only the second contributes to the complex determinant. These formulas also show $\sigma=0$ exactly when $\Hor$ is complex. Therefore
+\begin{equation}\label{sweep:eq:jac}
+       \omega_{\Hor}(\grad U_1,\grad U_2)=2w^2\sigma^2
+                                                    \quad\m\text{-a.e.}
+\end{equation}
+At the zero set use Proposition~\ref{sweep:pr:diff} and locality. In the compact case \eqref{sweep:eq:stokes} proves Theorem~\ref{sweep:th:main}.
+
+\begin{lemma}\label{sweep:T5}\label{sweep:le:aff}
+In the cylindrical case, for $\nu$-almost every $y$ there are $a_y,b_y\in\C$ such that
+\[
+                   z(t,y)=[t a_y+b_y]\qquad(t\in\R).
+\]
+Up to simultaneous sign the slope $a_y$ is $\eta(T)$ in the product orientation, and $[a_y]$ is independent of $y$ on this full-measure set.
+\end{lemma}
+\begin{proof}
+Use at $y$ a three-coordinate tuple of $K$ normalized by its Gram matrix as in Section~\ref{sweep:sec:diff}. Denote this centered tuple by $v$. In coordinates $(t',y')$ use
+\[
+                  f_{t,r}(t',y')=\big((t'-t)/r,v(y')/r\big).
+\]
+By the product measure and translation invariance, for almost every $y$ the limiting chart assertions at $(t,y)$ hold for all $t$ with these choices. In particular the oriented limits of $\bF(f_{t,r})$ exist. For a fixed small radius and two centers on this line within $r/8$ the arrow by linear interpolation is a pure axial translation. Its integral is exactly the displacement times a constant $a_{y,r}$ independent of the starting point. Indeed at each time shift the axial integration variable by the center at that time, using translation invariance of the measure and the tensors. The coefficient converges to $\eta(T)$ by the same rescaling computation as in \eqref{sweep:eq:linear}. Chaining at this fixed radius makes the oriented values affine in $t$ with slope $a_{y,r}$ on the entire line. Passage to the limit gives the formula, first for the pointwise chart values. For almost every $y$ these agree with $z$ at almost every $t$ by Fubini and hence everywhere by continuity.
+
+For two such $y,y'$ the distance of the two affine values modulo sign is bounded by $C\dist(y,y')$ for all $t$, by Lemma~\ref{sweep:le:value}. Divide by $t$ and let $t\to+\infty$. This proves the last claim.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{sweep:th:main}]
+If the common slope is zero, $U_j$ are functions of $K$ alone. Use \eqref{sweep:eq:axial} in \eqref{sweep:eq:jac} to conclude. Otherwise choose the signs so that $a_y=a\ne0$ for all the indicated $y$. The resulting $b_y$ are Lipschitz on their full-measure domain. Indeed at large positive $t$ the smaller distance uses the difference of the affine values, so $|b_y-b_{y'}|\le C\dist(y,y')$. Extend to $K$.
+
+Write $B(t,y)=ta+b_y$. Off the zero set of $B$, the map $\Psi$ has invertible real differential. Proposition~\ref{sweep:pr:diff} applied to $\Psi(B)$ therefore gives $\dd B=\pm\eta$ almost everywhere, with the sign allowed to vary. The zero set has measure zero by the affine formula. In particular
+\[
+       \omega_{\Hor}\big(T,\grad\operatorname{Im}(\ov a B)\big)
+                            = w^2\sigma^2|\pr_L T|^2=|a|^2 .
+\]
+Indeed $\operatorname{Im}(\ov a\,\dd B)$ is $w^2\sigma^2$ times the metric dual of $J\pr_L T$ by the complex linearity on $L$. Since $\operatorname{Im}(\ov a B)$ is independent of the axis, the first identity in \eqref{sweep:eq:axial} gives a contradiction. This proves the theorem.
+\end{proof}

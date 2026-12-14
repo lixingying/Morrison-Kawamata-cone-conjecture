@@ -1,0 +1,321 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\dvol}{\dd\mathrm{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\MF}{\mathcal M}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ph}{\Phi}
+\newcommand{\gi}{\gamma_i}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\oscB}{\operatorname{osc}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\volm}{\mathrm{vol}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\scal}[2]{(#1)^{-1}#2}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\dnu}{\dd\nu}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dm}{\dd\mathfrak m}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Test}{\mathrm{Test}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\grad}{\nabla}
+\newcommand{\Lipb}{\mathrm{Lip}}
+\newcommand{\oscmean}{\operatorname{osc}_2}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ent}{\mathcal N}
+\newcommand{\mm}{\mathcal W}
+\newcommand{\GI}{\mathcal I}
+\newcommand{\LipX}{\mathrm{Lip}(X)}
+\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
+\newcommand{\Mov}{\operatorname{Mov}}
+\newcommand{\Ucal}{\mathcal U}
+\newcommand{\Hcal}{\mathcal H}
+\newcommand{\Bcal}{\mathcal B}
+
+\section{A criterion}\label{exits:S1}
+
+The application will take \(C=\overline{\operatorname{Eff}}(X)\), \(\mathcal U=\operatorname{int}\overline{\operatorname{Mov}}(X)\), and \(u=\operatorname{vol}^{1/3}\). The three geometric hypotheses below correspond to the boundary observation in Section~\ref{fc:S2} and the estimates of Theorem~\ref{fc:th:main}. The extra ingredient, a locally constant integral functional, will occupy most of the remaining chapters. It is helpful to know in advance the exact quantitative properties it must have.
+
+Let $V$ be a real vector space of dimension $r\ge2$ with a full lattice $\Lambda$, and let $C$ be a closed, pointed, convex cone with nonempty interior. Let $\Ucal$ be an open convex cone contained in $\operatorname{int} C$. Suppose $u>0$ on $\Ucal$ is $C^2$, homogeneous of degree one, and $u^3$ is locally given by homogeneous cubics on a locally finite polyhedral chamber decomposition. It suffices here that every compact segment in $\Ucal$ admits a finite subdivision of this kind. Write
+\[
+  \Mcal=\{P\in\Ucal:u(P)=1\},\qquad y_P=\dd u_P,\qquad
+     B_P=\tfrac16\dd^2(u^3)_P .
+\]
+An intersection product $Pzw$ means $B_P(z,w)$, and $P^2z=y_P(z)$ by homogeneity. At each chamber use its symmetric trilinear form, with diagonal equal to its cubic. Take $y_P$ strictly positive on $C\setminus\{0\}$. Set
+\[
+  b(P)=\min_{0\ne E\in C\cap\Lambda} y_P(E),\qquad
+  G_P=2y_P\otimes y_P-B_P .
+\]
+Strict positivity ensures that $b$ is locally a minimum of finitely many functions. A group $\Gamma\subset\GL(\Lambda)$ preserves $C,\Ucal$ and $u$. It need not act cocompactly. Write $[x]$ for the ray of $x$, using positive scaling.
+
+We use the following hypotheses for some $B_0>0$. Write $\Hcal=\{P\in\Mcal:b(P)>B_0\}$.
+\begin{enumerate}
+\item[(i)] If rays of points $P_j\in\Hcal$ converge to a ray in $\operatorname{int} C$ and $\liminf b(P_j)>B_0$, the limiting ray lies in $\Ucal$.
+\item[(ii)] $G_P$ is positive definite on $\Hcal$. Use its norm $|\cdot|_P$ and its dual norm $|\cdot|_P^*$. There are $K\ge1$, $\epsilon>0$ such that
+\begin{align}
+   |E|_P&\le K y_P(E)\quad(E\in C),\label{exits:eq:outer}\\
+   P+w&\in\Ucal\quad(y_P(w)=0,\ |w|_P<\epsilon).\label{exits:eq:inner}
+\end{align}
+\item[(iii)] For some $0\le a<1$, for each incident cubic at $P\in\Hcal$,
+\begin{equation}\label{exits:eq:gap}
+                  |w^3|\le 2a \qquad
+                   (y_P(w)=0,\ |w|_P=1).
+\end{equation}
+\end{enumerate}
+
+\begin{theorem}\label{exits:T1}\label{exits:th:main}
+Under (i)--(iii), assume there is a locally constant assignment
+$\alpha:\Hcal\to\Lambda^\vee$ such that, with $\tau(P)=\alpha(P)(P)$, one has
+\begin{equation}\label{exits:eq:label}
+   0<\tau(P)\le K_1,\qquad |\alpha(P)|_P^*\le K_1\tau(P),
+           \qquad \tau(P)\longrightarrow0\quad\text{as }b(P)\to\infty .
+\end{equation}
+Suppose further that for each $B>B_0$ and $\eta>0$ the set
+\begin{equation}\label{exits:eq:compact}
+             \{P:b(P)\ge B,\ \tau(P)\ge\eta\}
+\end{equation}
+is contained in $\Gamma K_{B,\eta}$ for a compact $K_{B,\eta}\subset\Mcal$. Then $b$ is bounded on $\Mcal$.
+\end{theorem}
+
+Equivariance of the assignment is not required. There is no hypothesis of a uniform bound on the number of connected components of $\Hcal$. Two distinct directions of exit will give an infinite stabilizer from \eqref{exits:eq:compact}.
+
+\section{Projective lines and transverse estimates}\label{exits:S2}
+Use Hilbert distance on the projective interior of $C$, with the convention that distance is the logarithm of the cross ratio. On a chord from $[A]$ to $[D]$ with endpoints on the boundary, the coordinate $\log(p/q)$ is a distance coordinate at $[pD+qA]$. A straight segment realizes the Hilbert distance. At $P\in\Hcal$ use the affine chart $y_P=1$. By \eqref{exits:eq:outer}--\eqref{exits:eq:inner}, the section of $C$ is contained in a ball of radius $K+1$ about $P$ and contains the ball of radius $\epsilon$ in this chart.
+
+Parametrize a normalized straight line in $\Hcal$ by arclength $t$ of $G$, with increasing Hilbert coordinate. For $v(t)\in\Mcal$ this means
+\[
+ y_v(v')=0,\qquad B_v(v',v')=-1,\qquad v=pD+qA.
+\]
+The parameter is regular. At each point the Hilbert speed is the sum of the inverse distances to the two ends in its unit tangent direction in the chart above. This follows directly by differentiation of the cross ratio. Thus the two speeds are comparable by uniform positive constants. Write
+\[
+     R=(\log p)',\qquad S=-(\log q)',\qquad
+       0<c_*\le R+S\le C_*.
+\]
+Both $R,S$ are strictly positive by $y_v(v')=0$ and positivity on the two ends. In particular
+\begin{equation}\label{exits:eq:degree}
+ y_v(D)=\frac{S}{(R+S)p},\qquad
+ y_v(A)=\frac{R}{(R+S)q}.
+\end{equation}
+
+Differentiation gives, with $\ell=(v')^3$ in a chamber,
+\begin{align}
+ v''&=2v+\ell v'/2,\qquad
+ R'=2+\ell R/2-R^2,\qquad S'=-2+\ell S/2+S^2,\label{exits:eq:speeds}\\
+  \left|\frac{\dd}{\dd t}\log y_v(E)\right|
+     &=\frac{|2B_v(v',E)|}{y_v(E)}
+             \le 2K\quad(0\ne E\in C).\label{exits:eq:height}
+\end{align}
+For the first identity differentiate the two normalizations and use that $v''$ lies in the same two-plane. The last estimate uses \eqref{exits:eq:outer} and $B_v(v',E)=-G_v(v',E)$. All first derivatives needed in the speed equations are locally absolutely continuous, and the equations hold almost everywhere. This includes arcs in faces by restriction of an incident cubic. The estimate in \eqref{exits:eq:height} holds in integrated form also for the logarithm of $b$.
+
+Choose $c>1$ with $2-ac-c^2>0$, possible since $a<1$. On a segment in $\Hcal$ starting at $t=0$, the first scalar equation yields $R\ge c$ after a uniform time $T_0$. Indeed below $c$ its derivative is bounded below by $2-ac-c^2$. Reading the second scalar equation backwards gives $S\ge c$ when the remaining length is at least $T_0$. Hence for $t\ge0$ on the segment,
+\begin{equation}\label{exits:eq:rates}
+   p(t)\ge p(0)e^{c(t-T_0)},\qquad
+   q(t)\le q(0)e^{-c(t-T_0)} .
+\end{equation}
+If the segment is infinite, the assertion about $S$ holds at every time by using arbitrarily long finite segments.
+
+\begin{lemma}\label{exits:T2}\label{exits:le:radial}
+If $b(P_i)\to\infty$, every fixed Hilbert ball about $[P_i]$ in the projective interior of $C$ lies in the projection of $\Hcal$ for large $i$, and the minima there tend uniformly to infinity.
+\end{lemma}
+\begin{proof}
+Follow the radial segment from $[P_i]$. As long as its normalization is in $\Hcal$, the speed comparison and \eqref{exits:eq:height} keep the minimum above the starting value times a fixed positive factor depending only on the radius. It cannot first reach the threshold. Nor can the normalizations cease to exist inside the ball, by (i) and continuity of $u$ in $\Ucal$.
+\end{proof}
+
+Let $L=\operatorname{span}\{D,A\}$. Give $V/L$ its quotient norm $h_t$ from $G_v$ and annihilating covectors in $L^\perp\subset V^\vee$ the dual norm.
+\begin{lemma}\label{exits:T3}\label{exits:le:trans}
+For every $z\in V/L$ and $t\ge0$ as above,
+\begin{equation}\label{exits:eq:trans}
+       e^{-at} h_0(z)\le h_t(z)\le e^{at}h_0(z).
+\end{equation}
+The same estimates hold for the dual norm on $L^\perp$, which equals the restriction of $|\cdot|_v^*$.
+\end{lemma}
+\begin{proof}
+Take the representative $Z(t)$ orthogonal to $L$ for $G_v$. It satisfies $y_v(Z)=0$ and $B_v(v',Z)=0$. Its derivative belongs to $L$ at differentiability times. Thus
+\[
+                   (h_t(z)^2)'=-v' Z^2 .
+\]
+For orthogonal unit tangent vectors $x,y$ the bound \eqref{exits:eq:gap} implies $|xy^2|\le2a$. In fact
+\[
+ \left(\tfrac12 x+\tfrac{\sqrt3}2 y\right)^3+
+ \left(\tfrac12 x-\tfrac{\sqrt3}2 y\right)^3
+                       =\tfrac14 x^3+\tfrac94 xy^2.
+\]
+Apply this with $x=v'$ and $y=Z/|Z|_v$ when $z\ne0$, then integrate. Duality proves the rest.
+\end{proof}
+
+\section{Boundary faces in moving coordinates}\label{exits:S3}
+For $P_i\in\Hcal$ with $b(P_i)\to\infty$ choose orthonormal coordinates for $G_{P_i}$ taking $P_i$ to the first vector $e$. The functionals $y_{P_i}$ become first coordinate, since $y_{P_i}=G_{P_i}(P_i,\cdot)$. In these coordinates write $\Bcal_i$ for the section $C\cap\{y_{P_i}=1\}$, retaining the marking for functions and vectors when needed. Pass to a Hausdorff limit $\Bcal$ of these compact convex bodies in the common hyperplane. It contains a fixed relative ball about $e$.
+
+\begin{proposition}\label{exits:T4}\label{exits:pr:strict}
+Every such limit $\Bcal$ is strictly convex. Consequently, for every $\varepsilon>0$, when $b(P)$ is sufficiently large each proper exposed face of $C\cap\{y_P=1\}$ has diameter at most $\varepsilon$ in $|\cdot|_P$.
+\end{proposition}
+\begin{proof}
+Suppose a boundary segment has distinct endpoints $d_1,d_2$ and midpoint $d$. Choose the chord of $\Bcal_i$ through $e$ in direction $d-e$ with forward end $d_i$ and backward end $a_i$. These converge to the ends of the limiting chord, the forward one to $d$. Here and below the radial distances to the boundary converge by convexity and the fixed inner ball. Write $e=D_i+A_i$ using positive multiples of $d_i,a_i$. Thus $D_i$ tends to $\theta d$ with $0<\theta<1$. Choose $E_{ij}\in C$ in the same coordinates tending to $\theta d_j$, so
+\[
+                       E_{i1}+E_{i2}-2D_i=o(1).
+\]
+The norm at time zero of the image of $E_{i1}$ in the quotient by the chord plane is bounded below by a positive constant. Indeed the boundary segment lies in a supporting plane, and the chord meets that supporting plane in just $d$ in the affine chart. If the affine dimension is one a nontrivial boundary segment is already impossible.
+
+Follow the normalized chord to any fixed forward Hodge time $T$. This is possible for all large $i$ by Lemma~\ref{exits:le:radial} and the speed comparison. For fixed $T$, $y_{v(T)}$ has bounded norm in the initial coordinates by \eqref{exits:eq:height} applied to a fixed spanning family in the inner ball. Positivity, \eqref{exits:eq:degree} and \eqref{exits:eq:rates} yield
+\[
+           y_{v(T)}(E_{i1})\le 2 y_{v(T)}(D_i)+o(1)
+                          \le 2 e^{-c(T-T_0)}+o(1)
+\]
+with the error taken first as $i\to\infty$. By \eqref{exits:eq:outer} this bounds the quotient norm at $T$ up to the factor $K$. Lemma~\ref{exits:le:trans} bounds that quotient norm below by a fixed positive multiple of $e^{-aT}$. Let $i\to\infty$ and then $T\to\infty$ to contradict $a<c$.
+
+For the consequence, a sequence of exposed faces of diameter bounded below would give a nontrivial boundary segment by compactness of unit supporting normals and the uniform inner ball.
+\end{proof}
+
+\begin{lemma}\label{exits:T5}\label{exits:le:positive}
+Write $\alpha_i=\alpha(P_i)$, $\tau_i=\tau(P_i)$ in the setting above. Every subsequential limit $\varphi$ in moving coordinates of $\alpha_i/\tau_i$ satisfies
+\[
+                  \varphi(e)=1,\qquad \varphi\ge0\text{ on }\Bcal.
+\]
+It vanishes at most at one point of $\Bcal$.
+\end{lemma}
+\begin{proof}
+The sequence is bounded by \eqref{exits:eq:label}. Each fixed relative interior point of $\Bcal$ is eventually in the section at bounded Hilbert distance from $e$. Indeed the intersection parameters of the chord converge and the point is separated from both ends. Its radial segment lies in the high region by Lemma~\ref{exits:le:radial}, with constant functional. Thus $\varphi$ is nonnegative on the relative interior and then on the closure. Use Proposition~\ref{exits:pr:strict} for uniqueness.
+\end{proof}
+
+\section{Two exits and a single covector}\label{exits:S4}
+\begin{proof}[Proof of Theorem~\ref{exits:th:main}, first part]
+Suppose $b(P_i)\to\infty$. Use the moving coordinates of Section~\ref{exits:S3}, extracting so that both limits there exist. Fix $\varepsilon>0$ with $2\varepsilon<c-a$ and $B>B_0$ so large that the last assertion of Proposition~\ref{exits:pr:strict} holds whenever $b\ge B$.
+
+Assume first that there are two distinct points $d_1,d_2$ of the relative boundary of $\Bcal$ with $\varphi(d_j)>0$. This is automatic for $r\ge3$. The case of an interval with one zero endpoint is addressed separately below. For each point take the radial chord toward it, with forward endpoints $d_{ij}\to d_j$ on $\Bcal_i$. Use $D_{ij},A_{ij}$ normalized to sum to $P_i$, with $D_{ij}$ a multiple of $d_{ij}$ as in the preceding proof. We follow the chord from $P_i$ to the first point $Q_{ij}$ with $b=B$.
+
+Such an exit exists. Indeed otherwise the entire chord from $P_i$ toward that end is available by (i) and continuity. It has infinite Hodge length by speed comparison. The functional on it is $\alpha_i$, and $\alpha_i(D_{ij})>0$ for large $i$. Applying \eqref{exits:eq:rates} to $\alpha_i(v(t))=p(t)\alpha_i(D_{ij})+q(t)\alpha_i(A_{ij})$ contradicts \eqref{exits:eq:label}. The exit is itself in $\Hcal$, with the same functional. Its Hilbert distance from $[P_i]$ tends to infinity by Lemma~\ref{exits:le:radial}. Thus the ray of $Q_{ij}$ in the section $\Bcal_i$ tends to $d_j$.
+
+Take $0\ne E_{ij}\in\Lambda\cap C$ with $y_{Q_{ij}}(E_{ij})=B$. We claim that in the moving section
+\begin{equation}\label{exits:eq:contact}
+                  E_{ij}/y_{P_i}(E_{ij})\longrightarrow d_j .
+\end{equation}
+Indeed $y_{Q_{ij}}$ has norm bounded below in the initial coordinates, by its evaluation on $P_i$. This evaluation is at least one when $u$ is concave along the segment. The concavity here follows directly from $G>0$ on it, since $\dd^2u$ is negative on the tangent hyperplane by homogeneity and vanishes radially. More explicitly $\dd^2u=2(B_P-y_P\otimes y_P)$ at $u=1$. Normalize $y_{Q_{ij}}$ by its initial dual norm. Each limiting functional is nonzero, nonnegative on $\Bcal$, and vanishes at $d_j$ by \eqref{exits:eq:degree}--\eqref{exits:eq:rates}. It vanishes at every corresponding limit of the left side of \eqref{exits:eq:contact}, since $y_{P_i}(E_{ij})\ge b(P_i)$. Strict convexity proves the claim.
+
+Consequently $\alpha_i(E_{ij})>0$ for all large $i$. Integrality now gives
+\begin{equation}\label{exits:eq:lower}
+    1\le\alpha_i(E_{ij})
+       \le K_1\tau(Q_{ij})|E_{ij}|_{Q_{ij}}
+       \le K_1 K B\,\tau(Q_{ij}).
+\end{equation}
+This is where the use of contacts in the entire cone $C$ is important. By \eqref{exits:eq:compact} choose $g_{ij}\in\Gamma$ taking $Q_{ij}$ into one fixed compact subset of $\Mcal$. The covectors $\alpha_i g_{ij}^{-1}$ have bounded norm in any fixed coordinates, by invariance of the metrics, \eqref{exits:eq:label} and compactness. They are integral. After extraction write them as fixed $\alpha^{(j)}$.
+
+The subgroup
+\[
+              \Gamma_{\alpha^{(1)}}=
+         \{g\in\Gamma:\alpha^{(1)}g=\alpha^{(1)}\}
+\]
+is infinite. The Hilbert distances between $Q_{i1}$ and $Q_{i2}$ tend to infinity. Indeed a chord between their moving representatives tends to the chord between distinct boundary points of the strictly convex limit, and its two end gaps tend to zero by compactness and strict convexity. If $g_{i2}g_{i1}^{-1}$ took only finitely many values, these distances would be bounded by compactness and invariance. But $\alpha^{(2)}g_{i2}g_{i1}^{-1}=\alpha^{(1)}$, so the ratios of these transformations give infinitely many members of the stabilizer.
+\end{proof}
+
+\section{A contracting ray and its supporting face}\label{exits:S5}
+If $r=2$ and one endpoint has $\varphi=0$, use just the other endpoint for the exit. The same argument up to \eqref{exits:eq:lower} supplies $g_{i1}$ and the fixed integral covector $\alpha=\alpha^{(1)}$. No stabilizer assertion is needed in rank two. In every case write
+\[
+                Q_i=g_{i1}Q_{i1}\longrightarrow Q\in\Mcal,
+          \qquad P_i'=g_{i1}P_i,\qquad [P_i']\longrightarrow[D]\in\PP(C).
+\]
+For the projective limit use a compact section by a fixed strictly positive linear functional. The limit ray is on the boundary of $C$. Indeed its Hilbert distance from $[Q_i]$ tends to infinity. On $[Q_i,P_i']$ in projective notation, normalized points have $b\ge B$ and
+\begin{equation}\label{exits:eq:carried}
+             0<\alpha(v)\le K_1,\qquad
+                  |\alpha|_v^*\le K_1\alpha(v).
+\end{equation}
+This follows by carrying the original functional along with the segment. The transported assignment elsewhere need not agree with the initially given one. Moreover $\alpha(P_i')=\tau_i\to0$ and $\alpha(Q)>0$ by \eqref{exits:eq:lower}.
+
+We verify that $\alpha(D)=0$. Concavity along the segment as before gives $y_{Q_i}(P_i')\ge1$. Since $y_{Q_i}$ stays bounded, $P_i'$ cannot tend to zero in fixed coordinates. Positivity of the fixed linear functional used for the compact section bounds its value on $P_i'$ below by a positive constant. This proves the assertion.
+
+Every fixed ray from $[Q]$ toward $[D]$ excluding $[D]$ belongs to the projective interior of $C$. Approximate it on the transported segments. By (i) it is in the projectivization of $\Ucal$. Hence all its normalizations have $b\ge B$ and satisfy the weak inequalities in \eqref{exits:eq:carried} by continuity. Positivity follows also from $\alpha(Q)>0$ and $\alpha(D)=0$. This gives a normalized forward chord $v(t)$ of infinite Hodge length starting at $Q$. Let $A$ represent its opposite end and $L=\operatorname{span}\{D,A\}$. In the notation of Section~\ref{exits:S2},
+\begin{equation}\label{exits:eq:exponential}
+                  \alpha(v(t))=q(t)\alpha(A)\le C_1 e^{-ct}.
+\end{equation}
+
+\begin{lemma}\label{exits:T6}\label{exits:le:exposed}
+The covector $\alpha$ supports $C$ and
+\[
+                          C\cap\ker\alpha=\R_{\ge0} D .
+\]
+\end{lemma}
+\begin{proof}
+Choose a nonzero supporting covector $\zeta\ge0$ on $C$ with $\zeta(D)=0$. Scale it so $\zeta(Q)=\alpha(Q)$. Then $\zeta=\alpha$ on $L$. By \eqref{exits:eq:inner}, using both signs in the tangent ball and the radial direction separately, we have
+\[
+              |\zeta|_v^*\le(1+\epsilon^{-1})\zeta(v)
+                =(1+\epsilon^{-1})\alpha(v).
+\]
+Thus the norm of $\zeta-\alpha$ in the dual of $V/L$ along $v(t)$ is $O(e^{-ct})$. Lemma~\ref{exits:le:trans} gives $\zeta=\alpha$, as $c>a$.
+
+Take any nonzero $E$ in the face cut out by $\alpha$. The normalized vectors $E/y_v(E)$ and $D/y_v(D)$ lie on a common proper exposed face in the chart at every $v=v(t)$. By the choice of $B$,
+\[
+ \left|\frac{\dd}{\dd t}\log\frac{y_v(E)}{y_v(D)}\right|
+       =2\left|G_v\left(v',\frac{E}{y_v(E)}-\frac{D}{y_v(D)}\right)\right|
+       \le2\varepsilon .
+\]
+Equations \eqref{exits:eq:degree}--\eqref{exits:eq:rates} therefore give
+\[
+                    |E|_v\le K y_v(E)\le C_E e^{-(c-2\varepsilon)t}.
+\]
+By Lemma~\ref{exits:le:trans} and $c-2\varepsilon>a$, the image of $E$ in $V/L$ vanishes. Since $\alpha(Q)>0$ the only possible ray is $[D]$.
+\end{proof}
+
+\section{The arithmetic contradiction}\label{exits:S6}
+\begin{lemma}\label{exits:T7}\label{exits:le:arith}
+Suppose a nonzero covector $\alpha\ge0$ on a full closed pointed convex cone $C$ cuts out one nonzero ray, and an infinite subgroup of $\GL(\Lambda)$ preserves $C$ and $\alpha$. Then that ray is rational.
+\end{lemma}
+\begin{proof}
+Every group element $g$ has all complex eigenvalues of modulus one. Otherwise, since $|\det g|=1$, both $g$ and $g^{-1}$ have spectral radius greater than one. A linear automorphism of $C$ has an eigenvector in $C$ for its spectral radius. For convenience take an interior vector $v$ and a strictly positive functional $l$. Add $\epsilon v\otimes l$ to the automorphism, and use the fixed point theorem on the compact section $l=1$ after radial normalization. This gives a positive eigenvalue with an interior eigenvector. Its eigenvalue is the spectral radius since the order interval between the negative and positive of the eigenvector is a norm ball, mapped into that eigenvalue times itself. Pass to the limit by compactness and continuity of spectral radius. Apply this to $g$ and its inverse. The two expanding eigenvectors are annihilated by $\alpha$ and give distinct rays, a contradiction.
+
+The characteristic polynomials of the group elements now form a finite set by the bounds on the coefficients and integrality. Choose a modulus larger than twice the maximum absolute coefficient, including the coefficients of $(t-1)^r$. The subgroup acting trivially modulo this integer is infinite, and every element of it has characteristic polynomial $(t-1)^r$ by congruence. Take a nonidentity element $I+N$ there. For maximal $k\ge1$ with $N^k\ne0$ and an integral interior point $z$ with $N^kz\ne0$,
+\[
+                    \lim_{m\to\infty} m^{-k}(I+N)^m z=N^k z/k!
+\]
+is a nonzero rational vector of $C\cap\ker\alpha$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{exits:th:main}]
+For $r\ge3$ apply Lemmas~\ref{exits:le:exposed} and \ref{exits:le:arith} to the infinite stabilizer above. For $r=2$ the kernel of the integral $\alpha$ is already a rational line. In both cases let $D_0$ be a positive integral representative of $[D]$. Along the limiting normalized chord we have
+\[
+               B\le b(v(t))\le y_{v(t)}(D_0)\longrightarrow0
+\]
+by \eqref{exits:eq:degree} and \eqref{exits:eq:rates}. This contradiction proves the theorem.
+\end{proof}

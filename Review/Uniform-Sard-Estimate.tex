@@ -1,0 +1,151 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{Critical values}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={A uniform Sard estimate on Ricci-flat manifolds}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ov}{\overline}
+\newcommand{\eps}{\varepsilon}
+
+\begin{document}
+\notetitle{LOCAL ESTIMATE}{A uniform Sard estimate\\on Ricci-flat manifolds}{Harmonic maps with target dimension at least $n-4$}
+\noindent
+Let $f$ be a harmonic map to Euclidean space with bounded differential on a ball in a noncollapsed Ricci-flat manifold of real dimension $n$. When the target dimension is at least $n-4$, the image of the set where the least singular value is small has uniformly small Lebesgue measure. We prove the uniformity across manifolds, allowing curvature to be unbounded. This gives a choice of symplectic slices for almost holomorphic maps to a disk in the threefold argument. No bound on the Betti numbers is used.
+
+The issue is the endpoint $k=n-4$. A fixed-radius tubular bound would leave a sum over scales. The proof assigns each point a scale from the neck decomposition of Jiang and Naber and uses one of two estimates. Either one component has small oscillation on a much larger ball or a definite amount of rescaled fourth-power Hessian energy is already present in a small smooth chart.
+
+\section{Smooth charts with a packing bound}\label{slice:pack}\label{slice:S2}
+
+Let $(M^n,g)$ be a complete smooth Ricci-flat manifold with $n\ge5$ and $\vol B_1(p)\ge v>0$. All constants below may depend on $n,v$. We use the neck decomposition, the estimates on its packing measure and the harmonic radius comparison in \cite[Theorems~7.1 and~3.10, Lemma~3.11]{arXiv-1605.05583}. All three results apply to the constant sequence with limit $M$. For the decomposition choose $\tau$ small, then $\delta$ small enough for the other two results with these parameters. Relative volume comparison supplies uniform lower volume bounds at all the centers and scales in a bounded region.
+
+\begin{lemma}\label{slice:T2}\label{slice:packing}
+There is a choice $0<R(z)\le1/100$ for every $z\in\ov B_4(p)$ with two properties.
+\begin{enumerate}
+\item In units $R(z)$, a fixed neighborhood of $z$ has a smooth chart with uniform bounds on the metric and its inverse and on each fixed number of their derivatives.
+\item If the balls $B_{10R(z_j)}(z_j)$ are disjoint, then $\sum_j R(z_j)^{n-4}\le C$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use finitely many unit balls, bounded in number by volume comparison, and assign each point to one covering piece in one decomposition. In each unit ball the pieces are regular balls $B_b$ with harmonic radius greater than $2b$ at their centers, and regions $\mathcal N_a\cap B_a$ in necks of outer radius $2a$. The sum of $b^{n-4}$ and $a^{n-4}$ over the pieces is bounded. The smooth case has no remaining singular set. On a regular ball take $R=b$, truncated at $1/100$. On a neck take $R=d(z,\mathcal C)$ with the same truncation, where $\mathcal C$ is its set of centers. The distance is positive and at most $a$. The harmonic radius is at least half this distance by the cited comparison. Interior Einstein estimates in harmonic coordinates give the first assertion for both types of piece.
+
+The balls with $R=1/100$ are dealt with by volume. A regular piece can supply at most one of the remaining disjoint balls. The same is true on a neck for radii $R\ge a/10$. On a neck with $R<a/10$ choose the nearest center $x$. Its excluded radius $r_x$ is at most $R$. The associated packing measure $\mu_a$ gives
+\[
+   \mu_a(B_{2R}(x))\ge cR^{n-4},
+   \qquad B_{2R}(x)\subset B_{10R}(z)\cap B_{1.4a}.
+\]
+Here the ball of radius $4R$ about $x$ lies inside the neck's outer ball. All the selected centers lie in $B_{1.1a}$. Take a maximal $a/10$-separated subset of them. Its cardinality is bounded by doubling, and the $a/3$ balls at that subset cover the disjoint $B_{2R}(x)$. Each has measure at most $Ca^{n-4}$ by the upper estimate since $r_x<a/10$ and its double is inside $B_{2a}$. Summation first on a single neck, then over the decomposition, proves the claim.
+\end{proof}
+
+\section{A uniform estimate for critical values}\label{slice:grad}\label{slice:S3}
+
+\begin{proposition}\label{slice:T3}\label{slice:small}
+In the setting of Section~\ref{slice:pack} let $n-4\le k\le n$ and let $f:B_{16}(p)\to\R^k$ have harmonic components and $|\dd f|\le C_0$. Write
+\[
+   \sigma_f(z)=\min_{|v|=1}|\dd(v\cdot f)(z)| .
+\]
+Then
+\[
+    \lim_{\delta\downarrow0}\ \sup_{M,p,f}
+       \mathcal L^k\big(f(\{z\in\ov B_4(p):\sigma_f(z)\le\delta\})\big)=0 ,
+\]
+where $n,k$, the volume lower bound and $C_0$ are fixed.
+\end{proposition}
+
+\begin{proof}
+First,
+\begin{equation}\label{slice:l4}
+                     \int_{B_{10}(p)}|\nabla^2 f|^4\le C .
+\end{equation}
+For a real component $u$ put $H=\nabla^2 u$. Interior Bochner gives an $L^2$ bound on $B_{12}$. Test $\nabla^*\nabla H=\Rm*H$ against $\chi^2 H$ with a bounded Lipschitz cutoff supported there, equal to one on $B_{10}$. Put $E=\int\chi^2|H|^4$. The curvature estimate \cite[Theorem~1.6]{arXiv-1605.05583} gives $\int\chi^2|\nabla H|^2\le C(1+\sqrt E)$. Integrate one derivative off a factor $H=\nabla\dd u$ in $E$. The bounded gradient and Cauchy--Schwarz give
+\[
+        E\le C\sqrt E\left(1+\left(\int\chi^2|\nabla H|^2\right)^{1/2}\right),
+\]
+which proves \eqref{slice:l4}.
+
+At each point in the set being mapped choose a unit minimizing vector $v_z$ and put $R=R(z)$ from Lemma~\ref{slice:packing}. Fix $0<\tau<1$. Consider first the points at which
+\[
+                 \sup_{B_{60R}(z)}|\dd(v_z\cdot f)|\le\tau .
+\]
+Choose disjoint balls $B_{10R}(z)$ whose fivefold enlargements cover these points. The image of each enlargement lies in a box of width at most $100\tau R$ in direction $v_z$ and at most $100 C_0 R$ in the perpendicular directions, by integration on radial segments. Their total image measure is at most $C\tau\sum R^k\le C'\tau$.
+
+Fix $\gamma>0$ so small that $B_{10\gamma R}(z)$ is inside the smooth chart with a fixed margin. For all the remaining points, provided $\delta$ is sufficiently small depending on $\tau$, we claim
+\begin{equation}\label{slice:osc}
+          \int_{B_{\gamma R}(z)}|\nabla^2 f|^4\ge c(\tau)R^{n-4}.
+\end{equation}
+Otherwise take a sequence with $\delta\to0$ and ratio tending to zero. Rescale distances by $R^{-1}$ and take $u=(v_z\cdot(f-f(z)))/R$. We can take a noncollapsed limit on balls of radius $100$ in these units, with convergence of $u$ locally uniform and smooth on compact regular subsets. The central chart gives a regular center and a limiting harmonic function with zero Hessian there on an open ball and zero differential at the center. The limit is constant on this ball. By regular geodesics to the center \cite{arXiv-1102.5003}, the regular part of the limiting open ball of radius $90$ is connected. Unique continuation and density give constancy on the whole ball. The scalar interior gradient estimate then gives $\sup_{B_{60}}|\dd u|\to0$, a contradiction.
+
+Now choose disjoint $B_{\gamma R}(z)$ with fivefold enlargements covering the remaining set. Equations \eqref{slice:l4} and \eqref{slice:osc} give $\sum R^{n-4}\le C(\tau)$. In units $R$, after subtracting the central value and dividing the map by $R$, the images of points with $\sigma_f\le\delta$ in the enlarged ball have measure $o_\delta(1)$ uniformly. Indeed the harmonic maps are smoothly precompact in the charts on a larger compact subdomain. Along any convergent sequence, the indicated images are eventually in every open neighborhood of the compact set of critical values on that subdomain. This set has measure zero by Sard's theorem. Returning to the original units costs $R^k$. The second contribution is at most $C(\tau)o_\delta(1)$. Let $\delta\to0$, then $\tau\to0$.
+\end{proof}
+
+\section{Almost holomorphic slices in dimension three}
+\begin{corollary}
+In the setting of Proposition~\ref{slice:small} assume $n=6$, the metric is K\"ahler, and $f$ takes values in $\C$. Given $\epsilon>0$, there are constants $c,\eta>0$ depending only on the fixed bounds and $\epsilon$ such that if $\|\bar\partial f\|_{L^2(B_8(p))}\le\eta$, then outside a set of planar values of area less than $\epsilon$, at every preimage in $B_4(p)$ the two-dimensional Jacobian is at least $c$ and the fibre is symplectic with the orientation given by base and ambient space.
+\end{corollary}
+
+\begin{proof}
+Choose $\delta$ from Proposition~\ref{slice:small}. Outside the indicated set of values both singular values are at least $\delta$, so $c=\delta^2$ works. By the K\"ahler identities the $(0,1)$-form $\bar\partial f$ is harmonic for the Hodge Laplacian. Its squared norm is subharmonic by Ricci flatness, whence its supremum on $B_4$ is bounded by $C\eta^2$. In the compact set of linear maps with differential norm at most $C_0$ and least singular value at least $\delta$, the complex-linear maps have complex kernels with the required orientation. The symplectic property with this orientation is open on that compact family of complex surjections. Taking $\eta$ sufficiently small proves the assertion.
+\end{proof}
+
+\paragraph{Scope in the cone argument.}
+The image estimate replaces the small-gradient estimate in Chapter~6 of the 199-page smooth manuscript. It controls the entire fibre over a chosen value in the stated interior region. Connectedness of a truncated fibre, its relative intersection form, and the behavior under transport across scales require additional arguments. In particular this local estimate alone does not imply the cone conjecture.
+\begin{thebibliography}{99}\small\raggedright
+
+\bibitem{arXiv-1102.5003} T. H. Colding and A. Naber, \href{https://arxiv.org/abs/1102.5003}{\emph{Sharp Hölder continuity of tangent cones for spaces with a lower Ricci curvature bound and applications}}, Ann. of Math. \textbf{176} (2012), 1173--1229.
+
+\bibitem{arXiv-1605.05583} W. Jiang and A. Naber, \emph{\(L^2\) curvature bounds on manifolds with bounded Ricci curvature}, \href{https://arxiv.org/abs/1605.05583}{arXiv:1605.05583}.
+
+\end{thebibliography}
+
+\end{document}

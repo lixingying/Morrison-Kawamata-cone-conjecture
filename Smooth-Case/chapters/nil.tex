@@ -1,0 +1,289 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\dvol}{\dd\mathrm{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\MF}{\mathcal M}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ph}{\Phi}
+\newcommand{\gi}{\gamma_i}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\oscB}{\operatorname{osc}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\volm}{\mathrm{vol}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\scal}[2]{(#1)^{-1}#2}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\dnu}{\dd\nu}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dm}{\dd\mathfrak m}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Test}{\mathrm{Test}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\grad}{\nabla}
+\newcommand{\Lipb}{\mathrm{Lip}}
+\newcommand{\oscmean}{\operatorname{osc}_2}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ent}{\mathcal N}
+\newcommand{\mm}{\mathcal W}
+\newcommand{\GI}{\mathcal I}
+\newcommand{\LipX}{\mathrm{Lip}(X)}
+\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
+\newcommand{\fint}{\mathop{\rlap{\raise.20ex\hbox{\scriptsize$-$}}\!\int}\nolimits}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Hor}{\mathcal H}
+\newcommand{\Nor}{\mathcal V}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\cyc}{\mathcal C}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\dgr}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\bP}{\mathsf P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\flatb}{^\flat}
+
+\section{The setting}\label{nil:S1}
+
+Let $M_i$ be smooth connected closed Ricci-flat $n$-manifolds of diameter one with probability measures $\m_i$, converging in measured Gromov--Hausdorff sense to $(X,\dist,\m)$ of essential dimension $d<n$. We use smooth fields $E_{i,1},\ldots,E_{i,n}$ with
+\begin{equation}\label{nil:eq:frame}
+       \|E_{i,j}\|_\infty+\|\Div E_{i,j}\|_\infty+
+                       \|\nabla E_{i,j}\|_2\le C .
+\end{equation}
+Use countably many such tuples as needed. For a given tuple we work above positive thresholds on the determinant of the limiting Gram matrix, and with smooth cutoffs of the Gram entries. These subsets need not be open. The Gram entries have strong $L^2$ limits by scalar compactness after subselection. We assume $d$ members of the tuple are gradients of smooth functions with uniformly bounded gradients and Laplacians and strongly converging gradient Gram entries giving a basis of $TX$ on the regions in use. Local data suffice with cutoffs if the properties hold on slightly larger domains. The other fields have horizontal components given by their limiting pairings with gradients. More precisely we take gradient lifts from a countable generating set of tests with bounded gradients and Laplacians. The projections are compatible by the Gram matrices and the dimension $d$ of the limit tangent module \cite{arXiv-1605.07908,arXiv-1703.04939}. These assumptions apply to the frames in Section~\ref{nil:sec:CY}.
+
+On each such region use the real $n$-space $\E_x$ given by the frame and its limiting Gram matrix. Denote its frame by $E$ so $Ea=\sum a_j E_j$ and set $\Hor_x=T_xX$, $\Nor_x=\Hor_x^\perp\subset\E_x$. As in Section~\ref{five:S2} one uses the weak limits of connection entries in the frame with cutoffs. In detail, on each determinant threshold the quantities
+\[
+             \ip{\nabla_{E_{i,j}} E_{i,k}}{E_{i,l}}
+\]
+have weak $L^2$ limits. For fields made from the $E_{i,j}$ by smooth changes of frame with bounded coefficients and bounded derivatives of the changes as functions of the Gram entries, use the analogous limits. The metric rule is valid by the product rule. For a bounded scalar with local Sobolev bounds and strong convergence, limiting derivatives along a field are its derivatives along the horizontal projection. Indeed integrate by parts moving the derivative onto a test and the divergence of the field, which is bounded in $L^2$. This also gives the usual rule for changes of frame. All computations are after cutoffs. Derivatives of scalar coefficients along normal directions vanish.
+
+In particular the vertical connection has no scalar part. For vertical vectors $v,w$ define
+\begin{equation}\label{nil:eq:bracket}
+               [v,w]=\nabla^\E_v w-\nabla^\E_w v .
+\end{equation}
+This lies in $\Nor$ by symmetry of the Hessians of horizontal gradient lifts. Moreover $\tr(w\mapsto[v,w])=0$ on $\Nor$. Indeed the divergence of a normal field limits weakly to zero and the horizontal trace of its covariant derivative is zero, since its horizontal block is skew by symmetry of the mixed Hessians and the metric rule, as in Section~\ref{five:S2}. For clarity if $v$ is normal and $X,Y$ are gradient lifts, the entries $\ip{\nabla_X v}{Y}$ equal $-\ip{\nabla_v Y}{X}$, since $\ip{v}{Y}=0$ in the limit, and symmetry gives the identity. The latter matrix is skew by vertical differentiation of $\ip{Y}{X}$. The ordinary vertical connection along $v$ is skew as well. Together these facts give the trace assertion, without using a Jacobi identity.
+
+\begin{theorem}\label{nil:T1}\label{nil:th:main}
+Under these assumptions and the fine scale results specified below, there is a nonzero vector in the center of \eqref{nil:eq:bracket} at almost every point of the frame regions. In vertical dimension three, write
+\[
+                        [v,w]=A(v\times w)
+\]
+using either normal orientation. Then $A$ is symmetric of rank at most one. In particular the bracket satisfies the Jacobi identity, and it is zero or isomorphic to the three-dimensional Heisenberg bracket.
+\end{theorem}
+
+The fine scale inputs are Proposition~\ref{sheet:T3} and the volume estimates of Chapter~\ref{ch:lengths}. We will recover both a closed subgroup and its first variation. A bound on the symmetric derivative alone can miss infinitesimal rotations.
+
+\section{Heat kernels with separated derivatives}\label{nil:sec:finer}\label{nil:S2}
+Let $P_t=\exp(t\Delta)$ have kernel $p_t$. For $b_i\downarrow0$, $s\in\Q_{>0}$, $t=s b_i^2$, $m\ge2$ and $a\in\R^n$, use
+\begin{equation}\label{nil:eq:ratio}
+ F_{i,m,s}(a;y)=\frac{[P_t(\sqrt t\,E_i(a)P_{2t})^m](y,y)}
+                                {p_{(2m+1)t}(y,y)} .
+\end{equation}
+The $E_i(a)$ act by differentiation. Splitting each $P_{2t}=P_t P_t$ leaves an undifferentiated kernel immediately before every derivative. The initial $P_t$ keeps these derivatives off the marked point. This choice lets us work at a fixed time.
+
+\paragraph{The commutator.}
+Suppress $i$. For a vector field $V$ put $S=\sym\nabla V$, $d=\Div V$, $g=p_{t-u}(x,w)$ and $f=p_u(w,z)$. In the next formula brackets $[\,\cdot\,]_w$ mean integration in $w$, and $\Delta$ and gradients act there. We claim
+\begin{align}
+ [V,P_t](x,z)&=p_t(x,z)d(z)-[g d f]_{w,\,u=t/2}\label{nil:comm}\\
+ &+\int_0^t\!\big[2S(\nabla f,\nabla g)
+      -d\ip{\nabla f}{\nabla g}-d\,R_u\big]_w\,\dd u,\nonumber\\
+ R_u&=\begin{cases}f\Delta g&u<t/2,\\ g\Delta f&u>t/2.\end{cases}\nonumber
+\end{align}
+Indeed $[V,\Delta]h=-\Div(2S\nabla h)+\ip{\dd d}{\dd h}$ by the metric variation formula. Differentiate $P_{t-u}V P_u$ and integrate by parts in $w$. This gives the integrand above with $g\Delta f$ on the entire interval. On the first half integrate $-dg\partial_u f$ by parts in time, using $\partial_u g=-\Delta g$. The lower boundary gives the term at $z$. For fixed smooth spaces this follows by taking the endpoint limit in the heat semigroup. The Laplacian is now always on a long kernel.
+
+\paragraph{Bounds at the marked point.}
+Write $v_t(x)=\m_i(B_{\sqrt t}(x))$. We use
+\begin{equation}\label{nil:eq:heat}
+ |p_t|+\sqrt t\,|\nabla_x p_t|+t|\Delta_x p_t|
+ \le C K_t(x,z),\quad K_t=v_t(x)^{-1}e^{-\dist(x,z)^2/(Ct)},\quad
+                 p_t(x,x)\asymp v_t(x)^{-1}.
+\end{equation}
+These follow from \cite{arXiv-1407.5289} and the semigroup law with two gradients. By doubling either endpoint can be used and convolution of two such bounds gives a bound at the sum time, enlarging $C$. For this reserve half the Gaussian exponents for the total distance and integrate the shorter kernel.
+
+To differentiate \eqref{nil:eq:ratio}, commute $V$ through the numerator and denominator operators. The extra diagonal terms $d(y)$ cancel by the quotient rule. Each commutator with a field gives the bracket $[V,E(a)]$. For a commutator with a heat operator immediately after a derivative, first integrate that derivative by parts onto the preceding undifferentiated kernel. Its variable is internal. The extra divergence $\sqrt t\,\Div E(a)$ is uniformly $O(\sqrt t)$, by \eqref{nil:eq:frame}. All remaining kernels have at most one differentiated end. One may expand the denominator using the same $2m+1$ slots.
+
+Here is a uniform bound, also for local use. Regard each term as a cyclic integral, with one coefficient $S$, $d$ or $[V,E(a)]$ at a vertex $w$. For a fixed time ratio replace all kernels by their Gaussian majorants. With one inverse diagonal in the cycle, the resulting kernel from $w$ to $y$ has bounded integrals in either variable, after factoring out the time weights in \eqref{nil:comm}. Indeed the two paths between the vertices convolve separately. One has length comparable to $t$, so its bound cancels the inverse diagonal and the other integrates to a constant. This also holds with coincident marked vertices, giving a multiplication operator. Doubling moves volume factors between vertices at polynomial cost in normalized distance, absorbed by the exponent. The other normalized cycle in a denominator correction is bounded by the same argument.
+
+The time weight is bounded by $C(\{u(t-u)\}^{-1/2}+t^{-1})$, besides the displayed endpoint and midpoint terms. Thus by Schur's test, for fixed $m,s,a$, $F$ is bounded and
+\begin{equation}\label{nil:eq:tail}
+ \|V F\|_2\le C(\|\nabla V\|_2+\|[V,E(a)]\|_2).
+\end{equation}
+For the integral terms on the two end intervals of relative length $\delta<1/4$, the bound is $C\sqrt\delta\,\|\nabla V\|_2$. If any vertex is at distance $>R\sqrt t$ from $y$, the same estimates gain $C e^{-R^2/C}$ by retaining half the exponents. Taking $V$ successively among the frame fields and inverting the Gram matrix gives uniform $W^{1,2}$ bounds after determinant cutoffs. The cutoff derivatives are bounded in $L^2$ by \eqref{nil:eq:frame}. Polynomial interpolation gives the same conclusion for all coefficients.
+
+\section{Reading a translation subgroup}\label{nil:sec:cycles}\label{nil:S3}
+
+\begin{lemma}\label{nil:T2}\label{nil:le:read}
+After subselection the polynomial coefficients with determinant cutoffs converge strongly in $L^2$ and weakly in $W^{1,2}$. At almost every point $x$ of a frame region there is a closed additive subgroup $G_x\subset\Nor_x$ such that their limits without the cutoff are the corresponding values of
+\begin{equation}\label{nil:eq:moment}
+        F_{m,s}(a;x)=s^{m/2}
+           \frac{\partial_{Ea}^m p^{G_x}_{(2m+1)s}(0,0)}
+                {p^{G_x}_{(2m+1)s}(0,0)},\qquad
+               p^G_t(0,z)=p_t^{\E/G}(0,[z]).
+\end{equation}
+In \eqref{nil:eq:moment} derivatives can be taken in the displacement variable, since the odd derivatives vanish. Write
+\[
+                 G_x=K_x+\Lambda_x,\quad
+        \Lambda_x\subset K_x^\perp\text{ a lattice in its span }Q_x .
+\]
+If $b_i$ is the smallest length of Theorem~\ref{lengths:T2}, then $K_x=0$ and $Q_x\ne0$ almost everywhere in these regions.
+\end{lemma}
+
+\begin{proof}
+Use the bounds above, Rellich and diagonal selection over the determinants, degrees and rational times.
+
+We give the point selection argument. At a common Lebesgue point of the limiting coefficients, Gram entries and test contractions, choose a sequence of shrinking neighborhoods slowly enough for the corresponding strong convergence estimates in mean. In these neighborhoods the maximal inequality and doubling give centers so that on all fixed balls in units $b_i$ the averages of the errors from the point values tend to zero, for successively more tests. Include the rescaled squared gradients $b_i^2|\nabla E_{i,j}|^2$, tending to zero in total integral. Rescaling the fields by $b_i$ to preserve their norms, their limiting Gram is the constant positive matrix at the point. A fixed linear change makes the frame orthonormal in the limit. The translation quotient criterion of Chapter~\ref{ch:frame} gives a flat quotient by a closed additive subgroup of $\E_x$. The horizontal gradients in the assumptions are gradients also after scaling the potentials by $b_i^{-1}$, centered at the chosen points. They give affine functions on the flat quotient with constant scalar products against the translation fields. Hence the subgroup is perpendicular to $\Hor_x$. This follows as well by integrating these affine functions along translations fixing the origin.
+
+On this scale the normalized cycle converges locally in mean square in the marked point to its flat value. The kernel argument is given in the next paragraph and uses only the pointed convergence just established. On a translation quotient all constant directional derivatives commute with the heat semigroup, giving \eqref{nil:eq:moment}. The prescribed point values must therefore agree with this formula. At any fixed positive rational total time, vary $m$ and $s$ to read every Taylor coefficient of the normalized displacement kernel. The constant is one and the linear term vanishes. The kernel is real analytic and its maximum set is $G_x$, by the Euclidean Gaussian and the positive Fourier weights on the torus. In particular $G_x$ is unique and measurable, by taking maxima over compact balls using countably many evaluations.
+
+\paragraph{Convergence on the finer balls.}
+A cyclic integral here can have any fixed positive time multiples of $b_i^2$, at most one scaled gradient on each kernel or a scaled Laplacian, and one inverse diagonal at any vertex. We allow scalar tests with bounded, strongly converging lifts whose local means have been included in the point selection. Two normalized cycles may meet at a single vertex. On fixed rescaled balls the undifferentiated kernels converge uniformly, with inverse scalings of measure and kernel. For each converging sequence of poles the heat functions converge strongly in local energy by the heat convergence and the Laplacian bounds \cite{arXiv-1605.07908,arXiv-1701.03906}. Thus gradient components in the frame converge to the derivatives along the translations of Proposition~\ref{sheet:T3}. This follows by the local strong approximation assertion in its proof. Integrating over the pole gives convergence in local product $L^2$. Split a Laplacian as the negative of an integrated gradient pairing at half time. The contraction passes by the Gram limits, ignoring a set of arbitrarily small relative measure using the uniform kernel gradient bounds. Products give local mean square convergence also in the marked point after integration in all other variables, by the uniform bounds and Gaussian tails. A differentiated kernel on a loop with coincident ends can first be split at half time. The limiting integral is constant by translation invariance.
+For the finest scale, restrict the measures to the simultaneous comparison sets of Theorem~\ref{lengths:T1} at tolerance $1/j$. Extract weak limits $\rho_j\m$ with $0\le\rho_j\le1$ and $\int\rho_j\,\dm\ge1-1/j$. Almost every $x$ has a positive Lebesgue value of some $\rho_j$. Keep that $j$ fixed. Select the centers inside its sets, whose positive lower density at $x$ allows the same maximal estimates with vanishing errors. At $b_i=\ell_{i,n}$ the volume relative to the unit ball is comparable to $r^n$ for $r\le1$, and at most $C_j r^{n-1}$ for $r\ge1$ since the last length has saturated. These bounds pass to the flat quotient. The first gives $K_x=0$ and the second gives $\Lambda_x\ne0$.
+\end{proof}
+
+For the variation we need the same cyclic integrals on the original scale, with a possibly different vertex marked.
+\begin{lemma}\label{nil:T3}\label{nil:le:coeff}
+After determinant cutoffs at the marked vertex, the normalized cyclic integrals described in the proof of Lemma~\ref{nil:le:read} converge strongly in local $L^2$ to their flat values at $x$, with constant frame and frozen tests. Here the times in the finer units can be arbitrary fixed positive numbers.
+\end{lemma}
+\begin{proof}
+The flat answer is bounded and measurable, for example by writing the heat sums on strata of fixed vector and lattice ranks. Realize it by bounded strongly convergent lifts using Lipschitz approximation. If strong convergence fails, after subselection sets on which the error exceeds a fixed threshold have measures converging weakly to a nonzero measure dominated by $\m$. Choose $x$ of positive density for this measure with the Lebesgue properties above. On each sufficiently small macroscopic ball a fixed fraction is bad for large $i$. Average the bad fractions in balls of radius $b_i$ over centers in the doubled macroscopic ball. Doubling gives a positive lower bound by reversing the integrals. The maximal inequality removes an arbitrarily small fraction of centers, while ensuring closeness of the lifted limiting answer, frame data and moments to their values at $x$ on every fixed finer ball in a diagonal sequence. Some remaining centers retain a positive bad fraction. Their finer limit has the prescribed $G_x$, contradicting the mean square convergence proved above. The zero set of the determinant cutoff is harmless by its strong convergence and the uniform bound.
+\end{proof}
+
+\section{The first variation}\label{nil:sec:var}\label{nil:S4}
+
+Use any sequence of smooth bounded fields $V_i$ with bounded global $L^2$ norm of the covariant derivative, having strongly convergent pairings against frame entries and test gradients. They may be taken supported above a fixed positive determinant threshold by multiplying by a smooth cutoff of the Gram entries. In the calculation we use
+\[
+        S_i=\sym\nabla V_i,\qquad d_i=\Div V_i,\qquad
+            [V_i,E_i(a)]\rightharpoonup D(a)
+\]
+in the weak $L^2$ sense of all frame contractions. Write $S,d_0$ for the first two limits and $\hat V$ for the horizontal projection. In the last formula $D$ maps coefficient vectors to $\E_x$. Localizations are applied on the set of invertibility. In particular the metric derivative rule gives
+\begin{equation}\label{nil:eq:Gram}
+  \hat V\ip{Ea}{Ea}=2\ip{D(a)}{Ea}+2S(Ea,Ea).
+\end{equation}
+
+\begin{proposition}\label{nil:T4}\label{nil:pr:var}
+Consider the moments in Lemma~\ref{nil:le:read}, denoted by $F_{m,s}$ on the limit. At almost every point, their derivative along $\hat V$ is the following ordinary derivative of flat data. Keep the vector space and subgroup $G_x$ fixed, change its Euclidean metric by $2\epsilon S$ and the probe $Ea$ by $\epsilon D(a)$, and differentiate the normalized moments at $\epsilon=0$. The metric change on a quotient with a vector kernel is by the quotient metric. In particular if $\hat V=0$ identically then
+\begin{equation}\label{nil:eq:sub}
+                     (D E^{-1})(G_x)\subset K_x .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Differentiate \eqref{nil:eq:ratio} as above and integrate against a bounded lifted test. Localize $V_i$ to a positive Gram threshold, keeping a wider threshold for the moments. The derivative on the left converges in distributions by integration by parts, strong convergence of the moment and weak convergence of $d_i$ to $\Div_\m\hat V$. The latter follows by testing the divergence on gradient lifts. The resulting left side is $\hat V F_{m,s}$.
+
+On the right mark the vertex of the bracket, or the insertion vertex of $S_i,d_i$ in \eqref{nil:comm}, and integrate the other variables first. Expand the inserted coefficient in the frame with its inverse Gram matrix on its support. For each fixed inner time ratio the remaining factors converge strongly by Lemma~\ref{nil:le:coeff}, including the inverse Gram with a wider cutoff. The mixed gradient pairings in \eqref{nil:comm} give exactly two scaled gradients after the change $u=t r$. The endpoint term simply uses the existing vertex $z$. The extra divergence term from moving a derivative costs $O(\sqrt t)$ times the same bounds. Thus we can insert the weak limits at the marked vertex. Integrate in $r$ by the end estimates following \eqref{nil:eq:tail}. The same proof applies on bounded inner balls under local bounds with a fixed larger collar, by the Gaussian tails.
+
+On the flat quotient a common translation trades fixing the insertion vertex for fixing the old vertex $y$ since Haar measure and the frozen data are invariant. We have thus inserted $D(a)$ at a differentiated field. In \eqref{nil:comm} the two terms outside the time integral cancel since $d_0$ is constant. The two terms involving $d_0$ inside also cancel by integration by parts in $w$. What remains is precisely differentiation of the heat operator under the constant metric change $2S$. Indeed the variation of the Laplacian is $-2S:\nabla^2$, compressed to the orthogonal complement of $K_x$ on invariant functions. This is the first variation of the quotient metric, since the correcting vertical lift is stationary for squared length. A constant change in Haar normalization cancels in the ratio. This proves the first assertion for all the countably many moments simultaneously.
+Suppose now $\hat V=0$. Put $B_0=D E^{-1}$ as an endomorphism of $\E_x$. By \eqref{nil:eq:Gram}, $S=-\sym B_0$. To first order the perturbed metric is the pullback by $I-\epsilon B_0$ of the original Euclidean metric. This change of variables fixes the perturbed probes to first order. The subgroup becomes $(I-\epsilon B_0)G_x$. Consequently all the normalized flat heat derivatives have zero variation for deformation of this subgroup alone. These derivatives can be taken at a fixed common total time by varying the positive rational $s$. The kernels depend smoothly on the deformation and analytically on the displacement, including after differentiation in $\epsilon$. This follows directly by the lattice Gaussian sum in the orthogonal complement of the varying vector kernel. The convergence of this sum and of its first variation is locally uniform also on complex displacements, by Gaussian decay. The normalized kernel itself thus has identically zero first variation.
+
+At every $g\in G_x$ the moving maximum at $(I-\epsilon B_0)g$ is critical. Differentiate its gradient. The Hessian at $g$ annihilates $B_0 g$. Its kernel is exactly $K_x$, since the Euclidean factor contributes a negative definite Hessian and the torus factor contributes a negative sum of squares of all dual lattice covectors with strictly positive coefficients. This proves \eqref{nil:eq:sub}.
+\end{proof}
+
+\section{The center of the vertical bracket}\label{nil:sec:main}\label{nil:S5}
+
+\begin{proof}[Proof of Theorem~\ref{nil:th:main}]
+Use the smallest length in Lemma~\ref{nil:le:read}. Take $V_i$ to be any of the fields projected off the $d$ horizontal gradients with Gram cutoffs, so their limit has zero horizontal projection everywhere. These fields have bounded derivatives in $L^2$ and bounded norms. At an interior threshold they span $\Nor$ in the limit. For $w\in\Nor_x$, $D E^{-1}w=[v,w]$ where $v$ is the value of the chosen normal field. Indeed any vertical field with this value has the same limiting derivative in the direction $v$, since derivatives of its scalar frame coefficients in that direction are zero. Apply \eqref{nil:eq:sub} with $K_x=0$. Each element of the nontrivial lattice in Lemma~\ref{nil:le:read} commutes with the whole vertical space. Countably many nested cutoffs suffice.
+
+In three dimensions the trace condition in Section~\ref{nil:S1} applied to the three coordinate vectors gives $A=A^*$. A nonzero central vector $n_0$ implies that $A$ kills $n_0^\perp$, since this is the image of $n_0\times(\cdot)$. Thus $A$ is a multiple of orthogonal projection on the line of $n_0$. Its image is central, proving the remaining assertions.
+\end{proof}
+
+For later use, the normal Hessian block of a horizontal field $X$ is
+\[
+                    H(X)v=(\nabla^\E_v X)_{\Nor},\qquad v\in\Nor.
+\]
+This is independent of the horizontal extension since normal derivatives of scalar coefficients vanish. It is symmetric by the Hessian symmetry of gradient lifts.
+
+\section{A three-dimensional limit with a complex line}\label{nil:sec:CY}\label{nil:S6}
+
+We record pointwise consequences for the intended application. Suppose $n=6$, $d=3$, the smooth spaces are Ricci-flat K\"ahler threefolds with parallel complex volume forms of standard norm, and the horizontal three-space contains a complex line $\LL$ almost everywhere. This last condition is equivalent to vanishing of the horizontal restriction of the complex volume form. It is the condition forced at Euclidean three-dimensional blow-ups in Chapter~\ref{ch:frame} under the lower bound on the integral length in degree three.
+
+The required frame tuples are available by lifting heat gradients and adjoining their $J$ rotations and contractions of $\Re\Omega,\Im\Omega$ against pairs of gradients. Each of the additional fields has zero divergence by skewness and Hessian symmetry, and bounded $L^2$ covariant derivative by Bochner. A real three-frame contains a complex independent pair. Its complex span and the volume contractions give a full six-frame, from which a tuple containing the original three gradients can be selected. As in Chapter~\ref{ch:five}, in vertical directions the connection operators $S_a$ on the six-space belong to $\mathfrak{su}(3)$ in adapted orthonormal frames, since they differentiate only frame entries, with zero scalar derivative.
+
+Take a local unit vector $\xi$ in $\Hor$ perpendicular to $\LL$ and put $\nu=-J\xi$. Complete $\nu$ by $B,C=JB$ in the vertical space. All frames and formulas may be interpreted on countably many determinant and sign patches. For $a,b\in\{\nu,B,C\}$ and horizontal $X$ write
+\[
+ \begin{split}
+        S_a X &= B_aX+\sum_b\ip{H_{ab}}{X}b,\qquad
+              S_a b=-H_{ab}+D_a b,\\
+        h&=\sum_a H_{aa}=h_L+h_z\xi,\qquad
+          t_{ab}=\ip{H_{ab}}{\xi},\quad T=t_{BB}+t_{CC}.
+ \end{split}
+\]
+Thus $H_{ab}=H_{ba}$ are horizontal, $B_a$ and $D_a$ are skew on the horizontal and vertical spaces respectively. The horizontal block of $\nabla_X^\E a$ is $B_aX$, by symmetry of mixed Hessians. Let $p$ denote the projection of $H_{\nu B}$ onto $\LL$. Use orientation $\nu,B,C$ for the bracket matrix. Put $k=\tr A/2$ and $q=h_z-k$.
+
+\begin{corollary}\label{nil:T6}\label{nil:co:CY}
+The intrinsic horizontal derivative and the measured divergence on frame margins satisfy
+\begin{equation}\label{nil:eq:t}
+       \nabla_X\xi=-q X\quad(X\in\LL),\qquad \nabla_\xi\xi=h_L,\qquad
+       \Div_{\m}\xi=2k-h_z.
+\end{equation}
+If $\operatorname{im}A\subset\R\nu$, then $t$ has diagonal entries $h_z-2k,k,k$ and all off-diagonal entries zero.
+\end{corollary}
+\begin{proof}
+Comparing $S_aC=JS_aB$ gives $(H_{aC})_L=J(H_{aB})_L$, so $(H_{\nu\nu})_L=h_L$. Comparing $S_a\xi=JS_a\nu$ and using skewness gives
+\[
+ \begin{split}
+          B_a\xi&=-J(H_{a\nu})_L,\qquad D_a\nu=t_{aC} B-t_{aB} C,\\
+          D_aB&=-t_{aC}\nu+d_a C,\qquad D_a C=t_{aB}\nu-d_a B .
+ \end{split}
+\]
+The vertical divergence identities give $d_B=t_{\nu B},d_C=t_{\nu C}$. The complex trace of $S_a$ gives $(B_a|_{\LL})_{\LL}=(t_{a\nu}-d_a)J$. From the defining brackets one obtains
+\[
+        A=\begin{pmatrix}
+                 T&-t_{\nu B}&-t_{\nu C}\\
+                 -t_{\nu B}&t_{CC}+d_\nu&-t_{BC}\\
+                 -t_{\nu C}&-t_{BC}&t_{BB}+d_\nu
+            \end{pmatrix}.
+\]
+Hence $k=T+d_\nu$ and $q=t_{\nu\nu}-d_\nu$. Differentiate $\xi=J\nu$ horizontally. The normal block of the derivative of $\nu$ lies in the $B,C$ plane and contributes nothing to the horizontal derivative of $\xi$. Projection gives the first two formulas of \eqref{nil:eq:t}. Adding $\ip{h}{\xi}$ to the horizontal trace gives the measured divergence, as in Section~\ref{five:S2}.
+
+If $\operatorname{im} A\subset\R\nu$, symmetry gives $A=2k\,\nu\otimes\nu$. Reading the entries above gives $T=2k$ and $d_\nu=-k$, hence the asserted diagonal form.
+\end{proof}
+
+\begin{corollary}\label{localvol:T4}\label{localvol:co:bracket}
+The conclusion of Theorem~\ref{nil:th:main} holds on frame regions of arbitrary pointed limits under the same local estimates in unit ball normalization.
+\end{corollary}
+\begin{proof}
+On a larger ball use the last length in Corollary~\ref{localvol:th:lengths}. The positive-density selection of Lemma~\ref{nil:le:read} again gives zero vector kernel and a nonzero lattice. Cut off the frame on a wider ball and the test on the interior one. The Gaussian tail after \eqref{nil:eq:tail} controls terms reaching the collar. Proposition~\ref{nil:pr:var} then kills the lattice under each vertical bracket operator. Use a countable covering.
+\end{proof}

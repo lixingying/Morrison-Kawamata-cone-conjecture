@@ -1,0 +1,21 @@
+# Locally built documents and distribution archives
+*.pdf
+*.zip
+
+# TeX build products
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Local Lean and Python build products
+.lake/
+*.olean
+*.ilean
+__pycache__/
+*.pyc
+
+.DS_Store

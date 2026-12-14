@@ -1,0 +1,215 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\dvol}{\dd\mathrm{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\MF}{\mathcal M}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ph}{\Phi}
+\newcommand{\gi}{\gamma_i}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\oscB}{\operatorname{osc}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\volm}{\mathrm{vol}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\scal}[2]{(#1)^{-1}#2}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\dnu}{\dd\nu}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dm}{\dd\mathfrak m}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\Test}{\mathrm{Test}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\grad}{\nabla}
+\newcommand{\Lipb}{\mathrm{Lip}}
+\newcommand{\oscmean}{\operatorname{osc}_2}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Ent}{\mathcal N}
+\newcommand{\mm}{\mathcal W}
+\newcommand{\GI}{\mathcal I}
+\newcommand{\LipX}{\mathrm{Lip}(X)}
+\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
+\newcommand{\cyc}{\mathcal P}
+\newcommand{\heat}{\mathsf H}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\fint}{\mathop{\rlap{\raise.20ex\hbox{\scriptsize$-$}}\!\int}\nolimits}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\Ogrp}{\mathrm O}
+\newcommand{\hol}{\operatorname{Hol}}
+
+\section{An almost parallel frame on a flat region}\label{hol:S1}
+Let closed Ricci-flat $n$-manifolds $(M_i,g_i,\m_i)$ converge in the pointed measured Gromov--Hausdorff sense. The measures may be positive constant multiples of volume. Let $U$ be a connected open region in the limit which is locally Euclidean of dimension $0<d<n$, with measure locally a constant multiple of volume. Work in a countable cover by Euclidean balls, allowing restrictions to smaller balls. Suppose on their approximating regions we have smooth $n$-frames in the following limiting sense.
+\begin{enumerate}
+\item The fields $E_{i,1},\ldots,E_{i,n}$ have locally uniformly bounded norms and divergences. On compact subregions,
+\[
+          \ip{E_{i,j}}{E_{i,l}}\longrightarrow\delta_{jl},\qquad
+                   \nabla E_{i,j}\longrightarrow0
+                           \quad\text{in }L^2(\m_i).
+\]
+\item The first $d$ fields agree up to local $L^2$ errors tending to zero with gradients of uniformly Lipschitz functions converging to the Euclidean coordinates on the ball.
+\item On connected overlaps the changes of frame agree, up to local $L^2$ errors tending to zero, with constant orthogonal changes preserving $\R^d\oplus\R^{n-d}$. One can take connected components of overlaps. The changes on $\R^d$ are the usual changes of flat coordinates.
+\end{enumerate}
+Here we use the usual interpretation by working in a common space realizing pointed convergence and allowing room to shrink domains. Condition (1) implies the cocycle rule for the constant changes. They give a flat Euclidean vector bundle of rank $n$. Call the restriction of its parallel transport to the second summand normal transport.
+The estimates in this chapter will also be used for frames with merely bounded energy on sets where their Gram matrices are uniformly invertible. We give the constant limiting case first to separate the calculation of the lattice from the first variation of its periods. When the measures have arbitrary local normalization, work in a fixed ball of positive limiting mass with locally finite limit measure. All assertions of local convergence take place on relatively compact subregions.
+\section{Cyclic integrals}\label{hol:S2}
+Write $p_t$ for the heat kernel of $\exp(t\Delta)$ relative to the chosen measure, with $\Delta=\Div\grad$. For an integer $m\ge2$, a bounded smooth vector field $D$ and $x_m=x_0=y$ put
+\begin{equation}\label{hol:eq:def}
+ \cyc_{m,t}(D;y)=
+ \frac{1}{p_{mt}(y,y)}
+ \int_{M^{m-1}}\prod_{j=0}^{m-1}
+       \left(\sqrt t\,D_{x_j}p_t(x_j,x_{j+1})\right)
+                          \prod_{j=1}^{m-1}\dm(x_j).
+\end{equation}
+The directional derivative acts on the first argument. The expression is invariant under constant changes of the measure, and under simultaneous rescaling of space, parabolic rescaling of time and rescaling the fields to preserve their lengths. It is uniformly bounded by $C(n,m)\|D\|_\infty^m$. Indeed, with $w_t(x)=\m(B_{\sqrt t}(x))$, use
+\begin{align}
+ p_t(x,z)+\sqrt t|\dd_x p_t(x,z)|+t|\Delta_x p_t(x,z)|
+   &\le C K_t(x,z),\label{hol:eq:G}\\
+ K_t(x,z)&=w_t(x)^{-1}\exp(-\dist(x,z)^2/(Ct)),\nonumber\\
+                   p_{mt}(y,y)&\ge c_m/w_t(y).\nonumber
+\end{align}
+The bounds follow from the Gaussian and gradient estimates \cite{arXiv-1407.5289} and the semigroup formula with two gradients for the Laplacian. We enlarge $C$ in $K$ as needed. By doubling one may use either endpoint in $w_t$, the kernel has bounded mass in either variable and convolution of two such kernels is bounded by a constant times a kernel at the sum of the times. This last estimate follows by reserving half of both exponential factors for the distance of the endpoints and integrating the shorter kernel. The part of \eqref{hol:eq:def} outside $B_{R\sqrt t}(y)^{m-1}$ is bounded by $C_m e^{-R^2/C_m}\|D\|_\infty^m$.
+
+Take a chart, write $E_i(a)=\sum a_j E_{i,j}$ for $a\in\R^n$, and cut these fields off in a fixed larger subregion. We use bounded cutoffs with uniformly bounded gradients, equal to one on a neighborhood of the working region. Smooth approximations to distance cutoffs suffice. In particular the global squared gradient integrals of the resulting fields are bounded.
+
+\begin{lemma}\label{hol:T2}\label{hol:le:der}
+Let $b_i>0$ tend to zero, and $I\Subset(0,\infty)$ be a compact interval of positive length. The averages
+\[
+             \fint_I \cyc_{m,s b_i^2}(E_i(a);y)\,\dd s
+\]
+differ locally in $L^2$ from constants by quantities tending to zero. The same holds on smaller domains for any fixed linear combinations of the fields satisfying (1).
+\end{lemma}
+\begin{proof}
+We give the derivative argument. Suppress $i$, put $T=b_i^2$ and let $D,V$ be fixed linear combinations of the cut off fields. Write $a_0=\Div V$, $S=\sym\nabla V$ and $C_t(x,z)=(V_x+V_z)p_t(x,z)$. Use $t\in[cT,CT]$ for fixed positive constants.
+On any compact subregion $A$ in the chart interior where the cutoffs are identically one on a fixed neighborhood, the estimates we need are
+\begin{align}
+ \sup_{cT\le t\le CT}
+ \int_A\int w_T(x)|C_t(x,z)|^2\,\dm(z)\dm(x)&=o(1),\label{hol:eq:c0}\\
+ \int_{cT}^{CT}\!\int_A\int
+      w_T(x)|\dd_x C_t(x,z)|^2\,\dm(z)\dm(x)\dd t&=o(1).\label{hol:eq:c1}
+\end{align}
+For clarity, the kernel bound used here is, with $h=|\nabla V|$,
+\begin{align*}
+ |C_t(x,z)|\le{}& C h(z)K_t(x,z)\\
+    &+C\int_{[0,t]}\!\int K_{t-u}(x,w)h(w)K_u(w,z)
+                                     \,\dm(w)\,\dd\gamma_t(u)
+\end{align*}
+where $\gamma_t$ has bounded mass. Indeed the Duhamel formula for $[V,\exp(t\Delta)]$ has integrand given by insertion of
+\[
+           [V,\Delta]v=-\Div(2S\grad v)+\ip{\dd a_0}{\dd v}.
+\]
+Integration by parts puts the two gradients on heat kernels, apart from a term with $a_0$ times the time derivative of the kernel of duration $u$. Integrate the latter in time on $[0,t/2]$ to differentiate the longer kernel. This gives the displayed bound with densities bounded by $C/t+C/\sqrt{u(t-u)}$ and a bounded atom at $t/2$, including the endpoint and adjoint terms in the first summand. Squaring by weighted Cauchy--Schwarz replaces $h$ by $h^2$ on the right at cost $C K_t(x,z)$. Since $w_T(x)K_t(x,z)\le C$, integration gives \eqref{hol:eq:c0}. In fact the cost outside a fixed neighborhood of $A$ is exponentially small times $\|h\|_2^2$ and the local integral of $h^2$ tends to zero.
+
+For \eqref{hol:eq:c1} use
+\[
+ (\partial_t-\Delta_x)C_t
+       =\Div_x\big((a_0g-2S)\grad_x p_t\big)-a_0\Delta_xp_t .
+\]
+Test with $\chi(x)^2 w_T(x) C_t$ for a cutoff $\chi$ on a slightly larger region. One has $|\dd w_T|\le Cw_T/\sqrt T$ by ball inclusion and volume comparison. Absorb half the gradient integral by Cauchy--Schwarz. The remaining terms are bounded by the left side of \eqref{hol:eq:c0} on that larger region times a constant, plus a constant times the local integral of $h^2$, using
+\[
+     \int\big(|\dd_x p_t|^2+T|\Delta_xp_t|^2\big)\,\dm(z)
+                                         \le C/(T w_T(x)).
+\]
+This proves \eqref{hol:eq:c1}. The same estimates globally have bounded right sides by the same argument.
+
+Differentiate \eqref{hol:eq:def} along $V$ at $y$. Use simultaneous differentiation in all variables, adding a term with $a_0(x_j)$ for each integration by parts in an internal variable. On a differentiated factor the rule is
+\[
+ (V_x+V_z)D_xp_t(x,z)= D_x C_t(x,z)+[V,D]_x p_t(x,z).
+\]
+For the denominator use the same cycle without the $D$'s or $\sqrt t$'s. The bracket and divergence terms tend to zero in $L^2$ on an interior region, by \eqref{hol:eq:G} and small local gradient integrals. Indeed the normalized cyclic product of majorants has bounded mass at fixed $y$. Its marginal in each other variable is at most $C_m K_{C_m t}(y,\cdot)$ by the convolution bound. Square by Cauchy--Schwarz and apply these bounds, using exponential decay away from the region and the global gradient bound.
+
+Here is the corresponding estimate for a factor $\sqrt t\,D_x C_t$. After squaring the integral by the same probability majorant, the integral in $y$ of the resulting square is bounded by
+\[
+          C_m\iint w_T(x)\, t|\dd_x C_t(x,z)|^2\,\dm(z)\dm(x)
+\]
+with the following localization. In bounding the differentiated factor by Cauchy--Schwarz, divide its square by the majorant $K_t(x,z)$, keeping only the other $m-1$ kernels in the integrand and one $w_T(y)$ factor. Integrating along that complementary path from $x$ to $z$ gives at most $C_m w_T(x)K_{C_m t}(x,z)$, by doubling and Gaussian decay. The Gaussian in the original divisor $K_t(x,z)$ can be chosen sufficiently broad, depending on $m$, so the quotient leaves a bounded factor. If $y$ is restricted to the interior region and $x$ is outside a fixed enlargement, reserve part of the exponential on the path from $y$ to $x$. This gives an extra $C_m e^{-c_m/T}$ there. These estimates also hold if $y$ is an endpoint of the differentiated edge. Thus \eqref{hol:eq:c1} and the global bound give convergence to zero after averaging in $t$. The denominator terms use \eqref{hol:eq:c0} in the same way. We obtain
+\[
+ \fint_{I}\int_A|V_y \cyc_{m,sT}(D;y)|^2\,\dm(y)\dd s=o(1).
+\]
+
+Multiply the time average by a smooth cutoff of the Gram determinant of the fields, zero below $1/3$ and one above $2/3$. The cutoff differs from one by $o(1)$ locally in $L^2$, with gradient tending locally to zero in $L^2$. On its support the bounded fields have bounded inverse matrix. Applying the preceding estimate for each $V=E_{i,j}$ therefore bounds the full gradient of the product by $o(1)$ in local $L^2$. Poincar\'e and the uniform bound of the integrals give the claim on balls, then on connected subregions by overlap.
+\end{proof}
+
+\begin{corollary}\label{hol:bounded}
+Suppose instead that the smooth fields are uniformly bounded with locally bounded $L^2$ covariant derivatives, on regions with bounded measure in a sequence with the same Ricci bound. Multiply the fields by fixed-size local cutoffs and work strictly inside them. The averaged polynomials multiplied by smooth Gram cutoffs supported where the determinant has a fixed positive lower bound have locally bounded $W^{1,2}$ norm, uniformly as $b_i\to0$.
+\end{corollary}
+\begin{proof}
+Replace all local $o(1)$ bounds in the derivative proof by $O(1)$ bounds. In particular the directional derivative estimates precede the use of the inverse Gram matrix. The derivatives of the Gram cutoff are bounded in $L^2$, as needed for the last step.
+\end{proof}
+
+Two observations will be useful. First, on a smaller ball in an overlap we may use either frame in the moments, changing the coefficient vector by the transition and incurring an $o(1)$ error in $L^2$. Expand by multilinearity and use the same marginal bounds as above for a factor replaced by the difference. Second, for each $m$ the moments are homogeneous polynomials in $a$, so only finitely many coefficients need comparison.
+
+\section{What a finer scale records}\label{hol:S3}
+Fix any $b_i\to0$. After passage to a subsequence the constants of Lemma~\ref{hol:le:der} converge, for countably many charts, all $m$ and all intervals with rational endpoints. They define parallel polynomials in the full flat bundle. Here is their meaning in one chart.
+\begin{lemma}\label{hol:T3}\label{hol:le:fine}
+There is an orthogonal decomposition
+\[
+                 \R^n=P\oplus Q\oplus K,\qquad \R^d\subset P ,
+\]
+and a full lattice $\Lambda\subset Q$, allowing the zero space, such that the limiting polynomials are the indicated averages in $s$ of
+\begin{equation}\label{hol:eq:moment}
+       s^{m/2}\,
+       \frac{\left.\partial_{\tau}^m p^{Z}_{ms}
+           \big(0,\tau\,\proj_{P\oplus Q}a\big)\right|_{\tau=0}}
+                  {p^{Z}_{ms}(0,0)},\qquad Z=P\times(Q/\Lambda).
+\end{equation}
+In the derivative one may also take the negative direction. Every holonomy element preserves $P,Q,K$ and $\Lambda$.
+\end{lemma}
+\begin{proof}
+Choose centers $y_i$ on an inner ball such that on every fixed ball about them in units $b_i$ all the averaged polynomials differ in mean by $o(1)$ from the same constants. We also require the Gram errors and the differences in condition (2) to tend to zero in mean square, and the mean squared covariant derivatives of the original fields in the original metric to tend to zero there. These conditions follow by the weak maximal inequality for doubling spaces, taking the number of requirements to infinity sufficiently slowly. The inner ball has mass bounded below.
+
+Rescale the metric by $b_i^{-2}$, fields by $b_i$, and normalize by the new unit ball volumes. The frame criterion Proposition~\ref{sheet:T3} gives a limit $\R^n/G$ with $G$ a closed additive subgroup and measure proportional to Haar measure. The infinitesimal translation operators are the limiting derivatives in the fields. In particular the subspace part $K$ of $G$ and the span $Q$ of its lattice part $\Lambda\subset K^\perp$ are perpendicular to the first $d$ coordinates. Indeed recenter the Lipschitz functions in (2) and divide their values by $b_i$. Their gradients have the prescribed components in mean square. This gives the asserted Euclidean factor with $P=(Q\oplus K)^\perp$.
+
+We describe explicitly the passage of the moments at fixed positive heat times on these spaces. Heat kernels converge uniformly on compact sets by \cite{arXiv-1701.03906}. For fixed converging poles their derivatives against the rescaled fields converge strongly in local $L^2$ to the limiting translation derivatives. In detail the contractions have locally bounded energy by the interior integrated Bochner estimate, the uniform bounds for gradients and Laplacians and the frame bounds. For the Bochner estimate test with a cutoff squared and integrate by parts in the term with the Laplacian gradient. Rellich gives compactness, and the limits are identified by the derivative rule in the frame criterion. Alternatively one can pass the fundamental theorem of calculus along the converging frame flows in that proof. The argument applies equally to any sequence of poles in a compact set and times in a compact positive interval. It gives convergence of the contractions in local product $L^2$ in both kernel variables, by approximation of the pole with a finite net. Indeed close poles give close gradient functions in local $L^2$ by the uniform closeness of the kernels, their Laplacian bounds and the interior energy estimate on the difference. The contractions are uniformly bounded on compact sets. Products therefore pass in integrals over the cycle variables including $y$, using continuous approximations of each limiting factor. The diagonal denominator is locally bounded away from zero. The tails are uniformly small by the bound following \eqref{hol:eq:G}. This identifies the constant limit by integration against a compactly supported test of $y$, also after averaging in $s$.
+
+On the flat quotient the cycle is a convolution of $m$ differentiated copies of the heat kernel. This gives \eqref{hol:eq:moment} by the semigroup law. The odd moments vanish. Knowing averages on all the given intervals determines these continuous functions of $s$ exactly. Varying $s$ separately for each $m$ gives all positive order Taylor coefficients of the normalized translation kernel at any fixed time $t>0$. The coefficient of order one is zero. In particular the data determine on $\R^n$ the entire real analytic function
+\[
+   a\longmapsto
+ e^{-|\proj_P a|^2/(4t)}
+ \frac{\sum_{\lambda\in\Lambda}\exp(-|\proj_Q a+\lambda|^2/(4t))}
+      {\sum_{\lambda\in\Lambda}\exp(-|\lambda|^2/(4t))}.
+\]
+This follows from the explicit heat kernel, whose sum extends holomorphically in the complexified coordinates with the bilinear square. Its maximum set is exactly $K+\Lambda$. Indeed the torus Fourier series has positive coefficients at every character, so equality with the value at zero requires every character to be one. Consequently the parallel polynomials recover the subgroup, hence the decomposition and the lattice. This proves the lemma.
+\end{proof}

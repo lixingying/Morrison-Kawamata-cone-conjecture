@@ -1,0 +1,106 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\dvol}{\dd\mathrm{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\MF}{\mathcal M}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ph}{\Phi}
+\newcommand{\gi}{\gamma_i}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\oscB}{\operatorname{osc}}
+\newcommand{\BbbT}{\mathbb{T}}
+
+\section{A full frame on expanding balls}\label{sheet:sec:frame}\label{sheet:S2}
+
+We give the version of a flatness argument needed at the intermediate scales. Here it is important to allow general complete limits, including ones with no chosen product decomposition.
+
+\begin{proposition}\label{sheet:T3}\label{sheet:pr:flat}
+Let closed Ricci-flat $n$-manifolds converge in pointed measured Gromov--Hausdorff sense to $(Z,d,m,o)$, normalizing by unit ball volumes. Suppose on expanding balls there are $n$ smooth vector fields $Y_{i,a}$ with uniformly bounded norms and divergences and with
+\[
+     \ip{Y_{i,a}}{Y_{i,c}}\to\delta_{ac}\quad\text{in }L^2_{\loc},
+          \qquad \nabla Y_{i,a}\to0\quad\text{in }L^2_{\loc}.
+\]
+Then $Z$ is the metric quotient of $\R^n$ by a closed additive subgroup acting by translations, and $m$ is proportional to Haar measure. If functions with uniformly bounded gradients have gradient components in the frame converging locally in mean square to fixed orthonormal vectors, their locally uniform limits are affine orthonormal coordinates on a Euclidean factor.
+\end{proposition}
+
+\begin{proof}
+We give the details of the action used in this assertion. We use the usual Ricci limit Dirichlet form with $\Gamma(f,f)=|\dd f|^2$, and write $W^{1,2}$ for its form domain. First construct operators
+\[
+                  D_a:W^{1,2}(Z)\longrightarrow L^2(Z).
+\]
+For real functions in the form domain we will prove
+\begin{align}
+   \Gamma(f,f)&=\sum_a (D_a f)^2,\qquad
+                 \int (D_a f)g=-\int fD_a g,\label{sheet:eq:dir}\\
+   \int (D_a f)(D_c g)&=\int (D_c f)(D_a g).
+                                                   \label{sheet:eq:comm}
+\end{align}
+Here and below use the normalized measures. For a countable dense family of resolvents $f=(1-\Delta)^{-1}q$ with bounded Lipschitz data of bounded support, take smooth approximating data $q_i$ of uniformly bounded support and Lipschitz constant, and $f_i=(1-\Delta_i)^{-1}q_i$. This is the construction in Lemma~\ref{frame:T2}, which also works on a general Ricci limit. Indeed use Lipschitz extension in a common realization, an outer cutoff and smooth approximation on each manifold. Mosco convergence \cite[Theorem~5.4]{arXiv-1605.07908} gives strong convergence in the form norm. Such resolvents span a dense subspace by the spectral theorem. The maximum principle and the heat flow Lipschitz bound give uniform bounds for $f_i,\nabla f_i,\Delta_i f_i,\nabla\Delta_i f_i$. The integrated Bochner identity bounds the Hessians in $L^2$. Thus the $Y_{i,a} f_i$ are locally bounded in $W^{1,2}$ and converge after extraction strongly in $L^2_{\loc}$ by local Rellich compactness. This compactness follows also by approximation with averages on a finite net using uniform Poincaré inequalities. Let the limits be $D_a f$.
+
+For the first identity of \eqref{sheet:eq:dir} the Gram hypothesis identifies the sum of squares with the limit of $|\nabla f_i|^2$. The latter limit equals $\Gamma(f,f)$, for example by testing the product Laplacian identity against other resolvents, with the strong convergence of functions, Laplacians and energies. Equivalently, use the local lower bound for the energy measures and convergence of their total masses. For localization in the remaining identities use cutoffs equal to one on $B_R$ and with Lipschitz constant at most $2/R$, supported in $B_{2R}$. Integration by parts gives skew symmetry. For \eqref{sheet:eq:comm} integrate by parts in the antisymmetrized expression before passing to the limit. The bracket and the divergences tend to zero locally in $L^2$, so for fixed $R$ only the cutoff error remains. This is bounded by $C/R$ using global $L^2$ bounds for $f_i,g_i$ and their gradients. Let $R$ increase. The identities extend by continuity, and $D_a$ are local by the first identity. On bounded regions the same convergence of components holds for locally strong form approximations by density and the field bound, with an outer cutoff when necessary.
+
+We next realize $D_a$ by isometries. For a field $Y_{i,a}$ take its flow for bounded times, cutting it off outside expanding balls. All arguments on fixed bounded sets use only the original field. On such sets the Jacobians stay uniformly bounded above and below. Their deviation from one tends to zero in mean, by integrating the divergence along the flow. For fixed $R,T$ the mean over $B_R^2$ of
+\[
+       \sup_{|t|\le T}
+          |d(\phi_i^t x,\phi_i^t y)-d(x,y)|
+\]
+tends to zero. Indeed the absolute derivative is bounded by the integral of $|\nabla Y_{i,a}|$ along a minimizing segment, for almost every pair and time. Apply the segment inequality on a fixed larger ball and the Jacobian bounds.
+
+Here are details of passage to an action. For rational times take the joint measures of $(x,\phi_i^t x)$ on bounded sets, using vague convergence in pointed realizations. Bounded displacement gives full marginal measures $m$ in the limit. The distortion estimate implies that any two points in the support have equal distances in the two projections. Thus this support is the graph of an onto isometry, using completeness and full support of $m$. Flow compositions pass to the limit by taking joint measures of triples and using the graph property for each pair. The second pair has the same limit graph by the Jacobian bounds. Uniform bounded speed gives a continuous group for all times. Denote its pullback on functions by $U_a(t)$. This is a strongly continuous unitary group on $L^2$ preserving the form norm since it comes from measure preserving isometries. It is strongly continuous on $W^{1,2}$ as well, by weak continuity there and equality of norms.
+
+For the resolvents the fundamental theorem of calculus along trajectories passes to the limit to give
+\[
+                U_a(t) f-f=\int_0^t U_a(s)D_a f\,\dd s.
+\]
+Indeed test against a continuous function of bounded support, use the graph convergence and approximate $Y_{i,a}f_i$ in $L^2$ on the relevant ball by continuous functions of the limit with the Jacobian bound. Bounded speed extends graph convergence to every fixed time. The identity extends to the entire form domain. To check commutation, differentiate
+\[
+              \ip{D_c U_a(t) f}{U_a(t)g}_{L^2}.
+\]
+In the difference quotient of the first factor move $D_c$ to the other factor by skew symmetry. Strong form continuity and the $L^2$ derivative just proved give zero derivative by \eqref{sheet:eq:comm}. Thus $D_c U_a(t)=U_a(t)D_c$ on the form domain. Differentiation of $U_c(-s)U_a(t)U_c(s)f$ in $L^2$ now proves commutation of the groups. We obtain an isometric action $\tau_v$ of $\R^n$, whose pullback derivatives in the direction $v$ are $\sum v_aD_a$.
+
+The orbit map of any $p\in Z$ is one-Lipschitz. Indeed along $\tau_{tv}$ a one-Lipschitz function varies by at most $|t||v|$ by the derivative formula and \eqref{sheet:eq:dir}, first almost everywhere and then everywhere by continuity. Use local cutoffs on sufficiently large balls for distance functions. Conversely, for $C>1$ define
+\[
+             f_C(x)=\inf_{v\in\R^n}\{|v|+C d(x,\tau_v p)\}.
+\]
+This function is locally in the form domain, is $C$-Lipschitz, and varies along the action by at most the norm of the parameter change. The derivative formula in rational directions therefore gives $\sum(D_a f_C)^2\le1$. By the Sobolev-to-Lipschitz property it is one-Lipschitz. To apply the global property, cap at a large level and subtract that level, obtaining bounded support by the one-Lipschitz orbit bound. Thus $f_C(x)\le d(p,x)$. Let $C\to\infty$ and extract a bounded sequence of almost minimizing parameters. A limiting parameter sends $p$ to $x$ and has norm at most $d(p,x)$. This proves the metric quotient assertion. A closed additive subgroup consists of a linear subspace and a lattice in its orthogonal complement. Invariance gives Haar measure up to a constant. Finally the action derivative formula applies locally to the functions in the last assertion, either directly by integration on the approximants or by form convergence. Constant derivatives yield affine functions with coefficient vectors perpendicular to all periods. This proves the proposition.
+\end{proof}

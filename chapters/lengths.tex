@@ -1,0 +1,297 @@
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\Amp}{\operatorname{Amp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\dvol}{\dd\mathrm{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\MF}{\mathcal M}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ph}{\Phi}
+\newcommand{\gi}{\gamma_i}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\oscB}{\operatorname{osc}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\volm}{\mathrm{vol}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\scal}[2]{(#1)^{-1}#2}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\dnu}{\dd\nu}
+
+\section{One list of lengths for most centres}\label{lengths:S1}
+
+Let $M$ be a closed connected Riemannian $n$-manifold with $\Ric\ge0$. Write $V_x(r)=\vol B_r(x)$ for ordinary volume, $\mu=\dvol/\vol M$ for probability measure, and $D=\diam M$.
+
+\begin{theorem}\label{lengths:T1}\label{lengths:th:main}
+There are numbers
+\[
+                       D=\ell_1\ge\cdots\ge\ell_n>0
+\]
+depending on $M$, with $\prod_{j=1}^n\ell_j\asymp_n\vol M$, with the following property. For each $0<\epsilon<1$ there is a subset of $\mu$-measure at least $1-\epsilon$ on which, simultaneously for $0<r<\infty$,
+\begin{equation}\label{lengths:eq:main}
+             C^{-1}\prod_{j=1}^n\min(r,\ell_j)
+                 \le V_x(r)\le C\prod_{j=1}^n\min(r,\ell_j),
+                         \qquad C=C(n,\epsilon).
+\end{equation}
+\end{theorem}
+
+No bound on the number of scales between diameter and injectivity radius is assumed. Repeated or comparable lengths are permitted. The comparison describes volumes. It gives no differentiable torus action.
+
+Here is a sequential version. All rescalings in this chapter multiply \emph{lengths}, so $r^{-1}M$ has metric tensor $r^{-2}g$. We use $a_i\ll b_i$ for $a_i/b_i\to0$ and $a_i\asymp b_i$ for two-sided comparability by positive constants.
+
+\begin{theorem}\label{lengths:T2}\label{lengths:th:seq}
+Take a sequence $M_i$ as above with the lengths of Theorem~\ref{lengths:th:main}, and measurable sets $A_i$ with $\inf\mu_i(A_i)>0$. After passing to a subsequence, group comparable lengths into consecutive blocks, with successive blocks separated by ratios tending to zero. Let
+\[
+             R_{i,1}=D_i,\ R_{i,2},\dots,R_{i,m}
+\]
+be the first length in each block, and $0=k_0<k_1<\cdots<k_m=n$ the cumulative block sizes. There are centers $x_i\in A_i$, satisfying \eqref{lengths:eq:main} with a uniform constant, for which the following statements hold, after further extraction.
+\begin{enumerate}
+ \item At scale $R_{i,h}$ there is pointed measured convergence to
+ \[
+                 \R^{k_{h-1}}\times K_h,
+ \]
+ where $K_h$ is compact, nontrivial and has essential dimension $k_h-k_{h-1}$.
+ \item For \emph{every} sequence $s_i$ with $R_{i,h+1}\ll s_i\ll R_{i,h}$ the limit at scale $s_i$ is Euclidean of dimension $k_h$. Use $R_{i,m+1}=0$.
+\end{enumerate}
+Measures in these statements are normalized by the volume of a unit ball in the rescaled metric.
+\end{theorem}
+
+The essential dimension is the dimension of the Euclidean tangent at almost every point. We use the results of Cheeger--Colding and Kapovitch--Wilking in \cite{CC,CC2,KW}. Theorem~5 of \cite{KW} supplies a common next scale on a ball with Euclidean limit. See also Jansen \cite{arXiv-1703.09590} on typical scales for general Ricci limits. We give details on three issues needed for \eqref{lengths:eq:main}. We exclude intermediate scales with a further factor, control the volume even on arbitrarily long ranges of radii with the same limiting dimension, and compare the resulting lengths at centers that may be far apart. The constants obtained by subsequence arguments are ineffective.
+
+\section{A comparison between different centers}\label{lengths:sec:flow}\label{lengths:S2}
+
+We first show that two sets of fixed positive measure cannot have separated ball volumes by arbitrarily large factors, even when the radius of comparison depends on the two centers.
+
+\begin{proposition}\label{lengths:T3}\label{lengths:pr:flow}
+For each $0<\delta<1$ there is $C=C(n,\delta)$ such that for every ball \(U\) of positive volume, whenever \(A,B\subset U\) both have relative volume at least \(\delta\) in \(U\), there are $x\in A,y\in B$ with
+\[
+                        C^{-1} V_x(r)\le V_y(r)\le C V_x(r)
+                                    \qquad(0<r<\infty).
+\]
+\end{proposition}
+
+\begin{proof}
+Sample \(x,y\) independently with normalized volume on \(U=B_R(p)\), and let \(\gamma:[0,1]\to M\) be the constant-speed minimizing segment. It is unique for almost every pair. Write \(\nu=\dvol/\vol U\) on the ambient space. For \(0<d<1/10\), we have
+\begin{equation}\label{lengths:trim}
+      \operatorname{Law}(\gamma(d),\gamma(1-d))
+              \ \le\ (1-2d)^{-n}\,\nu\otimes\nu .
+\end{equation}
+Indeed contract \(x\) a fraction \(d\) towards \(y\). With \(y\) fixed the density is bounded by \((1-d)^{-n}\) by polar Jacobian comparison. In the resulting product bound contract \(y\) a fraction \(d/(1-d)\) towards the new first point. This is the correct subsegment by uniqueness and gives the asserted factor.
+
+Both new points belong to \(B_{(1+2d)R}(p)\). Thus the probability of missing \(A\times B\) is at most
+\[
+               (1-2d)^{-n}\big((1+2d)^{2n}-\delta^2\big)<1
+\]
+if \(d=d(n,\delta)>0\) is sufficiently small. By Deng \cite[Theorem~5.9(1)]{arXiv-2009.07956} on the unique segment, ball volumes are comparable along \(\gamma([d,1-d])\) for all radii up to \(c(n,d)\operatorname{dist}(x,y)\) simultaneously. Here we scale the segment to unit length and use finitely many parameter subintervals of the size in that theorem. For larger radii the same conclusion follows by containment in a concentric enlargement and Bishop--Gromov. Apply this to one of the indicated pairs with distinct endpoints.
+\end{proof}
+
+The comparison on interior subsegments applies equally to almost every pair on an \(\RCD(0,N)\) space, with constants depending on \(N,d\). There too the segment is unique for almost every pair and the contraction bound for an individual endpoint follows from the measure contraction property. We will use this observation to control entropy on entire paths.
+
+\begin{corollary}\label{lengths:whole}
+Sample two points independently in a ball, with densities at most $A$ relative to the ball probability. For any $\eta>0$, except on a set of probability at most $\eta$, volumes of equal-radius balls centered anywhere on their \emph{whole} segment, including both ends, are comparable simultaneously at all radii with a constant depending only on $n,A,\eta$.
+\end{corollary}
+\begin{proof}
+Take $G_d$ to be the pairs for which the whole segment satisfies the comparison of the preceding proof with its trimmed-segment constant. This property is measurable on the set of pairs with unique segment, by testing countable dense radii and times. The trimmed pair lies in $G_d$ almost surely. By \eqref{lengths:trim} and the volume of the enlarged ball,
+\[
+ (\nu\otimes\nu)(G_d\cap U^2)\ \ge\
+     (1-2d)^n-\big((1+2d)^{2n}-1\big).
+\]
+The right side tends to one. Multiply the complementary bound by $A^2$ and choose $d$. Finitely many edges can be treated by the union bound without independence between edges.
+\end{proof}
+
+\section{Passing through a range of Euclidean limits}\label{lengths:sec:one}\label{lengths:S3}
+
+In this section use pointed sequences of complete connected manifolds with $\Ric\ge0$, taking closed bounded balls to be compact. We recall the inputs in the form used here.
+\begin{itemize}
+\item Pointed measured subsequences exist after normalizing volumes at the unit scale. At almost every point of a nontrivial limit the measured tangent is unique and Euclidean of a fixed dimension $k\ge1$, and the density
+\[
+                      \lim_{t\downarrow0}\frac{m(B_t(x))}{t^k}
+\]
+is positive and finite. See \cite{CC1,arXiv-1804.07128,arXiv-1701.03906}, in particular \cite[Theorem~4.1]{arXiv-1701.03906}. Spheres of positive radius have limit measure zero by annulus comparison. A metric splitting with a Euclidean factor is also a measure splitting \cite{arXiv-1302.5555}. The essential dimensions of the two factors add, as follows by taking tangents at regular points. A nontrivial geodesic factor has positive essential dimension. Indeed a nontrivial connected geodesic space cannot have a point tangent.
+\item For a pointed sequence tending to $\R^k$ there exist harmonic maps to $\R^k$ approximating the Euclidean coordinates, with uniform Lipschitz constant on fixed balls and with vanishing mean Gram error and mean squared Hessian. Conversely if such harmonic maps exist on expanding balls with these estimates on each fixed ball, any limit splits as $\R^k\times Y$, with limiting maps the projection after centering. See \cite{CC2,KW}, also \cite[Theorems~2.3 and 2.4]{arXiv-1703.09590}. We use the first assertion on a sufficiently large fixed ball by rescaling, and the converse also when only a smaller scale tends to zero.
+\item If the pointed limit is $\R^k$ with $k<n$, then after extraction there is a scale $q_i\to0$, a compact $K\ne\{\mathrm{pt}\}$ and subsets $G_i$ of the unit balls of relative volume tending to one, such that for every $x_i\in G_i$ all pointed limits at scale $q_i$ are isometric to $\R^k\times K$. This is \cite[Theorem~5]{KW}. The isometries here need not specify a base point.
+\end{itemize}
+
+When $p_i$ is the current center we use $m_i=\dvol_i/V_{p_i}(1)$. A set of fixed positive fraction in the unit ball has $m_i$-mass bounded below. We often pass to subsequences.
+
+\begin{lemma}\label{lengths:T6}\label{lengths:le:regular}
+Suppose the unit scale has a nontrivial pointed measured limit $(Z,z,m)$ of essential dimension $k$, and $A_i\subset B_1(p_i)$ have fixed positive fraction. Then there are centers $p_i'$ converging to a $k$-regular point $z'$ and $\delta_i\to0$ so that
+\begin{enumerate}
+ \item $A_i$ has fixed positive fraction in $B_{\delta_i}(p_i')$.
+ \item For every $x_i\in B_{\delta_i}(p_i')$ and $\delta_i\le s_i\to0$, the pointed limit at $x_i$ and scale $s_i$ is $\R^k$.
+ \item Uniformly over these $x_i$ we have $V_{x_i}(s)\asymp s^k V_{p_i}(1)$ for $\delta_i\le s\le1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Take a weak limit of the measures $1_{A_i}m_i$, with mass bounded below and dominated by $m$. Choose $z'$ where its Radon--Nikodym derivative has a positive Lebesgue value, the tangent and density assertions above hold and $d(z,z')<1$. Differentiation holds by doubling. Take $p_i'\to z'$. At each sufficiently small fixed dyadic radius the restricted mass fraction stays bounded below for large $i$, and the volume ratio to the $k$-th power is between positive fixed constants. At these radii the pointed rescalings converge to the corresponding rescaling of $Z$.
+
+Let $\delta_i$ decrease dyadically to zero sufficiently slowly that all these estimates hold down to $\delta_i$, and the measured convergences of the zooms at dyadic radii down to $\delta_i$ have errors tending to zero in a metric for pointed measured convergence. This is possible by diagonal selection over finite lists. The tangent assertion at $p_i'$ follows also for intermediate radii by rescaling by bounded factors. Moving a distance at most $\delta_i$ just changes the basepoint in a Euclidean limit when the radius is at least $\delta_i$, by subsequence extraction. Doubling compares the volumes after recentering, and handles fixed larger radii as well.
+\end{proof}
+
+\begin{lemma}\label{lengths:T7}\label{lengths:le:split}
+Suppose $(M_i,p_i)\to\R^k$. In the unit balls, outside sets of relative volume tending to zero, all sequences of centers $x_i$ and all $s_i\to0$ have the following property. Every limit at scale $s_i$ splits off $\R^k$, with coordinates given by the original harmonic approximations after centering and dividing by $s_i$.
+\end{lemma}
+\begin{proof}
+Take harmonic approximations $f_i$ as above on $B_{10}(p_i)$, with the estimates on $B_6(p_i)$. Use a centered maximal bound on the sum of the Gram error and squared Hessian, extended by zero from $B_6(p_i)$. The supremum of its averages at the retained points tends to zero, by weak type $(1,1)$ with a threshold tending to zero sufficiently slowly. The rescaled Hessian norms gain a further factor of $s_i$ at the new scale. Apply the product lemma on expanding balls.
+\end{proof}
+
+\begin{lemma}\label{lengths:T8}\label{lengths:le:bridge}
+Suppose $(M_i,p_i)\to\R^k$ with $k<n$. Take $q_i,G_i,K$ from the rescaling theorem above applied with a fixed factor of two so that $G_i$ has relative volume tending to one in $B_2(p_i)$. On subsets $E_i\subset G_i$ of relative measure tending to one in the unit ball, for every sequence of centers $x_i\in E_i$ and every $q_i\ll s_i\ll1$,
+\begin{equation}\label{lengths:eq:bridge}
+     (s_i^{-1}M_i,x_i)\longrightarrow\R^k
+\end{equation}
+with the rescaled $f_i$ of Lemma~\ref{lengths:le:split} giving Euclidean coordinates.
+\end{lemma}
+\begin{proof}
+Inside $B_1(p_i)$ intersect $G_i$ with the sets of Lemma~\ref{lengths:le:split}. Also require the maximal function of the indicator of $B_2(p_i)\setminus G_i$ to tend uniformly to zero by a further discard of vanishing fraction. This is possible by doubling and weak type $(1,1)$.
+Take any purported failure at $q_i\ll s_i\ll1$. By Lemma~\ref{lengths:le:split} the limit after extraction is $\R^k\times Y$. On the rescaled unit ball the $G_i$ fraction tends to one by the maximal condition. If $Y$ is nontrivial the essential dimension is $l>k$. Apply Lemma~\ref{lengths:le:regular} to this new ball with the sets $G_i$, choosing the new radii $\delta_i$ so slowly that $q_i/s_i\ll\delta_i$. At scale $\delta_i s_i$ the limit is $\R^l$. A fixed fraction belongs to $G_i$. Apply Lemma~\ref{lengths:le:split} there and take centers in this fraction. At scale $q_i$ their pointed limits split off $\R^l$. Yet they are isometric to $\R^k\times K$. This is impossible, since all lines in the product with a compact factor are constant in the compact component. Hence $Y$ is a point.
+
+\end{proof}
+
+\begin{lemma}\label{lengths:T9}\label{lengths:le:vol}
+Under the assumptions of Lemma~\ref{lengths:le:bridge}, for any given $\eta>0$ we may additionally retain
+\begin{equation}\label{lengths:eq:V}
+        V_x(t)\asymp t^k V_{p_i}(1)
+                  \qquad (q_i\le t\le1)
+\end{equation}
+outside an exceptional set of relative measure at most $\eta$, with constants independent of $i$.
+\end{lemma}
+\begin{proof}
+Use the pushforward
+\[
+              \nu_i=(f_i)_*(1_{B_2(p_i)}m_i)
+\]
+on $\R^k$, with uniformly bounded support after centering. Two elementary density estimates suffice. Apart from an arbitrarily small $\nu_i$-mass, for all $0<t\le1$,
+\begin{equation}\label{lengths:eq:density}
+                      c t^k\le \nu_i(B_t(y))\le C t^k .
+\end{equation}
+In the upper estimate we only need this for sufficiently large $i$. For the lower estimate cover the bad set by balls of five times smaller radius than the witnessing radii, extract a disjoint subfamily whose fivefold dilates cover, and sum the bounds using boundedness of the support.
+
+For the upper estimate we explain the needed uniform absolute continuity, allowing a remainder of mass tending to zero. Write $U_a=\nabla f_{i,a}$ and $G_{ab}=\ip{U_a}{U_b}$. Use a Lipschitz cutoff $\chi$ supported inside $B_3(p_i)$, equal to one on $B_2(p_i)$, times a smooth cutoff in $G$ supported close to the identity and equal to one closer to it. Denote the product by $\psi$. The pushforward of $\psi m_i$ has first distributional derivatives bounded as measures. Indeed, differentiate a test function in slot $a$ by integrating by parts upstairs against
+\[
+                      \psi\sum_b(G^{-1})_{ab} U_b .
+\]
+The divergence is bounded in $L^1(m_i)$ by the Hessian and gradient bounds. Thus this pushforward has a density uniformly bounded in $L^{k/(k-1)}$ by the Sobolev inequality for functions of bounded variation, with $L^\infty$ when $k=1$. One may convolve before applying the inequality. The part of $B_2$ where $\psi\ne1$ has mass tending to zero. The Euclidean weak maximal inequality for $\nu_i$ bounds the Lebesgue measure of the upper exceptional set by $C'/C$, so its $\nu_i$-mass is small as asserted.
+
+Use \eqref{lengths:eq:density} at $y=f_i(x)$ with $x\in E_i$, discarding a small fraction. The Lipschitz bound gives the upper bound of \eqref{lengths:eq:V}, using total mass and doubling when an enlarged radius is at least one. For the lower bound we claim that uniformly over $x\in E_i$,
+\[
+       f_i^{-1}(B_t(f_i(x)))\cap B_2(p_i)\subset B_{C' t}(x)
+                              \qquad(q_i\le t\le1).
+\]
+Otherwise there are pairs with distance $s_i$ and $t_i/s_i\to0$. The unit-scale convergence of the harmonic approximations gives $s_i\to0$. Then $q_i\ll s_i\ll1$ and \eqref{lengths:eq:bridge} makes the images of the two points have distance asymptotic to $s_i$, a contradiction. The lower bound follows from \eqref{lengths:eq:density} and doubling. This argument avoids summing a small error over an unbounded number of radii.
+\end{proof}
+
+\section{The finite list of scales}\label{lengths:S4}
+
+\begin{proposition}\label{lengths:T10}\label{lengths:pr:local}
+Given closed $M_i$ as above and sets of uniformly positive probability, after a subsequence there are centers $x_i$ in these sets and scales
+\[
+             D_i=R_{i,1}\gg R_{i,2}\gg\cdots\gg R_{i,m}>0
+\]
+with block sizes as in Theorem~\ref{lengths:th:seq}, satisfying both of its convergence assertions. Define $\tilde\ell_{i,j}=R_{i,h}$ for $k_{h-1}<j\le k_h$. At the chosen centers,
+\begin{equation}\label{lengths:eq:local}
+                V_{x_i}(t)\asymp\prod_{j=1}^n\min(t,\tilde\ell_{i,j})
+                                       \qquad (t>0)
+\end{equation}
+with constants independent of $i$ and $t$.
+\end{proposition}
+
+\begin{proof}
+Begin at diameter scale with a compact nontrivial limit and the given sets. We describe a step starting with unit balls at a scale $R$, sets of fixed positive fraction in them and a pointed measured limit of essential dimension $k$. Work in units of $R$. Lemma~\ref{lengths:le:regular} gives $\delta_i$-balls with a fixed positive fraction of the sets and Euclidean limit $\R^k$ in these new units. The volume law with exponent $k$ between $\delta_i$ and one and the corresponding convergence are uniform for all centers in the small balls. At the diameter step the starting ball can be taken to be all of $M_i$ up to a null set.
+
+If $k=n$, apply Lemma~\ref{lengths:le:split} in the new balls and intersect with the prescribed sets. Every still smaller pointed limit at the retained centers splits off $\R^n$, hence is $\R^n$. By volume convergence \cite{Col} the $\delta_i$-scale ball volumes there, in units of $R$, are comparable with $\delta_i^n$. This holds for every sequence of centers in the small balls by recentering in the Euclidean limit. Bishop comparison gives the same two-sided bound at all smaller radii with the corresponding $n$-th powers. End the construction.
+
+If $k<n$, apply Lemmas~\ref{lengths:le:bridge} and \ref{lengths:le:vol} in the new balls, using an exceptional fraction smaller than half the available fraction. Retain the intersection. We have a new scale $q_i$ in units of $\delta_i R$. At this scale the pointed limits for retained centers have the prescribed product with a compact nontrivial factor. The volume law with exponent $k$ extends down to $q_i\delta_i$ in units of $R$ for these centers. The Euclidean convergence holds for any radii strictly intermediate in ratio between $q_i\delta_i$ and one. Indeed one may extract so that the ratio to $\delta_i$ tends to zero, a fixed positive value, or infinity, and apply the corresponding convergence in each case.
+
+Choose a ball of radius $q_i$ in the current Euclidean units, centered at one of the retained points, on which the retained set has fixed positive fraction. This follows by covering the set with such balls of bounded overlap from a separated net and using doubling on a fixed enlargement of the unit ball. Take its intersection with the retained set as the input to the next step. The new scale in original length units is $q_i\delta_i R$. Its pointed limit at the chosen center is a product with $\R^k$ and a compact nontrivial factor. Its essential dimension therefore strictly exceeds $k$. Recenterings by at most one at a later step only change the basepoint in this product.
+
+This procedure has at most $n$ steps since the dimensions increase. All later selections belong to the earlier retained sets. Hence the final centers have the asserted convergences and at them we have
+\[
+  \frac{V_{x_i}(s)}{V_{x_i}(R_{i,h})}
+       \asymp(s/R_{i,h})^{k_h},
+       \qquad R_{i,h+1}\le s\le R_{i,h},\quad s>0.
+\]
+The change of the center of the reference ball in this comparison costs a bounded factor by doubling. On the last interval the absolute volume is comparable with $s^n$ by the full-dimensional convergence. Multiply the comparisons starting at the last interval to obtain \eqref{lengths:eq:local}. For radii above the diameter both sides are constant.
+\end{proof}
+
+\section{Common lengths}\label{lengths:S5}
+
+Write
+\[
+      P_l(t)=\prod_{j=1}^n\min(t,l_j),\qquad
+                 D=l_1\ge\cdots\ge l_n>0 .
+\]
+For a fixed $\eta>0$, outside a subset of probability at most $\eta$ each $V_x$ admits a comparison to some $P_l$ with a constant $C(n,\eta)$. Here $l$ may depend on $x$. Otherwise choose a sequence on which sets of probability at least $\eta$ fail the comparison with constants tending to infinity and apply Proposition~\ref{lengths:pr:local}. The sets can be taken measurable by testing rational radii and taking an infimum of comparison constants over a countable dense set of normalized lengths. A multiplicative approximation of the lengths approximates the products uniformly in relative error.
+
+Introduce the $n+1$ functions
+\begin{equation}\label{lengths:eq:med}
+            A_k(x)=\sup_{t>0}\frac{V_x(t)}{t^k},
+                                 \qquad 0\le k\le n .
+\end{equation}
+They are positive, finite and measurable. In particular $A_0=\vol M$ and $A_n$ is the volume of the Euclidean unit ball. For any list $l$ as above
+\begin{equation}\label{lengths:eq:coeff}
+         \sup_{t>0}\frac{P_l(t)}{t^k}=\prod_{j=k+1}^n l_j,
+          \qquad P_l(t)=\min_{0\le k\le n}
+                           \left(t^k\prod_{j=k+1}^n l_j\right).
+\end{equation}
+Take a median $m_k$ of each $A_k$. By Proposition~\ref{lengths:pr:flow}, for each $0<\eta<1$,
+\[
+             A_k(x)\asymp_{n,\eta}m_k\qquad(0\le k\le n)
+\]
+simultaneously outside a set of probability at most $\eta$. Indeed a set lying far above the median could be compared to the set below or at the median and conversely. Use exceptional fractions less than $\eta/(2n+2)$ for the individual tails.
+
+\begin{proof}[Proof of Theorem~\ref{lengths:th:main}]
+Choose a reference point where both the individual product comparison and the median estimates hold with $\eta=1/4$. Take its comparison list for $\ell$. Its products in \eqref{lengths:eq:coeff} are comparable with $m_k$ by dimensional constants, proving also $\prod\ell_j\asymp_n\vol M$. For a general $\epsilon$ impose both comparisons with exceptional fraction $\epsilon/2$. By \eqref{lengths:eq:coeff} the resulting individual products are comparable with those of the reference point with constants depending only on $n,\epsilon$. This gives \eqref{lengths:eq:main} with one choice of lengths independent of $\epsilon$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lengths:th:seq}]
+Intersect the given sets with the sets in Theorem~\ref{lengths:th:main} using $\epsilon$ less than half the given lower fraction. Apply Proposition~\ref{lengths:pr:local} to that intersection. Equation \eqref{lengths:eq:coeff} applied twice, and division of successive products, show that $\ell_{i,j}/\tilde\ell_{i,j}$ stays bounded above and below for every $j$. Grouping comparable lengths gives exactly the same blocks. At each of the finitely many specified scales take a subsequence on which its ratio to the corresponding selected scale has a positive finite limit. This only rescales the product. The Euclidean assertions between successive blocks remain unchanged.
+\end{proof}
+
+\begin{corollary}\label{lengths:T11}\label{lengths:co:tails}
+The estimate $A_k(x)\asymp_{n,\epsilon}\prod_{j>k}\ell_j$ holds simultaneously outside probability $\epsilon$. In particular the products and hence lengths are determined up to dimensional factors by the medians. If $0<r\le R$ are in a single interval $[\ell_{k+1},\ell_k]$, then
+\[
+                        V_x(r)/V_x(R)\asymp_{n,\epsilon}(r/R)^k
+\]
+on the same type of set, using $\ell_{n+1}=0$.
+\end{corollary}
+\begin{proof}
+Apply \eqref{lengths:eq:coeff} and \eqref{lengths:eq:main}, or the proof with medians.
+\end{proof}

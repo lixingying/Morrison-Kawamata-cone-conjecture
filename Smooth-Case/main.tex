@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper,oneside,openany,reqno]{book}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=16pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{B1CCD1}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\hypersetup{pdftitle={The cone conjecture for smooth simply connected threefolds with trivial canonical bundle},pdfsubject={Research manuscript for independent verification}}
+\setcounter{tocdepth}{0}
+\newcommand{\groupheading}{}
+\newcommand{\beginpart}[1]{%
+ \clearpage
+ \refstepcounter{part}
+ \ifnum\value{part}=4\addtocontents{toc}{\protect\contentsbreak}\fi
+ \addcontentsline{toc}{part}{\thepart\hspace{1em}#1}%
+ \gdef\groupheading{\small\color{quiet}PART \thepart\qquad\MakeUppercase{#1}\par\vspace{.95em}\global\let\groupheading\empty}%
+}
+\setcounter{secnumdepth}{2}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}\thechapter\quad\textcolor{quiet}{\nouppercase{\leftmark}}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\chapter}[display]{\raggedright\sffamily\bfseries\color{ink}}{\groupheading\large\color{sea}CHAPTER\quad\thechapter}{.3em}{\huge}[\vspace{.35em}\color{cloud}\titlerule]
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\part}[display]{\sffamily\bfseries\raggedright\color{ink}}{\Large\color{sea}PART\quad\thepart}{.85em}{\fontsize{31}{36}\selectfont}[\vspace{.7em}\color{cloud}\titlerule]
+\titleformat{\section}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.25ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{chapter}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=6000
+\clubpenalty=6000
+\newcommand{\readingnote}[2]{%
+ \vfill
+ \par\noindent\textcolor{cloud}{\rule{\textwidth}{.8pt}}\par\vspace{7pt}
+ {\sffamily\bfseries\color{sea}#1\par}
+ \vspace{.5em}\begingroup\small\raggedright\setlength{\parskip}{.45em}#2\par\endgroup
+}
+\newcommand{\contentsbreak}{%
+ \readingnote{Where the three hypotheses enter}{%
+ \textbf{A.}\enspace Lemma~\ref{flat:lem:eff} identifies the effective cone with the rational hull. The minimum is defined on the full lattice in the closed cone before this identification.\par
+ \textbf{B.}\enspace The prime estimate of Theorem~\ref{fc:th:main} gives a neighborhood in Lemma~\ref{core:le:short}. This controls the functional on the dual ray. Theorem~\ref{fc:th:main} also bounds the cubic in the Hodge norm. Proposition~\ref{fc:square} controls classes with zero square.\par
+ \textbf{C.}\enspace Theorem~\ref{reallat:th:approx} handles bounded diameter. The unbounded diameter argument begins with the scales in Chapter~\ref{ch:lengths} and ends with the functional in Chapter~\ref{ch:dominant}.%
+ }
+ \clearpage
+ {\sffamily\bfseries\huge\color{ink}Contents\quad{\large\color{quiet}continued}\par}
+ \vspace{.35em}\noindent\textcolor{cloud}{\rule{\textwidth}{.8pt}}\par
+}
+\begin{document}
+\frontmatter
+\input{cover}
+\pagestyle{plain}
+\tableofcontents
+\readingnote{Where to check the passage to the cone}{%
+ Theorem~\ref{gap4:th:gap} assembles the arguments for the different dimensions of a metric limit. The dimensions in Parts IV--VI are real. The manifolds in the application have complex dimension three throughout.\par
+ Theorem~\ref{dominant:th:common} compares centers. Lemma~\ref{dominant:le:transport} compares the marked models. Both comparisons are needed before applying the conditional implication of Theorem~\ref{core:th:main} in Theorem~\ref{dominant:th:threefold}.
+}
+\mainmatter
+\pagestyle{fancy}
+\input{order}
+\backmatter
+\pagestyle{plain}
+\begingroup
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Q}{\mathbb Q}
+\phantomsection
+\addcontentsline{toc}{chapter}{References}
+\input{refs}
+\endgroup
+\end{document}
