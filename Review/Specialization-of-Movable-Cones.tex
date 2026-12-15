@@ -1,0 +1,440 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{Specialization of movable cones}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={Specialization of movable cones of Calabi-Yau threefolds}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Psef}{\operatorname{Psef}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Eff}{\operatorname{Eff}}
+\newcommand{\Mov}{\operatorname{Mov}}
+\newcommand{\PsAut}{\operatorname{PsAut}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\spc}{\operatorname{sp}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\NE}{\mathbb Z_{\ge0}}
+\newcommand{\Bir}{\operatorname{Bir}}
+\newcommand{\lh}{\ell_H}
+\begin{document}
+\notetitle{ALGEBRAIC REDUCTION}{Specialization of movable cones\\of Calabi--Yau threefolds}{Lifting pseudo-automorphisms and descending polyhedral domains}
+
+\noindent\textbf{Abstract.}
+For a fixed smoothing of a projective $\Q$-factorial terminal Calabi--Yau threefold with trivial canonical class and vanishing irregularity, we study the specialization of pseudo-automorphisms. A finite-index subgroup on the special fibre lifts to the given smoothing. The proof uses polarized finiteness for smooth threefolds and requires no cone conjecture. In a separate argument we descend the movable cone conjecture from the geometric generic fibre by a one-sided inequality and Dickson's lemma. We conclude with a conditional reduction for threefold pairs.
+
+\section{Statements and conventions}
+
+Write $R=\C[[t]]$, $T=\Spec R$ and $F=\C((t))$. Throughout Sections~1--6, let $X$ be a projective $\Q$-factorial terminal threefold with $K_X\sim0$ and $H^1(X,\OO_X)=0$. Fix a projective flat smoothing $\XX/T$ of $X$ with smooth geometric generic fibre $Y$. A pseudo-automorphism is a birational selfmap that is an isomorphism in codimension one. Use pushforward by strict transform for the actions on numerical divisor classes.
+
+\begin{theorem}[Lifting a group]\label{liftgroup}
+There are a specialization homomorphism $s:\PsAut(Y)\to\PsAut(X)$ and a specialization isomorphism $\spc:N^1(Y)_\R\to N^1(X)_\R$. Put
+\[
+        H=\{\gamma\in\PsAut(Y)\mid
+                 \spc\,\gamma_*=(s_\gamma)_*\,\spc\}.
+\]
+Then $s|_H$ is injective and $s(H)$ has finite index in $\PsAut(X)$. Every element of $H$ is defined over $F$ and extends to a birational selfmap over $T$ that is an isomorphism on open sets with complements of codimension at least two in each fibre. The elements of $s(H)\cap\Aut(X)$ lift to automorphisms over $T$.
+\end{theorem}
+
+These assertions concern the maps themselves. We will prove them without any assumption on a fundamental domain. Compare \cite[\S5]{Lutz} for a smooth special fibre.
+
+For a projective $\Q$-factorial klt Calabi--Yau pair $(V,\Delta)$ over $\C$ take $\Delta\ge0$ and $K_V+\Delta\equiv0$. Write $\Eff$ for the cone of effective real divisor classes and $\Mov$ for the \emph{closed} movable cone. Put $\Mov^e=\Mov\cap\Eff$ and $\Nef^e=\Nef\cap\Eff$. The movable and effective assertions ask for rational polyhedral fundamental domains on $\Mov^e$ and $\Eff$ under $\PsAut(V,\Delta)$. The nef assertion uses $\Aut(V,\Delta)$ on $\Nef^e$. We require disjoint interiors of translates for distinct numerical group elements. The movable and effective assertions are equivalent in dimension three and imply the nef assertion \cite[Theorems~1.4 and~6.1]{arXiv-2406.07307}.
+
+\begin{theorem}[Descent of the conjecture]\label{smooth:special}
+If the movable assertion holds on $Y$, it holds on $X$. In fact $s(H)$ acts on $\Mov^e(X)$ with a rational polyhedral fundamental domain.
+\end{theorem}
+
+\begin{theorem}\label{smooth:main}
+If the movable assertion holds for all smooth simply connected projective complex threefolds with trivial canonical bundle, all three assertions hold for every projective $\Q$-factorial klt Calabi--Yau threefold pair.
+\end{theorem}
+
+Theorem~\ref{smooth:special} has its own proof, independent of polarized finiteness. We identify $\overline F$ abstractly with $\C$ when applying complex results to the geometric generic fibres. This is possible by algebraic closedness, characteristic zero and transcendence degree.
+
+\section{Specialization of maps and divisors}
+
+Write $\XX$ for the chosen family. The fibres are geometrically integral, since the special fibre is integral and global functions on the geometric generic fibre are constant by semicontinuity. The total space is normal and Gorenstein by the fibre criteria, also after finite extension of complete discrete valuation rings. Its relative dualizing bundle is trivial. Indeed, terminal Gorenstein singularities are Cohen--Macaulay, so $H^2(\OO_X)=0$ by duality. Every line bundle on $X$ extends uniquely up to isomorphism by the two cohomology vanishings and Grothendieck existence \cite{EGA}. In particular $K_Y\sim0$ and $H^1(\OO_Y)=0$ by semicontinuity.
+
+\begin{lemma}\label{maps}
+Each $\gamma\in\PsAut(Y)$ is defined over a finite extension of the fraction field. Over its valuation ring the map is an isomorphism between open neighborhoods of the generic points of the special fibres. The induced map $s_\gamma$ on $X$ is a pseudo-automorphism. These maps define a homomorphism independent of the finite extensions.
+\end{lemma}
+\begin{proof}
+Descent to a finite extension follows from finite presentation. We prove the open-isomorphism assertion also for a birational map between the geometric generic fibres of two such families. In the proof we include a reduction from formal traits to algebraic curves.
+
+First consider two projective flat families over the local ring of a smooth complex curve, with terminal special fibres of trivial canonical bundle, smooth generic fibres of trivial canonical bundle and a birational map on the generic fibres. Each total space is normal and Gorenstein, with trivial relative dualizing bundle by cohomology and base change. Inversion of adjunction \cite[Theorem~5.50]{KM} gives a purely log terminal pair with the normal Cartier special fibre. An exceptional divisorial valuation centered in that fibre has discrepancy for the total space greater than
+$-1+\operatorname{ord}_E(t)\ge0$, where $t$ is a local parameter.
+
+Compare generators of the canonical bundles of the total spaces as rational forms on a common resolution. On the generic fibre a birational identification takes a nowhere vanishing canonical form to a constant multiple of the other by birational invariance of top forms. Thus the ratio is a unit times $t^b$ for some integer $b$. If the two special valuations differ, each is exceptional over the opposite total space, since the special fibres are irreducible and reduced. The orders of each generator along the opposite special divisor would both be positive. Those orders are $b$ and $-b$. Hence the two valuations agree.
+
+For the formal trait take the flat closure of the generic graph in the product of the families. Each projection is proper birational onto a normal total space and is an isomorphism near the generic point of its special fibre. In particular the special graph has a unique component dominating each side. The assertion that these are the same component depends only on the special graph with its projections.
+
+To check it, realize the two families and the graph by a point of a product of Hilbert schemes for fixed projective embeddings. Work over the reduced closure of the image of the generic point. The universal graph lies in the product of the universal families by flatness and the generic inclusion. Over a dense open the varieties are smooth geometrically integral with trivial canonical bundle, and the graph is geometrically integral with birational projections. Indeed these statements hold geometrically at the generic point, and spread out. For triviality use cohomology and base change and the evaluation of a generating top form. For the projections spread out the inverse maps on dense opens.
+
+Through the given special point choose an integral curve meeting this dense open, and normalize at a point over the special point. Such a curve is obtained by successive general hypersurface sections through the point. If the point is already in the open there is nothing to prove. The pulled-back graph is still flat and is the closure of its generic fibre. The curve argument shows that its special graph has a component dominating both sides. This is the original special graph, as required.
+
+The two projections consequently identify the generic points of the special fibres through an isomorphism of open neighborhoods in the total spaces. The specialization is a birational selfmap of $X$, hence small by terminality and $K_X\sim0$. Indeed the pullbacks of the canonical forms agree up to a scalar, so on a resolution exactly the same primes are exceptional on both sides. Restricting the open isomorphisms after further finite extension preserves the map. Composing them gives $s_{\delta\gamma}=s_\delta s_\gamma$.
+\end{proof}
+
+\begin{lemma}\label{pic}
+Restriction induces isomorphisms
+\[
+           \operatorname{Pic}(X)\ \longleftarrow\
+           \operatorname{Pic}(\XX)\ \longrightarrow\
+           \operatorname{Pic}(Y).
+\]
+They give an isomorphism $\spc:N^1(Y)_\R\to N^1(X)_\R$ defined over $\Q$. An effective integral divisor specializes to its effective special cycle.
+\end{lemma}
+\begin{proof}
+We already proved the left isomorphism, including after every finite extension of complete discrete valuation rings. On each such base change the total space is locally factorial. Indeed, it is regular except possibly at the isolated singular points of $X$. There the local ring has dimension four and is a complete intersection. The special ring is a hypersurface by \cite{Reid}, and the base parameter is a nonzerodivisor. Equivalently, lift a presentation of the completed local ring as in \eqref{smooth:double} below. Apply Grothendieck's local factoriality theorem \cite[Expos\'e XI, Corollaire~3.14]{SGA}.
+
+Every line bundle on the generic fibre over a finite extension now extends by closing a divisor. Two extensions differ by a vertical divisor up to linear equivalence. Such a divisor is a multiple of the principal special fibre. Thus restriction to this generic fibre is an isomorphism, compatibly with further extension. The transition maps on total Picard groups identify with the identity on $\operatorname{Pic}(X)$. Passing to the direct limit proves the right isomorphism. For both geometric fibres numerical triviality of line bundles is equivalent to torsion, by $H^1(\OO)=0$ and the theorem of the base. Tensor with $\R$.
+
+The closure of a prime is an effective Cartier divisor flat over the trait. Its restriction gives its special cycle, unchanged by further base extension. This proves the last claim by additivity.
+\end{proof}
+
+We record one consequence of Lemma~\ref{maps}. Suppose a generic pseudo-isomorphism between two such families takes the class of a relatively ample bundle to the class of a relatively ample bundle. We mean equality on the geometric generic fibres. Then after a finite extension the map extends to an isomorphism of families. Indeed it is small on total spaces by Lemma~\ref{maps} and generic smallness. After taking a common power the bundles agree under strict transform on the generic fibre by the torsion statement. They agree on the common open up to a multiple of the principal special fibre. Normality gives identical relative section algebras by extension in codimension two, hence an isomorphism by relative Proj. The extension is unique. If the generic map was defined over $F$, the extension descends, for instance by faithful flat descent of the graph closure.
+
+\section{Lifting a finite chain of flops}\label{smooth:S3}
+
+Recall the extension of line bundles from Section~2. The argument here uses the special feature that singular terminal Gorenstein threefold points are hypersurface double points \cite{Reid,Kollar}. 
+
+\begin{lemma}\label{smooth:T5}\label{smooth:contraction}
+Let \(f:X\to Z\) be a projective small flopping contraction. There is a projective morphism \(F:\XX\to\ZZ\) over \(T\), with \(\ZZ/T\) projective flat and normal, inducing \(f\) on the special fibre. It is birational and small on both fibres, allowing an isomorphism. The non-isomorphism locus in \(\ZZ\) is finite over \(T\).
+\end{lemma}
+\begin{proof}
+Let \(L=f^*A\) for a sufficiently ample Cartier divisor \(A\) on the normal \(Z\). Extend to \(\cL\) on \(\XX\). Every positive power of \(L\) has vanishing higher cohomology by Kawamata--Viehweg, so sections lift and commute with reduction. The lifted sections generate \(\cL\) by properness. Take
+\[
+             \ZZ=\Proj_T\bigoplus_{m\ge0} H^0(\XX,\cL^m).
+\]
+The algebra is finitely generated by semiampleness. It is torsion free over \(R\), and modulo \(t\) is the section algebra on \(Z\). Thus the target is flat with special fibre \(Z\) and the central map is \(f\). The generic map is birational since the bundle there is generated and big by constancy of the positive cube, and we use the full section algebra. The fibres of the target are normal by the section ring construction, hence so is the target. In either fibre the non-isomorphism locus on the target is precisely the locus of positive-dimensional fibres of \(F\) by normality and connectedness. This closed locus is proper with finite special fibre, hence finite over \(T\). The locus with fibres of dimension at least two is empty, again by properness. This proves smallness on each fibre and also on the total space.
+\end{proof}
+
+\begin{lemma}\label{smooth:T6}\label{smooth:flop}
+Let \(X^+\to Z\) be the elementary flop of \(f\). Over this same \(T\) there is a projective flat family \(\XX^+\to T\) with central map \(X^+\to Z\) and a small birational morphism \(F^+:\XX^+\to\ZZ\). The geometric generic fibre of \(\XX^+\) is smooth, related to that of \(\XX\) by an isomorphism in codimension one.
+\end{lemma}
+\begin{proof}
+Take a relatively very ample Cartier divisor \(H\) for \(F\), and consider the graded algebras on \(\ZZ\)
+\[
+        \mathcal A_\pm=\bigoplus_{j\ge0} F_*\OO_\XX(\pm jH).
+\]
+The positive algebra is finitely generated with relative Proj equal to \(\XX\). Since \(F\) is small, the degree \(j\) sheaves are \(\OO_\ZZ(\pm jD)\) for \(D=F_*H\), with their divisorial multiplications. This follows by extension across codimension at least two on the normal source. We check the negative algebra at the finitely many points \(p\) of \(Z\) over which \(f\) contracts curves.
+
+The threefold \(Z\) has \(K_Z\sim0\) by smallness and is terminal by discrepancy comparison. Such a \(p\) cannot be smooth, since a projective small contraction over a locally factorial germ would force its relatively ample divisor to be pulled back. Thus it is a hypersurface double point by \cite{Reid}. Set \(B=\widehat{\OO}_{\ZZ,p}\). Then
+\begin{equation}\label{smooth:double}
+             B\simeq R[[x,y,z,w]]/(x^2+g(y,z,w,t)).
+\end{equation}
+Indeed lift a minimal presentation of the special fibre. Lifts of its parameters give a surjection from the power series ring by completeness. Flatness modulo the parameter identifies the reduction of the kernel with the special principal ideal, so the kernel is principal by Nakayama. Choose a direction of order two in the special equation, use Weierstrass preparation and complete the square.
+
+The involution \(\iota:x\mapsto-x\) over \(R\) acts by \(-1\) on \(\Cl(B)\) as in \cite[Example~2.3]{Kollar}. For the quotient \(q\) onto a regular formal power series ring, \(D_B+\iota D_B=q^*q_*D_B\) is principal for every Weil divisor \(D_B\). Here \(B\) is normal by excellence. Flat completion takes the divisorial sheaves to reflexive modules, since flat base change commutes with the double dual of a finite module in this setting. The completed graded modules are the reflexive powers of the degree-one module with their natural products, by the same observation. Consequently
+\begin{equation}\label{smooth:alg}
+           \mathcal A_-\otimes B\simeq
+                          \iota^*(\mathcal A_+\otimes B)
+\end{equation}
+as graded algebras. A principal equivalence in degree one is used to its \(j\)-th power in degree \(j\), so that the identifications respect multiplication.
+
+This proves finite generation globally. Take an upper bound for the generating degrees after these finitely many completions and include degree one. In each degree the cokernel of the multiplication maps from those degrees is coherent. Its support is in the non-isomorphism locus, and misses all its special points by faithful flatness. Thus it is empty by properness over \(T\). Put
+\[
+                         \XX^+=\Proj_{\ZZ}\mathcal A_- .
+\]
+It agrees with the original family off the non-isomorphism locus. The graded pieces are \(R\)-torsion free, which proves flatness of \(\XX^+\) over \(T\) on homogeneous charts. At each completed target \eqref{smooth:alg} identifies its morphism with the twist of the original morphism by the involution over \(T\). It follows that its special and geometric generic contractions are small. Indeed any locus with larger fibre dimension is closed and would meet a completed special neighbourhood. The target locus in question is finite over \(T\).
+
+For clarity we check that this gives the prescribed central flop. The special fibre is normal, since after completion over the specified points it is the involution twist of the corresponding base change of \(X\), and it is unchanged elsewhere. Here completion of an excellent local ring is a regular morphism. Normality is preserved by this base change and descends by faithful flatness. The same statement about regularity shows smoothness of the generic fibre in characteristic zero. More explicitly, any point in the non-isomorphism locus specializes to one of the specified points, and admits a lift over the faithfully flat completion there. Over the generic point of \(T\) these lifts are regular by \eqref{smooth:alg}. Regularity descends to the original local rings. Elsewhere the generic fibre was already smooth. The birational identifications are the ones over the common open subset of the target.
+
+A sufficiently divisible twisting bundle of the negative Proj is relatively ample. On the central fibre it agrees off the small locus with the strict transform of \(-jH|_X\) for the corresponding \(j>0\), hence on the entire normal fibre as a divisorial sheaf. Its relative section algebra on the central target is determined by that common open set by smallness. This identifies the special contraction with \(X^+\to Z\) by uniqueness of the ample model. In particular we have not assumed cohomology and base change for negative powers of \(H\).
+\end{proof}
+
+We shall use the following consequence. If $f:X\dashrightarrow X'$ is a projective small modification with $X'$ $\Q$-factorial, the target is terminal with trivial canonical class by comparing the same rational volume form on both sides. Connect the two models by elementary flops \cite{arXiv-0704.1013,Kollar}, allowing a final isomorphism. All intermediate special fibres have $H^1(\OO)=0$ by rational singularities and birational invariance on resolutions. Lemmas~\ref{smooth:contraction} and~\ref{smooth:flop} give a family $\XX'$ with special fibre marked by $X'$, and a map $\Phi:\XX\dashrightarrow\XX'$ over this \emph{same} $T$, small on common open sets in both fibres. For the induced map $\phi:Y\dashrightarrow Y'$,
+\begin{equation}\label{eq:commute}
+                  \spc'\,\phi_* = f_*\,\spc .
+\end{equation}
+Indeed restriction and strict transform agree on the common open, which contains the generic points of all special prime divisors on the two sides. This argument applies at each step and is preserved by composition. For a final isomorphism we use it to identify the last special fibre with $X'$.
+
+\section{One-sided specialization and the open movable cone}
+
+Let $G=\PsAut(Y)$, $K=\PsAut(X)$, and put
+\[
+    U=\spc^{-1}(\operatorname{int}\Mov(X)),\qquad
+    F_\gamma=(s_\gamma^{-1})_*\,\spc\,\gamma_*
+    \quad(\gamma\in G).
+\]
+The set $U$ is open in the entire numerical space. A class is effective if it belongs to $\Eff$, with zero allowed.
+
+\begin{lemma}\label{order}
+One has $U\subset\Mov^e(Y)$. For $L\in U$ and every $\gamma\in G$,
+\[
+                       F_\gamma(L)-\spc(L)\in\Eff(X).
+\]
+\end{lemma}
+\begin{proof}
+The class $\spc(L)$ is big. By the locally rational polyhedral chamber decomposition in the big cone \cite{BCHM,arXiv-2406.07307}, on one projective small $\Q$-factorial modification $X'$ it is a nonnegative combination of big semiample Cartier classes. Indeed take a small nef model, use nearby rational classes in the nef face and apply the base point free theorem.
+
+Lift the modification as in \eqref{eq:commute}. On $X'$ take a generated positive multiple $B$ of a chosen generator. Extend it to the family. Vanishing of $H^1(X',B)$ by Kawamata--Viehweg lifts every section. Properness gives relative generation. In particular we get a movable generic class, still movable on $Y$ by smallness. Its specialization is the marked class of $B$, so these classes with the original coefficients, adjusted for the multiples, give $L$ by Lemma~\ref{pic}.
+
+Moreover, for any finite list of primes on $X$, choose a member of $|B|$ on $X'$ avoiding their transforms and lift that member. The lifted divisor has no vertical component. Returning to $Y$, its special cycle avoids the given primes by the common opens of Section~3. This conclusion concerns actual cycles, since they agree at the generic points of all the special primes.
+
+For $\gamma$ take the open isomorphism of Lemma~\ref{maps} after extending the trait. Use this avoidance with the finitely many special primes in the complement of its source open. On the open, the closures of our divisors before and after strict transform agree via the isomorphism, including their special cycles. Hence the new special cycle contains the entire transform under $s_\gamma$ of the old one. Any extra components are effective. Apply $(s_\gamma^{-1})_*$ and take the combination defining $L$.
+\end{proof}
+
+\begin{proposition}\label{overlap}
+If $U\cap\gamma_*U\ne\varnothing$, then $\gamma\in H$. Conversely, every element of $H$ preserves $U$. Thus the distinct translates of $U$ are disjoint.
+\end{proposition}
+\begin{proof}
+At every $L\in U$ with $\gamma_*L\in U$, apply Lemma~\ref{order} in both directions. After transport to $X$ the differences are opposite effective classes, hence both vanish. This gives $\spc\,\gamma_*L=(s_\gamma)_*\,\spc L$ on a nonempty open set, so the linear maps agree everywhere. The converse follows from invariance of the movable interior under $K$.
+\end{proof}
+
+\paragraph{The distinct translates in the big cone.}
+In fact every compact subset of the big cone on $Y$ meets only finitely many of the open sets $\gamma_*U$. This follows from Proposition~\ref{dickson} below, which does not assume any cone conjecture. Cover the compact set by finitely many full-dimensional rational polyhedral cones with nonzero points big, using small rational simplices. Their rational generators admit effective integral multiples. For each such cone $\Pi$, the condition $\Pi\cap\gamma_*U\ne\varnothing$ places $\gamma^{-1}$ in finitely many right cosets of $H$. Thus $\gamma_*U$ has only finitely many possibilities. This argument does not assert that the translates cover the big movable classes on $Y$.
+
+There is also an orbit interpretation. The inclusion of $U$ in the movable interior of $Y$ induces an injection
+\[
+         H\backslash U\ \lhook\joinrel\longrightarrow\
+                  G\backslash\operatorname{int}\Mov(Y).
+\]
+Indeed, any element relating two points of $U$ belongs to $H$ by Proposition~\ref{overlap}. By specialization the source identifies with $s(H)\backslash\operatorname{int}\Mov(X)$. Theorem~\ref{liftgroup} gives a finite-to-one map from this source onto the quotient by the full special group.
+
+\clearpage\begin{proposition}[Detecting movability by volume]\label{spvolume}
+For every big class $P$ on $Y$ one has
+\[
+                   \vol_Y(P)\le\vol_X(\spc P).
+\]
+If $P$ is also movable, equality holds if and only if $\spc P$ is movable. For rational big movable $P$ this is equivalent to surjectivity of restriction of sections to $X$ for all sufficiently divisible powers of a line bundle on $\XX$ representing a positive multiple of $P$ on $Y$.
+\end{proposition}
+\begin{proof}
+For a rational class clear denominators, extend a line bundle by Lemma~\ref{pic} and use semicontinuity for every multiple. Continuity proves the inequality for real classes.
+
+First note that each big movable $D$ on $X$ has a big movable lift $Q=\spc^{-1}D$ of the same volume. In the construction of Lemma~\ref{order}, the marked classes become nef on $X'$ and $Y'$. This works also on the movable boundary, since the construction only uses bigness and movability. Both volumes are the same cube by flatness, multilinearity and invariance under small modifications. For rational $D$, every sufficiently divisible multiple of the marked line bundle on $X'$ is nef and big, so sections lift by Kawamata--Viehweg vanishing. The spaces of sections over the trait and on the special fibre identify by restriction to common opens of the modifications and normality. These identifications commute with restriction to the special fibre. Here one can take strict transforms of line bundles on the total spaces by local factoriality.
+
+Now suppose $P$ is big movable on $Y$ and equality holds. Write $\spc P=D+E$ with $D$ big movable, $E$ effective and $\vol_X(D)=\vol_X(\spc P)$ by divisorial Zariski decomposition \cite{Nak}. Put $Q=\spc^{-1}D$. The segment $[Q,P]$ consists of big movable classes on $Y$. On the specialized segment volume is constant by monotonicity. On $Y$ it is at most that constant by semicontinuity and at least that constant by concavity of $\vol_Y^{1/3}$. A nontrivial segment would have a nontrivial subinterval on one nef model by local finiteness in the big cone. On a resolution the nef classes there have constant positive cube, contrary to strict concavity off proportional rays \cite[Corollary~E]{BFJ}. Thus $P=Q$.
+
+For rational $P$ the section-lifting assertion follows from the first step. Conversely, equality of section dimensions on a divisible subsequence gives equality of volumes. In this argument global sections over the trait are torsion free over $R$ and base change to the fraction field, so surjectivity gives the required equality of dimensions.
+\end{proof}
+
+\begin{corollary}[Comparison of prime degrees]\label{spdegree}
+For $V=X$ or $Y$ and a big class $A$ on $V$, put
+\[
+              u_V(A)=\vol_V(A)^{1/3},\qquad
+              b_V(A)=\inf_{E\text{ prime on }V} (du_V)_A(E).
+\]
+For every big movable $D$ on $X$ and $Q=\spc^{-1}D$,
+\[
+          (du_Y)_Q=(du_X)_D\circ\spc,\qquad b_X(D)\le b_Y(Q).
+\]
+In particular a uniform upper bound on the infimum of normalized prime degrees on ample rational rays of the small models of $Y$ gives the same bound on the corresponding rays for $X$.
+\end{corollary}
+\begin{proof}
+The differentiable function $u_X\circ\spc-u_Y$ is nonnegative near $Q$ and zero there, so its differential vanishes there. Differentiability on normal models follows by pulling back to resolutions \cite{BFJ}. Each prime on $Y$ specializes to a nonempty sum of prime divisors on $X$ with positive integral multiplicities. Nonemptiness follows, for example, by constancy of the degree for a relative polarization. Since the derivative of $u_X$ is nonnegative on effective classes, this proves the inequality.
+
+On a marked model where $D$ is ample and $D^3=1$, its differential pairs with $E$ as $D^2E$. Small modifications identify primes and preserve volume. An ample rational ray on the marked special model extends to an ample rational ray on its generic model by openness of ampleness. Apply the inequality on these models.
+\end{proof}
+
+\clearpage\section{A finite-index subgroup lifts to the smoothing}
+
+\begin{proof}[Proof of Theorem~\ref{liftgroup}]
+\emph{Finite stabilizers.}
+Fix the class $A$ of an ample line bundle on $X$. Its stabilizer in $K$ is finite. A pseudo-automorphism preserving an ample class is regular by comparing section rings of sufficiently divisible multiples. The regular stabilizer is of finite type by the Hilbert polynomial of graphs for the product polarization. Its Lie algebra vanishes. Indeed contraction with a volume form takes a vector field to a reflexive two-form. This extends to a resolution by \cite[Theorem~1.4]{GKKP}, where it vanishes by Hodge symmetry, rational singularities and $H^2(\OO_X)=0$. The same proof applies to $Y$.
+
+\emph{Finite index.}
+For $k\in K$ consider $x_k=\spc^{-1}(k_*A)\in U$. Lift the marking $k^{-1}:X\dashrightarrow X$ as in \eqref{eq:commute}, getting $\phi_k:Y\dashrightarrow Y_k$ with special target identified with $X$. Extend $A$ on this target. It is relatively ample by openness, so the resulting class $A_k$ on $Y_k$ is ample. By \eqref{eq:commute} we have
+\[
+                       (\phi_k)_*x_k=A_k,\qquad A_k^3=A^3,
+\]
+the second equality by flatness.
+
+All the $Y_k$ are smooth projective minimal models of the fixed threefold $Y$ with trivial canonical class and vanishing $H^1(\OO)$ and $H^2(\OO)$. By \cite[Corollaries~4.4 and~4.5]{Sz} only finitely many polarized types $(Y_k,A_k)$ occur up to isomorphism. The first corollary supplies finitely many underlying models with this bound on the cube. The second supplies finitely many polarizations modulo automorphisms on each model. We use the same field identification for all of them.
+
+Choose one index $r$ per type. If $k$ has type $r$, a polarized isomorphism $u:Y_r\to Y_k$ gives $\gamma=\phi_k^{-1}u\phi_r$ with $\gamma_*x_r=x_k$. Proposition~\ref{overlap} gives $\gamma\in H$. Hence
+\[
+                         k_*A=(s_\gamma r)_*A .
+\]
+Thus $K$ is covered by the finitely many right cosets $s(H)ra$ as $r$ varies over the chosen indices and $a$ over the finite stabilizer of $A$.
+
+\emph{Trivial kernel.}
+Suppose $\gamma\in H$ and $s_\gamma=1$. Then $\gamma_*$ fixes every numerical class by Lemma~\ref{pic}. Thus $\gamma$ is a finite-order automorphism of $Y$. It preserves the generic class of a relatively ample bundle on $\XX$. By the observation following Lemma~\ref{pic} it extends after a finite base change to an automorphism reducing to the identity.
+
+Such an automorphism is trivial. For example, take the tensor product of the translates of a relatively ample bundle by the finite cyclic group it generates. A sufficiently high power gives a complete relative embedding with base change. The resulting projective matrix reduces to the identity on the special projective space, since the induced action on the restricted line bundle over the identity is scalar. A torsion element of this congruence kernel in characteristic zero is trivial. Indeed, scale a representative to have first diagonal entry one. If its first nonscalar term has order $m>0$ in the new parameter, its $n$-th power multiplies that term by $n$ modulo order $m+1$. This proves injectivity.
+
+\emph{Descent and extension.}
+The Galois group of $\overline F/F$ acts trivially on $\operatorname{Pic}(Y)$ by Lemma~\ref{pic}, and $s$ is unchanged by Galois conjugation since the residue field is $\C$. Thus each conjugate of an element of $H$ belongs to $H$ and has the same specialization. Injectivity gives descent to $F$.
+
+For $\gamma\in H$ lift $s_\gamma$ by a chain as in \eqref{eq:commute} with generic map $\phi:Y\dashrightarrow Y'$. Then $\gamma\phi^{-1}:Y'\dashrightarrow Y$ takes the generic extension of $A$ to the generic extension of $A$, by \eqref{eq:commute} and compatibility. It extends to an isomorphism of families over $T$ by the observation after Lemma~\ref{pic}. Composing gives the required map. If $s_\gamma$ is regular, use the original family with its special marking changed by this isomorphism, so that no flop is needed. Uniqueness as rational maps makes the lifting a group homomorphism.
+\end{proof}
+
+\section{Descent by comparison of degrees}
+
+\begin{proposition}\label{dickson}
+Let $\Pi=\sum_{j=1}^m\R_{\ge0}G_j\subset\Eff(Y)$ be full dimensional, with effective integral generators. The set of $\gamma\in G$ for which $\gamma_*\Pi$ meets $U$ is contained in finitely many right cosets of $H$.
+\end{proposition}
+\begin{proof}
+Fix a very ample divisor $B$ on $X$ and put $\ell(D)=B^2D$. For every $\gamma$, form the tuple
+\[
+             q_\gamma=\big(\ell(F_\gamma(G_j))\big)_{j=1}^m\in\NE^m .
+\]
+The entries are nonnegative integers by effectiveness and integrality of cycles. Every subset of $\NE^m$ has finitely many minimal elements for the componentwise order, by Dickson's lemma. Indeed an infinite sequence of distinct minima would have a nondecreasing subsequence by successive extraction in each coordinate. Every tuple dominates a minimum since the set below it is finite. Choose one $\delta$ per minimal tuple.
+
+For any $\gamma$ choose such a $\delta$ with $q_\delta\le q_\gamma$. For $P\in\Pi$ with $L=\gamma_*P\in U$, apply Lemma~\ref{order} to $L$ with $\delta\gamma^{-1}$. Applying $(s_\gamma^{-1})_*$ gives
+\[
+              F_\delta(P)-F_\gamma(P)\in\Eff(X).
+\]
+Its $B^2$-degree is nonpositive by the tuple inequality. Thus $F_\delta(P)=F_\gamma(P)$. The same $\delta$ works for all such $P$, including points on the boundary. If $\gamma_*\Pi$ meets $U$, these $P$ span the numerical space by openness and full dimension. Hence $F_\delta=F_\gamma$ and $\gamma\delta^{-1}\in H$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{smooth:special}]
+Take a rational polyhedral domain $\Pi\subset\Mov^e(Y)$ for the generic action. It is full dimensional since the numerical group is countable and its translates cover an open cone. Its generators can be taken effective integral by rational linear algebra on finite nonnegative real presentations of the rational rays. Proposition~\ref{dickson} and Lemma~\ref{order} give a finite set $D\subset G$ such that
+\[
+    \Sigma=\sum_{\delta\in D}\spc(\delta_*\Pi)\subset\Eff(X),
+           \qquad s(H)\Sigma\supset\operatorname{int}\Mov(X).
+\]
+Indeed $L\in U$ lies in some $\gamma_*\Pi$ and $\gamma=h\delta$ with $h\in H$. Now specialize using compatibility of $h$. The cone $\Sigma$ is rational polyhedral, though it may contain classes outside the movable cone.
+
+Enlarge $\Sigma$ by a full-dimensional rational polyhedral cone generated by ample classes. By \cite[Proposition~4.13]{arXiv-2406.07307}, only finitely many Mori chambers have interiors meeting the enlarged cone and the intersections with these chambers are rational polyhedral. The required good minimal models exist in dimension three. Keep the intersections for small modifications only, and take their conical sum $P$. This lies in $\Mov^e(X)$. It contains every point of $\Sigma\cap\operatorname{int}\Mov(X)$. Indeed approximate such a point inside both interiors by points ample on small models, using local finiteness of the big chamber decomposition. One of the finitely many closed polyhedral intersections contains a subsequence.
+
+Consequently $s(H)P$ covers the movable interior. The open-cone criterion \cite[Propositions~3.1 and~3.3]{arXiv-2406.07307} gives a rational polyhedral fundamental domain on the rational hull of the closed movable cone. The translates of $P$ cover that hull, which equals $\Mov^e(X)$ by this inclusion and \cite[Corollary~4.12]{arXiv-2406.07307}. The same argument applies to the full group $K$.
+\end{proof}
+
+\paragraph{Formal verification.}
+The companion file \texttt{Specialization.lean} proves the abstract overlap, finite-coset and covering arguments, as well as the finite-index and lifting implications from finitely many types. It takes the geometric inputs, including the one-sided inequality, as hypotheses.
+
+\section{Descent under a finite quotient}
+
+We include the part of \cite[Lemma~1 and \S2]{ConeConjecture} needed for the reduction. This version makes no smoothability or irregularity assumption on the variety downstairs.
+
+\begin{proposition}\label{smooth:finite}
+Suppose $p:W\to V$ factors as a projective small birational morphism onto a normal variety $Z$ followed by a finite Galois quotient of group $H$ onto $V$. Let $W,V$ be projective $\Q$-factorial klt varieties with numerically trivial canonical classes. The effective assertion for $W$ implies that for $V$.
+\end{proposition}
+\begin{proof}
+Use the induced embedding $H\subset G=\PsAut(W)$ and write $\rho$ for the action on numerical divisor classes by pushforward. It preserves the lattice generated by integral Weil classes. Pullback by $p$ is injective since curves downstairs are dominated by curves upstairs. No prime divisor is contracted by $p$, so for every integral divisor $D$ on $W$ one has
+\[
+          p^*p_*D=\sum_{h\in H}h_*D .
+\]
+This also shows that pushforward is well defined numerically. Thus pullback identifies the space downstairs with $F=N^1(W)_\R^H$ and the effective cone with $\Eff(W)\cap F$. The big cone downstairs corresponds to the intersection of the big cone with $F$ by the volume formula for generically finite pullback.
+
+The subgroup $A=\Aut^0(W)(\C)$ is divisible abelian with finite torsion of each fixed order by \cite[Lemma~2.15]{Druel}. Also $A$ has finite index in $\ker\rho$. Indeed if $g_*[H_0]=[H_0]$ for an ample Cartier divisor $H_0$, choose $m>0$ making $mg_*H_0$ Cartier, hence ample by numerical equivalence. Strict transform and normality identify the section rings of $mH_0$ and $mg_*H_0$ degree by degree. Taking $\operatorname{Proj}$ extends $g$ regularly. No linear equivalence between the two polarizations is required. The regular stabilizer has finite type since its graphs have fixed Hilbert polynomial for the product polarization. The connected component acts trivially on the lattice. Conjugation by $G$ preserves $A$ since every conjugate is divisible, is contained in the kernel and hence has trivial image in its finite component group.
+
+Let $\Pi\subset\Eff(W)$ be the given polyhedral domain, and let $C^\circ$ denote the big cone. For $x\in F\cap C^\circ$ choose $\gamma\in G$ with $\gamma^{-1}x\in\Pi$. The elements $\rho(\gamma^{-1}h\gamma)$ for $h\in H$ belong to a fixed finite set by the Siegel property \cite[Theorem~3.8]{Loo}. In detail, their translates of $\Pi$ meet $\Pi$ in $C^\circ$. Apply the theorem to relative interiors of the finitely many faces meeting $C^\circ$, whose smallest containing face in the rational hull is the full cone. Its pointwise stabilizer in the numerical image is trivial. Only finitely many marked homomorphisms $h\mapsto\gamma^{-1}h\gamma$ modulo $A$ can therefore occur.
+
+Fix one such homomorphism modulo $A$ and one lift $r_0$. Every other lift has the form $r(h)=a_h r_0(h)$ with $a_h\in A$ satisfying $a_{hk}=a_h+h a_k$, using additive notation for $A$ and the action through $r_0$. Set $m=|H|$ and choose $t\in A$ with $mt=\sum_k a_k$. Summation gives $m(a_h-t+ht)=0$. Conjugating by $t^{-1}$ reduces the differences to the finite group $A[m]$. Hence the marked homomorphisms have only finitely many $A$-conjugacy classes.
+
+Choose representatives coming from $\gamma_1,\ldots,\gamma_s$. For some $a\in A$ and some $i$, one has $\gamma a\gamma_i^{-1}\in Z_G(H)$, the centralizer. As $A$ acts trivially on classes, translates under this centralizer of
+\[
+                  \sum_{i=1}^s(\gamma_i\Pi\cap F)
+\]
+cover $F\cap C^\circ$. A centralizing map descends to a pseudo-automorphism of $V$. On $Z$ it is a birational map that is an isomorphism in codimension one. Intersect the open sets of definition of it and its inverse with their finitely many $H$-translates and take the quotient. The complements still have codimension at least two. The descended action agrees through $p^*$ with the numerical action on $F$. The displayed cone is rational polyhedral and effective. Use the open-cone criterion of \cite[Propositions~3.1 and~3.3]{arXiv-2406.07307} to obtain the assertion.
+\end{proof}
+
+\section{Returning to pairs}
+
+\begin{proof}[Proof of Theorem~\ref{smooth:main}]
+First let \(Y\) be smooth with \(K_Y\sim0\). If it has positive augmented irregularity, apply \cite[Corollary~1.5(a)]{arXiv-2501.10239}. Otherwise its fundamental group is finite by the Beauville--Bogomolov decomposition \cite{Bea}. The universal cover is finite étale with trivial canonical class. The hypothesis, the equivalence of the effective and movable assertions, and Proposition~\ref{smooth:finite} give the conclusion for \(Y\).
+
+Next let \(X\) be terminal with \(K_X\sim0\). Positive irregularity is covered by the same result of Xu. Otherwise a projective smoothing as in Theorem~\ref{smooth:special} exists by \cite{NS,Min}. In detail, the singularities are isolated hypersurface points, so local deformations are unobstructed and smoothable. The global smoothing theorem applies by \(\Q\)-factoriality and \(H^1(\OO)=0\). Complete the deformation along a smoothing arc. The ample bundle lifts to all thickenings by \(H^2(\OO)=0\), and algebraization with this polarization gives a projective family over \(R\). Apply Theorem~\ref{smooth:special}.
+
+For a klt \(V\) with \(K_V\equiv0\), take its cyclic index-one cover \(Z\to V\), using abundance for numerical dimension zero. Its canonical divisor is trivial and \(Z\) is canonical. Take a projective small \(\Q\)-factorialization \(W\to Z\) followed by a projective crepant \(\Q\)-factorial terminalization \(X\to W\) \cite{BCHM}. The assertion on \(X\) just proved implies it on \(W\). Here are details of this descent. By \cite[Theorem~6.1]{arXiv-2406.07307} there are only finitely many isomorphism classes of \(\Q\)-factorial birational contraction targets of \(X\), and each satisfies the nef assertion by the Mori chamber assertion and its descent \cite[\S5.2]{arXiv-2406.07307}. Each small modification of \(W\) is such a target. Hence the same theorem applied to \(W\) gives the movable and effective assertions there. This is also the descent mechanism for Morrison--Kawamata dream spaces in \cite[Theorems~1.6--1.7]{arXiv-2512.01516}. Now apply Proposition~\ref{smooth:finite} to \(W\to Z\to V\).
+
+Finally let \((V,\Delta)\) have nonzero boundary. Replace the boundary by a rational one with the same support, preserving klt and numerical triviality by rational linear algebra. The two groups have a common finite-index subgroup fixing each component, which suffices for the covering criterion by taking finitely many coset translates. By abundance \(K_V+\Delta\sim_\Q0\) for the replacement. For \(\kappa(-K_V)\ge1\) use \cite[Theorem~1.9]{arXiv-2405.20899}. Otherwise run a program for \(K_V+(1+\delta)\Delta\sim_\Q\delta\Delta\) with a sufficiently small rational \(\delta>0\), to a good minimal model. The steps are crepant for the original Calabi--Yau relation. Every divisorial step contracts a component of the current boundary by negativity on covering curves. Thus the movable assertion passes in both directions by \cite[Theorem~1.3]{arXiv-2405.20899}, with the threefold good model input. At a flip, strict transform identifies the closed movable cones, the effective cones and the pseudo-automorphism actions. The final transformed boundary is effective and semiample of Iitaka dimension zero, so is zero. The remaining case was just proved.
+\end{proof}
+\begin{thebibliography}{99}\small\raggedright
+
+\bibitem{Bea} A. Beauville, \emph{Variétés kählériennes dont la première classe de Chern est nulle}, J. Differential Geom. 18 (1983), 755--782.
+
+\bibitem{BCHM} C. Birkar, P. Cascini, C. Hacon and J. McKernan, \emph{Existence of minimal models for varieties of log general type}, J. Amer. Math. Soc. 23 (2010), 405--468.
+
+\bibitem{BFJ} S. Boucksom, C. Favre and M. Jonsson, \emph{Differentiability of volumes of divisors and a problem of Teissier}, J. Algebraic Geom. 18 (2009), 279--308.
+
+\bibitem{arXiv-2512.01516} S. R. Choi, X. Li, Z. Li and C. Zhou, \href{https://arxiv.org/html/2512.01516v2}{\emph{On the Morrison--Kawamata dream space and its applications}}.
+
+\bibitem{Druel} S. Druel, \href{https://arxiv.org/abs/1809.06905}{\emph{Codimension one foliations with numerically trivial canonical class on singular spaces}}, Lemma~2.15.
+
+\bibitem{arXiv-2406.07307} C. Gachet, H.-Y. Lin, I. Stenger and L. Wang, \href{https://arxiv.org/html/2406.07307v2}{\emph{The effective cone conjecture for Calabi--Yau pairs}}.
+
+\bibitem{GKKP} D. Greb, S. Kebekus, S. J. Kov\'acs and T. Peternell, \href{https://arxiv.org/abs/1003.2913}{\emph{Differential forms on log canonical spaces}}, Publ. Math. IH\'ES 114 (2011), 87--169.
+
+\bibitem{EGA} A. Grothendieck and J. Dieudonné, \emph{Éléments de géométrie algébrique III}, Part 1, Publ. Math. IHÉS 11 (1961), \S5.
+
+\bibitem{SGA} A. Grothendieck, \href{https://webusers.imj-prg.fr/~leila.schneps/grothendieckcircle/SGA2.pdf}{\emph{Cohomologie locale des faisceaux coh\'erents et th\'eor\`emes de Lefschetz locaux et globaux}}, SGA~2, Expos\'e XI.
+
+\bibitem{arXiv-0704.1013} Y. Kawamata, \emph{Flops connect minimal models}, \href{https://arxiv.org/abs/0704.1013}{arXiv:0704.1013}.
+
+\bibitem{KM} J. Kollár and S. Mori, \emph{Birational geometry of algebraic varieties}, Cambridge Univ. Press, 1998.
+
+\bibitem{Kollar} J. Kollár, \emph{Flops}, \href{https://doi.org/10.1017/S0027763000001240}{Nagoya Math. J. 113 (1989), 15--36}.
+
+\bibitem{Loo} E. Looijenga, \href{https://webspace.science.uu.nl/~looij101/conepaper.pdf}{\emph{Discrete automorphism groups of convex cones of finite type}}, Compos. Math. 150 (2014), 1939--1962.
+
+\bibitem{Lutz} W. Lutz, \href{https://arxiv.org/abs/2410.05949}{\emph{The Morrison cone conjecture under deformation}}, arXiv:2410.05949.
+
+\bibitem{Min} T. Minagawa, \href{https://www.ms.u-tokyo.ac.jp/journal/pdf/jms060205.pdf}{\emph{Deformations of \(\Q\)-Calabi--Yau 3-folds and \(\Q\)-Fano 3-folds of Fano index 1}}, J. Math. Sci. Univ. Tokyo 6 (1999), 397--414, Theorem~0.3.
+
+\bibitem{Nak} N. Nakayama, \emph{Zariski-decomposition and abundance}, MSJ Memoirs 14, 2004.
+
+\bibitem{NS} Y. Namikawa and J. H. M. Steenbrink, \emph{Global smoothing of Calabi--Yau threefolds}, Invent. Math. 122 (1995), 403--419.
+
+\bibitem{Reid} M. Reid, \emph{Young person's guide to canonical singularities}, Proc. Sympos. Pure Math. 46, Part 1 (1987), 345--414.
+
+\bibitem{Sz} B. Szendr\H oi, \href{https://arxiv.org/pdf/alg-geom/9708011}{\emph{Some finiteness results for Calabi--Yau threefolds}}, J. London Math. Soc. 60 (1999), 689--699.
+
+\bibitem{arXiv-2405.20899} F. Xu, \href{https://arxiv.org/html/2405.20899v3}{\emph{On the cone conjecture for pairs of large Kodaira dimension}}.
+
+\bibitem{arXiv-2501.10239} F. Xu, \href{https://arxiv.org/html/2501.10239v2}{\emph{On finiteness of fiber space structures of klt Calabi--Yau pairs in dimension 3}}.
+
+\bibitem{ConeConjecture} \emph{Finite quotients and threefold cases of the Morrison--Kawamata cone conjecture}, working paper, project file \texttt{ConeConjecture.pdf}, 12 December 2026.
+
+\end{thebibliography}
+
+\end{document}

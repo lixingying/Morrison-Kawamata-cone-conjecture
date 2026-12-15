@@ -324,7 +324,7 @@ Thus the final rank-two implication needs neither input \inp{B} nor compactness 
 \section{Guide to the geometric arguments}\label{intro:review}
 
 \paragraph{Divisors.}
-For \inp{B}, cut a prime by a general high surface. A very negative self-intersection forces high order of vanishing of one determinant at every point of the cut. This is Proposition~\ref{flat:prop:surface}. For \inp{A}, use a jet determinant over the complex numbers on a projective bundle over a product. Scaling one summand forces a single fibre monomial. Extra vanishing comes from thickening a section over the diagonal. This gives Proposition~\ref{flat:prop:nef} on nef divisors and then Lemma~\ref{flat:lem:eff}.
+For \inp{B}, cut a prime by a general high surface. A very negative self-intersection forces all maximal minors of a map given by polar forms to vanish to high order along the cut. This is Proposition~\ref{flat:prop:surface}. For \inp{A}, use a jet determinant over the complex numbers on a projective bundle over a product. Scaling one summand forces a single fibre monomial. Extra vanishing comes from thickening a section over the diagonal. This gives Proposition~\ref{flat:prop:nef} on nef divisors and then Lemma~\ref{flat:lem:eff}.
 
 The metric argument uses two consequences of intersection theory. First, \inp{B} gives a ball in the movable interior and bounds the norm of the real cubic on each incident chamber. Second, if a nonzero class has zero square on even one marked model, one of its two signs belongs to $C$, by Proposition~\ref{fc:square}. The second fact is independent of \inp{B}.
 
@@ -334,11 +334,11 @@ For \inp{C} choose the Ricci-flat metric in each ample class $P\in\M$. The fixed
 Let $\lambda_2^0$ be the least ordinary harmonic $L^2$ norm among integral two-classes nonzero modulo torsion with zero real cup square. When the set is empty put $\lambda_2^0=\infty$. The second fact and the Hodge formula give $\lambda_2^0\ge\sqrt{3/2}\,b(P)$. The polarized Hodge lattice in degree three is unchanged by the flops. In the simply connected case all of degree three is primitive, so the ordinary minimum $\lambda_3$ in that degree is a fixed positive number. The two estimates behave differently under changes of scale.
 
 \paragraph{Local tests.}
-If a closed integral $j$-form has bounded norm in length units $s$ and support in a ball of bounded radius in these units, its ordinary harmonic norm is at most
+If a closed integral $j$-form has bounded pointwise norm in length units $s$ and support in a ball of bounded radius in these units, its ordinary harmonic norm is at most
 \[
                     C\,\frac{\vol_g(B_s)^{1/2}}{s^j}.
 \]
-In dimension six, for $j=2$ this tends uniformly to zero as the diameter diverges at fixed total volume, by Lemma~\ref{reallat:le:small}. For $j=3$ one needs collapse at the scale $s$. This distinction accounts for the use of several scales. In a collapse our degree-two tests have zero square or come in disjoint families as in Theorem~\ref{tube:T1}. At shrinking radii in the bounded diameter case we use the real cubic bound instead. The local argument at singular points is in Chapters~\ref{ch:pri}--\ref{ch:short2}, especially Lemma~\ref{short2:compactclass}.
+In dimension six, for $j=2$ this tends uniformly to zero as the diameter diverges at fixed total volume, by Lemma~\ref{reallat:le:small}. For $j=3$ one needs collapse at the scale $s$. This distinction accounts for the use of several scales. In a collapse our degree-two tests have zero square. For sums over a graph this follows from moving two bumps together on the product of the graph with itself in Lemma~\ref{sweep:T2}. At shrinking radii in the bounded diameter case we use the real cubic bound instead. The local argument at singular points is in Chapters~\ref{ch:pri}--\ref{ch:short2}, especially Lemma~\ref{short2:compactclass}.
 
 \paragraph{Six lengths.}
 For a sequence of Ricci-flat metrics write
@@ -353,18 +353,18 @@ A bump in four coordinates defines an integral covector on the divisor lattice. 
 \[
   \ell_4/\ell_5\to\infty,\qquad \ell_5\ell_6\to0 .
 \]
-The period then has size comparable to $\ell_5\ell_6$, regardless of whether $\ell_4$ grows or shrinks.
+The common period $\tau$ is comparable to $\ell_5\ell_6$ and satisfies $\tau=o(L^{-2/5})$. Proposition~\ref{dominant:pr:dual} recovers it from ball volumes throughout the intermediate range.
 
 Consider the block containing $\ell_3$. At most two directions are longer. With two lines the parallel tensors give a full frame and the compact factor is a flat torus. With fewer lines the proof examines limits of real dimension three, four or five and a possible noncollapsed cylinder.
 
 \begin{itemize}
 \item In dimension five Chapters~\ref{ch:five}--\ref{ch:cyl} test the complex volume form using the orientation cover and a primitive on one thin band. In dimension four Chapter~\ref{ch:sweep} moves a four-dimensional bump to test the same form in degree three.
 \item In dimension three there is a complex horizontal line. The complex partner of its horizontal orthogonal direction is vertical, leaving a further normal complex line. Cyclic heat integrals in Chapter~\ref{ch:nil} detect the lattice of the next torus at scale $\ell_4$ in this splitting.
-\item Chapters~\ref{ch:ang}--\ref{ch:flux3} study periods along random polygons. Disjoint graphs give a real potential. For one angular direction this suffices to exclude a component in the remaining normal complex line. For several directions use a divergence identity for a plane of characters. Chapter~\ref{ch:sph} treats the cylinder.
+\item Chapters~\ref{ch:ang}--\ref{ch:flux3} study periods along random polygons. For one angular direction a complex potential excludes a component in the remaining normal complex line. For several directions use the real potential of Chapter~\ref{ch:sweep} and a divergence identity for a plane of characters. Chapter~\ref{ch:sph} treats the cylinder.
 \end{itemize}
 
 \paragraph{From local classes to the group action.}
-Choose an intermediate scale continuously from smoothed ball volumes. The class of the four-dimensional bump up to sign is the same at a set of centers of probability tending to one. This follows from the interior variation of balls along geodesics and a comparison of the law of the two trimmed endpoints with product measure. Nonzero pairing fixes the sign. At a rational wall the two small resolutions carry pullbacks of the same class on the metric completion downstairs. Exceptional divisors on a common resolution have zero pairing with that class. Local finiteness then permits passage to all internal walls. Chapter~\ref{ch:dominant} uses these facts to finish the verification of input C in Theorem~\ref{core:th:main}.
+Choose an intermediate scale continuously from smoothed ball volumes. The class of the four-dimensional bump up to sign is the same at a set of centers of probability tending to one. Proposition~\ref{lengths:profile} bounds the probability of a bad chart anywhere on a segment in terms of the failure probability at one random center. Nonzero pairing fixes the sign. At a rational wall the two small resolutions carry pullbacks of the same class on the metric completion downstairs. Exceptional divisors on a common resolution have zero pairing with that class. Local finiteness then permits passage to all internal walls. Chapter~\ref{ch:dominant} uses these facts to finish the verification of input C in Theorem~\ref{core:th:main}.
 \paragraph{Points requiring particular scrutiny.}
 For the dual argument check that the bound on an irrational face gives a norm estimate on the full space and that the final perturbation stays on the chosen level. Local exactness at a singular point in Theorem~\ref{short2:main} needs estimates uniform in moving centers. In collapsed limits, check the exceptional sets in Chapters~\ref{ch:cap} and~\ref{ch:lastdir}, the orientation cover in Chapter~\ref{ch:fivep}, and the first variation of cyclic heat integrals in Chapter~\ref{ch:nil}. The argument of Chapter~\ref{ch:flux3} needs capacity control in addition to almost everywhere convergence. Finally the centers in Theorem~\ref{gap4:th:gap} must avoid any prescribed negligible sets.
 

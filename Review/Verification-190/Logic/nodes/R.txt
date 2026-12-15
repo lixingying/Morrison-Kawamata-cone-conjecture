@@ -1,0 +1,79 @@
+@front | 1
+R.FiniteIndex | =81,=89 | | From preservation of support to preservation of the divisor | For each of the three full cones, use the open-cone criterion after taking a finite union of coset representatives.
+R.Equivalence | 80 | 1.Good3 R.FiniteIndex | Passage between the effective, movable and nef assertions in dimension three
+R1 | 91,329,339 | R.Boundary R.Equivalence | The prime-degree route to pairs | Conditional on the smooth simply connected movable assertion, which enters when this reduction is applied.
+R.Crepant | =99 | | Trivial canonical class and terminality of a small marked model
+R.Models | 95 | R.Crepant | Marked flops of a Gorenstein terminal model
+R2 | 102,290,299 | R.PrimeBound R.Converse R.Forward R.Equivalence R.Degree | Prime-degree comparison and conditional cone descent
+R.Field | =110 | | One comparison of algebraically closed fields
+R.Germs | =119 | | Terminal threefolds with Cartier canonical class have isolated hypersurface double points
+R.Arc | =110,=334 | R.Germs | Analytic smoothing arc of the central threefold
+R.Smoothing | 110 | R.Arc | Algebraization of the smoothing | Existence is needed in applying R2 to a general isolated terminal Gorenstein threefold with the stated hypotheses. R2 itself assumes a smoothing.
+@guide | 112
+R.Trait | 117 | | Vanishing, line bundle extension and the relative dualizing bundle
+R3 | 125 | R.Trait | A small contraction to a projective target | The proof uses projectivity of the target over the ground field, automatic for the contractions in R5. See R.TargetTest on the other possible reading.
+R.TargetTest | =126,=129 | | An elementary small map with a proper nonprojective target | Scope test for R3 and S6 if only the morphism is required to be projective. The map does not contract the whole numerical ray on the absolute variety.
+R.Positive | =140-144 | R3 | The positive section algebra and both systems as divisorial sheaves
+R4 | 136,159,167 | R3 R.Positive R.Double R.Algebra R.Descent R.Proj | The prescribed flop and its two fibres
+R.Double | 146 | R3 R.Germs | The relative double cover at the completed target
+R.Algebra | 152 | R.Double R3 R.Positive | Simultaneous graded identifications after completion
+R.Proj | =159-163 | R3 R.Algebra R.Positive | Global finite generation and the flat negative Proj
+R.Descent | 165 | R.Algebra R3 R.Proj | Normality and smoothness by faithful flatness | Applies to a flat Proj with the completed identification established before checking the central polarization.
+@setup | 170
+R5 | 173 | R.Models R3 R4 R.Trait
+R6 | 180,196 | R.Generic R.Separate | Finiteness of numerical polarized types by specialization
+R.Generic | 184 | R5 R.Trait R.Field | Finitely many geometric generic polarizations on all the modifications
+R.Moduli | 186 | R.Curve R.Inversion R.Canonical | Polarized separatedness with an additional horizontal divisor | The theorem about relatively ample adjoints needs a further construction, given here independently of the valuation route. It is not used in R6.
+R.Inversion | =192 | | Strict discrepancies over a Cartier special fibre by inversion of adjunction | Conditional on two flat families over a smooth pointed curve with the given singularities, also before the two families are compared.
+R.Residue | =192 | | Strict discrepancies from a lifted residue | Independent check using the Gorenstein hypothesis and Grauert–Riemenschneider vanishing.
+R.Curve | 188 | | Replacing the trait by a curve in the projective equivalence relation
+R.Canonical | =192 | | Trivialize the canonical bundle over a smooth pointed curve
+R.Separate | 192 | R.Curve R.Canonical R.Inversion | Comparing the two canonical forms and recovering the polarization numerically
+R.Lattice | 199 | | The lattice of numerical Weil divisors and positivity on its closed cone | The argument with A to the power n minus two applies in all dimensions needed by R9. On curves use degree.
+R.Transport | =207,=215 | | Numerical Weil transform and invariance of sections
+R.Degree | 203 | R.Lattice R.Transport 1.Volume | The additive set, the volume derivative and the prime degree
+R7 | 217,229 | R.Small R.Bounded R6 R.Lattice R.Transport | Finiteness of moving parts up to the group
+R.Small | 221 | R.Crepant R.Transport | A small program for a birational moving Weil system
+R.Bounded | 223 | R.Small | Bounded pairs provide a Cartier polarization of bounded degree
+R8 | 232,288 | R.Converse R.Forward R.Compact | Both implications and independent compactness
+R.Converse | 239 | R.Degree | An effective covering bounds the minimum | Requires an effective domain, independently of the forward direction and of the unproved smooth assertion.
+R.Minimize | =246-253 | R.Degree R.Lattice 1.Fixed | Existence of a movable cost minimizer and the dual identity | The numerical bound is needed only for the last inequality in (4).
+R.NefApprox | =254 | R.Small R.Transport | Ample rays approximate the closed big movable slice
+R.Optimize | 246 | R.Degree R.Lattice R.Minimize R.NefApprox | Dual minimization and rational ample approximation under the bound
+R.Lower | 256 | 1.Volume | The mixed lower estimate from a movable system
+R.Strict | 262 | R.Optimize R.Lower R.Degree 1.Fixed R.Lattice | Strict positivity on all nonzero pseudo-effective classes
+R.Uniform | =270 | | Uniform birationality and lower volume for all big integral Weil divisors
+R.Compact | 270 | R7 R.Lower R.Degree R.Lattice R.Uniform | Compactness from a big class with bounded degree | Independent of either assertion of the equivalence.
+R.Contacts | 281 | R.Strict R.Lattice R.Optimize R.Degree R.Uniform | Finitely many contacts on each supporting hyperplane
+R.Open | =287 | R.Lattice R.Transport | The open-cone criterion and rational hull | Applies to the big cone under the given effective covering. It does not assume the bound in R8.
+R.Limits | =287 | R.Contacts R.Compact R.Strict R.Lattice R.Degree | A uniform finite contact list up to the action
+R.Forward | 287 | R.Limits R.Open | The effective assertion under the prime-degree bound
+R.PrimeBound | =103-106,=299 | R.Compare | The numerical inequality before any cone assertion
+R.Compare | 293 | R5 R3 R4 R.Field | A flat prime on the generic model gives a nonzero integral cycle | Comparison alone, including the first two sentences of line 299.
+@context | 302
+R9 | 306,322 | R.Fixed R.Lifts R.Descend R.Open | A centralizing group descends a covering to the quotient
+R.Fixed | 310 | R.Lattice R.Transport | Push-pull of Weil classes and the invariant slice
+R.Connected | =316 | | Structure of the connected automorphism group
+R.Torsion | =316,=336,=338 | | Numerical-dimension-zero abundance for rational boundaries | Only the rational case is used here. Apply separately to W with zero boundary, to the index-one problem, and after rational replacement.
+R.Density | =316 | R.Torsion | A direct obstruction to a connected affine subgroup | Independent check using the finite mass of a pluricanonical density and the structure of connected algebraic groups.
+R.Kernel | 316 | R.Connected R.Lattice R.Transport | Identity component and finite numerical kernel modulo it
+R.Siegel | 318 | R.Fixed R.Kernel | Finitely many marked conjugates modulo the connected part
+R.Lifts | 320 | R.Siegel R.Kernel R.Connected | Removing continuous choices by averaging cocycles
+R.Descend | =326 | R.Fixed | Descent of each centralizing selfmap on the common open
+R.Irregular | =332,=334 | | The positive augmented irregularity case in dimension three
+R.Smooth | 332 | R9 R.Equivalence R.Irregular | Smooth threefolds with arbitrary fundamental group | Here and below assume the smooth simply connected assertion throughout the reduction.
+R.Terminal | 334 | R.Smooth R.Smoothing R.Trait R2 R.Equivalence R.Irregular R.Field | Terminal Gorenstein threefolds
+R.Index | =336 | R.Torsion | Cyclic index-one cover from numerical triviality in dimension three
+R.Terminalize | =336 | R.Index | Separate the small factor from crepant terminalization
+R.Factor | =336 | | Factor a rational birational contraction through a small modification
+R.Contracts | =336 | R.Factor 1.Good3 | Descent of the effective assertion from a terminalization
+R.Klt | 336 | R.Index R.Terminalize R.Terminal R.Contracts R9 R.Equivalence | Index-one cover, contraction descent and quotient for zero boundary
+R.Rational | =338 | R.FiniteIndex R.Torsion | Rational replacement with fixed support
+R.BdryProgram | =338 | 1.Good3 | A perturbed program in Iitaka dimension zero
+R.Divisorial | =338 | R.BdryProgram | Use of the crepant boundary theorem at each divisorial step
+R.Flip | =338 | R.Transport | Invariance at flips
+R.High | =338 | | The case of positive anticanonical Iitaka dimension
+R.Boundary | 338 | R.Klt R.Equivalence R.Rational R.BdryProgram R.Divisorial R.Flip R.High | Rational replacement and descent through boundary contractions
+@context | 341
+@bib | 343
+Pair.R | =91-93 | R1 25.Cone | General threefold pair assertion by the prime-degree route | Application to the smooth result in the same candidate proof.

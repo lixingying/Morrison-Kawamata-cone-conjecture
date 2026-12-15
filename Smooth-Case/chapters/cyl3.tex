@@ -105,11 +105,11 @@ Use the horizontal space $H=\R T\oplus TK$ with $T=\partial_r$ as a real three-p
 \end{theorem}
 
 \section{Inputs and the axial rotation}\label{cyl3:sec:input}\label{cyl3:S2}
-First, $\Omega_H=0$ almost everywhere. Indeed at a regular Lebesgue point with nonzero evaluation, a degree-one bump in three almost Euclidean coordinates has nonzero pairing with a component of the parallel complex volume form after passing first to the limit and then to the tangent. At each fixed small radius the bump gives an integral three-class of norm $O(\sqrt{B_i}s_i^{-3})$, which contradicts \eqref{cyl3:eq:latt}. The test is local with an exterior collar. Consequently the real three-plane $H$ contains a complex line, by the determinant criterion. We also use Lemma~\ref{cyl:T3} in degree one on $K$. Writing
+First, $\Omega_H=0$ almost everywhere. Indeed at a regular Lebesgue point with nonzero evaluation, a degree-one bump in three almost Euclidean coordinates has nonzero pairing with a component of the parallel complex volume form after passing first to the limit and then to the tangent. At each fixed small radius the bump gives an integral three-class of norm $O(\sqrt{B_i}s_i^{-3})$, which contradicts \eqref{cyl3:eq:latt}. The test is local with an exterior collar. Consequently the real three-plane $H$ contains a complex line, by the determinant criterion. We also use the circle test of Lemma~\ref{cyl:T3}. Writing
 \[
                    Y=(JT)_H,\qquad t=|Y|\le1 ,
 \]
-no closed one-form represented by local Lipschitz primitives on $K$ can have nonzero integral pairing with $Y$. Indeed $Y\dual=\iota_T\omega_H$ is independent of $r$ and coclosed, so the degree-one partition observation of Section~\ref{cyl:S3} applies.
+we have $\int_K\dd u(Y)\,\dd\nu=0$ for every Lipschitz $u:K\to\R/\Z$, by \eqref{cyl3:eq:latt}. Since $Y\dual=\iota_T\omega_H$, testing with real functions modulo one gives $\Div Y=0$.
 
 We list the analytic inputs used below.
 \begin{enumerate}
@@ -173,7 +173,7 @@ Then
 \end{equation}
 The first two follow from the two-dimensional tangent space. For the third use the divergence-free field $Y$ and invariance of $t$, testing first on local lifts with compact supports and integrating along orbits. The corrected coordinates from different subintervals differ by constants on overlaps by the vanishing derivative. Thus they patch, after adding constants, on the interval $0<x<a$ to a locally Lipschitz circle coordinate, equivariant for the first character.
 
-On compact substrips a real lift of $z$ is Lipschitz harmonic with locally square-integrable Hessian. Thus $t^2=|\dd z|^{-2}$ is locally Sobolev, and $Y=t^2\nabla z$ has its intrinsic derivative by the product rule. An invariant Sobolev function corresponds locally to an ordinary one-dimensional Sobolev function of $x$, with the same derivative norm. To see this, approximate by Lipschitz functions and average over the circle. Use $|\dd x|=1$ and the locally positive continuous density. In particular $Yt=0$.
+Cover each compact substrip by small angular charts. On each chart a real lift of $z$ is Lipschitz harmonic with locally square-integrable Hessian. Differences of lifts are locally constant multiples of $P$, so the differentials agree on overlaps. Thus $t^2=|\dd z|^{-2}$ is locally Sobolev, and $Y=t^2\nabla z$ has its intrinsic derivative by the product rule. An invariant Sobolev function corresponds locally to an ordinary one-dimensional Sobolev function of $x$, with the same derivative norm. To see this, approximate by Lipschitz functions and average over the circle. Use $|\dd x|=1$ and the locally positive continuous density. In particular $Yt=0$.
 
 \section{Superharmonicity of the squared speed}\label{cyl3:S5}
 \begin{lemma}\label{cyl3:T3}\label{cyl3:le:normal}
@@ -232,15 +232,16 @@ This proves \eqref{cyl3:eq:norm}.
 There can be no fixed orbit over $x=0$.
 \end{proposition}
 \begin{proof}
-Use a real lift of $z$ and write $l=|\dd z|=t^{-1}\ge1$. The two-dimensional Hessian has squared norm at least $2|\dd l|^2$. In fact its column along the unit gradient is $\dd l$ and is perpendicular to this gradient by $Yt=0$. Symmetry therefore counts its squared norm twice. Similarly the skew endomorphism $\nabla Y$ has squared norm $2|\dd t|^2$. By \eqref{cyl3:eq:z} and Lemma~\ref{cyl3:le:normal}, the normal term in \eqref{cyl3:eq:hod} is at least $2t^{-4}|\dd t|^2=2|\dd l|^2$. Dropping all other nonnegative terms, and testing with an axial bump if necessary, gives
+On each such chart use a real lift of $z$ and write $l=|\dd z|=t^{-1}\ge1$. The two-dimensional Hessian has squared norm at least $2|\dd l|^2$. In fact its column along the unit gradient is $\dd l$ and is perpendicular to this gradient by $Yt=0$. Symmetry therefore counts its squared norm twice. Similarly the skew endomorphism $\nabla Y$ has squared norm $2|\dd t|^2$. By \eqref{cyl3:eq:z} and Lemma~\ref{cyl3:le:normal}, the normal term in \eqref{cyl3:eq:hod} is at least $2t^{-4}|\dd t|^2=2|\dd l|^2$. Dropping all other nonnegative terms, and testing with an axial bump if necessary, gives
 \[
          \tfrac12\Delta_K l^2\ge4|\dd l|^2\nu .
 \]
-The chain rule with the decreasing function $u\mapsto u^{-1}$ now gives
+Test with $\phi l^{-4}$ for a nonnegative Lipschitz function $\phi$ of compact support. This bounded Sobolev test is allowed by bounded nonnegative approximation in energy and almost everywhere, since only the integrable lower bound is being tested. The product rule cancels both terms in $\phi l^{-4}|\dd l|^2$, leaving
 \[
-       \Delta_K(t^2)=-l^{-4}\Delta_K(l^2)+8l^{-4}|\dd l|^2\nu\le0 .
+              \int \ip{\dd(t^2)}{\dd\phi}\,\dd\nu\ge0 .
 \]
-These measure inequalities are local on the open strip, where $l$ is locally bounded and bounded below. Testing by nonnegative functions of $x$ shows that $\rho(t^2)'$ has a nonincreasing representative there.
+
+The inequalities patch on the entire open strip since $l,t$ are independent of the lift. There $l$ is locally bounded and bounded below. Testing by nonnegative functions of $x$ shows that $\rho(t^2)'$ has a nonincreasing representative there.
 
 If the initial orbit is a fixed point $p$, its distance coordinate is $x$, hence
 \[
@@ -268,8 +269,8 @@ For the topology, $\sigma=\omega_H|_{TK}$ is a unit two-form almost everywhere w
 \[
                    \int_K\ip{\sigma}{\dd A}\,\dd\nu=0
 \]
-for every elementary Lipschitz one-form $A$. This follows from the horizontal coclosedness in Lemma~\ref{cyl:T4}, or directly by testing on a strip. We explain why $H^2(K,\R)\ne0$ without assuming orientability. Take an interior Euclidean regular point and a sufficiently Euclidean ball about it. Use the harmonic coordinate homeomorphism on an inner region in \cite[Theorem~5.8]{arXiv-2412.19288}, with positive absolute Jacobian almost everywhere. The area formula and the displayed identity make the sign of $\sigma$ in these coordinates constant almost everywhere on a connected inner coordinate disk. Indeed testing against coordinate one-forms with smooth compactly supported coefficients says that both distributional derivatives of that sign are zero. Consequently there is a Lipschitz map $K\to S^2$ constant off the disk, obtained by composing the chart with a smooth degree-one bump, whose pullback of the sphere area form pairs nontrivially with $\sigma$.
+for every elementary Lipschitz one-form $A$. This follows from the horizontal coclosedness in Lemma~\ref{cyl:T4}, or directly by testing on a strip. Choose two heat tests with independent gradients at a common Euclidean Lebesgue point of the Gram entries and the evaluation of $\sigma$. Normalize the pair there and rescale as at the start of the proof of Proposition~\ref{sweep:pr:diff}. The scaled maps converge up to rotation or reflection to Euclidean coordinates. Compose with the degree-one bump of Section~\ref{sweep:S3} in dimension two, extending by the constant on a collar. The pairing of $\sigma$ with the pullback of normalized area tends to a nonzero number. Indeed the normalized evaluation tends in mean to $1$ or $-1$, the factor $r^{-2}$ is absorbed by volume scaling, and the Euclidean bump has integral one. Fix such a Lipschitz map $F:K\to S^2$ with nonzero pairing.
 
-If $H^2(K,\R)=0$, this pairing must vanish. One justification is to represent the sphere area class by an alternating real cocycle of a finite triangulation and a smooth partition supported in open stars. Its finite form agrees with the normalized area form modulo a smooth derivative by ordinary de Rham theory. Pull back the partition and refine the cover on $K$. The pulled-back real cocycle becomes a coboundary after finite refinement since a compact topological surface with or without boundary is triangulable and its real \v Cech and singular cohomology agree. The interpolation calculation of Section~\ref{cyl:S2} now makes the pulled-back form exact with an elementary Lipschitz primitive. All smooth primitives on the sphere can be expressed as finite sums of smooth coefficients times differentials by a smooth partition. This contradicts the nonzero pairing.
+If $H^2(K,\R)=0$, every complex line bundle on $K$ has a trivial positive tensor power by triangulability and the first Chern class \cite[Proposition~3.10]{HatchVB}. Identify $S^2=\mathbb{CP}^1$ and take a unit section $v$ of such a trivial power of the pulled-back tautological line. We may take $v$ Lipschitz by uniform Lipschitz approximation in the ambient tensor space, orthogonal projection onto the line power and normalization. Then $(2\pi\mathrm i)^{-1}\langle v,\dd v\rangle$ is elementary and its differential is, up to sign, that positive multiple of the pulled-back normalized area form. This follows from the Hopf connection formula in local unit frames, since the change of phase adds a locally exact differential. This contradicts the pairing.
 
 Thus $K$ is closed and orientable. A closed orientable surface of nonnegative Alexandrov curvature is either a topological sphere or a flat torus. For instance, if the fundamental group is infinite the complete universal cover contains a line by cocompactness. Apply the splitting theorem there. The transverse factor is a line since the cover is a simply connected surface without boundary. The resulting orientable compact flat quotient is a torus. In the finite fundamental group case use the classification of surfaces. This completes the proof.

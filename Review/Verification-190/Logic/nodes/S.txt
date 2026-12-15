@@ -1,0 +1,67 @@
+@front | 1
+@setup | 84
+S1 | 88,287,316 | S4 S5 S.Index S.Inject S.Galois S.Mark S.Extend | A finite-index subgroup lifts to the original smoothing
+@context | 97
+S.Equivalence | 99 | R.Equivalence | The three cone assertions and their implications
+S2 | 101,338,348 | S.Cover S.Chambers S5 S4 R.Lattice 1.Good3 | The movable assertion specializes under its hypothesis | Does not use polarized finiteness or the finite-index property in S1.
+S3 | 105,381,391 | S.Boundary S.Equivalence | The second conditional reduction to pairs
+S.Field | 109 | | A single field identification
+S.Trait | 111 | R.Trait | Relative triviality, including finite extensions of the base
+S4 | 115,132 | S.Valuation S.Graph S.Projection S.Trait | Specialization of maps including compatibility with composition
+S.Valuation | 121 | R.Canonical R.Inversion | The two special valuations over a curve
+S.Projection | 126 | S.Trait | One dominating component for each projection of a flat graph
+S.Spread | 128 | S.Trait | The two Hilbert points and their graph have a common good open over an integral base
+S.Graph | 130 | S.Valuation S.Trait S.Projection S.Spread | The two dominating components agree by algebraic curve selection
+S5 | 135,147 | S.Trait S.Factorial | Line bundles, numerical classes and integral cycles
+S.Factorial | 145 | R.Germs | Local factoriality over every finite extension | The hypersurface presentation by flat lifting is an elementary local argument, prior to the construction of a flop.
+S.Extend | 152 | S4 S5 | A generic comparison taking an ample class to an ample class extends
+@setup | 154
+S6 | 158 | S.Trait R3
+S7 | 169,200 | S6 R4 S.Positive S.Double S.Algebra S.Proj S.Descent | The flop after extending the contraction | The graded proof is repeated in full.
+S.Positive | 173 | S6 R.Positive | Both systems on the contraction target
+S.Double | 179 | S6 R.Double | The local double cover over the same trait
+S.Algebra | 185 | S.Positive S.Double R.Algebra | The involution gives a graded algebra isomorphism
+S.Proj | 192 | S.Algebra S.Positive S6 R.Proj | Generate the negative algebra and bound its fibres
+S.Descent | 198 | S.Proj S.Algebra R.Descent | Regularity after twisting and descending
+S.Mark | 203 | S6 S7 S5 R.Models | Composition and specialization of a finite chain of markings
+S.Open | 209 | S4 S5 R.Lattice | The full-dimensional inverse image of the movable interior
+S8 | 219,232 | S4 S5 S.Open S.Lift S.Avoid | The one-sided cycle inequality
+S.ChamberModel | 226 | 1.Good3 R.Models | A big movable class becomes a sum of big semiample classes on a single marked small model
+S.Lift | 228 | S.Mark S5 S.ChamberModel | Lift a big movable class through a nef chamber, including its boundary
+S.Avoid | 230 | S.Lift S.Mark S5 | Avoiding a finite set of primes in the actual cycles
+S9 | 235 | S8 S.Open S4 | Equality follows on an open set
+S.Translates | 242 | S12 S9 | Local finiteness of distinct translates in the big cone
+S.Orbits | 245 | S1 S9 S8 | Injection on the two movable interiors and finite fibres for the larger quotient
+S10 | 252,264 | S5 S.Equality S.Lift S.ChamberModel S.Field 1.Fixed R.Lattice 1.Volume S.Compare S.Interval | Movability detected by volume
+S.Compare | =260 | S5 1.Volume | The volume inequality by semicontinuity
+S.Interval | =264 | S.ChamberModel S.Field | A nontrivial big movable segment contains a nontrivial nef subsegment on one marking | Countability already suffices, independently of the finer local finiteness statement.
+S.Equality | 262 | S.Lift S5 S.Mark 1.Volume | Same volume and section lifting on a marked big movable model
+S11 | 269 | S10 S.Equality S5 S.Mark 1.Differential S.Compare | Prime degrees by differentiation
+S.Finite | 290 | S.Trait S5 S.Field | Finiteness of ample stabilizers as groups of maps
+S.Types | 293 | S.Mark S5 S.Field S.Trait S.Open | Finitely many polarized generic models for the given cube
+S.Index | 302 | S.Types S9 S.Finite S4 | Finite index in the special group
+S.Inject | 308 | S4 S5 S.Finite S.Extend | Vanishing of the kernel by congruence
+S.Galois | 313 | S5 S.Inject S4 | Descent of elements of the compatible subgroup
+S12 | 319 | S8 S5 S.Open S4 | Finitely many right cosets by integral degrees
+S.FibreTest | =346 | | Varying a divisor after fixing the fibre on a product of elliptic curves | A test of an overly uniform interpretation. The restricted boundary can fail to be log canonical even if it is defined.
+S.Restriction | =346 | 1.Good3 | General fibres for the countable rational boundaries in the proof of GLSW 4.13 | The boundary is chosen before taking a very general fibre. A fixed finite rational span also permits one common choice.
+S.OverBase | =346 | 1.Good3 | A threefold program over a projective base by adding a pullback of degree seven | Additional proof of the needed relative good models for a globally rationally trivial reference adjoint.
+S.FiniteChains | =346 | S.OverBase | Finitely many programs suffice on a compact coefficient polytope | Induction on parameter dimension. The conclusion allows infinitely many other programs and nef markings over a wall.
+S.Cut | =346 | S.FiniteChains R.Transport R.Torsion | Rational polyhedrality of the entire movable intersection | Additional proof for an effective rational polyhedral cone on a projective Q-factorial klt Calabi–Yau threefold pair. Does not require a full-dimensional cone.
+S.CutCover | =346 | S.Cut S.Cover | Intersect the effective covering directly with the movable cone | Alternative to the use of Proposition 4.13. Does not assume S1 or finiteness of any unbounded family of polarizations.
+S.FiniteByCover | =339-344 | S.Cover S.Finite R.Lattice S.Open S5 | An index proof assuming only the generic cover and finite special stabilizer | An additional application of Dickson, independent of bounded polarized types. No other argument here needs this variant.
+S.Formal | 351,=322-335,=339-344,=291-311 | S12 S8 S4 S5 S.Open S.Index S.Inject S.Types S.Cover S.FiniteByCover S9 | Comparison with Specialization.lean | The nine printed declarations concern the order, degrees and linear actions. Their geometric inputs and the field descent are separate.
+S.Cover | =339-344 | S12 S8 S4 S5 R.Lattice | A covering of the movable interior by a cone in the effective cone
+S.Chambers | 346 | S.Cover S.ChamberModel 1.Good3 S.Restriction | Cutting back to the closed movable cone by finitely many chambers
+@context | 354
+S13 | 358,374 | R9 S.Fixed S.Kernel S.Siegel S.Lifts R.Descend R.Open | The repeated finite quotient criterion
+S.Fixed | 362 | R.Fixed | The quotient numerical fixed locus and its two cones
+S.Kernel | 368 | R.Kernel R.Connected | Divisibility and finite components for the quotient argument
+S.Siegel | 370 | S.Fixed S.Kernel R.Siegel | Numerical conjugates reduced by the Siegel property
+S.Lifts | 372 | S.Siegel S.Kernel R.Lifts | Torsion differences after conjugation
+S.Smooth | 384 | S13 S.Equivalence R.Irregular | Smooth source with arbitrary fundamental group under the simply connected input
+S.Terminal | 386 | S.Smooth S.Trait S2 S.Field S.Equivalence R.Smoothing R.Irregular | Terminal case via the second specialization theorem
+S.Klt | 388 | S.Terminal S13 S.Equivalence R.Index R.Terminalize R.Contracts | The index-one cover and contraction descent
+S.Boundary | 390 | S.Klt S.Equivalence R.Rational R.BdryProgram R.Divisorial R.Flip R.High | The boundary program and finite-index transfer
+@bib | 392
+Pair.S | =105-107 | S3 25.Cone | General threefold pair assertion by specialization of cones | Application to the smooth result in the same candidate proof.

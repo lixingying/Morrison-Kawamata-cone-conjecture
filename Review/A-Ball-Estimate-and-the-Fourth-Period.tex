@@ -1,0 +1,230 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{The fourth period}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={A ball estimate and the fourth period}}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\code}[1]{\textsf{\color{sea}#1}}
+\begin{document}
+\notetitle{PROOF REVIEW}{A ball estimate and the fourth period}{How one chart controls the diameter in the threefold argument}
+
+Let $M$ be a closed connected Riemannian six-manifold with $\Ric\ge0$, diameter $L$ and volume $V$. Write $\omega_j$ for the volume of the unit ball in $\R^j$. We give a bound uniform over the radius and center. We then apply it twice in the proposed argument for smooth Calabi--Yau threefolds. The first use concerns integral two-classes. The second use gives two inequalities for one integral four-class. Only the latter application needs a geometric assertion about four-dimensional coordinates.
+
+\section{Volume at every scale}
+
+\begin{lemma}\label{ann}
+For $s>0$, $x\in M$ and $B=\vol B_s(x)$ one has
+\begin{equation}\label{ball}
+ V(s/L)^6\le B\quad(s\le L),\qquad
+ B\le\min\{\omega_6s^6,24sV/L\}\quad(s>0).
+\end{equation}
+In particular, for $1\le k\le6$,
+\begin{equation}\label{inter}
+      \left(\frac B{s^k}\right)^5 L^{6-k}\le
+            \omega_6^{k-1}(24V)^{6-k}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At least one endpoint $y$ of a diameter is at distance $d\ge L/2$ from $x$. If $s<d$, the ball lies in $B_{d+s}(y)\setminus B_{d-s}(y)$. Bishop--Gromov comparison gives
+\[
+ B\le\left[1-\left(\frac{d-s}{d+s}\right)^6\right]V
+ \le \frac{12s}{d+s}V\le\frac{24s}{L}V .
+\]
+For $s\ge d$ the bound follows from $B\le V$. The other upper bound follows by comparison as the inner radius tends to zero. For the lower bound use comparison centered at $x$ with outer radius decreasing to $L$ from above. Multiply $k-1$ copies of the Euclidean bound and $6-k$ copies of the linear bound.
+\end{proof}
+
+The same annulus argument gives $B\le4nsV/L$ in real dimension $n$. On a flat product of a circle of circumference $T$ and a fixed five-torus scaled by $T^{-1/5}$ the total volume is fixed and the diameter is comparable to $T$. At $s=T^{-1/5}$ the ball volume is comparable to $s^6$. Thus the power of $L$ in \eqref{inter} is sharp under these metric hypotheses.
+
+\clearpage
+\section{Two different norms of a local test}
+
+Write $h=s^{-2}g$. Let $\alpha$ be a closed two-form representing an integral class, supported on $B_{Rs}(x)$, and assume the \emph{pointwise} bound $\|\alpha\|_{L^\infty(h)}\le A$. Its $g$-harmonic representative $\alpha_{\rm harm}$ satisfies
+\begin{equation}\label{two}
+   \|\alpha_{\rm harm}\|_{L^2(g)}\le
+   A\frac{\sqrt{\vol B_{Rs}(x)}}{s^2}
+   \le A R^2\omega_6^{3/10}(24V/L)^{1/5}.
+\end{equation}
+Indeed $|\alpha|_g=s^{-2}|\alpha|_h$ pointwise. Integrate its square in the original measure, project to harmonic forms and apply \eqref{inter} with $k=4$. A bound $A$ on the root mean square of $|\alpha|_h$ over this ball also suffices. A bound on the ordinary unnormalized $\|\alpha\|_{L^2(h)}$ alone would only give $sA$ by scaling.
+
+Let $\lambda_2^0$ be the smallest ordinary harmonic norm of an integral two-class nonzero over the reals and having zero real cup square. Give it value $+\infty$ if there is no such class. At fixed $V$ with $L\to\infty$ it suffices that
+\[
+                    L^{1/5}\lambda_2^0\longrightarrow\infty
+\]
+to force every test as in \eqref{two} with zero cup square to vanish over the reals for all sufficiently large indices, with $A,R$ fixed. Infinite minima cause no difficulty. This gives the degree-two condition used in Chapters 8, 10 and 24 of the smooth threefold manuscript.
+
+\begin{proposition}\label{many}
+Suppose $M$ is oriented. Suppose the same real $k$-class $\sigma$, up to sign, has a representative for each $x$ in a measurable set of volume at least $\delta V>0$, supported on $B_{Rs}(x)$ with pointwise $g$-norm at most $As^{-k}$. Then
+\begin{equation}\label{manybound}
+ \|\sigma\|_{\rm harm}
+ \le \frac{A R^k}{\delta\sqrt V}
+       \omega_6^{(k-1)/5}(24V/L)^{(6-k)/5}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For a harmonic $(6-k)$-form $\eta$ the constant absolute pairing is at most $As^{-k}\int_{B_{Rs}(x)}|\eta|$. Integrate this inequality over the set of centers and interchange the integrals on the right. At a point $z$ the mass of possible centers is bounded by $\vol B_{Rs}(z)$. Apply \eqref{inter}, use $\|\eta\|_1\le\sqrt V\|\eta\|_2$ and take the supremum over harmonic unit forms. Hodge star gives \eqref{manybound}.
+\end{proof}
+
+No measurable choice of representatives is required. In degree three this forces a recurring integral class to vanish at fixed positive lower harmonic minimum. In degree four it bounds the full dual norm even without a sign convention.
+
+\clearpage
+\section{Finding the common class}
+
+We separate the measure argument from the geometry that produces the charts. Use manifolds $M_i$ as in Section 1 with fixed $V$, diameters $L_i$ and volume probabilities $\mu_i$. A label $f_i(x)$ is either missing or belongs to a set $A_i$. A patch $P_i(b)$ is the set of points having label $b\in A_i$. Require all patches to be measurable. The intended labels are integral four-classes modulo torsion and sign. Missing a chart and having class zero are distinct.
+
+\begin{lemma}\label{pair}
+For each $0<d<1/10$ suppose there are probability laws $\nu_{i,d}$ on pairs and measurable sets $S_{i,d}$ of pairs with equal, present labels. Assume, for each fixed $d$,
+\[
+ \nu_{i,d}(S_{i,d})\to1,\qquad
+ \nu_{i,d}(S_{i,d})\le(1-2d)^{-6}(\mu_i\otimes\mu_i)(S_{i,d}).
+\]
+Then for all large $i$ there is a unique label $b_i$ of mass greater than $1/2$. Its mass tends to one.
+\end{lemma}
+\begin{proof}
+Fix $1/2\le a<1$. Choose $d=(1-a)/24$. Bernoulli's inequality gives $(1-2d)^6\ge1-12d>a$. Thus the independent-pair probability of $S_{i,d}$ is greater than $a$ eventually. Some vertical section has mass greater than $a$. Its first coordinate has a label and the section is contained in that patch. Two patches of mass greater than $1/2$ must intersect and have equal labels. Using $a=1/2$ first proves the assertion for the same label at all larger thresholds.
+\end{proof}
+
+\paragraph{The geometric input.}
+Theorem 25.2 now uses $\nu_{i,d}=\mu_i\otimes\mu_i$ itself. Take $S_{i,d}$ to be pairs with equal, present labels. These pairs form an open set by the local compatibility of charts. Proposition 9.13 makes the complement have probability at most $Cp_i$, where $p_i$ is the failure probability at half tolerance. It suffices to bound this probability at the chosen scale.
+
+Alternatively one can move each end of the minimizing segment inward a fraction $d$. Contract one end first, then the other a fraction $d/(1-d)$ of the remaining distance. The joint law then has density at most
+\[
+      (1-d)^{-6}\left(1-\frac{d}{1-d}\right)^{-6}=(1-2d)^{-6}.
+\]
+This uses contraction towards a fixed end outside a null cut locus. Interior continuity of balls and a fixed finite mesh suffice to get agreement on the shortened segment. The lemma permits both methods, without requiring countably many labels.
+
+\clearpage
+\section{One chart controls both ends}
+
+Fix scales $0<s_i\le L_i$. Assign a number $t_i(b)\ge0$ to each label. The example is the absolute value of the pairing of the four-class with the K\"ahler class. Put $B_i(x)=\vol B_{s_i}(x)$.
+
+\paragraph{Selection hypothesis.}
+On every subsequence and for every sequence of sets $Z_i$ there with $\mu_i(Z_i)\to0$, there are a further subsequence and centers $x_i\notin Z_i$ with present labels such that
+\begin{equation}\label{witness}
+       \frac{s_i^4\,t_i(f_i(x_i))}{B_i(x_i)}
+                       \longrightarrow\frac{1}{\omega_4}.
+\end{equation}
+
+\begin{theorem}\label{bounds}
+Assume the hypotheses of Lemma~\ref{pair} and the selection hypothesis. For all sufficiently large $i$, the common label $b_i$ occurs on a set of probability greater than $9/10$ and $\tau_i=t_i(b_i)$ satisfies
+\begin{equation}\label{twoends}
+   \frac{Vs_i^2}{2\omega_4 L_i^6}\le \tau_i,\qquad
+   \tau_i^5 L_i^2\le K,\qquad
+   K=(2/\omega_4)^5\omega_6^3(24V)^2.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Take $Z_i$ to be the complement of $P_i(b_i)$, ignoring finitely many initial terms. On every subsequence we find a further subsequence with centers outside $Z_i$ satisfying \eqref{witness}. In particular
+\[
+         \frac{B_i(x_i)}{2\omega_4 s_i^4}\le\tau_i\le
+                   \frac{2B_i(x_i)}{\omega_4 s_i^4}
+\]
+eventually there. Apply the lower bound in \eqref{ball} and the estimate \eqref{inter} with $k=4$. If either bound in \eqref{twoends} failed infinitely often, starting with those indices would give a contradiction.
+\end{proof}
+
+\paragraph{Where geometry matters.}
+In the smooth manuscript Theorem 24.2 supplies \eqref{witness} at centers that may be chosen outside prescribed negligible sets. The limiting four-plane is complex, so the absolute value of the normalized K\"ahler square on it is one. This gives the nonzero limit after integrating a unit bump. The chart comparison in Lemma 25.1 identifies the bump with the label. Merely exhibiting some centers without control over avoidance would leave a gap in this application.
+
+\clearpage
+\section{Quantitative consequences for the marked classes}
+
+At a high-minimum ample class $P$ in Chapter 25 the logical use of Theorem~\ref{bounds} is uniform. If on points with arbitrarily large $b(P)$ the common class were absent, or either inequality failed, we could form a sequence with $b(P_i)\to\infty$ and apply the theorem. This uses the preceding geometric assertions of the manuscript on \emph{every} such sequence. It yields a single threshold. On its high side \eqref{twoends} is available even for sequences for which the minima stay bounded.
+
+\paragraph{Diameter control.}
+If $\tau\ge\eta>0$ one has $L^2\le K/\eta^5$. This applies on any ample chamber. In the threefold setting $V=1/6$. A bounded diameter then gives a bounded-degree big integral class by Proposition 8.3 of the manuscript, subject to the local results in Chapters 4--7. If $L$ diverges, $\tau$ tends to zero.
+
+\paragraph{Sign at one wall.}
+Fix a rational ray in the relative interior of a common facet above the threshold. Take normalized paths approaching $P_0$ from the two sides, with fixed functionals $\alpha_+,\alpha_-$ on their respective paths. Suppose pullback identifies the two functionals up to sign and both have been given positive values on their paths. If the scale and diameter tend to positive real numbers $s_0,L_0$ on either path, then
+\[
+                \alpha_\pm(P_0)\ge
+                  \frac{Vs_0^2}{2\omega_4 L_0^6}>0 .
+\]
+Consequently $\alpha_+=\alpha_-$. In this application the scale is chosen continuously from two smoothed volume quantities and both sides have the same metric limit. Only positivity of the two lower limits matters for the sign. There is no need to compare either pairing to a third smoothed volume.
+
+\paragraph{A stronger estimate with an extra volume input.}
+Suppose, in addition, that $\ell_1=L\ge\ell_2\ge\cdots\ge\ell_6>0$ with $\prod\ell_j\le M$ uniformly, $\ell_4/\ell_5\to\infty$ and $\tau\le C\ell_5\ell_6$. Then
+\[
+ L^2(\ell_5\ell_6)^5(\ell_4/\ell_5)^6
+ \le (L\ell_4^3\ell_5\ell_6)^2\le M^2.
+\]
+Hence $\tau=o(L^{-2/5})$. The two uses above only require \eqref{twoends}.
+
+\clearpage
+\section{Additional scale checks}
+
+\paragraph{The extra volume input.}
+Write $p_i=\ell_{i,5}\ell_{i,6}$. If both $B_i(x)/(s_i^4p_i)$ and its reciprocal are bounded in probability, the selection hypothesis gives $\tau_i\asymp p_i$. For example, if $\tau_i/p_i\to\infty$ along a subsequence, exclude the set where
+\[
+                   \frac{B_i(x)}{s_i^4p_i}\ge\sqrt{\tau_i/p_i}.
+\]
+This set has probability tending to zero. Exclude also the complement of the common patch. At every remaining point the ratio in \eqref{witness} tends uniformly to infinity, which is impossible. The case $\tau_i/p_i\to0$ is identical after inversion, using eventual positivity. This explains how the stronger estimate in Section 5 follows from the typical volume comparison of Chapter 9.
+
+\paragraph{The first three lengths.}
+Let $R$ be the reference length, $B$ a reference ball volume, $m$ an ordinary third harmonic minimum and $\Lambda=mR^3/\sqrt B$. If $B\le C R^5 d$, then $\Lambda^2\ge(m^2/C)(R/d)$. In the case with three shorter lengths $d\ge e\ge f>0$, suppose $B\le C R^3 d e f$. One retains the factor needed for the angular comparison,
+\[
+ \left(\frac dR\Lambda\right)^2\ge\frac{m^2}C\frac{Rd}{ef}
+            \ge\frac{m^2}C\frac Rd .
+\]
+Thus $d\Lambda/R\to\infty$ when $R/d\to\infty$ and $m$ stays bounded below by a positive constant. This applies even when $R\to0$.
+
+\section{What is formalized}
+
+The accompanying \code{FourthLength.lean} proves the annulus estimate from the two ball comparisons, \eqref{inter} at $k=4$, the numerical bound in \eqref{two}, and the inequalities for the lengths above. It proves Lemma~\ref{pair}, the extraction in Theorem~\ref{bounds}, both conclusions of \eqref{twoends}, diameter control and the limit and sign argument. The file works on varying spaces. Its twenty dependency reports use only propositional extensionality, classical choice and quotient soundness.
+
+The input hypotheses on measured balls, joint laws and the existence of charts realizing \eqref{witness} are explicit. The differential geometry supplying them, harmonic projection, Proposition~\ref{many}, the cohomological comparison at a flop and the cone conjecture itself remain outside the formalization.
+
+\end{document}

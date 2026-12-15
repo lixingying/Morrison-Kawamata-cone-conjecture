@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{Period tests and local exactness}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={Period tests and local exactness}}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\code}[1]{\textsf{\color{sea}#1}}
+\begin{document}
+\notetitle{PROOF REVIEW}{Period tests and local exactness}{A quantitative estimate with a formal proof of its scale argument}
+
+How can data taken at one scale control the distance from exact forms throughout a ball? Two independent comparisons suffice. One compares the data across any fixed number of scales near a metric cone. The other detects a large error on a ball where the smaller errors are under control. We prove the implication with explicit losses. It allows arbitrary changes of center within the stated distances.
+
+The application concerns the proposed local primitive theorem in Chapter 7 of \emph{The cone conjecture for smooth simply connected Calabi--Yau threefolds}. Sections 1--3 give an alternative proof by summing volume drops. Sections 4--6 specify the geometric inputs. Section 7 gives the shorter argument of the revised manuscript. The file \texttt{ScaleSelection.lean} checks the abstract implication and the recurrence in Section 7.
+
+\section{A family of measurements}
+
+Let $X_i$ be metric spaces with points $x_i$, indexed by $i\in\N$ starting at zero. Write $E_i(y,r)$ for an error and $N_i(y,r)$ for a measurement, both nonnegative. Write $M_i(k)$ for nonnegative data at $x_i$ on the unit scale. They are nondecreasing in $k\in\N$. Suppress $i$ where possible. Assume
+\begin{align}
+ E(y,r)&\le C_0 r^3 &&(\dist(x,y)<32,\quad 0<r\le1),\label{size}\\
+ N(y,t)&\le B M_i(k_0) &&(\dist(x,y)<32,\quad 1\le t\le U,\quad i\ge k_0).
+ \label{terminal}
+\end{align}
+In \eqref{terminal} every fixed $U\ge1$ has its own $B,k_0$. Each center also has a nonincreasing function $\Theta_y:(0,\infty)\to[0,1]$.
+
+A ball $(y,r)$ is admissible if $\dist(x,y)<32$ and $0<r\le1$. Given $1<p<2$, call it controlled if
+\begin{equation}\label{ctrl}
+   \frac{E(z,s)}{s^p}\le 4\frac{E(y,r)}{r^p}\quad
+     \text{whenever }\dist(y,z)<16r,\quad 0<s\le r/2.
+\end{equation}
+Put $D_p(y,r)=N(y,r)$ except on controlled balls, where we take the maximum of $N(y,r)$ and $E(y,r)/r$. This choice separates the two possible normalizations in the proof.
+
+\clearpage
+\section{From sequences to fixed constants}
+
+The following two assumptions concern all sequences of admissible balls $(y_n,r_n)$ in $X_{i_n}$, $i_n\ge n$. All quantities with subscript $n$ in them use $i_n$.
+
+\paragraph{Detection.}
+Fix $1<p<2$. Let $v_n>0$ be either $N(y_n,r_n)$ or, on a controlled ball, $E(y_n,r_n)/r_n$. It is impossible that
+\begin{equation}\label{van}
+                 N(y_n,2^l r_n)/v_n\to0
+                 \quad\text{for each fixed integer }l\ge1 .
+\end{equation}
+
+\paragraph{Comparison near a cone.}
+There exists $K\ge1$ such that for each fixed integer $m\ge1$, if
+\begin{equation}\label{drop}
+   \Theta_{y_n}(2^{-j}r_n)-\Theta_{y_n}(2^j r_n)\longrightarrow0
+                          \qquad(j\ge0\text{ fixed}),
+\end{equation}
+then for at least one $n$ we have $N(y_n,r_n)\le K N(y_n,2^m r_n)$. The constant $K$ is independent of $m$. There is no assertion for $m$ depending on $n$.
+
+\begin{theorem}\label{main}
+Under these assumptions, for every $0<\gamma<1$ there exist $k\in\N$ and $C>0$ such that
+\[
+                   E_i(x_i,1)\le C M_i(k)^\gamma\qquad (i\ge k).
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $\epsilon=(1-\gamma)/2$ and $p=1+\epsilon$. Then $1<p<2$ and
+\[
+          3-p-(2+\epsilon)\gamma=2\epsilon(1+\epsilon)>0.
+\]
+For some integer $L\ge1$, on every admissible ball for $i\ge L$ we have
+\begin{equation}\label{win}
+             D_p(y,r)\le L N(y,2^l r)\quad\text{for some }1\le l\le L .
+\end{equation}
+Otherwise take failures for $L=n+1$, with $v_n=D_p(y_n,r_n)>0$. Every ratio in \eqref{van} is eventually below $1/(n+1)$.
+
+Choose $m\ge1$ with $K\le 2^{m\epsilon}$. There are an integer $j\ge0$ and $\eta>0$ such that for $i\ge j$,
+\[
+ \Theta_y(2^{-j}r)-\Theta_y(2^jr)\le\eta
+             \quad\Longrightarrow\quad N(y,r)\le 2^{m\epsilon}N(y,2^m r) .
+\]
+Otherwise take failures with $j=n$ and $\eta=1/(n+1)$. Monotonicity gives \eqref{drop}, contradicting the comparison.
+
+\clearpage
+\section{Two estimates at a selected radius}
+
+Use $U=2^{L+m}$ in \eqref{terminal} and take $k\ge k_0,L,j$. Fix $i\ge k$ and write $M=M_i(k)$. Keep a center $y$ fixed. Let
+\[
+   A(r)=\sum_{h=0}^{2j-1}\Theta_y(2^{h-j}r),\qquad \kappa=\frac{\log L}{\eta}.
+\]
+For $s\ge2r$, cancellation and monotonicity give
+\[
+    A(r)-A(s)\ge A(r)-A(2r)=\Theta_y(2^{-j}r)-\Theta_y(2^jr).
+\]
+For $0<r<1$ use the $m$-step comparison if the drop is at most $\eta$ and \eqref{win} otherwise. In either case for some $2r\le s\le Ur$,
+\[
+       r^\epsilon N(y,r)
+       \le \exp\!\big(\kappa(A(r)-A(s))\big)s^\epsilon N(y,s) .
+\]
+In the second case the exponential is at least $L$. Iterate until the radius is at least one. Since $0\le A\le2j$, we obtain for \emph{all} $0<t\le U$
+\begin{equation}\label{power}
+    t^\epsilon N(y,t)\le D M,\qquad D=e^{2j\kappa}U^\epsilon B .
+\end{equation}
+
+Assume $E(x,1)>0$. Consider $E(y,r)/r^p$ on the balls with
+\[
+                       \dist(x,y)+32r\le32,\qquad r>0 .
+\]
+The supremum is finite by \eqref{size}. Restrict to the nonempty subset with ratio at least $E(x,1)$ and choose a member above half its supremum. It is controlled. Indeed the smaller balls in \eqref{ctrl} remain admissible for the supremum since $16r+32s\le32r$. A violating ratio would itself belong to the subset.
+
+There is $t=2^l r\le U$ from \eqref{win} for which
+\[
+               E(y,r)\le Lr N(y,t)\le LD M r^{1-\epsilon}.
+\]
+Raise this inequality to $\gamma$ and \eqref{size} to $1-\gamma$, then multiply. The power of $r$ is $3-(2+\epsilon)\gamma>p$. Thus
+\[
+   E(x,1)\le E(y,r)/r^p\le C_0^{1-\gamma}(LD)^\gamma M^\gamma .
+\]
+This proves the theorem, including the case $M=0$.
+\end{proof}
+
+\clearpage
+\section{The two measurements on a threefold}
+
+Consider a sequence of compact connected Ricci-flat K\"ahler threefolds of volume one, with trivial canonical bundle and uniformly bounded diameter. Assume a uniform bound on $\left|\int D^3\right|$ for real degree-two classes of harmonic norm one. Write $\omega$ for the K\"ahler form. Let $\beta$ be any smooth real closed two-form of norm at most two everywhere, possibly $\omega$ itself. For unscaled distances put
+\[
+ \mathcal E(\beta;y,s)=
+       \inf_\lambda\|\beta-\dd\lambda\|_{L^2(B_s(y))},
+\]
+using smooth one-forms on neighborhoods of the closed ball. The measurements $N_\delta$ are those of Section 7.6 in the smooth manuscript. In distance units $s$ take the supremum of
+\begin{itemize}
+\item absolute periods on two-cycles of mass at most one with regular geometry on a neighborhood, and
+\item $\sqrt{|I|}$, where $I=\int\beta_0^2\wedge f^*\psi$ on a tube over a planar disk. Here $\psi$ is a compactly supported two-form of integral one and $\beta_0$ is a cohomologous representative vanishing near the side. The side has a controlled product collar with a spherical space form factor of dimension three. The number is the fibre intersection at a regular value.
+\end{itemize}
+Both types of tests lie in $B_{1/\delta}$ in these units. All chart, curvature and projection bounds are as specified in Section 7.6. Taking smaller $\delta$ allows more tests. Formula (7.10) gives
+\[
+        N_\delta(y,s;\beta)\le C_\delta s^{-1}\mathcal E(\beta;y,2s/\delta)
+                      \le C'_\delta s^2 \qquad(s\le1).
+\]
+For the first inequality take the harmonic residual on the larger ball. The subtracted exact part has zero periods by testing the $L^2$ limit against compactly supported dual forms. Interior estimates apply on the regular sets. Cutting off a primitive on the side costs a bounded factor. The square root in the second measurement is essential here.
+
+Select $x_i$ and radii $R_i\downarrow0$. Use $R=R_i$ as length unit and set
+\[
+ E(y,r)=R^{-3}\mathcal E(\beta;y,Rr),\qquad
+ N(y,r)=R^{-2}\max_{\alpha\in\{\omega,\beta\}} N_\delta(y,Rr;\alpha).
+\]
+Take a fixed $\delta$ allowed by Lemma 7.15. Let $M_i(k)$ use the latter formula at $(x_i,1)$ with $\delta$ replaced by $2^{-k}\delta$. Volume comparison gives \eqref{size}, and bounded changes of units and center give \eqref{terminal} by weakening the chart bounds and adjusting the cycle mass. Use the ordinary volume ratios for $\Theta$.
+
+\clearpage
+\section{Where the two geometric hypotheses enter}
+
+Call a limit good if its limiting K\"ahler form has a local $L^2$ primitive on the regular set near each point. For this step assume every pointed limit at centers within $O(R_i)$ of $x_i$ in any units $0<s_i=O(R_i)$ is good, including all subsequences. The comparison near a cone follows from the reverse direction of Lemma 7.15. Indeed \eqref{drop} makes the volume ratio constant in the limit in units $2^m R_i r_i$. By rigidity the limit is a metric cone at the marked point.
+
+Suppose \eqref{van} holds. Pass to a subsequence using just one normalization. Put $s=Rr$ and use units $s$. Both normalizations have $v\le C r^2$ by the size estimates. Hence the tests in \eqref{van} also vanish for $s^{-2}\omega$ in the new units. The new limit is good and has Euclidean volume growth.
+
+For $v=N(y,r)$ apply Lemma 7.17 to $s^{-2}\omega$ and the maximizing form divided by $R^2v$. Its unit measurement is one, a contradiction. For $v=E(y,r)/r$ use
+\[
+          \alpha=\frac{\beta}{R^2v}
+                     =\frac{s}{\mathcal E(\beta;y,s)}\beta .
+\]
+The unnormalized $L^2$ norm of a fixed two-form gains the factor $s^{-1}$ on changing length units to $s$. Therefore the new error is one at $(y,1)$ and at most $4u^p$ at all $(z,u)$ with $\dist(z,y)<16$ and $u\le1/2$. All fixed compact regular periods tend to zero by Lemma 7.17.
+
+For the new units put $D(u)=\limsup_i\sup_{\dist(z,y_i)<4} E_i^{\rm new}(z,u)$. The revised Lemma 7.19, also in the companion note \emph{Gluing two-forms along singular curves}, now gives
+\[
+    1\ \le\ C\liminf_{u\downarrow0} D(u)/u
+       \ \le\ 4C\liminf_{u\downarrow0}u^{p-1}=0 .
+\]
+The first inequality uses the orbifold structure of the good limit off isolated points. On the exterior of a radius-$u$ tube use a primitive up to an error tending to zero by ordinary de Rham theory. Normalize the local gradients on overlaps by their means on a regular shell. This gives a factor $u$ in the pair estimate and $u^2$ in the triangle estimate, cancelling all derivatives of the partition. The $O(u^{-2})$ balls along the curves have bounded overlap, giving the loss $u^{-1}$ after summing squares. At the finitely many remaining exceptional points use a larger fixed annular scale first and let it decrease only at the end.
+
+The strict inequality $p>1$ is essential for this use of the gluing estimate. In the Kummer product example of the companion note the regular periods eventually vanish, but the transverse intersection number is $-2$, $D(u)$ has linear size and the unit error remains positive.
+
+\clearpage
+\section{Closing the argument at a point of high density}
+
+The preceding step takes the geometric inputs of the smooth manuscript as hypotheses. In this application each has a specific role. In particular Lemma 7.17 uses the splitting of transverse intersection forms in Proposition 7.10 and the propagation of periods in Proposition 7.13. It requires goodness at the new limits. We explain how to obtain precisely that assumption.
+
+Consider all pointed limits of the indicated threefolds in units at most one. Suppose there are bad points, those without the local primitive. Denote the supremum of their volume densities by $\theta_*$. Choose such points $q_i$ of density at least $\theta_*-1/i$ for $i\ge1$. Work first at a fixed $q_i$ and fix its smooth realizing sequence. Proposition 7.16 gives vanishing of the upper limit of the centered measurements of the K\"ahler forms at all sufficiently small dyadic radii, with threshold $2^{-i}\delta$. Indeed the forward comparison in Lemma 7.15 gives a recurrence $a_j\le K a_{j+1}$ while $a_j\le C2^{-2mj}$, starting far enough down the scales with $K2^{-2m}<1$.
+
+Choose such a radius $t_i\le i^{-2}$ with the volume ratio at $it_i$ at least $\theta_*-2/i$. The error at $t_i$ has positive lower limit. Otherwise Theorem 4.1 bounds primitives of the exact approximations on a smaller ball and weak passage gives a local primitive at $q_i$. On a sufficiently late smooth member take the corresponding center and radius, now $x_i,R_i$ in original units. We can require, for $\beta=\omega$,
+\[
+      \Theta_{x_i}(i)\ge\theta_*-3/i,\qquad
+      b_i=E_i(x_i,1)>0,\qquad M_i(i)\le b_i^2/(i+1).
+\]
+Here the ratio uses the new unit $R_i$. Start the sequence at $i=0$ by repeating its first member and use monotonicity of $M_i$.
+
+At nearby centers in units $s_i=O(R_i)$ the limit has asymptotic volume ratio at least $\theta_*$ by inclusion and monotonicity. A bad point there would have density at most $\theta_*$ and hence constant volume ratio. The radial potential of a metric cone excludes this. Thus Section 5 applies. Theorem~\ref{main} with $\gamma=1/2$ yields $0<b_i\le C b_i/\sqrt{i+1}$ for large $i$, a contradiction.
+
+\paragraph{Scope of formal verification.}
+The two principal statements in Lean are \code{Family.uniform} and \code{Family.no\_bad}. They assume \code{Family.Limits}. The code also verifies the centered recurrence and the decay exponents. Compactness, the selection of the bad densities, the geometric comparisons and analytic estimates remain mathematical inputs to review.
+
+\clearpage
+\section{A single recurrence in both directions}
+For a sequence of nonnegative measurements $H_i(k)$ suppose
+\[
+ H_i(k)\le C q^k,\qquad H_i(k)\le K H_i(k+m),\qquad 0<q<1 .
+\]
+Both inequalities are required for every sufficiently large fixed $k$ and all sufficiently late $i$ depending on $k$. In the second inequality first fix any integer $m\ge1$. The lower bound on $k$ can depend on $m$ but $K$ cannot. Then $H_i(k)\to0$ as $i\to\infty$ for every sufficiently large fixed $k$.
+
+Indeed choose $m$ with $K q^m<1$. For any fixed $l\ge1$, the $l$ comparisons and the final size bound all hold for sufficiently large $i$. Thus
+\[
+       \limsup_i H_i(k)\le C q^k(Kq^m)^l .
+\]
+Send $l$ to infinity. The Lean theorem \code{dyadic\_tail} checks this order of quantifiers.
+
+\paragraph{Geometric comparison.}
+Take the measured radii $2^{-k}$ at a fixed point or $2^k$ at infinity in a fixed limit with Euclidean volume growth. In either case infinitely many failing $k$ for one fixed $m$, each with arbitrarily late failing $i$, would give a diagonal sequence converging at the larger of the two radii to a cone at its vertex. This contradicts the corresponding direction of Lemma 7.15. Inward, the size bound on the K\"ahler forms gives $q=1/4$, as used in Section 6.
+
+\paragraph{Outward application.}
+In the notation of Section 1, suppose the bound $r^\epsilon N(y,r)\le D M_i(k)$ fails for $0<r\le1$ for $D=2n$ and $k=n$ at indices $i_n\ge n$. Relabel this subsequence. At each offending center $y_i$ choose $s_i$ attaining at least half the supremum of $r^\epsilon N(y_i,r)$. Then $s_i\to0$ by comparison at bounded changes of scale. In units $R_i s_i$ pass to a pointed limit. For every fixed $k$ we eventually have
+\[
+       H_i(k)=\frac{N(y_i,2^k s_i)}{N(y_i,s_i)}
+                         \le 2\cdot 2^{-\epsilon k}.
+\]
+Apply the recurrence with $q=2^{-\epsilon}$. All sufficiently large fixed dyadic tests vanish in the limit. Lemma 7.17 only needs this tail. As in Section 5 it forces $H_i(0)\to0$, contradicting $H_i(0)=1$. This proves the power bound in the application. Comparison at bounded changes of scale covers $1<r\le U$. The final choice of the ball for $E$ and interpolation work just as in Section 3.
+
+The geometric statements, including the comparison of transported periods for a fixed jump, remain outside the formal proof.
+
+\end{document}

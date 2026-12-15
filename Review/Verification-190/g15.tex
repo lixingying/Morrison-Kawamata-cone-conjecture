@@ -1,0 +1,41 @@
+\vc{Singular measures and two heat times}{Chapter 13, lines 119--135, 171--202 and 219--305.}
+\subsection{Testing a Bochner measure}
+Here are details of a possible issue with testing a singular measure by a function specified initially only almost everywhere. Let $\mu=\tfrac12\Delta|\dd v|^2\ge0$ on an interior ball, where $v$ is one of the harmonic combinations. On compact Lipschitz tests the distribution is locally a Radon measure by positivity, using a larger cutoff for the sup norm bound. On a fixed compact support the pairing also satisfies
+\[
+  \left|\int g\,\dd\mu\right|
+        \le \tfrac12\|\dd|\dd v|^2\|_{L^2}\|\dd g\|_{L^2}.
+\]
+The first norm is on a larger interior ball. To avoid presupposing a pairing on precise representatives, fix a compact set $K$ of zero capacity and choose $0\le g_j\le1$ equal to one almost everywhere on an open neighborhood $O_j$ of $K$, with $\|g_j\|_{H^1}\to0$. At separately chosen times $s_j>0$ the continuous functions $P_{s_j}g_j$ are at least $1/2$ on $K$. Indeed the distance from $K$ to the complement of $O_j$ is positive for each $j$. Conservativity and the Gaussian tail suffice. Multiply by a fixed nonnegative cutoff equal to one near $K$. These Lipschitz tests still tend to zero in $H^1$. Positivity gives $\mu(K)=0$. Inner regularity now removes all polar sets.
+
+For a bounded compactly supported Sobolev test, regularize by heat and multiply by a fixed outer cutoff. Extract a subsequence converging quasi-everywhere, keeping a common bound. The integral on the left passes by dominated convergence, and the distributional pairing passes by form convergence. Use this argument on the finitely many diagonals and their sums and differences. For a mixed term positivity on rational combinations gives Cauchy--Schwarz for densities with respect to the diagonal sum. Thus the extension and the precise-value product rule used in \chk{13.3} also hold on its singular part.
+
+\pr{The upper mean estimate on the limit.}
+In the heat proof for Chapter 12 take $u=|\dd v|^2$ in the limit space and replace $\Delta u\,\dd\m$ by $2\,\dd\mu$. The nonnegative term has just been justified. Use the finite doubling exponent in place of six. For the limit at the lower time endpoint first take an almost everywhere converging subsequence for a fixed localization of $u$ on a larger ball, by strong $L^2$ continuity. At each interior pole replacing that localization by a cutoff centered at the pole changes the limit by zero by the Gaussian tail. Use countably many larger balls and rational rows, then continuity of the quadratic forms. This gives the essential supremum bound simultaneously for all rows on the interior balls. In particular this argument is valid for the varying normalized rows in lines 171 and 297.
+
+\subsection{Which row occurs at each time}
+Use $s=t/c$. Write $U_t,H_t,V_t$ for the fields using the coefficient minimizing the unweighted bracket at $t$. With cutoffs implicit in the notation the estimates used before the scalar comparison are
+\[
+ \begin{aligned}
+ \Phi(s)&\sim\theta_{\sqrt{s}}^2 E(s)
+              \asymp\theta_{\sqrt{s}}^2 E(t),\\
+ |\Phi'(s)|&\le
+ \frac{C\theta_{\sqrt{s}}^2}{\sqrt t}
+ \left(E(t)[T]_t+
+      [|U_t|^2]_t^{1/2}[|H_t|^2]_t^{1/2}\right)+O_*(t).
+ \end{aligned}
+\]
+In the first relation the projection is evaluated using the minimizer at $s$. In the second, $Q\nabla f_j=0$ on the active region, so the integrand in the projected energy is independent of the row. Differentiate that fixed heat mean first and substitute the minimizer at $t$ in the spatial estimate of \chk{13.4}. Absorb the polynomials in $\dist/\sqrt{s}$ by the Gaussian estimate with $c$ sufficiently large. The zero-mean equation applies to $[U_t]_t$. Its variance bound gives $2tE(t)I(t)+O_*(t)$ for the second moment, and Bochner gives $E(t)L(t)$ for the Hessian moment. The latter has at most polynomial growth by finite localized mass, bounded coefficients and the upper kernel bound. Thus the cross term containing the square root of an exponential error is still negligible. The reciprocal ball density and energy also cost at most powers. These facts give line 262 including the constant from $\dd s/\dd t$.
+
+\pr{Comparison with the scalar file.}
+The file \texttt{LastDirection.lean} contains a real-variable argument. For \texttt{Estimates.lower} take
+\[
+ e=\log E(t),\quad p=\log\Phi(t/c),\quad m=M(t),\quad
+ i=\sqrt{I(t)},\quad l=\sqrt{L(t)},\quad d_*=\sqrt{D(ct)}.
+\]
+Here $d_*$ is the scalar denoted by $d$ in the file. Take
+$h=C_0(1+t^{-1/2}[T]_t+D(ct))$ with $C_0\ge1$ sufficiently large. It is integrable at the selected center. The three estimates in the file become
+\[
+ e'\ge2l^2-h,\qquad p'\le h+Cil,\qquad
+ m'\ge 2i^2-2ml^2-Cd_*l-h .
+\]
+Each is available at every sufficiently small positive time. For the integrated expressions with the minimizing row this follows by expanding in the finitely many fixed heat means and using the normal equations. For the remaining one use the fixed projection above. The bounded weight gives $\Phi(t/c)\le C' E(t/c)$, and the unoptimized last square bounds $E$ above. Increase $C$ to obtain $p\le e+C$ and $e\le C$. The mixed quotient is nonnegative and tends to zero. This identifies all the scalar assumptions before choosing $1+C^2$ as the barrier coefficient. The additional scale bound in \texttt{energies} uses $\theta_{\sqrt{t/c}}$. Existence of its limit and the final Schur complement argument still require the separate geometric checks.

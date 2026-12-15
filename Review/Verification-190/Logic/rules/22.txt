@@ -1,0 +1,9 @@
+22.79.r1 | notation | | The density and entropy conventions.
+22.90.r1 | part | 11.BMO | Take only the oscillation estimate before any tangent hypothesis.
+22.128.r1 | notation | | The measured six-frame conventions. No angular transport result is assumed.
+22.128.r2 22.128.r3 | roadmap | | Later application and source of horizontal vanishing there.
+22.128.r4 | notation | | Definition of the heat family, with rank recovered at the end.
+22.144.r1 | part | 11.Precise | Apply the density multiplier to the transverse component under both the Sobolev and the weighted trace assumptions.
+22.151.r1 22.157.r1 | proof | 17.Tests | Gradient lifts and strong convergence on inner balls.
+22.161.r3 | notation | 13.Core | The same countable family as in the hypothesis.
+22.121.r3 | part | 9.Log | Use only the equidimensional convergence of the logarithmic densities. No second scale is involved.

@@ -1,0 +1,43 @@
+@front | 1
+@setup | 25
+1.1 | 63,291 | 1.Hull 1.Good3 1.Chambers 1.Marking | The two conditional implications | B and C for the rational hull. Add A to pass to all effective classes, chambers and nef cones.
+1.Positive | 69 | | Ample degree is strictly positive | Integral ample degree cuts compact sections of the closed pseudo-effective cone.
+1.Chambers | 73 | 1.Marking 1.Volume | Markings, chamber cubics and second derivatives | Work only in the big region. Smoothness and strict transforms identify the lattices.
+1.Degree | 79 | 1.Positive 1.Chambers | A locally finite minimum in the movable interior
+1.Wall | 81 | 1.Chambers 1.Degree 1.Differential | A big movable boundary point kills a prime | The argument uses a small contraction test and a rational point on a common face.
+1.2 | 83 | 1.Chambers 1.Volume 
+@guide | 106
+1.3 | 110,130 | 1.Bounded 1.Wall | Compactness with a lower bound on the minimum
+1.Models | 114 | 1.Polarizations 1.SupportDegree 1.Positive 1.Marking 1.Moving | Finitely many moving parts after translation | Only the flop invariance of the polarized third lattice is used from Chapter 10.
+1.Free | 122 | 1.Volume | The volume of a movable class plus a fixed ample class | The estimate in lines 123–126 is independent of the finite list in line 122.
+1.Bounded | 127 | 1.Models 1.Free 1.Positive 1.Volume 1.Marking | Bounded norm without a lower bound on the minimum | Take a positive ample difference separately on each of the finitely many representatives.
+1.Level | 133 | 1.3 1.Degree 1.Chambers 1.LevelSign 1.Marking | Compact positive levels modulo the group | Assumes C and extends its two assertions to walls.
+1.Prime | 142 | 1.2 1.Chambers 1.Degree | Extension of B from primes and ample points | Assumes B.
+1.4 | 146 | 1.2 1.Prime 1.Wall 1.Degree | A uniform neighborhood and polarized cubic bound | Assumes B alone.
+1.Dom | 176 | 1.4 1.Prime 1.LevelSign 1.Marking 1.Degree | Control of transported covectors in both signs | Assumes B and C. Only the extension of positivity is needed from the level step.
+1.Dual | 181 | 1.2 1.Degree 1.Wall 1.Positive 1.Fixed 1.Volume 1.Differential | Unique interior dual parametrization | No inputs A, B or C.
+1.Hit | 192 | 1.Dual 1.Dom 1.Level 1.Degree 1.Volume | The dual line reaches a fixed positive level | Start with an unbounded sequence under B and C.
+1.Face | 223 | 1.Hit 1.Dom 1.Level 1.Degree 1.Marking 1.Volume | Fix a covector and expose a lattice-free face
+1.Slice | 236 | 1.Face 1.Level 1.Dom 1.Degree 1.Marking 1.Congruence | Compactness before taking a quotient | Pairwise comparison on the face is extended to a norm on the whole space.
+1.Bound | 258 | 1.Slice 1.Face 1.Dual 1.Degree | A forbidden variation bounds the minimum | Under B and C.
+1.Support | 270 | 1.Free 1.Dual 1.Positive 1.Fixed | Strict positivity of lattice support functions | This implication needs a bounded minimum only.
+1.Contact | 283 | 1.Support 1.Dual 1.Birationality 1.3 1.Degree 1.Positive 1.Volume 1.Marking | A finite list of translated lattice contacts | Assumes the bound on the minimum.
+1.Hull | =291 | 1.Bound 1.Contact 1.Positive 1.Marking | A fundamental domain on the rational hull | Apply the covering criterion before assuming A.
+@context | 293
+1.5 | 297 | 1.Bounded 1.Free 1.Degree 1.Fixed 1.Volume 1.Differential 1.Marking 1.Positive | The rank-two minimum criterion | Neither B nor C. The weaker bounded-norm statement is essential here.
+1.6 | 315 | 1.5
+@guide | 322
+1.Graph | =92-97 | 1.Chambers | Strict change under a nontrivial elementary flop | The normalized graph has an exceptional divisor. Its two images are curves with opposite relative degrees. This supplies the strict Chern drop needed at 2.NefMove.
+1.Fixed | =186,=274 | 1.Volume | A fixed prime outside the closed movable cone | Additional verification by decreasing rational big approximations. On a normal projective Q-factorial variety assume the pseudo-effective cone is pointed for the full extraction. No effectiveness of the limiting class is assumed.
+1.Volume | =27-33,=114-116 | | Real volume on the pseudo-effective cone | Continuity, homogeneity, the cube-root concavity inequality, monotonicity and pullback. The derivative at a big boundary point of the movable cone is a separate input.
+1.Marking | =27-33 | 1.Volume | Invariance of the numerical lattice, sections and cones under smooth small markings | An implication for a smooth projective small modification of the given source. Existence and smoothness of the actual chamber models are checked separately.
+1.Birationality | =114 | | A common birationality integer and volume floor | A big integral class on the smooth source. No use of the chamber at P.
+1.Moving | =114-118 | 1.Birationality 1.Volume 1.Degree 1.Chambers 1.Marking | Reduction to a big nef reduced moving divisor | The degree restriction gives a bound on its cube.
+1.SupportDegree | =120 | 1.Moving | Simultaneous bounds on the cube of a polarization and the degree of the moving system | Use bounded supports only after reaching a reduced effective nef and big divisor.
+1.Polarizations | =120 | 1.SupportDegree 10.Hodge 1.Marking | Finitely many polarized smooth models | The constant period uses only the graph argument in Chapter 10.
+1.LevelSign | =133 | 1.Degree 1.Chambers | Strict positivity of the functional on high walls | Use C only for the locally constant functional and its sign on ample points.
+1.Differential | =81 | 1.Volume | Continuity and differentiability throughout the big cone | Includes big classes on either side of the movable boundary. This input is independent of the chamber-boundary argument.
+1.Congruence | =250-256 | 1.Face 1.Degree | Rigidity on one congruence class | For an integral automorphism h with αh=α and p(hv)≤c p(v) on the lattice-free face. Uniform q is chosen before h.
+1.Good3 | =291 | | Good minimal models for projective klt threefolds | The Q-factorial complex projective case with real klt boundary and numerically effective adjoint class, in the sense of numerical equivalence to an effective divisor. No use of any cone conjecture.
+1.SurfaceSign | =92-97 | | Negativity on a normal projective surface or threefold | Projective birational morphism q between normal varieties and a real Cartier divisor D that is relatively nef with q_*D nonpositive as a divisor. Gives D nonpositive. The proof uses cutting on a resolution and the surface index theorem.
+1.PrimeTest | =186 | 1.Fixed | Fixed-prime test on a normalized cost minimizer | Use the direct prime subtraction argument with the positive functional z and the normalized volume, independently of the reference to the full negative part.

@@ -111,7 +111,7 @@ We use the measured real six-space $\EE$ over the limit and the horizontal tange
     \Ver=\R J\xi\oplus\WW,\qquad
     \WW=(\Hor+J\Hor)^\perp .
 \]
-Here $\Lin,\WW$ are complex lines and $\xi$ is a unit vector up to sign. To recall the test, at a Euclidean Lebesgue point of nonzero horizontal evaluation, use a smooth degree-one bump to $S^3$ in three approximate Euclidean coordinates. On the approximants take a fixed sufficiently small radius with an outer collar. The pulled-back integral volume form has bounded norm at this radius and pairs nontrivially with the parallel form by convergence of the contractions and then Euclidean rescaling. This contradicts \eqref{ang:eq:min}.
+Here $\Lin,\WW$ are complex lines and $\xi$ is a unit vector up to sign. To recall the test, at a Euclidean Lebesgue point of nonzero horizontal evaluation, use a smooth degree-one bump to $S^3$ in three approximate Euclidean coordinates. On the approximants take a fixed sufficiently small radius with an outer collar. The pulled-back integral volume form has bounded pointwise norm at this radius and pairs nontrivially with the parallel form by convergence of the contractions and then Euclidean rescaling. This contradicts \eqref{ang:eq:min}.
 
 In the product $\R^3\times T_x$ at scale $a_i$ from Section~\ref{ang:sec:fields}, $\Ang_x\subset\Ver_x$ denotes the tangent space of the flat torus. Its dimension $m_0$ is the number of lengths comparable to $a_i$ after extraction.
 
@@ -128,13 +128,13 @@ We treat all three ranks until the last step. No degree-two minimum enters the p
 
 \section{Frames, angular data and the normalization of measure}\label{ang:sec:fields}\label{ang:S2}
 
-Take a countable heat family on $X$, with positive times and dense times and poles. On frame thresholds use three independent gradients and complete to a six-frame with rotations by $J_i$ and contractions of the real and imaginary parts of $\Omega_i$ on two gradients. We choose from the resulting list to keep the original three gradients. A complex independent pair exists in a real three-space. The approximating fields $E_{i,j}$ are uniformly bounded for each tuple, with bounded $L^2$ covariant derivatives, bounded divergences and bounded gradients of the divergences. Indeed for heat gradients these bounds follow by fixed positive time smoothing and Bochner, and the other divergences are zero by skew symmetry. Use the original fields before any Gram normalization in these bounds. All references to a frame with margin allow a smaller positive lower threshold for its Gram determinant. Gram entries and parallel tensor evaluations converge strongly in $L^2$ and weakly in $W^{1,2}$ on subsequences. The Gram entries of horizontal gradients agree with the intrinsic ones. We use the frame-independent identifications on overlaps as in Section~\ref{five:S2}.
+Take the countable heat family $\mathcal T$ of \eqref{lastdir:eq:core} on $X$. On frame thresholds use three independent gradients and complete to a six-frame with rotations by $J_i$ and contractions of the real and imaginary parts of $\Omega_i$ on two gradients. We choose from the resulting list to keep the original three gradients. A complex independent pair exists in a real three-space. The approximating fields $E_{i,j}$ are uniformly bounded for each tuple, with bounded $L^2$ covariant derivatives, bounded divergences and bounded gradients of the divergences. Indeed for heat gradients these bounds follow by fixed positive time smoothing and Bochner, and the other divergences are zero by skew symmetry. Use the original fields before any Gram normalization in these bounds. All references to a frame with margin allow a smaller positive lower threshold for its Gram determinant. Gram entries and parallel tensor evaluations converge strongly in $L^2$ and weakly in $W^{1,2}$ on subsequences. The Gram entries of horizontal gradients agree with the intrinsic ones. We use the frame-independent identifications on overlaps as in Section~\ref{five:S2}.
 
 For a heat potential $v$ let $\HessA(v)$ denote the weak ambient limit of its lifted Hessians, in the measured frames. The trace is $\Delta v$, its horizontal block is the intrinsic Hessian, and
 \begin{equation}\label{ang:eq:budget}
                    \|\HessA(v)\|_2\le\|\Delta v\|_2 .
 \end{equation}
-This follows from strong convergence of the Laplacians, the smooth integrated Bochner identity and lower semicontinuity, exhausting by determinant thresholds. The horizontal block can be tested on pairs of heat gradients by the first derivative formula for Gram entries. We use the extension by graph norm density to $D(\Delta)$, since heat functions and their linear span give a core by the semigroup law. Put $h(v)=\tr_{\Ver}\HessA(v)$. In particular the trace convention of Chapter~\ref{ch:density} gives
+This follows from strong convergence of the Laplacians, the smooth integrated Bochner identity and lower semicontinuity, exhausting by determinant thresholds. The horizontal block can be tested on pairs of heat gradients by the first derivative formula for Gram entries. The graph density in the proof of Corollary~\ref{lastdir:co:rank} gives the extension to $D(\Delta)$. Put $h(v)=\tr_{\Ver}\HessA(v)$. In particular the trace convention of Chapter~\ref{ch:density} gives
 \begin{equation}\label{ang:eq:W}
      \int W\Delta v\,\dm=-\int h(v)\,\dm,\qquad
        W=\log w,\qquad w=\frac{\dd\m}{\dd\HHH^3},\qquad 0<w\le C_X
@@ -143,7 +143,7 @@ almost everywhere. Hausdorff measure has the Euclidean normalization.
 
 \subsection{The torus and its mass factor}
 
-At scale $a_i$ use the cycles \eqref{nil:eq:ratio} for positive rational $s$, all $m\ge2$ and the given frame. After determinant cutoffs their coefficients have uniform $W^{1,2}$ bounds and converge strongly in $L^2$. Lemma~\ref{nil:T2} identifies them on a flat quotient and recovers the subgroup from the maximum set of the normalized translation heat kernel. This works also in moving orthonormal frames by polynomial substitution.
+At scale $a_i$ use the cycles \eqref{nil:eq:ratio} for $s=1/(2m+1)$, even $m\ge2$ and the given frame. After determinant cutoffs their coefficients have uniform $W^{1,2}$ bounds and converge strongly in $L^2$. Lemma~\ref{nil:T2} identifies them on a flat quotient and recovers the subgroup from the maximum set of the normalized translation heat kernel. This works also in moving orthonormal frames by polynomial substitution.
 
 At a typical center a pointed rescaling by $a_i$ in length therefore gives a flat translation quotient. The typical volume comparisons are
 \begin{equation}\label{ang:eq:typical}
@@ -176,7 +176,7 @@ More explicitly, in a compact realization of the measured convergence, pass to j
 \begin{equation}\label{ang:exactmass}
                              w_0=w\quad\text{almost everywhere}.
 \end{equation}
-Apply Proposition~\ref{lengths:mass} with $s_i=a_i$. The lower bound in its hypothesis is tight by \eqref{ang:eq:typical}, and the measures in \eqref{ang:eq:product} have precisely its normalization. The same identification holds on every further subsequence in the coupling.
+Apply Proposition~\ref{lengths:mass} with $s_i=a_i$. The measures in \eqref{ang:eq:product} have precisely its normalization and are nonzero. The same identification holds on every further subsequence in the coupling.
 
 \section{Two traces and a covolume}\label{ang:sec:traces}\label{ang:S3}
 Let $r=m_0$, $j=3+r$, $A$ the Euclidean covolume of the period lattice, and $e(v)=\tr_{\Ang}\HessA(v)$. Put
@@ -193,37 +193,63 @@ The functions $W_3,W_j$ are in $L^2(\m)$, and $W_3=W$. For any bounded smooth $\
 where subscripts refer to the two arguments. The separate linear identities hold as well.
 \end{lemma}
 \begin{proof}
-For fixed rational $s>0$, the limit in measure of $Z_{i,s}-\tfrac j2\log(4\pi s)$ is
+Use two heat times before taking any derivatives on the limit. For fixed rational $s>0$ the limit in measure of $Z_{i,s}$ is
 \[
-      R_s=W-\tfrac r2\log(4\pi s)-\log
-                   \sum_{\lambda\in\Lambda_x^*}e^{-4\pi^2s|\lambda|^2}.
+       Z_s=W+\tfrac32\log(4\pi s)
+                       -\log\sum_{\lambda\in\Lambda_x^*}
+                                  e^{-4\pi^2s|\lambda|^2}
 \]
-This tends almost everywhere to $W_j$ as $s\downarrow0$ since the sum is asymptotic to $A/(4\pi s)^{r/2}$. In each passage the uniform centered $L^2$ bound and convergence to finite values bound the means. Thus both passages give weak $L^2$ convergence.
+by \eqref{ang:eq:product}. Subtracting $\tfrac32\log(4\pi s)$ at $s\to\infty$ gives $W_3$. Subtracting $\tfrac j2\log(4\pi s)$ at $s\downarrow0$ gives $W_j$ since the sum is asymptotic to $A/(4\pi s)^{r/2}$. Each passage is weak in $L^2$ as the uniform centered bound and convergence in probability to finite values bound the means.
 
-For a heat test $v$ let $D=\nabla v\cdot\nabla$. By \eqref{ang:eq:comm} and the estimate following it, $\nabla v_i\cdot\nabla Z_{i,s}$ has $L^2$ norm bounded independently of $s$ for $s a_i^2\le1$. Thus $D W_j$ exists distributionally in $L^2$. Indeed test against a scalar heat test $\phi_i$ and integrate by parts against $\Div(\phi_i\nabla v_i)$, which converges strongly in $L^2$. First pass to $i\to\infty$, obtaining the same derivative bound for $R_s$, and then to $s\downarrow0$. Testing extends to all test scalars by graph approximation.
+For a lifted heat test $v_i$, \eqref{ang:eq:comm} gives
+\begin{equation}\label{ang:heat-trace}
+ \nabla v_i\cdot\nabla Z_{i,s}
+       \ \rightharpoonup\ \Delta v-\HessA(v):B_s,\qquad
+ B_s=-2s\,\frac{\nabla^2 p_s^{G_x}(0,0)}{p_s^{G_x}(0,0)}
+\end{equation}
+in $L^2$, with the Hessian in the displacement variable and zero extension on the vector kernel. Indeed the divergence-gradient term costs $O_v(a_i\sqrt s)$. Test the first term as in the denominator calculation of Proposition~\ref{nil:pr:var}. At the Hessian insertion the other factors converge strongly by Lemma~\ref{nil:le:coeff}. One can exhaust by finite unions of frame margins there, since the missed integral is bounded by a constant times the square root of the missed mass by the heat bounds and the uniform Hessian estimate. On the flat product the convolution of the two gradients gives the negative displacement Hessian, independently of the inner time. This proves \eqref{ang:heat-trace}.
 
-By \eqref{density:eq:vec}, $D W=h(v)$. To identify $D\log A=D(W-W_j)$ use the local inverse calculation in the proof of Lemma~\ref{ang:transport} below. That calculation uses only Chapter~\ref{ch:nil} and the local frames, independently of this section. On countably many measurable patches covering full measure, $\log A$ agrees with a bounded Sobolev function of finitely many cut-off frame observations. Its derivative in direction $\nabla v$ is $e(v)$ there. Indeed the norm of the exterior product of a basis of angular characters equals $1/A$, and its logarithmic derivative is minus the angular trace by \eqref{ang:transport-eq}. The calculation is in a gradient direction on the patch, before restriction to paths. By locality in Lemma~\ref{density:ren} the distributional derivative in $L^2$ agrees there with that derivative. Thus $D W_j=h(v)-e(v)$ globally. The global derivative bound here precedes the use of patches.
+On $\Hor$ the tensor $B_s$ is the identity. Its angular block has the two formulas
+\[
+     8\pi^2 s\,\mathbb E(\lambda\otimes\lambda)
+          =I_{\Ang}-(2s)^{-1}\mathbb E(\gamma\otimes\gamma),
+\]
+with normalized weights $e^{-4\pi^2s|\lambda|^2}$ on frequencies and $e^{-|\gamma|^2/(4s)}$ on periods. Differentiate the two heat series at zero displacement. These expressions bound the block between zero and the identity and give those limits at infinity and at zero, respectively. Thus the right side of \eqref{ang:heat-trace} tends in $L^2$ to $h(v)$ and $h(v)-e(v)$, respectively.
 
-Apply the chain rule of the same lemma and integrate against one. Use the two separate identities for the linear functions. Finally pass by graph density to $D(\Delta)$ using \eqref{ang:eq:budget}.
+Apply the ordinary chain rule on $M_i$ to $\Phi$ of the two diagonals at parameters $s^{-1},s$ with the respective constants subtracted. Integrate by parts against $v_i$. Send $i\to\infty$ first and then $s\downarrow0$. The partial derivatives of $\Phi$ converge strongly by boundedness and convergence in measure. This proves \eqref{ang:eq:chain}. The linear identities follow by the same calculation, and graph approximation gives the assertion for $D(\Delta)$ by \eqref{ang:eq:budget}.
 
 \end{proof}
 
+\paragraph{A common truncation test.}\label{ang:absorb}
+On a compact probability space with spectral gap let $0\le F_N\le F$ be bounded approximations converging almost everywhere to a finite function. Suppose for all tests in a graph core that
+\[
+ \left|\int F_N\Delta v\,\dm\right|
+     \le \theta\|F_N\|_2\|\Delta v\|_2+D\|\dd v\|_2,
+                         \qquad 0\le\theta<1.
+\]
+Then $F\in L^2$. Indeed extend to $D(\Delta)$ and solve $\Delta v=F_N-\int F_N\,\dm$. Poincar\'e gives
+$\|F_N-\int F_N\,\dm\|_2\le\theta\|F_N\|_2+C_XD$.
+Thus
+\[
+   \big(1-\theta-\m(F>R)^{1/2}\big)\|F_N\|_2\le R+C_XD
+\]
+by splitting the mean at $R$. Fix a large $R$ and apply Fatou.
+
 \begin{proposition}\label{ang:T3}\label{gap4:le:ratio}\label{ang:pr:integrate}
-In every rank $Q=w_0/A$ lies in $L^{2p}(\m)$ for every $1<p<\sqrt{3/2}$.
+The mass per unit torus volume $Q=w_0/A$ belongs to $L^2(\m)$.
 \end{proposition}
 \begin{proof}
-Put $F=\exp(pW_j-p(1-r/3)W_3)$ and $F_N=NF/(N+F)$. In \eqref{ang:eq:chain} the combination of traces for the exponent is contraction with the tensor
+Let $P$ project onto $\Ver\ominus\Ang$. Thus $h(v)-e(v)=P:\HessA(v)$. Put
 \[
-                    p\big(\tfrac r3\Pi_{\Ver}-\Pi_{\Ang}\big).
+ f=\chi_N(W_j),\quad g=\chi_N'(W_j),\qquad
+                       \chi_N(t)=\frac{e^t}{1+e^t/N}.
 \]
-Its Hilbert--Schmidt norm is $p\sqrt{r(3-r)/3}\le p\sqrt{2/3}<1$. The derivative of $F_N$ with respect to the exponent is at most $F_N$. Use the mean-zero solution of $\Delta v=F_N-\int F_N\,\dm$ and \eqref{ang:eq:budget}. This gives
+Then $0\le g\le f\le Q$ and $2f+g\to3Q$. By \eqref{ang:eq:chain} and $\tr\HessA(v)=\Delta v$,
 \[
-           \left\|F_N-\int F_N\,\dm\right\|_2
-                            \le p\sqrt{2/3}\,\|F_N\|_2 .
+ \int(2f+g)\Delta v\,\dm
+              =\int g\,(I-2P):\HessA(v)\,\dm .
 \]
-Consequently $\int F_N\,\dm\ge c_p\|F_N\|_2$ for $c_p>0$. On the other hand, for fixed sufficiently large $K$ the mean is at most $K+\m(F>K)^{1/2}\|F_N\|_2$, with $\m(F>K)^{1/2}<c_p/2$ by finiteness almost everywhere. Thus $F\in L^2$. By \eqref{ang:eq:W} and the lemma, $w_0$ is bounded above, and $Q^p=F w_0^{p(1-r/3)}$. This proves the assertion.
-
-For $r=3$ one can also read off directly that $W_6$ is constant.
+The reflection has Hilbert--Schmidt norm $\sqrt6$ in every rank. Since $3g\le2f+g$, the common test applies by \eqref{ang:eq:budget} with $\theta=\sqrt6/3<1$ and $D=0$.
 \end{proof}
 
 \section{Geodesics with angular data}\label{ang:sec:paths}\label{ang:S4}
@@ -235,37 +261,40 @@ On subsequences one can couple the samples and edges so that the following state
 \begin{enumerate}
 \item Every limiting edge is covered by finitely many parameter intervals with a heat gradient frame with margin on each interval. The Gram entries and tensor contractions for these frames are continuous on the intervals. Convergence of their lifts along the approximating edges is uniform.
 \item If $t_i\to t$ on an edge, the limits in units $a_i$ at $\gamma_i(t_i)$ have the form \eqref{ang:eq:product}, with angular lattice and mass factor continuous along the limiting edge in the measured frames. They agree almost everywhere in time and at the vertices with the data on $X$. Along the edge the period lengths in local bases and the norms of the inverse bases stay bounded, and the measures of balls of radius $C_1 a_i$ are at most $C_2(C_1)a_i^3$. Constants here may depend on the sample.
-\item On each frame interval the horizontal coordinates can be taken from the original three heat potentials with their Gram matrix normalized at the center. The limiting directions of smooth angular lifts belong to $\Ang$. Local bases of the angular character lattice can be transported continuously along the edge. The changes of charts on the approximants between centers a bounded distance apart in $a_i$ units induce this same transport in the limit.
+\item On each frame interval the horizontal coordinates can be taken from the original three heat potentials with their Gram matrix normalized at the center. One can choose smooth circle-valued lifts of each basis character with uniformly bounded scaled gradients converging in frame components in local mean square to its covector in $\Ang$. Local bases of the angular character lattice can be transported continuously along the edge. The changes of charts on the approximants between centers a bounded distance apart in $a_i$ units induce this same transport in the limit.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
 Use a common metric realization and the joint laws of positions and paths. Tightness of the paths and convergence to the limit geodesics follow from compactness and uniqueness for almost every pair. For each fixed time the position laws have bounded densities with respect to volume probabilities, uniformly in time. For $t\le1/2$ hold the final vertex fixed and contract the initial one towards it by the fraction $t$, with density cost at most $(1-t)^{-6}$. Interchange the vertices on the other half. This works also in the limit. In particular the paths have bounded compression. For a Sobolev function on the limit its continuous representative along almost every path agrees everywhere there with its quasi-continuous representative. To see this, approximate by Lipschitz functions, using bounded compression, the uniform speed bound and the one-dimensional Sobolev bound along paths. A capacity-zero exception is avoided by almost every path by the same estimate on cutoffs of open neighborhoods.
 
-By Corollary~\ref{density:paths} the paths are almost surely entirely regular. Thus by Corollary~\ref{lastdir:co:rank} the countable frames cover every point of these paths almost surely. Continuous versions of the Gram entries suffice to obtain the finite covers in the statement. For the approximating functions, simultaneous convergence along the paths follows by taking in the joint laws the restrictions of the countable family of bounded Sobolev observables of Section~\ref{ang:sec:fields}. Their expected squared derivative integrals are bounded, so these laws are tight in the topology of uniform convergence. Their limits are the specified representatives by strong convergence, bounded compression and continuous approximation. Include the path integrals of the squares of the maximal functions of
-\[
-        \sum_j|\nabla E_{i,j}|,\quad
-        \sum |\dd b_i|,\quad
-        H_i=\sum_j|\sigma_{i,j}| ,
-\]
-for each fixed tuple and finite list of cut-off observables $b_i$. Here $\sigma_{i,j}$ form an orthonormal harmonic three-basis for $L^2(\m_i)$. These integrals are tight by the maximal inequality, bounded compression and the Betti bound. We may use smooth representatives of the observables on the smooth manifolds. Include the typical constants at the vertices as in Section~\ref{ang:sec:fields}. Realize convergence of the countable joint array on a subsequence, including reversed paths with their original parametrizations reversed. In particular for each fixed frame interval, with $G_i=\sum_j|\nabla E_{i,j}|$, we have
-\begin{equation}\label{ang:eq:cost}
-     \int_I \MF G_i(\gamma_i(t))\,\dd t\le C|I|^{1/2},
-                \qquad \int_0^1\MF H_i(\gamma_i(t))\,\dd t\le C
+We give one estimate for all centers and small radii at once. For any $F\ge0$ on an approximant or on the limit, writing $\m_i$ for the corresponding measure, bounded speed and bounded compression give
+\begin{equation}\label{ang:eq:energy}
+   \Pr\left\{\sup_{t,\,0<r\le1}
+              r\fint_{B_r(\gamma_i(t))} F\,\dm_i>\lambda\right\}
+                      \le C\|F\|_1/\lambda .
 \end{equation}
-on subintervals $I$, and similarly for the first derivatives of the cut-off observables.
+Indeed choose disjoint offending balls whose fivefold dilations cover all possible offending centers. To hit $5B_r$ the path must spend at least $c r$ time in $6B_r$, including at an endpoint. The probability of the hit is at most $C\m_i(B_r)/r\le C\int_{B_r} F\,\dm_i/\lambda$. Sum over the disjoint balls. Local versions use a larger collar.
 
-By Corollary~\ref{lengths:whole} the constants for comparing equal-radius ball volumes simultaneously at every pair of points of each edge, including its endpoints, are tight. Include these constants in the joint laws. Thus \eqref{ang:eq:typical} holds at every center on every edge with one finite sample-dependent constant. The proof works also for sampling laws of bounded density on fixed-size balls with local normalizations, as used later.
+Here is a direct rank argument along paths. Apply \eqref{ang:eq:energy} on $X$ with $F=|\dd b|^2$ for a Sobolev scalar $b$. Poincar\'e and concentric telescoping give mean square deviation at most $Cr$ from a precise value at every path point on balls of small radius $r$. Indeed the successive differences of averages are bounded by $C(2^{-j}r)^{1/2}$. The values are continuous along the path by comparison of overlapping balls, so agree with the path representative by bounded compression.
 
-For each fixed tuple also include the random variables
+Almost surely every point on the path is Euclidean regular by Corollary~\ref{density:paths}. Use the countable local harmonic tuples in Lemma~\ref{cap:le:dec} and the paragraph following its proof. At such a point the mean Gram matrix of the corresponding tuple on the balls of radii $r=\theta^j r_0$ is bounded below by $c r^{2\epsilon}I$ by \eqref{cap:eq:transport}. Each entry differs from its precise value in mean by at most $C\sqrt r$. Since $2\epsilon<1/2$, the precise Gram matrix has no null vector. The graph norm approximation at the end of the proof of Corollary~\ref{lastdir:co:rank} transfers this rank to the countable heat family. This uses only the approximation and avoidance of its capacity-zero exceptions. Thus finitely many frame intervals with margin cover the edge.
+
+For the approximants include in the joint laws the restrictions to the paths of the countable bounded Sobolev observables in Section~\ref{ang:sec:fields}. Their expected squared derivative integrals are bounded, giving tightness in the uniform topology. Their limits are the specified representatives by strong convergence, bounded compression and continuous approximation.
+
+Apply this with $F=G_i^2+\sum|\dd b_i|^2$, where $G_i=\sum_j|\nabla E_{i,j}|$ for a fixed tuple and the $b_i$ are any finite list of smooth cut-off observables, including Gram entries and tensor evaluations. Also let $H_i$ be the sum of the norms of an orthonormal harmonic three-basis in $L^2(\m_i)$. By the Betti bound, doubling and bounded compression, for each positive integer $R$ the following variables have bounded expectation.
+\begin{equation}\label{ang:eq:cost}
+         \int_0^1\fint_{B_{R a_i}(\gamma_i(t))} H_i\,\dm_i\,\dd t .
+\end{equation}
+Indeed the ball averaging operator has bounded $L^1$ norm as in Lemma~\ref{nil:le:read}.
+
+Include these variables, the suprema in \eqref{ang:eq:energy} and the typical constants at the vertices in the countable joint laws. By Corollary~\ref{lengths:whole} include also the tight constants comparing equal-radius volumes everywhere along each edge. Realize convergence on a subsequence, including the reversed paths by reversal. Thus \eqref{ang:eq:typical} holds at every center on every edge with a finite sample-dependent constant.
+
+At any edge time $t$ and small $r$, putting $B=B_r(\gamma_i(t))$, we now have
 \[
-        \int_0^1\big(\MF(G_i^2)(\gamma_i(u))\big)^{3/4}\,\dd u
+    r^2\fint_B G_i^2\,\dm_i+
+          \fint_B |b_i-b_i(\gamma_i(t))|^2\,\dm_i\le C r .
 \]
-in the joint laws above. They have bounded expectations by the weak $(1,1)$ maximal inequality, the uniform $L^2$ bounds and bounded compression. This works on bounded strips with a localized maximal operator as well. Thus they are almost surely bounded in the coupling. For any $t_i$ and fixed $R$ this gives
-\[
-      a_i^2\fint_{B_{R a_i}(\gamma_i(t_i))}G_i^2\,\dm_i
-                 \le C_R a_i^{2-4/3}=o(1).
-\]
-Indeed on an interval of length $a_i$ adjacent to $t_i$ there is a point with $\MF(G_i^2)\le C a_i^{-4/3}$. Its slightly larger centered ball contains the indicated ball, and doubling compares the volumes. The same argument with a neighboring point of small scaled maximal derivative, Poincar\'e and telescoping averages gives convergence in local mean in the scaled balls to the path values of the Gram entries, parallel contractions and bounded cut-off observables. Work inside a frame interval or on a smaller closed piece with margin. In particular the rescaled fields have vanishing $L^2$ derivatives on fixed balls with locally normalized measures.
+For the second term use the same concentric argument as on $X$. At radius $R a_i$ the right side tends to zero uniformly in time.
 
 Now Proposition~\ref{sheet:T3} gives a flat translation quotient. For the horizontal heat gradients the centered potentials divided by $a_i$ have bounded scaled gradients and vanishing scaled Laplacians. They limit to the linear coordinates by harmonicity and linear growth on the product. The volume bounds fix the product dimensions and give uniform upper and lower bounds for the successive minima of the angular lattices. For instance, in reduced period bases the mass of a ball of radius $R$ divided by the mass of the unit ball is comparable to
 \[
@@ -273,9 +302,20 @@ Now Proposition~\ref{sheet:T3} gives a flat translation quotient. For the horizo
 \]
 for the successive minima $r_j$. Loss of an upper or lower bound would contradict one of the two growth exponents in a further limit.
 
-For the identification of the marked angular space, local lifts of flat coordinates, including angular characters, have gradients with constant limiting components in the frame. Indeed the resolvent lifts from Lemma~\ref{frame:le:lift} on a larger product region have bounded gradients and Laplacians, and vanishing scaled Hessians in mean square on the inner region. For angles use a sine and cosine and take a local branch after normalization. Derivatives of the scalar components of these gradients tend to zero in $L^1$ since the frame derivatives do so. Poincar\'e and boundedness give the asserted constant components in mean square. The heat derivative cycles have the flat product values also in this argument. As in Lemma~\ref{nil:T2}, use convergence of kernel gradients on fixed rescaled balls, now with the preceding constant components. For an integrated version one can average the marked point over an inner ball, since the cut-off cycles have mean deviation tending to zero there. With the time parameters away from zero and infinity in rescaled units, truncate to larger balls by the Gaussian bounds and apply the argument for cyclic integrals on finer balls in Lemma~\ref{nil:le:read} to the factors. This identifies the average. The same argument for the diagonal uses local uniform heat kernel convergence. The cut-off observations determine the marked lattice and mass factor uniquely. Their continuity on an interval, the uniform lattice and mass bounds and compactness give continuity of the data, by extracting at an arbitrary sequence of times. The data are the prescribed functions of the point at almost every time and at the vertices by bounded compression.
+For the marked angular space, fix a converging sequence of these pointed rescalings. Use the original frame multiplied by $a_i$ and a \emph{constant} change of basis for its limiting Gram matrix, so that Proposition~\ref{sheet:T3} applies. Take a basis character $\theta:T\to\R/\Z$ on the limiting torus. Lift the real and imaginary parts of $\exp(2\pi\sqrt{-1}\,\theta)$ by Lemma~\ref{frame:le:lift}, with a cutoff in the Euclidean variables equal to one on a larger region. Call the pair $U_i=(u_i,v_i)$. Uniform convergence keeps $|U_i|$ above $1/2$ on the inner region. The lifts have bounded gradients and Laplacians and their energy measures converge, so their gradient components converge strongly in local $L^2$ by the last paragraph of the proof of Proposition~\ref{sheet:T3}. Thus the phase $\theta_i$ of $U_i$ in turns has
+\[
+            \dd\theta_i=\frac{u_i\,\dd v_i-v_i\,\dd u_i}
+                                     {2\pi |U_i|^2}
+\]
+converging there in components in mean square to the constant angular covector. The formula agrees on overlapping real branches. No Hessian of a sine or cosine is required to tend to zero.
 
-Finally a continuous family of lattices in their spans has continuous local bases. In a neighborhood of a chosen basis follow the unique nearby lattice vectors, using the bounds on the inverse bases. They remain a basis by discreteness and convergence of covolumes. The lifts at neighboring centers are related on common inner regions by translations in the limit, when the bases and the real frames have been chosen continuously. Indeed after extraction the two coordinate systems differ by a product isometry. Its linear part in the real space is fixed by the normalized heat gradients and the angular part by the limiting components of the angular gradients in the common six-frame. Equality of these components forces equality of the differentials in the limit. One can use convergence in energy on the same regions to make this comparison. If different tuples are used, insert their transition on the overlap using the limiting Gram entries. The real change is orthogonal and its determinant gives the change of horizontal orientation. This proves part 3.
+The heat derivative cycles have the flat product values also in this argument. As in Lemma~\ref{nil:T2}, use convergence of kernel gradients on fixed rescaled balls, now with the preceding constant components. For an integrated version one can average the marked point over an inner ball, since the cut-off cycles have mean deviation tending to zero there. With the time parameters away from zero and infinity in rescaled units, truncate to larger balls by the Gaussian bounds and apply the argument for cyclic integrals on finer balls in Lemma~\ref{nil:le:read} to the factors. This identifies the average. The same argument for the diagonal uses local uniform heat kernel convergence. The cut-off observations determine the marked lattice and mass factor uniquely. Their continuity on an interval, the uniform lattice and mass bounds and compactness give continuity of the data, by extracting at an arbitrary sequence of times. The data are the prescribed functions of the point at almost every time and at the vertices by bounded compression.
+
+Finally a continuous family of lattices in their spans has continuous local bases. In a neighborhood of a chosen basis follow the unique nearby lattice vectors, using the bounds on the inverse bases. They remain a basis by discreteness and convergence of covolumes. These lifts can be chosen with errors tending uniformly to zero over the step centers of a closed frame interval. Indeed measure the uniform coordinate error in the pointed approximation and the mean square error of the components of the basis differentials on a larger fixed ball. For the latter use the prescribed covectors at the center in the continuously varying frame. Impose a fixed gradient bound, available by Lemma~\ref{frame:le:lift} and the bounded basis lengths and inverse lengths. The infimum of the maximum error tends uniformly to zero. Otherwise take offending times tending to a limit. The preceding construction on the converging rescalings, with the limiting basis and the converging Gram matrices, contradicts the positive lower bound. One may use any fixed larger radius, leaving a collar.
+
+For neighboring centers a bounded distance apart in the scaled units, use a fixed ball $B$ containing the supports with $2B$ in the overlap. For a transported character let $u=\exp(2\pi\sqrt{-1}(\theta'_i-\theta_i))$. Its gradient tends to zero in mean square on $2B$ by the preceding component convergence, continuity of the covectors and doubling. Indeed the Gram matrix is uniformly invertible except on a set of vanishing relative mass, where the gradient bound suffices. For different tuples insert the convergent Gram transition on the overlap. Poincar\'e gives $\fint_B |u-u_B|^2=o(1)$. Hence $|u_B|\to1$, and $u-u_B/|u_B|\to0$ uniformly on a smaller ball by the Lipschitz bound and doubling. Only a constant phase and a uniformly small real error remain. The real coordinates differ after recentering by the orthogonal change fixed by the heat gradients, by the same argument. Its determinant gives the change of orientation. These estimates hold uniformly since a failure again gives neighboring step times converging to the same time on the edge.
+
+This proves part 3.
 \end{proof}
 
 All pathwise convergence assertions in the proof concern fixed finite polygons. In particular extraction may depend on the number of sampled vertices. The data on the limiting edges are measurable in the endpoints. Indeed use rational time evaluations and continuous representatives of the countably many scalar functions on the edges, recover the lattice from its kernel, and transport bases by successive nearest choices on sufficiently fine subdivisions. The choices of frames with margins can be made by a countable enumeration. No additional random data on an edge enter its integrals.
@@ -301,9 +341,9 @@ These are the metric rule, Hessian symmetry and the vanishing of normal scalar d
 
 In the orthonormal frame the simultaneous metric and probe variation of Proposition~\ref{nil:pr:var} is equivalent to replacing the subgroup $G$ by $(I-\epsilon D)G$ to first order. Indeed the derivative of the Gram matrix is zero, so the metric variation is $-2\operatorname{Sym}D$ and the probe variation is $D$. The map $I-\epsilon D$ restores both. The Sobolev chain rule adds the derivative of the Gram change in precisely the bracket columns. Indeed for the original frame matrix $E$ and Gram change $U$ use the polynomial substitution $a\mapsto Ua$ in the moments. Its derivative adds $E(XU)a$ to $[X,E](Ua)$, giving the bracket with $EUa$. Here $G$ spans the full normal space. A character is a covector annihilating its vector kernel and taking integral values on the periods. Hence its column of components varies by $D^{\mathsf t}\lambda=-\Gamma_X\lambda-H(X)\lambda$. Converting to a covariant derivative gives \eqref{ang:transport-eq}.
 
-We justify passing from variations of moments to derivatives of bases. On a fixed rank stratum the local parameters in the normal space are the vector kernel and a basis of the complementary lattice, with the basis taken perpendicular to the kernel. The differentials of the scalar observations in Lemma~\ref{nil:T2} are jointly injective in these parameters. Indeed if all derivatives vanish, rational times and continuity determine zero variation of the moments at each positive time. At a common total time these give all Taylor coefficients of the normalized displacement kernel, including its constant and linear terms which do not vary. The Gaussian sums and their first variations converge locally uniformly in complex displacement on compact parameter patches. Thus the entire normalized kernel has zero variation. The nullspace of its negative Hessian at zero is the vector kernel. The other eigenvalues are strictly positive by the dual lattice Fourier series. Differentiating the nullspace equation gives zero variation of that subspace. In its fixed orthogonal complement the chosen periods are nondegenerate maxima, so differentiation of their critical point equations gives zero variation of each basis vector.
+For the inverse from moments to local bases use the last paragraph of the proof of Proposition~\ref{nil:pr:var}.
 
-Finitely many observations therefore give a smooth inverse on a sufficiently small parameter patch. In using this inverse, first bound the successive minima away from zero and infinity. The unmarked subgroups then range over compact sets and the full list of observations separates them. The integral basis ambiguity is discrete and disappears near a chosen basis. Use countably many inverse patches and smaller thresholds. The smooth inverse functions extend on neighborhoods of the selected observation values, and their localized derivatives are determined by the scalar Sobolev chain rule. Taking the finitely many horizontal gradient directions gives the differential on the whole tangent space by linearity. On almost every segment the countable scalar rules hold with absolutely continuous representatives and velocity derivatives. Continuity of the subgroup and the bounds on the minima in Lemma~\ref{ang:T4} give a finite subdivision in such patches, with locally constant integral basis changes on overlaps. This proves the formula along the segment without any global choice of basis.
+In using this inverse, first bound the successive minima away from zero and infinity. The unmarked subgroups then range over compact sets and the full list of observations separates them. The integral basis ambiguity is discrete and disappears near a chosen basis. Use countably many inverse patches and smaller thresholds. The smooth inverse functions extend on neighborhoods of the selected observation values, and their localized derivatives are determined by the scalar Sobolev chain rule. Taking the finitely many horizontal gradient directions gives the differential on the whole tangent space by linearity. On almost every segment the countable scalar rules hold with absolutely continuous representatives and velocity derivatives. Continuity of the subgroup and the bounds on the minima in Lemma~\ref{ang:T4} give a finite subdivision in such patches, with locally constant integral basis changes on overlaps. This proves the formula along the segment without any global choice of basis.
 \end{proof}
 
 \section{An integral identity on polygons}\label{ang:sec:polygon}\label{ang:S5}
@@ -358,28 +398,30 @@ Test the sum of the slant forms on any smooth integral three-cycle $Z$. Push the
 
 \subsection{Moving the charts}
 \begin{proof}[Proof of Proposition~\ref{ang:pr:cycle}]
-Use the coupling of Lemma~\ref{ang:le:paths} and work on a sample with all its conclusions. Orient an edge continuously in the horizontal three-space and transport the prescribed angular character. Divide the edge into a fixed finite number of frame intervals and then into steps of parameter size comparable to $a_i$. On each interval use centered heat coordinates divided by $a_i$ with the normalizing real matrix at the start of a step. Use smooth circle-valued lifts of the character on a ball of fixed sufficiently large radius in these units. Choose the chart radii with a margin for neighboring centers. All needed estimates are uniform over the steps of this fixed edge. Indeed failure gives a sequence of times converging to an edge time, contradicting the lemma and the lift construction there. One can make the approximation errors tend uniformly to zero by diagonal selection. For a fixed vertex the same chart and the same character basis are used on all incident edges.
+Use the coupling of Lemma~\ref{ang:le:paths} and work on a sample with all its conclusions. Orient an edge continuously in the horizontal three-space and transport the prescribed angular character. Divide the edge into a fixed finite number of frame intervals and then into steps of parameter size comparable to $a_i$. On each interval use centered heat coordinates divided by $a_i$ with the normalizing real matrix at the start of a step. Use smooth circle-valued lifts of the character on a ball of fixed sufficiently large radius in these units. Choose the chart radii with a margin for neighboring centers. All needed estimates are uniform over the steps of this fixed edge. Indeed failure gives a sequence of times converging to an edge time, contradicting the lemma and the lift construction there. One can make the approximation errors tend uniformly to zero by diagonal selection. At each vertex choose the chart and a set of basis lifts just once. Use integer combinations of those circle maps on all incident edges. This makes the endpoint balance exact on the approximants.
 
-In one step use the starting coordinates, translate the real center to the endpoint, and translate the circle phase by a bounded lift of its discrepancy. The phase is chosen so the resulting angular map differs by $o(1)$ on the inner region from the next one. The horizontal displacements are bounded in the scaled units. The discrepancy of the real charts after translation and alignment of the orthonormal frames is $o(1)$ as well, by part 3 of the lemma. Interpolate the remaining differences, using the small real lift of the circle error. The time derivatives for this interpolation in a unit time interval are $o(1)$ in chart values, and the spatial derivatives are $O(1/a_i)$. The overlap contains the whole support with a collar by the product limits. On a fixed frame interval there is no large real rotation between successive charts. Indeed the normalizing matrices vary uniformly continuously along the edges. The fixed finite number of tuple changes and endpoint alignments may use bounded real rotations, with reflections incorporated into the sign of the character at the join. At a reflected join the top representative and the endpoint functional modulo one agree by the preceding calculation. All motions can be taken piecewise smooth in time.
+Starting with the prescribed angle at the initial vertex, translate each next angular lift by a constant so that the discrepancy on the overlap is $o(1)$ after transporting signs. This is possible by Lemma~\ref{ang:T4}. Only the last lift has to be returned to its prescribed phase. Include that motion, of at most half a turn, at the final vertex.
+
+For each step translate the starting real coordinates to the next center while holding the angle fixed. Interpolate the remaining real and angular errors using the small real lift of the phase difference. The horizontal displacements are bounded in scaled units. The errors are uniformly $o(1)$ by part 3 of Lemma~\ref{ang:T4} and continuity of the normalizing matrices. During interpolation the time derivatives on a unit time interval are $o(1)$ and spatial derivatives are $O(1/a_i)$. The overlap contains the moving support with a collar. At the fixed finite number of tuple changes and endpoint alignments use bounded rotations, incorporating reflections into the character sign by the determinant rule above. All motions may be piecewise smooth in time.
 
 Denote by $\beta_i$ the sum of the resulting three-dimensional slant forms. It is closed with integral class by the endpoint balance, using the exact integer changes of character bases. These changes are fixed on the limiting edge and are implemented by the specified combinations on the approximants. For a single piece $\beta_{i,j}$ the pointwise norm is at most $C a_i^{-3}$, with support in a ball of radius $C a_i$ along the edge. Thus
 \[
    \sum_j\int|\beta_{i,j}|H_i\,\dm_i
        \le \frac C{a_i}\sum_{\rm edges}
-                           \int_0^1\MF H_i(\gamma_i(t))\,\dd t .
+                           \int_0^1\fint_{B_{R a_i}(\gamma_i(t))}H_i\,\dm_i\,\dd t .
 \]
-Indeed each such ball lies in a slightly larger ball about each center of its step, and the latter has mass at most $C a_i^3$. There are boundedly many motions per step. The finitely many extra changes at joins can use the neighboring step. The harmonic representative of the sum has $L^2(\m_i)$ norm $O(1/a_i)$ by \eqref{ang:eq:cost}. Hence \eqref{ang:eq:min} forces its real cohomology class to vanish. In particular
+Indeed for a sufficiently large fixed integer $R$ each support lies in the indicated ball about each center of its step, of mass at most $C a_i^3$. There are boundedly many motions per step. The finitely many extra changes at joins can use the neighboring step. The harmonic representative of the sum has $L^2(\m_i)$ norm $O(1/a_i)$ by \eqref{ang:eq:cost}. Hence \eqref{ang:eq:min} forces its real cohomology class to vanish. In particular
 \begin{equation}\label{ang:eq:vanperiod}
                    a_i\int\ip{\Omega_i}{\beta_i}\,\dm_i=0 .
 \end{equation}
 
-We evaluate the left side step by step. The integral with its factor $a_i$ changes by $o(a_i)$ per small interpolation by the time derivative bound. Bounded changes at the fixed number of joins cost $O(a_i)$ each. In a translation step write $\delta z$ for the displacement in real coordinates in scaled units. Its contribution equals
+We evaluate the left side step by step. The integral with its factor $a_i$ changes by $o(a_i)$ per small interpolation by the time derivative bound. The finitely many changes at joins and final phase corrections cost $O(a_i)$ each. In a translation step write $\delta z$ for the displacement in real coordinates in scaled units. Its contribution equals
 \begin{equation}\label{ang:eq:step}
              -a_i\,w_0(\gamma(t))\ip{\Omega}
               {(\iota_{\delta z}\vol_{\Hor,o})\wedge\lambda}
                  +o(a_i)
 \end{equation}
-at the starting time $t$, interpreting the real components in that orthonormal frame and using the transported character. Indeed in the three spatial slots the derivatives cost $a_i^{-3}$, and the measure contributes $a_i^3$ times that of \eqref{ang:eq:product}. The real translated bump integrates to one and the angular measure has mass one. Differentiation of the angular phase gives zero in the limit since $\Omega|_{\Hor}=0$. These calculations follow on the product by the mean convergence of the gradient components, uniform convergence of the coordinates and boundedness of the scaled derivatives. The error is uniform by extraction at arbitrary sequences of steps. In particular angular translations of bounded size repeated at every step have already been included.
+at the starting time $t$, interpreting the real components in that orthonormal frame and using the transported character. Indeed in the three spatial slots the derivatives cost $a_i^{-3}$, and the measure contributes $a_i^3$ times that of \eqref{ang:eq:product}. The real translated bump integrates to one and the angular measure has mass one. These calculations follow on the product by the mean convergence of the gradient components, uniform convergence of the coordinates and boundedness of the scaled derivatives. The error is uniform by extraction at arbitrary sequences of steps. In particular an error bounded by $a_i\epsilon_i$ per step with a common $\epsilon_i\to0$ costs at most $C\epsilon_i$ on the whole edge.
 
 Finally $a_i\delta z$ is the increment of the heat potentials on the path with the normalizing matrix at the start. These potentials converge uniformly along the edge, with uniformly bounded speeds. The matrix and coefficient data converge uniformly in the continuous choices along each frame interval. The sums in \eqref{ang:eq:step} therefore converge to the negative of the integral on the edge, for example by weak convergence of the path derivatives against continuous functions. Summing in \eqref{ang:eq:vanperiod} gives \eqref{ang:eq:cycle}. The integral assignments are countable in any fixed vertex bases, so the assertion is simultaneous. The identity is determined by the limiting vertices, and the coupling proves it for their original joint law.
 \end{proof}
@@ -395,7 +437,8 @@ There is a measurable assignment of real-linear maps $F_x:\Bun_x\otimes\R\to\C$,
 \begin{proof}
 Use measurable integral bases. For any finite sample the equations form a finite linear system with integer left-hand matrix. All its dependencies over the reals are spanned by integral ones, which are exactly the balanced assignments of Proposition~\ref{ang:pr:cycle}. Thus the system is consistent almost surely.
 
-Take countably many independent sample vertices $x_1,x_2,\ldots$. With probability one every finite subsystem is consistent. The equations from $x_1$ to the others determine all values in terms of the value at $x_1$. The remaining equations impose affine conditions on this finite-dimensional space. Their intersection is nonempty and is already given by finitely many conditions, by taking a finite subset giving the minimum possible dimension. For almost every such sequence the addition of two more independent vertices imposes no further conditions almost surely. Indeed the eventual dimension for a countably infinite sample is almost surely constant, by invariance under finite permutations of all vertices after the first, conditional on the first vertex. Alternatively the dimension is the essential minimum for finite samples conditional on $x_1$, since independent disjoint blocks after the first eventually realize this minimum. It is unchanged on adding the two vertices, which themselves give a sequence of the same law. The inclusion of nonempty affine spaces of equal dimension is equality. Fix a sequence with this property and any initial value in its intersection. Use the equations from $x_1$ to define $F$ measurably almost everywhere. The assertion for the two new vertices is precisely \eqref{ang:eq:dev}.
+By Fubini fix a first vertex for which this holds after sampling $m_0+1$ further independent pairs. Its unknown value $c\in\C^{m_0}$ determines all the others by the edges from it. Each additional pair imposes affine equations on $c$. Let $L\subset\C^{m_0+1}$ be the smallest linear subspace containing all augmented rows of a random pair almost surely. With positive probability the sampled rows span $L$. Indeed until the span is full the next independent pair has positive conditional probability to enlarge it by minimality. Choose such a consistent sample. Any solution satisfies the rows throughout $L$, hence the equations for almost every pair. The formula from the first vertex gives the required measurable assignment.
+
 \end{proof}
 
 We record two details about differentiating \eqref{ang:eq:dev}. They are useful also for a local version of the construction.
@@ -422,11 +465,10 @@ by the segment inequality. Telescoping at Lebesgue points gives
 \]
 For clarity, extend $u$ from the set $\MF G\le j$ by a $Cj$-Lipschitz extension, changing $C$ as needed. The extension is bounded by $C'(1+j)$ by using one fixed point of the increasing sets. On the set $\MF G\le j$ its differential has norm at most $C\MF G$ almost everywhere by locality and comparison with extensions from dyadic sublevels. On the complement its squared norm integrates to $o(1)$ by the $L^2$ maximal bound. Thus these extensions converge to $u$ in $L^2$ with bounded energy, proving the first assertion.
 
-For the second assertion one can use the same ball argument after subtracting any finite real linear combination $v$ of the countable heat functions. The resulting upper bound is $|\zeta-\dd v|$, since evaluations on the path use the metric velocity of norm at most $|\dot\gamma|$. This last inequality follows from the upper gradient property simultaneously for countably many rational combinations, and inversion of the Gram matrix on the full frames. At a Lebesgue point $x$ the displayed ball estimate as $r\downarrow0$ implies
-\[
-                  |\dd(u-v)|(x)\le C|\zeta-\dd v|(x).
-\]
-Here the mean oscillation of a Sobolev function divided by $r$ bounds its differential at almost every point from below up to a dimensional constant. One direct justification is to restrict to a Lipschitz piece of density one from the extensions above. At almost every point the measured Euclidean rescalings in heat coordinates normalized by the Gram matrix have the Euclidean volume limit up to a positive factor. The restriction has its linear differential there by rectifiability, differentiability in charts and locality \cite{arXiv-1405.2222,arXiv-1407.0809}. The double average of absolute differences over pairs on the piece, divided by $r$, consequently tends to a positive dimensional multiple of the norm of that differential. It is bounded by twice the whole-ball oscillation divided by $r$. This proves the claim. Take a common full-measure set for the rational linear combinations and approximate $\zeta(x)$ by their differentials at $x$. This gives $\dd u=\zeta$.
+For the second assertion take a decreasing sequence $r\downarrow0$. In the telescoping argument for pairs at distance below $r/20$ the maximal function may be restricted to radii below $r$. On balls of radius $r/50$, use the same Lipschitz extensions on rational sublevels of this restricted maximal function. Locality for $u$ itself now gives $|\dd u|\le C\MF_r G$ almost everywhere. Use a countable cover and let $r\downarrow0$. Differentiation of integrals gives $|\dd u|\le CG$ almost everywhere.
+
+Apply this bound to $u-v$ for every rational combination $v$ of the countable heat functions, taking $G=|\zeta-\dd v|$. Indeed path velocities in the frames have norm at most the metric speed. This follows from the upper gradient bound for those same combinations and inversion of the Gram matrix. At almost every point the differentials of the combinations are dense in the cotangent space. Approximating $\zeta$ pointwise now gives $\dd u=\zeta$.
+
 \end{proof}
 
 \section{A signed character}\label{ang:S7}
@@ -477,39 +519,10 @@ Consequently almost everywhere
 The integral of the left side is zero. For heat functions this follows by passage from the smooth manifolds, where $J_i\nabla U_{1,i}$ is divergence free. The identity extends to $W^{1,2}$ by strong Sobolev approximation and the bounded norm of the horizontal K\"ahler form. Thus $\pr_{\WW}\lambda^*=0$ almost everywhere. The unique circle is normal to $\WW$ in rank one. In rank two $\lambda^*=0$ implies $\Pi_{\Ang}\nu=0$, so $\Ang=\WW$.
 \end{proof}
 
-\section{A real period from disjoint graphs}\label{ang:real}
-
-We now run the polygon argument without an angular character. There is a difference in the cohomology required. The sum of the two-forms of a polygon need not have square zero. We resolve this by sampling several polygons simultaneously.
-
-\begin{theorem}\label{tube:T1}
-In the setting of this chapter suppose also $b_2(M_i)\le h<\infty$, with $h$ an integer, and
-\[
-       \Lambda^0_{2,i}\longrightarrow\infty ,
-\]
-where this is the minimum harmonic $L^2(\m_i)$ norm of nonzero integral two-classes modulo torsion with zero real cup square. Then there is a nonnegative nonconstant Lipschitz function $f$ on $X$ with $\dd f=\pm w\xi^\flat$ almost everywhere, where $w=\dd\m/\dd\mathcal H^3$.
-\end{theorem}
+\section{The real potential}\label{ang:real}
+\begin{corollary}\label{tube:T1}
+If also $\Lambda^0_{2,i}\to\infty$, there is a nonnegative nonconstant Lipschitz function $f$ on $X$ with $\dd f=\pm w\xi^\flat$ almost everywhere.
+\end{corollary}
 \begin{proof}
-Use the orientation lattice of $\Hor$ alone. For a generator $o$ define
-\[
-          \eta_o(Y)=w_0\,\ip{\omega}{\iota_Y\vol_{\Hor,o}} .
-\]
-Extend by linearity and use the transport of orientation. The integrals $I_{xy}$ are defined as in Section~\ref{ang:sec:polygon}. We claim that \eqref{ang:eq:cycle} still holds for every balanced assignment on almost every finite sample.
-
-Fix a finite sample with the conclusions of Lemma~\ref{ang:le:paths}. For each balanced assignment use the motion in Proposition~\ref{ang:pr:cycle} with the real volume bump $A(z)$ alone. Choose it to be the pullback of normalized round volume by the map to $S^3$ in Section~\ref{sweep:S3} with three real coordinates. Use the full torus over the support as before. The two-form $\beta_i$ from summing the motions is closed and integral. Indeed the end volumes cancel by balance, and the cap proof in Lemma~\ref{sweep:le:graph} applies verbatim to motions with these endpoints. At each vertex take one real chart, with orthogonal changes acting on the sphere and multiplying its volume by the orientation sign. The support of $\beta_i$ lies within $C a_i$ of the finite graph of approximating edges.
-
-We have
-\[
-       \big\|[\beta_i]\big\|_{L^2(\m_i)}=O(1),\qquad
-       \int\ip{\omega_i}{\beta_i}\,\dm_i
-                       \longrightarrow -\sum_{xy} I_{xy}(b_{xy}).
-\]
-For the norm include a harmonic two-basis in the maximal function estimate \eqref{ang:eq:cost}, allowed by the Betti bound. Each step has pointwise cost $O(a_i^{-2})$ on a ball of mass $O(a_i^3)$. The argument for the harmonic norm in Section~\ref{ang:S5} thus bounds all harmonic coefficients by a constant times the path integrals of the maximal function, without the factor $a_i^{-1}$. For the pairing, each translation step gives
-$-a_i w_0\ip{\omega}{\iota_{\delta z}\vol_{\Hor,o}}+o(a_i)$
-as in \eqref{ang:eq:step}. There are only two spatial differentials now and no angular phase. The other interpolations cost $o(a_i)$ per step and the finitely many joins $O(a_i)$ each. Summing proves the limit.
-
-If the claim failed with positive probability for some finite sample size, take $h+1$ independent samples of that size. With positive probability every sample carries a balanced assignment with a nonzero sum. This event is measurable using integer coefficients in measurable orientation choices. Almost surely their graphs are pairwise disjoint in $X$. Indeed take a time mesh of size $r$ on each edge. If edges from distinct samples meet, two mesh points are within $2r$ since the speeds are at most one. Each pair of such points has independent laws with uniformly bounded densities by measure contraction. By Theorem~\ref{density:T1} the probability for a fixed pair is $O(r^3)$. There are $O(r^{-2})$ pairs, so let $r$ decrease to zero.
-
-Use the coupling of Lemma~\ref{ang:le:paths} on the combined sample. Fix a realization as above and one offending assignment on each graph. Disjoint compact graphs have positive separation, so all $h+1$ forms have pairwise disjoint supports for large $i$. Their classes are nonzero by the pairing with the parallel form. Any two distinct classes have zero cup product. Since $b_2\le h$, some class has zero cup square. Indeed multiply a nontrivial linear relation by any class with nonzero coefficient. This contradicts $\Lambda^0_{2,i}\to\infty$ by the uniform harmonic bounds on the fixed list. This proves the claim.
-
-Lemmas~\ref{ang:le:develop} and~\ref{ang:le:acl} now give real values $z$ up to sign, absolutely continuous in the transported orientation on almost every segment, with derivative $\eta_o(\dot\gamma)$. Since $\omega|_{\Hor}$ is the area form of $\Lin$, we have $\eta_o=\pm w_0\xi^\flat$. By \eqref{ang:exactmass}, $w_0=w$ almost everywhere and $w$ is bounded. The absolute values are Lipschitz on a full-measure set after choosing representatives, by the endpoint bound on almost every pair and extension from a countable dense sample. As in the proof of Theorem~\ref{ang:th:single}, Lemma~\ref{ang:le:scalar} and one-dimensional locality give $\eta_o=0$ almost everywhere on the zero set. It is thus null. The same lemma gives the differential of $f=|z|$ in the statement. Its norm is positive almost everywhere.
+Apply Theorem~\ref{sweep:T1} with $d=3$. The restriction $\omega_{\Hor}$ is the area form of $\Lin$. Hence the differential has the stated form and its norm is positive almost everywhere.
 \end{proof}

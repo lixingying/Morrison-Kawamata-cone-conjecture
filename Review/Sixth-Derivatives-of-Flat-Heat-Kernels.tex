@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{Sixth derivatives of heat kernels}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={Sixth derivatives of flat heat kernels}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\T}{\mathcal T}
+\newcommand{\G}{\mathcal G}
+\begin{document}
+\notetitle{RESEARCH NOTE}{Sixth derivatives of flat heat kernels}{Recovering a translation subgroup and its first variation}
+
+On a flat quotient one can recover the group of translations as the maximum set of the heat kernel based at the origin. This uses the whole function. We give a finite test in the dimensions relevant to the threefold argument. The tensor in the test remembers directions in a fixed Euclidean space, so it can also detect rotations of the group.
+
+\section{Statement}
+
+Let $E$ be a Euclidean space of dimension $p$. For a closed additive subgroup $G\subset E$ let $p^G_t$ denote the heat kernel of $E/G$ for the quotient metric and a Haar measure. Use the generator $\Delta$ with nonpositive spectrum. For an even integer $m>0$ set
+\[
+ \T^G_{m,t}(z)=(-1)^{m/2}\left.\frac{\dd^m}{\dd u^m}
+   \frac{p^G_t(0,[uz])}{p^G_t(0,0)}\right|_{u=0}\qquad (z\in E).
+\]
+We keep the homogeneous polynomial in $z$, equivalently the symmetric $m$-tensor. The normalization removes the choice of measure.
+
+\begin{theorem}\label{main}
+Suppose $1\le p\le3$. Use $m=6$. For any unbounded set of positive times the tensors at those times determine $G$ as a subgroup of $E$. Their differential is injective on each stratum of fixed vector and lattice ranks.
+
+For almost every list of $2p^2+1$ positive times, both conclusions hold simultaneously for all such groups and all tangent vectors. The resulting finite map is a topological embedding for local convergence of closed sets and an immersion on each stratum.
+\end{theorem}
+
+In particular nineteen times suffice in dimension three. They can be chosen in any prescribed open time interval. This count is only an upper bound. The order six is sharp for $p=2,3$, even if one allows all lower derivatives at all times.
+
+The proof also gives a bound in every dimension $p\ge1$, with $m=2(2^p-1)$ in place of six. We specify the differences in Section~\ref{general}. The last section explains which assertion this replaces in the proposed proof for threefolds and which geometric estimates it still requires.
+
+\clearpage
+\section{Free directions and frequencies}\label{freq}
+
+Write
+\[
+ G=K+\Lambda,\quad E=K\oplus V\oplus U,\quad
+ V=\Span_{\R}\Lambda,\qquad U=G^\perp.
+\]
+Here $K$ is the maximal vector subspace of $G$ and $\Lambda=G\cap K^\perp$ is discrete. Indeed a sequence of nonzero elements tending to zero in the latter group would produce a new line by taking limits of integral multiples. A discrete subgroup is a lattice in its span, by reduction modulo a parallelepiped of independent elements. Denote the frequency lattice in $V$ by
+\[
+ D=2\pi\Lambda^*=\{v\in V:\ip{v}{\Lambda}\subset 2\pi\Z\},
+             \qquad Z_D(t)=\sum_{v\in D}e^{-t|v|^2}.
+\]
+The free factor is $U$. The Euclidean heat kernel and the Fourier series on $V/\Lambda$ give
+\begin{equation}\label{factor}
+ \frac{p^G_t(0,[z])}{p^G_t(0,0)}
+  =\exp\left(-\frac{|\pr_U z|^2}{4t}\right)
+        Z_D(t)^{-1}\sum_{v\in D}e^{-t|v|^2} e^{\mathrm i\ip{v}{z}}.
+\end{equation}
+The formulas include $D=\{0\}$. A stratum is given by fixing $k=\dim K$ and $r=\dim V$. Local coordinates can be taken as $K$ and an ordered basis of $D$ in $K^\perp$. The integral changes of basis are discrete and act freely and properly, as follows by bounding the matrix and its inverse on compact sets of bases. The stratum has dimension
+\[
+                     k(p-k)+r(p-k)\le p^2 .
+\]
+
+Throughout a compact coordinate neighborhood the series and their derivatives in the parameters converge normally at positive times. In local analytic coordinates the basis extends holomorphically to a small complex neighborhood and the real part of its complexified Gram form stays positive definite. This proves real analyticity in the parameters and time. In particular, as $t\to\infty$,
+\begin{equation}\label{free}
+ t^{m/2}\T^G_{m,t}(z)\longrightarrow
+              \frac{(m-1)!!}{2^{m/2}}|\pr_U z|^m .
+\end{equation}
+The convergence holds with first derivatives, since terms from nonzero frequencies decay exponentially, even with polynomial losses.
+
+Consequently equality of the data forces equality of $U$. In a first variation with stationary data one has $\dot{\pr}_U=0$. Indeed the derivative of $|\pr_U z|^2$ vanishes on a dense set when $U\ne0$, and if $U=0$ the projection is fixed on the stratum.
+
+\clearpage
+\section{The shortest vectors outside a subgroup}
+
+The following count works even when two lattices have different spans. It will be used again when the comparison is with the kernel of a linear map.
+
+\begin{lemma}\label{parity}
+Let $D$ be a lattice of rank at most three, $H\subsetneq D$ a subgroup, and $S$ the vectors of least length $R$ in $D\setminus H$. Then $S$ contains at most six antipodal pairs. At most three of the pairs lie in any given two-dimensional linear subspace.
+\end{lemma}
+
+\begin{proof}
+No $v\in S$ lies in $2D$, since $v/2$ would belong to $H$. If two distinct pairs had the same class in $D/2D$, then
+\[
+                      (v+u)/2,\quad(v-u)/2
+\]
+would be in $D$, both of length strictly less than $R$. They would lie in $H$, and so would their sum $v$. Thus there are at most $2^{\operatorname{rank}D}-1$ pairs. Applying this inside the intersection of $D$ with a plane gives the second assertion.
+
+Suppose there are seven pairs. The rank is three and all nonzero parity classes occur. There is no shorter nonzero vector in $D$. Indeed a shorter vector can first be divided by two until its parity is nonzero. Taking half its sum and difference with a representative of that parity in $S$ gives the same contradiction as above.
+
+For distinct pairs represented by $u,v$ take the pair represented by $w$ of parity $u+v$. All four vectors
+\[
+                    \tfrac12(u\pm v\pm w)
+\]
+lie in $D$. Their mean squared length is $3R^2/4$. Hence one of them is zero, showing that $|\ip{u}{v}|=R^2/2$. The seven rank-one matrices $u u^{\mathsf t}$ from the seven pairs now have Gram matrix
+\[
+                     \frac{R^4}{4}(3I+\mathbf 1\mathbf 1^{\mathsf t}).
+\]
+It is positive definite, impossible in the six-dimensional space of symmetric matrices.
+\end{proof}
+
+The bound is attained for $D=\{n\in\Z^3:\sum n_j\in2\Z\}$ and $H=\{0\}$. The shortest vectors are the permutations of $(\pm1,\pm1,0)$. In the proof the members of $H$ can be arbitrarily short. This is necessary for separating groups that agree through many distance levels.
+
+\clearpage
+\section{Separation by polynomials of degree six}
+
+Use $F=U^\perp$. On $F$ the tensor $\T^G_{6,t}$ is the sixth moment of the frequency distribution in \eqref{factor}. Pairing with the coefficients of any homogeneous polynomial $P$ of degree six on $F$ gives the number
+\[
+      L_D(P,t)=N_D(P,t)/Z_D(t),\qquad
+      N_D(P,t)=\sum_{v\in D}P(v)e^{-t|v|^2}.
+\]
+Here we identify symmetric tensors with their polarizations. The value tends to zero exponentially fast as $t\to\infty$.
+
+\paragraph{A pairing rule.}
+For a target $v\ne0$ and up to $2b$ entries $u$ outside $\R v$, group the entries according to their lines in $F/\R v$. Multiplicities are allowed. If no group has more than $b$ entries, there is a homogeneous polynomial of degree $b$ nonzero at $v$ with a vanishing factor for every entry, counted with multiplicity. Pad to $2b$ entries by dummy symbols in distinct new groups. Arrange the groups consecutively and pair positions $i$ and $i+b$ for $1\le i\le b$. A pair of actual entries has independent images in $F/\R v$, so there is a linear form vanishing on the pair and equal to one at $v$. For a single actual entry or none the same choice is possible. Take the product of the $b$ linear forms.
+
+\paragraph{Two different frequency lattices.}
+Assume the tensors agree along times tending to infinity, so $U$ is common by \eqref{free}. If $D\ne D'$, let $R$ be the smallest norm in their symmetric difference. Let $S,S'$ denote the two parts of this difference at norm $R$, with $S$ nonempty after interchanging the groups. Each nonempty part is as in Lemma~\ref{parity} with $H=D\cap D'$. Since
+\[
+ N_D-N_{D'}=(Z_D-Z_{D'}) L_{D'}\,,\qquad
+                 Z_D-Z_{D'}=O(e^{-R^2t}),
+\]
+multiplication by $e^{R^2t}$ and passage to the limit give
+\[
+                  \sum_{v\in S}P(v)=\sum_{u\in S'}P(u).
+\]
+The tails tend to zero by discreteness and Gaussian summability.
+
+Fix $v\in S$. No $u\in S'$ lies in $\R v$. Use one entry per pair in $S'$. The pairing rule with $b=3$ applies by both bounds of Lemma~\ref{parity}, since each group lies in one plane containing $v$. Squaring the resulting cubic contradicts the equality of sums. This proves separation. Indeed $U$ and $D$ recover $V=\Span D$, $K=(U+V)^\perp$ and $\Lambda$ by duality.
+
+\clearpage
+\section{The differential and the order of the test}
+
+Consider a smooth curve of groups in a stratum. Suppose all tensor derivatives vanish at the chosen parameter for an unbounded sequence of times. By \eqref{free} we have $\dot{\pr}_U=0$. Hence each frequency velocity $\dot v$ lies in $F$. Viewing $F$ as fixed when differentiating, the Euclidean factor gives no first-order contribution there. Thus $\dot L_D(P,t)=0$ for each $P$ as in Section 4 at all the chosen times.
+
+The velocity is additive in the lattice, using the local basis from Section~\ref{freq}. Put $H=\{v\in D:\dot v=0\}$. If $H\ne D$, take $R,S$ as in Lemma~\ref{parity}. Differentiating the normalized moment gives
+\[
+ \dot N_D=\dot Z_D L_D,\qquad
+ \dot Z_D=O(t e^{-R^2t}).
+\]
+Multiply by $e^{R^2t}$. The right side tends to zero, and the left side is
+\[
+   \sum_{u\in S}\big(\dd P_u(\dot u)-2t\ip{u}{\dot u}P(u)\big)+o(1).
+\]
+Both coefficients of this affine function of $t$ vanish. We will use just the constant coefficient.
+
+Fix $v\in S$. Use two copies of a representative of each other pair in $S$. There are at most ten entries, with at most four in any group in the pairing rule, since the plane also contains the pair of $v$. With $b=5$ the rule gives a quintic $B$ with $B(v)\ne0$ and vanishing to order at least two at all other pairs. For every linear form $\ell$ take $P=B\ell$. The two antipodes of the chosen pair give equal derivative contributions. Therefore
+\[
+              B(v)\dot v + \dd B_v(\dot v)v=0 .
+\]
+First $\dot v$ is proportional to $v$, then Euler's identity for $B$ forces $\dot v=0$. This contradiction proves $H=D$. All frequencies have zero velocity, so $V$, $K$ and the chosen lattice basis are stationary. This proves the differential assertion for unbounded sets of times.
+
+\paragraph{Why the sixth order is needed.}
+For the triangular lattice in a plane the normalized kernel is invariant under rotation by $\pi/3$. Each homogeneous Taylor term of degree below six is invariant under all rotations of that plane. Indeed the possible angular frequencies are integers of absolute value at most the degree. Rotating the lattice gives a nonconstant curve with all these terms fixed at all times. Taking a product with a free line gives the same example in dimension three.
+
+\clearpage
+\section{A finite set of times}
+
+We prove the assertion about almost every choice from Theorem~\ref{main}. Only one elementary analytic observation is needed. Suppose $a(x,t)$ is a real analytic scalar on a parameter chart of dimension $d$ times $(0,\infty)$. Restrict to parameters at which the function of $t$ is not identically zero. For $q>d$ the set of lists $(t_1,\ldots,t_q)$ for which some such $x$ satisfies
+\[
+                         a(x,t_j)=0\qquad (1\le j\le q)
+\]
+has Lebesgue measure zero. In fact at each such solution let $n_j\ge1$ be the order of the $j$-th zero. Fix the integer list of orders. The equations $\partial_t^{n_j-1}a(x,t_j)=0$ have invertible diagonal Jacobian in the times at this solution. Locally the solutions of these equations form a graph over the parameter chart. Countably many such charts suffice for each list, by second countability. The projection of each graph to time space is null by $d<q$ and local Lipschitz continuity.
+
+Apply the observation to a component of the tensor difference for distinct groups, using pairs of stratum charts. Some component is not identically zero by separation. For the immersion use a component of the derivative on nonzero tangent vectors. In both applications the parameter dimension is at most $2p^2$. Taking countable unions proves both conclusions with the same list of $2p^2+1$ times.
+
+\subsection{Continuity across changes of rank}
+
+Use locally uniform convergence of distances to the subgroup. The space of closed additive subgroups is compact. Indeed the distance functions are one-Lipschitz and vanish at zero. A locally uniform limit is the distance to its zero set, by taking limits of nearest points. The zero set is a subgroup by approximating sums and negatives.
+
+For Haar measure $\mu_G$ on $G$, the normalized kernel is also
+\[
+    \frac{\int_G\exp(-|z-g|^2/(4t))\,\dd\mu_G(g)}
+         {\int_G\exp(-|g|^2/(4t))\,\dd\mu_G(g)} .
+\]
+This follows by integrating on $K$ and periodizing on $V$. Normalize $\mu_G(B_1)=1$. Its mass on $B_R$ is bounded by $C_p(1+R)^p$ by packing with centers in $G$. For converging groups, any vague subsequential limit is nonzero, supported in the limit group and invariant under it, since translations there can be approximated by translations in the converging groups. Thus it is a multiple of Haar measure. The growth bound gives compactness and permits passage in these integrals with any fixed derivative in $z$. The normalization cancels. The continuous injection from this compact space is a topological embedding.
+
+\clearpage
+\section{Other dimensions}\label{general}
+
+For any $p\ge1$ set $b=2^p-1$ and $m=2b$. The parity argument alone bounds the number of shortest pairs outside a subgroup by $b$. In separation take a product of one linear form per opposite pair, vanishing there and equal to one at the chosen target. Fill unused factors to degree $b$ with linear forms nonzero at the target and square. For the derivative take a squared product for the other pairs on the same side and fill to degree $2b-1$. Multiplication by an arbitrary linear form gives the same proof by Euler's identity. All other steps are unchanged. For $p=3$ the improvement from fourteen to six uses the two-dimensional count and the exclusion of seven pairs.
+
+\section{Application to the threefold manuscript}
+
+In Chapter 18 of \emph{The cone conjecture for smooth simply connected Calabi--Yau threefolds}, a heat cycle has $m$ differentiated factors at time scale $s$, separated by undifferentiated kernels. On the flat quotient its normalized value on a probe $z$ is
+\[
+             (-1)^{m/2}s^{m/2}\T^G_{m,(2m+1)s}(z).
+\]
+The ambient space splits as the horizontal space and its orthogonal complement. The subgroup is in the latter. In the angular argument the complement has dimension three. Restricting the probes to this space removes the horizontal heat factor. Thus $m=6$ and $s=1,2,\ldots$ suffice for identification. Alternatively use nineteen generic positive times divided by thirteen. The finite option uses real time parameters, for which the same fixed-time analytic estimates are needed.
+
+In Proposition 18.4 a variation fixing the metric and probes to first order is expressed as a variation of the subgroup. If the latter lies in the normal space to first order, Theorem~\ref{main} applies there. For instance for a vertical field the bracket of vertical vectors is vertical. A stationary group $(I-\epsilon B)G$ to first order implies $BG\subset K$. Indeed the vector kernel is stationary, and after projection to its orthogonal complement each lattice vector is stationary. For horizontal transport in Lemma 20.5 use the invariance of the normal space under the bracket matrix as in that proof. Local recovery of a marked basis on a fixed rank stratum follows by taking a nonsingular minor of the derivative.
+
+This argument concerns only the flat model. It presupposes the identification of that model, strong convergence at the marked vertex in Lemma 18.3, and the first variation calculation. It gives no replacement for those steps.
+
+\smallskip
+{\small\color{quiet}For related uses of harmonic polynomials and theta functions see J.~M.~Cervi\~no and G.~Hein, \href{https://arxiv.org/abs/0906.1128}{\emph{Lattice invariants from the heat kernel}}. Here the data retain the full tensor in the ambient frame.}
+
+\end{document}

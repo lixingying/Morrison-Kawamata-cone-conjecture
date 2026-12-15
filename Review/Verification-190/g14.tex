@@ -1,0 +1,33 @@
+\vc{Uniformity in the capacity argument}{Chapter 12, especially lines 131--151, 195, 245--250 and 295--316.}
+\subsection{An upper mean estimate independent of collapse}
+The normalized small rows, the estimate after freezing a coefficient, and the vanishing of the opposite type all use an upper bound at interior points in terms of a local average. Here is a direct verification that requires no absolute lower bound on volume. On a smooth approximating manifold with $\Ric=0$, let $u\ge0$ be smooth and subharmonic on $B_{2r}(z)$. Write $V_s=\m(B_s(z))$. Take a cutoff $\psi$ equal to one on $B_r(z)$ with support in $B_{2r}(z)$, with gradient and Laplacian bounded by $C/r$ and $C/r^2$. In fixed length units one can use Cheeger--Colding, Theorem 6.33, or directly \arx{1405.2222v3}{13}{Mondino--Naber, Lemma 3.1} and a weak cutoff. The cutoff can be taken with room inside the outer ball by a finite covering.
+
+Put $p_s=p_s(z,\cdot)$. On $0<s\le r^2$, integration by parts gives
+\[
+ \begin{aligned}
+ \frac{\dd}{\dd s}P_s(\psi u)(z)
+ &=\int p_s\psi\Delta u\,\dd\m
+   -\int u\big(p_s\Delta\psi+
+        2\ip{\dd p_s}{\dd\psi}\big)\,\dd\m\\
+ &\ge -\frac{C(1+r/\sqrt s)}{r^2V_r}
+            \left(\frac r{\sqrt s}\right)^6
+               e^{-c r^2/s}\int_{B_{2r}(z)}u\,\dd\m .
+ \end{aligned}
+\]
+Indeed the two error terms are supported on the annulus. Use \arx{1701.03906v1}{10}{Ambrosio--Honda--Tewodrose, (3.2)--(3.4)} in $r$ units and $V_r/V_{\sqrt s}\le(r/\sqrt s)^6$. Moving the gradient denominator to the pole only costs a polynomial absorbed by the Gaussian. The integral of the coefficient in time is at most $C/V_r$ by the change $s=r^2\tau$. The time-$r^2$ kernel itself is bounded by $C/V_r$. Let the lower endpoint decrease to zero. By doubling,
+\[
+       u(z)\le \frac C{V_{2r}}\int_{B_{2r}(z)}u\,\dd\m .
+\]
+This proves exactly the direction needed. The same estimate on balls a fixed fraction of the radius gives the interior supremum bound. Multiplying the volume by any positive constant leaves this proof unchanged. With $u$ equal to the squared length of a rough harmonic one-form, the test by the squared cutoff times the form also gives the interior derivative energy estimate. These are the estimates required \emph{after} dividing the small type error by $b$.
+
+\subsection{Simultaneous choices and transfer of rank}
+\pr{The ambient space at almost every point.}
+A countable generating system can be made with heat gradients, using positive rational times and bounded Lipschitz data of bounded support dense in $L^2$. Fixed-time smoothing is bounded into the form domain and time tending to zero recovers that domain. Use the lifts and local scalar products from the preceding moving-Hessian check. Take simultaneous limits of the additional evaluations on a common subsequence. Each finite list is realizable by bounded vectors in the same Hermitian three-space, since distance to the compact set of possible lists tends to zero in the limit. For a basis of the intrinsic module, adjoining any one further harmonic gradient gives zero Schur complement of its real Gram row almost everywhere. Thus every finite realization expresses that new vector as the same real combination of the basis. This explains how the extra vanishing condition in real dimension three passes to the tuples of \chk{12.1}. It remains an additional hypothesis.
+
+\pr{The first order of limits.}
+Fix $\theta$ before making the comparison error tend to zero. On each individual comparison ball with $b>0$ pass first to the scalar limits in its original smooth approximation. Only on these scalar limits is the horizontal vanishing assumed. Use the mean estimate above for the normalized small rows on interior balls. On the set where the two chosen frame rows in dimension three have Gram matrix within $\xi<1/2$ of the identity, the discrepancy between a squared norm and the sum of its squared contractions is at most $\xi$ times that squared norm, by the singular values on their span. The complementary fraction tends to zero. On each comparison ball one may now go far enough out in the smooth sequence for all the needed scalar integral errors before division to be $o(b^2)$. This justifies use of the resulting estimate in the varying sequence, even with arbitrarily fast decay of $b$. The case $b=0$ uses inclusion of the balls and invertibility of the new normalization.
+
+\pr{The second order of limits.}
+Choose the tolerances after fixing the desired lost fraction and the scale ratio. Choose the compact piece, then its extended rows and the small constant $\lambda$. Fix $\eta>0$ before taking the smooth index large. All radii in the estimates for the implicit equation are bounded below by a positive multiple of $\eta^{16}$. If transfer failed uniformly on this interval, a subsequence would have converging centers and a positive limiting radius. The limiting sphere is null. Use strong convergence of bounded scalar entries, a continuous cutoff of the determinant with slack in its threshold, and the permitted fraction in \chk{12.2}. This proves transfer without a rate as $\eta$ varies.
+
+The inequality for $F_\eta$ is first proved on \emph{open balls} with rows frozen at their centers. The right hand side is then a Lipschitz function of bounded Sobolev entries at that fixed $\eta$. Comparison of quasi-continuous representatives follows by \arx{1903.04302v2}{14}{Debin--Gigli--Pasqualetto, Proposition 1.18 and Theorem 1.20}, applied to the positive part of the difference. Use finitely many balls for each of countably many decreasing radii. At this point the limit in the row parameters needs only their continuity. For the opposite-type estimate start afresh with each fixed radius $h$ before passing to the smooth limit. This $h$ may be smaller than $\eta^{16}$ since the opposite-type estimate has no implicit scale. Only after both comparisons have been made at the same limiting rows is the countable limit in $\eta$ used to remove the zero determinant set by capacity. An integral estimate on the compact piece alone would lose information on sets of measure zero.

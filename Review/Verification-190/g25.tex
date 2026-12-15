@@ -1,0 +1,48 @@
+\vc{The two independent parts of the strip estimate}{Second reading of Chapter 21 through the transported plane on line 247. The last field and divergence calculations are tested with their counterparts in Chapter 23.}
+\subsection{Rank at all but a polar set of points}
+\pr{Dimension parameter.}
+The cylinder $Y=\R\times K$ starts as an $\RCD(0,6)$ limit, with essential dimension three. For the use of \chk{13.5} in line 160 one needs its noncollapsed three-dimensional assertion. Here is a way to check the sharper parameter using only the trace already proved. For an eigenfunction $b$ on $K$ and a smooth compactly supported axial function $\alpha$ the product identity gives
+\[
+     \tr\Hess_Y(\alpha b)
+       =\alpha''b+\alpha\tr\Hess_K b
+       =\alpha''b+\alpha\Delta_K b
+       =\Delta_Y(\alpha b).
+\]
+The middle equality uses lines 262--266 of Chapter 19. Projecting any element of $D(\Delta_Y)$ onto finitely many transverse eigenfunctions approximates it in graph norm by the product spectral resolution. For each remaining eigenvalue $\lambda$, smooth compactly supported functions are graph dense for $\partial_t^2-\lambda$ on $\R$ by cutoff and convolution. Thus the integrated Bochner estimate extends the trace formula to all of $D(\Delta_Y)$. Now \arx{2502.20998v2}{10}{Honda--Sun, Theorem 2.15(2)} gives precisely the required noncollapse up to constant normalization. The other hypothesis in dimension three is vanishing of the horizontal complex volume. This follows from the complex tangent plane to $K$.
+
+\pr{Boundary and singular points.}
+The factor is a compact topological surface without boundary, with measure proportional to $\HH^2$. Its tangent at any point is a cone over a circle or interval by \arx{1812.08225v1}{5}{Lytchak--Stadler, Corollary 2.2}. An interval would produce a half-plane neighborhood by \href{https://anton-petrunin.github.io/papers/alexandrov/perelmanASWCBFB2\%2B.pdf\#page=2}{Perelman's spherical neighborhood theorem, 0.1}, contradicting the surface topology. The angular length of the circle is $2\pi$ times the density for the Hausdorff normalization. A nonregular point thus has total angle $\theta<2\pi$.
+
+For the curvature statement on line 160 see \href{https://numdam.org/item/10.24033/asens.2356.pdf\#page=18}{Richard, Remark A.18, p.~278}, giving the atom $2\pi-\theta$ in terms of the complete angle of Definition A.7. The angle is the circumference of the link by summing angles of cyclically ordered dense directions. There is also a direct countability proof. By \arx{1812.08225v1}{5}{Lytchak--Stadler, Lemma 3.1}, for each $n\ge3$ the points of density at most $1-1/n$ form a discrete subset in the interior. Each is countable by second countability. Take their union. Thus the logarithmic cutoff of the first reading applies at every omitted point with a countable sum of arbitrarily small norm budgets.
+
+\pr{Using the cover.}
+The noncompact alternative of \chk{13.5} now supplies full rank outside a polar set. On each compact substrip take countably many Gram cutoffs supported above positive thresholds. A real triple can be completed to an ambient six-frame by the algebra of Chapter 20. Its algebraic identities, after cutoff, hold for the quasi-continuous representatives outside a further polar set, since they are identities of bounded Sobolev scalars. A finite family after a small capacity removal suffices for integration by parts. On a sampled edge, capacity avoidance and continuity give the finite cover directly. None of this uses the separate bound on $P$ in \chk{21.2}.
+
+\subsection{An unbounded coefficient tested against gradients}
+\pr{From smooth weights to a measure.}
+Let $v$ first be a finite spectral sum on $K$ with an axial cutoff constant on a larger strip. In the identity with a compactly supported nonnegative test $\phi$, integration by parts on the smooth approximants gives
+\[
+ \int\phi_i|\Hess v_i|^2
+   =\frac12\int |\dd v_i|^2\Delta_i\phi_i+
+      \int \big(\phi_i\Delta_i v_i+\ip{\dd\phi_i}{\dd v_i}\big)\Delta_i v_i .
+\]
+Use squares of lifted product tests to keep the weights nonnegative. Localize them by multiplication by a wider cutoff with the derivative bounds of \chk{10.2}, equal to one on the support of the limiting test. The limiting test and its derivatives vanish in the cutoff collar. The scalar Laplacian product rule and strong gradient products give convergence on the right. On the left use disjoint subsets of finitely many margins, test the weak blocks against bounded matrix fields, and exhaust. This retains both the horizontal trace bound and the normal squared norm. Squares of products and their finite sums suffice. Nonnegative continuous weights on a compact inner substrip can be approximated by nonnegative sums of separated weights using an axial partition. Approximate each square root in the surface variable uniformly by heat smoothing followed by spectral truncation with a positive smoothing time reserved.
+
+To pass to a surface heat function, approximate it in graph norm by the finite sums. The right side is continuous at fixed test weight. On the lower bound use almost everywhere convergence of gradients along a subsequence and Fatou's lemma for the nonnegative normal term. Hence with $\chi\ge0$ smooth of compact axial support and integral one, and $\mu=\chi\,\dd r\,\dd\nu/\nu(K)$, one obtains
+\[
+  2\int |P|^2|\nabla v|^2\,\dd\mu
+    \le \frac{1}{\nu(K)}\int_K \Gamma_{2,K}^{\rm ac}(v)\,\dd\nu
+       -\tfrac12\int(\Delta_Kv)^2\,\dd\mu
+    \le \tfrac12\int(\Delta_K v)^2\,\dd\mu .
+\]
+This is the source of the coefficient $c/2$ on line 231. For the local product rule at line 222, horizontal heat gradients $X_j$ spanning with a bounded right inverse satisfy
+\[
+      \sum_j |H(X_j)|^2=2|P|^2\sum_j|(X_j)_K|^2\ \ge c_0|P|^2
+\]
+on that margin. The sum on the left is locally integrable by the lifted Hessian bounds. This is sufficient even if $\int|P|^2$ has no known bound on the full strip.
+
+\pr{Order of removal.}
+Keep $N$ fixed. For cutoff functions $\sigma_j$ in a finite family supplied by \chk{14.6}, set $s=\sum\sigma_j$ and use $\sigma_j/\max(s,c_0)$ with $c_0$ a positive lower bound on the retained set. Their derivatives sum to zero there by locality. Multiply by $1-\zeta$ for the capacity cutoff $\zeta$. The errors from $\dd\zeta$ against a bounded vector are controlled by $C N\|\dd\zeta\|_2$. First test axially. This makes $y_N$ independent of the axial variable. Then test against $\chi\nabla v$ using the displayed estimate, and remove the capacity cutoff on that pairing by dominated convergence. Only now apply the spectral-gap argument with $c/2<1$ uniformly in $N$.
+
+\pr{The two remaining ranks.}
+In rank two the signed argument identifies the whole plane $\mathcal W$. In rank three it is the real kernel of the transported functional. A real basis suffices because the primitive and its path derivative extend to all real constant combinations in any continued lattice basis. It is the subsequent field estimate and its divergence that must exclude these ranks. The proof of \chk{21.4} above is independent of \chk{23.3}.

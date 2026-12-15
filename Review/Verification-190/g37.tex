@@ -1,0 +1,44 @@
+\vc{The field of definition in the surface theorem}{A separate proof for Q, line 128. The distinction between a fixed numerical action and an automorphism defined over the base field is essential.}
+\subsection{The invariant ample cone}
+In \arx{2405.20899v3}{22}{Xu, proof of Theorem 5.1} the smooth surface case goes back to \arx{alg-geom/9701006}{7}{Kawamata, Theorem 2.1 and Remark 2.2}. Counting the two statements as independent checks would miss the same field issue twice. Here is a derivation from the geometric theorem.
+
+Write $k=\C(S)$, $\Sigma=\mathrm{Gal}(\bar k/k)$ and $\bar U=U_{\bar k}$. An abstract identification of $\bar k$ with $\C$ exists by transcendence degree and algebraic closedness. It need not fix the constants. The surface $\bar U$ is smooth, projective and geometrically integral, with torsion canonical bundle. Use \arx{0901.3361}{11}{Totaro, Theorem 4.1} with zero boundary. Let $\Gamma$ be the image of the geometric automorphism group on $V=N^1(\bar U)_\R$, using inverse pullback for a left action. There is a rational polyhedral cone $\Pi$ in the effective nef cone whose $\Gamma$-translates cover that cone. Write $C$ for the open ample cone.
+
+The image $H$ of $\Sigma$ on $V$ is finite, since finitely many divisors defined over a common finite extension span $V$. It normalizes $\Gamma$. We have $N^1(U)_\R=V^H=:V_0$. Indeed, vanishing of intersection numbers over $k$ is equivalent to geometric vanishing by tracing curves and by base change. For surjectivity over $\Q$, take the sum of all conjugates over a finite Galois extension defining a given divisor, then divide by the degree. On a smooth variety the descended cycle is Cartier. The same averaging descends invariant effective real classes by applying it to the finitely many terms of an effective representative. Nefness and ampleness are geometric. In particular $V_0$ contains an ample lattice point.
+
+\pr{The finite set needed from reduction theory.}
+For rational polyhedral $P_1,P_2\subset\overline C$, only finitely many $\gamma\in\langle\Gamma,H\rangle$ satisfy $\gamma P_1\cap P_2\cap C\ne\varnothing$. Apply the second assertion of \href{https://webspace.science.uu.nl/~looij101/conepaper.pdf\#page=10}{Looijenga, Theorem 3.8} to pairs of faces whose relative interiors meet in $C$ after translation. A relative interior containing one ample class is entirely ample by convexity. Its ambient face in the rational hull is the whole hull, with trivial pointwise stabilizer. There are finitely many pairs of faces. Both groups preserve the geometric integral lattice and $C$. Finiteness of the list of intersections alone would not count the group elements.
+
+\pr{Pass to the centralizer.}
+For $x\in C\cap V_0$ write $x=gp$ with $p\in\Pi$ and $g\in\Gamma$. Every $g^{-1}hg$ fixes the ample point $p$. By the finite set just proved, only finitely many \emph{tuples} $(g^{-1}hg)_{h\in H}$ occur. For each tuple fix one $g_i$. Equality of tuples gives $gg_i^{-1}\in Z:=Z_\Gamma(H)$. Consequently
+\[
+       P=\sum_i(g_i\Pi\cap V_0)\qquad\text{satisfies}\qquad
+       C\cap V_0\subset ZP .
+\]
+Here $ZP$ denotes a union of translates. The sum is rational polyhedral, effective and nef.
+
+\subsection{Lifting the group}
+\pr{Finite generation before descent.}
+The set of $z\in Z$ for which $zP\cap P$ contains an ample point is finite by the same argument for faces, even if $P$ has lower dimension in $V$. It generates $Z$. Take $p\in P\cap C$ and follow the segment from $p$ to $zp$. Cover the segment by finitely many rational polyhedral cones with nonzero points in $C$, using small rational polytopes around its points. Only finitely many translates of $P$ by elements of $Z$ meet the segment. They give a finite closed covering of this connected interval. An overlap chain from $P$ to $zP$ writes $z$ as a product from the indicated finite set.
+
+Let $\G=\Aut(\bar U)(\bar k)$ and $A=\Aut^0(\bar U)$, an abelian variety by \arx{1809.06905v1}{6}{Druel, Lemma 2.15}. We use the same letter for its geometric points. The numerical kernel modulo $A$ is finite. Indeed, automorphisms fixing an ample numerical class have graphs with fixed Hilbert polynomial for the product polarization, by numerical Riemann--Roch. Such graphs lie in the open automorphism locus in one Hilbert scheme of finite type, and $A$ acts trivially on the lattice.
+
+Take $\Lambda$, the inverse image of $Z$ in $\G/A$. It is finitely generated, as the kernel is finite. Galois preserves every finite fibre over $Z$ by the defining centralizer condition. The action on $\Lambda$ thus factors through a finite group $H'$ by considering a finite list of generators. For $w\in\Lambda$ the tuple
+\[
+                 (\sigma(w)w^{-1})_{\sigma\in H'}
+\]
+has values in the finite numerical kernel on components. Equality of the tuples for $v,w$ implies that $v^{-1}w$ is fixed. Hence $\Lambda_0=\Lambda^\Sigma$ has finite index and is finitely generated.
+
+\pr{An actual lift of a fixed component.}
+Given $w\in\Lambda_0$, choose a lift $t\in\G$ and put $a_w(\sigma)=\sigma(t)t^{-1}\in A$. This is a continuous cocycle since $A$ is abelian and $t$ is defined over a finite extension. Replacing $t$ by $bt$ adds $\sigma b-b$ in additive notation. The class $\partial w$ in $H^1(\Sigma,A)$ vanishes precisely when there is a Galois-invariant lift. Such a lift descends over $k$, for instance by its graph. Conjugation by $t$ induces an algebraic automorphism $\eta_w$ of $A$, independent of the lift and commuting with Galois, again by commutativity of $A$. Multiplication of lifts gives
+\[
+                     \partial(vw)=\partial v+\eta_v(\partial w).
+\]
+Each class is torsion. Over a finite Galois extension defining $t$, write $m$ for the order of its Galois group and $b$ for the sum of the cocycle values on that group. Summing the cocycle identity gives $m a_w(\sigma)=b-\sigma b$.
+
+The additive group of Galois-equivariant algebraic endomorphisms of $A$ is free of finite rank as a subgroup of the geometric endomorphism group. See \href{https://www.jmilne.org/math/xnotes/AVs.pdf\#page=21}{Milne, corrected text, Theorem 12.5}, or use the faithful action on the complex period lattice. Choose a finite symmetric generating set for $\Lambda_0$. The subgroup of $H^1(\Sigma,A)$ generated by all endomorphism translates of the classes of these generators is finite. In fact one only needs a finite additive basis of the endomorphisms, and the resulting finite list consists of torsion elements. The crossed identity puts every $\partial w$ in this finite subgroup. Equal classes for $v,w$ give $\partial(v^{-1}w)=0$. The zero set therefore has finite index. This step uses no finiteness of $H^1(\Sigma,A)$.
+
+\subsection{The cone and the field}
+The numerical image of $\Aut_k(U)$ has finite index in $Z$. Add finitely many coset translates of $P$ and restrict the numerical action to $V_0$. The resulting rational polyhedral effective nef cone covers the invariant ample cone up to this action. The invariant lattice is full, and the closed nef cone is strictly convex with that ample interior. By \arx{2406.07307v2}{10}{Gachet--Lin--Stenger--Wang, Propositions 3.1 and 3.3}, the translates cover the rational hull of the nef cone and a fundamental domain exists there. Conversely every effective nef invariant class lies in a geometric translate of $\Pi$. Express it using rational nef generators in that translate, then average each generator over $H$. The resulting invariant rational nef generators still express the original class. Thus the rational hull is exactly the effective nef cone over $k$.
+
+For \chk{Q3} it already suffices to cover the rays of the actual free systems. Each has square zero and is extremal by Hodge index. For a decomposition into two nef vectors all three pairings vanish, forcing proportionality. Such a ray in a polyhedral subcone of the nef cone must be among its finitely many generating rays. Equal rays give the same contracted curves and the same connected contraction up to isomorphism. This last statement can be checked after base change and then descended by uniqueness. Hence only finitely many corresponding subfields of $k(U)$ occur up to $\Aut_k(U)$.

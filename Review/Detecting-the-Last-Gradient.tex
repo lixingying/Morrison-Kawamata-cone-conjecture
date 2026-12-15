@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{The last gradient}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={Detecting the last gradient with a parallel volume form}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\frac{1}{\m(#1)}\int_{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\su}{\mathrm{SU}}
+\newcommand{\sch}{\operatorname{Schur}}
+\begin{document}
+\notetitle{RESEARCH NOTE}{Detecting the last gradient with\\a parallel volume form}{A direct argument for collapse by one real dimension}
+
+For the five-dimensional limits in the proposed threefold argument there is a way of recovering the last harmonic coordinate without any formula for the derivative of the limit density. The basic observation is that a determinant made with a parallel tensor has a Laplacian involving \emph{two different} differentiated arguments. This permits an estimate in which the only gradient with potentially vanishing norm occurs once.
+
+\section{The precise rank statement}
+
+Let $X$ be a pointed measured Gromov--Hausdorff limit of complete Ricci-flat K\"ahler $n$-folds carrying parallel unitary complex volume forms, $n\ge2$. The Riemannian measures can be multiplied by arbitrary positive constants, with nonzero locally finite limit $\m$. Put $d=2n-1$. Let $v=(f_1,\ldots,f_{d-1},u)$ be a tuple of real harmonic functions on a ball about $x\in X$. Write $G$ for the Gram matrix of their gradients and $G_r$ for its average on $B_r(x)$. Assume that $G_r$ is positive definite for all small $r$ and
+\begin{equation}\label{eq:normal}
+ \lim_{r\downarrow0}\av{B_r(x)}
+       \big|G_r^{-1/2}G G_r^{-1/2}-I\big|^2\,\dd\m=0.
+\end{equation}
+We use the heat kernel $p_t=p_t(x,\cdot)$ on $X$. Choose a Lipschitz cutoff $\lambda$ with bounded Laplacian, supported in a smaller ball and identically one near $x$, with $0\le\lambda\le1$. Write $[h]_t=\int\lambda p_t h\,\dd\m$.
+
+\begin{theorem}\label{thm:rank}
+The limit $G_0=\lim_{t\downarrow0}[G]_t$ exists. Under \eqref{eq:normal}, if $G_0$ has rank at least $d-1$, it is positive definite.
+\end{theorem}
+
+A permutation and an invertible real change of rows allow the normalization
+\[
+      \left([\ip{\nabla f_j}{\nabla f_k}]_t\right)_{j,k<d}\longrightarrow I_{d-1}.
+\] The condition on normalized Gram matrices is invariant under this change. The proof below applies at each such center. In particular one can use it wherever $G_0$ is the precise Sobolev value. It makes no global assumption on the rank of harmonic gradients or on the lower density of $X$.
+
+We normalize the parallel form as the exterior product of standard complex differentials, so $|\Omega(e_1,\dots,e_n)|=1$ on the real axes in a unitary frame. A different fixed normalization makes no difference.
+
+\clearpage
+\section{Bochner measures and the averaged determinant}
+
+We use the local convergence and harmonic approximation theorems of Ambrosio and Honda \cite[Theorem~4.4 and Corollary~4.12]{arXiv-1703.04939}, Sobolev compactness \cite{arXiv-1605.07908,arXiv-1701.03906}, the calculus in \cite{arXiv-1407.0809} and the Gaussian kernel bounds in \cite{arXiv-1407.5289}. The cutoffs are available by \cite{arXiv-1405.2222}. All calculations take place in the interior, with room for one more cutoff.
+
+For harmonic $g$ in the real span of the tuple set
+\[
+                 \B_g=\tfrac12\Delta|\nabla g|^2\ge0 .
+\]
+This is a locally finite measure. Use simultaneous harmonic lifts of the tuple, shrinking the ball slightly. On the smooth spaces $\B_g=|\Hess g|^2\m$, with the notation of the lift. Interior gradient bounds and the Bochner identity with a cutoff give uniform local bounds on the masses. They converge weakly to $\B_g$. Indeed gradient squares converge strongly in local $L^2$, with locally bounded $W^{1,2}$ norms. Test the integration by parts formula against Sobolev functions recovered strongly with uniform convergence. For a compactly supported Lipschitz test one may extend Lipschitzly in a common realization with uniformly bounded support. At each fixed positive time, heat regularization converges strongly in energy and locally uniformly. As time decreases to zero the regularizations recover the test uniformly and in energy. Truncating at small positive and negative levels tending to zero keeps the supports in a prescribed larger ball. One may take the strong recovery first and then these truncations, since their removed gradient energy tends to zero by locality on the limiting zero set. This also applies to all polarized measures. In particular $|\B_{g,h}|\le\sqrt{\B_g\B_h}$ in densities relative to their sum.
+
+For harmonic rows $g_1,\ldots,g_n$ let
+\[
+                 K(g_1,\ldots,g_n)
+            =\lim_i\Omega_i(\nabla g_{1,i},\ldots,\nabla g_{n,i}).
+\]
+Choose strong local $L^2$ limits simultaneously, first for the finitely many minors. These are bounded Sobolev functions by the product rule, the uniform gradient bounds and compactness. The following two estimates suffice.
+
+\begin{enumerate}
+\item Differentiating in space bounds $|\nabla K|^2$ by a dimensional constant times the sum of the $\B_{g_j}$ densities with respect to $\m$, each multiplied by the squared local bounds on the other gradients. This follows by lower semicontinuity for localized Dirichlet energies.
+\item For a continuous nonnegative weight $\psi$ of compact support,
+\begin{equation}\label{eq:polar}
+ \int\psi\,\dd|\Delta K|\ \le\
+ C_n\sum_{j<k}
+   \prod_{\ell\ne j,k}\|\nabla g_\ell\|_{\rm loc}
+ \left(\int\psi\,\dd\B_{g_j}\int\psi\,\dd\B_{g_k}\right)^{1/2}.
+\end{equation}
+Here a local bound is any common upper bound for the lifts on a neighborhood of the support, allowing a limsup. On each approximant the rough Laplacian of a harmonic gradient vanishes. The two derivatives must therefore land in distinct slots. Apply Cauchy--Schwarz and pass to the limit as for the Bochner measures.
+\end{enumerate}
+
+\clearpage
+\section{A single small row}
+
+With $g$ fixed, integrating by parts gives
+\[
+       \frac{\dd}{\dd t}[|\nabla g|^2]_t
+          =2\int\lambda p_t\,\dd\B_g+O_*(t),
+\]
+where $O_*(t)$ is exponentially small as $t\downarrow0$. The error is supported away from $x$ and uses the Gaussian bounds for $p_t$ and $\dd p_t$. The same cutoff convention applies to $K$. For example one can start with $\Delta(\lambda K)$ and apply the product rule with measure Laplacian. Boundedness of the energies gives the existence of $G_0$ by polarization. Set
+\[
+ D(t)=\sum_{j<d}\int\lambda p_t\,\dd\B_{f_j},\qquad
+                         \int_0^{t_0} D(t)\,\dd t<\infty .
+\]
+
+Minimize $E(t)=[|\nabla z|^2]_t$ for $z=z_t=u-b(t)\cdot f$. Put
+\[
+ L(t)=E(t)^{-1}\int\lambda p_t\,\dd\B_{z_t},\qquad
+                    J(\tau)=\int_\tau^{t_0} L(t)\,\dd t .
+\]
+The normal equations are $[\ip{\nabla f_j}{\nabla z_t}]_t=0$. They imply that $b$ is bounded and smooth at small positive times. Differentiating the minimum and the normal equations gives
+\begin{equation}\label{eq:change}
+ E'=2E L+O_*(t),\qquad |b'|\le C\sqrt{DE L}+O_*(t).
+\end{equation}
+
+We detail the comparisons used to pass between heat averages and ball averages. Condition \eqref{eq:normal} and doubling give $G_s=(1+o(1))G_r$ in the order of quadratic forms uniformly for $r/2\le s\le r$. Iteration gives at most a polynomial loss in every row on increasing the radius, and a polynomial lower bound for the least eigenvalue. The interior mean value estimate for the squared gradient of each harmonic lift therefore gives, on a neighborhood of $\supp\lambda$,
+\begin{equation}\label{eq:growth}
+    |\nabla z_t|\le C\sqrt{E(t)}(1+\dist(x,\cdot)/\sqrt t)^a,\qquad E(t)\ge c_0 t^a
+\end{equation}
+for some $a,c_0>0$. For the lift bound first fix $t$ and each of the finitely many dyadic radii needed. Use strong gradient convergence on the larger balls. The heat mean dominates the ball mean at $\sqrt t$ by the lower kernel estimate. Conversely polynomial comparison and Gaussian tails bound the heat matrix above by $C G_{\sqrt t}$.
+
+\clearpage
+\section{Why the determinant cannot vanish}
+
+Let $I$ range over increasing $(n-1)$-tuples in $\{1,\ldots,d-1\}$. Consider the vector of complex numbers
+\[
+        A(t)=\left([K(f_{i_1},\ldots,f_{i_{n-1}},z_t)]_t\right)_{I}.
+\]
+We claim that
+\begin{equation}\label{eq:detect}
+                  c_1\sqrt{E(t)}\le |A(t)|\le C_1\sqrt{E(t)} .
+\end{equation}
+
+\paragraph{Linear algebra.}
+For orthonormal real vectors $e_1,\ldots,e_{2n-2},Z$ in $\C^n$,
+\[
+       2^{n-2}\le \sum_I|\Omega(e_I,Z)|^2\le 2^{n-1}.
+\]
+Indeed take $Z$ to be the last real axis. The sum is the squared norm of complex volume on $\C^{n-1}$ restricted, after pullback by orthogonal projection, to the real $(2n-2)$-plane of the $e_j$. This plane in $Z^\perp$ contains a real hyperplane in $\C^{n-1}$. Such a hyperplane is unitarily equivalent to $\C^{n-2}\oplus\R$. On it the squared norm is $2^{n-2}$, and on the whole complement it is $2^{n-1}$.
+
+\paragraph{Control of phase.}
+In units $\sqrt t$, the real Gram matrices for $(f,z_t/\sqrt{E(t)})$ tend in mean square on every fixed ball to the identity. In fact \eqref{eq:normal} transfers to each such ball and to heat means using \eqref{eq:growth} and the corresponding polynomial bound for arbitrary normalized rows. The normalized rows are bounded in the $G_{\sqrt t}$ norm. Their heat matrix tends to the identity by the normal equations and the choice of $f$. Thus the linear algebra bound holds up to $o(1)$ in mean for the pointwise sum of squared normalized minors. To pass this bound from the lifts one can use continuity on bounded tuples and discard the set of large Gram error.
+
+The normalized minors tend to constants in mean square on each fixed ball in these units, allowing the constants to vary with $t$. Indeed, for each normalized row $g$, in a ball of radius $R\sqrt t$,
+\[
+          t\,\B_g(B_{R\sqrt t}(x))=o(\m(B_{\sqrt t}(x))) .
+\]
+Test $\B_g$ by a cutoff equal to one there, supported in twice the ball with Laplacian bounded by $C_R/t$, subtracting one from $|\nabla g|^2$. The first estimate in Section~2 and Poincar\'e give the assertion. Nested balls use the same constants up to $o(1)$. Gaussian tails and \eqref{eq:growth} now give \eqref{eq:detect}. This step rules out cancellation from a changing complex phase.
+
+\clearpage
+\section{Integration in time}
+
+At fixed row, differentiating a component of $A(t)$ uses \eqref{eq:polar} with $\psi=\lambda p_t$. The terms differentiating two of the $f_j$ have the remaining factor $|\nabla z_t|$. Use \eqref{eq:growth} on dyadic annuli and absorb the polynomial by increasing the heat time by a fixed factor $c$. More explicitly on the annulus of radius $2^k\sqrt t$ one has
+\[
+ (1+2^k)^a p_t\le C\exp(-c'4^k)p_{ct}
+\]
+by Gaussian bounds and doubling, with the analogous constant comparison on the central ball. A continuous partition on enlarged annuli gives the bound $C\sqrt{E(t)}D(ct)$. Terms with a differentiated last row cost $C\sqrt{D(t) E(t)L(t)}$ by \eqref{eq:polar}. Finally differentiating the coefficients costs at most $C|b'|$. Consequently
+\[
+        \frac{|A'(t)|}{\sqrt{E(t)}}\le
+             C\big(D(ct)+\sqrt{D(t)L(t)}\big)+O_*(t).
+\]
+All estimates hold for sufficiently small $t$ with fixed $c$, and \eqref{eq:growth} absorbs every polynomial loss in $O_*(t)$.
+
+By \eqref{eq:change}, \eqref{eq:detect} and Cauchy--Schwarz we obtain
+\[
+ J(\tau)-C\ \le\ \log\frac{|A(t_0)|}{|A(\tau)|}
+       \ \le\ C+C\sqrt{J(\tau)} .
+\]
+This bounds $J$ and gives $\liminf_{t\downarrow0} E(t)>0$. The Schur complement of the first block of $G_0$ is therefore positive. This proves Theorem~\ref{thm:rank}. \hfill$\square$
+
+\paragraph{Use in the threefold argument.}
+For complex dimension three this gives the five-dimensional rank conclusion once the first four gradients and the normalization in \eqref{eq:normal} have been obtained. In the notation of the smooth manuscript these are Proposition 12.3 and the first paragraph of the proof of Corollary 13.5. This proof also applies on a pointed limit. On a periodic quotient use the local harmonic tuples on the unwrapped cylinder and transfer the rank conclusion locally.
+
+In real dimension three of the limit, the horizontal restriction of the parallel complex volume form is zero in the case at issue. Then every determinant above with three horizontal entries vanishes. The separate argument with the density in Section 13.4 of the smooth manuscript still matters for transporting angular characters along whole geodesics.
+
+\begin{thebibliography}{99}\small\raggedright
+
+\bibitem{arXiv-1703.04939} L. Ambrosio and S. Honda, \emph{Local spectral convergence in $\RCD^*(K,N)$ spaces}, \href{https://arxiv.org/abs/1703.04939}{arXiv:1703.04939}.
+
+\bibitem{arXiv-1605.07908} L. Ambrosio and S. Honda, \emph{New stability results for sequences of metric measure spaces with uniform Ricci bounds from below}, \href{https://arxiv.org/abs/1605.07908}{arXiv:1605.07908}.
+
+\bibitem{arXiv-1701.03906} L. Ambrosio, S. Honda and D. Tewodrose, \emph{Short-time behavior of the heat kernel and Weyl's law on $\RCD^*(K,N)$-spaces}, \href{https://arxiv.org/abs/1701.03906}{arXiv:1701.03906}.
+
+\bibitem{arXiv-1407.0809} N. Gigli, \emph{Nonsmooth differential geometry. An approach tailored for spaces with Ricci curvature bounded from below}, \href{https://arxiv.org/abs/1407.0809}{arXiv:1407.0809}.
+
+\bibitem{arXiv-1407.5289} R. Jiang, H. Li and H. Zhang, \emph{Heat kernel bounds on metric measure spaces and some applications}, \href{https://arxiv.org/abs/1407.5289}{arXiv:1407.5289}.
+
+\bibitem{arXiv-1405.2222} A. Mondino and A. Naber, \emph{Structure theory of metric measure spaces with lower Ricci curvature bounds}, \href{https://arxiv.org/abs/1405.2222}{arXiv:1405.2222}.
+
+\end{thebibliography}
+
+\end{document}

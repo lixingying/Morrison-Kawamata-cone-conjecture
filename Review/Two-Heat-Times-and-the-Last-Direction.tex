@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{Two heat times}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={Two heat times and the last direction}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\frac{1}{\m(#1)}\int_{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\su}{\mathrm{SU}}
+\newcommand{\sch}{\operatorname{Schur}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\cost}{\mathcal D}
+\begin{document}
+\notetitle{RESEARCH NOTE}{Two heat times and the last direction}{A lower bound for two coupled energies and a sharp scalar threshold}
+In a harmonic coordinate map one gradient may be small modulo the others. Its squared length, minimized in heat mean, gives an energy $E$. Projecting away the other directions pointwise and inserting a density factor gives a second energy $\Phi$. We prove a scalar estimate for this pair and explain how to synchronize the two heat times in the application. The estimate admits an exact threshold. We separate the scalar hypotheses from the geometric ones throughout.
+
+\section{A criterion for two positive functions}
+
+Fix $T>0$ and a time ratio $c>1$. Write
+\[
+           e(t)=\log E(t),\qquad p(t)=\log \Phi(t/c).
+\]
+In particular $p'$ includes the factor $1/c$. Suppose $e,p,m$ are differentiable on $(0,T]$, and for a constant $C\ge0$,
+\begin{equation}\label{ht:cost}
+ m\ge0,\qquad e\le C,\qquad p\le e+C .
+\end{equation}
+Let $h\ge0$ be integrable on $(0,T]$. At each $t$ assume there exist real $i,l,d$ with $d^2\le h$ and
+\begin{align}
+ e'&\ge 2l^2-h,\label{ht:e}\\
+ p'&\le h+Cil,\label{ht:p}\\
+ m'&\ge 2i^2-2m l^2-Cdl-h.\label{ht:m}
+\end{align}
+In the application $i^2$ measures the derivatives of mixed scalar products, $l^2$ controls the Hessian of the last row, and $d^2$ is an integrable error from the fixed rows.
+
+\begin{theorem}\label{ht:th}
+If $\limsup_{t\downarrow0} C^2m(t)<4$, then $e,p,p-e$ are all bounded below near zero. Thus $E,\Phi$ are bounded away from zero. If also $\Phi(t/c)\le A\theta(t)^2 E(t)$ for some finite $A>0$ and positive $\theta$, then $\theta$ is bounded away from zero.
+\end{theorem}
+
+The constant $4$ refers to the three inequalities with the coefficient $C$ in \eqref{ht:p}. It gives no claim of geometric optimality. In the smooth-case manuscript, the estimate $m\to0$ makes the strict inequality automatic.
+
+\clearpage
+\section{Proof and the endpoint}
+
+\begin{proof}[Proof of Theorem~\ref{ht:th}]
+Choose $0<s\le1$ and $T_0>0$ so small that $C^2m\le 4-16s^2$ on $(0,T_0]$. Put
+\[
+ B=C^2/8,\qquad K=BC/(2s),\qquad F=p-(1-s^2)e-Bm .
+\]
+Combining \eqref{ht:e}--\eqref{ht:m} gives
+\[
+ F'\le (B+2)h+Cil-2Bi^2+BCdl+
+                    \big(2Bm-2(1-s^2)\big)l^2.
+\]
+Use the squares $(Ci/2-l)^2$ and $(sl-Kd)^2$ to get
+\[
+ Cil-2Bi^2\le l^2,\qquad BCdl\le s^2l^2+K^2h .
+\]
+Since $2Bm\le1-4s^2$, this proves
+\begin{equation}\label{ht:f}
+                 F'+s^2 l^2\le (B+2+K^2)h .
+\end{equation}
+Integrating the upper bound on $F'$ from $t$ to $T_0$ gives
+\[
+       F(t)\ge a:=F(T_0)-(B+2+K^2)\int_0^{T_0} h .
+\]
+This comparison only needs integrability of the upper bound, by the one-sided form of the fundamental theorem of calculus. In view of \eqref{ht:cost},
+\[
+      e\ge(a-C)/s^2,\qquad p-e\ge a-s^2 C .
+\]
+Summing these inequalities bounds $p$ from below. The density assertion follows by taking logarithms.
+\end{proof}
+
+\paragraph{The version used in Chapter 13.}
+If $m\to0$, one can simply use $F=p-e/2-Bm$ with $B\ge1+C^2$. First fix $B$, then shrink $T$ until $2Bm\le1/4$. Use $Cil\le l^2/4+C^2i^2$ and $BCdl\le l^2/4+(BC)^2h$. This yields
+\[
+            F'+l^2/4+B i^2\le \big(B+2+(BC)^2\big)h .
+\]
+It also controls the integrals of $i^2,l^2$ when these are measurable.
+
+\paragraph{Equality can fail.}
+On $0<t\le1$ set $E(t)=\Phi(t/c)=t$ and $m=1$. With $C=2$, $i=l=(2t)^{-1/2}$, $d=h=0$, all three differential inequalities are equalities. Both energies tend to zero.
+
+\clearpage
+\section{Why the gap must be uniform}
+
+One could hope to replace the limit superior by $C^2m(t)<4$ at every sufficiently small positive time. This fails even for slowly varying energies. Take $0<t<1$, put $q=1-\log t$, and set
+\[
+ E(t)=\Phi(t/c)=q^{-1},\qquad
+ m(t)=1-q^{-1},\qquad C=2.
+\]
+Use $i=l=(2tq)^{-1/2}$, $d=0$, $h=2/(tq^2)$. The integral of $h$ from $0$ to $T<1$ is $2/(1-\log T)$. We have
+\[
+ e'=p'=\frac{1}{tq},\qquad
+ m'=-\frac{1}{tq^2}=2i^2-2ml^2-h.
+\]
+Thus \eqref{ht:cost}--\eqref{ht:m} hold. Moreover for every fixed $b>0$,
+\[
+    \frac{E(bt)}{E(t)}\longrightarrow1,\qquad
+    tl^2\longrightarrow0,\qquad 4-C^2m(t)=4/q>0 .
+\]
+Both energies tend to zero. These examples are scalar functions. Neither gives a collapsing sequence of manifolds.
+
+\subsection{The time change in the geometric application}
+
+Here and below we refer to the harmonic-coordinate hypotheses and local estimates of Chapter 13 of the smooth-case manuscript. The following calculation extracts their precise role. Fix a center and write $[a]_t=\int\lambda p_t a\,\dd\m$ for the heat mean with a cutoff equal to one near the center. Use harmonic functions $(f_1,\ldots,f_{n-1},u)$, where $n$ is the real essential dimension. Suppose the first $n-1$ gradients have positive definite limiting Gram matrix. Set
+\[
+ z_t=u-b(t)\cdot f,\qquad V_t=\nabla z_t,\qquad
+ E(t)=\min_b[|\nabla(u-b\cdot f)|^2]_t .
+\]
+The minimizer $b(t)$ is unique at small times. Its normal equations are
+\[
+ [U_t]_t=0,\qquad U_t=(\ip{\nabla f_j}{V_t})_{j<n}.
+\]
+Let $A$ be the pointwise Gram matrix of the first $n-1$ rows. Use a smooth cutoff $\chi(A)$ equal to one near their limiting matrix and supported where $A$ is uniformly invertible. On this support $Q$ denotes the orthogonal projection off their span.
+
+\clearpage
+\section{Derivatives and their error terms}
+
+Use the local Bochner measures $\B_z=\tfrac12\Delta|\nabla z|^2$ and their polarization for fixed harmonic rows, and write
+\[
+ D(t)=\sum_j\int\lambda p_t\,\dd\B_{f_j},\qquad
+ l^2=\frac{\int\lambda p_t\,\dd\B_{z_t}}{E(t)},\qquad
+ i^2=\frac{[|\dd U_t|^2]_t}{E(t)},\qquad
+ m=\frac{[|U_t|^2]_t}{E(t)} .
+\]
+Take positive square roots, allowing zero. We list the geometric inputs here so that the dependence on the choice of time is explicit. The normalized Gram hypothesis gives $m\to0$, a polynomial lower bound for $E$, and $E(t/c)\asymp E(t)$ for fixed $c$. Errors $O_*$ decay exponentially in $1/t$ and remain of this kind after fixed polynomial losses.
+
+\paragraph{Differentiating the two means.}
+The normal equations kill the row variation in $E'$. The estimates in 13.2 give
+\[
+  e'=2l^2+O_*,\qquad |b'|\le C\sqrt{D(t)E(t)}\,l+O_* .
+\]
+For $m$, differentiating the pointwise product at fixed row, then allowing the row to vary, gives
+\[
+ m'=2i^2-2ml^2+
+ \frac{4\sum_j\int \lambda p_t U_{t,j}\,\dd\B_{f_j,z_t}
+              -2[U_t\cdot A b']_t}{E(t)}+O_* .
+\]
+The first coefficient is $4$ since $\Delta\ip{\nabla f_j}{V_t}=2\B_{f_j,z_t}$. The last mean costs at most $C\sqrt{D(t)}l+O_*$ after division since $m$ is bounded. For the other term, Cauchy--Schwarz for the polarized measures gives
+\[
+ \frac{\left|\int\lambda p_t U_{t,j}\,\dd\B_{f_j,z_t}\right|}{E(t)}
+ \le l\left(\int\lambda p_t\frac{|U_{t,j}|^2}{E(t)}\,\dd\B_{f_j}\right)^{1/2}.
+\]
+The polynomial bound of 13.2 and Gaussian comparison replace the expression in parentheses by at most $C D(c_1t)$ for fixed $c_1>1$. The polynomial is paid for entirely by the fixed row. Thus \eqref{ht:m} holds with $d^2=D(t)+D(c_1t)$ after enlarging the cost and constants.
+
+\clearpage
+\section{Centering at the larger time}
+
+For rectifiable density $w$, set $Y=Q\nabla u=Q V_t$ and
+\[
+                    \Phi(a)=[\chi w^2|Y|^2]_a .
+\]
+This quantity depends on the time $a$ only through the kernel. With $T_f=\sum_j|\Hess f_j|$, the geometric estimate of 13.4 gives
+\[
+ |\Phi'(a)|\le C\int\lambda w^2
+       \big(T_f |V_t|^2+|U_t|\,|\Hess z_t|\big)|\dd p_a|\,\dd\m+O_* .
+\]
+The right side can use any bounded choice of row coefficients since $Y$ is unchanged. This freedom is essential in the following step.
+
+Set $a=t/c$, taking $c$ large and fixed. Use $\theta(t)=\m(B_{\sqrt a})/(\omega_n a^{n/2})$ at the chosen center. By 11.6, 13.2 and 13.4 we have $\Phi(a)\asymp\theta(t)^2E(t)$, and $w^2/\theta(t)^2$, $|V_t|^2/E(t)$ have fixed polynomial bounds in distance divided by $\sqrt a$. For any required fixed power $k$, the Gaussian bounds give $(1+\dist(x,\cdot)/\sqrt a)^k\sqrt a|\dd p_a|\le C_k p_t$, provided $c$ is large enough. Then
+\[
+ |p'(t)|\le Ct^{-1/2}\left([T_f]_t+
+          \frac{[|U_t|\,|\Hess z_t|]_t}{E(t)}\right)+O_* .
+\]
+The mean of $U_t$ is zero at exactly this time. The localized heat Poincar\'e inequality and the Bochner inequality give
+\[
+ [|U_t|^2]_t\le 2t E(t)i^2+O_*,
+ \qquad [|\Hess z_t|^2]_t\le E(t)l^2 .
+\]
+Hence \eqref{ht:p} follows by Cauchy--Schwarz. Polynomial losses from $l$ are harmless by the local finiteness of the Bochner measures and the lower bound for $E$.
+
+We may take $h=C_0(1+D(t)+D(c_1t)+t^{-1/2}[T_f]_t)$, integrable at the centers in 13.1 by the two potential estimates there. Boundedness of the gradients and $w$ gives \eqref{ht:cost}. Theorem~\ref{ht:th} gives lower bounds for $E$ and $\theta$. The limiting Schur complement is positive, which recovers the last row. The calculation requires the stated geometric estimates, including the estimate on $\Phi'$ before taking absolute values of its individual terms.
+
+\clearpage
+\section{A second application and verification scope}
+
+The same scalar criterion applies to the argument using a parallel volume form in \emph{Detecting the last gradient}, Sections 4 and 5. In a limit of real dimension $2n-1$ of Ricci-flat K\"ahler $n$-folds, the vector $A(t)$ of averaged determinants there satisfies
+\[
+ |A(t)|^2\asymp E(t),\qquad
+ \frac{|A'(t)|}{\sqrt{E(t)}}\le C\big(D(c_1t)+\sqrt{D(t)}\,l\big)+O_* .
+\]
+That argument uses a complex volume form on $n-1$ fixed entries and one varying entry. The lower estimate on $|A|$ includes control of the complex phases. Take
+\[
+  e=\log E,\qquad p=\log |A|^2,\qquad
+          m=d=0,\qquad i=\sqrt{D(t)} .
+\]
+This amounts to setting $\Phi(a)=|A(ca)|^2$ in the scalar notation. Estimate \eqref{ht:p} follows by differentiating the logarithm. Use $h=C_0(1+D(t)+D(c_1t))$ with $C_0$ large enough that $h\ge2D(t)$, which gives \eqref{ht:m}. Thus the last gradient has positive residual energy here as well. The argument with $A(t)$ requires a nonzero determinant and yields no separate conclusion on the volume density.
+
+\subsection{What is checked in Lean}
+
+The file \texttt{LastDirection.lean} uses real functions on a punctured interval with explicit differentiability and integrability hypotheses.
+\begin{itemize}
+\item \texttt{absorb}, \texttt{Estimates.majorize} and \texttt{Estimates.lower} treat $m\to0$. The result \texttt{energies} translates the bounds back to positive functions, including $\theta$.
+\item \texttt{endpoint} gives the comparison from $t$ to $T_0$ with a one-sided bound on the derivative. The integrability assumption concerns only the cost function.
+\item \texttt{sharp\_absorb} and \texttt{sharp\_lower} use the gap $C^2m\le4-16s^2$ for some $s>0$. The file also checks the equality example on page 2.
+\end{itemize}
+The formal statements start at \eqref{ht:cost}--\eqref{ht:m}. Construction of harmonic coordinates, the capacity of the exceptional set, the weighted integration by parts and the determinant estimates remain analytic and geometric arguments in the manuscripts.
+
+\end{document}

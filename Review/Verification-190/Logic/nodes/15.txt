@@ -1,0 +1,34 @@
+@setup | 1
+15.1 | 102,283 | 15.Input 15.7 15.8 15.Star 15.Blowup | Compact five-dimensional period bound
+@context | 109
+15.Input | 111 | 14.1 14.5 14.8 14.9 14.Diagonal 9.Split | Geometry supplied on the compact five-dimensional base | This step supplies the hypotheses used below. The same hypotheses on the periodic product must be verified separately.
+15.Blowup | 118 | 15.Size 15.Charts | Survival of smooth charts and singular dimension in blowups | Under the geometry and uniformity hypotheses at lines 111–114.
+15.Avoidance | 124 |  | Avoidance of a first singular hit in a random two-parameter family
+15.Flat | 129 | 15.Blowup | Smooth flatness away from the singular set of a volume cone
+15.2 | 133,148 | 15.Flat 15.Blowup 15.Exponential 15.Deck | Classification of the flat quotient cone
+15.Exponential | 141 | 15.Avoidance 15.Flat 15.Blowup 15.Density | Extension of the exponential map and local isometry over regular values
+15.Completion | 155 | 15.Blowup | Intrinsic completion and quotient distance on the orientation cover
+15.3 | 163 | 15.Completion 15.Avoidance 15.Density | Extension of the parallel flow
+15.Lift | 173 | 15.3 15.2 15.Completion 15.Blowup 15.Charts 15.Size | Pointed lifting of the cover, flow and possible involution
+15.4 | 175 | 15.Lift 15.2 15.3
+15.5 | 201 | 15.Blowup 15.Completion 15.3 15.4 15.2 15.Lift 
+@setup | 219
+15.6 | 222,238 | 15.Circle 15.5 15.4 15.3 | A primitive on one thin band | Only a primitive for a product with the parallel one-form is needed.
+15.Circle | 229 | 15.4 15.5 15.Orbits 15.Link 15.3 | Circular orbits and uniform local primitives transverse to the flow
+15.Star | 247 | 15.5 | The horizontal volume component and its Hodge dual on the translated smooth set
+15.7 | 253 | 15.5 15.6 15.Star 15.Completion 15.Move 15.Closed | A nonzero period on the ordinary orientation cover
+@setup | 267
+15.8 | 270,276 | 15.Trace 17.Tests 15.Relative 15.Pairing | Compactly supported transfer to the original sequence | Works conditionally for either the compact space or the unwrapped cylinder.
+15.Trace | 273 | 15.Dual 15.DeRham | A compactly supported class by oriented duality and the sum over sheets
+15.Size | =120 | 14.Diagonal 14.Tangent 14.5 9.Bounds | Persistence of the power bounds and singular dimension in all infinitesimal limits | As throughout the geometric argument use the hypotheses at lines 111–114. Only the blowups have to be diagonal limits of the stated closed manifolds.
+15.Charts | =120 | 15.Size 14.8 | Smooth convergence on compact regular regions by a finite family of coordinates
+15.Density | =142 | | Bounded initial density at any fixed interpolation parameter
+15.Deck | =146-148 | 15.Exponential 15.Blowup | From local motions to the global quotient and its metric
+15.Orbits | =230 | 15.4 15.5 15.3 15.Completion | Open orbit segments at the singular set
+15.Link | =236 | | Uniform primitives on the rescaled product with a fixed spherical space form
+15.Move | =257 | 15.Completion 15.5 15.DeRham | Moving compact two-cycles in the translated region
+15.Closed | =259-263 | 15.6 15.Star 15.Completion 15.5 | Closed compact tests with controlled transition error
+15.DeRham | =257,=274-278 | | Comparison of smooth forms with singular classes and compatibility with products and supports
+15.Dual | =274 | 15.DeRham | Integral dual in compactly supported cohomology of the oriented manifold
+15.Relative | =276-278 | 15.Trace 17.Tests 15.DeRham | A compact support witnessing integrality on one pair and smooth lifts with a collar
+15.Pairing | =280 | 15.Relative 17.Tests | Convergence of a bounded contraction on the collar and nonvanishing

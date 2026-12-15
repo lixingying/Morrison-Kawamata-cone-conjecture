@@ -1,0 +1,84 @@
+Step	New index	Original prerequisites	Independent prerequisites	Replaced use	Replacement	Use site	Justification	Original external inputs	Retained external inputs	Uses orientation paper	Uses Schauder notes	Defects	Outstanding checks
+14.HeatLift	479	9.Cut 11.LocalHeat 11.LimitKernels 13.Dense	9.Cut 11.LocalHeat 11.LimitKernels 13.Dense							no	no		0
+14.Tests	480	9.Bounds 11.Calculus 12.Harmonic 13.Core 14.HeatLift	9.Bounds 11.Calculus 12.Harmonic 13.Core 14.HeatLift					14.131.c1.1 14.131.c1.2 14.131.c1.3 14.131.c1.4 14.131.c1.5 14.133.c1.1	14.131.c1.1 14.131.c1.2 14.131.c1.3 14.131.c1.4 14.131.c1.5 14.133.c1.1	no	no		0
+14.Collar	481	9.Bounds 10.Mosco 13.Dense 14.HeatLift	9.Bounds 10.Mosco 13.Dense 14.HeatLift							no	no		0
+14.Margin	482	10.Rellich 11.Rank 12.Ambient 14.Tests	10.Rellich 11.Rank 12.Ambient 14.Tests							no	no		0
+14.Scalars	483	9.Cut 10.Mosco 13.Dense 14.Tests 14.Collar 14.Margin	9.Cut 10.Mosco 13.Dense 14.Tests 14.Collar 14.Margin							no	no		0
+14.Connection	484	11.Calculus 12.Ambient 14.Margin 14.Scalars	11.Calculus 12.Ambient 14.Margin 14.Scalars							no	no		0
+14.Horizontal	485	11.Calculus 14.Tests 14.Scalars 14.Connection	11.Calculus 14.Tests 14.Scalars 14.Connection							no	no		0
+14.Project	486	14.Tests 14.Margin 14.Scalars 14.Connection 14.Horizontal	14.Tests 14.Margin 14.Scalars 14.Connection 14.Horizontal							no	no		0
+14.Normal	487	11.Calculus 14.Tests 14.Margin 14.Project	11.Calculus 14.Tests 14.Margin 14.Project							no	no		0
+14.Trace	488	11.Rank 11.Calculus 13.Core 14.Normal	11.Rank 11.Calculus 13.Core 14.Normal							no	no		0
+14.Shape	489	14.Project 14.Normal 14.Trace	14.Project 14.Normal 14.Trace							no	no		0
+14.Local	490	11.Calculus 13.Core 14.Project 14.Normal 14.Trace 14.Shape	11.Calculus 13.Core 14.Project 14.Normal 14.Trace 14.Shape							no	no		0
+14.Recovery	491	10.Mosco 13.Dense 14.Tests 14.Project	10.Mosco 13.Dense 14.Tests 14.Project					14.198.c1.1	14.198.c1.1	no	no		0
+14.WeakBound	492	14.Margin 14.Scalars 14.Horizontal 14.Normal 14.Recovery	14.Margin 14.Scalars 14.Horizontal 14.Normal 14.Recovery							no	no		0
+14.Ambient	493	14.Tests 14.Project 14.Local 14.Recovery 14.WeakBound	14.Tests 14.Project 14.Local 14.Recovery 14.WeakBound							no	no		0
+14.Expand	494	14.Project 14.Shape 14.Ambient	14.Project 14.Shape 14.Ambient							no	no		0
+14.3	495	14.Local 14.Ambient 14.Expand	14.Local 14.Ambient 14.Expand							no	no		0
+14.4	496	11.Pole 14.Margin 14.Local 14.3	11.Pole 14.Margin 14.Local 14.3							no	no		0
+14.Noncollapse	497	13.Core 14.Trace 14.Local	13.Core 14.Trace 14.Local					14.226.c1.1	14.226.c1.1	no	no		0
+14.Three	498	9.Cut 10.Poincare 12.Products 12.Ambient 12.Lifts	9.Cut 10.Poincare 12.Products 12.Ambient 12.Lifts					X.14.ThreeSlope	X.14.ThreeSlope	no	no		0
+14.Six	499	12.Ambient 14.Three	12.Ambient 14.Three							no	no		0
+14.5	500	9.Bounds 10.3 12.Harmonic 14.Three 14.Six	9.Bounds 10.3 12.Harmonic 14.Three 14.Six							no	no		0
+14.Capacity	501	9.Bounds	9.Bounds							no	no		0
+14.Diagonal	502	9.Bounds	9.Bounds							no	no		0
+14.Tangent	503	9.Bounds 9.Split 11.Rank 14.5 14.Diagonal	9.Bounds 9.Split 11.Rank 14.5 14.Diagonal					14.239.c1.1 X.14.Native X.14.VolumeCone	14.239.c1.1 X.14.Native X.14.VolumeCone	no	no		0
+14.Singular	504	14.5 14.Capacity 14.Diagonal 14.Tangent	14.5 14.Capacity 14.Diagonal 14.Tangent					14.239.c2.1	14.239.c2.1	no	no		0
+14.Seed	505	9.Bounds 9.Cut 12.Lifts 13.Sobolev 13.Measure	9.Bounds 9.Cut 12.Lifts 13.Sobolev 13.Measure					X.14.SeedVolume	X.14.SeedVolume	no	no		0
+14.FrameScales	506	9.Bounds 9.Cut 12.Normalize 13.Sobolev 13.Measure 14.Seed	9.Bounds 9.Cut 12.Normalize 13.Sobolev 13.Measure 14.Seed							no	no		0
+14.UnitSign	507	11.Rank 11.Calculus 14.Margin 14.FrameScales	11.Rank 11.Calculus 14.Margin 14.FrameScales							no	no		0
+14.GoodSign	508	9.Bounds 11.PI 14.FrameScales 14.UnitSign	9.Bounds 11.PI 14.FrameScales 14.UnitSign							no	no		0
+14.SignEnergy	509	9.Bounds 11.PI 11.LocalHeat 14.UnitSign 14.GoodSign	9.Bounds 11.PI 11.LocalHeat 14.UnitSign 14.GoodSign							no	no		0
+14.DirectSign	510	11.Calculus 14.Project 14.UnitSign 14.SignEnergy	11.Calculus 14.Project 14.UnitSign 14.SignEnergy							no	no		0
+14.Sign	511	11.Calculus 13.TestCut 14.Project 14.Local	11.Calculus 13.TestCut 14.Project 14.Local 14.DirectSign	14.242.c1.1	14.DirectSign	14.242	The margin sign and its zero derivative glue the formal normal. The proof uses a common positively renormalized tuple and heat difference quotients before any openness result.	14.242.c1.1		no	no		0
+14.Parallel	512	14.Project 14.Local 14.Sign	14.Project 14.Local 14.Sign							no	no		0
+14.6	513	12.QC	12.QC							no	no		0
+14.Patch	514	12.QC 13.5 14.Singular 14.Parallel 14.6	12.QC 13.5 14.Singular 14.Parallel 14.6							no	no		0
+14.TraceForms	515	11.Calculus 13.TestCut	11.Calculus 13.TestCut					X.14.FormTrace	X.14.FormTrace	no	no		0
+14.TestForms	516	11.Calculus 11.LocalHeat 13.TestCut 14.Parallel 14.Patch	11.Calculus 11.LocalHeat 13.TestCut 14.Parallel 14.Patch 14.TraceForms	14.253.c1.1	14.TraceForms	14.253	On a noncollapsed space the trace identity and the exterior product rule give negative contraction. Use it on tests before graph closure.	14.253.c1.1		no	no		0
+14.Extend	517	13.5 14.Singular 14.Parallel 14.6 14.Patch 14.TestForms	13.5 14.Singular 14.Parallel 14.6 14.Patch 14.TestForms							no	no		0
+14.Stokes	518	11.Calculus 13.TestCut	11.Calculus 13.TestCut 14.TraceForms	X.14.Stokes	14.TraceForms	14.257-262,14.278	Localize the parallel volume from the stipulated tensor system. The negative contraction formula from scalar divergence applies without an almost Euclidean ball.	X.14.Stokes		no	no		0
+14.Primitive	519	11.Calculus 13.TestCut 13.Sobolev 14.Stokes	11.Calculus 13.TestCut 13.Sobolev 14.Stokes							no	no		0
+14.Star	520	11.Calculus 14.Primitive	11.Calculus 14.Primitive							no	no		0
+14.Caccioppoli	521	11.Calculus 14.Primitive	11.Calculus 14.Primitive					14.285.c1.1	14.285.c1.1	no	no		0
+14.7	522	11.Calculus 14.Primitive 14.Star 14.Caccioppoli	11.Calculus 14.Primitive 14.Star 14.Caccioppoli							no	no		0
+14.Coordinates	523	9.Bounds 11.PI 11.Calculus 14.SourceChart	9.Bounds 11.PI 11.Calculus 14.Seed	14.SourceChart>14.Coordinates	14.Seed	14.293,14.306	The only inputs here are a harmonic tuple of small error, interior gradient and Hessian bounds and all-scale geometric closeness. No injectivity, openness or chart theorem enters the iteration.			no	no		0
+14.SourceChart	524	9.Bounds	9.Bounds					14.293.c1.1	14.293.c1.1	yes	no		0
+14.Inject	525	11.Calculus 14.7	11.Calculus 14.7							no	no		0
+14.Initial	526	14.7 14.Coordinates 14.Inject	14.7 14.Coordinates 14.Inject							no	no		0
+14.CompactForms	527	11.Calculus 12.Local 14.7 14.Initial	11.Calculus 12.Local 14.7 14.Initial					X.14.CompactLap	X.14.CompactLap	no	no		0
+14.Components	528	11.Calculus 13.TestCut 13.Sobolev 14.TraceForms 14.7 14.Initial 14.CompactForms	11.Calculus 13.TestCut 13.Sobolev 14.TraceForms 14.7 14.Initial 14.CompactForms							no	no		0
+14.Improve	529	11.Calculus 14.7 14.Initial 14.CompactForms 14.Components	11.Calculus 14.7 14.Initial 14.CompactForms 14.Components							no	no		0
+14.Iterate	530	9.Bounds 11.PI 14.7 14.Initial 14.Improve	9.Bounds 11.PI 14.7 14.Initial 14.Improve							no	no		0
+14.Morrey	531	9.Bounds 11.PI 14.7 14.Initial 14.Improve 14.Iterate	9.Bounds 11.PI 14.7 14.Initial 14.Improve 14.Iterate							no	no		0
+14.Distance	532	9.Bounds 11.Calculus 14.Coordinates 14.Morrey	9.Bounds 11.Calculus 14.Coordinates 14.Morrey					X.14.LocalSlope	X.14.LocalSlope	no	no		0
+14.Holes	533	9.Bounds 14.Coordinates 14.Morrey 14.Distance	9.Bounds 14.Coordinates 14.Morrey 14.Distance							no	no		0
+14.WeakMetric	534	11.Calculus 14.SourceChart 14.Coordinates 14.Morrey 14.Distance	11.Calculus 14.Coordinates 14.Morrey 14.Distance 14.Holes	14.SourceChart>14.WeakMetric	14.Holes	14.347	After the uniform distance estimate, near maximal interior Hausdorff mass excludes an omitted ball by the tangent half-space argument. This supplies openness and an interior image radius.			no	no		0
+14.Chart	535	11.Calculus 14.Initial 14.Morrey 14.Distance 14.WeakMetric	11.Calculus 14.Initial 14.Morrey 14.Distance 14.WeakMetric							no	no		0
+14.Symbol	536	14.Chart	14.Chart							no	no		0
+14.Elliptic	537	14.Morrey 14.Chart 14.Symbol	14.Morrey 14.Chart 14.Symbol							no	no		0
+14.Schauder	538	14.Morrey 14.Chart 14.Symbol	14.Morrey 14.Chart 14.Symbol 14.Elliptic	14.359.c1.1	14.Elliptic	14.355-359	The same symbol, Hölder coefficients and coordinate domains support the independent frozen system estimates and difference quotients in the report.	14.359.c1.1		no	no		0
+14.SmoothSplit	539	14.Chart 14.Schauder	14.Chart 14.Schauder							no	no		0
+14.8	540	14.Coordinates 14.Morrey 14.Chart 14.Symbol 14.Schauder 14.SmoothSplit	14.Coordinates 14.Morrey 14.Chart 14.Symbol 14.Schauder 14.SmoothSplit							no	no		0
+14.9	541	14.Noncollapse 14.Singular 14.Parallel 14.Extend 14.8	14.Noncollapse 14.Singular 14.Parallel 14.Extend 14.8							no	no		0
+14.Fifth	542	9.Bounds 11.Calculus 11.Mixed	9.Bounds 11.Calculus 11.Mixed							no	no		0
+14.Rigidity	543	9.Bounds 14.4 14.8 14.9 14.Fifth	9.Bounds 14.4 14.8 14.9 14.Fifth					14.375.c1.1	14.375.c1.1	no	no		0
+14.2	544	14.4 14.8 14.9 14.Fifth 14.Rigidity	14.4 14.8 14.9 14.Fifth 14.Rigidity							no	no		0
+14.Entropy	545	11.Representative 11.1 11.2 11.Drop	11.Representative 11.1 11.2 11.Drop							no	no		0
+14.10	546	11.Moving 11.Time 14.Entropy	11.Moving 11.Time 14.Entropy							no	no		0
+14.Dimension	547	9.Bounds 9.Regular 11.Rank 12.Harmonic 14.Diagonal	9.Bounds 9.Regular 11.Rank 12.Harmonic 14.Diagonal							no	no		0
+14.Connected	548	9.Bounds	9.Bounds							no	no		0
+14.Gap	549	14.2 14.Entropy 14.10 14.Dimension 14.Connected	14.2 14.Entropy 14.10 14.Dimension 14.Connected							no	no		0
+14.FrostTree	550	9.Bounds	9.Bounds							no	no		0
+14.Finite	551	9.Bounds 14.Entropy 14.Gap 14.FrostTree	9.Bounds 14.Entropy 14.Gap 14.FrostTree							no	no		0
+14.Center	552	9.Bounds 14.Finite	9.Bounds 14.Finite							no	no		0
+14.Frostman	553	14.Entropy 14.Gap 14.Finite 14.Center	14.Entropy 14.Gap 14.Finite 14.Center							no	no		0
+14.ManyPoles	554	9.Bounds 14.10 14.Frostman	9.Bounds 14.10 14.Frostman							no	no		0
+14.Linear	555	11.PI 11.Rank 11.Calculus 11.Mixed 14.ManyPoles	11.PI 11.Rank 11.Calculus 11.Mixed 14.ManyPoles							no	no		0
+14.11	556	11.Calculus 14.5 14.Capacity 14.Diagonal 14.Fifth 14.Entropy 14.10 14.Frostman 14.ManyPoles 14.Linear	11.Calculus 14.5 14.Capacity 14.Diagonal 14.Fifth 14.Entropy 14.10 14.Frostman 14.ManyPoles 14.Linear							no	no		0
+14.12	557	11.Multiplier 13.Core 14.Trace 14.Local	11.Multiplier 13.Core 14.Trace 14.Local							no	no		0
+14.Compact	558	13.5 14.Local 14.6 14.Entropy 14.11	13.5 14.Local 14.6 14.Entropy 14.11							no	no		0
+14.Energy	559	14.Local 14.3 14.Entropy 14.12 14.Compact	14.Local 14.3 14.Entropy 14.12 14.Compact							no	no		0
+14.Fatou	560	14.Local 14.Entropy 14.Compact 14.Energy	14.Local 14.Entropy 14.Compact 14.Energy							no	no		0
+14.1	561	14.9 14.Compact 14.Energy 14.Fatou	14.9 14.Compact 14.Energy 14.Fatou							no	no		0

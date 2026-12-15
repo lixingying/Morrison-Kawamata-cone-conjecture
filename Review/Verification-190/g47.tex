@@ -1,0 +1,32 @@
+\vc{Proof steps in the surrounding text}{Checking the role of every passage originally classified outside a proof.}\label{sec:scope}
+
+\pr{Method.}
+The source register assigns every line one primary role and allows overlapping arguments. A heading can introduce an assumption. A paragraph before a lemma can also establish something the proof uses silently. I reopened all 109 ranges with a primary role outside a proof step, including front matter and bibliography. The resulting \texttt{ScopeReview.tsv} identifies 27 sets of hypotheses, 27 scope qualifications, 20 passages containing inferences, 18 guides, seven formatting ranges, six notational conventions and four bibliographies. Each range has one primary function for this count. Related steps are pointers for reading. Only an actual use gives a proof dependency.
+
+\pr{Two uses of continuity.}
+In \texttt{flat.tex} line 34 the prime $B$ and the model must stay fixed when passing from real to rational rays. A violation has
+\[
+   b(P)>2^{19},\qquad PB^2+10P^2B<0.
+\]
+Both conditions persist after normalizing a sufficiently close rational ray, by local finiteness of the minimum and the fixed intersection polynomial. One may normalize by an irrational scalar. Integral flags are then taken on the original rational ray. There is no need to take a minimum of the margins of violation over all primes.
+
+In \texttt{lengths.tex} lines 331--335 an arbitrary family of target balls occurs. Shortening a segment from $y$ to a point of $\overline B_r(x)$ puts the point in $\overline B_r(y)$ with displacement at most $d(x,y)$. Hence the pointed ball depends continuously on the center at fixed positive radius. The strict superlevel of the supremum is an open union. On a continuous path any strict excess, including at an endpoint, is witnessed at a rational time. This justifies the use of the maximal inequality. It requires no measurable selection of a radius.
+
+\pr{Two uses of localization.}
+In \texttt{pri.tex} line 28 restriction of each Sobolev competitor shows that the infimum cannot increase on a smaller ball. This works for nonconcentric balls. In the iteration a drift to $y$ with $w(y)\ge w(x)/2$ allows the smaller radius $aw(x)/2$ at $y$. No minimizer or extension across the boundary is required.
+
+In \texttt{nil.tex} line 125 number the heat factors of $P_t(E P_tP_t)^m$ from one. Each $E$ acts on the first variable of an even slot at an internal vertex after an odd slot. For a commutator in that even slot, integrate $E$ onto the second variable of the preceding kernel at this same vertex. The first odd slot makes this possible even for the first derivative. The endpoints are identified in the diagonal evaluation and neither is integrated out by this operation. The total time is $(2m+1)t=b_i^2$.
+
+\clearpage
+\subsection{The curve without a chosen origin}
+For Q line 208 the Stein base in the genus-one case is a smooth projective geometrically integral curve $B/k$. Indeed $k$ is algebraically closed in the function field of the geometrically integral generic surface and hence in the subfield $k(B)$. In characteristic zero this suffices for the constants condition.
+
+Over $\overline k$, the Abel map to $\operatorname{Pic}^1$ is birational between smooth proper curves by \href{https://stacks.math.columbia.edu/tag/0B9R}{Stacks, Lemma 44.6.7}. Here length-one subschemes correspond to points. The map is therefore an isomorphism. Tensoring by $E=\operatorname{Pic}^0$ gives a simply transitive action. Both the action and the inverse given by differences of points commute with field automorphisms, because their definitions use only the degree-one Abel map and subtraction of divisor classes. Descent gives the action and the isomorphism $E\times B\to B\times B$ over $k$. This supplies the difference morphism in the rigidity argument and the translation rule for actual divisors. The separate descent of a trivialization of a line bundle still has to be checked in \chk{Q7}.
+
+\subsection{What is outside the four derivations}
+Tracing the steps of \chk{25.7}, \texttt{Pair.R}, \texttt{Pair.S} and \texttt{Target} backwards across every registered alternative leaves 71 steps, including 21 numbered ones, outside their union. Each has an explanation in \texttt{SideResults.tsv}. I checked all 32 internal references from this union that point to one of these passages. Of these, 22 use a part of a statement, seven reuse a proof, two identify a statement under proof and one identifies an assumption. The first 29 have a direct edge to the particular argument used. See \texttt{SideReferences.tsv}.
+
+\pr{Why the distinction matters.}
+The first angular scale in Chapter 20 requires arbitrary-scale reconstruction from \chk{18.2}. The proof may retain a positive-dimensional vector kernel. The last global length has a different conclusion, a discrete subgroup. Substituting the latter in the former calculation would impose an invalid hypothesis. Similarly in Chapter 17 one signed equation uses a square-zero second minimum and another uses the full third minimum. After constructing the appropriate solution, one reuses only the Lipschitz and differentiation arguments.
+
+An item outside the union can still have a defect or depend on one. In particular \chk{10.4} affects the combined theorem \chk{10.1}, the numerical cover comparison and the corollary \chk{25.8}. Its effect on these statements is retained even though none of the four goals requires them as a whole. Conversely, no proof gains independence from \chk{10.4} merely by referring to one clause of \chk{10.1}. The clause for a single splitting line uses the defective argument in the original route.

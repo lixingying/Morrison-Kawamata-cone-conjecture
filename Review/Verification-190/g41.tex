@@ -1,0 +1,37 @@
+\vc{The signs of seven exceptional divisors}{An independent proof of the part of the negativity lemma used here. Covers \texttt{intro.tex}, \texttt{flat.tex} and the note on targets.}
+
+\pr{Form used.}
+Suppose $q\colon V\to Y$ is a birational morphism of normal projective varieties of equal dimension two or three. If a real Cartier divisor $D$ is $q$-nef and $q_*D\le0$ as a divisor, then $D\le0$. In particular, when $D$ is exceptional one can read off the sign just from relative nefness. The condition on $q_*D$ is important in the last application. This is the first part of the negativity lemma, using $B=-D$ in \href{https://www.math.kyoto-u.ac.jp/~fujino/moromoro.pdf}{Fujino, Lemma 0.1(1)}.
+
+\pr{Reduction to a surface.}
+Pull back to a smooth projective resolution. Relative nefness persists by projection and the pushforward to $Y$ is unchanged. If there was a positive coefficient it persists on its strict transform. On the resolution write $D=P-N$ with $P,N\ge0$ and no common component, retaining $q$ for the composite. Every component of $P$ is exceptional. Suppose $P\ne0$.
+
+In dimension two take $S=V$ on this smooth model. In dimension three, if a component of $P$ maps to a curve take the pullback of a general very ample hyperplane of $Y$. It meets every image curve, contains none of them and avoids all point images of the finitely many exceptional divisors. Otherwise take a general very ample cut on $V$. In both cases the cut contains no divisor in $P+N$ and contains no curve component of the intersection of the two supports. For the pullback case impose this last condition on the images, avoiding points and avoiding containment of curves. Every component of the cut meets the isomorphism locus, since no exceptional divisor is a component. The cut meets $P$ in a nonempty curve and that intersection maps to a finite set. Take for $S$ any reduced irreducible component on which the restriction of $P$ is nonzero. These choices do not require a smoothness assertion for a pullback hyperplane.
+
+\pr{The contradiction.}
+Let $H$ be the restriction to $S$ of a very ample class pulled back from $Y$. Then $H^2>0$ by generic finiteness onto a surface. The nonzero effective divisor $P|_S$ has positive intersection with an ample class on $S$ but zero intersection with $H$. Thus $(P|_S)^2<0$ by \href{https://chenjiangfudan.github.io/home/pdf/kawamata_book_2024.4.pdf\#page=73}{Kawamata, Theorem 1.13.1, p.~65}. Equivalently pull the Cartier factors to a resolution of $S$. The index form on $H^\perp$ is negative definite also over $\R$, by the rational signature theorem and extension of scalars. Since $N|_S$ is a positive combination of effective Cartier restrictions sharing no curve component with $P|_S$, their intersection is nonnegative. Hence
+\[
+       D|_S\cdot P|_S=(P|_S)^2-N|_S\cdot P|_S<0.
+\]
+All curves in $P|_S$ are contracted, contradicting relative nefness. Pushing down to the original model gives the assertion.
+
+\clearpage
+\subsection{Applying the sign test before and after reduction}
+\pr{The normalized graph at lines 92--97.}
+In the strict cubic calculation take $D=p^*H-q^*H^+$ over $V^+$. It has pushforward zero since the two models agree in codimension one. Its first summand is nef and the second pairs to zero with contracted curves. Thus $F=-D\ge0$. Strictness uses a nonconstant projection of a curve in a $p$-fibre. It does not follow just from the sign test.
+
+\pr{The conductor at line 242.}
+Write $T\to\bar B\to B$ for the minimal resolution of the normalization followed by the finite map. Let $\Delta$ be the conductor divisor on $\bar B$ and $\Delta'$ its strict transform. With consistent canonical representatives the divisor
+\[
+            D=K_T+\Delta'-h^*K_B
+\]
+pushes to zero on $\bar B$ by finite duality. Here $K_B$ is Cartier and the pullback is from $B$. On an exceptional curve $C$ the conductor transform has nonnegative degree. Moreover $K_T C=2p_a(C)-2-C^2\ge0$ since $C^2<0$ and there is no smooth rational exceptional $(-1)$-curve. The strict negativity of $C^2$ is the same surface index argument applied directly to $C$. Thus $D\le0$ and $h^*K_B-K_T\ge\Delta'\ge0$. No pullback of a possibly non-Cartier $K_{\bar B}$ occurs.
+
+\pr{The signed divisor at line 246.}
+After the program contracting the whole support, pull back the signed combination to a common resolution. Its support is exceptional over the endpoint since the program extracts no divisor. Its numerical class is the pullback of $L$. Consequently it is relatively nef even though its coefficients were initially signed. It is nonpositive. Intersecting with the square of an ample pullback from the initial model precludes the given nonzero nef class.
+
+\pr{The anti-ample divisor at line 320.}
+Take $D=A-f^*f_*A$. The target is $\Q$-factorial. This divisor has pushforward zero and is relatively ample. Hence $-D\ge0$. On a general contracted covering curve in $E_i$ all other exceptional primes have nonnegative degree, so both strict negativity of the diagonal and strict positivity of its coefficient in $-D$ follow.
+
+\pr{Three uses in the note on targets.}
+At line 107 take $D=p^*K_X-q^*K_Y$ over $Y$. The contraction extracts no divisor. The pushforward is zero and the first summand is nef. The resulting $D\le0$ excludes a divisor on $X$ contracted over a terminal $Y$. At line 160 use $D=L-q^*q_*L=-N$ on the smooth common surface. The pushforward is zero, $Y$ is smooth and $L$ is nef, giving $N\ge0$. At line 218 on the common resolution write $K_V=p^*K_{W_0}+E_p=q^*K_{W_0}+E_q$. Then $D=E_q-E_p$ is nef over $q$ since both maps are over the base and $K_{W_0}$ is relatively nef. Here $q_*D=-q_*E_p\le0$, possibly nonzero. Interchanging $p$ and $q$ gives $D=0$. Positivity of all exceptional discrepancies identifies the two exceptional sets.

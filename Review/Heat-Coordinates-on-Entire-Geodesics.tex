@@ -1,0 +1,275 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{Heat coordinates}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={Heat coordinates on entire geodesics}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\fint}{\mathop{\rlap{\raise.18ex\hbox{\scriptsize$-$}}\!\int}\nolimits}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\di}{\mathsf d}
+\newcommand{\pGH}{\mathrm{pGH}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\begin{document}
+\notetitle{METRIC ESTIMATE}{Heat coordinates on entire geodesics}{Rank at a fixed positive heat time and control of distances}
+Let $(X,\di,\mu)$ be a compact $\RCD(0,N)$ space, $1<N<\infty$, with probability measure and essential dimension $d\ge1$. Fix a dense sequence $q_j$ and a time $\tau>0$. Write
+\[
+  h_j(x)=p_\tau(q_j,x),\quad H_m=(h_1,\ldots,h_m),\quad
+  G_m=\big(\ip{\nabla h_i}{\nabla h_j}\big)_{i,j\le m}.
+\]
+Precise values of scalar functions are limits of averages on centered balls. We use these values for all entries of $G_m$. Full rank means rank $d$ for at least one finite $m$. A regular point here has all measured tangents equal to normalized Euclidean $d$-space.
+
+\section{Two assertions}
+
+\begin{theorem}\label{hp:rank}
+On the regular set, all the entries have precise values and the heat coordinates have full rank outside a set of Hausdorff dimension at most $d-2$. For $d=1$ the exceptional set is empty. More precisely, the exceptional set has covers of arbitrarily small radii and arbitrarily small total cost
+\[
+                     \sum_i\frac{\mu(B_{r_i}(x_i))}{r_i^s}
+                    \qquad\text{for every }0<s<2 .
+\]
+\end{theorem}
+
+\begin{theorem}\label{hp:path}
+Choose two independent points with law $\mu$. Almost surely their unique minimizing segment, including both endpoints, consists of regular points with full rank. All the Gram entries are continuous along the segment. For every $\epsilon>0$ there are a closed set $K$, a finite $m$ and $c>0$ such that
+\[
+ \Pr\{\gamma([0,1])\subset K\}\ge1-\epsilon,\qquad
+ |H_m(y)-H_m(x)|\ge c\,\di(x,y)\quad(x\in K,\ y\in X).
+\]
+The same assertions hold for the successive lists of a real orthonormal eigenbasis of the Laplacian.
+\end{theorem}
+
+Here each finite map is Lipschitz. The lower estimate allows the second point anywhere in $X$. For background on heat embeddings see \cite{arXiv-1812.03712}. The proof uses a scalar normalization on balls, followed by a covering argument. No complex structure enters. The cost at $s=2$ and zero $W^{1,2}$ capacity are separate issues.
+
+\clearpage
+\section{Reading the Gram matrix at small scales}
+
+Each heat function is Lipschitz with bounded Laplacian. All the entries of $G_m$ are in $W^{1,2}$. Indeed the positive-time heat functions are test functions by the heat bounds, semigroup law and spectral calculus. Their Hessians are square integrable and the differential of a gradient pairing is a sum of contractions with the Hessians \cite{arXiv-1407.5289,arXiv-1407.0809}. We use the doubling and Poincar\'e inequalities on $X$.
+
+For $b\in W^{1,2}(X)$ and $0<s<2$ put
+\[
+           K_s(b,x)=\sup_{0<r\le1} r^s
+                  \fint_{B_r(x)}|\nabla b|^2\,\dd\mu .
+\]
+The infinite locus has arbitrarily small covering cost of order $s$ as in Theorem~\ref{hp:rank}. Indeed at each such center take an arbitrarily small ball violating the bound $M$. Select disjoint violating balls whose fivefold enlargements cover the centers. The cost is at most $C_s\|\nabla b\|_2^2/M$ by doubling.
+
+When $K_s(b,x)<\infty$ one has for small $r$
+\begin{equation}\label{hp:holder}
+  \left(\fint_{B_r(x)}|b-b^*(x)|^2\,\dd\mu\right)^{1/2}
+                  \le C_s K_s(b,x)^{1/2}r^{1-s/2}.
+\end{equation}
+In fact Poincar\'e gives this estimate relative to the ball average. Differences of consecutive dyadic averages obey the same bound by doubling. Sum the geometric series, comparing intermediate radii as well. This constructs $b^*(x)$. At points where $K_s$ is uniformly bounded the precise values are H\"older continuous, by comparing overlapping balls.
+
+Apply this argument to all entries, for each fixed $s$. Outside the union of the corresponding exceptional sets the precise matrices are positive semidefinite of rank at most $d$. Indeed the matrices converge in mean square to these values and the rank bound holds almost everywhere by the dimension of the tangent module \cite{arXiv-1804.07128,arXiv-1407.0809}. The set of such matrices is closed. To prove equality at a regular point it remains to rule out a null vector for a suitable $d$-tuple.
+
+\paragraph{From cost to dimension.}
+At each regular point $\mu(B_{r/2})/\mu(B_r)\to2^{-d}$. Thus for each $\eta>0$, $\mu(B_r)\ge r^{d+\eta}$ at all sufficiently small radii there. Restrict the covering argument to centers having a common upper radius for this estimate, and then take a countable union. For $d+\eta>s$ the Hausdorff measure of dimension $d+\eta-s$ of the exception vanishes. For $d+\eta\le s$ a nonempty exception is impossible.
+
+\clearpage
+\section{A lower bound before taking precise values}
+
+\begin{lemma}\label{hp:prop}
+Given a regular $x$ and $0<\alpha<1$, there are $d$ finite linear combinations $u=(u_1,\ldots,u_d)$ of the $h_j$, a constant $c_x>0$ and a sequence of radii $r_j\downarrow0$ such that
+\begin{equation}\label{hp:lower}
+       \fint_{B_{r_j}(x)}|\nabla(a\cdot u)|^2\,\dd\mu
+                         \ge c_x r_j^{2\alpha}
+                         \qquad (a\in\R^d,\ |a|=1).
+\end{equation}
+\end{lemma}
+
+\paragraph{A scalar step.}
+Measure distances in units of $r$ and normalize the measure on $B_r(x)$ to have mass one. Suppose $B_{2r}(x)$ in these units is close to the radius-two ball in $\R^d$ by a pointed measured approximation $\Phi$. Suppose $v$ is in the local Laplacian domain and for a constant $b$ and a unit vector $e$,
+\[
+  \left(\fint_{B_{2r}(x)}
+        \left|\frac{v-b}{r}-e\cdot\Phi\right|^2\,\dd\mu\right)^{1/2}
+                   \le \sigma,\qquad
+            r\|\Delta v\|_{\infty,B_{2r}(x)}\le\delta .
+\]
+Choose $\theta<1/10$ small with $\theta^\alpha<1/2$. For sufficiently small fixed $\sigma$ and then sufficiently small $\delta$ and geometric tolerance, we can repeat this condition at radius $\theta r$ for $v/l$ with some $1/2\le l\le 2$, using a new constant and unit vector. We require a measured approximation within the same geometric tolerance at that smaller radius. The choice of $\theta$ may be decreased first, depending only on $d$ and $\alpha$.
+
+\paragraph{Proof of the step.}
+Normalize $r=1$. If it fails as both tolerances tend to zero, the functions $v-b$ converge on interior balls after subselection in local $L^2$ to a harmonic function $w$ on the Euclidean ball. Indeed they have bounded $L^2$ norms, so testing with a cutoff squared times $v-b$ gives interior energy bounds. Use local Rellich compactness and stability of the Laplacian \cite[Theorem~4.4]{arXiv-1703.04939}. The approximations on nested balls differ in the limit only by a centered orthogonal change, by preservation of all distances.
+
+\clearpage
+The $L^2$ distance of $w$ to a unit linear function on $B_{3/2}$ is at most $C_d\sigma$. Interior Euclidean harmonic estimates give
+\[
+       \big||\nabla w(0)|-1\big|\le C_d\sigma,\qquad
+               \sup_{B_1}|\nabla^2 w|\le C_d\sigma .
+\]
+Take $l=|\nabla w(0)|$. On the ball of radius $2\theta$, Taylor's formula after dividing by $\theta l$ gives error at most $C'_d\theta\sigma$, strictly below $\sigma/2$ by the initial choice. Interior convergence transfers this to the sequence. The Laplacian bound improves by a factor at most $2\theta$. This proves the step.
+
+For such a function the variance on $B_{r}(x)$ is at least $c_d r^2$ by the initial approximation, after decreasing $\sigma$ and the geometric tolerance. Thus Poincar\'e gives a uniform positive lower bound for the mean squared gradient on $B_{\lambda r}(x)$ for a fixed enlargement $\lambda$. We use the inequality on the global functions below.
+
+\paragraph{Starting with heat kernels.}
+Choose a small length $R$ at $x$, and poles $z_j$ converging in the rescaled spaces to the $d$ Euclidean unit vectors. The functions
+\[
+         U_j=R\mu(B_R(x))\,p_{R^2}(z_j,\cdot)
+\]
+divided by $R$ converge locally uniformly to
+$\omega_d(4\pi)^{-d/2}\exp(-|\cdot-e_j|^2/4)$ by heat kernel convergence \cite[Theorem~3.3]{arXiv-1701.03906}. Here $\omega_d$ is Euclidean unit ball volume. Also $R\|\Delta U_j\|_{\infty,B_R(x)}\le C$. In rescaled units split the unit heat time into thirds. Pair the two kernel vectors at time $1/3$ across the bounded $L^2$ operator $\Delta P_{1/3}$. The squared norms are diagonal values at $2/3$, uniformly bounded by the same convergence.
+
+Multiply all $U_j$ by one fixed constant so the limiting differential of the normalized map at zero is the identity. First fix $\rho>0$ small, then take $R$ small. At radius $r_0=\rho R$ the scalar hypotheses hold with strict margins for every unit combination, by Taylor expansion and the bound $C\rho$ for the scaled Laplacian. Every smaller ball at $x$ admits the requisite measured approximation by regularity. For the initial step the approximation may be obtained on the larger scale $R$ and restricted and rescaled to $r_0$. The factor $\rho$ was fixed before taking the limit.
+
+\clearpage
+\section{Fixing the time and proving the rank assertion}
+
+\paragraph{Uniform approximation including the Laplacian.}
+Keep $R$ fixed with $R^2<\tau$ and put $b=R^2/2$. The span of the functions $p_{\tau-b}(q_j,\cdot)$ is dense in $L^2$. Indeed an orthogonal function $f$ has $P_{\tau-b}f$ zero on a dense set, hence everywhere by continuity. Spectral calculus gives $f=0$.
+
+Both $P_b$ and $\Delta P_b$ take $L^2$ boundedly into continuous functions, by splitting the time and using the bounded continuous diagonal on the compact space. Apply $P_b$ to approximations of the scaled kernels at time $R^2-b$. This gives simultaneous uniform approximations of the rescaled $U_j$ and their Laplacians by a tuple $u$ from the span at time $\tau$ and its Laplacian. Thus the initial strict conditions persist, simultaneously for every unit combination. Exactly the same argument works from an eigenbasis since $P_b$ preserves finite eigenfunction spans. Eigenfunctions are themselves positive-time heat outputs, with the regularity used in Section 2.
+
+\begin{proof}[Conclusion of Lemma~\ref{hp:prop}]
+On the ball of radius $\theta^j r_0$ one has divided $a\cdot u$ by a product of $j$ factors each at least $1/2$. The Poincar\'e estimate in Section 3 therefore gives
+\[
+  \fint_{B_{\lambda\theta^j r_0}(x)}
+         |\nabla(a\cdot u)|^2\,\dd\mu\ge c_d\,4^{-j}.
+\]
+The constants are uniform in $a$ even though the factors depend on $a$. Since $\theta^{2\alpha}<1/4$, this proves \eqref{hp:lower}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{hp:rank}]
+Fix $0<s<2$ and a regular point where every entry has finite $K_s$. Use Lemma~\ref{hp:prop} with $2\alpha<1-s/2$. If the precise Gram matrix of $u$ had a unit null vector $a$, then \eqref{hp:holder} applied to the finite linear combination $|\nabla(a\cdot u)|^2$ would bound its mean by $C_x r^{1-s/2}$. This contradicts \eqref{hp:lower}. Thus for each $s$ the actual exceptional set is contained in the cost-zero set in Section 2. Letting $s$ increase to two there proves the dimension assertion.
+\end{proof}
+
+\paragraph{Use in the threefold argument.}
+For Lemma 20.4 one only needs the full-rank frames along typical segments. For the local harmonic tuples there, the analogue of \eqref{hp:lower} follows from the real normalization in Lemma 12.1. Graph norm approximation then transfers full rank to the heat family. This path argument leaves the capacity estimates used for integration by parts in other chapters to be checked independently.
+
+\clearpage
+\section{Two uniform facts on a random segment}
+
+With the endpoints sampled as in Theorem~\ref{hp:path}, the geodesic is unique almost surely \cite[Corollary~1.4]{GRS}. Its law at each fixed parameter has density at most $2^N$ relative to $\mu$. For the first half contract the initial point towards the fixed final one and use \cite[Corollary~1.5]{GRS}. Reverse the endpoints for the second half. All segments have speed at most $\operatorname{diam}X$.
+
+\paragraph{Control of Gram entries.}
+For any $b\in W^{1,2}$, almost surely $\sup_t K_1(b,\gamma(t))<\infty$. Indeed a hit on a ball of radius $5r$, $r\le1$, costs at least $c r$ time in the concentric ball of radius $6r$. By the density bound the probability of a hit is at most $C\mu(B_r)/r$. The disjoint selection of Section 2 therefore bounds the probability that the supremum exceeds $M$ by $C\|\nabla b\|_2^2/M$. This gives uniform control in \eqref{hp:holder} for all entries of each finite list.
+
+\paragraph{Uniform Euclidean approximation.}
+For $a>0$ set
+\[
+ Q_a(x)=\sup_{0<r\le a}\frac{1}{r}\,
+   d_{\pGH}\big((\overline B_r(x),x),(\overline B_r^{\R^d}(0),0)\big).
+\]
+It is lower semicontinuous. We claim
+\begin{equation}\label{hp:eucl}
+       \lim_{a\downarrow0}\ \sup_{0\le t\le1}Q_a(\gamma(t))=0
+                                  \qquad\text{almost surely}.
+\end{equation}
+Here $Q_a\downarrow0$ almost everywhere by regularity almost everywhere \cite{arXiv-1701.03906,arXiv-1804.07128}. To obtain \eqref{hp:eucl}, fix $\eta>0$. An exceedance of $2\eta$ at $0<t\le1/2$ forces $Q_a>\eta$ on $[(1-\delta)t,t]$ for a fixed $\delta=\delta(\eta,N)>0$. Normalize the piece $[0,2t]$ to unit length. For small radii use \cite[Theorem~1.1]{arXiv-2009.07956} on the middle part. For larger radii the ball distance is bounded by the center distance. Constant segments are immediate, and an exceedance at zero persists in the interior.
+
+We include the probability estimate at the endpoint, since uniformity on each closed interior subinterval would leave open the case of a moving center tending to an endpoint.
+
+\clearpage
+Fix the target $y$ and put $F_u x=\gamma_{x,y}(1-e^{-u})$. Uniqueness of subsegments gives a semigroup on the full-measure set of initial points with a unique segment to $y$. For $h=(\log 2)/m$ the positive operator $Tf=e^{-Nh}f\circ F_h$ is a contraction on $L^1$ by measure contraction. Set $f=1_{\{Q_a>\eta\}}$, $\lambda=2^{-N}\delta/8$ and
+\[
+ Z=\max_{0\le l\le m}\sum_{j=0}^{l-1}T^j(f-\lambda).
+\]
+On $\{Z>0\}$ one has $Z\le f-\lambda+TZ$. Since $Z\ge0$, integration gives $\lambda\mu\{Z>0\}\le\int f\,\dd\mu$.
+
+At $v=-\log(1-t)\le2t$ the interval of visits ending at $v$ has length at least $\delta t\ge\delta v/2$ in the new time. For all large $m$ at least a fraction $\delta/4$ of the grid points $0\le jh<v$ are visits, with weights at least $2^{-N}$. Hence $Z>0$ eventually. Fatou, integration over $y$ and reversal give
+\[
+     \Pr\{\sup_t Q_a(\gamma(t))>2\eta\}
+                      \le 2\lambda^{-1}\mu\{Q_a>\eta\}.
+\]
+This proves \eqref{hp:eucl} by monotonicity and countably many thresholds. The events are measurable since on pairs with a unique segment the segment depends continuously on the pair by compactness.
+
+\paragraph{Allowing the center to vary.}
+Along each such segment every sequence of blowups at possibly varying centers has measured limit $\R^d$ after passing to a subsequence, with unit ball normalization. Indeed \eqref{hp:eucl} fixes the metric at every finite radius. Measured compactness gives a full-support $\RCD(0,N)$ limit, whose measure is proportional to Lebesgue measure by splitting along lines \cite{arXiv-1302.5555}. Thus each point of the segment is regular. The proof of Theorem~\ref{hp:rank} with $s=1$ now gives full rank everywhere on it. Use continuity from \eqref{hp:holder}, openness of a positive minor and compactness to choose a single finite list $H_m$ of full rank along the whole segment.
+
+\clearpage
+\section{A finite set of coordinates}
+
+\begin{proof}[Conclusion of Theorem~\ref{hp:path}]
+First fix a segment as above and the finite list obtained there. Suppose there are $x_i$ on the segment and $y_i\in X$ with $r_i=\di(x_i,y_i)>0$ tending to zero and
+\[
+                  |H_m(y_i)-H_m(x_i)|/r_i\longrightarrow0 .
+\]
+Pass to a subsequence with $x_i\to x$ on the segment. In units of $r_i$ the maps $(H_m-H_m(x_i))/r_i$ are uniformly Lipschitz, with Laplacians tending uniformly to zero. On the Euclidean limit they give a harmonic map of linear growth fixing zero, hence a linear map $B$. The local energy convergence of \cite[Theorem~4.4]{arXiv-1703.04939} and polarization give
+\[
+                             BB^{\mathsf t}=G_m^*(x).
+\]
+Indeed the mean Gram entries on the rescaled unit ball differ from their precise values at $x_i$ by $O(\sqrt{r_i})$ by \eqref{hp:holder}. Those values converge by continuity on the segment. Thus $B$ has rank $d$ and cannot kill the unit vector given by the limit of $y_i$. This proves a positive lower bound for all sufficiently close pairs with first point on the segment.
+
+For the remaining pairs the full list separates points. In fact the approximation in Section 4 gives the kernels at all sufficiently short positive times in the uniform closure of the span. These separate points by the small-time Gaussian bounds. Compactness of the remaining set of pairs gives separation by a finite enlargement with a uniform lower bound. This applies to either list.
+
+Finally the closed sets
+\[
+   K_j=\{x\in X:\ \di(x,y)\le j\,|H_j(x)-H_j(y)|
+                                      \ \text{for all }y\in X\}
+\]
+increase, and almost every sampled segment is contained in some $K_j$. Taking $j$ large proves the simultaneous assertion.
+\end{proof}
+
+\begin{thebibliography}{99}\small\raggedright
+
+\bibitem{arXiv-1703.04939} L. Ambrosio and S. Honda, \emph{Local spectral convergence in $\RCD^*(K,N)$ spaces}, \href{https://arxiv.org/abs/1703.04939}{arXiv:1703.04939}.
+
+\bibitem{arXiv-1701.03906} L. Ambrosio, S. Honda and D. Tewodrose, \emph{Short-time behavior of the heat kernel and Weyl's law on $\RCD^*(K,N)$-spaces}, \href{https://arxiv.org/abs/1701.03906}{arXiv:1701.03906}.
+
+\bibitem{arXiv-1812.03712} L. Ambrosio, S. Honda, J. Portegies and D. Tewodrose, \emph{Embedding of $\mathrm{RCD}^*(K,N)$ spaces in $L^2$ via eigenfunctions}, \href{https://arxiv.org/abs/1812.03712}{arXiv:1812.03712}.
+
+\bibitem{arXiv-1804.07128} E. Bruè and D. Semola, \emph{Constancy of the dimension for $\RCD(K,N)$ spaces via regularity of Lagrangian flows}, \href{https://arxiv.org/abs/1804.07128}{arXiv:1804.07128}.
+
+\bibitem{arXiv-2009.07956} Q. Deng, \emph{H\"older continuity of tangent cones in $\RCD(K,N)$ spaces and applications to non-branching}, \href{https://arxiv.org/abs/2009.07956}{arXiv:2009.07956}.
+
+\bibitem{arXiv-1407.0809} N. Gigli, \emph{Nonsmooth differential geometry. An approach tailored for spaces with Ricci curvature bounded from below}, \href{https://arxiv.org/abs/1407.0809}{arXiv:1407.0809}.
+
+\bibitem{arXiv-1302.5555} N. Gigli, \emph{The splitting theorem in non-smooth context}, \href{https://arxiv.org/abs/1302.5555}{arXiv:1302.5555}.
+
+\bibitem{GRS} N. Gigli, T. Rajala and K.-T. Sturm, \emph{Optimal maps and exponentiation on finite dimensional spaces with Ricci curvature bounded from below}, \href{https://arxiv.org/abs/1305.4849}{arXiv:1305.4849}.
+
+\bibitem{arXiv-1407.5289} R. Jiang, H. Li and H. Zhang, \emph{Heat kernel bounds on metric measure spaces and some applications}, \href{https://arxiv.org/abs/1407.5289}{arXiv:1407.5289}.
+
+\end{thebibliography}
+
+\end{document}

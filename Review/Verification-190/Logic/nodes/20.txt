@@ -1,0 +1,77 @@
+@setup | 1
+20.Scale | =96-106 | | Scaling of an integral three-class | At middle degree the ordinary L² Hodge norm does not change.
+20.Length | 102 | 9.2 | Fourth length under the three-dimensional limit assumption
+20.Example | =106 | 9.1 20.Length 20.Scale | A sufficient growth hypothesis in unscaled units | This example is not used as a hypothesis in the compact proof.
+20.Rate | =102-104,=114 | 20.Length | Divergence of the third minimum in diameter units
+20.Line | 108 | 19.Bump 17.Tests 20.Rate | Horizontal vanishing and the distinguished real line | Repeat the local determinant test on the compact limit, before any use of angular transport.
+@setup | 116
+20.1 | 118,487 | 20.Choice 20.Even 20.Zero 17.Stokes 20.Line 13.Core | One or two leading circles
+@context | 127
+20.Fields | 129 | 13.Core 14.Tests 14.Project 14.HeatLift 18.Frame 10.Rellich | The initial six fields, strong scalar data and changes of frame | Complex independence of a pair suffices for completion even before applying the vanishing test.
+20.Hessian | =133-137 | 20.Fields 14.Horizontal 11.Calculus 13.Core 14.HeatLift | Ambient weak Hessian, full trace and global budget
+20.Budget | 133 | 20.Hessian 11.1 | Pairing the vertical trace with the log density | The norm bound and the separate density formula are distinguished.
+20.Cycles | 144 | 20.Fields 18.MCompact 18.Read | Local coefficients, including orthogonal changes of marking
+20.Shape | =148-159,=299-303 | 18.Finer 10.Affine | Product at one sequence of centers conditional on the mass bounds and finer frame estimates | Three nonshrinking directions and a prescribed block with positive limiting ratios. No last-length hypothesis.
+20.Product | 148 | 20.Length 20.Fields 20.Cycles 9.1 9.2 20.Shape 18.Base | Typical dimensions and mass bounds at the fourth length
+20.Commutator | =165-173 | 18.Commutator 18.Convolution 11.LocalHeat 12.Hardy | The raw diagonal derivative and a local L² estimate | The field is unnormalized with bounded derivative of its divergence. Local versions require a collar and tail bounds.
+20.DiagonalCore | =161-175 | 20.Commutator 20.Fields 10.Rellich | Compactness of bounded cutoffs on a frame margin
+20.Diagonal | 161 | 9.3 11.Heat 20.Product 20.DiagonalCore | Tightness and a uniform centered second moment
+20.Laws | =175,=268,=282,=290 | | Passing to joint laws of countable observations and realizing a converging subsequence
+20.Sample | =175 | 20.Laws 12.Hardy 11.PI 20.Fields 20.Cycles 20.Diagonal 20.Product 18.Sample 20.Poincare | Fine-ball hypotheses for samples with uniformly bounded densities
+20.Weights | 175 | 20.Sample 20.Shape 20.Product 18.Cycles 18.Finer 18.Kernel 18.FlatData | Identifying the lattice and the scalar mass from the marked data
+20.Mass | 179 | 20.Product 20.Weights 9.12 | The exact equality of the product mass and the three-dimensional density
+@setup | 181
+20.2 | 187,219 | 20.Times 20.HeatTrace 20.Hessian 13.Core | Density and covolume chain rules
+20.Times | 195 | 20.Mass 20.Product 20.Diagonal | Two limits of normalized negative logarithms
+20.Insertion | =204-210 | 20.Commutator 20.Fields 20.Hessian 20.Weights 18.Insert 18.3 18.Convolution | Testing a weak Hessian against the marked gradient pair
+20.HeatTrace | 204 | 20.Diagonal 20.Insertion 20.Product 20.Hessian | The displacement Hessian and two limits of the projected weak derivatives
+20.Truncation | 223 | | A spectral-gap test for bounded nonnegative approximations
+20.3 | 238 | 20.2 20.Hessian 20.Truncation 11.PI 20.Poincare 
+@setup | 255
+20.4 | 259,314 | 20.Rank 20.Couple 20.Travel 20.Product 20.Weights 20.Measurable | A continuous family of marked angular data on each edge | Joint subsequence for a fixed finite number of random edges. Includes times depending on the approximating index.
+20.Compression | =257,=268,=449 | 9.Segments 9.Trim | Bounded compression, convergence of paths and conditional laws of subedges | The subedge bound for a fixed interior time can depend on the time.
+20.Velocity | =268,=346,=367,=470 | 20.Compression 11.Calculus 11.Rank 13.Dense | Scalar Sobolev representatives and their velocities on almost every path
+20.Capacity | 267 | 20.Compression 20.Velocity 11.Capacity | Avoiding exceptions of zero capacity simultaneously at all times
+20.Hit | 270 | 20.Compression 9.Bounds | A maximal estimate at every path time | The estimate is uniform before the extraction of paths.
+20.Precise | 278 | 20.Hit 11.PI 20.Capacity 20.Poincare | Mean-square control and precise values on an entire edge
+20.Regular | =280 | 9.Segments 9.Regular | The Euclidean regularity part only of the regular-segment argument
+20.Tuples | =280 | 12.Harmonic 12.Normalize 11.Calculus 9.Cut | Real harmonic tuples on a countable cover with a scale-dependent lower bound | Uses the real part of 12.1 and the cover following it.
+20.Rank | 280 | 20.Regular 20.Tuples 20.Precise 20.Capacity 13.Core 20.Fields | Full rank everywhere on almost every edge
+20.BasisCost | 284 | 20.Compression 18.Sample | Expected cost of the harmonic three-basis along paths | Bounded third Betti numbers. Local observation with global normalization of each basis vector.
+20.Observable | 282 | 20.Fields 20.Cycles 20.DiagonalCore 20.Velocity 20.Laws 20.Capacity | Uniform path convergence of a countable family of bounded observations
+20.Bounds | =284,=290-297 | 20.Hit 11.PI 9.4 20.Laws 20.Poincare | Uniform estimates on balls centered at arbitrary edge times | Use tight typical constants at the vertices and bounded global energies or their local substitutes.
+20.Couple | 290 | 20.Bounds 20.Product 20.Observable 20.Laws 20.Rank | Joint realization of the compact path estimates
+20.Flat | 299 | 20.Shape 10.3 9.Bounds | Uniform lattice bounds at moving subdivision points | Use the prescribed growth comparison, full frame and mean estimates at the moving centers.
+20.Character | 305 | 20.Flat 10.3 10.Components 10.2 | Constant components of basis character lifts
+20.Identify | 312 | 18.Cycles 18.Kernel 18.FlatData 20.Flat 11.LimitKernels | Continuity and identification of the marked torus and its mass | Conditional on the path estimates for the countably many observations.
+20.Uniform | =314 | 20.Character 20.Identify 10.2 | Lifting the basis on every fixed closed frame interval
+20.Overlap | =316 | 20.Uniform 11.PI 9.Bounds 20.Poincare | Constant phase on the overlap and the sign of the real coordinates
+20.Travel | =259-265,=312-318 | 20.Flat 20.Character 20.Identify 20.Uniform 20.Overlap | Local conclusion from the uniform path estimates and the full frame cover | Apply where the hypotheses are supplied. This does not extract paths on the entire compact limit.
+20.Measurable | 321 | 20.Travel 18.FlatData 9.Segments | Borel local choices and independence of the auxiliary probability space
+20.5 | 323 | 20.4 20.LocalVar 20.Fields 20.Cycles 20.Shape | Variation of a transported dual character on compact edges
+20.LocalVar | =330-346 | 20.Travel 20.Velocity 18.Variation 18.Gram 18.Frame 18.Inverse 18.Normal | Local variation in the normal space | Requires the local version of the first variation and the marked chart conclusions. No assumption that the character basis is globally fixed.
+20.System | 349 | 20.Travel 20.Measurable 20.Velocity | Orientation times the character lattice and the edge integral | The marked family, parallel tensors and mass are supplied on the chosen edges.
+20.6 | 369,399,418 | 20.Polygon 20.Product 20.System 20.4 20.BasisCost 20.Length | The integral polygon identity
+20.Relative | 376 | 15.DeRham | Integral relative bump times an angular one-form with a fixed slice at zero
+20.Period | 397 | 20.Relative 20.System 15.DeRham | Integral periods by slant and boundary balance
+20.Motion | 401 | 20.Travel 20.System 20.Overlap | Interpolating the charts and restoring the final angular phase | On a frame cover with the local uniform chart conclusions.
+20.Cost | 407 | 20.Motion 20.Period 20.BasisCost 20.Scale 20.Travel | Vanishing after harmonic projection | Requires the strengthened minimum at the chosen scale and the sample cost bounds.
+20.Step | =418-426 | 20.Motion 20.Travel 20.System | Translation contribution and uniform summability
+20.Polygon | =369-374,=418-426 | 20.Step 20.Cost 20.Measurable | Local polygon argument assuming the uniform path estimates and the strengthened minimum
+20.7 | 429 | 20.6 20.System 20.Develop 20.4 
+20.Develop | =438-440 | 20.System | Passing from consistent finite samples to a measurable primitive | The input is the polygon conclusion for samples of a fixed finite size.
+20.8 | 444 | 20.7 20.4 20.Subedge
+20.Subedge | =449 | 20.System 20.Compression | Restriction of transport, orientation and potentials to a subsegment | Transport alone does not use a primitive.
+20.9 | 452 | 20.Scalar 20.Compression 20.Velocity 13.Core 11.Calculus 20.Differential | Scalar Sobolev reconstruction from random edges | A generating family of gradients suffices almost everywhere.
+20.Scalar | =456-468 | 20.Compression 11.PI 12.Hardy 11.Calculus | Local Sobolev control and a pointwise bound from the endpoint inequality
+@setup | 474
+20.10 | 480 | 20.4 20.Signed 20.Subedge | Invariance of the signed character
+20.Signed | =475-484 | 20.Motion 20.System 20.Subedge | The four-form endpoint pairing | The homotopy uses no integrality of periods and no harmonic estimate.
+20.Choice | =488-504 | 20.10 20.7 20.3 20.Line 20.Mass 11.1 20.Formula | The signed generator, its size and the differential of its potential
+20.Even | =499-512 | 20.Choice 20.8 20.9 20.LocalSign | The even map on the signed potential and the derivative away from zero
+20.Zero | =512 | 20.Choice 20.8 20.9 20.LocalSign | The covector on the zero set of the potential
+20.11 | 522 | 20.Line 17.Three | A real potential under the additional square-zero hypothesis
+20.Poincare | =175,=278,=292-297,=316 | 9.Trim 9.Segments 11.PI 11.Calculus | The scale-invariant mean-square deviation for balls | Derived by squaring along the connecting paths. No upgrade of the exponent on the left by Jensen.
+20.Differential | =468-470 | 20.Scalar 20.Velocity 13.Dense | Identifying a local cotangent field from contractions with sampled velocities | For a bounded sampling region assume the endpoint property and the L² bound there. Identify the gradient locally in the interior.
+20.Formula | =488-504 | | Norm and components of the signed character | Pointwise under the unitary three-space assumptions, the designated lattice and the signed functional.
+20.LocalSign | =488-519 | 20.Formula 20.Differential 20.Scalar | Signed potential and the even-map calculation on a region | Assumes signed transport, the real-linear primitive with its path rule, the local L² bounds and the scalar criterion. Outputs the Jacobian relation before any global Stokes step.

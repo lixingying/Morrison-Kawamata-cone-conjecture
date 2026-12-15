@@ -1,0 +1,49 @@
+@context | 1
+11.Density | 79 | 9.Regular | Rectifiable measure and the logarithm of its density
+11.1 | 85,292 | 11.Trace 11.Representative 11.Comparison | Trace, upper semicontinuous representative and upper ball estimate | The upper ball bound is last. It is not an input to 11.2.
+@context | 98
+@setup | 100
+11.2 | 108 | 11.Dissipation 11.SmallTime 11.Comparison | Entropy inequality and two comparisons
+@context | 124
+11.Calculus | 126 | | Calculus conventions and the graph norm bound on the Hessian
+11.Heat | 135 | 11.Calculus 9.Bounds | Gaussian, gradient, kernel Laplacian and spectral estimates
+@setup | 151
+11.3 | 164 | 11.Heat
+11.4 | 176 | 11.Pullback 11.Blowup 11.Rank 9.Bounds 9.Coordinates 11.3 11.Heat 11.Density 11.Calculus
+11.Diagonal | 200 | 9.3 11.Heat 11.Density 11.Blowup | All finite moments of the centered diagonal and logarithmic density
+11.Commutator | 208 | 11.Endpoints 11.Calculus 11.Heat 11.3 | Integrated heat commutator including the endpoint calculation
+11.Trace | 232 | 11.Diagonal 11.Commutator 11.3 11.4 11.Calculus | Vector trace identity and extension to the Laplacian domain
+11.Derivatives | 238 | 11.Trace 11.Heat 11.Calculus 11.Rank | Positive-time derivatives of the entropy, correction and Fisher information
+11.Dissipation | 262 | 11.Derivatives 11.Calculus 11.Rank | Corrected entropy dissipation
+11.Uniform | 272 | 11.Heat 11.Derivatives 11.Dissipation | First comparison, uniform Fisher bound and one-sided control in time
+11.SmallTime | 274 | 11.Derivatives 11.Uniform 11.Diagonal 11.Heat 11.Blowup | Time-zero identity at almost every point
+11.Representative | 278 | 11.SmallTime 11.Uniform 11.Heat | Upper bound and upper semicontinuous representative
+11.BMO | 280 | 9.3 11.Density 11.Heat 11.Uniform | Mean oscillation and heat averages of the density logarithm
+11.Comparison | 288 | 11.BMO 11.Uniform 11.SmallTime | Entropy comparisons at every center
+11.Drop | 294 | 11.Comparison 11.Uniform 11.Dissipation | Infinite entropy precludes positive upper density and a drop controls dissipation
+11.5 | 308 | 11.Drop 9.3 11.Density 9.Segments
+11.6 | 316 | 11.Scale 11.Relative
+11.7 | 348 | 11.Commutator 11.3 11.4 11.Diagonal 11.Heat 11.Schur 11.Calculus
+11.Squared | 361 | 11.7 11.Representative 11.Calculus 11.Heat 9.Cut | The squared density identity and localization
+11.Multiplier | 368 | 11.7 11.Calculus 11.Heat | Multiplication by a function of the logarithmic density
+11.Precise | 380 | 11.Multiplier 11.Representative 11.Capacity | A finite approximate density logarithm outside the zero set
+11.8 | 382,430 | 11.Pole 11.Moving 11.Time 11.Drop | Exact radial rigidity and a criterion from vanishing entropy drop
+11.Pole | 398 | 11.Bochner 11.Cone 11.TraceEq | The exact radial hypothesis gives all the rigidity conclusions | This implication on a complete space assumes the two radial identities only.
+11.Moving | 416 | 11.Rank 11.Drop 11.Dissipation 11.Heat 11.Calculus 11.HeatHess 11.LimitKernels 9.Bounds | Limiting heat potentials when the entropy drop vanishes | Applies at moving centers, including constant centers with finite corrected entropy.
+11.Rank | =106,=195,=257 | 9.Regular 11.PI | The module rank equals the essential dimension | Applied on compact spaces of arbitrary lower bound and complete spaces of nonnegative lower bound.
+11.Blowup | =180,=193,=202-205 | 11.Density 9.Bounds | Convergence of heat kernels at regular points with either measure normalization
+11.Pullback | =189-193 | 9.Coordinates 11.Blowup 11.Heat 11.Calculus | Two gradient factors with one moving integration variable
+11.Endpoints | =222-230 | 11.Calculus 11.Heat | Limits of the two spectral pairings on the diagonal
+11.Scale | =332-336 | 9.Log 9.Split 9.Bounds 11.BMO 11.Heat 11.Blowup 11.Derivatives 11.Uniform | Density and entropy at a specified Euclidean center
+11.Relative | =338-345 | 11.Scale 11.BMO 11.Comparison 11.Uniform 11.SmallTime | A polynomial bound for relative density at any distance
+11.Schur | =356-358 | 11.3 11.Heat | The second marginal and operator bounds
+11.Capacity | =380 | 11.PI | Sobolev representatives and convergence outside capacity zero
+11.PI | =106 | 9.Bounds | Doubling and a weak Poincaré inequality | Compact under any fixed lower bound, global under a nonnegative bound.
+11.Mixed | =399-410 | 11.Calculus 11.PI 11.LocalHeat | The mixed commutator under the two radial identities
+11.Bochner | =412 | 11.Mixed 11.Calculus 9.Bounds 11.LocalHeat | Lower the synthetic dimension bound by a local discriminant and global approximation
+11.Cone | =414 | 11.Bochner 9.Split 9.Bounds 9.Regular | The exact power law and a global metric measure cone
+11.TraceEq | =414 | 11.Mixed 11.Calculus 11.Rank 11.LocalHeat | Polarization when the radius Laplacian equals the essential dimension
+11.LimitKernels | =416,=428 | 9.Bounds 11.LocalHeat 11.Calculus | Strong gradient products for moving poles and heat tests
+11.HeatHess | =423-428 | 11.LimitKernels 11.Calculus 9.Cut | Testing Hessians with two moving gradient directions | The input is the vanishing of the original local Hessian error and the limiting Laplacian. No identification of ranks.
+11.Time | =430 | 11.Moving 11.PI 9.Bounds 11.LocalHeat | Elimination of time-dependent constants and identification of the radial limit
+11.LocalHeat | =135-149 | 9.Bounds 11.Calculus | Heat bounds without a diameter hypothesis | For complete nonnegative RCD(K,N) spaces at any fixed positive time. No spectral discreteness is asserted.

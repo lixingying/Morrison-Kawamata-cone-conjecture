@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Threefold cone conjecture · Proof dependencies</title>
+<style>
+:root{color-scheme:light dark;--paper:#fdfcf9;--ink:#1c2836;--soft:#536476;--faint:#f2f3f0;--line:#d6dcd9;--key:#1d645c;--wash:#e2f0ec;--bad:#943a20;--warn:#f9e8db;--pass:#157257;--neutral:#596f86;--alt:#785090;--page:#fff;--mark:#e9e1b8}
+@media(prefers-color-scheme:dark){:root{--paper:#14191e;--ink:#ecf0f4;--soft:#afbcc8;--faint:#20272c;--line:#3b474c;--key:#94decd;--wash:#1f3d3c;--bad:#ffb289;--warn:#442c20;--pass:#7bd3ac;--neutral:#acc3d7;--alt:#d1b7ea;--page:#181e24;--mark:#564828}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}h1,h2,h3,p,pre{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.2;font-weight:400;letter-spacing:-.025em}h1{font-size:clamp(1.58rem,2.3vw,2.2rem)}h2{font-size:clamp(1.42rem,2vw,1.9rem)}h3{font-size:1rem;font-weight:600}a{color:var(--key);text-underline-offset:.18em;text-decoration-thickness:1px}code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.93em}button,input,select{font:inherit;color:inherit;background:var(--page);border:1px solid var(--line);border-radius:6px;min-width:0;max-width:100%;padding:.43em .7em}button,summary,select{cursor:pointer}button:hover,summary:hover,a:hover{color:var(--key);background:var(--wash)}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--key);outline-offset:2px}button:disabled{opacity:.5;cursor:default}button[aria-pressed=true],button[aria-current=true]{color:var(--key);background:var(--wash);border-color:var(--key)}button,summary,a,span,code,p,h2{overflow-wrap:anywhere}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.2em;border-bottom:1px solid var(--line);padding:1.3em 2.2em 1.25em}header h1{margin:.12em 0}.eyebrow{font-size:11px;font-weight:650;letter-spacing:.13em;text-transform:uppercase;color:var(--key)}.muted,small{color:var(--soft);font-size:.86rem}.row{display:flex;align-items:center;gap:.5em;flex-wrap:wrap}.sep{color:var(--soft)}.push{margin-left:auto}label{font-size:.87rem;color:var(--soft)}label select,label input{color:var(--ink)}.layout{display:grid;grid-template-columns:clamp(245px,24vw,345px) minmax(0,1fr);max-width:1700px;margin:auto}.rail{min-width:0;background:var(--faint);border-right:1px solid var(--line);height:100dvh;display:flex;flex-direction:column;position:sticky;top:0}.railhead{padding:1.25rem 1.1rem .7rem;display:grid;gap:.58em;border-bottom:1px solid var(--line)}.rail input,.rail select{width:100%;min-height:36px;font-size:.89rem}.list{overflow:auto;flex:1;overscroll-behavior:contain;padding:.35em .55em .8em;scrollbar-width:thin}.list button{width:100%;background:transparent;border:1px solid transparent;padding:.56em .6em;text-align:left;border-radius:7px;display:grid;gap:.19em;font-size:.9rem}.list button[aria-current=true]{background:var(--page);border-color:var(--line);box-shadow:inset 3px 0 var(--key)}.list button:hover{background:var(--wash)}.list .name{font-size:.84rem;line-height:1.34;color:var(--soft)}.list .num{font-size:.75rem;color:var(--soft)}.list .id{font-weight:600}.pin{display:inline-block;width:9px;height:9px;flex:none;border-radius:50%;background:var(--neutral)}.pin.fail{background:var(--bad);border-radius:1px;transform:rotate(45deg);margin-right:2px}.pin.pass{background:var(--pass)}.pin.revised{background:var(--alt)}.pin.wait{background:transparent;border:1.4px solid var(--neutral)}.flag{display:inline-flex;align-items:center;gap:.43em;font-weight:550;font-size:.83rem;color:var(--soft)}.flag.fail{color:var(--bad)}.flag.pass{color:var(--pass)}.flag.revised{color:var(--alt)}
+main{min-width:0;padding:1.35em clamp(1em,3vw,3.3em) 4em}.shortcuts{display:flex;gap:.35rem;flex-wrap:wrap;font-size:.83rem;margin-bottom:1.7rem;align-items:center}.shortcuts button{padding:.35em .64em}.modes{display:flex;gap:.3em;flex-wrap:wrap;font-size:.86rem}.headline{display:flex;gap:.6em;align-items:baseline;margin:.32em 0 .4em}.headline .title-id{color:var(--key);font-family:ui-monospace,monospace;font-size:.85em}.loc{font-size:.86rem;display:flex;align-items:center;gap:.43em .93em;flex-wrap:wrap;color:var(--soft)}.loc a{font-size:inherit}.trace{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:1.15rem 0;padding:.87em 0}.trace .route{margin-top:.52em}.route{display:flex;gap:.33em;align-items:center;flex-wrap:wrap;font-size:.84rem}.route button{padding:.26em .53em}.nearest{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.98fr) minmax(0,1fr);gap:min(5.5vw,80px);position:relative;align-items:center;margin:.67rem 0 .4rem;padding:.15em 0}.lane{display:grid;align-content:center;gap:.38em;min-width:0}.flow-node{position:relative;z-index:1;display:flex;align-items:center;gap:.5em;justify-content:flex-start;text-align:left;padding:.43em .65em;border-radius:7px;font-weight:500;font-size:.91rem;min-height:36px}.flow-node small{font-size:.75rem;margin-left:auto}.home{display:grid;align-items:center;text-align:center;justify-content:stretch;border:1px solid var(--key);background:var(--wash);padding:.82em .45em;overflow-wrap:anywhere;gap:.1em}.home .mono{font-size:1rem;font-weight:600}.home .flag{justify-self:center}.tags{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.98fr) minmax(0,1fr);gap:min(5.5vw,80px);font-size:.85rem;color:var(--soft)}.center{text-align:center}.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.lines{stroke:var(--neutral);stroke-width:1;fill:none}.lines.fail{stroke:var(--bad);stroke-width:1.35}.legend{padding-top:.65em;gap:1.3em}.tabs{margin:1.55rem 0 1rem;display:flex;align-items:stretch;gap:.3em .95em;border-bottom:1px solid var(--line);flex-wrap:wrap}.tabs button{border:0;border-bottom:2px solid transparent;background:transparent;border-radius:0;color:var(--soft);font-weight:520;padding:.43em .16em .53em;font-size:.91rem}.tabs button[aria-pressed=true]{border-color:var(--key);color:var(--key)}.copy{max-width:90ch}.copy p,.entry p{margin:.36em 0 .75em}.entry {border-bottom:1px solid var(--line);padding:.75em 0}.entry h3{font-size:.97rem}.entry p{max-width:95ch}.entry .loc{margin-bottom:.38em}.entry .refname{font-weight:600}.go{font-size:.86rem;font-weight:600;display:inline-flex;align-items:center;gap:.45em;padding:.28em .54em}.entry .row{margin-bottom:.27em}.entry .muted{line-height:1.48}.callout{background:var(--faint);padding:.82em 1em;margin:.8em 0;border-radius:7px}.callout p{margin:.2rem 0}.callout.fail{background:var(--warn)}.jump{display:flex;align-items:center;flex-wrap:wrap;gap:.4em}.jump input{width:11em}.tex{margin:.55em 0;overflow-wrap:anywhere;white-space:pre-wrap;background:var(--faint);padding:.7em .85em;border-radius:6px;line-height:1.6;font-size:.84rem}.tex .rownum{color:var(--soft);user-select:none;min-width:3.5em;display:inline-block}.gap{margin-top:.92rem}.dim{opacity:.85}details{margin-top:.72em}summary{font-size:.89rem;color:var(--key);font-weight:500}noscript{padding:1em}mark{background:var(--mark);color:var(--ink)}#help{max-width:85ch;font-size:.89rem;margin-top:2rem}.smallbtn{font-size:.81rem;padding:.35em .61em}#choose{font-size:.82rem;display:flex;gap:.48em;align-items:center;flex-wrap:wrap}#choose select{max-width:100%}#evidence{min-height:220px}.minor{font-size:.86rem}.empty{font-size:.87rem;color:var(--soft);padding:.5em 0}.mobilelabel{display:none}footer{border-top:1px solid var(--line);padding-top:1em;margin-top:2em}
+@media(max-width:820px){.layout{display:block}header{padding:1em 1.15em;gap:.6rem}.rail{position:static;height:auto;border:0;border-bottom:1px solid var(--line)}.railhead{grid-template-columns:repeat(2,minmax(0,1fr));padding:.75em 1em .65em;gap:.4em}.railhead>:first-child,.railhead>:nth-child(2),.railhead>:last-child{grid-column:1 / -1}.list{max-height:170px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.list button{display:block}.list .name{display:none}main{padding-top:1em}.shortcuts{margin-bottom:1em}.nearest,.tags{gap:4vw}}
+@media(max-width:550px){body{font-size:14px}.nearest{grid-template-columns:minmax(0,1fr);gap:.65em}.lane{grid-template-columns:repeat(2,minmax(0,1fr));gap:.4em}.tags,.links{display:none}.mobilelabel{display:block;grid-column:1/-1;font-size:.86rem;color:var(--soft)}.home{width:100%;padding:.62em}.flow-node{font-size:.88rem}.lane .flow-node small{display:none}.headline{display:block}.list .num{display:none}.jump input{width:8.3em}.tabs{gap:.12em .72em;margin-top:1em}.legend{gap:.35em .8em}.loc{font-size:.8rem}.modes{font-size:.81rem}.rail select,.rail input,.jump input{font-size:16px}}
+@media(pointer:coarse){button,.shortcuts button,.go,.flow-node{min-height:43px}.list{max-height:195px}.rail input,.rail select{min-height:43px}}
+@media print{header,.layout,main{display:block;padding:0}.rail,.tabs,.shortcuts,.modes,.links{display:none}.entry{break-inside:avoid}.nearest{gap:.8em}.tex{font-size:11px}}
+#hypChoice{max-width:100%}#hypHere .row+.row,#hypResult .route{margin-top:.45rem}#hypResult .callout{overflow-wrap:anywhere}#hypResult details+details{border-top:1px solid var(--line);padding-top:.5em}.entry,.copy{overflow-wrap:anywhere}#choose input,#choose select,.smallbtn{max-width:100%}button[data-hyp]{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header>
+<div><div class="eyebrow">Morrison–Kawamata &nbsp; / &nbsp; Threefolds</div><h1>Proof dependencies</h1><div class="muted" id="summary"></div></div>
+<div><div class="modes" role="group" aria-label="Treatment of changes"><button id="orig" aria-pressed="true">Frozen manuscript</button><button id="fixed" aria-pressed="false">With assessed changes</button></div><div class="row gap minor"><a href="Verification.pdf">Review</a><span class="sep">·</span><a href="Claims.tsv">Claims</a><span class="sep">·</span><a href="Logic/results/Dependencies.tsv">Applications</a><span class="sep">·</span><a href="Logic/README.md">Replay</a></div></div>
+</header>
+<noscript>Enable JavaScript for the dependency reader. The tables in Logic/results are also readable offline.</noscript>
+<div class="layout">
+<aside class="rail" aria-label="Proof index">
+<div class="railhead">
+<div class="row"><h3>Topological order</h3><button id="locate" class="smallbtn push">Locate step</button></div>
+<input id="query" type="search" aria-label="Search by number, title, source or proof text" placeholder="Search steps or source text">
+<select id="scope" aria-label="Proof selection"><option value="">All proof steps</option><option value="claims">Numbered results</option><option value="aux">Other arguments</option><option value="issues">Direct defects</option><option value="blocked">Affected conclusions</option><option value="pending">Outstanding checks</option><option value="retains">Retains a hypothesis</option><option value="closes">Discharges a hypothesis</option><option value="pass">Reconstructed</option><option value="before">All prerequisites of this step</option><option value="after">All dependents of this step</option><option value="cite">Source questions</option></select>
+<select id="chapter" aria-label="Chapter or companion text"><option value="">All chapters and reductions</option></select>
+<div class="row"><span id="count" aria-live="polite" class="muted"></span><button class="smallbtn push" id="clear">Clear filters</button></div>
+</div><div id="index" class="list"></div>
+</aside>
+<main id="main">
+<nav class="shortcuts" aria-label="Key conclusions" id="shortcuts"></nav>
+<div id="selected" aria-live="polite"></div>
+<section id="connections" aria-label="Direct dependencies"></section>
+<nav id="tabs" class="tabs" aria-label="Step details"></nav>
+<div id="evidence"></div>
+<details id="help"><summary>How to read the graph and its limits</summary>
+<p class="gap">Every arrow runs from a prerequisite to the proof step that uses it. The number beside a step is its topological position. The network shows the direct neighborhood of the selection. The index also lists all earlier prerequisites and all dependent steps, including indirect ones.</p>
+<p class="gap">Hypotheses tracks named temporary premises. Check what was assumed, the specific application where it was discharged and the earlier results supplying that discharge. General assumptions in individual theorems are also checked under Applications. A step with no named premise can still have a defective proof.</p>
+<p class="gap">The frozen view retains errors in the original proof. The changes view removes only assessed repairs. Each view counts incomplete checks separately. A path identifies which argument is affected by an issue. A defective proof does not refute the conclusion. A local check under hypotheses can be valid while the use of those hypotheses elsewhere remains open.</p>
+<p class="gap">A plus sign on a line range indicates an overlapping or supplemental argument at that passage. Source text is included in this file. Local links assume the original project directory structure. Bibliography links are optional, and the reader itself works offline.</p>
+<p class="gap">This review is by the same assistant that prepared the draft. The cycle tests and the graph cover registered implications. They cannot establish completeness of the mathematics or certify the conjecture.</p>
+</details>
+<footer class="muted" id="metrics"></footer>
+</main>
+</div>
+<datalist id="ids"></datalist>
+<script id="snapshot" type="application/json">DATA_IN_JSON</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const d=JSON.parse($('snapshot').textContent), N=d.nodes, U=d.uses;
+const all=Object.keys(N).sort((a,b)=>N[a].n-N[b].n);
+const at=Object.create(null), proof=new Set(all);
+for(const c of d.ext){
+ (at[c.step]??=[]).push(c);
+
+}
+const esc=t=>String(t??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const activeView=()=>revised?'b':'a';
+const globalState=k=>N[k][activeView()];
+const causes=k=>N[k][revised?'remains':'causes'];
+const statusClass=s=>s==='reconstructed'?'pass':s==='reconstructed with changes'?'revised':s==='pending'||s==='waiting'?'wait': 'fail';
+const point=s=>'<span class="pin '+statusClass(s)+'" aria-hidden="true"></span>';
+const state=s=>'<span class="flag '+statusClass(s)+'">'+point(s)+esc(s)+'</span>';
+const muted=t=>'<span class="muted">'+esc(t)+'</span>';
+const b=(k,txt)=>'<button class="go" data-id="'+esc(k)+'" aria-label="'+esc(k+' · '+N[k].title+' · '+globalState(k))+'">'+point(globalState(k))+esc(txt||k)+'</button>';
+const link=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
+const refLink=(url,label='Verification source')=>url&&/^(?:https:\/\/|\.\.\/)/.test(url)?link((url.startsWith('../')?'../../':'')+url,label):'';
+const entry=(title,copy)=>'<div class="entry">'+title+copy+'</div>';
+const dirs={R:'R · Reduction by degrees',S:'S · Specialization',Q:'Q · Canonical targets'};
+const ctitle=c=>dirs[c]||('Chapter '+c+' · '+N[all.find(k=>N[k].c===c)].src.split('/').pop().replace('.tex',''));
+const join=a=>a.filter(Boolean).join(' <span class="sep">·</span> ');
+const source=(k)=>N[k].spans.flatMap(([s,t])=>d.lines[N[k].c].slice(s-1,t));
+const blob=Object.fromEntries(all.map(k=>[k,[k,N[k].title,N[k].src,N[k].note,N[k].evidence,...N[k].retains,...N[k].closes,...(at[k]||[]).map(e=>e.ref),...source(k)].join(' ').toLowerCase()]));
+const routeKey={'25.Cone':'Smooth case','Pair.R':'Pairs · R','Pair.S':'Pairs · S','Target':'Question 1.5','10.4':'10.4','9.Unrestricted':'9.Unrestricted'};
+const tabs=['Applications','Hypotheses','Impact','Sources','TeX','All citations'];
+let selected='25.Cone',revised=false,tab='Applications',searchStart='10.4',searchEnd='25.Cone';
+let picked=[], filter='', citeFilter='';
+const ancestors=(k,dir)=>{
+ const seen=new Set, todo=[k];
+ while(todo.length){for(const t of N[todo.pop()][dir])if(!seen.has(t)){seen.add(t);todo.push(t)}}
+ return seen
+};
+function path(from,to){
+ if(!proof.has(from)||!proof.has(to))return null;
+ const queue=[from],prev=new Map([[from,null]]);
+ for(let i=0;i<queue.length;i++){
+   const k=queue[i];
+   if(k===to){const r=[];for(let q=to;q!==null;q=prev.get(q))r.unshift(q);return r}
+   for(const x of N[k].users)if(!prev.has(x)&&N[x].n<=N[to].n){queue.push(x);prev.set(x,k)}
+ }
+ return []
+}
+const route=arr=>'<div class="route">'+arr.map(k=>b(k)).join(' <span aria-hidden="true">→</span> ')+'</div>';
+const usage=(j,k)=>U[j+'>'+k];
+const scrollTarget=()=>Math.max(0,window.scrollY+$('main').getBoundingClientRect().top-8);
+function updateIndex(look=false){
+ const s=$('scope').value, c=$('chapter').value, text=$('query').value.trim().toLowerCase(), subset=(s==='before'||s==='after')?ancestors(selected,s==='before'?'needs':'users'):null;
+ picked=all.filter(k=>{
+  const x=N[k], st=globalState(k);
+  if(c&&x.c!==c || text&&!blob[k].includes(text))return false;
+  return !s||s==='claims'&&x.page>0||s==='aux'&&!x.page||s==='issues'&&x.own.some(e=>causes(k).includes(e))||s==='retains'&&x.retains.length||s==='closes'&&x.closes.length||s==='blocked'&&st==='blocked'||s==='pending'&&x.missing>0||s==='pass'&&st.startsWith('reconstructed')||s==='cite'&&(at[k]||[]).some(s=>!['exact','variant','unprinted','pending'].includes(s.rating)||!['exact','variant','added','pending'].includes(s.book))||subset&&subset.has(k)
+ });
+ if(text&&picked.some(k=>k.toLowerCase()===text))picked.sort((a,b)=>Number(b.toLowerCase()===text)-Number(a.toLowerCase()===text));
+ $('count').textContent=picked.length+' of '+all.length+' steps';
+ const pane=$('index'), old=pane.scrollTop;
+ pane.innerHTML=picked.map(k=>'<button data-id="'+esc(k)+'" aria-current="'+(k===selected)+'" aria-label="'+esc(k+' · '+N[k].title+' · '+globalState(k))+'"><span class="row id">'+point(globalState(k))+'<span class="mono">'+esc(k)+'</span><span class="num push">#'+N[k].n+'</span></span><span class="name">'+esc(N[k].title)+'</span></button>').join('')||'<p class="muted">No matching steps</p>';
+ pane.scrollTop=look?old:0;
+ const current=pane.querySelector('[aria-current=true]');
+ if(look&&current){
+   const p=pane.getBoundingClientRect(),a=current.getBoundingClientRect();
+   if(a.top<p.top||a.bottom>p.bottom)pane.scrollTop+=a.top-p.top-(p.height-a.height)/2
+ }
+}
+function resetFilters(look){$('scope').value='';$('query').value='';$('chapter').value='';updateIndex(look)}
+function heading(){
+ const k=selected, x=N[k], causesHere=causes(k), s=globalState(k);
+ const pdf=dirs[x.c]?x.src.replace('.tex','.pdf'):'Smooth-Case/Smooth-Threefolds.pdf';
+ const loc=join([esc(x.type),link('../../'+x.src,x.src.split('/').pop()),esc(x.lines),x.page?link('../../'+pdf+'#page='+(x.page+(dirs[x.c]?0:3)),'Printed p. '+x.page):'',x.page?link('Verification.pdf#nameddest=item.'+k,'Local review'):'']);
+ const issues=causesHere.map(z=>{
+   const origin=d.roots[z]||[],best=origin.map(j=>path(j,k)).filter(p=>p&&p.length).sort((a,b)=>a.length-b.length)[0];
+   return '<div class="callout fail"><strong>'+esc(best&&best.length>1?'Affected by '+z:'Issue at '+z)+'</strong> '+muted(best&&best.length>1?'One shortest path':'Direct obligation')+(best&&best.length>1?route(best):'')+'</div>'
+ }).join('');
+ $('selected').innerHTML='<div class="row"><span class="eyebrow">Step '+x.n+' of '+all.length+'</span> '+state(s)+'<div class="push row"><button id="prev" class="smallbtn" '+(x.n===1?'disabled':'')+'>Previous</button><button id="next" class="smallbtn" '+(x.n===all.length?'disabled':'')+'>Next</button></div></div>'+
+ '<h2 class="gap"><span class="mono" style="font-size:.84em;color:var(--key)">'+esc(k)+'</span> &nbsp;'+esc(x.title)+'</h2><div class="loc gap">'+loc+'</div>'+
+ (x.note?'<p class="gap copy">'+esc(x.note)+'</p>':'')+
+ '<div class="trace"><div class="row">'+join([x.local?'First reading <b>'+esc(x.local)+'</b>':'', 'Second reading <b>'+esc(x.second)+'</b>', x.missing?x.missing+' unchecked obligations including premises':'Registered steps reviewed',x.issues?x.issues+' source flags or pending checks':''])+'</div>'+rowHyp('Still assumed',x.retains)+rowHyp('Discharged here',x.closes)+issues+
+ (x.evidence?'<div class="copy gap"><strong>Local reasoning</strong> '+muted(x.site)+'<p>'+esc(x.evidence)+'</p></div>':'')+'</div>';
+ $('prev').onclick=()=>choose(all[x.n-2]);$('next').onclick=()=>choose(all[x.n]);
+}
+function flowNode(j,up){
+ const e=up?usage(j,selected):usage(selected,j);
+ return '<button data-id="'+esc(j)+'" class="flow-node" aria-label="'+esc(j+' · '+N[j].title+' · '+globalState(j)+' · use '+e.fit)+'">'+point(globalState(j))+'<span class="mono">'+esc(j)+'</span><small>#'+N[j].n+'</small></button>'
+}
+function flow(){
+ const k=selected,x=N[k];
+ const lane=(label,arr,up)=>'<div class="lane" id="'+(up?'leftNodes':'rightNodes')+'"><div class="mobilelabel">'+(up?'↑ ':'↓ ')+esc(label)+'</div>'+(arr.map(t=>flowNode(t,up)).join('')||'<div class="empty">None recorded</div>')+'</div>';
+ const left='Direct prerequisites · '+x.needs.length, right='Direct dependents · '+x.users.length;
+ $('connections').innerHTML='<div class="tags"><span>'+left+'</span><span class="center">Selected argument</span><span>'+right+'</span></div>'+
+ '<div class="nearest" id="grid"><svg aria-hidden="true" class="links" id="lines"></svg>'+lane(left,x.needs,true)+'<div id="here" class="home flow-node"><span class="mono">'+esc(k)+'</span>'+state(globalState(k))+'</div>'+lane(right,x.users,false)+'</div>'+
+ '<div class="row legend muted">'+state('reconstructed')+state('pending')+state('blocked')+(revised?state('reconstructed with changes'):'')+'<span class="push">Arrows point to the user of a result.</span></div>';
+ draw();
+}
+function draw(){
+ const svg=$('lines');if(!svg||!svg.clientWidth)return;
+ const box=$('grid').getBoundingClientRect(), center=$('here').getBoundingClientRect();
+ let paths='<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto"><path fill="var(--neutral)" d="M0 0 L8 4 L0 8 Z"/></marker></defs>';
+ for(const side of ['leftNodes','rightNodes'])for(const el of $(side).querySelectorAll('button')){
+   const r=el.getBoundingClientRect(), upstream=side==='leftNodes';
+   const [a,z]=upstream?[r,center]:[center,r];
+   const x=a.right-box.left,y=a.top+a.height/2-box.top,xx=z.left-box.left-1,yy=z.top+z.height/2-box.top;
+   const dx=(xx-x)*.58;
+   const bad=causes(el.dataset.id).some(v=>causes(selected).includes(v));
+   paths+='<path marker-end="url(#arrow)" class="lines'+(bad?' fail':'')+'" d="M'+x+' '+y+' C'+(x+dx)+' '+y+', '+(xx-dx)+' '+yy+', '+xx+' '+yy+'"/>'
+ }
+ svg.innerHTML=paths
+}
+
+const H=d.hypotheses;
+let hypFocus='';
+const hip=(h,k=selected)=>'<button class="smallbtn" data-hyp="'+esc(h)+'" data-user="'+esc(k)+'" aria-label="'+esc('Review '+h+' at '+k)+'">'+esc(h)+'</button>';
+function rowHyp(label,arr,k=selected){
+ return arr.length?'<div class="row">'+muted(label)+' '+arr.map(h=>hip(h,k)).join('')+'</div>':''
+}
+function appHyp(j,k){
+ const carried=N[j].retains;
+ const a=carried.filter(h=>N[k].retains.includes(h));
+ const z=carried.filter(h=>N[k].closes.includes(h));
+ return rowHyp('Still assumed',a,k)+rowHyp('Discharged at '+k,z,k)
+}
+const modeNames={via:'Supplied by earlier results',under:'Retained through another premise',given:'Given in the setting',local:'Local calculation',restriction:'Restricted use',case:'Case closed',contradiction:'Contrary assumption closed'};
+function conditionEvidence(h,k){
+ const c=H[h].closed[k];
+ if(!c)return '';
+ const from=N[k].needs.filter(j=>N[j].retains.includes(h));
+ const proofs=c.paths.map(t=>route(t)).join('');
+ return '<div class="callout"><div class="row"><strong>'+esc(modeNames[c.mode])+'</strong> '+muted(c.lines)+'<span class="push minor">Round '+c.round+'</span></div>'+
+ '<p>'+esc(c.why)+'</p>'+
+ (from.length?'<div class="row gap">'+muted('Arrives from')+' '+from.map(v=>b(v)).join('')+'</div>':'')+
+ (proofs?'<div class="gap">'+muted('Evidence used for this discharge')+proofs+'</div>':'')+
+ rowHyp('Requires',c.inherits,k)+
+ failure('',k,'',h)+'</div>'
+}
+function focusCondition(h){
+ hypFocus=h;
+ const k=selected, x=H[h], v=N[k],closed=Object.keys(x.closed);
+ const input=v.needs.filter(j=>N[j].retains.includes(h)),u=v.users.filter(t=>N[t].retains.includes(h)||N[t].closes.includes(h));
+ const retained=v.retains.includes(h),start=x.origins.includes(k),stop=v.closes.includes(h);
+ const local=stop?'Discharged at '+k:start?'Assumed at '+k:retained?'Still required at '+k:'Elsewhere in the proof';
+ const links=(name,vs)=>vs.length?'<div class="row gap">'+muted(name)+' '+vs.map(t=>b(t)).join('')+'</div>':'';
+ const stored=retained?links('Inherited from',input)+links('Passed to',u):'';
+ const extra=closed.filter(t=>t!==k);
+ const rest=extra.map(t=>'<details><summary>'+esc(t)+' · '+esc(modeNames[x.closed[t].mode])+'</summary>'+links('Step',[t])+conditionEvidence(h,t)+'</details>').join('');
+ const html='<div class="copy"><div class="row gap"><h3>'+esc(h)+'</h3> '+muted(local)+'</div><p>'+esc(x.text)+'</p><p class="muted">'+esc(x.role)+'</p>'+
+ conditionEvidence(h,k)+stored+links('Introduced at',x.origins)+
+ '<details><summary>Steps retaining this premise · '+x.retained.length+'</summary>'+links('',x.retained)+'</details>'+
+ (rest?'<h3 class="gap">'+(stop?'Other discharges':'Discharges')+' · '+extra.length+'</h3>'+rest:'')+'</div>';
+ $('hypResult').innerHTML=html;
+ $('hypChoice').value=h;
+ for(const a of $('hypHere').querySelectorAll('button'))a.setAttribute('aria-pressed',String(a.dataset.hyp===h))
+}
+function hypotheses(){
+ const k=selected,x=N[k],here=x.closes.concat(x.retains);
+ const list=Object.keys(H);
+ const focus=here.includes(hypFocus)?hypFocus:(here[0]||hypFocus||list[0]);
+ $('evidence').innerHTML='<h3>Scope of the argument</h3><div class="copy gap" id="hypHere">'+
+ (here.length?rowHyp('Discharged here',x.closes)+rowHyp('Still assumed',x.retains):'<p>No named temporary premise at this step. Check its individual applications and source conditions separately.</p>')+
+ '</div><div class="row gap"><label for="hypChoice">Browse '+list.length+' premises</label><select id="hypChoice">'+list.map(h=>'<option>'+esc(h)+'</option>').join('')+'</select></div>'+
+ '<div id="hypResult" aria-live="polite"></div><p class="muted gap">This view follows the original applications. The status switch changes the treatment of repairs. Separate replacement routes are recorded in Logic/results.</p>';
+ $('hypChoice').onchange=e=>focusCondition(e.target.value);
+ focusCondition(focus)
+}
+function failure(j,k,id='',hyp=''){
+ const downstream=ancestors(k,'users');
+ const title=hyp?'If this discharge fails':id?'If this source fails here':'If just this application fails';
+ const goals=Object.keys(routeKey).slice(0,4);
+ const rows=goals.filter(g=>g===k||downstream.has(g)).map(g=>route(path(k,g))).join('');
+ return '<details><summary>'+title+'</summary><p>'+b(k)+' and '+downstream.size+' later steps would need rechecking. '+(hyp?'This test withdraws the justification of '+esc(hyp)+' at this step alone.':id?'The same source may have other uses.':'Other applications of '+esc(j)+' are affected only if they depend on this result.')+'</p>'+
+ (rows?muted('One shortest path to each affected main conclusion')+rows:muted('No registered path to a main conclusion'))+
+ '<div class="gap"><button class="smallbtn" data-review="'+esc(k)+'">Review affected steps</button></div></details>'
+}
+function app(j,k){
+ const e=usage(j,k);
+ const raw=d.refs.filter(r=>r[1]===k&&r[8]===j);
+ return entry('<div class="row">'+b(j)+' → '+b(k)+' '+muted(e.lines)+'<span class="push minor">'+esc(e.scope)+' · <strong>'+esc(e.fit)+'</strong></span></div>',
+ '<div class="refname">'+esc(N[j===selected?k:j].title)+'</div><p>'+(e.why?esc(e.why):muted('Application still to check'))+'</p>'+
+ appHyp(j,k)+(raw.length?'<details><summary>Cross-references · '+raw.length+'</summary>'+raw.map(r=>'<p class="muted">'+esc([r[0],r[4]+' → '+r[5],r[7],r[9],r[10]].filter(Boolean).join(' · '))+'</p>').join('')+'</details>':'')+failure(j,k) )
+}
+function applications(){
+ let x=N[selected];
+ return '<h3>Hypotheses used here</h3>'+(x.needs.map(k=>app(k,selected)).join('')||'<p class="empty">No earlier internal argument is recorded. Check the source text and external inputs.</p>')+
+ '<h3 class="gap">Later applications</h3>'+(x.users.map(k=>app(selected,k)).join('')||'<p class="empty">No direct dependent in the registered graph.</p>')
+}
+function endpoint(k){
+ return '<button data-tail="'+esc(k)+'" class="smallbtn">'+esc(routeKey[k]||k)+'</button>'
+}
+function impact(){
+ const k=selected;
+ const later=[...ancestors(k,'users')].sort((a,b)=>N[a].n-N[b].n);
+ const goals=['25.Cone','Pair.R','Pair.S','Target','Q1','Q2','25.7'];
+ return '<div class="copy"><h3>If the proof of '+esc(k)+' fails</h3><p>'+N[k].down+' later steps would require rechecking. '+N[k].up+' earlier steps are needed for this proof. Counts exclude the selection itself.</p></div>'+
+ '<div class="row"><button data-scope="before">List prerequisites</button><button data-scope="after">List dependents</button></div>'+
+ '<div class="gap"><strong>Reached by this step</strong><div class="row gap">'+(goals.filter(t=>later.includes(t)).map(t=>b(t)).join('')||muted('None of the selected conclusions'))+'</div></div>'+
+ '<div class="callout"><h3>Shortest path through the registered implications</h3>'+
+ '<div class="jump gap"><label for="from">From</label><input id="from" value="'+esc(searchStart)+'" list="ids" autocomplete="off"><label for="to">To</label><input id="to" value="'+esc(searchEnd)+'" list="ids" autocomplete="off"><button id="trace">Trace</button></div>'+
+ '<div class="row gap">'+Object.keys(routeKey).slice(0,4).map(endpoint).join('')+'</div><div class="gap" id="path" aria-live="polite"></div></div>'+
+ (later.length?'<details><summary>All '+later.length+' downstream steps</summary><div class="route gap">'+later.map(t=>b(t)).join('')+'</div></details>':'')
+}
+function runPath(){
+ searchStart=$('from').value.trim();searchEnd=$('to').value.trim();
+ const p=path(searchStart,searchEnd);
+ $('path').innerHTML=!p?'Choose two existing step IDs.':!p.length?'No registered directed path.':p.length===1?'Same step.':muted((p.length-1)+' applications')+route(p)+
+ '<details><summary>Inspect these applications</summary>'+p.slice(1).map((v,j)=>app(p[j],v)).join('')+'</details>'
+}
+function tex(){
+ const x=N[selected],src=d.lines[x.c];
+ const snippet=(a,i)=>'<div><span class="rownum">'+i+'</span>'+esc(a||' ')+'</div>';
+ const sec=x.spans.map(([s,t])=>'<div class="tex">'+src.slice(s-1,t).map((l,i)=>snippet(l,i+s)).join('')+'</div>').join('');
+ const refs=d.refs.filter(t=>t[1]===selected);
+ return '<h3>'+esc(x.src)+'</h3><p class="muted">Frozen lines · '+esc(x.lines)+'</p>'+sec+
+ (refs.length?'<details><summary>All internal references here · '+refs.length+'</summary>'+refs.map(t=>entry('<div class="row"><code>'+esc(t[0])+'</code> '+muted(t[7])+' '+(proof.has(t[8])?b(t[8]):esc(t[8]))+'</div>','<p>'+esc(t[4])+' · '+esc(t[5])+'</p><p class="muted">'+esc([t[9],t[10]].filter(Boolean).join(' '))+'</p>')).join('')+'</details>':'')
+}
+function bookUse(c,wide=false){
+ const ref=d.books[c.ref];
+ const book=ref?'<details><summary>Bibliography · '+esc(ref.match)+'</summary><p>'+esc(ref.edition||'Edition to check')+'</p><p>'+esc(ref.memo)+'</p><pre class="tex">'+esc(ref.at)+'</pre><div class="row">'+refLink(ref.url,'Reference')+'</div></details>':'';
+ const fit=esc(c.fit), label=c.id.startsWith('X.')?'Additional input':esc(c.rating);
+ return entry('<div class="row">'+(wide&&proof.has(c.step)?b(c.step):'')+'<span class="refname">'+esc(c.ref)+'</span> '+muted(c.line)+'<span class="push minor">'+esc(c.role)+' · '+label+' · '+fit+'</span></div>',
+ '<div class="loc">'+esc(c.id)+(c.printat?' · '+esc(c.printat):'')+' '+refLink(c.href)+'</div>'+
+ (c.loc?'<strong>'+esc(c.loc)+'</strong>':'')+(c.why?'<p>'+esc(c.why)+'</p>':'')+'<details><summary>Access · '+esc(c.access)+'</summary><p>'+esc(c.basis)+'</p><p>'+muted(c.works.join(' · '))+'</p></details>'+book+(['proof','pending'].includes(c.role)&&proof.has(c.step)?failure('',c.step,c.id):''))
+}
+function citations(wide){
+ const items=wide?d.ext:at[selected]||[];
+ return '<h3>'+(wide?'All printed references and additional inputs':'External inputs and comparisons')+'</h3><p class="muted gap">Citation accuracy and mathematical fit are assessed separately.</p>'+
+ (wide?'<div id="choose" class="gap"><input type="search" id="cq" value="'+esc(filter)+'" placeholder="Search the sources" aria-label="Search the sources"><select id="cf" aria-label="Citation selection"><option value="">All uses</option><option value="flag">Accuracy questions</option><option value="access">Qualified source access</option><option value="indirect">Indirect or indexed</option><option value="proof">Proof inputs</option><option value="other">Context or comparisons</option><option value="more">Additional inputs</option><option value="todo">To check</option></select><span id="nresults"></span></div><div id="cresults"></div>':
+ (items.map(s=>bookUse(s)).join('')||'<p class="empty">No external use recorded at this step.</p>'))
+}
+function bookResults(){
+ filter=$('cq').value;citeFilter=$('cf').value;
+ const q=filter.toLowerCase().trim();
+ const ls=d.ext.filter(c=>(!q||[c.id,c.step,c.line,c.ref,c.printat,c.why,c.loc,c.basis,c.access,...c.works,d.books[c.ref]?.at].join(' ').toLowerCase().includes(q))&&
+ (!citeFilter||citeFilter==='flag'&&(!['exact','variant','unprinted','pending'].includes(c.rating)||!['exact','variant','added','pending'].includes(c.book))||citeFilter==='access'&&c.qualified||citeFilter==='indirect'&&['indexed','indirect'].includes(c.access)||citeFilter==='proof'&&c.role==='proof'||citeFilter==='other'&&!['proof','pending'].includes(c.role)||citeFilter==='more'&&c.id.startsWith('X.')||citeFilter==='todo'&&(c.role==='pending'||c.book==='pending')));
+ $('cresults').innerHTML=ls.map(s=>bookUse(s,true)).join('');
+ $('nresults').textContent=ls.length+' uses'
+}
+function showTab(){
+ const content=$('evidence');
+ $('tabs').innerHTML=tabs.map(t=>'<button data-tab="'+t+'" aria-pressed="'+(t===tab)+'">'+t+(t==='Hypotheses'?' · '+(N[selected].closes.length+N[selected].retains.length):t==='Sources'?' · '+(at[selected]||[]).length:'')+'</button>').join('');
+ if(tab==='Impact'){
+   content.innerHTML=impact();$('trace').onclick=runPath;
+   for(const label of ['from','to'])$(label).onkeydown=e=>{if(e.key==='Enter')runPath()};
+   runPath()
+ }else if(tab==='Applications')content.innerHTML=applications();
+ else if(tab==='Hypotheses')hypotheses();
+ else if(tab==='TeX')content.innerHTML=tex();
+ else{
+   content.innerHTML=citations(tab==='All citations');
+   if(tab==='All citations'){$('cf').value=citeFilter;$('cq').oninput=bookResults;$('cf').onchange=bookResults;bookResults()}
+ }
+}
+function choose(k,move=true){
+ if(!proof.has(k))return;
+ selected=k;searchStart=k;searchEnd=['25.Cone','Pair.R','Pair.S','Target'].includes(k)?'Target':'25.Cone';
+ if(searchStart==='Target')searchStart='10.4';
+ if(move&&tab==='All citations')tab='Sources';
+ document.title=k+' · Proof dependencies';
+ $('orig').setAttribute('aria-pressed',String(!revised));$('fixed').setAttribute('aria-pressed',String(revised));
+ $('shortcuts').innerHTML=Object.entries(routeKey).map(([id,t])=>'<button data-id="'+esc(id)+'" aria-pressed="'+(id===k)+'">'+point(globalState(id))+' '+esc(t)+'</button>').join('');
+ heading();flow();showTab();updateIndex(true);
+ if(move){
+   if(location.hash!=='#'+k){try{history.pushState(null,'','#'+k)}catch(e){}}
+   if(window.innerWidth<=820||window.scrollY>scrollTarget())window.scrollTo(0,scrollTarget())
+ }
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('button');if(!a)return;
+ if(a.dataset.id){choose(a.dataset.id);return}
+ if(a.dataset.hyp){
+   const k=a.dataset.user,h=a.dataset.hyp;
+   if(tab==='Hypotheses'&&k===selected&&$('hypResult'))focusCondition(h);
+   else{tab='Hypotheses';hypFocus=h;if(k!==selected)choose(k);else showTab()}
+   $('tabs').scrollIntoView({block:'start'});$('hypChoice').focus({preventScroll:true});return
+ }
+ if(a.dataset.tab){tab=a.dataset.tab;showTab();$('tabs').querySelector('[aria-pressed=true]').focus({preventScroll:true});return}
+ if(a.dataset.tail){$('to').value=a.dataset.tail;runPath();return}
+ if(a.dataset.review){tab='Impact';choose(a.dataset.review);$('tabs').scrollIntoView({block:'start'});return}
+ if(a.dataset.scope){resetFilters(false);$('scope').value=a.dataset.scope;updateIndex(false);if(innerWidth<=820)window.scrollTo(0,0)}
+});
+for(const id of ['orig','fixed'])$(id).onclick=()=>{revised=id==='fixed';choose(selected,false)};
+$('locate').onclick=()=>resetFilters(true);$('clear').onclick=()=>resetFilters(false);
+$('query').oninput=()=>updateIndex();$('scope').onchange=()=>updateIndex();$('chapter').onchange=()=>updateIndex();
+$('query').onkeydown=e=>{if(e.key==='Enter'&&picked.length)choose(picked[0])};
+$('chapter').innerHTML+=[...Array.from({length:25},(_,i)=>String(i+1)),'R','S','Q'].map(c=>'<option value="'+c+'">'+esc(ctitle(c))+'</option>').join('');
+$('ids').innerHTML=all.map(k=>'<option value="'+esc(k)+'">'+esc(N[k].title)+'</option>').join('');
+$('summary').textContent=[d.stats.steps+' steps',d.stats.claims+' numbered results',Object.keys(U).length+' applications','Same-author review'].join('  ·  ');
+$('metrics').textContent='Second reading · '+d.stats.checked+'/'+all.length+' steps · '+d.stats.applied+'/'+Object.keys(U).length+' applications · '+d.stats.cited+'/'+d.stats.allcites+' printed uses checked';
+window.addEventListener('popstate',()=>choose(location.hash.slice(1)||'25.Cone',false));
+new ResizeObserver(draw).observe($('connections'));
+window.addEventListener('resize',draw);
+choose(proof.has(location.hash.slice(1))?location.hash.slice(1):selected,false);
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+7.155.r1 | hypothesis | | Local gradient estimates at this step are supplied by 5.4 for orbifold data or 4.1 on smooth balls.
+7.169.r1 7.169.r2 | proof | 7.Net | The patching argument on a sequence converging to a cone uses local estimates from 4.1. Goodness of the original limit is not used.
+7.209.r1 | part | 7.Nerve | Use the finite partition formula introduced in this section.
+7.288.r3 | argument | 5.3 | Local uniform bounds and convergence after solving, in conjunction with regularity on a good limit.
+7.293.r1 7.368.r2 | hypothesis | | Names the standing smooth bounds.
+7.368.r3 | hypothesis | | The two admissible alternatives will be checked in the application to the collar.
+7.373.r1 7.488.r2 | notation | | Specifies the double limit in the statement or convention on transports.
+7.392.r2 7.409.r1 7.488.r3 7.515.r1 | argument | 7.Tube | Use homotopy invariance with a common side margin.
+7.413.r1 | argument | 6.Map | Use the harmonic approximation on the smooth spaces at a scale separated from both exterior and smoothing scales.
+7.413.r2 | part | 6.Symplectic | Only the symplectic regularity and choice of a value tending to zero are being used.
+7.415.r2 | proof | 6.Weak | Repeat the filling argument in the last paragraph for the glued fibre.
+7.448.r2 | part | 7.Subband | Use only the finite refinement trivializing a zero class.
+7.452.r1 | proof | 5.5 | The initial approximation argument works in these blow-down units with a fixed larger ball.
+7.503.r1 | part | 7.Cones | This is the last paragraph about contractible cones alone.
+7.563.r1 7.576.r1 7.642.r1 7.659.r1 | hypothesis | | This is the explicit hypothesis made for 7.18 and 7.20, used also at moving centers in their proofs.
+7.685.r1 | argument | 7.Supremum | The extremal bad density forces the good-limit hypothesis for the selected sequence.
+7.692.r1 | argument | 7.1 | For the corollary the theorem already applies at all points and on all subsequences.
+7.226.r1 | part | 7.Negative | The small support estimates concern arbitrary real cohomology classes. The corollary about closed components is unnecessary here.

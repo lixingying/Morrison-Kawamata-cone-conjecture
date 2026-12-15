@@ -1,0 +1,31 @@
+@setup | 1
+23.1 | 89,295 | 23.2 23.3 23.Divergence 23.Trace 23.Angular 23.Cut 20.Product 9.2 | Only one angular direction in the compact case
+@guide | 92
+23.Angular | 94 | 20.Line 20.1 20.Mass 20.3 20.4 20.7 20.8 20.10 11.1 20.Fields 20.Product 20.Compression | The transported real plane and the two weights | The plane is not required to have an integral basis in rank three.
+23.Image | 103 | 20.Product 20.1 20.Fields 18.4 18.Bracket 18.Frame 20.Cycles | Where the bracket takes values
+23.Test | 104 | 20.11 | A nonconstant real potential with gradient on the line | The extra condition on the square-zero minimum enters here.
+23.Core | 107 | 13.Core 11.Calculus 20.Fields | The fixed test family and weak frame conventions
+23.Blocks | 109 | 23.Image 18.Unitary 18.5 18.Matrix 20.Hessian 23.Core 20.Line 23.Margins | The diagonal and trace-free normal blocks
+23.Density | =113,=122 | 11.7 11.Multiplier 18.Normal 20.Hessian 23.Core 23.Blocks 20.Fields 23.Margins | Interpreting d log w by bounded truncations on frame margins
+23.Energy | =130-137 | 20.Hessian 14.Project 14.HeatLift 13.Measure 18.Normal 20.Fields 11.Calculus 11.Heat | Domination of all four blocks by one Bochner measure
+23.Estimate | 130 | 23.Blocks 23.Energy 20.4 20.9 20.Velocity 14.Project 23.Margins | Full Hessian estimate on gradients and control of the two components | The derivative bound for a signed component is used locally. Its length is global.
+23.Capacity | 144 | 23.Estimate 22.4 20.Line 23.Core 23.Blocks | Applying the transverse trace criterion
+23.Cut | =150 | 14.6 12.QC | Localization for a scalar vanishing quasi-everywhere outside the frame union | Use this for both the test gradient and the later Poisson solution.
+23.Split | 150 | 23.Capacity 23.Estimate 23.Blocks 23.Cut 14.Project 23.Margins | Two globally defined divergence terms
+23.2 | 158,209 | 23.Plane 23.Weight 23.Test 23.Estimate 23.Capacity 23.Blocks 13.Core 11.1 11.Calculus 12.QC 23.Margins 14.Project 23.Solve | The Poisson solution and its transverse derivative
+23.Plane | 166,194 | 23.Blocks 23.Split 23.Estimate 23.Anti 20.Hessian 13.Core 23.Bound 11.Calculus | Coercivity from two orthogonal blocks of the anti-invariant part
+23.Anti | 181 | 20.Hessian 14.HeatLift 20.Fields | The integrated complex Hessian identity and weak anti-invariant budget
+23.Weight | 196 | 11.Squared 23.Density 23.Capacity 23.Split 23.Estimate 23.Blocks 13.Core 23.Cut 11.1 | Measured divergence with the squared density weight
+23.Local | 216 | 18.Unitary 18.5 20.Differential 20.Scalar 20.Velocity 18.Matrix 14.Project | Local differentiated period under the transport equations | Assume the real plane with the stated connection, the potential equation, the normal block, d log A removing twice the scalar part, and the local segment criterion. The two settings supply these separately.
+23.Field | =219-251 | 23.Angular 23.Image 23.Blocks 23.Local 20.4 20.5 20.7 20.8 20.System 23.Area 23.Energy 23.Margins 20.Compression | Applying the local computation in the compact setting
+23.Area | =219-223,=236 | 23.Angular 23.Blocks 20.5 23.Image | Cancellation of the scalar part using the area of the dual basis
+23.3 | 253,271 | 23.LinePart 23.PlanePart 23.Field 23.Local 20.Truncation 23.Core 20.Poincare 23.Angular 23.Bound | Integrability of the compact field
+23.LinePart | 263 | 23.Field 23.Local 23.Split 23.Capacity 23.Estimate 23.Cut 23.Angular | Testing the line divergence against the bounded angular length
+23.PlanePart | 265 | 23.Field 23.Local 23.Split 23.Estimate 20.9 23.Blocks 23.Angular 20.Velocity 20.4 | Testing the plane divergence with a cutoff in its own length
+23.Trace | 280 | 23.Local 18.5 14.Project 20.Differential 20.Scalar 20.Velocity 18.Matrix | Local weak divergence conditional on square integrability | Includes passage through the field cutoff when Y is square integrable on the region and the coefficients are square integrable on each frame margin.
+23.Divergence | 293 | 23.Trace 23.3 23.Field 23.Blocks 23.Energy 23.Margins | Compact application of the local weak divergence
+@context | 302
+23.Bound | =179,=192 | 23.Blocks 23.Anti | The sharp coefficient in the trace-free normal estimate | This part of the argument precedes the Poisson equation and needs only the anti-invariant budget on the complex normal plane.
+23.Margins | =107,=110,=122 | 23.Core 20.Fields 12.QC 18.Unitary 20.Hessian 18.Normal 20.Line 23.Image 18.5 | Extending a horizontal determinant margin and bounding all normal coefficients | Applies quasi-everywhere for the frame cover. Estimates of weak derivatives are almost everywhere.
+23.Bounded | =209-213,=295-300 | 23.2 23.Test 11.Heat 11.1 12.QC 23.Solve | The Poisson solution has bounded gradient by a unit-time identity | An independent check on the product rule and the upper truncation. The frozen proof keeps its truncation argument.
+23.Solve | =209-213 | 23.Test 11.1 11.Heat 20.Poincare | Solving the centered Poisson equation with bounded nonzero source | This construction requires no information on the angular field.

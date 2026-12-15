@@ -80,7 +80,7 @@ On a complete limit at shrinking scales, suppose the Kähler class is defined an
 
 We record two kinds of numbers on the smooth manifolds. One is an ordinary period on a cycle in a region of regular convergence. The other is the signed self-intersection of a restriction to a transverse four-dimensional slice, computed using a cutoff at its boundary. The negative definite intersection form of a symplectic filling is essential. Merely controlling ordinary periods on the regular part of a limiting link could miss entire lattices in a nearby link.
 
-There are two different limiting operations in the proof. First, at a fixed point of a fixed limit we go down in scale through almost conical annuli. We obtain \emph{zero} for the limiting measurements at each sufficiently small fixed scale. Next, both the point and scale are allowed to vary. If zero is lost we take a complete pointed limit \(W\) at the first loss. A supremum of volume densities guarantees local Kähler potentials on \(W\). Holomorphic functions on \(W\) approximating cone coordinates at infinity allow us to cut out a separating collar. Critical values may vary with the scale. We will choose the collar separately at each fixed large scale. The slice calculation and a cohomological argument on \(W\) then propagate zero to the inside. Finally a localization argument for the distance from exact forms turns these measurements into the local primitive we need.
+The argument first follows a single point of a limit down through smaller and smaller scales. On a cone the data can be compared across as many dyadic scales as desired with one constant. They vanish in the limit at each sufficiently small fixed scale. For moving centers we work directly on the smooth spaces. If all the finer limits nearby have local potentials, the same comparison bounds the growth of the data by any small power of the ratio of scales. We apply one vanishing criterion twice, first at a point and then at infinity after a change of center. This gives a quantitative estimate for the distance from exact forms. To apply it at a putative bad point we choose points with densities approaching the supremum of the bad densities. All finer limits nearby are then good, as required.
 
 \section{Limits and compactly supported classes}\label{short2:limits}\label{short2:S2}
 Fix compact connected threefolds \((X_i,g_i,\omega_i,\Omega_i)\) with the bounds
@@ -140,7 +140,7 @@ On the smooth cover the volume form extends as a nowhere vanishing holomorphic f
 In particular on a good cone, off its vertex all points are orbifold points. Indeed the non-orbifold locus is discrete and invariant under dilations. The link is a compact connected smooth Riemannian orbifold with \(\Ric=4g\) in the orbifold sense. This follows from the smooth cone identity lifted to local charts. For instance the squared radius is smooth there by its constant Laplacian and Lipschitz bound, and the Hessian identity holds by continuity. Its first real cohomology vanishes, by the orbifold Bochner argument. One can use the usual proof on invariant charts, minimizing the norm of a closed one-form modulo gradients, using compactness, and integrating the Bochner formula. The orbifold de Rham resolution of the constant sheaf follows by averaging on each finite chart. If the vertex is regular the cone is Euclidean.
 
 \section{Primitives at isolated non-orbifold points}\label{short2:puncture}\label{short2:S4}
-We need a statement about exactness for a form that arises after multiplication by a possibly very large scalar. A smooth primitive on the regular part need not be given with any bound. We give details of its replacement near the singular set.
+We will use the same estimate on an orbifold annulus and on smooth approximants. In the latter case the constant is uniform for sufficiently small fixed $s$ and sufficiently late indices depending on $s$.
 
 \begin{lemma}\label{short2:T5}\label{short2:annulus}
 Let \(q\) be an isolated non-orbifold point of a good limit \(W\), and \(A(s,t)=\{s<d(q,\cdot)<t\}\). For \(s>0\) sufficiently small and a smooth orbifold one-form \(b\) on \(A(s/8,8s)\),
@@ -150,7 +150,7 @@ Let \(q\) be an isolated non-orbifold point of a good limit \(W\), and \(A(s,t)=
 \]
 \end{lemma}
 \begin{proof}
-Otherwise rescale a violating sequence by \(s^{-1}\) and obtain a tangent cone. On the scaled annulus use a finite net at a fixed sufficiently small radius, chosen with room for the enlargement in \eqref{kah:transferestimate}. Normalize the left hand side to one, so the rescaled exterior derivatives tend to zero. Lemma~\ref{kah:transfer} gives local approximating gradients with error \(o(1)\) on all the balls of the net.
+Otherwise rescale a violating sequence by \(s^{-1}\) and obtain a tangent cone. For the version on smooth approximants choose violating indices sufficiently late to give the same pointed limit in units $s$, and use Theorem~\ref{pri:T1} in place of Lemma~\ref{kah:transfer}. On the scaled annulus use a finite net at a fixed sufficiently small radius, chosen with room for the enlargement in \eqref{kah:transferestimate}. Normalize the left hand side to one, so the rescaled exterior derivatives tend to zero. Lemma~\ref{kah:transfer} gives local approximating gradients with error \(o(1)\) on all the balls of the net.
 
 Here are details of the passage from these gradients to a single one. Choose a small \(h>0\) and an \(h\)-net on the closed cone annulus with radii \(1/3,3\). Use its transported centers on the sequence and potentials \(f_i\) on radius \(100h\) balls, using a still larger domain for Lemma~\ref{kah:transfer}. Form the fixed complex with edges of length \(<6h\) in the limit, including all triangles of these edges. By scalar Poincaré, \(f_i-f_k\) differs from a constant \(c_{ik}\) by \(o(1)\) in \(L^2\) on the radius \(10h\) balls of both endpoints of an edge. The triangle sums are \(o(1)\), by overlap and noncollapse. Replace \(c\) by a cocycle changing it by \(o(1)\) on this finite complex.
 
@@ -158,56 +158,44 @@ The cocycle pulls back to zero on the open inner cone annulus with radii \(1/3,3
 \end{proof}
 
 \begin{lemma}[Negativity near a point]\label{slice:noclosed}
-In the setting of \eqref{short2:sequence}, let $D_i\in H^2(X_i,\R)$ be nonzero and restrict to zero off balls of radii tending to zero. Then, in the original metrics,
+On a manifold in \eqref{short2:sequence} let $U\in H^2(X,\R)$ restrict to zero off $B_r(x)$. For $r$ sufficiently small, $U$ has a closed representative supported in $B_{Cr}(x)$ of $L^2$ norm at most $C\|U\|$. In particular
 \[
-       \frac{\int D_i\omega_i^2}{\|D_i\|}\longrightarrow0,\qquad
-       \frac{\int D_i^2\omega_i}{\|D_i\|^2}\longrightarrow-1 .
+  \left|\int U\omega^2\right|\le Cr^3\|U\|,\qquad
+  0\le \int U^2\omega+\|U\|^2\le Cr^6\|U\|^2 .
 \]
-In particular the fibres in Proposition~\ref{slice:symplectic} at shrinking scales, when symplectic with the indicated orientation, have no extra closed components for large $i$. The bound for the cubic is not needed here.
+The constants depend only on the diameter bound. No symplectic closed component of a regular fibre can lie in such a ball.
 \end{lemma}
 \begin{proof}
-Pass to a compact pointed limit at the given centers. By taking a tangent cone there and choosing a slow diagonal we find radii $r_i\downarrow0$, much larger than the support radii, with pointed convergence in units $r_i$ to that cone. Every such cone is good by its radial potential, independently of the theorem we are proving. Its link has zero first real cohomology by Section~\ref{short2:analytic}. Consequently the annular estimate of Lemma~\ref{short2:annulus} holds for the smooth manifolds on these annuli with $s=r_i$ and a fixed constant. Indeed its proof uses only the conical limit with this link property and the local one-form estimate. Use Theorem~\ref{pri:th:loc} directly on the smooth balls in place of the transfer estimate.
+There is $16r\le s\le Cr$ with the annular estimate of Lemma~\ref{short2:annulus} for smooth forms at $x$, with constant at most $C$. Otherwise take failures with $C=i$ and $r_i<i^{-2}$. Among scales in $[16r_i,i r_i]$ there are $s_i$ giving a pointed conical limit in units $s_i$. Indeed divide the interval into $\lfloor\sqrt{\log i}\rfloor$ equal parts in log scale and use the midpoint of a part with smallest drop of volume ratio. Both endpoint factors tend to infinity and the drop tends to zero. The cone is good by the radial potential and its link has zero first real cohomology. The proof of Lemma~\ref{short2:annulus} with Theorem~\ref{pri:T1} on the smooth balls gives a fixed annular constant, a contradiction.
 
-Write $u_i$ for the harmonic representative normalized to norm one. It equals $\dd a_i$ on the exterior of the support ball. On the annulus of radii $r_i/2,2r_i$ subtract a gradient from $a_i$ to obtain a primitive $b_i$ with $\|b_i\|_2\le C r_i$. Let $\beta_i$ be any parallel real two-form with norm one in $L^2$. Its pointwise length is one. For an exterior cutoff $\chi_i$, zero up to $3r_i/4$ and one beyond $3r_i/2$, with gradient bounded by $C/r_i$, we have
+Write $u$ for the harmonic representative and $u=\dd a$ outside the ball. On the middle annulus take a smooth $f$ with $\|a-\dd f\|_2\le Cs\|u\|_2$. Use an exterior cutoff $\chi$, zero up to $3s/4$, one beyond $3s/2$, with $|\dd\chi|\le C/s$. The representative
 \[
-   \int\chi_i u_i\wedge *\beta_i
-          =-\int\dd\chi_i\wedge b_i\wedge *\beta_i=O(r_i^3).
+       u-\dd(\chi a+f\,\dd\chi)=(1-\chi)u-\dd\chi\wedge(a-\dd f)
 \]
-The subtracted gradient contributes zero by Stokes on the annulus. The bound uses the square root of its volume. The complementary integral is $O(r_i^3)$ as well by Cauchy--Schwarz. In particular one may take $\beta_i$ proportional to $\omega_i$. This proves the first assertion.
+has the claimed bounds. Pairing it with any unit parallel two-form costs at most $Cr^3\|U\|$ by volume comparison. This proves the first integral bound. The trace part $t$ of $u$ and its real $(2,0)+(0,2)$ part $v$ are parallel by the K\"ahler identities and Bochner. Thus $\|t+v\|_2\le Cr^3\|U\|$. The middle expression in the second bound equals $3\|t\|_2^2+2\|v\|_2^2$ by the Hodge star formula.
 
-The orthogonal complement of the real primitive $(1,1)$ part of $u_i$ is parallel. Indeed the trace is constant, and harmonic $(2,0)$-forms are parallel by Bochner. Taking $\beta_i$ in the direction of this complementary part shows that its norm tends to zero. On the primitive part the Hodge star is minus wedging with $\omega_i$, proving the second assertion.
-
-A closed symplectic component of a regular fibre would have nonzero Poincaré dual by pairing with $\omega_i^2$. The dual is supported in a shrinking ball, and its cup square vanishes by the trivial normal bundle, using a push-off in the disk of regular values. This contradicts the second assertion.
+A closed symplectic component of a regular fibre would have nonzero dual by pairing with $\omega^2$. This class is supported near the component and has square zero by the trivial normal bundle, contrary to the second bound.
 \end{proof}
 
 \begin{proposition}\label{short2:T6}\label{short2:exact}
-Let \(W\) be good.
-\begin{enumerate}
-\item For the inclusion \(j:\cR\hookrightarrow W\), \(j_*\R=\R\) and \(R^1j_*\R=0\). In particular on each open \(U\subset W\),
+On a good $W$, for the inclusion $j:\cR\hookrightarrow W$ one has $j_*\R=\R$ and $R^1j_*\R=0$. Consequently for every open $U\subset W$,
 \begin{equation}\label{short2:inject}
-                         H^2(U)\longrightarrow H^2(U\cap\cR)
-                         \quad\text{is injective}.
+                  H^2(U)\longrightarrow H^2(U\cap\cR)
+                  \quad\text{is injective}.
 \end{equation}
-\item Let \(\eta\) be a smooth closed coclosed two-form on \(U\cap\cR\), locally \(L^2\) up to the singularities. If its ordinary periods there are all zero, then on relatively compact smaller open sets it has an \(L^2\) primitive. On a further interior compact set it can be approximated in \(L^2\) by differentials of smooth one-forms compactly supported in \(U\cap\cR\).
-\end{enumerate}
 \end{proposition}
 \begin{proof}
-Connectedness of the regular locus locally follows from normality, or zero capacity and Poincaré. Near a quotient point the puncture of the singular locus has zero first real cohomology on sufficiently small quotient charts, since the transverse link is a spherical space form. A closed one-form on the regular part of a punctured neighborhood of an isolated non-orbifold point can therefore be changed by a differential to a smooth closed orbifold form. More generally this works for a primitive of a two-form extending smoothly on the orbifold part. To see this, choose local orbifold primitives by averaging and compare them with the given primitive on the regular part. Write the differences locally as differentials. On overlaps the differences of the resulting functions extend smoothly as orbifold functions since their differentials do and small regular neighborhoods are connected. Subtract the differential of the partition average of the functions from the original primitive, using the signs for which the local corrections give the orbifold primitives. On each chart the new primitive extends smoothly, by writing the average relative to its local function.
+The regular locus is locally connected across the missing set by normality. At quotient points the transverse link is a spherical space form, with zero first real cohomology. Near a remaining exceptional point start with a smooth closed one-form on the regular part. On the punctured neighborhood, modify it by a differential to extend over the orbifold locus. Indeed, on small quotient charts write it as $\dd f_i$ on the regular set. Subtract the differential of a partition average of the $f_i$, using also regular charts. On each chart the new form extends smoothly, since the differences $f_i-f_j$ are locally constant up to the missing set by local regular connectedness.
 
-On successive annuli about the exceptional point apply Lemma~\ref{short2:annulus}. For a closed form each infimum is zero, hence the form is exact on a slightly smaller annulus. This follows by scalar Poincaré locally and patching, or by testing the \(L^2\) convergence against smooth compactly supported dual forms on the regular set. We spell out the overlap convention, useful also for the second assertion. At radii \(s=2^{-k}s_0\), cover the middle bands by annuli \(0.6s<d<1.6s\). All portions needed of an overlap can be joined within a fixed slightly larger overlap in \(A(s/2,2s)\cap A(s/4,s)\). This follows by convergence after scaling to a cone with connected link and a finite chain of balls with strict margins. The same argument connects the individual middle bands within the larger annuli. Thus primitives in degree zero can be shifted successively by constants to agree on overlaps. For closed forms this gives exactness on a smaller punctured neighborhood. The first assertion follows by the low-degree exact sequence of the Leray spectral sequence. The spaces in \eqref{short2:inject} are locally contractible, so we may equally use Čech cohomology.
-
-For the second assertion the two-form extends smoothly on the orbifold charts. Upstairs its first-order elliptic equation \((\dd+\dstar)\eta=0\) extends weakly by \(L^2\) and capacity cutoffs, and then elliptic regularity applies. Start with any smooth primitive \(b\) on \(U\cap\cR\) by de Rham's theorem, and make the adjustment just described. Near each of the finitely many remaining exceptional points on a compact region, write \(b-\dd f_s\) on the dyadic annuli, with the \(L^2\) bounds of Lemma~\ref{short2:annulus}, allowing an additional summable error. The \(f_s\) can be taken smooth by interior approximation. Adjust constants successively. On the overlap of the middle bands the \(L^2\) norm of \(f_s-f_{s/2}\) is bounded by \(Cs\) times the sum of the two errors \(\|b-\dd f\|_2\) on the larger annuli. This is scalar Poincaré on a finite chain of balls as above. The constants are uniform for small \(s\), by subsequential convergence to cones. Patch with a partition with gradient \(O(1/s)\) in each band, using an outer cutoff to leave \(b\) unchanged farther out. The squared norms of the errors sum to a finite number, giving the \(L^2\) primitive.
-
-Project off the closure of gradients on a smaller domain to have a coclosed primitive \(u\). Its exterior derivative remains \(\eta\). By Lemma~\ref{kah:T2} it belongs to \(W^{1,2}\) up to the singular set on interior regions. Multiply by a cutoff, truncate the fibre norm, and then use capacity cutoffs and smooth approximation. This gives the asserted approximation of \(\dd u\).
+Lemma~\ref{short2:annulus} now gives exactness on every sufficiently small middle annulus. The infimum there is zero, so all periods on its regular part vanish by pairing against compactly supported smooth dual forms. Take bands $0.6s<d<1.6s$ at successive dyadic radii. All portions of the overlap with the next band are connected to each other inside $s/2<d<s$ by convergence after scaling to cones with connected link. Indeed a finite chain of balls in the limiting annulus works with strict margins. Their regular parts are connected through slightly larger balls by regular geodesics. Thus the primitives can be adjusted by constants to agree on the overlaps. This proves the stalk assertions. The low-degree Leray sequence gives \eqref{short2:inject}. We may use \v Cech cohomology since the open spaces involved are locally contractible.
 \end{proof}
 
 \begin{lemma}\label{short2:T7}\label{short2:kahlerclass}
-On a good \(W\) the local potentials give a class \([\omega]\in H^2(W)\) whose restriction to \(\cR\) is the ordinary Kähler class. If \(V\subset W\) is a positive-dimensional compact irreducible analytic subspace, this class has strictly positive top self-intersection on \(V\).
+On a good \(W\) the local potentials give a class \([\omega]\in H^2(W)\) whose restriction to \(\cR\) is the ordinary Kähler class.
 \end{lemma}
 \begin{proof}
 On overlaps a difference of two potentials is locally the real part of a holomorphic function. Indeed its \(\dc\) is closed on the regular set and is locally exact there, up to the singular set, by Proposition~\ref{short2:exact}. The conjugate function so obtained has bounded gradient and extends continuously on smaller balls by regular geodesics. The sheaf assertion for good limits applies. The usual connecting maps for pluriharmonic differences give \([\omega]\) with the normalization of \(\dc\) above. Equivalently, take local primitives \(\dc u_i\), write their differences as \(\dd f_{ij}\) with the continuous conjugate functions just obtained on a refinement, and take the constant cocycle of triple sums. This construction is compatible with holomorphic pullback by using the potentials.
 
-For a local embedding \(F\) into Euclidean space the functions \(u_i-\eps|F|^2\) are plurisubharmonic on smaller neighborhoods for sufficiently small \(\eps>0\). This holds on \(\cR\) by the metric gradient bound on the holomorphic coordinates and extends by continuity and normality \cite{FN}. On a resolution of \(V\) the pulled back potentials give a positive current \(T\) with continuous local potentials. Write \(T=\beta+\ddc\psi\) with \(\beta\) smooth and \(\psi\) continuous using a partition average of the local potentials, whose differences are smooth pluriharmonic. The integral of \(T^{\dim V}\) equals that of \(\beta^{\dim V}\) by the local definition of the Bedford--Taylor products and Stokes. The first integral is positive by the preceding strict inequality on a patch of full rank on the resolution. The second computes the required pairing.
 \end{proof}
 
 \paragraph{A bounded primitive for the nerve comparison.}
@@ -235,14 +223,12 @@ On a neighborhood of the support on the inside, $\omega-\alpha=\dd A$ as in \eqr
 \[
                \int_{\cR}\alpha^2\wedge\omega=\int_{\cR}\alpha^3 .
 \]
-The error is bounded by a constant times the $L^1$ norm of the cutoff derivative on a fixed compact region. Both integrals are limits of the corresponding integrals on $X_i$ with $\alpha_i$ and $\omega_i'=s_i^{-2}\omega_i$, by the uniform bounds and volume convergence off an exhaustion of the regular set. In original units the harmonic norm of $[\alpha_i]$ is $O(s_i)$. Hence $\left|\int_{X_i}\alpha_i^3\right|\le CJs_i^3\to0$.
-
-The class $[\alpha_i]$ is supported in a shrinking ball in the original units. The second conclusion of Lemma~\ref{slice:noclosed} applied on the nonzero subsequence gives
+The cutoff error is bounded by a constant times the $L^1$ norm of its derivative. Both integrals are limits on $X_i$ with $\alpha_i$ and $\omega_i'=s_i^{-2}\omega_i$, by the uniform bounds and volume convergence off a regular exhaustion. Write $V_i=\|[\alpha_i]\|_{s_i^{-2}g_i}=O(1)$. The original harmonic norm is $s_iV_i$, and the original support radius is $O(s_i)$. Lemma~\ref{slice:noclosed} and the cubic bound give
 \[
-       \int_{X_i}\alpha_i^2\wedge\omega_i'
-           =(-1+o(1))\|[\alpha_i]\|_{s_i^{-2}g_i}^2 .
+  \big(1-Cs_i^6-Js_i^3 V_i\big)V_i^2
+       \le\left|\int_{X_i}\alpha_i^2\wedge(\omega_i'-\alpha_i)\right|\longrightarrow0 .
 \]
-Both sides acquire the same factor $s_i^{-2}$ under rescaling, and the conclusion holds also for the zero classes. The integral on the left tends to zero by the preceding calculation. Hence the rescaled harmonic norms tend to zero.
+Indeed wedging with $\omega_i'$ and taking the squared harmonic norm both cost $s_i^{-2}$ relative to original units. Thus $V_i\to0$.
 
 A compact regular cycle has a smooth compactly supported dual four-form on $\cR$. Transport it by the regular charts and extend by zero. Its norms stay bounded, so pairing with the harmonic representatives tends to zero. Pairing with $\alpha_i$ gives the same result, which in the limit is the period of $\alpha$. This is the period of $\omega$ on the original inside by \eqref{short2:nerveA}.
 \end{proof}
@@ -262,7 +248,19 @@ Let \(n=3\), take \(a>n\) transcendental and use \(r=d(p,\cdot)\) in whichever m
  \int\left(|\db\xi|^2+|\db^*_{a\log r^2}\xi|^2\right)r^{-2a}
                \ge \kappa\int|\xi|^2 r^{-2a-2}.
 \end{equation}
-Subscripts on adjoints denote weight \(e^{-\phi}\) for subscript \(\phi\). The forms are of type \((0,1)\), in \(W^{1,2}\) with compact support away from the vertex. The constant here can be used for the compact family of cones of \(\cW\). To see the uniformity, the angular estimate in the proof of that proposition is on the links. Failure would give unit link sections extended with covariant radial homogeneity \(a+1-n\), whose \(\nabla^{0,1}\) and components perpendicular to \(\db r\) tend to zero in \(L^2\) on fixed annuli. This is the angular inequality obtained by radial integration by parts and the one-dimensional Hardy inequality in \cite[(2.5)--(2.7)]{arXiv-2610.29891}. The unweighted integrated Bochner identity on radially cut off sections gives uniform \(W^{1,2}\) bounds. By Sobolev on the annuli and compactness on regular charts there is no loss of \(L^2\) mass. The limiting section is \(F\db r^2\) with \(F\) holomorphic, homogeneous of degree \(a-n\), and nonzero. Its local \(L^2\) bound and homogeneity give extension by Chapter~\ref{ch:kah}. This contradicts algebraicity of the degrees. Cutoffs after truncating the fibre norm give the stated \(W^{1,2}\) domain. This proof needs only compactness of the family and exclusion of the chosen degree on every limit cone.
+Subscripts on adjoints denote the weight $e^{-\phi}$ for subscript $\phi$. The forms are of type $(0,1)$ with compact support away from the vertex. Here is a verification that the same $\kappa>0$ works throughout $\cW$, following \cite{arXiv-2610.29891}. Work first with smooth forms supported on the regular set. Write $T=Jr\partial_r$, $t=\log r$, $b=a+1-n$. Identify covectors by radial parallel transport and set $v=e^{-bt}\xi$. The right integral without its coefficient is $\|v\|_{L^2(\dd t\,\dd V_Y)}^2$. The weighted Bochner identity expresses the left side as
+\[
+   \int\left(|\nabla^{0,1}\xi|^2
+            +2a r^{-2}|\xi^\perp|^2\right)r^{-2a}\,\dd V,
+\]
+where $\perp$ excludes the line of $\db r$. Its radial complex derivative contributes
+\[
+ \tfrac12\|(\partial_t+b+i\nabla_T)v\|^2
+      =\tfrac12\|\partial_t v\|^2+\tfrac12\|(b+i\nabla_T)v\|^2 .
+\]
+Indeed the link operator is formally self-adjoint since $T$ preserves volume, and is independent of $t$ under the specified identification. Thus the cross term integrates to zero.
+
+If the estimate fails, normalize $\|v\|=1$ and let the energy tend to zero. By averaging in $t$, a nonzero slice can be chosen on each link such that after normalization in link $L^2$ its perpendicular component, its $(b+i\nabla_T)$ image and its horizontal $(0,1)$ covariant derivative all tend to zero. The horizontal derivatives are taken in link units, since the factor $r^{-1}$ has been absorbed by the weight. Extend each normalized slice by radial parallel transport times $r^b$. On fixed annuli these extensions thus have $\nabla^{0,1}$ tending to zero. After radial cutoff the unweighted Bochner identity bounds the full $W^{1,2}$ norm. Sobolev and compactness on regular charts give a limit without loss of mass. It equals $F\db r^2$ with $F$ nonzero and holomorphic, since $\nabla^{0,1}\db r^2=0$. Its degree is $b-1=a-n$. The function extends across the orbifold locus by removability on the local covers, and across the vertex by normality. This contradicts algebraicity of degrees. Truncation of the fibre norm and capacity cutoffs give \eqref{short2:hardy} for $W^{1,2}$ forms with the stated support.
 
 In the rescaled spaces put \(\phi=a\log(1+r^2)\) and
 \[
@@ -322,11 +320,17 @@ In the second item take smooth \(f,\rho\) with values in \(\C,\R\), respectively
 \]
 In the part of this set with \(|\rho|\le1\) require a product parametrization over the closed disk times \([-1,1]\) with third factor \(S^3/\Gamma\) in its unit round metric, \(\Gamma\subset\SU(2)\) of order at most \(1/\delta\). The first two coordinates are \(f,\rho\). Use bounds \(1/\delta\) for the first two covariant derivatives of the parametrization and its inverse, and the same curvature condition as in the first item on the collar. All requirements are in the distance units of the measurement. Only strictly smaller base disks and subcollars will be used in comparisons. The functions may always be taken on the entire manifold by arranging \(\rho>1\) elsewhere. For a local product construction this is done by increasing \(\rho\) on a wider regular side and cutting off the base coordinates beyond a larger disk, first raising \(\rho\) there where \(|f|>2\). Fixed factors in the chosen coordinates of a given tube can be absorbed by decreasing \(\delta\).
 
-These measurements are monotone as \(\delta\) decreases. Changing the center by a bounded multiple of \(s\) is allowed on decreasing \(\delta\) by a fixed factor. For instance changing it by \(\le 2s\) is allowed on replacing \(\delta\) by \(\delta/2\). There is a bound
+These measurements are monotone as \(\delta\) decreases. Changing the center by a bounded multiple of \(s\) is allowed on decreasing \(\delta\) by a fixed factor. For instance changing it by \(\le 2s\) is allowed on replacing \(\delta\) by \(\delta/2\). For an arbitrary real closed two-form $\beta$ write
+\[
+             E(\beta;y,s)=\inf_{\lambda}
+                 \|\beta-\dd\lambda\|_{L^2(B_s(y))}
+\]
+over smooth one-forms on neighborhoods of the closed ball. It is monotone under ball inclusion. Its vanishing implies exactness on the open ball by testing against compactly supported closed dual forms. Both $E$ and $N_\delta$ are homogeneous in absolute value. In original distance units, for $s\le 1$,
 \begin{equation}\label{short2:size}
-                      N_\delta(y,s;\omega_i)\le C_\delta s^2
+    N_\delta(y,s;\beta)\le C_\delta s^{-1} E(\beta;y,2s/\delta)
+                     \le C'_\delta s^2 \sup|\beta| .
 \end{equation}
-when \(s\) is in the original units. In the rescaled metric \(\omega_i\) has norm \(O(s^2)\). A primitive on the collar of norm \(O_\delta(s^2)\) is obtained by integration in the interval and disk coordinates and a fixed bounded primitive operator on the spherical factor. There are only finitely many factors up to isometry for fixed \(\delta\). The pullback has a uniform first derivative bound in these units after division by \(s^2\), by parallelism and the chart bounds. Use a fixed unit bump on the base and volume comparison in \eqref{short2:intersection}. This proves \eqref{short2:size}. The same estimate in any rescaled metric holds for its rescaled Kähler form. For arbitrary real classes \(N_\delta\) is homogeneous in absolute value.
+For the first inequality, in units $s$ subtract from $\beta$ its orthogonal projection onto the $L^2$ closure of the exact forms used in the infimum on $B_{2/\delta}$. The residual is closed and coclosed in the interior, hence smooth. The subtracted form is exact there by the same duality test. Thus all measurements are unchanged. The residual has $L^2$ norm $s^{-1}E$ in these units. On the cycle supports and the side collars its $C^1$ norm is at most $C_\delta s^{-1}E$ by interior elliptic estimates and bounded geometry. This gives the period bound. On the collar take a primitive bounded by the same expression by integration in the interval and disk and a fixed primitive operator on the spherical factor. There are only finitely many such factors up to isometry for fixed $\delta$. Use the chart bounds and a cutoff to make the form vanish near the side, preserving the $L^2$ bound up to a fixed factor. Use a fixed unit bump on the base in \eqref{short2:intersection} and $|f^*\psi|\le C_\delta$. This proves the first inequality. The second follows by volume comparison.
 
 \subsection{Data on a fixed good limit}
 Fix a smooth convergence sequence to a good \(W\), including a choice of the regular identifications. For each compact regular two-cycle \(A\) denote its period on the approximants by \(p_A\). For each connected generic singular curve stratum \(S\), denote by \(w_S\) the value of \eqref{short2:intersection} on the approximants in a small product tube near any point of \(S\). Here use the quotient charts of Lemma~\ref{short2:quotient}, omit discrete exceptions, and orient the curve by its complex structure. We call these numbers data on \(W\), but they are evaluated on the smooth approximants. They are defined eventually for each fixed finite selection. A relation involving finitely many compact chains in \(\cR\) holds exactly on all sufficiently late approximants. There is no asserted convergence of the numbers for an arbitrary sequence of classes.
@@ -361,15 +365,17 @@ We will compare these tests to tests on a second space close to \(C\). To avoid 
          X_{ji}\ \xrightarrow[\ i\to\infty\ ]{}\ W_j,\qquad
                        W_j\ \xrightarrow[\ j\to\infty\ ]{}\ C .
 \end{equation}
-The \(X_{ji}\) are rescaled members of \eqref{short2:sequence} and \(W_j\) are good. The applications have either \(W_j\) cones, or \(W_j\) a fixed good space \(W\) with Euclidean volume growth rescaled by distances \(R_j^{-1}\to0\). In the latter case the rescaled approximants are taken sufficiently far out that the total scale \(s\) in \(s^{-2}g_i\) tends to zero. In the cone case the same condition \(s\to0\) follows from unbounded limit diameter. In both cases Proposition~\ref{short2:functions} is available. Fix the identifications on the regular core and the sides, and transport in two steps. All constructions on the left of \eqref{short2:double} are for sufficiently large fixed \(j\) and then sufficiently large \(i\). Constants may depend on this \(j\).
+For the next proposition impose the following hypotheses on \eqref{short2:double}. The \(X_{ji}\) are members of \eqref{short2:sequence} rescaled to \(s_{ji}^{-2}g_{ji}\), with \(s_{ji}\to0\) as \(i\to\infty\) for each fixed \(j\). The spaces \(W_j\) are good and satisfy one of the two alternatives of Proposition~\ref{short2:functions}. Either they are cones based at their vertices, or all are rescalings of a single good space \(W\) of Euclidean volume growth at one fixed point, with distances divided by \(R_j\to\infty\). Both alternatives provide the required global holomorphic approximation. Goodness by itself would not suffice.
+
+Fix the identifications on the regular core and the sides, and transport in two steps. All constructions on the left of \eqref{short2:double} are for sufficiently large fixed \(j\) and then sufficiently large \(i\). Constants may depend on this \(j\).
 
 \begin{proposition}\label{short2:T10}\label{short2:collarmeasure}
-In \eqref{short2:double}, for all sufficiently large \(j\) there is an open separating collar \(B_j\) in \(W_j\) within the metric annulus of radii \(1/2,2\), with the following properties.
+Under the preceding hypotheses on \eqref{short2:double}, for all sufficiently large \(j\) there is an open separating collar \(B_j\) in \(W_j\) within the metric annulus of radii \(1/2,2\), with the following properties.
 \begin{enumerate}
 \item Each fixed compact cycle in \(B_j\cap\cR_{W_j}\) has absolute period bounded on \(X_{ji}\) by \(K M_C\).
 \item Every generic singular curve stratum meeting \(B_j\) has \(\sqrt{|w_S|}\le K M_C\) there.
 \end{enumerate}
-The bounds are for arbitrary real classes, with \(K\) independent of \(i\) but allowed to depend on \(j\) and the fixed tests. The collar is a band between two levels of a continuous function smaller than both levels on the ball of radius \(1/2\) and larger than both outside radius \(2\).
+The bounds hold simultaneously for all real classes, with \(K\) allowed to depend on \(j\) and the chosen cycle or transverse test, independently of \(i\). The collar is a band between two levels of a continuous function smaller than both levels on the ball of radius \(1/2\) and larger than both outside radius \(2\).
 \end{proposition}
 
 We prove the proposition in several steps.
@@ -400,30 +406,21 @@ We justify the following assertions for this fixed \(j\):
 \end{equation}
 Moreover the periods on \(L\) and the transverse numbers at the deleted points, with square roots of absolute values, are bounded by \(K M_C\) on the smooth approximants, as in the proposition.
 
-We recall precisely the inputs from Chapter~\ref{ch:slice}. In distance units in which a sufficiently large ball is sufficiently close to
-\(\C\times\C^2/\Gamma\), a harmonic approximation to the oriented linear complex coordinate with bounded Lipschitz constant and sufficiently small \(\db\) in supremum norm admits smooth symplectic fibres for most values in a fixed interior disk. Cut the fibres on a regular side close to transverse radius one. On the manifolds of \eqref{short2:sequence} at scales tending to zero, these symplectic fibres are connected by Lemma~\ref{slice:noclosed}. The connected filling has trivial first real cohomology and negative definite intersection form by Ohta--Ono \cite{OO}. More explicitly, the small-gradient image estimate of Proposition~\ref{slice:T3} allows the exclusion of arbitrarily small area so that \(|\dd f|\) is bounded below everywhere on the remaining fibres. The small \(\db\) bound then gives the symplectic orientation. On the collar the contact type follows from smooth convergence. The symplectic normal plane is trivial, hence the filling has zero first Chern class and is minimal. The argument works with a smoothly perturbed side in the same regular annulus. In particular one can get area greater than half that of a fixed interior disk. We need no loop of good values.
+Fix one ordinary value $v$ of $g_j$ in the working annulus. Use a base disk about it with room in a larger annulus. The outer intersection number $I$ on $X_{ji}$ is the corresponding $w_S$ from $C$. Indeed on base disks of fixed small size the outer side is regular and the double transports give the same number by Section~\ref{short2:measure}. Finitely many such disks suffice. One can then shrink the disk at $v$ with $j$ fixed. For tube width $b$ sufficiently small and $j$ sufficiently large the outer boundary of the fibre is positive on the standard contact planes. In units comparable to $b$ the cone fibre at the side is smoothly close to a linear transverse disk modulo $\Gamma$, cut on a round sphere. This follows in the orbifold charts since $\dd g$ is nonzero along the orbit and vanishes on the normal space by $\Gamma$-invariance. The positivity persists on both transports.
 
-We check the hypotheses in the order of limits of \eqref{short2:double}. Near a chosen point of the cone orbit at radius one take \(b\) above sufficiently small, keeping the root defined on a much larger tube. In units \(b\), after subtracting the central value and multiplying by a nonzero complex constant, \(g\) approaches the linear complex coordinate on a large ball as \(b\to0\). In fact the metric is smooth in a quotient chart and the differential along the stratum is nonzero. The transverse part of the differential vanishes by invariance under \(\Gamma\). The side in these units is smoothly close to transverse radius one there, using the link normal distance. The full truncated inverse image over a sufficiently small base disk in these units is in the chosen ball, since \(g\) is one-to-one on the orbit and the transverse coordinate is bounded by the side. All these choices have strict margins. The same uniform approximations and regular side conclusions hold on \(W_j\) for large \(j\).
+We realize this particular fibre on $X_{ji}$ by filling each of its finitely many quotient points $z$ separately. Transport $g_j$ smoothly on compact regular sets, with a smooth uniform approximation elsewhere. Its level $v$ persists on the compact regular piece, where it is symplectic with its complex orientation. At $z$ use orbifold coordinates $(u,y)$ with $u=c_z(g_j-v)$ and the metric standard at the origin, for a complex constant $c_z\ne0$. This choice is possible by the equivariant inverse function theorem. In distance units $h_i\downarrow0$ sufficiently slowly, the smooth approximants there converge to $\C\times\C^2/\Gamma_z$ with first coordinate $u/h_i$. Arrange by the same slow choice that the transported functions in this coordinate differ by $o(1)$ from the first coordinate, smoothly on fixed regular shells and uniformly inside. Outside these boxes the entire level is the transported punctured fibre up to isotopy, with no other components, and is symplectic. Indeed for each fixed small box size this follows by compactness away from the level, and regular convergence on the part of the level outside the boxes. Take the diagonal over a decreasing sequence of sizes. The compact pieces for different sizes differ only by product collars.
 
-For this fixed \(j\) approximate the two real components of the normalized \(g_j\) by harmonic functions on \(X_{ji}\) on a slightly smaller large ball. Holomorphic functions on \(W_j\) are weakly harmonic by the Lipschitz bounds and zero capacity. Here are details of the approximation. Cut the limit function off near the singular set by zero capacity and transfer to the smooth manifolds on an intermediate ball, with a fixed outer cutoff on a larger ball. Choose the inner cutoffs diagonally so the functions and gradients converge strongly on the intermediate ball, meaning convergence on compact regular subsets with no missing \(L^2\) mass. The Dirichlet pairing there with any unit-energy element of \(W^{1,2}_0\) tends uniformly to zero. Otherwise extend the offending tests by zero, use the scalar Sobolev bound for their \(L^2\) norms, and take a weak limit on compact regular sets. It has finite energy on the larger ball by lower semicontinuity and vanishes outside the closed intermediate ball. By zero capacity it is an admissible test for the limit harmonic function on the larger ball. Strong convergence of the transported gradients passes the pairing to the limit, a contradiction. Thus the energy cost of harmonic replacement tends to zero. The scalar Sobolev bound for zero boundary tests is available by noncollapse, using balls well inside the larger ball. The convergence is uniform on smaller balls and smooth on regular compact subsets. Furthermore
-\[
-                          \sup|\db f_{ji}|\longrightarrow0
-\]
-on a still smaller ball, where \(f_{ji}\) is the complex harmonic approximation. The \(L^2\) norm tends to zero by smooth convergence, bounded gradients and volume convergence. The norm squared is subharmonic by Kähler identities and Bochner. The product closeness was fixed sufficiently small to apply the inputs of Chapter~\ref{ch:slice}, with extra room for all the ball shrinkings. In this comparison the outer number \(I\) on \(X_{ji}\) is precisely the chosen \(w_S\) from \(C\). This uses the double transport of the regular side and the small homotopy in Section~\ref{short2:measure}. In particular \(\sqrt{|I|}\le M_C\). We may and do choose the original tests on \(C\) on this very disk.
+Inside each box take a harmonic approximation $f_i$ to $u/h_i$ as in Chapter~\ref{ch:slice}. Choose $w_i\to0$ giving a full symplectic fibre by Proposition~\ref{slice:symplectic}, first working in each fixed small target disk. Replace the transported normalized function by $f_i-w_i$ near the centre. Interpolate on $1<|y|/h_i<2$ for $|u|/h_i<1$, where the two functions are smoothly close to the projection. The level stays transverse and symplectic there. Close the cutoff in $1<|u|/h_i<2$, where the uniform approximation keeps the level absent. These boxes and cutoffs can be specified by continuous coordinate norms with smooth approximations inside and transported smooth coordinates on the regular shell. Return to the original base coordinate after each replacement. Thus $v$ is a regular value, and the changes, uniformly $o(1)$ and fixed near the outer side, preserve $I$. Each small piece gives exactly $w_{S_z}$ by the same homotopy on a fixed small tube at $z$. The local degrees are positive.
 
-Delete from this interior base disk small neighborhoods of the finitely many exceptional values on \(W_j\) with total area less than a quarter of that of the disk. There remain good filling values on \(X_{ji}\) with a subsequence tending to an ordinary value of \(g_j\). The disk may be taken with closure in the working base and with all the stated margins. Cut the limit fibre near its finitely many quotient points. The compact piece \(L\), including collars on both sides of its cutting boundaries, persists smoothly inside the filling fibres, by regular convergence and transversality. All remaining pieces are in the separate small tubes at the deleted points. Indeed outside these neighborhoods the full limiting fibre is regular and compact, and uniform convergence excludes any other part by compactness. On each small tube the intersection with the cutting side is a single spherical space form.
-
-The filling is connected. As each added piece can meet the regular piece along only one connected boundary, the regular piece is connected and no closed component is left over. Mayer--Vietoris over the rational homology spheres makes \(H^1(L)\) a summand in the first cohomology of the filling. In degree two the intersection lattice over \(\R\) is the orthogonal sum for the pieces, proving \eqref{short2:L}. If \(p_L\) denotes a vector of periods in a fixed basis on \(L\), we have
+The resulting fibre has no closed components by Lemma~\ref{slice:noclosed}, since it is symplectic, has trivial normal bundle and lies in a shrinking ball in the original units. Its single outer boundary therefore gives a connected weak filling. The argument at the end of Chapter~\ref{ch:slice} gives zero first real cohomology and a negative definite intersection form. Each attached piece meets the compact part $L$ in just one rational homology sphere, so $L$ is connected. Mayer--Vietoris makes its first cohomology a summand and splits the degree-two pairing orthogonally. This proves \eqref{short2:L} and, in a fixed period basis on $L$,
 \begin{equation}\label{short2:split}
              -I= B_L(p_L,p_L)+\sum_{z}(-w_{S_z}),
                 \qquad B_L>0,\qquad -w_{S_z}\ge0 .
 \end{equation}
-The last sum is over deleted points, counted separately. The signs follow from the orthogonal splitting, with positive local degree on the singular strata by holomorphicity of \(g_j\). The interpretation of the small-tube numbers follows from the same collar homotopy, since the values and maps converge on the cutting annuli. Formula \eqref{short2:split} proves the stated bounds on that fibre.
-
-The assertions apply to fixed cycles and singular points of any ordinary fibre. Transport along a fixed path in the regular values, using the compact regular core of the fibres for cycles, and the lifted path of each marked point for the transverse number. This requires only finitely many homologies and tube comparisons for the fixed \(j\). The subsequence used to choose the good value causes no uniformity problem in \(i\). For any fixed tests, failure of an eventual bound would give a subsequence with unbounded ratios (or nonzero numerator over zero), to which the same selection and transport from a limiting ordinary value apply.
+Since $\sqrt{|I|}\le M_C$, this gives both bounds at any fixed ordinary fibre. The construction is independent of the class tested.
 
 \begin{proof}[Completion of the proof of Proposition~\ref{short2:collarmeasure}]
-Choose an interval of values near one for \(t_j\) with closure avoiding the radial values of all the finitely many exclusions in all the tubes. Its width may depend on \(j\). The open band is \(B_j\). In each tube the band in the regular set is a bundle over a planar annulus with fibre homotopy equivalent to \(L\). Its second cohomology injects into the second cohomology of a fibre by \eqref{short2:L} and the cohomology sequence of a mapping torus. Equivalently the second homology is generated by fibre cycles. Every singular curve meeting this band there meets an ordinary fibre, and one can transport it to the disk used in \eqref{short2:split} by avoiding critical values.
+Choose an interval of values near one for \(t_j\) with closure avoiding the radial values of all the finitely many exclusions in all the tubes. Its width may depend on \(j\). The open band is \(B_j\). In each tube the band in the regular set is a bundle over a planar annulus with fibre homotopy equivalent to \(L\). Its second cohomology injects into the second cohomology of a fibre by \eqref{short2:L} and the cohomology sequence of a mapping torus. Equivalently the second homology is generated by fibre cycles. Every singular curve meeting the band there meets an ordinary fibre to which \eqref{short2:split} applies.
 
 Glue these tubes to the transported smooth core using slightly overlapping shells. On each overlap the first cohomology comes from the base annulus, since the side fibre is a rational homology three-sphere. It is thus supplied by the tube. Mayer--Vietoris shows that the core and the tube fibre cycles together generate the second homology of the regular band. The core periods are bounded by \(M_C\) using the transported radial isotopy and a fixed linear change of basis. Each relation in this homology uses only a compact regular chain and so holds on all sufficiently late \(X_{ji}\). This proves the proposition. If the link has no singular circles, only the smooth core is needed.
 \end{proof}
@@ -445,10 +442,22 @@ Its image in \(H_4(W,\Sigma)\) vanishes since \(H_4(W)=0\) and the real dimensio
 \end{proof}
 
 \begin{lemma}\label{short2:T12}\label{short2:stein}
-Let \(W\) be good, of Euclidean volume growth, with \([\omega]=0\). Then \(W\) has no positive-dimensional compact analytic subsets and \(H_4(W)=0\).
+Let \(W\) be good with Euclidean volume growth and \([\omega]=0\). Then \(W\) is Stein. In particular it has no positive-dimensional compact analytic subsets and \(H_4(W)=0\).
 \end{lemma}
 \begin{proof}
-The first assertion is Lemma~\ref{short2:kahlerclass}. Blow down to a cone along any converging sequence. Approximate the finite list of positive-degree homogeneous coordinates of a cone embedding by the holomorphic functions of Proposition~\ref{short2:functions}. The resulting maps on \(W\) separate an inner ball of radius \(cR_j\) from the sphere of radius \(R_j\) by the norm in the target, for some fixed \(c>0\) and all large \(j\). This follows by uniform convergence and positive minimum on the unit sphere of the cone. The part of the preimage of a separating Euclidean open ball inside that sphere maps properly to the open ball. All fibres are finite by the first assertion. Such a space is Stein by the finite mapping theorem. Thus every compact subset of \(W\) is contained in a Stein open subset of complex dimension three. The homotopy dimension bound for Stein spaces of Narasimhan and Hamm \cite{arXiv-2410.04291} gives the claim.
+Write \(r=d(p,\cdot)\). On any compact ball use \eqref{short2:nerveA} with $c=0$ to get a bounded primitive of $\omega$ on its regular part. Indeed $[\omega]=0$ makes the finite cocycle a coboundary on a refinement, as in Lemma~\ref{short2:compactclass}. For all sufficiently large \(R\) there is on \(B_{2R}(p)\) a Lipschitz potential \(u_R\) for \(\omega\) with
+\[
+                     \sup |u_R-r^2/4|=o(R^2).
+\]
+Indeed apply Sections~\ref{kah:S3}--\ref{kah:S6} in units \(R\). Along any sequence tending to infinity a subsequence converges to a cone, with a uniform positive lower volume ratio. These and the primitive on a fixed larger multiple of the ball are all that is used in Lemma~\ref{kah:init}. No initial bound on the primitive is required. The iteration is in fixed units. Each potential is strictly plurisubharmonic. In a local embedding \(F\), the difference \(u_R-\epsilon|F|^2\) is plurisubharmonic on the regular part for small \(\epsilon>0\) by the local gradient bound for the coordinates. This extends by continuity and normality \cite{FN}.
+
+Take \(R_j=2^j\), starting sufficiently late, and put
+\(F_j=R_j u_{R_j}-R_j^3/56\). On \(R_j/2\le r\le R_j\) use \(\max(F_j,F_{j+1})\), using the first function alone in the initial inner ball. Indeed
+\[
+             F_{j+1}-F_j=R_j(r^2/4-R_j^2/8)+o(R_j^3)
+\]
+is negative near the inner end and positive near the outer end. The pieces agree across seams and \(F_j\ge cR_j^3\) on the indicated annulus. This gives a continuous strictly plurisubharmonic exhaustion. Apply Narasimhan's theorem \cite{Nar} and the homotopy dimension bound for Stein spaces \cite{arXiv-2410.04291}.
+
 \end{proof}
 
 Here is the implication of the preceding results for a \emph{fixed} complete good limit \(W\). In the statement, the measurements \(M_C\) are at the blow-down scales in \eqref{short2:double}, with consistent choices of the core and tube transports.
@@ -495,35 +504,33 @@ If no common positive threshold existed, take \(\delta_j\downarrow0\) and cones 
 \end{proof}
 
 \begin{lemma}\label{short2:T15}\label{short2:block}
-Fix \(\delta\le\delta_0\). There is \(K_\delta<\infty\) independent of the positive integer \(m\) such that for every fixed \(m\), on any smooth sequence tending to any cone of \(\cW\) at scale one, eventually
+Fix \(0<\delta\le\delta_0\). There is \(K_\delta<\infty\) independent of the positive integer \(m\) such that for every fixed \(m\), on any smooth sequence tending to any cone of \(\cW\) at scale one, eventually
 \begin{equation}\label{short2:blockeq}
              N_\delta(y,1;\alpha)
                      \le K_\delta N_\delta(y,2^{-m};\alpha)
 \end{equation}
-for every real class. Here \(y\) tends to the vertex.
+for every real class. The reverse comparison, with the same constant, holds as well. Here \(y\) tends to the vertex.
 \end{lemma}
 \begin{proof}
-If this fails there are \(m_j\), cones \(C_j\to C\), and sequences tending to each fixed \(C_j\) with ratios exceeding \(j\). On \(C_j\) take the core cycles, collars and projection approximations from \(C\), and take their dilates by \(2^{-m_j}\) in \(C_j\). On the smooth sequence converging to this fixed \(C_j\), the two transported lists from \(C\) have identical absolute periods and transverse intersection numbers for all sufficiently late indices. For the cycles this uses the compact homology swept by the dilation in the regular part of \(C_j\). For the sides, the full path of dilates for this fixed \(j\) has compact regular collars. Over small subintervals the moving side and projection are compared by the homotopy in Section~\ref{short2:measure}. A finite chain of subintervals suffices. Only continuity of the projections is needed inside the tubes, and uniform approximation there on the smooth manifolds. These projections on \(C_j\) need not be submersions in the interior.
+If this fails there are \(m_j\), cones \(C_j\to C\), and sequences tending to each fixed \(C_j\) with ratios exceeding \(j\). On \(C_j\) take the core cycles, collars and projection approximations from \(C\), and take their dilates by \(2^{-m_j}\) in \(C_j\). On the smooth sequence converging to this fixed \(C_j\), the two transported lists from \(C\) have identical absolute periods and transverse intersection numbers for all sufficiently late indices. For the cycles this uses the compact homology swept by the dilation in the regular part of \(C_j\). For the sides, the full path of dilates for this fixed \(j\) has compact regular collars. Over small subintervals the moving side and projection are compared by the homotopy in Section~\ref{short2:measure}. A finite chain of subintervals suffices. Only continuity of the projections is needed inside the tubes, and uniform approximation there on the smooth manifolds. The closeness needed on each subinterval is a condition on maps and collars. The resulting equalities therefore hold simultaneously for all real classes. The projections on \(C_j\) need not be submersions in the interior.
 
-Now select one sufficiently late smooth member for each \(j\), after this equality holds. Choose it so close to \(C_j\) in \emph{both} scale units that the two diagonal sequences converge to \(C\) with the prescribed transports. This is possible because the inner identifications of \(C_j\) with \(C\) are exactly the same in their own scale units, by dilation of \(C_j\). The first comparison in \eqref{short2:equiv} at the outer scale and the second at the inner scale bound the ratios on this diagonal sequence, a contradiction. Thus there is no accumulation of comparison constants over the \(m\) steps.
+Now select one sufficiently late smooth member for each \(j\), after this equality holds. Choose it so close to \(C_j\) in \emph{both} scale units that the two diagonal sequences converge to \(C\) with the prescribed transports. This is possible because the inner identifications of \(C_j\) with \(C\) are exactly the same in their own scale units, by dilation of \(C_j\). The first comparison in \eqref{short2:equiv} at the outer scale and the second at the inner scale bound the ratios on this diagonal sequence, a contradiction. The same argument exchanges the two scales since the intermediate equality is exact. Thus there is no accumulation of comparison constants over the \(m\) steps.
 \end{proof}
 
-Fix a member \(Z\) of \(\cW\) with any chosen realizing sequence of smooth rescalings, denoted for now by \(X_i'\) with forms \(\omega_i'\). Choose approximating centers \(y_i\) for \(y\in Z\) by Gromov--Hausdorff approximations on increasing compact sets, using the same choice for all radii. Write
+For a fixed realizing sequence with K\"ahler forms $\omega_i'$ choose centers $y_i\to y$ independently of the radius and put
 \[
-          n_\delta(y,s)=\limsup_i N_\delta(y_i,s;\omega_i').
+ n_\delta(y,s)=\limsup_i N_\delta(y_i,s;\omega_i').
 \]
-If another center on the sequence is used at distance \(o(1)\) at a fixed scale, a decrease of \(\delta\) by a factor two covers the change. All dyadic scales below refer to distances in the fixed limit \(Z\).
 
-\begin{proposition}\label{short2:T16}\label{short2:centered}
-For each \(y\) and each \(\delta\le\delta_0\), \(n_\delta(y,2^{-k})=0\) for all sufficiently large \(k\).
+\begin{proposition}[Vanishing in either direction]\label{short2:T16}\label{short2:centered}
+Fix $0<\delta\le\delta_0$. Let smooth approximants converge at $y_i$ to $(Z,y)$ in given distance units. Use $s_k=2^{-k}$, or $s_k=2^k$ if $Z$ has Euclidean volume growth. For any real classes $\alpha_i$ put
+\[
+       q_k=\limsup_i N_\delta(y_i,s_k;\alpha_i).
+\]
+If $q_k=O(2^{-\epsilon k})$ for some $\epsilon>0$, then $q_k=0$ for all sufficiently large $k$. In particular $n_\delta(y,2^{-k})=0$ eventually.
 \end{proposition}
 \begin{proof}
-Choose \(m\) with \(K_\delta 2^{-2m}<1\). For every sufficiently large \(k\),
-\[
-                  n_\delta(y,2^{-k})
-                     \le K_\delta n_\delta(y,2^{-k-m}).
-\]
-Otherwise along a failing sequence \(k\to\infty\), choose the smooth indices sufficiently late at each fixed pair of radii to retain the strict failure and realize convergence to a tangent cone at scale \(2^{-k}\). This violates Lemma~\ref{short2:block}. Iterate towards zero and use \eqref{short2:size}. All the limits in \(i\) defining the measurements precede this iteration.
+Choose $m$ with $K_\delta 2^{-\epsilon m}<1$. We claim $q_k\le K_\delta q_{k+m}$ for all sufficiently large $k$. Otherwise pass to failures $k\to\infty$ for which $Z$ in units $\max(s_k,s_{k+m})$ converges to a cone based at its vertex. For each fixed pair of radii take $i$ sufficiently late both to retain the strict failure and to realize this same conical limit on the diagonal. This is possible by the definition of the two upper limits. It contradicts Lemma~\ref{short2:block}, using its reverse comparison for the outward direction. Iterating the claim gives $q_k\le C2^{-\epsilon k}(K_\delta 2^{-\epsilon m})^l$ for every $l\ge1$. Apply \eqref{short2:size} to $\omega_i'$ in the inward direction for the last assertion.
 \end{proof}
 
 \section{Moving centers}\label{short2:moving}\label{short2:S10}
@@ -540,149 +547,147 @@ at the pointed centers, then all compact regular periods of \(\alpha_i\) tend to
 Choose a subsequence of dyadic blow-down radii \(R_j\) giving a cone \(C\). For all sufficiently large fixed \(j\) the comparisons \(M_C\le K N_\delta(y_i,R_j;\cdot)\) in those scale units hold for sufficiently late \(i\), using the double transports. Otherwise diagonal selection gives a smooth sequence tending to \(C\) contradicting Lemma~\ref{short2:delta}. The constants can be taken bounded on that diagonal by the same contradiction argument. Thus \eqref{short2:outerzero} holds, and Proposition~\ref{short2:propagate} applies.
 \end{proof}
 
-Suppose a point in some member of \(\cW\) is not good. Let \(\Theta_*\) be the supremum of densities at all such points, with density defined by
-\[
-        \Theta(x)=\lim_{s\downarrow0}\frac{\vol B_s(x)}{\omega_6 s^6},
-\]
-where \(\omega_6\) is the Euclidean unit ball volume. Choose \(x_j\in Z_j\in\cW\) not good with \(\Theta(x_j)\to\Theta_*\). For each \(j\) fix a smooth realizing sequence and center choices as in Section~\ref{short2:uniform}. Fix \(0<\delta<\delta_0/4\). By Proposition~\ref{short2:centered}, choose dyadic \(t_j\to0\), \(jt_j\to0\), so that
-\begin{equation}\label{short2:choose}
- \frac{\vol B_{jt_j}(x_j)}{\omega_6(jt_j)^6}\ge\Theta(x_j)-1/j,
- \qquad
- n_{\delta/j}(x_j,s)=0 \quad \text{at every dyadic }s\le jt_j .
+For the next two estimates consider a sequence of balls $B_{R_j}(x_j)$ in the original smooth manifolds with $R_j\downarrow0$. Use the following hypothesis.
+\begin{equation}\label{short2:gooddown}
+ \begin{gathered}
+  \text{Every pointed limit at centers }d(y_j,x_j)=O(R_j)\\
+  \text{in units }0<s_j=O(R_j)\text{ is good.}
+ \end{gathered}
 \end{equation}
-
-Every pointed limit of the spaces \(Z_j\) centered at \(y_j\in B_{t_j}(x_j)\), in distance units \(r_j\le t_j\), belongs to \(\cW\), has Euclidean growth and is good. In fact by ball inclusion and monotonicity the volume ratio at infinity of the limit is at least \(\Theta_*\). If any point of the limit is not good, its density is at most \(\Theta_*\), so all volume ratios about it are equal. The resulting cone is good, a contradiction. The cone center in this reasoning need not be the pointed center. This argument avoids any discreteness assumption on densities.
+Include all subsequences. All such limits have Euclidean volume growth. We do not yet assume this hypothesis for arbitrary balls. Let $\beta_j$ be any smooth closed real two-forms with $|\beta_j|\le 2$, including the case $\beta_j=\omega_j$. Write
+\[
+  M_\delta(y,s)=\max\{N_\delta(y,s;\omega_j), N_\delta(y,s;\beta_j)\}.
+\]
 
 \begin{proposition}\label{short2:T18}\label{short2:allcenters}
-For all sufficiently large \(j\), every \(y\in B_{t_j}(x_j)\) and every dyadic \(s\le t_j\) satisfy \(n_\delta(y,s)=0\).
+Assume \eqref{short2:gooddown}. Fix $0<\delta\le\delta_0$ and $\epsilon>0$. There are $\delta'>0$ and $C$ such that eventually for every $y\in B_{64R_j}(x_j)$ and $0<s\le R_j$,
+\begin{equation}\label{short2:subpower}
+        M_\delta(y,s) \le C(R_j/s)^\epsilon M_{\delta'}(x_j,R_j) .
+\end{equation}
 \end{proposition}
 \begin{proof}
-Otherwise choose such \(y_j\) with a failure, and at that same center take the largest failing dyadic radius \(r_j\le t_j\). Then \(r_j/t_j\to0\). Indeed if the ratios were bounded below, the tests would be included in the centered ones in \eqref{short2:choose} at the same radius for large \(j\), since \(1/(\delta/j)\) absorbs the shift of center in scale units. Put \(a_j=n_\delta(y_j,r_j)>0\).
-
-Pass to a limit \(W\) at this center and scale, which is good as just proved. Choose a diagonal sequence of smooth approximants with distances further divided by \(r_j\). Let \(\omega'_j\) be their Kähler forms in these final units and use the additional class
+If this fails, pass to a subsequence with $\delta'=\delta/j$ and $C=2j$ failing at centers $y_j$. Write $N(t)=M_\delta(y_j,t)$. Take $0<s_j\le R_j$ with
 \[
-                         \alpha_j=(r_j^2/a_j)\,\omega'_j .
+ s_j^\epsilon N(s_j)\ \ge\ \tfrac12\sup_{0<t\le R_j}t^\epsilon N(t)
+                 >j R_j^\epsilon M_{\delta/j}(x_j,R_j).
 \]
-We can retain \(N_\delta(y_j',1;\alpha_j)\ge 1/2\) on these approximants. For every fixed dyadic \(R\ge2\) both measurements in Lemma~\ref{short2:external} tend to zero. Indeed \(Rr_j\le t_j\) eventually and the two scalar factors relative to the original smooth realizations of \(Z_j\) are fixed before choosing the smooth index for this \(j\). Use finitely many larger radii at a time, with their number tending to infinity. Lemma~\ref{short2:external} contradicts the retained measurement.
-\end{proof}
+The supremum is finite by \eqref{short2:size}. We have $s_j/R_j\to0$. Indeed at comparable radii all the tests above are controlled by the tests at $x_j,R_j$ with a fixed smaller threshold and a fixed factor for the cycle mass.
 
-We record explicitly a consequence of this order of choices. If \(y_j\in B_{t_j}(x_j)\), \(r_j=o(t_j)\) are dyadic and \(c_j\) are \emph{any} fixed real numbers at stage \(j\), then on diagonal smooth approximants in these units we can require
-\begin{equation}\label{short2:any}
-         N_\delta(y'_j,R;\omega'_j)+N_\delta(y'_j,R;c_j\omega'_j)\to0
-\end{equation}
-for every fixed dyadic \(R\ge 2\). These requirements hold on taking the smooth index sufficiently large for each finite set of radii. By Lemma~\ref{short2:external} every period on a fixed compact regular cycle of the pointed limit tends to zero for the classes \(c_j\omega'_j\). We will combine this with further requirements on the same diagonal choices. In particular there is no assertion of uniform convergence to zero for classes scaled by a factor chosen \emph{after} the smooth index.
+In units $s_j$ take a limit at $y_j$. It is good by \eqref{short2:gooddown} and has Euclidean volume growth. For each fixed $k\ge0$,
+\[
+ \limsup_j N(2^k s_j)/N(s_j)\le 2\cdot2^{-\epsilon k}.
+\]
+By Proposition~\ref{short2:centered} applied outwards to each of $\omega_j,\beta_j$ divided by $N(s_j)$, this upper limit is zero for all sufficiently large $k$. The same vanishing holds for $s_j^{-2}\omega_j$ since $N(s_j)\le C_\delta s_j^2$. Lemma~\ref{short2:external} now forces both normalized measurements to tend to zero at scale one. Their maximum is one.
+
+\end{proof}
 
 \section{Localization of the distance from exact forms}\label{short2:localization}\label{short2:S11}
 
-On smooth manifolds put
-\[
-             E(\alpha;y,s)=\inf_{\lambda}
-                 \|\alpha-\dd\lambda\|_{L^2(B_s(y))}
-\]
-for smooth one-forms on neighborhoods of the closed ball. This quantity is monotone under ball inclusion. We first give a gluing criterion which places no bound on the size of \(\alpha\).
+The gluing estimate below has no bound on the size of the two-forms. Its rate comes from summing squared errors over a cover of the singular curves.
 
 \begin{lemma}\label{short2:T19}\label{short2:glue}
-Let smooth approximants converge to a good \(W\), at center \(y\). Assume the periods of smooth closed two-forms \(\alpha_i\) tend to zero on each fixed compact regular two-cycle of \(B_4(y)\). Suppose that for some fixed \(0<\gamma<1\),
+Let smooth approximants converge to a good $W$ at $y_i\to y$. Let $\alpha_i$ be smooth closed real two-forms whose periods on all fixed compact regular two-cycles of $B_4(y)$ tend to zero. Write
 \[
-              \sup_{z\in B_4(y_i)} E(\alpha_i;z,\gamma)\to0 .
+     D(h)=\limsup_i\sup_{z\in B_4(y_i)} E(\alpha_i;z,h).
 \]
-Then \(E(\alpha_i;y_i,1)\to0\).
+Then
+\begin{equation}\label{short2:smallscale}
+   \limsup_i E(\alpha_i;y_i,1)
+                   \le C\liminf_{h\downarrow0} D(h)/h .
+\end{equation}
 \end{lemma}
 \begin{proof}
-Take a fixed finite \(h\)-net on \(\ov B_3(y)\), with \(h\) sufficiently small depending on \(\gamma\) and the constants of Theorem~\ref{pri:T1}. Use the corresponding centers on the approximants. Use letters \(a,b,d,\ldots\) for the labels. On the \(\gamma\)-balls choose \(A_a\) with \(\|\alpha_i-\dd A_a\|_2=o(1)\). Suppress the varying index. Use the flag complex \(K\) of edges with limiting distances \(<6h\). On an edge the one-form \(A_a-A_b\) has exterior derivative tending to zero in \(L^2\) on a ball of radius \(\gamma/2\) about one endpoint. The interior estimate of Chapter~\ref{ch:pri} gives smooth \(f_{ab}=-f_{ba}\) on the \(100h\) balls of the two endpoints such that
-\[
-                        A_a-A_b-\dd f_{ab}=o_{L^2}(1).
-\]
-Use a slightly smaller ball for smooth approximation if necessary. On each triangle, scalar Poincaré gives constants \(c_{abd}\) with
-\[
-                     f_{ab}+f_{bd}+f_{da}=c_{abd}+o_{L^2}(1)
-\]
-on the \(10h\) balls of all its vertices. The constants can be chosen alternating. Their coboundary is \(o(1)\), using a common ball of positive volume for each tetrahedron. On the fixed finite complex project them to actual cocycles, with change \(o(1)\). Their sizes can be unbounded.
+Assume the right side finite. Fix a small $t$ with disjoint $10t$-balls at the finitely many non-orbifold points $q$ of $\ov B_3(y)$. Transport centers to the approximants, suppressing the index. First work on $B_2(y_i)$ outside the closed $t/16$-balls at $q$. Keep $t$ fixed and take $h$ sufficiently small depending on $t$, then $i$ sufficiently large. Constants in the estimates are independent of $t,h$.
 
-Use smooth partitions \(\phi_a\) on a neighborhood of \(\ov B_{5/2}(y_i)\) supported within radius \(2h\) of the corresponding centers, with gradient bounded by \(C/h\). Define
+Take a maximal $h$-separated set $z_a$ on $\Sigma\cap\ov B_{5/2}(y)$ outside the $t/32$-balls. The tubular bound gives $O(h^{-2})$ centers. Their $5h$-balls have bounded overlap. Let
 \[
-             A=\sum_a\phi_a A_a+\sum_{a,b}\phi_b f_{ab}\dd\phi_a .
+        e=\sup_{z\in B_4(y_i)} E(\alpha_i;z,Lh)+1/i
 \]
-Then, writing \(\Phi(c)\) for \eqref{short2:whitney},
+with $L>500$ large enough that Theorem~\ref{pri:T1} at radius $(L-20)h$ gives control on radius $120h$. Choose $A_a$ on $B_{Lh}(z_a)$ with $\|\alpha_i-\dd A_a\|_2\le e$.
+
+Write $\rho$ for distance to $\Sigma$ truncated at one, using one for the empty set. Use smooth uniformly Lipschitz approximations $\rho_i$ by smoothing distances to approximating nets. On the exterior $\rho_i\ge h/8$ inside $B_3(y_i)$ take a single $A_0$ with error $o_i(1)$. Indeed this region lies in the transport of a compact smooth domain in $B_4(y)\cap\cR$ chosen with margins. On the domain subtract a linear combination of fixed smooth closed forms dual to basis cycles. The coefficients tend to zero and the remainder is exact. Put $m=e+o_i(1)$, including this error.
+
+At $z_a$ use regular shells in orbifold normal coordinates $(u,v)$ along and normal to the stratum, with $\rho=|v|$. For fixed $t$ and small $h$ their metrics in units $h$ can be taken arbitrarily close to the Euclidean product on fixed shells, then transported for large $i$. On $|u|<200h$, $h/4<|v|<5h$, the difference $A_a-A_0$ is within $Chm$ of a gradient on a slightly smaller shell. Lift to the fixed product in units $h$ and use the absolute Hodge decomposition on a smooth intermediate domain retracting to $S^3$. Its first real cohomology vanishes, and metric comparison suffices. Average the function over the group. Subtract its differential from $A_a$, cutting the function off beyond the region needed. Thus
+\[
+       \|A_a-A_0\|_{L^2(B_{70h}(z_a)\cap\{h/2\le\rho_i\le3h\})}\le Chm .
+\]
+
+For each inner pair at distance at most $11h$ use Theorem~\ref{pri:T1} to choose $f_{ab}=-f_{ba}$ with
+\[
+       \|A_a-A_b-\dd f_{ab}\|_2\le Chm
+\]
+on both $100h$-balls. At each center fix a regular ball $P_a$ of radius $h/20$ at normal distance $3h/2$ over the center. Normalize $f_{ab}$ by mean zero on $P_a$ for one ordering. On the product shell $|u|<30h$, $3h/4<|v|<5h/2$ at $z_a$ its differential has norm at most $Chm$ by comparison with $A_0$. Hence $\|f_{ab}\|_2\le Ch^2m$ there by scalar Poincar\'e. This shell contains every $P_d$ for $d$ adjacent to both labels, and the part of the $5h$-ball overlap with $h\le\rho_i\le2h$. For each inner triangle the sum $f_{ab}+f_{bd}+f_{da}$ is thus bounded by $Ch^2m$ in $L^2(P_a)$. Its gradient has norm at most $Chm$ on $B_{15h}(z_a)$. Scalar Poincar\'e gives the same $Ch^2m$ bound on $B_{5h}(z_a)$ by the volume fraction of $P_a$. With $f_{a0}=f_{0a}=0$ we already have the required pair and triangle bounds on the overlaps used with the exterior.
+
+Take a partition $\phi_a$ with gradients $O(1/h)$, on the $5h$-balls and the exterior, with $\phi_0=0$ for $\rho_i\le h$ and $\phi_0=1$ for $\rho_i\ge2h$. The balls cover the remaining region with a margin by the net choice. Put
 \begin{equation}\label{short2:patch}
-                         \alpha_i-\dd A=\Phi(c)+o_{L^2}(1).
+          A=\sum_a\phi_a A_a+\sum_{a,b}\phi_b f_{ab}\,\dd\phi_a .
 \end{equation}
-In fact the terms containing \(\dd\phi_a\wedge A_a\) cancel up to the errors by the edge relation. The remaining sum is \(\sum f_{ab}\dd\phi_a\wedge\dd\phi_b\). Insert \(\sum\phi_d=1\) and use the triangle relation, since terms with only one of the indices \(a,b\) in the coefficient cancel.
+In $\alpha_i-\dd A$ the terms beyond the average of the local errors are
+\[
+ -\sum_{a,b}\phi_b\,\dd\phi_a\wedge(A_a-A_b-\dd f_{ab}),
+ \qquad \sum_{a,b,d}\phi_d(f_{ab}+f_{bd}+f_{da})\dd\phi_a\wedge\dd\phi_b .
+\]
+Indeed $\sum\dd\phi_a=0$. Each term has norm $O(m)$. Bounded overlap and the count of balls give a total error at most $Ch^{-1}m$.
 
-Take \(V=B_{9/4}(y)\) and the fixed map \(P:V\to |K|\) from a partition on the limit with the same support radii. On each compact regular cycle of \(V\) the transported smooth partition maps are homotopic to \(P\), since active labels of both span a simplex. The pairing of \(P^*[c]\) against such a cycle tends to zero. For the error in \eqref{short2:patch}, use a smooth compactly supported dual closed four-form on \(V\cap\cR\) representing the Poincaré dual of the cycle, and transport it on a compact regular neighborhood. Its \(L^2\) norm stays bounded. This justifies the pairing without restricting an \(L^2\) error to a surface. By \eqref{short2:inject}, the linear map from the finite-dimensional space of cocycles on \(K\) to \(H^2(V)\) has kernel exactly the simultaneous kernel of these regular periods. Finitely many of them suffice by finite dimensionality. Thus \(c=c^0+o(1)\), where \(P^*[c^0]=0\) on \(V\).
-
-We give the justification that the Whitney form of \(c^0\) is exact near \(\ov B_1(y_i)\). Take a finite basis of this fixed kernel. On the compact set \(\ov B_{3/2}(y)\) the classes pulled back from this basis vanish in Čech cohomology, by restriction from the locally contractible open set \(V\). Use first a finite cover by small open sets with labels of the net, contained with margins in the \(2h\)-balls and giving a nerve map into \(K\) homotopic to \(P\). For instance use slightly smaller net balls with radii strictly between \(h\) and \(2h\). On some finite common refinement all these cocycles are coboundaries. Shrink the refinement while retaining a cover, and use a finite collection of smaller metric balls with closures in its sets, grouped by their labels. One can arrange positive margins, so the corresponding balls on the approximants cover a neighborhood of \(\ov B_1(y_i)\), and any intersecting collection there is mapped to a simplex of the refinement nerve. Otherwise a converging sequence of intersection points in \(\ov B_{3/2}(y)\) violates the closure condition. The resulting partition map, composed with the label map to \(K\), is homotopic to the original one by linear interpolation. Hence the smooth Whitney class vanishes on this neighborhood for each basis element and for \(c^0\) itself. The remaining \(o(1)\) coefficients contribute \(o(1)\) in \(L^2\) by the uniform partition bounds. This and \eqref{short2:patch} prove the lemma.
+Finally use a primitive $A_q$ with error at most $e'=\sup_{z\in B_4(y_i)} E(\alpha_i;z,9t)+1/i$ on each $9t$-ball at an exception within $5/4$ of $y$. Apply Lemma~\ref{short2:annulus} on the approximants to $A_q-A$. Subtract a gradient from $A_q$, extending its function by cutoff beyond the interpolation region. This gives an $L^2$ difference on that region at most $C_qt(h^{-1}m+e')$. Interpolation with a cutoff of gradient $O(1/t)$ proves
+\[
+           \limsup_i E(\alpha_i;y_i,1)\le C(h^{-1} D(Lh)+D(9t)).
+\]
+Take the lower limit as $h\downarrow0$, then send $t$ to zero. Indeed $D(9t)\to0$ by monotonicity and finiteness of the right side of \eqref{short2:smallscale}.
 \end{proof}
 
-For the fixed smooth realizations of the \(Z_j\) of Section~\ref{short2:moving}, put
-\[
-    D_j(y,s)=\limsup_i E(\omega_{ji};y_{ji},s),
-\]
-in the metrics realizing \(Z_j\), with \(\omega_{ji}\) their Kähler forms. Thus \(D_j(y,s)\le C s^3\). At \(x_j\) it is strictly positive for every sufficiently small \(s>0\), by the sufficient condition of Corollary~\ref{kah:T11}. Indeed if the distances tend to zero, the interior primitive estimate of Chapter~\ref{ch:pri} gives primitives of the exact approximations with uniformly bounded \(L^2\) norm on a fixed smaller ball. A weak limit on a regular exhaustion gives a primitive of \(\omega\) there.
+\section{A quantitative estimate and the local primitive}\label{short2:finalstep}\label{short2:S12}
 
 \begin{proposition}\label{short2:T20}\label{short2:uniformglue}
-For every fixed \(0<\theta<1\) there is \(K_\theta\) such that for all sufficiently large \(j\), \(y\in B_{t_j/2}(x_j)\) and dyadic \(s\le t_j/j\),
-\begin{equation}\label{short2:glueineq}
-         D_j(y,s)\le K_\theta\sup_{z\in B_{5s}(y)}D_j(z,\theta s).
+Assume \eqref{short2:gooddown} and fix $0<\gamma<1$. There are $C<\infty$ and $\delta>0$ such that eventually
+\begin{equation}\label{short2:holder}
+   \frac{E(\beta_j;x_j,R_j)}{R_j^3}
+               \le C\left(\frac{M_\delta(x_j,R_j)}{R_j^2}\right)^\gamma .
 \end{equation}
 \end{proposition}
 \begin{proof}
-Otherwise pass to a subsequence of failures with positive left side \(d_j\) and right-hand supremum \(o(d_j)\). Choose a pointed limit \(W\) at these centers and scales \(s=s_j\). In the metrics divided by \(s_j^2\), take the classes
+Fix $0<\delta\le\delta_0$. Put $\epsilon=(1-\gamma)/2$ and $p=1+\epsilon$, so $p>1$ and $3-p>(2+\epsilon)\gamma$. Write $E(y,r)=E(\beta_j;y,r)$, $x=x_j$, $R=R_j$. Assume $E(x,R)>0$. Take a ball with $E(y,r)/r^p$ at least half its supremum over $r>0$, $d(x,y)+32r\le32R$. Put $\rho=r/R$ and $e=E(y,r)/r^3$. By volume comparison and $16r+32ur\le32r$,
 \[
-                      \alpha_j=\frac{s_j}{d_j}\,\omega_{ji}
-                         =\frac{s_j^3}{d_j}\,\omega'_j
+ \frac{E(x,R)}{R^3}\le 2\rho^{3-p}e,\qquad 0<e\le C,\qquad
+ E(z,ur)\le 2u^p E(y,r)\quad(d(y,z)<16r,\ 0<u\le1/2).
 \]
-on a diagonal sequence. The first factor compensates for the scaling of the \(L^2\) norm in degree two. Take the smooth indices so late that \(E(\alpha_j;y'_j,1)\ge1/2\) and that \eqref{short2:any} holds. This is possible using the limsup for the former and eventual bounds for the latter. We can require also that the supremum in Lemma~\ref{short2:glue} tends to zero with \(\gamma=\theta/2\). Indeed take a finite \(\theta s_j/8\)-net of the closed \(4s_j\)-ball in \(Z_j\), and use the eventual upper bounds at all these centers at radius \(\theta s_j\). Strict ball inclusions and sufficiently close approximation cover all the required smaller balls upstairs. All periods required in Lemma~\ref{short2:glue} tend to zero by \eqref{short2:any} and Lemma~\ref{short2:external}. This is a contradiction.
+
+For some fixed integer $L\ge1$, eventually
+\[
+          r^2 e\le L\max_{1\le k\le L} M_\delta(y,2^k r).
+\]
+Otherwise pass to failures with $L\to\infty$. In units $r$ take a limit at $y$, good by \eqref{short2:gooddown}. At each fixed dyadic multiple at least two the measurements tend to zero for $\alpha_j=\beta_j/(r^2e)$ and for $r^{-2}\omega_j$, since $e\le C$. Lemma~\ref{short2:external} gives vanishing of all compact regular periods of $\alpha_j$. The $L^2$ norm of a fixed two-form scales by $r^{-1}$, so the unit error of $\alpha_j$ is one whereas its error on every $u$-ball as above is at most $2u^p$. Lemma~\ref{short2:glue} bounds the upper limit of the unit errors by $C\liminf_{u\downarrow0}2u^{p-1}=0$, a contradiction.
+
+Now Proposition~\ref{short2:allcenters} and direct comparison of tests when $R<2^kr\le2^LR$ give
+\[
+    e\le C\rho^{-2-\epsilon}M_{\delta'}(x,R)/R^2
+\]
+for a fixed $\delta'>0$. In $2\rho^{3-p} e^{1-\gamma}e^\gamma$ use $e\le C$ on the first power and this last bound on the second. The remaining exponent of $\rho$ is positive, giving \eqref{short2:holder} with threshold $\delta'$.
+
 \end{proof}
 
-\section{No loss of the distance on the singular set}\label{short2:finalstep}\label{short2:S12}
-
 \begin{proof}[Proof of Theorem~\ref{short2:main}]
-Continue with the supposed points \(x_j\) which are not good. On \(B_{t_j/4}(x_j)\) put \(w(y)=t_j/4-d(x_j,y)\). Choose \(y_j\) and a dyadic radius \(r_j\le w(y_j)/j^2\) for which
+Suppose some point of a member of $\cW$ is not good. Take such points $q_j$ of $Z_j\in\cW$ with volume densities tending to the supremum $\Theta_*$ of the bad densities. For each $j$ fix a smooth sequence realizing $Z_j$, in its chosen units. Take a dyadic radius $t_j\le j^{-2}$ so small that
 \[
-                w(y_j)\frac{D_j(y_j,r_j)}{r_j^{3/2}}
+ \Theta_{q_j}(jt_j)\ge \Theta_*-2/j,
+ \qquad n_{\delta_0/j}(q_j,t_j)=0
 \]
-is at least half its supremum subject to these restrictions. The supremum is finite by the volume bound, and positive by the choice of \(x_j\). Write \(d_j=D_j(y_j,r_j)>0\).
+by Proposition~\ref{short2:centered}, choosing the densities within $1/j$ of the supremum. At this fixed radius the lower limit of $E$ for the K\"ahler forms at the corresponding centers is positive. Otherwise choose a subsequence with closed exact approximations converging to these forms in $L^2$. Theorem~\ref{pri:T1} supplies primitives on a fixed smaller ball with uniformly bounded $L^2$ norms. A weak limit on a regular exhaustion gives a local $L^2$ primitive near $q_j$, contradicting badness.
 
-For all large \(j\), for \(z\) within \(10r_j\) of \(y_j\) and dyadic \(0<u\le 8\), we have
-\begin{equation}\label{short2:MorreyD}
-                      D_j(z,u r_j)\le C u^{3/2} d_j.
-\end{equation}
-Indeed apply \eqref{short2:glueineq} at \(s=u r_j\) with \(\theta=1/32\). Every new center has \(w\ge w(y_j)/2\) for large \(j\) since it is within \(50r_j\). The new radius is admissible in the supremum. This proves \eqref{short2:MorreyD} even if the initially chosen radius is as large as the allowed upper bound.
-
-Take a pointed limit in units \(r_j\). It is good by the density argument. Choose diagonal smooth members and the classes \(\alpha_j=(r_j/d_j)\omega_{ji}\) in these units as in the proof of Proposition~\ref{short2:uniformglue}. We arrange the following three conditions simultaneously.
-\begin{align}
-     &E(\alpha_j;y_j',1)\ge1/2,\qquad
-                 E(\alpha_j;y_j',4)\le C, \label{short2:normalize}\\
-     &\limsup_j\ \sup_{z\in B_3(y_j')}E(\alpha_j;z,u)\le C u^{3/2}
-                    &&\text{for each fixed dyadic }0<u\le 1/2, \label{short2:localE}\\
-     &p_A(\alpha_j)\longrightarrow0
-                    &&\text{for every fixed compact regular two-cycle }A .
-                    \label{short2:periodzero}
-\end{align}
-For \eqref{short2:localE} use \eqref{short2:MorreyD} at radius \(2u r_j\) on finite nets as in Proposition~\ref{short2:uniformglue}, including successively more fixed values of \(u\). For \eqref{short2:periodzero} impose \eqref{short2:any} and apply Lemma~\ref{short2:external}.
-
-On the ball of radius four subtract from \(\alpha_j\) its orthogonal projection onto the \(L^2\) closure of the differentials of smooth one-forms used in the definition of \(E\). Call the residual \(\eta_j\). It is closed and coclosed in the interior and hence smooth, with bounded \(L^2\) norm. The subtracted form is exact in the ordinary interior sense. Indeed it is smooth there and has zero periods by pairing the \(L^2\) convergence against compactly supported dual forms. Thus all the inner distances and periods in \eqref{short2:normalize}--\eqref{short2:periodzero} are unchanged. The \(\eta_j\) converge along a subsequence smoothly on compact regular subsets to a closed coclosed two-form \(\eta\) by interior elliptic estimates.
-
-Here it is important to exclude concentration on the singular curves. Set
+Select a sufficiently late smooth member for each $j$ and return to original units. Denote the centers and corresponding radii by $x_j,R_j$, taking $R_j\to0$ and increasing the smooth indices. We can require
 \[
-      H(u)=\limsup_j\ \sup_{z\in B_{5/2}(y_j')}
-                             \|\eta_j\|_{L^2(B_u(z))}.
+ \Theta_{x_j}(jR_j)\ge\Theta_*-3/j,\qquad
+  0<b_j=\frac{E(\omega_j;x_j,R_j)}{R_j^3},\qquad
+         \frac{N_{\delta_0/j}(x_j,R_j;\omega_j)}{R_j^2}\le b_j^2/j.
 \]
-On each ball of radius \(u\le1/2\) make the same orthogonal splitting of \(\eta_j\) locally. Its exact part is now both exact and coclosed in the interior, since the full form is coclosed. By the interior bound for exact coclosed forms Proposition~\ref{pri:T6}, applied on a slightly smaller ball in real dimension six, the norm of the exact part on \(B_{\tau u}\) is at most
-\[
-                        C\tau^2\|\eta_j\|_{L^2(B_u)}
-                             \qquad (0<\tau<\tau_0).
-\]
-The other part has norm \(E(\alpha_j;z,u)\). Hence for fixed dyadic \(u,\tau\) in this range,
-\[
-                    H(\tau u)\le C\tau^2 H(u)+C u^{3/2} .
-\]
-Choose dyadic \(\tau\) so that \(C\tau^2\le\tau^{3/2}/2\). Iteration and monotonicity give \(H(u)\le C' u^{3/2}\) for \(u\le1/2\). This explains the use of an exponent strictly between one and two in the initial supremum.
+Indeed the scaled ratios are unchanged in returning to original units. For fixed $j$ the normalized error is eventually bounded below by a positive number depending on $j$, while the measurements tend to zero.
 
-A weak measure limit of \(|\eta_j|^2\,\dd V_j\) thus has mass \(O(u^3)\) on each interior radius \(u\) ball, by using slightly larger balls on the approximants. It gives zero mass to \(\Sigma\) in \(B_2\), of locally finite two-measure. Consequently convergence is strong in \(L^2\) on interior regions in the following sense. For any compactly supported smooth form on the regular part, transport it to the approximants and use zero elsewhere. The integrals of the squared differences converge after multiplication by a continuous cutoff supported in \(B_2\) and transported by uniform approximation. This follows by expanding the square, since the limiting energy measure is exactly \(|\eta|^2\,\dd V\) there.
+Now \eqref{short2:gooddown} holds. At any of the indicated new centers the asymptotic volume ratio of the limit is at least $\Theta_*$ by ball inclusion and monotonicity. A bad point of this limit would have density at most $\Theta_*$. All volume ratios about it would therefore coincide, making the space a cone at that point. The radial potential makes the cone good, a contradiction. Thus Proposition~\ref{short2:uniformglue} with $\gamma=1/2$ and $\beta_j=\omega_j$ applies. It gives $b_j\le C b_j/\sqrt j$, impossible. The final assertions follow from Theorem~\ref{kah:main}.
+\end{proof}
 
-The periods of \(\eta\) on the regular part of \(B_2\) vanish by \eqref{short2:periodzero}. Apply Proposition~\ref{short2:exact} on that ball. Approximate \(\eta\) on \(\ov B_{3/2}\) by the differential of a smooth one-form compactly supported in the regular set of \(B_2\). Transfer that one-form and use the strong convergence, with a cutoff equal to one on a neighborhood of \(\ov B_1\) and supported inside \(B_{3/2}\). This contradicts the lower bound in \eqref{short2:normalize}, since the approximation error can be arbitrarily small.
-
-This proves that every member of \(\cW\) is good. The final assertions follow from Theorem~\ref{kah:main}.
+\begin{corollary}\label{short2:uniformholder}
+Estimate \eqref{short2:holder} holds for all smooth manifolds in the theorem, at every center and every sufficiently small radius, with $C,\delta$ and the upper cutoff on the radius depending only on $D,J,\gamma$. In particular if $N_\delta(x,R;\omega)=N_\delta(x,R;\beta)=0$, then $\beta$ is exact on $B_R(x)$, even without a size restriction on $\beta$. Conversely exactness of both forms on $B_{2R/\delta}(x)$ forces both measurements to vanish.
+\end{corollary}
+\begin{proof}
+If not, choose failures with radii tending to zero, constants tending to infinity and thresholds tending to zero. The theorem just proved supplies \eqref{short2:gooddown} throughout this sequence, contradicting the proposition. By monotonicity one can use any smaller fixed threshold as well. Rescale $\beta$ by a constant for the exactness assertion and use the definition of $E$ and \eqref{short2:size}.
 \end{proof}

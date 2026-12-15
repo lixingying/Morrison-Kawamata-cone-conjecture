@@ -1,0 +1,25 @@
+Step	Excluded in addition to mathematical defects	Choices	Choices remaining	One minimal selection	Individually unavoidable	Any exposure
+25.Cone	wrong locators	65536	16384	criterion strip		10.4 7.459.c1.1 10.Strip>10.4
+25.Cone	plus indirect	65536	1024	fixed sign cofactor band criterion strip		10.4 1.186.c1.1 7.137.c1.1 7.441.c1.1 7.441.c1.2 7.459.c1.1 10.Strip>10.4 X.1.Negativity X.2.Antiample X.2.Negativity X.2.Signed
+25.Cone	plus indirect and indexed	65536	128	flag sobolev fixed sign cofactor band criterion strip regularity		10.4 1.186.c1.1 2.49.c1.1 4.46.c1.2 7.137.c1.1 7.441.c1.1 7.441.c1.2 7.459.c1.1 10.Strip>10.4 14.359.c1.1 X.1.Negativity X.2.Antiample X.2.Negativity X.2.Signed
+25.Cone	all qualified access	65536	0	none	1.97.c1.1 2.46.c2.2 4.119.c1.1 4.119.c1.2 4.121.c1.1 5.59.c1.1 5.59.c2.2 5.343.c1.1 X.1.Abundance X.8.Yau	10.4 1.97.c1.1 1.186.c1.1 2.46.c2.2 2.49.c1.1 4.46.c1.2 4.119.c1.1 4.119.c1.2 4.121.c1.1 5.59.c1.1 5.59.c2.2 5.343.c1.1 7.137.c1.1 7.441.c1.1 7.441.c1.2 7.459.c1.1 10.Strip>10.4 14.359.c1.1 X.1.Abundance X.1.Negativity X.2.Antiample X.2.Negativity X.2.Signed X.8.Yau
+Pair.R	wrong locators	65536	16384	criterion strip		10.4 7.459.c1.1 10.Strip>10.4
+Pair.R	plus indirect	65536	512	fixed sign cofactor band criterion strip residue		10.4 1.186.c1.1 7.137.c1.1 7.441.c1.1 7.441.c1.2 7.459.c1.1 10.Strip>10.4 R.192.c1.1 X.1.Negativity X.2.Antiample X.2.Negativity X.2.Signed
+Pair.R	plus indirect and indexed	65536	64	flag sobolev fixed sign cofactor band criterion strip regularity residue		10.4 1.186.c1.1 2.49.c1.1 4.46.c1.2 7.137.c1.1 7.441.c1.1 7.441.c1.2 7.459.c1.1 10.Strip>10.4 14.359.c1.1 R.192.c1.1 X.1.Negativity X.2.Antiample X.2.Negativity X.2.Signed
+Pair.R	all qualified access	65536	0	none	1.97.c1.1 2.46.c2.2 4.119.c1.1 4.119.c1.2 4.121.c1.1 5.59.c1.1 5.59.c2.2 5.343.c1.1 X.1.Abundance X.8.Yau	10.4 1.97.c1.1 1.186.c1.1 2.46.c2.2 2.49.c1.1 4.46.c1.2 4.119.c1.1 4.119.c1.2 4.121.c1.1 5.59.c1.1 5.59.c2.2 5.343.c1.1 7.137.c1.1 7.441.c1.1 7.441.c1.2 7.459.c1.1 10.Strip>10.4 14.359.c1.1 R.192.c1.1 X.1.Abundance X.1.Negativity X.2.Antiample X.2.Negativity X.2.Signed X.8.Yau
+Pair.S	wrong locators	65536	16384	criterion strip		10.4 7.459.c1.1 10.Strip>10.4
+Pair.S	plus indirect	65536	512	fixed sign cofactor band criterion strip residue		10.4 1.186.c1.1 7.137.c1.1 7.441.c1.1 7.441.c1.2 7.459.c1.1 10.Strip>10.4 R.192.c1.1 S.121.c1.1 X.1.Negativity X.2.Antiample X.2.Negativity X.2.Signed
+Pair.S	plus indirect and indexed	65536	64	flag sobolev fixed sign cofactor band criterion strip regularity residue		10.4 1.186.c1.1 2.49.c1.1 4.46.c1.2 7.137.c1.1 7.441.c1.1 7.441.c1.2 7.459.c1.1 10.Strip>10.4 14.359.c1.1 R.192.c1.1 S.121.c1.1 X.1.Negativity X.2.Antiample X.2.Negativity X.2.Signed
+Pair.S	all qualified access	65536	0	none	1.97.c1.1 2.46.c2.2 4.119.c1.1 4.119.c1.2 4.121.c1.1 5.59.c1.1 5.59.c2.2 5.343.c1.1 X.1.Abundance X.8.Yau	10.4 1.97.c1.1 1.186.c1.1 2.46.c2.2 2.49.c1.1 4.46.c1.2 4.119.c1.1 4.119.c1.2 4.121.c1.1 5.59.c1.1 5.59.c2.2 5.343.c1.1 7.137.c1.1 7.441.c1.1 7.441.c1.2 7.459.c1.1 10.Strip>10.4 14.359.c1.1 R.192.c1.1 S.121.c1.1 X.1.Abundance X.1.Negativity X.2.Antiample X.2.Negativity X.2.Signed X.8.Yau
+Q1	wrong locators	65536	65536	original		
+Q1	plus indirect	65536	32768	sign		X.Q.Minimal X.Q.Negative X.Q.Small
+Q1	plus indirect and indexed	65536	32768	sign		X.Q.Minimal X.Q.Negative X.Q.Small
+Q1	all qualified access	65536	0	none	X.1.Abundance X.Q.NefK	Q.214.c2.1 X.1.Abundance X.Q.Minimal X.Q.NefK X.Q.Negative X.Q.Small
+Q2	wrong locators	65536	65536	original		
+Q2	plus indirect	65536	32768	sign		X.Q.Minimal X.Q.Negative X.Q.Small
+Q2	plus indirect and indexed	65536	32768	sign		X.Q.Minimal X.Q.Negative X.Q.Small
+Q2	all qualified access	65536	0	none	X.1.Abundance X.Q.NefK	Q.214.c2.1 X.1.Abundance X.Q.Minimal X.Q.NefK X.Q.Negative X.Q.Small
+Target	wrong locators	65536	16384	criterion strip		10.4 7.459.c1.1 10.Strip>10.4
+Target	plus indirect	65536	1024	fixed sign cofactor band criterion strip		10.4 1.186.c1.1 7.137.c1.1 7.441.c1.1 7.441.c1.2 7.459.c1.1 10.Strip>10.4 X.1.Negativity X.2.Antiample X.2.Negativity X.2.Signed X.Q.Minimal X.Q.Negative X.Q.Small
+Target	plus indirect and indexed	65536	128	flag sobolev fixed sign cofactor band criterion strip regularity		10.4 1.186.c1.1 2.49.c1.1 4.46.c1.2 7.137.c1.1 7.441.c1.1 7.441.c1.2 7.459.c1.1 10.Strip>10.4 14.359.c1.1 X.1.Negativity X.2.Antiample X.2.Negativity X.2.Signed X.Q.Minimal X.Q.Negative X.Q.Small
+Target	all qualified access	65536	0	none	1.97.c1.1 2.46.c2.2 4.119.c1.1 4.119.c1.2 4.121.c1.1 5.59.c1.1 5.59.c2.2 5.343.c1.1 X.1.Abundance X.8.Yau X.Q.NefK	10.4 1.97.c1.1 1.186.c1.1 2.46.c2.2 2.49.c1.1 4.46.c1.2 4.119.c1.1 4.119.c1.2 4.121.c1.1 5.59.c1.1 5.59.c2.2 5.343.c1.1 7.137.c1.1 7.441.c1.1 7.441.c1.2 7.459.c1.1 10.Strip>10.4 14.359.c1.1 Q.214.c2.1 X.1.Abundance X.1.Negativity X.2.Antiample X.2.Negativity X.2.Signed X.8.Yau X.Q.Minimal X.Q.NefK X.Q.Negative X.Q.Small

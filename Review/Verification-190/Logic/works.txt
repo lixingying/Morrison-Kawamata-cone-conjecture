@@ -1,0 +1,80 @@
+# Short work key and additional occurrences not already attached to a bibliography entry.
+# Same key across M, R, S, Q represents the same title. One occurrence can have more than one source.
+Megy | X.1.Hodge
+FujinoBPF | X.1.Semiample X.2.BigNef X.2.MMPBPF X.25.Base X.S.Free
+ChernWeil | X.1.Chern
+KM | X.1.Negativity X.2.Negativity X.2.Signed X.2.Antiample
+BirkarShokurov | X.1.Termination
+KawamataBook | X.1.Polytope X.1.Surface X.R.Vanishing X.R.Hodge X.S.Vanish X.S.Generation X.S.Sections X.S.NefSlice
+KMM | X.1.Abundance X.Q.NefK
+MatsukiCorrection | X.1.Abundance X.Q.NefK
+DualRay | X.1.Companion
+FujinoNotes | X.1.Fujino
+LazarsfeldII | X.2.Tensor
+NefReduction | X.2.NefReduction
+FujinoAbundance | X.2.Abundance
+Stacks | X.2.Dual X.2.Purity X.7.Leray X.25.Finite X.25.Normal X.25.Proj X.25.Veronese X.25.RR X.Q.Abel X.Q.Finite X.Q.Normal X.Q.Veronese X.R.Algebraization X.R.Excellence X.R.Ascent X.R.Descend X.S.Reduced X.S.Irreducible
+arXiv-2406.07307 | X.2.Good
+MilneEtale | X.2.Covers
+GenestierNgo | X.2.Kernel
+DPG | X.4.Pointed X.5.Pointed X.9.Compact X.13.Hausdorff
+arXiv-1512.03113 | X.5.STL X.7.Cone
+Demailly | X.5.Mapping X.5.Extension
+GigliLaplacian | X.5.Distance X.5.DistanceHeat X.15.Distance
+MondinoSemola | X.5.Stochastic
+Milnor | X.6.Sard X.7.Sard X.7.SardScalar
+CGT | X.7.Radius
+BMResolution | X.7.Resolution
+arXiv-1507.05082 | X.7.DS
+SimonPDE | X.7.Linear
+BMSemi | X.7.Semi
+Petersen | X.7.Singular
+Arapura | X.7.Cech
+Popa265 | X.8.Lefschetz
+arXiv-1405.2222 | X.9.Regular X.12.SmoothCut
+Ohta | X.9.Cylinder
+MondinoRyborz | X.9.Cylinder
+HuaKellXia | X.9.Gradient X.10.Harmonic
+GigliNotes | X.9.Gram
+BPSmap | X.9.Gram
+Goresky | X.10.Duality
+GMS | X.10.Resolvent
+Rajala | X.11.PI
+GigliPasqualetto | X.11.Module X.18.Rank
+GarofaloMondino | X.11.LiYau
+AGS | X.11.Newton
+LastGradient | X.12.Companion
+GigliViolo | X.13.LocalSlope X.14.ThreeSlope X.14.LocalSlope X.19.Remove X.22.Unit
+Holshouser | X.14.Frostman
+Dyatlov | X.15.LinkHodge X.15.Hodge X.16.Hodge X.17.Hodge X.20.Hodge
+Meinrenken | X.19.Closed
+Wenzl | X.19.Torus
+Lalwani | X.19.Triangulation X.19.Classification
+Hatcher | X.19.Homology
+MondinoWei | X.19.Cover
+Driver | X.20.Laws
+Freire | X.20.Smooth
+Perelman | X.21.Sphere
+LiNaber | X.21.Stratum
+Richard | X.21.Atom
+EGZ | X.25.Identify
+arXiv-2611.14283 | X.25.PI
+FujinoFundamental | X.Q.Cone X.S.Length X.S.MixedLength
+Debarre | X.Q.Hom
+Totaro | X.Q.Totaro
+Gachet | X.Q.Comparison
+Cannas | X.Q.Hodge
+CKM | X.R.CDV
+SerreGAGA | X.R.GAGA
+BanaglMaxim | X.R.Quintic
+Popa571 | X.R.Lefschetz
+FujinoFoundations | X.R.GR
+Gongyo | X.R.Abundance
+BrionAutomorphisms | X.R.AutFinite
+XuHomogeneous | X.R.AutCheck
+BrionChevalley | X.R.Chevalley
+TheoremBase | X.S.Base
+FujinoSurface | X.S.Surface
+Langer | X.2.Restriction
+LangerAddendum | X.2.Addendum
+Nitsure | X.2.Quot

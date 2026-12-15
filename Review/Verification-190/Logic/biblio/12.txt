@@ -1,0 +1,1 @@
+M/arXiv-1903.04302 | exact | https://arxiv.org/pdf/1903.04302v2 | Debin–Gigli–Pasqualetto, v2 | Title and authors agree. Scalar functions are in §1, and the vector field construction in §2 is not needed for comparison of the bounded scalar entries.

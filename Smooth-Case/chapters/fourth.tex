@@ -81,7 +81,7 @@
 \newcommand{\ori}{\mathfrak o}
 
 \begin{corollary}\label{gap4:T4}\label{gap4:co:compact}
-Suppose the diameter-one limit is compact of essential dimension three, $b_2+b_3$ is bounded, $\Lambda^0_{2,i}\to\infty$, and $a_i\Lambda_{3,i}\to\infty$. We allow any relative sizes of the last three lengths. One has
+Suppose the diameter-one limit is compact of essential dimension three, $b_3$ is bounded, $\Lambda^0_{2,i}\to\infty$, and $a_i\Lambda_{3,i}\to\infty$. We allow any relative sizes of the last three lengths. One has
 \[
            \ell_{i,4}\gg\ell_{i,5}
                \quad\text{and}\quad \AAng_x=\R\nu
@@ -97,9 +97,9 @@ Return to original units. Write $\lambda^0_{2,i}$ for the square-zero minimum an
 \begin{equation}\label{gap4:eq:global}
  \begin{gathered}
        V_i=V>0,\quad L_i\to\infty,\qquad
-       b_2(M_i)+b_3(M_i)\le C,\qquad
+       b_3(M_i)\le C,\qquad
       \\
-                       \inf_i\lambda^0_{2,i}>0,\qquad
+                       \lambda^0_{2,i} L_i^{1/5}\to\infty,\qquad
                        \inf_i\lambda_{3,i}>0 .
  \end{gathered}
 \end{equation}
@@ -110,7 +110,7 @@ Use the scale, period and frame inputs detailed below. Under \eqref{gap4:eq:glob
 \[
                 \ell_{i,4}\gg\ell_{i,5},\qquad p_{4,i}\to0 .
 \]
-Fix any $s_i$ with $\ell_{i,5}\ll s_i\ll\ell_{i,4}$. In units $s_i$ the pointed limit at random centers is $\R^4$ in probability. After extraction one can choose centers outside any prescribed negligible set such that the limiting four directions are a complex plane in the ambient six-space. At the chosen centers the compactly supported coordinate period described below satisfies \eqref{gap4:eq:period}.
+Let $I_i=[r_i^-,r_i^+]$ satisfy $\ell_{i,5}\ll r_i^-\le r_i^+\ll\ell_{i,4}$. At random centers the pointed limit is $\R^4$ in probability, uniformly over scales in $I_i$. Given any sets of uniformly positive volume one can, after extraction, choose centers in these sets such that for every $s_i\in I_i$ the four limiting directions in units $s_i$ form a complex plane in the ambient six-space and the compactly supported coordinate period satisfies \eqref{gap4:eq:period}.
 \end{theorem}
 
 The complex plane assertion uses coordinates converging to linear functions on Euclidean balls with bounded gradients, bounded Laplacians and strong convergence of gradient inner products. It means that $\omega_i^2/2$ in the scaled units on an orthonormal coordinate four-frame tends in local mean to $1$ or $-1$. Changing such a coordinate approximation only changes the orientation sign. On common interior balls this follows from uniform convergence up to a rigid motion and integration by parts with the Laplacian bounds.
@@ -122,7 +122,7 @@ At a block ending with the $j$-th length put $R=\ell_j$. Let $B$ be the volume o
 \[
                          \Lambda^0_2(R)=R^2\lambda^0_2/\sqrt B,\qquad \Lambda_3(R)=R^3\lambda_3/\sqrt B .
 \]
-Uniformly in the choice of scale $\Lambda^0_2(R)\to\infty$, by Lemma~\ref{reallat:T3} and the lower bound on $\lambda^0_2$. If $j<6$, then
+Uniformly in the choice of scale $\Lambda^0_2(R)\to\infty$, by Lemma~\ref{reallat:T3} and \eqref{gap4:eq:global}. If $j<6$, then
 \begin{equation}\label{gap4:eq:local}
  B\asymp R^j\prod_{t>j}\ell_t,\qquad
  \Lambda_3(R)\ \gtrsim\ \prod_{t>j}(R/\ell_t)^{1/2}
@@ -163,17 +163,23 @@ If $j=4$, use Theorem~\ref{sweep:T1} with \eqref{gap4:eq:local}. The horizontal 
 
 Suppose $j=3$. For the compact limit use Corollary~\ref{gap4:co:compact} above, with \eqref{gap4:eq:gain} in diameter units. For the cylinder apply Theorem~\ref{cyl3:T1} and Theorem~\ref{sph:T1} in $R$ units. All the numerical assumptions hold by \eqref{gap4:eq:local}, \eqref{gap4:eq:gain} and the degree-two bound. In both cases this gives a single angular direction at $d$, the rotation of the distinguished real line in the horizontal three-space. Hence $\ell_4\gg\ell_5$, and the four directions at $d$ give a complex plane.
 
-We detail the simultaneous choices involved here. The volume estimates needed within the cylinder are those on bounded $R$-balls except for arbitrarily small relative fractions. To obtain them impose at the initial centers small maximal functions of the indicators of the global exceptional volume sets. One can do this for a sequence of growing comparison constants, with summable losses by the weak maximal inequality. Division by $B$ gives the local estimates for the three short lengths $\ell_t/R$, $t=4,5,6$, as in Section~\ref{sph:S1}. For any prescribed negligible sets one can similarly require vanishing maximal functions of their indicators in the limit. Thus the selections of finer centers in the angular assertions can avoid these sets. In the flat product case with two preceding lengths the same calculation applies on arbitrarily large fixed squares times the circle. The product convexity and measure contraction used for the segment estimates hold on these sets as well.
+For the local volume hypotheses at $j=3$, impose at the initial centers small maximal functions of the indicators of the exceptional sets in the global volume estimate. Use a sequence of growing comparison constants with summable losses by the weak maximal inequality. The total loss can be made smaller than any prescribed positive fraction. Division by $B$ on fixed balls gives \eqref{sph:eq:volume} for the lengths $\ell_t/R$, $t=4,5,6$, also for two preceding lines. This proves $\ell_4\gg\ell_5$ in every case.
 
-We have proved $\ell_4\gg\ell_5$ in every case.
+By ordering the lengths, a positive lower bound for $p_4$ would imply a positive lower bound for $\ell_5$, contradicting $\prod_j\ell_j\asymp V$ and $L\to\infty$. This proves $p_4\to0$. The Euclidean assertion in probability now follows from Theorem~\ref{lengths:T2}. Indeed failure on a positive fraction for the supremum over $I_i$ would give selected centers as in that theorem and a sequence of offending scales there, contradicting its simultaneous assertion.
 
-By ordering the lengths, a positive lower bound for $p_4$ would imply a positive lower bound for $\ell_5$, contradicting $\prod_j\ell_j\asymp V$ and $L\to\infty$. This proves $p_4\to0$. The Euclidean assertion in probability now follows from Theorem~\ref{lengths:T2}. Otherwise apply it inside a fixed positive fraction with distances bounded away from the desired pointed limit.
+\paragraph{Retaining a prescribed set.}
+Let $E_i$ have volume bounded below by a positive constant. Shrinking $E_i$ by a negligible set, ensure convergence to $\R^4$ at all its remaining centers uniformly on $I_i$, on each fixed radius by a slow diagonal. Only two fixed-radius averages are needed. Write $T_t f(x)=\avint_{B_t(x)}f\,\dd\mu_i$ for volume probability $\mu_i$. For any $f\ge0$,
+\[
+           2^{-6}\int f\,\dd\mu_i
+          \le\int T_t f\,\dd\mu_i\le 2^6\int f\,\dd\mu_i ,
+\]
+by Fubini, since the two ball volumes are comparable by this factor when their centers are within $t$. Hence for fixed small $c>0$ the sets $E_i'=\{T_{\ell_4}1_{E_i}\ge c\}$ have uniformly positive volume. If $j=4$ make the block selections there. If $j=3$ make them in $\{T_R1_{E_i'}\ge c'\}$ for sufficiently small fixed $c'>0$.
 
-We give a single passage to the scale $s_i$ in all cases. Include among the negligible sets the failures of Euclidean approximation on each fixed radius in $s_i$ units, using a slow diagonal. At the transition in $\ell_4$ units require the maximal function of the combined exceptional indicator to tend to zero. This is possible by the weak maximal inequality and the preceding local selection. In particular the fraction excluded in each fixed ball of positive limiting mass tends to zero, by containment in a larger ball at the chosen center and volume comparison.
+If $j=4$, the chosen center already gives a transition in $\ell_4$ units of dimension four and with complex horizontal space almost everywhere. If $j=3$, the unit ball in $R$ units contains a fixed positive fraction of $E_i'$. Sample a vertex as in Lemma~\ref{ang:le:paths} on the compact limit or on a bounded product region containing that ball. The probability of $E_i'$ upstairs stays bounded below. In the coupling, membership infinitely often therefore has positive probability. Fix such a sample satisfying the almost sure conclusions and extract. In $\ell_4$ units we have $\R^3$ times a circle. The first three gradient directions and the lifted angular covector converge in frame components by that lemma. Thus the complex plane just identified is the entire horizontal space on this flat transition. In either case the transition center belongs to $E_i'$.
 
-Take a regular point of the four-dimensional transition where a tuple of four heat gradients is independent, the parallel tensor has the required evaluation, and the scalar contractions have Lebesgue values. Such points have full measure when one allows countably many tuples. For a flat transition one can also take a small simply covered box and use the lifts of real coordinates and local branches of the angles from Lemma~\ref{frame:le:lift}. Normalize the tuple by the Gram matrix at the chosen point. The lifted gradients and Laplacians in $\ell_4$ units are bounded on a smaller ball. The real Gram errors from the identity and the errors in the signed evaluation of $\omega_i^2/2$ have small mean on balls tending sufficiently slowly to the chosen point. Indeed first take each radius fixed, using the strong scalar convergence at transition scale, then decrease it. Choose this diagonal so that the radii are still much larger than $s_i$ in physical units and the relative exceptional fractions tend to zero.
+Normalize at the transition by its unit ball mass. The restrictions of the measures to $E_i$ in this ball have a nonzero weak limit along a subsequence, dominated by the limit measure. Take a regular point of positive density of this submeasure where four heat gradients are independent and the Gram entries and the signed evaluation of $\omega^2/2$ have Lebesgue values. The required points have full measure for the submeasure when one allows countably many tuples. Normalize the tuple there. The gradients and Laplacians of its lifts are bounded on a smaller ball.
 
-In the concentric half balls apply the maximal inequality to the sum of the errors restricted to the larger balls. By doubling we can pick centers outside the prescribed sets with these maximal functions tending to zero. Thus the mean errors tend to zero on every fixed multiple of $s_i$ there. In $s_i$ units recenter and rescale the four potentials as lengths. They have bounded gradients and Laplacians tending to zero, hence harmonic limits with converging gradient pairings by the local energy identity. Their unit gradient norms on Euclidean space imply linearity by Bochner. The four orthonormal directions exhaust the limit, and the evaluation of the K\"ahler square has the required sign and magnitude.
+By strong scalar convergence, on balls of radii decreasing sufficiently slowly to the point the Gram and signed evaluation errors tend to zero in mean. The physical radii can be taken much larger than $r_i^+$, with a fixed positive fraction of $E_i$ in each concentric half ball by density. Apply the maximal inequality to the sum of the errors restricted to the balls. Doubling allows a choice of centers $x_i$ in $E_i$ in the half balls with these maximal functions tending to zero. Thus the mean errors tend to zero on every fixed multiple of any $s_i\in I_i$ there. Recenter the potentials and rescale as lengths. Their Laplacians tend to zero and their gradients stay bounded. On Euclidean limits the resulting four harmonic functions have orthonormal gradients by local energy convergence, so are affine by Bochner. The signed K\"ahler square has the required evaluation.
 
 At such centers $x_i$ use a smooth nonnegative unit-integral volume bump on $\R^4$ supported in its unit ball. Pull it back by the four functions in $s_i$ units to a ball of radius five in those units. The real coordinates stay outside the support near its outer boundary. Extend by zero, obtaining an integral class $\sigma_i$ by the compact support construction. Let $\omega_4$ denote the volume of the Euclidean unit four-ball. Then
 \begin{equation}\label{gap4:eq:period}
@@ -183,8 +189,5 @@ At such centers $x_i$ use a smooth nonnegative unit-integral volume bump on $\R^
 \end{equation}
 Indeed the integrand relative to Riemannian volume is $s_i^{-4}$ times the bump density and the scaled evaluation of the K\"ahler square divided by two. The rescaled measures divided by the original ball volume converge to Euclidean volume divided by $\omega_4$. This proves the formula.
 \end{proof}
-
-\paragraph{Use of the quantifiers.}
-In particular, any measurable test which agrees with the left side of \eqref{gap4:eq:period} at centers with the preceding Euclidean coordinate convergence, up to an error tending to zero, has value above $1/(2\omega_4)$ on a fraction bounded away from zero. Otherwise its superlevel sets on a contradicting subsequence would be a negligible set to avoid in the theorem. This conclusion at fixed tolerance can be intersected with the simultaneous volume estimates by making their exceptional fraction small enough. The statement does not require rates of convergence of the four-plane at prescribed centers.
 
 The last step is to identify periods from different centers and from different metrics. This will use the connectedness of the high-minimum region only along small segments, and the integral lattice will be the fixed lattice dual to divisor classes.

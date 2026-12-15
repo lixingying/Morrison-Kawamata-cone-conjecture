@@ -1,0 +1,17 @@
+23.84.r1 | notation | | The common list convention.
+23.96.r1 | part | 20.Line | The horizontal complex line.
+23.96.r2 | argument | 20.10 | The signed transport and real functional.
+23.104.r2 | roadmap | | The trace is applied after checking its two hypotheses.
+23.107.r1 | part | 13.Core | The fixed graph core, not a rank conclusion.
+23.107.r2 23.107.r3 | notation | | Same choices of tests.
+23.217.r1 | roadmap | | The strip specialization has its own source of square integrability.
+23.219.r1 | proof | 20.4 | Continuous marked family on typical compact edges.
+23.276.r1 | part | 20.Truncation | The truncation estimate uses a coefficient strictly below one.
+23.287.r1 23.289.r3 | hypothesis | 18.5 | Take the displayed connection and matrix rules as local assumptions from the two applications.
+23.251.r1 23.289.r2 | proof | 20.Differential | Bounded fields on frame margins via testing their components.
+23.102.r3 | part | 20.Mass | Only the equality W₃=W is needed here. It was proved at 20.179 and is included in the statement of 20.2.
+23.103.r2 | roadmap | | The connection identities are applied in the next section after the image restriction is proved.
+23.103.r3 | roadmap | | The transport equation will be used in the area and field computations.
+23.269.r3 | local | 23.3 | This refers to the displayed identity being proved, after adding the line calculation to this plane calculation. It is not used as an input.
+23.271.r2 | part | 23.Bound | Take the estimate of the K block from 23.179 and 23.192. The plane divergence and Poisson equation are not used to establish its norm bound.
+23.295.r3 | proof | 23.Cut | The citation points to the cutoff construction following the test-gradient statement. In the final test the polar trace comes directly from 23.2.

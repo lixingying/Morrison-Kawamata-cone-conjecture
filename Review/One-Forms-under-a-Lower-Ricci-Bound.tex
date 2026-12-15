@@ -1,0 +1,415 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{One-forms and Ricci curvature}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={One-forms under a lower Ricci bound}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\bc}{\mathrm{BCOV}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\fint}{\mathop{\mkern2mu\textstyle\int\mkern-13mu-\mkern2mu}\limits}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dstar}{\mathrm d^*}
+\newcommand{\ov}{\overline}
+\newcommand{\hess}{\operatorname{Hess}}
+
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\begin{document}
+\notetitle{INDEPENDENT VERIFICATION}{One-forms under a lower Ricci bound}{Local primitives and the first positive Hodge eigenvalue}
+
+We revisit the interior estimate used in Chapter 4 of \emph{The cone conjecture for smooth simply connected Calabi--Yau threefolds}. Here the proof works with a lower Ricci bound alone. It uses only scalar convergence on an almost conical ball. The resulting argument for \cite[Conjecture~5]{arXiv-2405.19168} is included for independent verification. Neither the cone conjecture nor a spectral convergence theorem for one-forms is an input.
+\section{Statements}\label{pri:S1}
+
+All manifolds are smooth and connected. Norms on forms are unnormalized \(L^2\) norms unless specified otherwise. Fix \(n\ge3\), \(v>0\). For a smooth real one-form \(b\) set
+\[
+ D_b(p,r)=\inf_{f\in W^{1,2}(B_r(p))}
+       \|b-\dd f\|_{L^2(B_r(p))}.
+\]
+Write \(D(p,r)\) when \(b\) is understood. The infimum is monotone under ball inclusion, since a competitor restricts.
+
+\begin{theorem}[Interior estimate]\label{pri:T1}\label{pri:th:loc}
+Suppose \(M^n\) is complete, \(\Ric\ge -(n-1)R^{-2}\), and
+\(\vol B_R(p)\ge vR^n\). There are \(a\in(0,1)\) and \(C<\infty\) depending only on \(n,v\) such that for every smooth real one-form \(b\) on a neighborhood of \(\ov B_R(p)\),
+\[
+ D_b(p,aR)\le CR\|\dd b\|_{L^2(B_R(p))}.
+\]
+In particular every smooth exact two-form \(\alpha\) there has a primitive \(u\) on \(B_{aR}(p)\) with \(\dstar u=0\) and \(\|u\|_2\le CR\|\alpha\|_2\).
+\end{theorem}
+
+\begin{theorem}[Global gap]\label{pr:global}
+For every $n\ge 2$, $L,v>0$, the first positive eigenvalue of the Hodge Laplacian on real one-forms on a closed connected $n$-manifold with
+\[
+             \Ric\ge -(n-1),\qquad \diam M\le L,\qquad \vol M\ge v
+\]
+is bounded below by $c(n,L,v)>0$. No hypothesis on the first Betti number or orientability is needed.
+\end{theorem}
+
+The local proof has two steps. First, if a one-form is close to a gradient on all smaller balls, we patch the local functions up to constants. Volume comparison prevents a real period of the constants from obstructing this on a sufficiently small inner ball. Secondly, on a nearly conical ball we subtract the gradient projection. On the limit cone we test the residual against gradients of link eigenfunctions. For a mode of eigenvalue $\lambda>0$ two scalar functions $a,b$ satisfy
+\[
+              (r^{n-1}ab)'=r^{n-3} b^2+\lambda r^{n-1}a^2.
+\]
+The projection gives a zero boundary term. Thus the radial contraction vanishes. To exclude a purely tangential remainder we use dilation and the scalar Bochner inequality. We carry out the dilation calculation with a truncation before taking a limit, since control of a Hessian in $L^2$ does not allow multiplication by an arbitrary squared $L^2$ norm.
+
+The scalar Laplacian is $\Delta=\Div\nabla$. The Hodge Laplacian is nonnegative. For the global theorem in dimension two we use a product with a fixed circle.
+\paragraph{Reduction and geometric constants.}
+Rescale distances by \(R^{-1}\) so that \(R=1\). Throughout the local proof \(\Ric\ge -(n-1)\) and \(\vol B_1(p)\ge v\). By Bishop--Gromov comparison, for all \(x\in B_2(p)\) and \(0<t\le1\),
+\[
+      c_v t^n\le\vol B_t(x)\le C_n t^n .
+\]
+A subscript \(v\) allows dependence on \(n\) as well. We use scalar Poincaré inequalities on balls, with the gradient measured on a concentric enlarged ball, and the local scale invariant Sobolev inequality under Ricci lower bounds and noncollapse \cite{CC,SC}. The scalar Poincaré bound with enlargement by a factor of three follows directly by integrating along minimizing segments between pairs of points and applying the segment inequality. We will always leave room for the enlargement.
+
+\section{Patching approximate gradients}\label{pri:sec:glue}\label{pri:S2}
+
+\begin{lemma}\label{pri:T3}\label{pri:lem:pi}
+For a constant \(L_0=L_0(n,v)\) and all sufficiently small \(r>0\) depending only on \(n,v\), the image of
+\[
+        \pi_1(B_{2r}(x),x)\longrightarrow\pi_1(B_{L_0r}(x),x)
+\]
+is finite for every \(x\in B_1(p)\).
+\end{lemma}
+
+\begin{proof}
+The smaller group is generated by loops of length at most \(5r\), by subdividing a loop, approximating it by short geodesic segments within the ball and using minimizing paths to its base point. Fix a large integer \(N\) depending only on \(n,v\), then put \(L_0=10N\), \(L_0r\le1\). If the image is infinite there are \(N\) distinct deck transformations of the universal cover of the larger ball moving a chosen lift \(\tilde x\) by at most \(5Nr\), by taking words of length at most \(N\). Almost every point of \(B_{Nr}(x)\) is joined to \(x\) by a unique minimizing geodesic. Lift these segments starting at each of the \(N\) images of \(\tilde x\). Their endpoints give \(N\) disjoint copies in the measure sense, since the covering is locally isometric and segments lift uniquely in reverse. Thus
+\[
+   Nv' (Nr)^n\le N\vol B_{Nr}(x)
+      \le\vol B_{6Nr}(\tilde x)\le C_n(6Nr)^n,\qquad v'=c_v .
+\]
+The last comparison takes place strictly inside the available radius on the cover. More explicitly, restrict the base to a smooth relatively compact domain containing \(\ov B_{8Nr}(x)\) and contained in the larger ball. On its lifted domain use a complete extension of the metric obtained by conformally enlarging it near the boundary downstairs and lifting. The balls of the radii used here are unchanged, so the Ricci bound applies throughout the minimizing segments for comparison. This is impossible for the chosen large \(N\).
+\end{proof}
+
+\begin{lemma}\label{pri:T4}\label{pri:lem:glue}
+There exist \(C_0\ge10\), \(r_*>0\) depending only on \(n,v\) such that, for each \(0<\theta\le1/2\), there is \(K_\theta=K_\theta(n,v)\ge1\) with
+\begin{equation}\label{pri:eq:glue}
+  D(x,r)\le K_\theta\sup_{y\in B_{C_0r}(x)}D(y,\theta r).
+\end{equation}
+Here \(x\in B_1(p)\), \(r\le r_*\), and the balls used must lie in the domain of \(b\). It suffices that \(b\) be given on \(B_{(C_0+1)r}(x)\).
+\end{lemma}
+
+\begin{proof}
+Take \(C_0=2L_0\) and \(r_*\) small enough for Lemma~\ref{pri:lem:pi} and all the volume comparisons in the patching argument. Put \(s=\theta r/100\). Take a maximal \(s\)-separated set \(x_i\) in \(B_{L_0r}(x)\). It has bounded cardinality depending only on \(n,v,\theta\). Write \(E\) for any strict upper bound of the supremum on the right of \eqref{pri:eq:glue}. Choose functions \(f_i\) on \(B_{100s}(x_i)\) with \(\|b-\dd f_i\|_2\le E\).
+
+Use edges of length \(<5s\) between centers, and all triangles whose edges occur. For each edge choose a constant \(c_{ij}=-c_{ji}\) such that
+\begin{equation}\label{pri:eq:overlap}
+     \|f_i-f_j-c_{ij}\|_{L^2(B_{10s}(x_i)\cup B_{10s}(x_j))}
+                    \le C_v sE.
+\end{equation}
+Apply the scalar Poincaré inequality on \(B_{16s}\) at one endpoint, with room for the gradient region. On a triangle the three estimates all apply on a ball of radius \(s\) at one vertex, whence
+\[
+       |c_{ij}+c_{jk}+c_{ki}|\le C_v s^{1-n/2}E .
+\]
+On a fixed finite complex the Euclidean distance to the kernel of the coboundary matrix is bounded by a constant times the norm of the coboundary. The bounded number of vertices gives only finitely many such matrices. We may therefore replace \(c\) by a cocycle \(c'\) satisfying \eqref{pri:eq:overlap} with a larger constant depending also on \(\theta\), by the upper volume bound.
+
+Use this cocycle on the cover by \(U_i=B_{2s}(x_i)\) restricted to \(B_{L_0r}(x)\). Its periods define a homomorphism on the fundamental group of that ball. This can be seen directly by summing transition constants along a path subdivided into pieces in cover sets. The triangle relations give independence of subdivisions and homotopy invariance by subdivision of a homotopy square. The periods vanish on \(B_{2r}(x)\) by Lemma~\ref{pri:lem:pi}. In particular there are constants \(t_i\) on the vertices with \(U_i\) meeting \(B_r(x)\) such that \(c'_{ij}=t_i-t_j\) whenever two such centers have distance \(<4s\). Indeed each graph cycle of these edges is represented by a piecewise geodesic loop in \(B_{2r}(x)\), switching labels at the midpoints of the edges. This argument also handles disconnected overlaps.
+
+Take a partition of unity \(\phi_i\) on \(B_r(x)\) supported in \(U_i\), with \(|\dd\phi_i|\le C/s\). For instance normalize cutoffs equal to one up to radius \(s\) and zero from radius \(3s/2\) onward. For \(f=\sum_i\phi_i(f_i-t_i)\),
+\[
+   \dd f-b=\sum_i\phi_i(\dd f_i-b)
+       +\sum_{i,j}\phi_j\dd\phi_i\,(f_i-f_j-c'_{ij}).
+\]
+The second sum uses only overlapping labels. Equation~\eqref{pri:eq:overlap} bounds both terms in \(L^2\) by \(C(n,v,\theta)E\). Send \(E\) down to the stated supremum.
+\end{proof}
+
+\section{Improvement on an almost conical ball}\label{pri:sec:cone}\label{pri:S3}
+
+Use the monotone ratio
+\[
+     V_x(t)=\frac{\vol B_t(x)}{\vol B_t(\mathbb H^n)},
+\]
+with denominator the radius \(t\) ball of curvature \(-1\).
+
+\begin{lemma}\label{pri:T5}\label{pri:lem:cone}
+Given \(\epsilon>0\) there is \(\eta\in(0,1/4)\), depending only on \(n,v,\epsilon\), such that if \(x\in B_1(p)\), \(0<r\le\eta\) and
+\[
+          V_x(\eta r)-V_x(r/\eta)\le\eta ,
+\]
+then
+\begin{equation}\label{pri:eq:imp}
+     D(x,r/2)\le \epsilon D(x,r)+\eta^{-1}r\|\dd b\|_{L^2(B_r(x))}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose that the implication fails along $\eta_i\downarrow0$ and rescale the indicated balls to radius one. Write $M_i$ for these complete rescaled manifolds, $B_t$ for the balls about the new base points, and $\Ric_i\ge-\delta_i$ with $\delta_i\to0$. The volume ratios have a common positive limit at all fixed radii after extraction. By compactness, volume convergence and the cone theorem \cite{CC,CC1,arXiv-1512.03113} we have pointed measured convergence to a cone $C(Y)$, with measure
+\[
+                  d\mu=r^{n-1}\,dr\,d\nu .
+\]
+The link $(Y,\nu)$ is a compact $\RCD^*(n-2,n-1)$ space \cite{arXiv-1311.1307}.
+
+On the rescaled unit ball subtract from each one-form its orthogonal projection onto the closure of the gradients of $W^{1,2}(B_1)$ functions, then divide by the norm of the residual. The resulting forms $u_i$ satisfy
+\begin{equation}\label{pri:eq:res}
+ \|u_i\|_{2,B_1}=1,\qquad
+ \int_{B_1} \ip{u_i}{df}=0\quad(f\in W^{1,2}(B_1)),\qquad
+ \|du_i\|_{2,B_1}\le\eta_i,\qquad
+ \|u_i\|_{2,B_{1/2}}>\epsilon .
+\end{equation}
+Indeed, subtraction does not change $d$ or the distance on a smaller ball. The second identity includes a boundary condition in weak form. The residual is smooth in the interior by elliptic regularity for $d+d^*$.
+
+For every $s<1$ we have
+\begin{equation}\label{loc1}
+             \|\nabla u_i\|_{2,B_s}+
+             \|u_i\|_{2n/(n-2),B_s}\le C_s .
+\end{equation}
+Apply the integrated Weitzenb\"ock formula to a cutoff times $u_i$. Its exterior derivative and codifferential are bounded in $L^2$ by \eqref{pri:eq:res} and the cutoff bound. The lower Ricci bound suffices for the first estimate, and the scalar Sobolev inequality applied to the norm gives the second.
+
+\paragraph{Scalar test functions.}
+Let $h=r^2/2$ and let $g$ range over a real orthonormal basis of link eigenfunctions, with $\Delta_Yg=-\lambda g$. These functions are bounded and Lipschitz on $Y$ by heat regularization \cite{arXiv-1407.5289}. On annuli we use
+\[
+       |dh|^2=2h,\qquad \Delta h=n,\qquad
+       \ip{dh}{dg}=0,\qquad \Delta g=-\lambda r^{-2}g,\qquad
+       |dg|\le C_g/r.
+\]
+These follow by the warped product energy formula \cite[Propositions~3.10 and 3.12--3.14]{GHwarp}, with $g$ extended constantly along the rays. The two identities for $h$ hold also across the vertex by radial integration.
+
+We specify the approximations, in particular the Hessian estimate used below. Cut off $h$ smoothly in the radial variable beyond radius two. Cut off $g$ outside a slightly larger annulus than any fixed closed annulus in $0<r<2$ under consideration. In each case $f$ and $q=f-\Delta f$ are bounded Lipschitz functions with bounded support. Use smooth uniformly bounded, uniformly Lipschitz lifts $q_i$ with uniformly bounded support, and take
+\[
+                    f_i=(1-\Delta_i)^{-1}q_i .
+\]
+For the lifts, extend in a common metric realization and restrict, then use a cutoff and smooth approximation on each manifold. The latter can be done in small charts with metric distortion at most two, making the uniform approximation error small relative to the derivatives of the partition of unity.
+
+The resolvents converge strongly in $L^2$ by Mosco convergence \cite[Theorem~5.4]{arXiv-1605.07908}. The common growth hypothesis there follows by volume comparison. Equivalently, the resolvents minimize the sum of the Dirichlet energy and the squared distance to the data. Mosco convergence gives convergence of these minima, and strict convexity gives strong convergence by comparison with a recovery sequence. Heat flow contracts the sup norm and increases the Lipschitz bound by at most $e^{\delta_i t}$, so integration against $e^{-t}\,dt$ gives uniform sup and Lipschitz bounds. Thus $f_i\to f$ locally uniformly, as does $\Delta_i f_i=f_i-q_i\to\Delta f$. Also $|d\Delta_i f_i|$ is bounded, so the Hessians are locally bounded in $L^2$ by the scalar Bochner formula with a cutoff. Here one can integrate the gradient of $|df_i|^2$ against the gradient of the cutoff and absorb half the Hessian term.
+
+Products $\ip{df_i}{d\tilde f_i}$ for any two such lifts converge strongly locally in every finite $L^p$. Indeed they are bounded with locally bounded $L^2$ derivatives. In the product rule for $\Delta_i(f_i\tilde f_i)$ one can test with the same resolvent construction from any bounded Lipschitz data of bounded support, passing the Laplacian onto the test. All products on the right except the gradient pairing converge directly. This identifies the limit of that pairing by density of the range of the resolvent on such data. For this global test the pairings are bounded in $L^2$ by the uniform Lipschitz and energy bounds, so local compactness suffices. The limit product rule holds in the scalar Sobolev calculus on the cone.
+
+In addition, on compact subsets of $B_2$ one has
+\begin{equation}\label{hstrong}
+                 \|\hess h_i-\mathsf g_i\|_2\longrightarrow0 ,
+\end{equation}
+where $\mathsf g_i$ denotes the Riemannian metric. Take a nonnegative radial cutoff $\theta_i$ which is a fixed smooth function of $h_i$, equal to one on the desired ball and zero on a band before radius two. We always extend such tests by zero across the band, which is legitimate by uniform convergence. Integration of Bochner gives
+\[
+ \int\theta_i|\hess h_i|^2
+ \le\int\left(\tfrac12 |dh_i|^2\Delta_i\theta_i+
+       \theta_i(\Delta_i h_i)^2+\Delta_i h_i\ip{d\theta_i}{dh_i}\right)+o(1).
+\]
+The first term tends to $\int h\Delta\theta\,d\mu=n\int\theta\,d\mu$ by the chain rule and the strong scalar product convergence. The other two cancel in the limit. Expanding the square in \eqref{hstrong} and using $\Delta_i h_i\to n$ proves the claim.
+
+\paragraph{Radial components.}
+We need only scalar compactness. Set
+\[
+ H_i=|u_i|^2,\qquad A_i=\nabla h_i,\qquad B_i=\nabla g_i,\qquad
+ v_i=u_i(A_i),\qquad \beta_i=u_i(B_i).
+\]
+On compact subsets of $B_1$, $H_i$ converges strongly in $L^1$ to $H$, and $v_i$ strongly in $L^2$ to $v$, after extraction. We have the same $L^2$ convergence for $\beta_i$ to a function $\beta_g$ on inner annuli where $g$ was left unchanged. To see compactness, all three scalar gradients are bounded locally in $L^1$ by \eqref{loc1}, the Lipschitz bounds and the $L^2$ Hessian estimates. For $L^1$ compactness cover a smaller ball or annulus by a net of mesh $\rho$, use the averages on radius $2\rho$ balls and interpolate them with a Lipschitz partition of unity subordinate to these balls. By the segment inequality and bounded overlap of the enlarged balls the error in $L^1$ is at most $C\rho$ times the $L^1$ gradient bound. At fixed mesh the interpolants are uniformly bounded and equicontinuous by noncollapse. Interpolation using \eqref{loc1} gives the claimed exponents. Take a diagonal subsequence for a countable exhaustion and all eigenfunctions. Different cutoffs for $g$ give the same limit on common inner annuli, since the difference of their gradients tends to zero in $L^2$ there.
+
+In particular
+\[
+   \int_{B_1} H\,d\mu\le1,\qquad |v|^2\le r^2H,\qquad
+                 |\beta_g|^2\le C_g^2r^{-2}H.
+\]
+The inequalities pass by strong convergence of the squared gradient norms and of $H_i$, using the uniform integrability in \eqref{loc1}. For a fixed $g$ set
+\[
+  a(r)=r^{-1}\int_Y vg\,d\nu,\qquad b(r)=r^2\int_Y\beta_g\,d\nu.
+\]
+Cauchy--Schwarz gives
+\begin{equation}\label{enab}
+               \int_0^1 (r^{n-1}a^2+r^{n-3}b^2)\,dr<\infty.
+\end{equation}
+Let $\phi$ be a smooth radial function supported away from zero, possibly nonzero at one, and use $\phi_i$ given by the same smooth function of $h_i$ as $\phi$ is of $h$. Test \eqref{pri:eq:res} by $\phi_i g_i$. For passage at the outer boundary the omitted shell costs at most a constant times the square root of its volume, by the unit norm and the fixed test bounds. The result is
+\[
+        \int_0^1\left(r^{n-1}a\phi'+r^{n-3}b\phi\right)\,dr=0,
+        \qquad (r^{n-1}a)'=r^{n-3}b,\quad a(1)=0 .
+\]
+Here $r^{n-1}a$ has an absolutely continuous representative up to one away from zero by \eqref{enab} and the interior equation.
+
+For $\phi$ supported in $(0,1)$ integrate
+\[
+ du_i(A_i,B_i)=A_i\beta_i-B_iv_i-u_i([A_i,B_i]),\qquad
+ [A_i,B_i]=\nabla\ip{A_i}{B_i}-2\nabla_{B_i}A_i
+\]
+against $\phi_i$. The left side tends to zero. In the bracket term, integration by parts against the coclosed $u_i$ turns the gradient term into a pairing of $\ip{A_i}{B_i}\to0$ with $u_i(\nabla\phi_i)$. The remaining term gives $2\beta_g$ with the sign in $du_i$, by \eqref{hstrong}. Integrating the first two derivatives by parts, using $\Delta h=n$ and $\Delta g=-\lambda r^{-2}g$, yields
+\[
+ 0=\int \left((-r\phi'-(n-2)\phi)\beta_g
+                       -\lambda r^{-2}\phi gv\right)d\mu
+   =\int_0^1\left(-(r^{n-2}\phi)'b-\lambda r^{n-2}\phi a\right)dr .
+\]
+Thus $b'=\lambda a$ and $b$ also has a trace at one. We conclude that
+\[
+        (r^{n-1}ab)'=r^{n-3}b^2+\lambda r^{n-1}a^2.
+\]
+The product on the left before differentiation is zero at one, and tends to zero along a sequence at zero since its absolute value divided by $r$ is integrable by \eqref{enab}. Consequently $b=0$, and $a=0$ even in the constant mode by the first equation and the boundary condition. Completeness of the eigenbasis now gives $v=0$.
+
+\paragraph{Tangential energy.}
+On $M_i$ the torsion-free connection gives, with $U_i=u_i^\sharp$,
+\[
+        \tfrac12 A_i H_i+\hess h_i(U_i,U_i)
+                    = U_i v_i+du_i(A_i,U_i) .
+\]
+Let $0\le\chi\le1$ be smooth, one on $[0,1]$ and zero on $[2,\infty)$. Write
+$\chi_M(s)=\chi(s/M)$ and $G_M(t)=\int_0^t\chi_M(s)\,ds$.
+Multiply the identity by $\phi_i\chi_M(H_i)$ with $\phi$ supported in $(0,1)$. The term involving $du_i$ tends to zero. The other term on the right integrates to
+\[
+           -\int v_i\, U_i\big(\phi_i\chi_M(H_i)\big)\longrightarrow0 .
+\]
+Indeed $v_i\to0$ strongly in $L^2$ there, and
+$|U_i\chi_M(H_i)|\le C|\nabla u_i|$ by the cutoff support. On the left first integrate $A_iG_M(H_i)$ by parts. At fixed $M$, $\chi_M(H_i)H_i\le2M$ allows \eqref{hstrong} to be used in the Hessian term. The limit is
+\[
+ \int\left(-\tfrac12 G_M(H)(r\phi'+n\phi)+\phi\chi_M(H)H\right)d\mu=0.
+\]
+Letting $M\to\infty$ by dominated convergence gives
+\[
+       \int H(r\phi'+(n-2)\phi)\,d\mu=0,\qquad
+       m(r):=\int_Y H(r,y)\,d\nu(y)=c r^{-2}
+\]
+for a nonnegative constant $c$. The order of limits avoids any $L^4$ assumption on the one-forms.
+
+Finally take a nonnegative smooth radial $\psi$ constant near zero and vanishing near one, and use lifts $\psi_i$ as above, taking the constant extension in the $h$ variable at zero. Bochner for one-forms, tested against $\psi_i$, gives
+\[
+  \tfrac12\int H_i\Delta_i\psi_i
+     \ge -\delta_i\int\psi_i H_i-
+           \int\ip{du_i}{d(\psi_i u_i)}\ \ge -o(1).
+\]
+We have $\Delta_i\psi_i\to\Delta\psi$ strongly in each finite $L^p$ with a uniform sup bound by the scalar chain rule. By \eqref{loc1} and compactness through the vertex,
+\[
+                       \int_0^1 m(r)(r^{n-1}\psi')'\,dr\ge0 .
+\]
+For arbitrary $0\le q\in C_c^\infty(0,1)$ take
+$\psi(r)=\int_r^1 q(s)s^{1-n}\,ds$. We get $-\int m q'\ge0$. Thus $m$ is nondecreasing, forcing $c=0$. This gives $H=0$, contradicting the last inequality of \eqref{pri:eq:res} by the local strong $L^1$ convergence. This proves Lemma~\ref{pri:lem:cone}.
+\end{proof}
+\section{A comparison at one center}\label{pri:S4}
+
+\begin{proof}[Proof of Theorem~\ref{pri:th:loc}]
+Let \(K=K_{1/2}\ge1\) and \(C_0,r_*\) be as in Lemma~\ref{pri:lem:glue}. Use Lemma~\ref{pri:lem:cone} with \(\epsilon=1/(8K^2)\) to fix \(\eta\). Choose an integer
+\[
+     N>2(2+2|\log_2\eta|)/\eta,\qquad 2^N>4K .
+\]
+Take \(a>0\) small enough that
+\[
+    2^N a\le\min\{r_*,\,\eta/2,\,(10C_0)^{-1}\}.
+\]
+With \(w(x)=1-d(x,p)\) choose \(x\in B_1(p)\) so that
+\[
+       w(x)D(x,aw(x))\ge\tfrac12\sup_{B_1(p)}w(y)D(y,aw(y)).
+\]
+The supremum is finite. We may assume \(D(p,a)>0\).
+
+Write \(r_j=2^j a w(x)\) and \(d_j=D(x,r_j)\), \(0\le j\le N\). Then \(D(p,a)\le2d_0\). Iterating \eqref{pri:eq:glue} at ratio \(1/2\) gives
+\[
+     d_N\le K^{N+1}\sup_{d(y,x)\le 2C_0r_N} D(y,r_0/2)
+          \le 4K^{N+1} d_0 .
+\]
+Indeed the total possible movement of any center is bounded by the geometric sum \(2C_0r_N\), so \(w(y)\ge w(x)/2\), and the enlarged balls remain in the domain.
+
+For more than half of \(1\le j\le N\) the volume drop from \(\eta r_j\) to \(r_j/\eta\) at this \emph{same} \(x\) is at most \(\eta\). This follows by monotonicity since these intervals have overlap at most \(2+2|\log_2\eta|\). At one such index \(d_j\le4K^2d_{j-1}\). Otherwise \(d_N>(4K^2)^{N/2}d_0\) by monotonicity, contradicting the upper bound. Apply \eqref{pri:eq:imp} there to get
+\[
+        d_0\le d_{j-1}\le \tfrac12d_{j-1}+
+                        \eta^{-1}r_j\|\dd b\|_{L^2(B_1(p))}.
+\]
+This proves the estimate. For the coclosed primitive use the orthogonal residual as in \eqref{pri:eq:res}.
+\end{proof}
+
+\section{The global estimate}
+\begin{proof}[Proof of Theorem~\ref{pr:global}]
+First let $n\ge3$. Each unit ball has a fixed positive volume lower bound by comparison using the diameter and volume assumptions. Choose $a$ as in Theorem~\ref{pri:th:loc} with this lower bound and take $s=a/100$. A maximal $s$-separated net $x_i$ in $M$ has uniformly bounded cardinality by volume comparison. For a smooth one-form $b$ and any $E>C\|db\|_2$ take $f_i$ on $B_{100s}(x_i)$ with
+$\|b-df_i\|_{2,B_{100s}(x_i)}\le E$. Repeat the construction preceding \eqref{pri:eq:overlap} and the finite matrix correction in Lemma~\ref{pri:lem:glue}. This gives a cocycle $c'_{ij}$ satisfying \eqref{pri:eq:overlap} with a uniform constant on the complex of edges of length $<5s$ and their triangles. The periods need not vanish here.
+
+With $U_i=B_{2s}(x_i)$ and the partition of unity from that proof put
+\[
+              F_i=\sum_j\phi_j(f_j+c'_{ij})\quad\text{on }U_i,
+              \qquad c'_{ii}=0.
+\]
+Only terms with overlapping sets are used. On $U_i\cap U_k$ we have $F_i-F_k=c'_{ik}$ by the triangle relations. Thus the local $dF_i$ define a global distributionally closed $L^2$ one-form $\xi$. Since
+\[
+       dF_i-b=\sum_j\phi_j(df_j-b)+
+                       \sum_j d\phi_j\,(f_j-f_i+c'_{ij}),
+\]
+we have $\|\xi-b\|_2\le C'E$. We obtain
+\[
+         \dist_{L^2}(b,\ker d)\le C''\|db\|_2
+\]
+by letting $E$ decrease. In particular this holds for smooth coexact one-forms, which are orthogonal to every distributionally closed form. The exact part has a gap by the scalar Poincar\'e inequality, using one ball containing $M$ and the segment inequality at the diameter scale. The orthogonal Hodge decomposition proves the result. All constants depend only on $n,L,v$.
+
+For $n=2$ take the product with a circle of length one. The product satisfies the three-dimensional assumptions with controlled constants. The pullback of a positive one-form eigenmode is a positive one-form eigenmode of the same eigenvalue on the product, proving the assertion. In dimension one a circle has length at most $2L$, giving the same conclusion directly.
+\end{proof}
+
+\begin{corollary}
+Under the hypotheses of Theorem~\ref{pr:global} every smooth exact two-form $\alpha$ on $M$ admits a coexact primitive $z$ with
+$\|z\|_2\le c^{-1/2}\|\alpha\|_2$. If in addition $\Ric\ge0$, the first positive eigenvalue of the connection Laplacian on one-forms is bounded below by $c/(n+2)$.
+\end{corollary}
+\begin{proof}
+Choose the coexact primitive by Hodge decomposition, and apply the theorem to it. In the second statement, harmonic one-forms are precisely the parallel ones by Bochner. Apply the theorem on their common orthogonal complement and use $|dz|^2+|d^*z|^2\le (n+2)|\nabla z|^2$.
+\end{proof}
+
+\paragraph{Use in the threefold argument.}
+Only Theorem~\ref{pri:th:loc} in the Ricci-flat setting is needed for the primitive estimate there. The global conclusion is separate. The proof of the cone improvement requires neither smooth convergence on a dense regular set nor convergence of Hodge eigenspaces.
+\begin{thebibliography}{99}\small\raggedright
+
+\bibitem{arXiv-1605.07908} L. Ambrosio and S. Honda, \emph{New stability results for sequences of metric measure spaces with uniform Ricci bounds from below}, \href{https://arxiv.org/abs/1605.07908}{arXiv:1605.07908}.
+
+\bibitem{CC} J. Cheeger and T. H. Colding, \emph{Lower bounds on Ricci curvature and the almost rigidity of warped products}, Ann. of Math. \textbf{144} (1996), 189--237.
+
+\bibitem{CC1} J. Cheeger and T. H. Colding, \emph{On the structure of spaces with Ricci curvature bounded below. I}, J. Differential Geom. \textbf{46} (1997), 406--480.
+
+\bibitem{arXiv-1512.03113} G. De Philippis and N. Gigli, \emph{From volume cone to metric cone in the nonsmooth setting}, \href{https://arxiv.org/abs/1512.03113}{arXiv:1512.03113}.
+
+\bibitem{GHwarp} N. Gigli and B.-X. Han, \emph{Sobolev spaces on warped products}, \href{https://arxiv.org/abs/1512.03177}{arXiv:1512.03177}.
+
+\bibitem{arXiv-2405.19168} S. Honda and A. Mondino, \href{https://arxiv.org/pdf/2405.19168}{\emph{Poincaré inequality for one-forms on four manifolds with bounded Ricci curvature}}, Arch. Math. \textbf{124} (2025), 449--455, Conjecture~5.
+
+\bibitem{arXiv-1407.5289} R. Jiang, H. Li and H. Zhang, \emph{Heat kernel bounds on metric measure spaces and some applications}, \href{https://arxiv.org/abs/1407.5289}{arXiv:1407.5289}.
+
+\bibitem{arXiv-1311.1307} C. Ketterer, \emph{Cones over metric measure spaces and the maximal diameter theorem}, \href{https://arxiv.org/abs/1311.1307}{arXiv:1311.1307}.
+
+\bibitem{SC} L. Saloff-Coste, \emph{Uniformly elliptic operators on Riemannian manifolds}, \href{https://pi.math.cornell.edu/~lsc/papers/uniformly-jdg.pdf}{J. Differential Geom. \textbf{36} (1992), 417--450}.
+
+\end{thebibliography}
+
+\end{document}

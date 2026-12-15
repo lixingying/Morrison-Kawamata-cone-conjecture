@@ -88,7 +88,7 @@ This scalar inequality holds against all nonnegative compactly supported Lipschi
 
 We will use the following consequences, including for rescaled balls in \(Z\).
 \begin{lemma}\label{kah:T3}\label{kah:moser}
-Suppose \(\alpha,D\alpha\in L^2\) on \(B_{2r}(y)\cap\cR\), and
+Assume $\vol B_r(y)\ge v r^N$ with $v>0$ fixed, allowing constants to depend on $v,N$. Suppose \(\alpha,D\alpha\in L^2\) on \(B_{2r}(y)\cap\cR\), and
 \[
                 |D\alpha|\le (A/r)|\alpha|+B .
 \]
@@ -176,7 +176,7 @@ In the next two sections use the scale of Lemma~\ref{kah:init}. On an open subse
         \ddc u=\omega-\dd a,\qquad
          a\text{ real},\qquad \|a^{0,1}\|_\infty\le\eps .
 \end{equation}
-Take \(r=h-u\) for a constant \(h\) and assume \(r\le4\). All the defining functions used below have their positive superlevel sets relatively compact in the metric domain of definition, away from the outer sphere. More generally it suffices that \(\{r\ge t\}\Subset U\) for each \(t>0\). Write \(U_\delta=\{r>\delta\}\). Take \(b=1024\). For \(p=b,b+4\) use the weight
+Take \(r=h-u\) for a constant \(h\) and assume \(r\le4\). All the defining functions used below have their positive superlevel sets relatively compact in the metric domain of definition, away from the outer sphere. More generally it suffices that \(\{r\ge t\}\Subset U\) for each \(t>0\). Write \(U_\delta=\{r>\delta\}\). Take \(b=256\). For \(p=b,b+4\) use the weight
 \[
  \phi_p=-p\log r+\psi,\qquad
        \|z\|_p^2=\int |z|^2 r^p e^{-\psi}
@@ -222,62 +222,64 @@ Absorption proves \eqref{kah:coer}. For the last assertion use Lemma~\ref{kah:do
 
 Use the maximal distributional \(\db\) on the regular part of \(U_\delta\), and denote its Hilbert adjoint for the weight \(r^b e^{-\psi}\) by \(\db_b^*\). Write \(Q_b\) as in \eqref{kah:coer} with this adjoint. On the joint domain,
 \begin{equation}\label{kah:edge}
- \int_{U_{2\delta}}|\alpha|^2 r^{b+3}e^{-\psi}
+ \int_{U_{\delta}}|\alpha|^2 r^{b+3}e^{-\psi}
           \le C_M\left(Q_b(\alpha)+\delta^2\|\alpha\|_b^2\right)
 \end{equation}
-under the smallness condition of Lemma~\ref{kah:coercive}. It also holds for \(\delta=0\) when \(\ddc u=\omega\), with no restriction at the boundary beyond membership in the joint domain.
+under the smallness condition of Lemma~\ref{kah:coercive}. We keep $\delta>0$ even for an exact potential.
 
 Indeed take a Lipschitz cutoff \(\chi\) in \(r\), zero up to \(5\delta/4\) and one from \(2\delta\) on, with gradient bounded by \(C M/\delta\). Apply \eqref{kah:coer} to \(\chi\alpha\) at \(p=b+4\). The change of adjoint gives
 \[
    \db_{b+4}^*(\chi\alpha)=\db_b^*(\chi\alpha)
                         -4\chi\,\partial r\cdot\alpha/r .
 \]
-In the squared estimate twice the squared norm of the extra term is absorbed by the normal term since \(32<(b+4)/8\). The remaining cutoff terms cost at most \(C_M\delta^{-2}(2\delta)^4\|\alpha\|_b^2\). Use \(r\le4\) elsewhere. This proves \eqref{kah:edge}. For an exact potential apply the same cutoff argument to forms on \(U_0\) and send the cutoff scale to zero. Only local membership in the differential domains is required where the cutoff is positive.
+In the squared estimate twice the squared norm of the extra term is absorbed by the normal term since \(32<(b+4)/8\). The remaining cutoff terms cost at most \(C_M\delta^{-2}(2\delta)^4\|\alpha\|_b^2\). Use $r\le4$ elsewhere. The omitted strip $r\le2\delta$ costs at most $(2\delta)^3\|\alpha\|_b^2$. This proves \eqref{kah:edge}.
+
+For any $\db$-closed $e$ with $\|e\|_{b-3}<\infty$ minimize
+\[
+       E=\|e-\db f\|_b^2+\delta^2\|f\|_b^2
+\]
+on $U_\delta\cap\cR$ in the maximal domain. Its graph norm is equivalent to that given by the quadratic part. The residual $\xi=e-\db f$ lies in the joint domain and satisfies $\db\xi=0$, $\db_b^*\xi=\delta^2 f$. Testing against $f$ gives $E=(e,\xi)_b$. Consequently
+\begin{equation}\label{kah:orth}
+  E\le\|e\|_{b-3}\|\xi\|_{b+3}
+     \le C_M\delta\|e\|_{b-3}\sqrt E .
+\end{equation}
+Indeed $Q_b(\xi)+\delta^2\|\xi\|_b^2=\delta^2E$ in \eqref{kah:edge}. This single bound will give both the iteration and the exact solution.
 
 \section{Iteration and the weighted estimate}\label{kah:S6}
 
-Take \(\psi=0\) and \(e=a^{0,1}\) in \eqref{kah:approx}, so \(\db e=0\). We include the hypothesis
+Use $\psi=0$ and $e=a^{0,1}$ in \eqref{kah:approx}, so $\db e=0$. Assume also
 \begin{equation}\label{kah:induct}
-                              |\db^* e|\le\eps .
+                           |\db^*e|\le\eps .
 \end{equation}
-It holds initially with zero. We start with \(h=2\), the data of Lemma~\ref{kah:init} and \(M\) larger by two than the initial Lipschitz bound. Put
+This holds initially with zero. Start with $h=2$, the data of Lemma~\ref{kah:init} and $M$ larger by two than the initial Lipschitz bound. Put
 \[
-          \delta=\eps,\qquad \tau=\frac1{20(b+N+20)},\qquad
-                        l=\eps^\tau .
+              \delta=\eps^{3/2},\qquad l=\eps^{1/(2(b+N+2))}.
 \]
-On the regular part of \(U_\delta\) minimize
-\[
-              \|e-\db f\|_b^2+\eps\|f\|_b^2
-\]
-over the maximal domain. This is an equivalent Hilbert norm squared with a bounded linear term and a constant. The residual \(\xi=e-\db f\) satisfies
-\begin{equation}\label{kah:orth}
-     \db\xi=0,\qquad \db_b^*\xi=\eps f,\qquad
-     \|\xi\|_b^2+\eps\|f\|_b^2\le\|e\|_b^2\le C\eps^2 .
-\end{equation}
-In particular it belongs to the joint domain. Both unknowns are smooth in the regular interior by the scalar elliptic equation. Estimate \eqref{kah:edge}, with \(\delta=\eps\), gives
-\[
-            \int_{U_{2\delta}}|\xi|^2 r^{b+3}\le C_M\eps^3 .
-\]
+For the minimizer above, smooth in the regular interior by its elliptic equation, $\|(\xi,\delta f)\|_b\le C_M\delta\eps$. We claim on $\{r>l\}$ that
 
-We claim that on \(\{r>l\}\)
 \begin{equation}\label{kah:sup}
-     \|\xi\|_\infty+\|\db^*\xi\|_\infty\le\eps^{4/3},\qquad
-          \|f\|_\infty+\|\dd f\|_\infty\le\eps^{1/3}.
+ \|\xi\|_\infty+\|\db^*\xi\|_\infty\le\eps^2,\qquad
+ \|f\|_\infty+\|\dd f\|_\infty\le\eps^{1/2}.
 \end{equation}
-Use balls of radius comparable to \(l\), sufficiently small in terms of \(M\), contained in \(\{r>l/2\}\). There the pair \(Z'=(\xi,\eps f)\) has ordinary \(L^2\) norm at most \(C_M\eps^{3/2}l^{-(b+3)/2}\). By \eqref{kah:orth} and \(\db f=e-\xi\) its direct sum operator satisfies
+On balls of radius comparable to $l$ within $\{r>l/2\}$ the pair $Z'=(\xi,\delta f)$ has unweighted $L^2$ norm at most $C_M\delta\eps l^{-b/2}$ and
 \[
-                     |D Z'|\le C_M |Z'|/l+C\eps^2 .
+             |D Z'|\le C_M |Z'|/l+C\delta\eps
 \]
-Lemma~\ref{kah:moser} gives a supremum bound \(C_M\eps^{3/2}l^{-(b+3+N)/2}\) on \(\{r>3l/4\}\). In particular this bounds \(\xi\) and \(\eps f\), and one more factor \(C_M/l\) bounds \(\db^*\xi\). Finally \(\Delta f=-2\db^*(e-\xi)\) is bounded by \(4\eps\) there by \eqref{kah:induct}. Apply the function estimate of Lemma~\ref{kah:moser} on smaller balls. The choice of \(\tau\) leaves room in both bounds of \eqref{kah:sup}.
+by the adjoint equation and $\db f=e-\xi$. Lemma~\ref{kah:moser} gives
+\[
+   l^{-1}\|Z'\|_\infty+\|\db^*\xi\|_\infty
+        \le C_M\delta\eps l^{-(b+N+2)/2}=C_M\delta\eps^{3/4}
+\]
+on $\{r>3l/4\}$. Moreover $|\Delta f|=2|\db^*(e-\xi)|\le4\eps$ there by \eqref{kah:induct}. The function estimate of Lemma~\ref{kah:moser} on smaller balls gives $|\dd f|\le C_M\eps^{3/4}$. Since $\delta\eps^{3/4}=\eps^{9/4}$ this proves \eqref{kah:sup}.
 
 On the smaller domain define
 \[
   a'=a-\dd\Re f-\dc\Im f,\quad u'=u+\Im f,\quad
-                  h'=h-4l,\quad \eps'=\eps^{4/3} .
+                  h'=h-4l,\quad \eps'=\eps^2 .
 \]
-Since \((\dd\Re f+\dc\Im f)^{0,1}=\db f\), we have \((a')^{0,1}=\xi\) and \(\ddc u'=\omega-\dd a'\). The assumptions are preserved. The new domain may be taken to be \(\{r>2l\}\), with \(r'=h'-u'\le r-3l\). In particular the next positive superlevels are relatively compact inside it. To make explicit the Lipschitz control in this construction, keep the functions defined on \(B_4\) by extending the \emph{increments} in \(u\) only. Multiply \(\Im f\) by a scalar cutoff of \(r/l\) equal to zero up to \(5/4\) and one from \(2\) onwards, and extend by zero. The added function has norm and Lipschitz constant at most \(C_M\eps^{1/3}/l\) by \eqref{kah:sup} and the Sobolev-to-Lipschitz property. Its smooth equation is used only on \(\{r>2l\}\). These global Lipschitz representatives on the ball ensure that the balls used for \eqref{kah:sup} stay in the preceding domains. Equivalently one can do all the extensions on a slightly larger initial ball, with the increments supported in \(B_3\) since \(u\) stays uniformly close to \(d(x,\cdot)^2/4\) and \(h\le2\).
+Since \((\dd\Re f+\dc\Im f)^{0,1}=\db f\), we have \((a')^{0,1}=\xi\) and \(\ddc u'=\omega-\dd a'\). The assumptions are preserved. The new domain may be taken to be \(\{r>2l\}\), with \(r'=h'-u'\le r-3l\). In particular the next positive superlevels are relatively compact inside it. To make explicit the Lipschitz control in this construction, keep the functions defined on \(B_4\) by extending the \emph{increments} in \(u\) only. Multiply \(\Im f\) by a scalar cutoff of \(r/l\) equal to zero up to \(5/4\) and one from \(2\) onwards, and extend by zero. The added function has norm and Lipschitz constant at most \(C_M\eps^{1/2}/l\) by \eqref{kah:sup} and the Sobolev-to-Lipschitz property. Its smooth equation is used only on \(\{r>2l\}\). These global Lipschitz representatives on the ball ensure that the balls used for \eqref{kah:sup} stay in the preceding domains. Equivalently one can do all the extensions on a slightly larger initial ball, with the increments supported in \(B_3\) since \(u\) stays uniformly close to \(d(x,\cdot)^2/4\) and \(h\le2\).
 
-Both the loss in \(h\) and the sum of the Lipschitz costs tend to zero with the initial \(\eps\), by \(\eps_{j+1}=\eps_j^{4/3}\). Thus \(M\) suffices throughout, and all the domains contain \(B_2(x)\). There the functions converge uniformly to a Lipschitz function \(\hat u\) with \(\ddc\hat u=\omega\) on the regular set in distributions, since the \(a_j\) tend uniformly to zero. Tracing this equation gives smoothness on \(\cR\) by elliptic regularity. The initial \(\eps\) tends to zero as the scale decreases. Scaling back proves the first assertion of Theorem~\ref{kah:main}.
+Both the loss in \(h\) and the sum of the Lipschitz costs tend to zero with the initial \(\eps\), by \(\eps_{j+1}=\eps_j^2\). Thus \(M\) suffices throughout, and all the domains contain \(B_2(x)\). There the functions converge uniformly to a Lipschitz function \(\hat u\) with \(\ddc\hat u=\omega\) on the regular set in distributions, since the \(a_j\) tend uniformly to zero. Tracing this equation gives smoothness on \(\cR\) by elliptic regularity. The initial \(\eps\) tends to zero as the scale decreases. Scaling back proves the first assertion of Theorem~\ref{kah:main}.
 
 \begin{proposition}\label{kah:T8}\label{kah:solve}
 In the unit scale above use this exact potential on \(B_2(x)\) and set \(r=1/2-\hat u\). On \(V=\{r>0\}\) let \(\psi\) be bounded Lipschitz and plurisubharmonic and smooth on the regular set. For every closed \((0,1)\)-form \(e\) in \(L^2(V\cap\cR,r^{b-3} e^{-\psi})\), where closed means \(\db e=0\), one has a solution of \(\db f=e\) with
@@ -288,13 +290,14 @@ In the unit scale above use this exact potential on \(B_2(x)\) and set \(r=1/2-\
 The constant is independent of \(\psi\).
 \end{proposition}
 \begin{proof}
-For a test \(\alpha\) in the domain of \(\db_b^*\), project it orthogonally in the weight \(r^b e^{-\psi}\) onto \(\ker\db\), obtaining \(\alpha_0\). The discarded term is orthogonal to the preceding image. Thus \(\db_b^*\alpha_0=\db_b^*\alpha\). Since \(e\) is closed, by weighted Cauchy--Schwarz and \eqref{kah:edge} at zero,
+Apply \eqref{kah:orth} on $U_\delta$ with $a=0$ in \eqref{kah:approx} and the given weight. The minimizers satisfy
 \[
- |(e,\alpha)_b|=|(e,\alpha_0)_b|
-     \le\|e\|_{b-3}\|\alpha_0\|_{b+3}
-     \le C\|e\|_{b-3}\|\db_b^*\alpha\|_b .
+          \|f_\delta\|_b+\delta^{-1}\|e-\db f_\delta\|_b
+                         \le C_M\|e\|_{b-3}.
 \]
-Hilbert space duality proves \eqref{kah:solvest}. When \(\psi=0\) the input weight is bounded above and the output weight is bounded below on \(B_1\), proving the second assertion of Theorem~\ref{kah:main}.
+Extend $f_\delta$ by zero for the weighted $L^2$ norm. A weak subsequential limit as $\delta\downarrow0$ solves the equation by testing on compact regular sets, which eventually lie in $U_\delta$. This proves \eqref{kah:solvest}.
+
+When \(\psi=0\) the input weight is bounded above and the output weight is bounded below on \(B_1\), proving the second assertion of Theorem~\ref{kah:main}.
 \end{proof}
 
 \section{Holomorphic functions on the limit}\label{kah:functions}\label{kah:S7}
@@ -340,24 +343,3 @@ Indeed the discriminant is nonzero generically, all roots at any point are limit
 Let \(\widetilde H\to H\) be the normalization. On the open subset over the complement of the discriminant and \(E\), the map from \(U\) lifts biholomorphically. It extends to a continuous map \(U\to\widetilde H\) holomorphic on the regular set. For precision, the finite normal space over a sufficiently small base neighborhood can be realized in its product with a finite-dimensional complex space using local generators of the finite analytic algebra. Over the complement of the discriminant the roots give local holomorphic graphs, so the lift there is defined even over \(E\) by the normalization isomorphism. The coordinate functions of the lift are locally bounded by finiteness, and extend first on \(U\cap\cR\) across the pullback of the discriminant by the Riemann extension theorem, then continuously across \(\Sigma\) by Lemmas~\ref{kah:domain} and \ref{kah:moser}. The equations and the patching identities hold by continuity. This construction uses the standard finite normalization theorem \cite{GR}.
 
 The lift is onto by properness and density. Every function in \(\cO(U)\) descends to a holomorphic function on \(\widetilde H\). In fact over the complement of the discriminant its values on the separate sheets are holomorphic even across \(E\). To see this on a small ball with distinct roots, use the inverse branches off \(E\), local boundedness by properness and the same removability argument on that ball. Normality then extends across the discriminant, again by local boundedness. By continuity the descended function pulls back to the original one. This gives injectivity of the lift by Lemma~\ref{kah:separate}. A proper continuous bijection here is a homeomorphism. The same local argument with bounded functions on smaller neighborhoods identifies the sheaves, since the lift is now a homeomorphism. Conversely, pullbacks of holomorphic functions are continuous and holomorphic on the regular part by construction. This proves the remaining assertion of Theorem~\ref{kah:main}.
-
-\section{A sufficient condition on approximating balls}\label{kah:S9}
-
-Here is a way that the hypothesis may arise without exactness on a single approximant. On a smooth ball define
-\[
-   \mathcal E(\alpha;B)=
-       \inf_{\theta}\|\alpha-\dd\theta\|_{L^2(B)}
-\]
-over smooth one-forms defined on a neighborhood of the closed ball. The norm is taken in the given metric.
-\begin{corollary}\label{kah:T11}\label{kah:suff}
-Let \(x_i\to x\) on a sequence giving the limit above. If
-\[
-                   \liminf_i \mathcal E(\omega_i;B_R(x_i))=0
-\]
-for some fixed \(R>0\), Theorem~\ref{kah:main} applies near \(x\).
-\end{corollary}
-\begin{proof}
-Use a subsequence and choose \(\theta_i\) with \(\dd\theta_i-\omega_i\to0\) in \(L^2\) there. The interior estimate of Theorem~\ref{pri:T1} gives one-forms with the same exterior derivative on a fixed smaller ball and uniformly bounded \(L^2\) norms, since the derivatives have bounded norms. A weak limit on a regular exhaustion of this smaller ball is an \(L^2\) primitive of \(\omega\).
-\end{proof}
-
-In particular exactness on a common radius suffices. The corollary can also be used on rescaled balls with the norms and Kähler forms in the rescaled metrics. If the distance in the original metric on \(B_{R s_i}(x_i)\) is \(o(s_i^n)\), the distance in the rescaled metric at scale \(s_i\) goes to zero.

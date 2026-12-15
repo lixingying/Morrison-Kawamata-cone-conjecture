@@ -74,7 +74,7 @@
 
 \section{Statements}\label{density:S1}
 
-Ren \cite[Theorem~1.3 and Section~3]{arXiv-2610.41449} obtains a local distributional formula for the logarithmic density and a volume-corrected heat entropy on complete finite-dimensional spaces. The trace identity and the corrected entropy used here overlap with that work. We give a compact-space proof by a diagonal heat commutator, including the estimates on that commutator needed for changing scales. We use a second heat average to control ball volumes at all centers.
+Ren \cite[Theorem~1.3 and Section~3]{arXiv-2610.41449} obtains a local distributional formula for the logarithmic density and a volume-corrected heat entropy on complete finite-dimensional spaces. The trace identity and the corrected entropy used here overlap with that work. We give a compact-space proof by a diagonal heat commutator, including the estimates on that commutator needed for changing scales. We control ball volumes at every center by averaging the entropy inequality on a ball at the heat scale.
 
 Let $(X,\dist,\m)$ be a compact nontrivial $\RCD(K,N)$ space of full support, $1<N<\infty$, and normalize $\m(X)=1$. We write $d$ for the essential dimension and $\omega_d$ for the volume of the Euclidean unit ball in that dimension. At $\m$-almost every point the number
 \[
@@ -184,13 +184,13 @@ Take any sequence of rescalings, writing $p^i$ for their kernels. On fixed bound
           \ip{\dd F_i^j}{\dd F_i^l}\longrightarrow\delta_{jl}
                                  \quad\text{in local mean square}.
 \end{equation}
-For instance choose points tending to $2e_j$ and $0$, with $e_j$ the standard basis, and take the difference of the logarithms of their time-one kernels plus one. This uses local uniform kernel convergence \cite{arXiv-1701.03906}, the Euclidean kernel formula and \eqref{density:eq:gauss}--\eqref{density:eq:lap} on the rescalings. For \eqref{density:eq:gram}, on each fixed region the products of gradients are bounded locally in $W^{1,2}$ by \eqref{density:eq:B} and the Hessian product rule. For this estimate one can modify the logarithm smoothly below the local positive lower bound, keeping bounded derivatives and taking the modified function to vanish at zero. The resulting global Laplacian and gradient $L^2$ bounds on rescalings follow from the heat kernel semigroup formula and the gradient bound. Local Rellich compactness applies by doubling and Poincar\'e. The limits of the products are determined by the Laplacian product rule. Indeed the functions and their products converge locally uniformly with locally bounded Laplacians. Their Laplacians converge weakly to the corresponding Euclidean Laplacians by local stability of the Laplacian under measured convergence, or by testing against heat regularizations as in \cite{arXiv-1605.07908,arXiv-1812.03712}. For the latter verification one can test against a fixed positive-time kernel with a converging pole, moving its Laplacian to the other side. Gaussian bounds, the uniform global $L^2$ bounds of the modified functions and their Laplacians, and weak spectral convergence for the heat operator justify the passage. Equivalently the local statement follows after cutoff by test functions on larger balls. This proves \eqref{density:eq:gram}.
+Use the harmonic approximations from the proof of Lemma~\ref{lengths:le:split} on larger balls, available by \cite[Corollary~4.12]{arXiv-1703.04939}. The gradient products have bounded local Sobolev norms by Bochner and the uniform interior gradient bound. Local Rellich compactness gives strong subsequential convergence. The limit in \eqref{density:eq:gram} follows by testing the Laplacians of the products of the harmonic functions, as in that lemma.
 
 In \eqref{density:eq:tensor} in these units truncate to $\epsilon<s<1-\epsilon$ and to $x$ on a sufficiently large fixed ball, with a continuous cutoff. The omitted terms are small uniformly by Lemma~\ref{density:le:uniform}. For each fixed such time and poles $x_i$ in the ball, replace $\dd_y p^i_s(x_i,y)$ by
 \[
            \sum_j(\partial_j p^{\R^d}_s)(F_i(x_i),F_i(y))\dd F_i^j(y)
 \]
-with error tending to zero in local $L^2$. The Euclidean kernels here are relative to the limiting measure. The corresponding functions differ by $o(1)$ uniformly on bounded sets and have bounded Laplacians there. Test the difference of their Laplacians against the difference times a cutoff to obtain the gradient assertion. Uniformity over the indicated poles follows by subsequences. Thus one may replace both factors under the integral, with convergence in local $L^1$ by Cauchy--Schwarz and dominated convergence. The coefficient integrals converge to the corresponding Euclidean ones by measured convergence and uniform kernel convergence.
+with error tending to zero in local $L^2$. The Euclidean kernels here are relative to the limiting measure. The corresponding functions differ by $o(1)$ uniformly on bounded sets and have bounded Laplacians there. Test the difference of their Laplacians against the difference times a cutoff to obtain the gradient assertion. Uniformity over the indicated poles follows by subsequences. Thus one may replace both factors under the integral, with convergence in local $L^1$ by Cauchy--Schwarz and dominated convergence. The coefficient integrals converge to the corresponding Euclidean ones by measured convergence and local uniform kernel convergence \cite{arXiv-1701.03906}.
 
 On Euclidean space $p_s(x,y)p_{1-s}(x,y)\dm(x)/p_1(x,x)$ is a Gaussian probability in $x$ of mean $y$ and covariance $2s(1-s)I$. The logarithmic gradients in $y$ are $(x-y)/(2s)$ and $(x-y)/(2(1-s))$. The resulting full coefficient matrix is $I/2$. Letting the truncations recede gives convergence in mean norm of $2\Tt_1-\sum_j\dd F_i^j\otimes\dd F_i^j$ to zero on rescaled unit balls. The sum converges to the metric in mean norm since the tangent dimension is $d$ almost everywhere and the Gram matrix converges to $I$. The pointwise uniform bounds give the mean square assertion as well.
 
@@ -279,15 +279,17 @@ In particular $W\le C_X$ almost everywhere. For fixed $t>0$ the functions in \eq
 
 \section{An estimate at every center}\label{density:S5}
 
-The inequality $\mm(t,x)\ge-C_X$ and the bound on $tI$ give $2G(t,x)\le\Ent(t,x)+C_X$. For the other direction one cannot directly use a pointwise lower bound on $W$. We use a second heat time.
-
-By the time-zero value and $\partial_t\mm\le C$ we have $\Ent(t,\cdot)\le 2G(t,\cdot)-W+C$ almost everywhere. Apply $P_t$. The average of $\Ent(t,\cdot)$ differs from $\Ent(t,x)$ by at most $C$ since the log ball volumes differ by at most $C+C\log(1+\dist(x,y)/\sqrt t)$, by doubling. Thus
+The inequality $\mm(t,x)\ge-C_X$ and the bound on $tI$ give $2G(t,x)\le\Ent(t,x)+C_X$. For the other direction take $r=\sqrt t$ and $B=B_r(x)$. Denote a mean by a subscript. By \eqref{lengths:eq:expvol}, $W$ has bounded mean oscillation, even in square mean, since $|W(y)-W(z)|\le\rho(y,z)$ for almost every pair. For $y\in B$,
 \[
-        \Ent(t,x)\le 2G(2t,x)-G(t,x)+C\le G(t,x)+C .
+   |\Ent(t,y)-\Ent(t,x)|+|G(t,y)-W_B|\le C .
 \]
-For the last step, \eqref{density:eq:G'} and improved Bochner give
-$|\partial_sG|^2\le (N-d)(-\partial_s I/2-KI)$
-by Cauchy--Schwarz. Integrate on $[t,2t]$ and use $sI\le C$ there to get $|G(2t,x)-G(t,x)|\le C$. The bound on $sI$ up to time two follows as before. This proves \eqref{density:eq:comparison}, and $G\le C_X$ gives \eqref{density:eq:ball}.
+Indeed use doubling for the ball volumes. On $B_{2^j r}(x)$ the mean of $|W-W_B|$ is at most $C(1+j)$ by telescoping. Gaussian summation gives the second bound.
+
+The time-zero value and $\partial_t\mm\le C$ give $\Ent(t,y)\le 2G(t,y)-W(y)+C$ almost everywhere. Average over $B$ to obtain
+\[
+           \Ent(t,x)\le 2W_B-W_B+C\le G(t,x)+C .
+\]
+This proves \eqref{density:eq:comparison}, and $G\le C_X$ gives \eqref{density:eq:ball}.
 
 We record two consequences for the small-scale geometry. The estimates imply
 \[
@@ -329,7 +331,7 @@ In the measures $\m(B_r(x))^{-1}\m$ on $B_{Ar}(x)$ for fixed $A$, $w/\theta_r\to
 \begin{proof}
 Divide distances by $r$ and measures by $r^d\theta_r$. The limit is Euclidean with Lebesgue measure by measured splitting. The new logarithmic density $W-\log\theta_r$ tends to zero in every finite $L^p$ on fixed balls by Proposition~\ref{lengths:mass}. This proves the last assertion.
 
-By \eqref{lengths:eq:expvol} the mean oscillation of $W$ on any ball is bounded by a fixed constant, even in square mean. Indeed use $|W(z)-W(y)|\le\rho(z,y)$ for almost every pair. Doubling now bounds the change of means on successive doubled balls by a constant. Summing the Gaussian tails gives $|G(r^2,z)-W_{B_r(z)}|\le C$, where a subscript denotes the mean. At $x$ use convergence on each fixed multiple and the tail mean bound $C(1+j)$ on $B_{2^jr}(x)$ for $|W-\log\theta_r|$ to get $G(r^2,x)=\log\theta_r+o(1)$.
+Use the preceding Gaussian summation with the mean of $|W-\log\theta_r|$ on $B_{2^jr}(x)$. It is bounded by $C(1+j)$ and tends to zero for each fixed $j$, so $G(r^2,x)=\log\theta_r+o(1)$.
 
 Heat kernel convergence with the same scaling gives $\Ent(r^2,x)=\log\theta_r+o(1)$ by Gaussian tails. This holds also at fixed time multiples with the same leading term, since $\theta_{Ar}/\theta_r\to1$. Hence $r^2 I(r^2,x)\to d/2$ by the adjacent interval argument of Section~\ref{density:S4}. This proves \eqref{density:eq:every}.
 
@@ -344,37 +346,39 @@ almost everywhere, exponentiating proves \eqref{density:eq:rel}.
 \end{proof}
 
 \begin{lemma}\label{density:ren}
-Let $D=\ip{\grad u}{\grad\,\cdot\,}$ for a test function $u$ with bounded Laplacian. Suppose $b,H\in L^2$ satisfy $Db=H$ distributionally, meaning
-$-\int b\,\Div(\phi\grad u)\,\dm=\int\phi H\,\dm$
-for test scalars $\phi$. Then $D\chi(b)=\chi'(b)H$ for every $C^1$ function with bounded derivative, with the analogous rule for finitely many inputs. In particular $H=0$ almost everywhere on $\{b=0\}$.
+Let $D=\ip{\grad u}{\grad\,\cdot\,}$ for a test function $u$ with bounded Laplacian. For $C^1$ functions $\chi$ with bounded derivative one has
+\[
+                  D\chi(W)=\chi'(W)(\Delta u-\tr\Hess u)
+\]
+distributionally.
 \end{lemma}
 \begin{proof}
-The commutators $[D,P_t]$ are uniformly bounded from $L^2$ to $L^1$ for $0<t\le1$ and converge strongly to zero in this sense for each fixed input. To see the bound pair with a bounded function $v$ and use
-\[
-    [D,P_t]=\int_0^t P_{t-s}[D,\Delta]P_s\,\dd s .
-\]
-For input $b\in L^2$ the calculation of Section~\ref{density:S3} with $S=\Hess u$, $a=\Delta u$ gives the integrand paired with $v$ as
-\[
- \int 2S(\grad P_s b,\grad P_{t-s}v)
-             +P_{t-s}v\,\ip{\dd a}{\dd P_s b}\,\dm .
-\]
-The absolute value is bounded by
-\[
- C\|b\|_2\|v\|_\infty
-             \left(\frac{\|S\|_2}{\sqrt{s(t-s)}}+
-                           \frac{\|\dd a\|_2}{\sqrt s}\right)
-\]
-by heat smoothing. Integrate first away from the endpoints, then take the limits in the pairing, interpreting $D b$ distributionally via $D^*=-D-a$. This proves the uniform bound. Convergence to zero follows first for test input, by strong continuity on $W^{1,2}$ and on $L^2$, and then by density.
+Put $Z_t=-\log p_t(x,x)-\tfrac d2\log(4\pi t)$. We claim $DZ_t\rightharpoonup\Delta u-\tr\Hess u$ in $L^2$. Use the endpoint calculation of Section~\ref{density:S3} for $V=\grad u$ before integrating in $x$. Thus $DZ_t$ equals $\Delta u$ minus the two terms on the right of \eqref{density:eq:comm} with the integration in $x$ omitted. The two kernel operators from $y$ to $x$ have $L^2$ norms at most $C,C\sqrt t$ respectively by Schur's test. Indeed Lemma~\ref{density:le:uniform} estimates the integral in $x$, and its proof works also for the integral in $y$ by doubling.
 
-Thus $DP_tb=P_t H+[D,P_t]b\to H$ in $L^1$. Apply the ordinary chain rule after smoothing, then use boundedness and convergence in measure of the partial derivatives, and $L^2$ convergence of the functions. For locality use $\chi_\epsilon(s)=\epsilon\chi(s/\epsilon)$ with $\chi$ smooth compactly supported equal to the identity near zero.
+Against a continuous test $\phi(x)$, replace it by $\phi(y)$ in the Hessian term with error tending to zero by uniform continuity and the Gaussian tail bound. Lemma~\ref{density:le:limit} gives the claimed weak limit. Since $\chi(Z_t)\to\chi(W)$ and $\chi'(Z_t)\to\chi'(W)$ strongly in $L^2$ by \eqref{density:eq:diag}, test the chain rule at positive times and pass to the limit.
 \end{proof}
 
-In particular \eqref{density:eq:vec} gives $DW=\Delta u-\tr\Hess u$. Since $W\le C_X$, extend $e^{2s}$ smoothly with bounded values and derivative above this range. Thus
+Since $W\le C_X$, extend $e^{2s}$ smoothly with bounded values and derivative above this range. Thus
 \begin{equation}\label{density:dirwt}
   -\int w^2\Div(\phi\grad u)\,\dm
         =2\int\phi w^2(\Delta u-\tr\Hess u)\,\dm .
 \end{equation}
 This last identity extends to $u\in D(\Delta)$ by graph approximation and to bounded Sobolev $\phi$ by approximation with uniform bounds. Here one can first keep $\phi$ a test, then use the product formula for the divergence. It holds locally for harmonic functions by multiplying them by an outer cutoff.
+
+\paragraph{A multiplier for the density.}\label{density:multiplier}
+Suppose $b$ is bounded and Sobolev, and a one-form $Z\in L^2$ satisfies
+\[
+             b(\Delta u-\tr\Hess u)=Z(\grad u)
+\]
+for a countable family of test functions with bounded Laplacian whose span is graph dense in $D(\Delta)$. For every bounded $C^1$ function $\chi$ with bounded derivative we have
+\[
+   b\chi(W)\in W^{1,2},\qquad
+   \dd(b\chi(W))=\chi(W)\dd b+\chi'(W)Z .
+\]
+Indeed use Lemma~\ref{density:ren} and test its identity against $b$ by bounded Sobolev approximation. Thus the integral of $b\chi(W)\Delta u$ equals minus the integral pairing of the displayed right side with $\dd u$. This extends in graph norm. Testing with finite eigenfunction sums proves Sobolev membership by the spectral theorem. Repeat with $b$ multiplied by scalar tests to recover the indicated differential in every generating gradient direction.
+
+In particular $b w^{1/j}\to b$ strongly in $W^{1,2}$. Extend $\chi(z)=\exp(z/j)$ above the upper bound for $W$, and use dominated convergence and the factor $1/j$ in the second term. At quasi-every point where $b$ has nonzero precise value, $W$ therefore has a finite approximate limit. Indeed a subsequence converges quasi-everywhere, so for some $j$ both $b$ and $b w^{1/j}$ have nonzero precise values there. Their ratio, defined where $b\ne0$, tends in measure on shrinking balls to a positive number since the omitted fraction tends to zero. Apply $j\log$ to that ratio. Here we use the Sobolev precise value theorem \cite[Theorem~7.1]{arXiv-1703.00752} for this countable list.
+
 \section{A radial potential and the dimension bound}\label{density:poles}
 
 \begin{proposition}\label{density:radial}

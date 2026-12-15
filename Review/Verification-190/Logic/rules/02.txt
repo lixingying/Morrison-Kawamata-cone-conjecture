@@ -1,0 +1,7 @@
+2.32.r1 2.34.r1 3.85.r1 | notation | | Inputs or markings from the general setup. The continuity used at the end of 2.3 is recorded at the application.
+2.295.r2 | part | 2.Sections | This requires the flag calculation with the actual cube of P. The normalized bound on the infimum would not suffice.
+2.320.r1 | part | 2.Conductor | Use the resolved conductor formula alone, with no maximal nef dimension assumption on this prime.
+2.337.r1 | argument | | The decrement in 1.2 is used in the separately indexed termination argument 2.NefMove.
+2.263.r1 2.293.r1 | part | 2.Incidence | Only selection by small Seshadri constant and the order estimate are being used here.
+2.267.r1 | part | 2.Slice | The observation after 2.4 is the degree estimate on a slice of the bundle.
+2.293.r2 | part | 2.LocalDegree | Local degree bound only.

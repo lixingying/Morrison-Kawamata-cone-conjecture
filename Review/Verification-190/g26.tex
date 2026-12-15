@@ -1,0 +1,24 @@
+\vc{The marked split and its transverse measure}{Second reading of Chapter 22. Lines 101, 121 and 144--159}
+
+\pr{Scope.}
+In \chk{22.2} use also the estimate on $tI$ at 11.272. In \chk{22.3} only the first conclusion of \chk{9.12} is needed. For \chk{22.4} fix one eligible $v$. The countable graph core is needed for the identity of covectors in the multiplier theorem. The bounds on $s$ and $sh$ are needed for this $v$ alone.
+
+\pr{Which splitting theorem applies?}
+Cheeger--Colding, Theorem 6.64, p.~230, and \arx{1302.5555v2}{14}{Gigli, Theorem 1.4}, both start with a line. The moment calculation under \chk{22.4} produces the required line independently. The sharp slope used there follows by taking a sufficiently large ball in \arx{2101.03331v2}{9}{Gigli--Violo, Proposition 1.10}. Gigli's maps in (6.3) and Theorem 6.8 use the Busemann function of that particular line. In their coordinates, with the vertex $(0,z_0)$, the normalized potential at $(t,z)$ is between
+\[
+ R-\sqrt{(R-t)^2+d(z,z_0)^2}
+ \quad\text{and}\quad
+ -R+\sqrt{(R+t)^2+d(z,z_0)^2}.
+\]
+Both bounds tend to $t$.
+
+\pr{A direct calculation on the noncompact factor.}
+Write $\dd\mu=\dd t\,\dd\nu$ on $\R\times F$. The improved synthetic bound gives $\RCD(0,2)$ on $F$. At almost every $z$, a normalized Euclidean blowup of dimension $j$ gives a product blowup of dimension $j+1$. Thus $j=2$. Integrating the factor balls of radii $\sqrt{r^2-t^2}$ shows that the ordinary product and factor densities coincide there. Hence $\nu=e^b\HH^2$ on a full $\nu$-measure set. Its complement is $\HH^2$-null. Indeed on each bounded region Bishop--Gromov gives $\nu(B_r)\ge c r^2$ for $r<1$. Cover the exceptional set by an open set of arbitrarily small mass and use disjoint balls inside it with fivefold enlargements covering the set at arbitrarily small scales.
+
+Let $\mu(B_R)=\Theta\omega_3R^3$ at the vertex. For $\lambda>0$,
+\[
+ \int_F e^{-\lambda d(z,z_0)^2}\,\dd\nu(z)
+ =\frac{\Theta(\pi/\lambda)^{3/2}}{\sqrt{\pi/\lambda}}
+ =\frac{\Theta\pi}{\lambda}.
+\]
+Thus the squared distance pushes $\nu$ to $\Theta\pi\,\dd s$ on $[0,\infty)$. For uniqueness multiply both candidate measures by $e^{-s}$, push by $e^{-s}$ and use polynomial density on $[0,1]$. This proves the exact quadratic formula at the pole. Apply \arx{1512.03113v1}{47}{the volume cone theorem, case (3)} on successively larger balls. Each half-ball agrees with a ball in the unique tangent from \arx{1812.08225v1}{5}{Lytchak--Stadler, Corollary 2.2}. Exhaustion gives the entire model. The parallel link argument also covers the endpoint by \arx{1311.1307v3}{2}{Ketterer, Theorem 1.2(1)} and \arx{1505.00420v3}{3}{Kitabeppu--Lakzian, Corollary 1.2}.

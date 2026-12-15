@@ -1,0 +1,53 @@
+@setup | 1
+25.Chart | 78 | | The integral class of a chart with a collar
+25.1 | 86 | 25.Chart
+25.2 | 100 | 9.13 25.1 25.ChartPaths 
+25.Definition | 116 | | Existence and uniqueness of the smoothed scale parameter
+25.3 | 128 | 25.Definition 9.1 9.Products 25.Continuity | Continuous length between the fourth and fifth scales | For compact measured limits of the stated class of measured manifolds. Full support alone would not control the small radius tail.
+25.Continuity | =134,=139 | 25.Definition 9.Bounds | Uniform tails for the fixed-volume compact limits
+25.4 | 142,162 | 25.Detection 9.1 8.2 24.2 25.2 25.3 9.Bounds | Size and uniformity of the common integral period
+25.Detection | 158 | 25.3 25.2 25.1 24.2 24.Period 9.Bounds 24.BallTests | Agreement through the interval and positivity by selection
+25.Marking | 171 | 1.Chambers 1.Degree 8.Hodge 1.Marking | Marked divisor classes, volume measure and evaluation norm
+25.5 | 181 | 25.4 25.1 25.Marking 8.3 10.Hodge 8.High | Uniform threshold and common class
+25.6 | 190,214 | 25.Ample 25.Sign 1.Chambers 1.Degree | Agreement at and across every high wall
+25.Ample | 194 | 25.5 25.1 25.3 25.Marking | Continuity on ample chambers
+25.Wall | 196 | 25.Smooth 25.Home | The common metric and natural completion at a rational small contraction | The principal argument uses Song. The proof recorded at 25.Second works independently of Song.
+25.Base | =196 | 1.Chambers 1.Marking 25.Marking | Small contractions to the same crepant model
+25.Smooth | =196 | 25.Base 25.Marking | Smooth convergence on the full common regular part
+25.Home | =196 | 25.Base | Song's natural map and uniqueness in the given class
+25.Identify | =196 | 25.Base 25.Smooth | Independent identification by uniqueness of the singular Ricci-flat metric
+25.Approx | =196 | 25.Base 25.Smooth | Checking the potential and volume bounds before applying the alternative
+25.Second | =196 | 25.Approx 25.Identify | Independent completion using the approximating Ricci-flat family
+25.Distance | 198 | 25.Wall 25.3 25.Base 25.Marking 25.Upper 25.Jumps 25.Close | Uniform metric comparison for the given contraction maps
+25.Neighborhoods | =202 | 25.Wall 25.Base 25.Marking | Fixed disjoint neighborhoods with two smallness conditions
+25.Upper | =204 | 25.Neighborhoods 25.Wall | Upper bound on the fixed compact complement
+25.Jumps | =204-207 | 25.Neighborhoods 25.Wall | Replacing the intervals over the singular neighborhoods
+25.Close | =208 | 25.Neighborhoods 25.Upper 9.Bounds | Getting a uniform diameter without assuming one
+25.Pullback | 210 | 25.Distance 25.1 25.5 25.Marking 25.Wall 25.Resolution 1.Degree | A common continuous map on the target and its two pullbacks
+25.Resolution | =210 | 25.Base 1.Marking | Exceptional differences vanish against every class from the target
+25.Sign | 212 | 25.Pullback 25.Distance 25.4 25.5 25.Ample 1.Degree 25.Marking | Positive evaluation survives at this fixed wall
+25.7 | 217,230 | 25.Cone 25.Target Q.Real | Conditional assembly of the smooth assertion including Question 1.5
+25.Bound | =223-228 | 3.2 25.C 1.Bound | A bound on b without the effectivity input
+25.Hull | =228 | 25.Bound 1.Hull 3.2 25.C | Domain on the rational hull without the effectivity input
+25.Cone | 223,228 | 1.1 2.10 3.2 25.C 25.Hull | Cone and bounded minimum conclusions for the smooth simply connected source | This part does not require the target assertion.
+25.C | 225,=228 | 25.5 25.6 25.4 8.3 25.Marking 1.Degree 9.Bounds | Positive superlevels supply a big integral class of bounded degree
+25.Model | =230 | | The real linear system and the contraction in Li and Li | Work with one fixed target and one resolution. The dimension of the target is arbitrary.
+25.Constituent | =230 | 25.Model | Preserving the fixed-part inequality under rational decomposition | Allows a rational source divisor to be held fixed while rationalizing the target and fixed part.
+Q.Real | =230 | 25.Constituent 25.Fixed | Reduction of a fixed real ample model to rational coefficients | Additional proof in the review at 25.7. Applies on a smooth source, including positive Kodaira dimension.
+25.Faces | =230 | | A fixed face determines the contraction | Assumes connected-fibre contractions to normal targets and a finite list of effective nef domains on fixed models.
+25.Fixed | =230 | 25.Constituent 25.Section | The exact fixed part of every divisible multiple of a rational ample model | The assertion includes positive Kodaira dimension and is independent of the cone conjecture.
+25.Moving | =230 | 1.Good3 1.Chambers 1.Marking 25.Fixed | Rational movable part and the same section ring | From a fixed rational ample model over a Calabi–Yau threefold, run the program for a small multiple of a moving member.
+25.Target | =230 | 25.Cone 25.Moving 25.Faces 1.Good3 1.Marking | All rational targets for the simply connected source
+25.Section | =230 | | Recovery of an ample target from its section ring
+25.Converse | =230 | 1.Marking 25.Model 25.Section | Every smooth flop model occurs | This is an additional assertion. Finiteness does not use the converse.
+25.8 | 233,239 | 25.Cover 25.7 25.Substitute 25.Lattices 25.Balls | Finite fundamental group | Reuse the proof with modified hypotheses. No descent through a choice of a cone on the cover.
+25.Holonomy | =237 | | Holonomy and the two cohomology vanishings
+25.Fund | =237 | | Fundamental group under a smooth small modification
+25.Cover | 237 | 25.Holonomy 25.Fund | The canonical bundle on each finite fundamental group model
+25.Substitute | =239 | 25.Cover 25.Holonomy 2.1 2.6 2.Reduction 2.10 3.2 | Trivializing the twist upstairs and clearing the torsion downstairs
+25.Lattices | =239 | 25.Cover 1.Marking 1.Polarizations 8.Lattice 8.3 10.Hodge 3.1 25.Substitute 1.Degree | Free lattices, degree, and bounded polarizations after the change of source
+25.Balls | =239 | 25.Cover 4.1 10.Geometric 24.Setting 25.Lattices | Checking the analytic setting after the change of source
+25.Push | =234 | 1.Volume 1.Differential 1.Positive | Independent comparison of minima for a finite Galois étale cover | Assume that the normalized functions b are defined on the movable interiors on both sides. No descent of a fundamental domain is assumed.
+25.Compare | =234 | 25.Push 25.Cover 25.Bound 1.Degree | A second proof of the numerical bound for a finite fundamental group | This argument alone gives no conclusion about fundamental domains.
+@context | 242
+25.ChartPaths | =108,=158 | 9.13 25.1 9.Profile | Chart agreement on paths for one or several radii

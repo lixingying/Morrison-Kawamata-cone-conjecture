@@ -1,0 +1,49 @@
+@setup | 1
+10.1 | 56 | 10.Torus 10.Two 10.Three 10.One 4.1 | The four splitting conclusions | Assumes all the listed minimum bounds. The geometric application is a separate step.
+10.Hodge | 71 | 1.Chambers 1.Marking | The polarized third Hodge lattice is fixed | Use only the graph argument through the sentence on degree three. The application of 8.3 at the end of the line is separate.
+10.Geometric | =72 | 10.Hodge 8.3 8.High 8.Hodge | All lattice hypotheses for an unbounded sequence of divisor minima
+10.Product | 74 | 9.Split 9.Bounds 10.Spectral | Measured product and a dense space of test functions
+10.2 | 80,97 | 10.Product 10.Resolvent 10.Mixed 10.Linear | Lifts, convergence and small Hessian for a linear coordinate
+10.Resolvent | 89 | 10.ApproxData 10.Mosco 9.Bounds | Lifts on a general Ricci limit by a resolvent | Only bounded Lipschitz data with bounded support are needed for the general form core.
+10.Frame | 102 | 10.2 9.Bounds 10.Poincare | Constant limiting evaluations on the splitting coordinates
+10.Scale | 106 | 8.2 9.Bounds | Ordinary norm estimates in varying units | Use b_i for supports in bounded pointed regions. For balls of arbitrary center use the unit mass at that center in the intermediate bound. The final O bound holds uniformly at all centers.
+10.Bump | 113 | 10.Frame 10.2 | The compactly supported integral bump with an exterior collar
+10.Isotropic | 120 | 10.Scale 10.Bump 10.Frame 10.Product | The two-plane is isotropic | Assumes the stated scaled second minimum.
+10.Three | 124 | 10.Bump 10.Frame 10.Product 10.Scale | A complex line in a splitting three-plane | Use the positive ordinary third minimum.
+10.3 | 132,177 | 10.Deriv 10.Action 10.Commute 10.Quotient 10.Affine | A full frame gives a flat metric quotient
+10.Deriv | 142 | 10.Resolvent 10.Mixed 10.Rellich 10.Form 10.Skew | Derivatives in the frame and the weak commutator relation on the form domain
+10.Action | 158 | 10.Jacobian 10.Graph 10.Distort | Flows converging to measure-preserving isometries | Individual flows only, with the field bounds of 10.3.
+10.Commute | 167 | 10.Action 10.Deriv 10.Transport | Derivative formula and commutation of the continuous groups
+10.Components | 183 | 10.Deriv 10.Mosco 10.Recovery | Local strong convergence of components for energy recovery
+10.Build | 191 | 10.Frame 10.Isotropic 10.2 10.Harmonic | A full frame from two complex independent splitting vectors | Isotropy is used only in the two-line case.
+10.Torus | 203 | 10.3 10.Frame 10.Build 10.Affine | The compact factor is a flat torus for at least two lines
+10.Two | 205 | 10.Character 10.3 10.Torus 10.Components 10.Isotropic 10.Bump 10.Scale 10.Frame | Restrictions on the angular directions for two lines
+@context | 218
+10.4 | 222 | 10.Strip 10.Bump 10.2 10.Support | Obstruction to local exactness near the actual support | Needs the support correction described in the report.
+10.Strip | 230 | 10.Bump 10.Scale 10.2 10.Product 10.Net 10.Cocycle 10.Period | Patching assuming estimates on an entire strip | The estimates must cover the strip used to build the cocycle.
+10.One | 250 | 10.2 4.1 10.4 10.Balls | Collapse when exactly one line splits | This reading cites 10.4. The stronger estimates on the whole strip also give a direct route.
+10.Direct | =250 | 10.Balls 10.Strip | Direct proof of the one-line conclusion | The lower volume bound supplies 4.1 everywhere on the full strip.
+10.Spectral | =78 | | Regularity and completeness of eigenfunctions on a compact factor | Use an arbitrary compact RCD(0,N) space with finite N, including a point.
+10.Mosco | =90 | 9.Bounds | Convergence of the forms and of resolvents for strong right hand sides | Unit-ball normalization on arbitrary pointed measured limits of the nonnegatively curved sequence.
+10.ApproxData | =90 | 9.Bounds | Smooth approximation of bounded Lipschitz data of bounded support | Work with a common realization and smooth approximating manifolds.
+10.Rellich | =92,=154 | 10.Mosco | Local compactness for Sobolev bounded scalar sequences on varying balls
+10.Mixed | =92 | 10.Rellich 10.Resolvent 10.Mosco | Strong convergence of mixed scalar products of gradients | For the product tests and separately for arbitrary resolvent data of the given type.
+10.Linear | =92-97 | 10.Product 10.Resolvent 10.Mixed | Vanishing Hessian on the region of a linear limit
+10.Form | =154-156 | 10.Resolvent 10.Mixed 10.Rellich | A countable core and the frame representation of energy
+10.Skew | =156 | 10.Form 10.Resolvent | Skew symmetry and the commutator on the form domain
+10.Jacobian | =158 | 9.Bounds | Smooth flows on bounded regions and vanishing Jacobian error
+10.Distort | =158-163 | 10.Jacobian 10.Poincare | The integrated distortion is small at all bounded times
+10.Graph | =165 | 10.Jacobian 10.Distort 9.Bounds | Graph limit of a flow at rational times and extension to a real one-parameter group
+10.Transport | =167-171 | 10.Deriv 10.Action 10.Jacobian | Trajectory derivative identity on the full form domain
+10.Orbit | =177 | 10.Commute 10.Deriv 10.Action | The orbit map does not increase distance
+10.Quotient | =177-181 | 10.Orbit 10.Deriv 10.Commute 10.Action | The orbit realizes the quotient distance and the action is transitive
+10.Affine | =181 | 10.Quotient 10.Transport 10.Jacobian 10.Action | Constant frame components identify actual affine coordinates
+10.Recovery | =188 | 10.Mosco 10.Form 10.Deriv | Localized strong recovery of test functions and their components
+10.Harmonic | =197 | 10.2 10.Poincare 9.Bounds | Uniform harmonic lifts of the Euclidean coordinates on expanding balls | Use the local approximation and gradient arguments on the product without assuming the compact factor is smooth.
+10.Character | =205 | 10.Torus 10.Components 10.2 10.Frame 10.Build 10.3 | Normalized character and an integral angular form with constant components
+10.Poincare | =104,=163,=231 | 9.Segments | Segment and Poincaré bounds on balls | Use measure contraction up to the midpoint in each direction on the smooth approximants. No lower bound on ordinary ball volumes.
+10.Net | =231-235 | 10.2 10.Poincare 9.Bounds 10.Bump | Uniform approximate constants on the overlap graph | Assume a fixed strip of bounded width and the asserted estimates at every center on that strip.
+10.Cocycle | =237-241 | 10.Net | A finite real cocycle and bounded integral period forms | Only the finite overlap equations are needed. Connectedness of each overlap is unnecessary.
+10.Period | =241 | 10.Cocycle 10.Bump 10.Scale | Integral cup products and the square-zero obstruction | Use a bump compactly supported in the interior interval of the strip.
+10.Support | =223-227,=231 | 10.2 9.Bounds 10.Bump | Estimate on a smaller positive interval from centers on the original support | Additional argument for the repaired reading. No estimate on the whole unit strip is inferred from the original hypothesis.
+10.Balls | =250 | 10.2 4.1 9.Bounds 10.Bump | Under a lower unit mass bound obtain the local estimate at all centers in the unit strip | This does not rely on any cocycle or one-line conclusion.

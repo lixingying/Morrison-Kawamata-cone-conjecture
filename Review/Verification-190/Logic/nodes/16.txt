@@ -1,0 +1,21 @@
+@setup | 1
+16.1 | 91,151 | 16.Product 16.Axis 15.Blowup 15.Star 15.7 15.8 16.Compact 16.Slice 16.Scale | The period bound when the compact factor has dimension four | Apply the orientation-cover geometry to the compact quotient, then transfer on the cylinder.
+16.Axis | 99 | 10.2 17.Tests 10.Product 10.Linear | Translation invariance of horizontal restrictions | Both possible dimensions. No assertion about translation invariance of the entire normal connection.
+16.2 | 111 | 16.Axis 17.Tests 16.Scale 
+16.Product | 124 | 16.Axis 9.Split 9.Regular | The periodic product as a compact measured space
+16.3 | 127,147 | 16.Strip 16.Hodge 16.Period 16.Blowup 16.Compact 16.HodgeThree 16.Coclosed | Local identities in dimensions three and five and full regularity in five | Use the compact proof on the quotient with the verified replacement inputs.
+16.Strip | 130 | 16.Product 16.Axis 10.2 17.Tests 14.Project 16.Frame 16.Test | Local tests, connection and scalar divergence on overlapping strips | Only the localization method is used outside dimension five.
+16.Hodge | 139 | 16.Strip 14.Ambient 16.Normal 16.LocalHodge 16.Product | Sum the local Hodge estimates with a partition of squares | In dimension three the particular normal terms are computed separately.
+16.Period | 145 | 16.Product 12.3 13.5 13.Periodic 16.Zoom | Transfer of the gradient rank argument in rank five | The additional rank-three assertion is registered separately.
+16.Blowup | 146 | 16.Product 14.2 14.5 14.8 14.10 14.11 14.Diagonal 14.Dimension 14.Entropy 16.Zoom | Lift the centers of all blowups before rescaling | Uses diagonal convergence to limits of the original class.
+16.Test | =133 | 16.Product 10.Product 10.Resolvent 10.Mixed 11.LocalHeat 13.Dense | Heat tests of the periodic space lifted on a smaller strip
+16.Coclosed | =133-138 | 16.Product 16.Axis 17.Stokes | Coclosedness of the horizontal restrictions in the periodic product
+16.Frame | =133 | 16.Test 16.Axis 17.Tests 12.Ambient 14.Scalars 14.Horizontal | Adapted frames and weak derivatives in either rank | Uses the scalar and horizontal rules on a lifted strip, with three normal slots in rank three.
+16.Normal | =133,=139-144 | 16.Frame 14.Local 14.Project | Descent of the normal terms in rank five
+16.LocalHodge | =139-144 | 16.Frame 14.Recovery 14.WeakBound 11.Calculus | Exterior and divergence norms and the four matrix blocks on a single strip | In rank three use the sum over the three normal vectors.
+16.HodgeThree | =139-144 | 16.LocalHodge 16.Product 16.Strip | Localization of the rank-three inequality without invariant normal coefficients
+16.Compact | =147 | 16.Strip 16.Hodge 16.Period 16.Blowup 14.3 14.Compact 14.Energy 14.Fatou 14.12 14.9 | Replay of the rank-five compact argument with all replacements | The blowups have a diagonal sequence of closed approximants. No such sequence for the full periodic product is assumed.
+16.Slice | =153-159 | 16.Compact 16.Axis 16.Product 15.Blowup 15.Star 15.7 | A class which remains nonzero on the unwrapped slice
+16.Scale | =121,=159 | 9.Bounds | Size of a supported integral class in the original units
+16.Zoom | =145-146 | 16.Product 14.Diagonal | Rescaled limits recovered from smooth approximants on the unwrapped cylinder | This part concerns the metric and measure. The additional choice of tensor data is used only in the rank-three conditional check.
+16.RankThree | =145 | 16.Zoom 17.Tests 11.LimitKernels 11.LocalHeat 12.3 13.Periodic 13.5 16.Product | Optional rank-three assertion on the regular set, with horizontal volume zero assumed | This assertion has no role in the coclosedness test and does not invoke Chapter 19.

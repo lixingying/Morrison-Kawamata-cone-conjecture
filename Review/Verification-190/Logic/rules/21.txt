@@ -1,0 +1,31 @@
+21.102.r1 | notation | | The restricted second minimum is a standing hypothesis.
+21.124.r1 | hypothesis | | Applied in 19.1 as part of the cylinder assumptions.
+21.126.r1 | notation | | Angular vectors and the lattice.
+21.147.r3 | proof | 14.Project | Use the determinant cutoff identities in frames.
+21.150.r1 | part | 13.Core | Fixed test family and graph density.
+21.174.r2 | roadmap | | This sentence announces the import of the segment calculation carried out in 21.Edges.
+21.174.r3 | roadmap | | The polygon and anchoring calculations are used in 21.Periods.
+21.179.r1 | hypothesis | | Product estimate for the lengths at this particular scale.
+21.179.r2 | proof | 18.Collar | The argument for passage to bounded regions, without its final bracket conclusion.
+21.183.r3 | hypothesis | | The strengthened third minimum is an assumption on these local units.
+21.213.r1 | notation | | Which edges are sampled and how their scalar derivative is defined.
+21.222.r3 | proof | 14.6 | Finite partition on determinant margins outside a set of small capacity.
+21.234.r1 | part | 20.Truncation | Only the spectral estimate, with coefficient less than one.
+21.241.r1 | proof | 20.LocalSign | Use the signed scalar computation in both possible smaller ranks.
+21.241.r3 | notation | | The distinguished axis of the three-space.
+21.247.r2 21.250.r1 | part | 23.Local | Field derivative with a parallel axis and constant normalization.
+21.247.r3 21.254.r5 | part | 23.Trace | The trace calculation on a margin. Its integrability requirement is supplied by 21.4.
+21.179.r3 | part | 20.DiagonalCore | Truncated observations use the commutator bound without the compact centered logarithm.
+21.181.r2 | part | 20.Travel | The path estimate and full rank are supplied on bounded strips.
+21.183.r2 | proof | 20.Polygon | Conditional polygon argument on a bounded family of segments.
+21.192.r1 | proof | 20.Develop | Apply consistency on samples of the restricted law.
+21.192.r2 | proof | 20.Subedge | Absolute continuity and endpoint restriction in the interior of the strip.
+21.203.r1 | part | 20.LocalVar | The local marked first variation under the hypotheses on the collar.
+21.192.r3 21.222.r1 | proof | 20.Differential | Use the estimate and differential identification on interior balls of a bounded region.
+21.241.r2 | proof | 20.Signed | Only the endpoint pairing and the subedge argument in the chosen units.
+21.160.r1 21.205.r2 | part | 21.Surface | The particular surface here meets all hypotheses of the cylinder theorem as verified at line 119.
+21.222.r2 | part | 21.Cover | The coverage assertion does not require the surface energy inequality.
+21.228.r1 | part | 21.Measures | The integrated energy estimate is independent of the coverage assertion.
+21.241.r4 | part | 19.Area | Only the two-form identity is needed to integrate on the closed surface.
+21.254.r6 | proof | 14.6 | Use the same capacity partition as in 21.4 with a different integrable error.
+21.181.r1 | part | 21.Cover | Only the frame assertion, independently of the surface gradient estimate.

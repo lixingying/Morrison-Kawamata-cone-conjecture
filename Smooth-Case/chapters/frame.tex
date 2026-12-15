@@ -43,7 +43,7 @@
 Write $\lambda_d(g)$ for the shortest Hodge norm of a nonzero integral class modulo torsion in degree $d$, with value $+\infty$ if the free group is zero. Write $\lambda_2^0$ for its restriction to nonzero classes with zero cup square as in Chapter~\ref{ch:reallat}. The Hodge norm is the ordinary, unnormalized $L^2$ norm of the harmonic representative. Let $(M_i,g_i,J_i)$ be connected compact Ricci-flat Kähler threefolds with $K_{M_i}\simeq\OO_{M_i}$. Assume
 \begin{equation}\label{frame:eq:latt}
      \vol_{g_i}M_i=V>0,\qquad \diam_{g_i}M_i\longrightarrow\infty,\qquad
-     \inf_i\lambda_2^0(g_i)>0,\qquad
+     \lambda_2^0(g_i)(\diam_{g_i}M_i)^{1/5}\to\infty,\qquad
      \inf_i\lambda_3(g_i)>0 .
 \end{equation}
 Allow \emph{arbitrary} $s_i>0$, and use the notation
@@ -103,9 +103,9 @@ On any fixed bounded cylinder we may also use functions pulled back from $K$ alo
 
 Write $r_{i,a}$ for approximations to $x_a$ on a large cylinder, and $U_{i,a}=\nabla r_{i,a}$. The $U_{i,a}$ are bounded on each such cylinder and their Gram matrices converge strongly to the identity. Scalar evaluations of the parallel tensors $\omega_i$ and $\Omega_i$ on these fields converge strongly to constants on compact sets after extraction. In fact their gradients tend to zero in $L^2_{\loc}$, so this follows by Poincaré and a diagonal argument. Equivalently these constants are the values on an orthonormal $j$-frame in the standard real $\SU(3)$ space. To see this choose sample points where the finitely many evaluations and Gram entries approach their limits and pass to a limit of the frames in unitary coordinates. Denote the vectors by $u_a$ and write $\omega,\Omega,J$ for the algebraic structures on that space.
 
-The following two bounds on norms are useful. A bounded $h_i$-two-form supported in a ball of fixed radius has $g_i$-norm in $L^2$ at most
+The following two bounds on norms are useful. A two-form with bounded pointwise $h_i$-norm supported in a ball of fixed radius has $g_i$-norm in $L^2$ at most
 \begin{equation}\label{frame:eq:scaling}
-    C s_i\sqrt{b_i}\longrightarrow0,\qquad
+    C s_i\sqrt{b_i}=O((\diam_{g_i}M_i)^{-1/5}),\qquad
         b_i\le \min\big(\vol B_1(0_{\R^6}),V s_i^{-6}\big).
 \end{equation}
 We used Lemma~\ref{reallat:le:small}, since \(s_i\sqrt{b_i}=s_i^{-2}\vol_{g_i}(B_{s_i}(p_i))^{1/2}\). In degree three the $L^2$ norm is unchanged under constant rescaling.
@@ -178,7 +178,15 @@ The orbit map of any $p\in Z$ is one-Lipschitz. Indeed along $\tau_{tv}$ a one-L
 \[
              f_C(x)=\inf_{v\in\R^n}\{|v|+C d(x,\tau_v p)\}.
 \]
-This function is locally in the form domain, is $C$-Lipschitz, and varies along the action by at most the norm of the parameter change. The derivative formula in rational directions therefore gives $\sum(D_a f_C)^2\le1$. By the Sobolev-to-Lipschitz property it is one-Lipschitz. To apply the global property, cap at a large level and subtract that level, obtaining bounded support by the one-Lipschitz orbit bound. Thus $f_C(x)\le d(p,x)$. Let $C\to\infty$ and extract a bounded sequence of almost minimizing parameters. A limiting parameter sends $p$ to $x$ and has norm at most $d(p,x)$. This proves the metric quotient assertion. A closed additive subgroup consists of a linear subspace and a lattice in its orthogonal complement. Invariance gives Haar measure up to a constant. Finally the action derivative formula applies locally to the functions in the last assertion, either directly by integration on the approximants or by form convergence. Constant derivatives yield affine functions with coefficient vectors perpendicular to all periods. This proves the proposition.
+This function is locally in the form domain, is $C$-Lipschitz, and varies along the action by at most the norm of the parameter change. The derivative formula in rational directions therefore gives $\sum(D_a f_C)^2\le1$. By the Sobolev-to-Lipschitz property it is one-Lipschitz. To apply the global property, cap at a large level and subtract that level, obtaining bounded support by the one-Lipschitz orbit bound. Thus $f_C(x)\le d(p,x)$. Let $C\to\infty$ and extract a bounded sequence of almost minimizing parameters. A limiting parameter sends $p$ to $x$ and has norm at most $d(p,x)$. This proves the metric quotient assertion. A closed additive subgroup consists of a linear subspace and a lattice in its orthogonal complement. Invariance gives Haar measure up to a constant. Finally the action derivative formula applies locally to the functions in the last assertion, either directly by integration on the approximants or by form convergence. Constant derivatives yield affine functions with coefficient vectors perpendicular to all periods.
+
+We record a local convergence consequence used below. If $f_i\to f$ locally uniformly with locally bounded gradients and convergence of their energy measures to $|\dd f|^2 m$, then
+\[
+             Y_{i,a} f_i\longrightarrow D_a f\qquad
+                         \text{strongly in local }L^2 .
+\]
+For a compactly supported Lipschitz test $\psi$, take a strong energy recovery $\psi_i$ with supports in a fixed interior collar. A distance cutoff outside $\supp\psi$ is harmless by strong $L^2$ convergence and lower semicontinuity on a neighborhood of the support. Then $Y_{i,a}\psi_i\to D_a\psi$ strongly in local $L^2$, by approximation in form norm with the original core and the uniform field bounds. Indeed the energies of differences from each core lift converge by polarization of strong form convergence. Integrating $\psi_iY_{i,a}f_i$ by parts gives weak convergence as $\Div Y_{i,a}\to0$ in local $L^2$. Finally the Gram convergence and gradient bound give convergence of the sum of the squared components against continuous interior cutoffs, by \eqref{sheet:eq:dir}. This proves strong convergence of the tuple on the subsequence realizing the action.
+
 \end{proof}
 \section{Rotation and the transverse directions}\label{frame:sec:period}\label{frame:S5}
 
@@ -230,7 +238,7 @@ Put $w_a=\sum_b\rho_b c_{ab}$ on the corresponding partition charts. Then $w_a-w
 \[
                 \alpha_i=\dd F_i+\tau_i+o_{L^2(m_i)}(1)
 \]
-on the strip. Indeed $F_i=f_a-w_a+o_{W^{1,2}}(1)$ on the chart. The space of real simplicial cocycles is spanned by a fixed finite set of integral ones, since its equations are integral. Their forms $\tau_i^{(l)}$ have uniformly bounded norm and integral periods, as is seen by adding the integer differences of the local primitives. Thus the forms $B_{i,1}\wedge\tau_i^{(l)}$ extended by zero are integral two-classes with $L^2(g_i)$ norm tending to zero by \eqref{frame:eq:scaling}. Each has zero wedge square because of the common axial differential, hence vanishes in real cohomology for large $i$. The same is true for the real linear combination using $c$, and $B_{i,1}\wedge\dd F_i$ is exact with the same support convention. Pair with $\omega_i^2/2$ and divide by $b_i$. The error is $o(1)$ by the $L^2$ estimate. Yet
+on the strip. Indeed $F_i=f_a-w_a+o_{W^{1,2}}(1)$ on the chart. The space of real simplicial cocycles is spanned by a fixed finite set of integral ones, since its equations are integral. Their forms $\tau_i^{(l)}$ have uniformly bounded norm and integral periods, as is seen by adding the integer differences of the local primitives. Thus the forms $B_{i,1}\wedge\tau_i^{(l)}$ extended by zero are integral two-classes of $L^2(g_i)$ norm $O((\diam_{g_i} M_i)^{-1/5})$ by \eqref{frame:eq:scaling}. Each has zero wedge square because of the common axial differential, hence vanishes in real cohomology for large $i$. The same is true for the real linear combination using $c$, and $B_{i,1}\wedge\dd F_i$ is exact with the same support convention. Pair with $\omega_i^2/2$ and divide by $b_i$. The error is $o(1)$ by the $L^2$ estimate. Yet
 \[
  \frac1{2b_i}\int B_{i,1}\wedge\alpha_i\wedge\omega_i^2
         =\int\rho(r_{i,1})|\nabla r_{i,1}|^2\,\dd m_i

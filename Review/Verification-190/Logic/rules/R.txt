@@ -1,0 +1,7 @@
+R.103.r1 R.215.r1 | notation | | Definition of the numerical bound on marked models.
+R.119.r1 R.171.r1 | hypothesis | | The smoothing and the assumptions on its fibres, without importing the inequality.
+R.201.r1 | hypothesis | | Standing hypotheses for the section.
+R.177.r3 | proof | R.Trait | The line bundle extension argument.
+R.299.r1 | part | R.Forward | The forward implication on the special fibre after R.Converse on the smooth fibre.
+R.326.r1 | part | R.Open | Only the covering criterion, with the assumptions rechecked for the quotient.
+R.334.r1 | hypothesis | | This is the form of smoothing required for the application on the same line.

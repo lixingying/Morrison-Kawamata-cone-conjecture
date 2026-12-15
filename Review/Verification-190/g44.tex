@@ -1,0 +1,29 @@
+\vc{The scalar Sobolev bound with its lower order term}{A direct check of line 46 in \texttt{pri.tex}. The argument uses the smooth approximants in Chapter 4, with the normalization of lines 42--45.}
+
+\pr{Pointwise estimate.}
+Let $n>2$, $\Ric\ge-(n-1)$ and suppose the indicated local lower volume bound holds at the centers in use. Fix $0<R\le1$, a ball $B=B_R(y)$ inside that region of centers, and a Lipschitz function $f$ compactly supported in $B$, extended by zero. Put $g=|\nabla f|+R^{-1}|f|$. For $x\in B$ we have
+\[
+ |f(x)|\le C\int_{B_R(x)} d(x,z)^{1-n}g(z)\,\dd z .
+\]
+Indeed average $|f(x)|\le |f(z)|+\int_{[x,z]}|\nabla f|$ over the ball centered at $x$. The first term has the required bound by the volume lower bound. In minimizing polar coordinates, denoting the polar density by $J$ and stopping at the cut radius, the integrated coefficient at parameter $s$ of a radial derivative is at most
+\[
+   C R^{-n}\int_s^{\min(R,\mathrm{cut})}J(t)\,\dd t
+       \le C R^{-n} J(s)\int_s^R (t/s)^{n-1}\,\dd t
+       \le C J(s)s^{1-n}.
+\]
+The middle bound follows by radial Jacobian comparison since $R\le1$. The cut locus is null and the estimate along almost all directions follows by polar integration. Equivalently first use smooth functions and approximate compactly inside the ball.
+
+\pr{Maximal estimate.}
+For $x\in B$ put $Mg(x)=\sup_{0<r\le R}r^{-n}\int_{B_r(x)}g$. The fivefold covering lemma and the upper bound on volumes up to radius five give
+\[
+ \vol\{x\in B:Mg(x)>s\}\le C s^{-1}\|g\|_1 .
+\]
+Indeed choose a witnessing ball for each point and then a disjoint subfamily whose fivefold enlargements cover. Comparison also gives $M1\le C_1$. Applying the weak estimate to $g\,{\bf 1}_{g>s/(2C_1)}$ at threshold $s/2$ and integrating against $2s\,\dd s$ gives $\|Mg\|_{L^2(B)}\le C\|g\|_2$ by Fubini.
+
+\pr{Scale.}
+Dyadic shells inside $r$ bound the inner potential by $CrMg(x)$. Outside $r$ Cauchy's inequality and volume comparison give $Cr^{1-n/2}\|g\|_2$. For nonzero terms take $r=(\|g\|_2/Mg(x))^{2/n}$, using only the inner bound at radius $R$ if $r>R$. Thus $|f(x)|\le C\|g\|_2^{2/n}Mg(x)^{1-2/n}$. Taking norms gives precisely
+\[
+ \|f\|_{L^{2n/(n-2)}(B)}^2
+       \le C(n,v)\big(\|\nabla f\|_{L^2(B)}^2+R^{-2}\|f\|_{L^2(B)}^2\big).
+\]
+This retains the mean term even if a ball fills a component. The proof changes no harmonic replacements or Poincar\'e estimates.

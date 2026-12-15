@@ -1,0 +1,104 @@
+\addtocontents{toc}{\protect\newpage}
+\vc{A second proof of smooth extension in Chapter 7}{Check of \texttt{7.Extension}, used on two different smooth domains in \chk{7.2}. The following proof uses only divergence inequalities, Euclidean Sobolev and Poincar\'e inequalities and linear interior estimates.}
+
+\pr{The exact local problem.}
+Let $E$ be relatively closed in a coordinate ball in $\C^3$, locally of finite $\HH^2$ measure. Let $u$ be continuous, smooth with locally bounded first derivatives off $E$, with the bounds uniform up to $E$. On the complement suppose
+\[
+ g=(\partial_{\bar j}\partial_k u)_{j,k=1}^3,\qquad
+ \lambda I\le g\le\Lambda I,\qquad \log\det g=F
+\]
+for a smooth real function $F$ on the ball. We will prove smoothness of $u$ across $E$. All estimates below are local, with one relatively compact enlargement kept fixed. Coordinates and volume are Euclidean throughout the proof.
+
+\pr{Cutoffs.}
+Cover the relevant compact part of $E$ by finitely many open balls of radii $r_j\le\delta$ with $\sum r_j^2\le C$. Use the minimum $\chi_\delta$ of cutoffs vanishing on each ball, one outside the doubled ball and of slope at most $2/r_j$. For $p=1,2$,
+\[
+ \int |D\chi_\delta|^p\le C\sum_j r_j^{6-p}\le C'\delta^{4-p}.
+\]
+At almost every point the gradient is that of an active cutoff. The supports of $1-\chi_\delta$ have volume $O(\delta^4)$. Use the cutoffs first to identify the distributional first derivatives of $u$, then of $\partial_k u$ in direction $\partial_{\bar j}$. Both boundary errors tend to zero in view of the uniform bounds. The distributional mixed derivatives are the indicated entries of $g$ extended as bounded functions. No bound on the pure second derivatives was used.
+
+\pr{Cofactors.}
+On the smooth complement set $A^{k\bar j}=(\det g)(g^{-1})_{kj}$ and $Lh=\sum_{j,k} A^{k\bar j}\partial_k\partial_{\bar j}h$. In $\sum_k\partial_k A^{k\bar j}$ the terms cancel in pairs, by antisymmetry of the minor expansion in its holomorphic indices and symmetry of the corresponding third derivatives. The conjugate identity holds as well. For real functions this is a real symmetric divergence form operator. Indeed take real parts after integrating one derivative by parts. The resulting quadratic form is that of the positive Hermitian cofactor on the complex first derivatives. Its bounds in real coordinates are $\lambda^2/4$ and $\Lambda^2/4$ for the convention $\partial_k=(\partial_{x_k}-\ii\partial_{y_k})/2$.
+
+For a fixed unit vector $\xi\in\C^3$ put $v_\xi=\xi^*g\xi$. Commuting constant derivatives and differentiating the determinant gives
+\[
+ Lv_\xi=(\det g)\left(F_{\xi\bar\xi}
+       +\tr(g^{-1}g_{\bar\xi}g^{-1}g_\xi)\right)\ge -C.
+\]
+The trace is a squared matrix norm. In any subball $B_R(b)$, $R\le1$, a fixed $C_0$ therefore makes $V=v_\xi+C_0|x-b|^2$ a nonnegative bounded subsolution $LV\ge0$ on the complement.
+
+\clearpage
+\subsection{A level estimate on the whole ball}
+\pr{Extending a subsolution.}
+Write $B$ for the real coefficient matrix, defined arbitrarily with the same ellipticity bounds on $E$. The subsolution inequality reads $\int B\,DV\cdot D\phi\le0$ for nonnegative compactly supported tests. Away from $E$, test with $\eta^2\chi_\delta^2 V$ and absorb one half of the energy by Cauchy's inequality. Thus
+\[
+ \int (\eta\chi_\delta)^2 |DV|^2
+     \le C\int V^2|D(\eta\chi_\delta)|^2.
+\]
+For fixed $\eta$ the right side is uniformly bounded. Exhausting the complement or taking a subsequence of cutoffs converging almost everywhere gives finite local energy. Integration by parts with $\chi_\delta$ now gives $V\in W^{1,2}_{\loc}$ on the entire ball. Test the subsolution inequality with $\chi_\delta\phi$. The term containing $D\chi_\delta$ goes to zero by the energy bound and the $L^2$ cutoff estimate. Thus the same weak inequality holds across $E$. This step neither differentiates undefined coefficients at $E$ nor presupposes continuity of $g$ there.
+
+\pr{From a fraction of a ball to a smaller ball.}
+Here is the specific lower estimate we need. After scaling to $B_1$, suppose $w\ge0$ is a bounded weak supersolution for the same type of real operator. Suppose $w\ge t>0$ on a fraction at least $\theta>0$ of $B_{1/2}$. Then
+\[
+ \mathop{\rm ess\,inf}_{B_{1/4}}w\ge c(\theta,\lambda,\Lambda)t .
+\]
+Indeed the test $\eta^2/(w+\eps)$ for the supersolution gives
+$\int_{B_{1/2}} |D\log(w+\eps)|^2\le C$
+by taking $\eta=1$ on $B_{1/2}$ and supported in $B_{3/4}$. The function
+$h=(\log(t/(w+\eps)))_+$ vanishes on the indicated fraction, hence $\int_{B_{1/2}}h^2\le C(\theta)$ by Poincar\'e. To see the mean bound, integrate the squared difference from the mean just on the zero set. Also $h$ is a weak subsolution, by convex decreasing composition. For a smooth such function $\Phi$ test the supersolution with $-\Phi'(w)\phi$ and use $\Phi''\ge0$. Smooth the positive part and pass to the limit for the asserted case.
+
+For clarity the remaining iteration needs no regularity of $B$. For $p\ge2$ use the test $\eta^2(h+a)^{p-1}$, $a>0$. Absorption bounds the integral of $|D(\eta(h+a)^{p/2})|^2$ by $Cp^2\int(h+a)^p |D\eta|^2$. The tests are legitimate by local Sobolev approximation, since for fixed $\eps$ the truncation is bounded. Sobolev in real dimension six and $a\downarrow0$ give
+\[
+ \|h\|_{L^{3p/2}(B_r)}
+ \le \left(\frac{Cp^2}{(r'-r)^2}\right)^{1/p}
+                 \|h\|_{L^p(B_{r'})},\qquad 1/4\le r<r'\le1/2 .
+\]
+Use $p_j=2(3/2)^j$ and $r_j=1/4+2^{-j-2}$. The product converges since $\sum(j+1)/p_j<\infty$. Thus $h$ is essentially bounded on $B_{1/4}$ independently of $\eps$. Exponentiation and $\eps\downarrow0$ prove the estimate.
+
+\clearpage
+\subsection{Finite directions and decay of oscillation}
+\pr{Uniform directions.}
+For every $H$ in the compact spectral interval for $g^{-1}$ there are fixed unit vectors $\xi_1,\ldots,\xi_N$ and coefficients depending on $H$ with
+\[
+ H=\sum_{\mu=1}^N a_\mu \xi_\mu\xi_\mu^*,\qquad
+ 0<a_*\le a_\mu\le a^* .
+\]
+Indeed in an eigenbasis $e_i$ of one matrix take the basis vectors and, for each pair, $(e_i\pm e_j)/\sqrt2$ and $(e_i\pm\ii e_j)/\sqrt2$. Their rank-one matrices span all Hermitian matrices. Small equal weights on the additional vectors leave a positive diagonal remainder. Hence a whole neighborhood of the original matrix is in the positive cone of this list, by a linear right inverse to the spanning map. Take the union of finitely many lists covering the interval. The interval is compact in the interior of their generated cone, so one can first subtract a common small positive multiple of the sum of the entire list and still represent the remainder with nonnegative weights. The upper bound follows by trace.
+
+\pr{Which direction improves.}
+On $B_R(b)$ denote by $M_i,m_i$ the essential extrema of $v_i=v_{\xi_i}$. They equal the extrema in the sense of supremum and infimum on the smooth complement. Put
+\[
+ S(R)=\sum_i(M_i-m_i),\qquad s=M_\nu-m_\nu=\max_i(M_i-m_i).
+\]
+Suppose $s>C_1R$ for $C_1$ sufficiently large. Choose a regular $y$ in this ball with $v_\nu(y)<m_\nu+s/4$. At every regular $z$ in $B_{R/2}$ either $M_\nu-v_\nu(z)\ge s/4$ or $v_\nu(y)-v_\nu(z)<-s/2$. In the latter case concavity of the log determinant, using $H=g(z)^{-1}$, gives
+\[
+ -2\|DF\|_\infty R\le F(y)-F(z)
+ \le\sum_i a_i(z)(v_i(y)-v_i(z))
+ \le -a_*s/2+a^*\sum_{i\ne\nu}(M_i-v_i(z)).
+\]
+Choose $C_1>8\|DF\|_\infty/a_*$. Thus at each such $z$ some deficit is at least $c_1 s$, for $c_1=\min(1/4,a_*/(4Na^*))$. A single index $i$ works on at least a fraction $1/N$ of $B_{R/2}$. For this index
+\[
+ w=M_i+C_0R^2-v_i-C_0|x-b|^2
+\]
+is a nonnegative weak supersolution on the whole ball, at least $c_1s$ on that fraction. The preceding estimate gives $M_i(R/4)\le M_i(R)-c_2s+C_0R^2$. All other oscillations are nonincreasing, and $s\ge S(R)/N$. Including the small case $s\le C_1R$ by enlarging $C$, we obtain
+\[
+ S(R/4)\le (1-c_2/N)S(R)+CR.
+\]
+
+\clearpage
+\subsection{Recovering a smooth potential}
+\pr{The exponent.}
+Choose $0<\alpha<1$ with $4^{-\alpha}>1-c_2/N$, reducing $c_2$ if necessary. Divide the oscillation inequality by $(R/4)^\alpha$. The coefficient of $S(R)/R^\alpha$ is strictly less than one and the error is bounded. Iteration from a common small radius and monotonicity at intermediate radii give $S(r)\le C r^\alpha$ uniformly on compact subballs. The spanning assertion bounds every matrix entry by fixed linear combinations of the directional evaluations. Applying the oscillation estimate to a ball of twice the distance between two regular points proves the H\"older bound there. By density $g$ extends as a $C^\alpha$ matrix. Its bounds and determinant equation persist.
+
+\pr{First linear equation.}
+Distributionally $\Delta u=4\tr g$ on the entire ball by the first cutoff argument. On a smaller ball mollify both sides. The $C^0$ norms on the left before applying the Laplacian and the $C^\alpha$ norms of the right sides are bounded independently of the mollifier radius. The interior linear estimate gives uniform $C^{2,\alpha}$ bounds for the mollified potentials on a further smaller ball. Uniform convergence and compactness in $C^2$ identify the limit. The same H\"older bound on the second derivatives passes to that limit, so $u\in C^{2,\alpha}_{\loc}$.
+
+\pr{Difference quotients.}
+For a real unit direction $e$ write $\delta_h u(x)=(u(x+he)-u(x))/h$. Denote the complex Hessian by $P(D^2u)$. The equation for the quotient is exactly
+\[
+ \tr\big(H_h(x)P(D^2\delta_h u)\big)=\delta_h F,
+ \qquad H_h(x)=\int_0^1\big((1-t)g(x)+t g(x+he)\big)^{-1}\dd t .
+\]
+For each fixed nonzero small $h$ the quotient already belongs to $C^{2,\alpha}$, with bounded supremum uniformly in $h$. The coefficients are uniformly $C^\alpha$ by the inverse matrix identity. The real symbol is uniformly positive by the Hermitian bounds. The right side is uniformly $C^\alpha$. The same interior estimate and limit argument give $C^{2,\alpha}$ regularity of every first derivative. At subsequent orders differentiate the smooth matrix function on the positive interval. For the equation of an order $k$ derivative the principal coefficients are $g^{-1}$ and the remaining terms contain derivatives of $u$ of order at most $k+1$. Given $u\in C^{k+2,\alpha}$, their difference quotients and those of the coefficients are uniformly $C^\alpha$. Repeating the estimate gives one more derivative at every stage.
+
+\pr{Scope.}
+The estimate just used is the a priori inequality for functions already in the indicated class in \href{https://math.stanford.edu/~lms/lecs-on-pde.pdf\#page=66}{L.~Simon, \emph{Lectures on PDE}, Lecture 12, Theorem 2, pp.~126--127}, with $m=1$. It was never applied directly to $u$ before regularity. In line 125 the exceptional image is controlled by the Lipschitz coordinate map. In line 137 it is the complex axis on the covering chart. Each domain separately has the hypotheses above, as checked in the earlier chart argument. This second proof supplies the same smooth extension in both cases and makes no use of the nonlinear viscosity estimate.

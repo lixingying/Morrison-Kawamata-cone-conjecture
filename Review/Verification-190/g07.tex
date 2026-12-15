@@ -1,0 +1,40 @@
+\vc{Local arguments behind the slices}{Second reading of \texttt{slice.tex}, lines 100--128\quad Smooth case}
+
+\pr{The uniformity required in \chk{6.2}.}
+When the component selected at a near-critical point has large derivative elsewhere, pass to the real $n$-dimensional noncollapsed limit in units $R$. There is no K\"ahler hypothesis in this argument. In particular, apply the Einstein clause of \arx{1406.6534}{12}{Cheeger--Naber, Theorem 2.11} in real dimension $n$. The uniform chart at the center gives constancy there if the rescaled fourth-power Hessian mass tends to zero. To join any regular point of the open ball $B_{90}$ to the center take limits of minimizing segments, with endpoints converging to those points. The segment lies inside $B_{90}$. The precise statement in \arx{1102.5003}{4}{Colding--Naber, Theorem 1.5} concerns such limit segments. The interior is regular. The regular set is dense by the codimension bound and noncollapse.
+
+\pr{Unique continuation needed on this region.}
+Here is an independent check for a single smooth metric. Subtract the constant and suppose a boundary point of the open zero region lies in the connected regular region. All derivatives of the harmonic function $u$ vanish there. For small normal radii about that point put
+\[
+ D(r)=\int_{B_r}|\nabla u|^2=\int_{\partial B_r} u u_r,\qquad
+ H(r)=\int_{\partial B_r}u^2,\qquad N(r)=rD(r)/H(r).
+\]
+Both integrals are positive by the choice of point and Dirichlet uniqueness. In normal coordinates the derivative of sphere area density divided by that density is $(n-1)/r+O(r)$. Contract the divergence-free tensor $|\nabla u|^2g-2\dd u\otimes\dd u$ with $r\partial_r$. Its derivative term uses $\nabla(r\partial_r)=\Id+O(r^2)$. Integration and the sphere derivative give
+\[
+ H'=\big((n-1)/r+O(r)\big)H+2D,\qquad
+ D'=\big((n-2)/r+O(r)\big)D+2\int_{\partial B_r}u_r^2 .
+\]
+Thus $N'\ge-CrN$ by Cauchy--Schwarz on the sphere. Inward from any sufficiently small fixed radius $N$ is bounded above. Integrating $H'/H$ gives $H(r)\ge c r^A$ for a finite $A$. This contradicts infinite-order vanishing. The constants in this argument may depend on the limiting metric near the individual regular point.
+
+\pr{Returning to the sequence.}
+The normalized scalar components converge uniformly on the closed ball of radius $80$ to a constant. Test the harmonic equation against the difference from that constant times a squared interior cutoff. The gradient tends to zero in $L^2$ on $B_{70}$. The regularized norm of the gradient is subharmonic by Bochner and Kato. The local Sobolev estimate of Chapter 4 and iteration give the required supremum bound on $B_{60}$. In the iteration the successive exponents are $p_j=2(n/(n-2))^j$, with factors bounded by $(C p_j^2 4^j)^{1/p_j}$ for geometric collar widths. Their product converges. This contradicts the fixed lower bound $\tau$.
+
+\clearpage
+\subsection{Harmonic approximation on one product ball}
+\pr{The issue in line 110.}
+Cheeger--Colding, \emph{Lower bounds on Ricci curvature and the almost rigidity of warped products}, Section 6, equations (6.13)--(6.14), use harmonic replacement of distance functions with additional hypotheses on the endpoints and excess. In the present application only the radius $20$ ball has been specified. Taking arbitrarily distant endpoints in that ball would be unjustified. The first option on line 110, harmonic extension, suffices. The following argument keeps the stated radii.
+
+\pr{Choice of domains.}
+Suppose the balls converge to $B_{20}(0)$ in $\C\times(\C^2/\Gamma)$. Work with one real component $z_1$ of the projection. Choose a smooth domain $U_i$ containing $B_{18-\eps_i}$ and contained in $B_{18+\eps_i}$, with $\eps_i\downarrow0$, by smoothing distance and taking a regular value. Take the component containing the center. Approximate the pullback of $z_1$ uniformly by continuous functions $b_i$ on the closures. For instance, take an increasingly fine finite net, use the coordinate values of its images, and extend by the infimum of these values plus distance. The distortion of the approximations and the mesh bound the error since $z_1$ is $1$-Lipschitz.
+
+Solve the harmonic Dirichlet problem with values $b_i$ on $\partial U_i$. The solutions $u_i$ are uniformly bounded by the maximum principle. The preceding gradient estimate gives locally uniform convergence on a subsequence in the open ball of radius $18$, and uniform gradient bounds on $B_{16}$. On compact regular subdomains smooth convergence follows by interior estimates. The limit $u$ is harmonic away from the axis.
+
+\pr{Boundary values.}
+For $y\in\partial B_{18}$ let $q$ lie at radius $19$ on the same ray. In the finite Euclidean quotient the only point of $\overline B_{18}$ at distance one from $q$ is $y$. Indeed lift a minimizing pair and apply equality in the Euclidean triangle inequality. Choose $q_i\to q$ and positive $a_i\to1$ with $a_i\le d(q_i,\overline U_i)$. Laplacian comparison in dimension six makes
+\[
+          h_i=a_i^{-4}-d(q_i,\cdot)^{-4}
+\]
+nonnegative and weakly superharmonic on $U_i$. For any $\eta>0$ the portion of $\partial U_i$ near $y$ satisfies $|b_i-z_1(y)|\le\eta$ eventually. On the remainder $h_i$ has a positive uniform lower bound by compactness and the unique contact just proved. Hence $|u_i-z_1(y)|\le\eta+C_\eta h_i$ by comparison. Pass first to the limit inside, then to $y$, then let $\eta$ decrease to zero.
+
+\pr{Identification.}
+Lift the bounded limit to the Euclidean ball. In a distributional harmonicity test cut out a tube of radius $t$ around the axis. Derivatives of order $j\le2$ of the cutoff cost $O(t^{-j})$ in a region of volume $O(t^4)$. All errors vanish. The lifted limit is harmonic on the full ball with the specified continuous boundary values, hence equals $z_1$. Both components therefore approximate the desired projection. The rest of \chk{6.3} uses the weaker interior margins only.

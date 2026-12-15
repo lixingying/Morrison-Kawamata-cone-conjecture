@@ -81,7 +81,7 @@
 \newcommand{\Lt}{\widehat L}
 
 \section{Setting}\label{flux3:S1}
-Let $(M_i,g_i)$ be connected closed Ricci-flat K\"ahler threefolds with parallel complex volume forms, of diameter one and with volume probabilities $\m_i$. Suppose the second and third Betti numbers are bounded. Let $\Lambda_{j,i}$ be the minimum $L^2(\m_i)$ norm of harmonic representatives of nonzero integral classes modulo torsion in degree $j$, allowing infinity. Use $\Lambda^0_{2,i}$ for the restriction to classes with zero real cup square. Suppose there is measured Gromov--Hausdorff convergence to $(X,\m)$ of essential dimension three. With the fourth typical length $a_i$ from Chapter~\ref{ch:lengths}, suppose
+Let $(M_i,g_i)$ be connected closed Ricci-flat K\"ahler threefolds with parallel complex volume forms, of diameter one and with volume probabilities $\m_i$. Suppose the third Betti numbers are bounded. Let $\Lambda_{j,i}$ be the minimum $L^2(\m_i)$ norm of harmonic representatives of nonzero integral classes modulo torsion in degree $j$, allowing infinity. Use $\Lambda^0_{2,i}$ for the restriction to classes with zero real cup square. Suppose there is measured Gromov--Hausdorff convergence to $(X,\m)$ of essential dimension three. With the fourth typical length $a_i$ from Chapter~\ref{ch:lengths}, suppose
 \[
                   \Lambda^0_{2,i}\longrightarrow\infty,\qquad
                   a_i\Lambda_{3,i}\longrightarrow\infty .
@@ -89,7 +89,7 @@ Let $(M_i,g_i)$ be connected closed Ricci-flat K\"ahler threefolds with parallel
 \begin{theorem}\label{flux3:T1}\label{flux3:th:main}
 The first torus in units $a_i$ has dimension one. Equivalently the fifth typical length is of smaller order than the fourth.
 \end{theorem}
-This proves the rank restriction used in Corollary~\ref{gap4:T4}. The second Betti bound enters only in Theorem~\ref{tube:T1}.
+This proves the rank restriction used in Corollary~\ref{gap4:T4}.
 
 Suppose the number of angular directions is $m=2$ or $3$. We list the inputs used below.
 \begin{enumerate}
@@ -101,10 +101,10 @@ Suppose the number of angular directions is $m=2$ or $3$. We list the inputs use
 \end{equation}
 For $m=2$ take the whole angular covector space and let $A$ be the area of the period lattice, using Theorem~\ref{ang:T1}. Then \eqref{flux3:eq:ratio} follows from Lemma~\ref{ang:T2} and Proposition~\ref{ang:T3}. For $m=3$ take $A=1$ and the kernel of the parallel real functional $j$ of Lemma~\ref{gap4:le:j}. This kernel is $\WW$ and need not have an integral basis. Restrict the real-linear extension of the angular potential to this plane. All statements apply along almost every segment in the sense of Lemma~\ref{ang:T7}.
 \item By Proposition~\ref{nil:T4} the bracket of two vertical directions has image in the vector kernel of the translation subgroup at this scale. Indeed this holds when the second vector is a period or belongs to the vector kernel, and these span the whole normal space. The vector kernel is $\R\nu$ when $m=2$ and zero when $m=3$. We use the resulting local connection identities of Corollary~\ref{nil:T6}. For transport of angular covectors we use Lemma~\ref{ang:transport}.
-\item We use the nonconstant Lipschitz scalar $f$ of Theorem~\ref{tube:T1} with $\dd f=\pm w\xi^\flat$ almost everywhere, and the transverse trace criterion Theorem~\ref{bmo:T4}. We detail the hypotheses for this criterion below.
+\item We use the nonconstant Lipschitz scalar $f$ of Corollary~\ref{tube:T1} with $\dd f=\pm w\xi^\flat$ almost everywhere, and the transverse trace criterion Theorem~\ref{bmo:T4}. We detail the hypotheses for this criterion below.
 \end{enumerate}
 
-All norms and integrals below are on $(X,\m)$ unless indicated. We use $\Delta=\Div_{\m}\nabla$ and the second order calculus of \cite{arXiv-1407.0809,arXiv-1605.07908}. A test gradient is the gradient of a finite linear combination of positive time heat kernels from the countable, dense collection in Chapter~\ref{ch:ang}. Its potential will be called a test. These potentials form a core for $D(\Delta)$ in graph norm. Frame regions are positive thresholds in the Gram determinants of triples of test gradients, with room for a larger region at a smaller threshold. Local scalar Sobolev formulas are understood after multiplication by bounded Sobolev cutoffs on those regions. Capacity refers to the full $W^{1,2}$ norm.
+All norms and integrals below are on $(X,\m)$ unless indicated. We use $\Delta=\Div_{\m}\nabla$ and the second order calculus of \cite{arXiv-1407.0809,arXiv-1605.07908}. A test is an element of the same $\mathcal T$ of \eqref{lastdir:eq:core} used in Chapters~\ref{ch:ang} and~\ref{ch:bmo}. These potentials form a core for $D(\Delta)$ in graph norm. Frame regions are positive thresholds in the Gram determinants of triples of test gradients, with room for a larger region at a smaller threshold. Local scalar Sobolev formulas are understood after multiplication by bounded Sobolev cutoffs on those regions. Capacity refers to the full $W^{1,2}$ norm.
 
 \section{The gradient along the line}\label{flux3:S2}
 For a test gradient $T=\nabla v$, write $T=\beta+\sigma\xi$ with $\beta\in\LL$. The mixed and normal blocks of its limiting ambient Hessian are $B_\alpha T$ and $H(T)$, where $\alpha$ indexes an orthonormal normal frame $\nu,B,C=JB$. Put $h\cdot T=\tr H(T)$, $h=a+h_z\xi$ with $a\in\LL$, $q=h_z-k$, $r=k-q$, where $k$ is half the trace of the vertical bracket matrix. By Section~\ref{nil:S6} and the image condition one has
@@ -134,13 +134,18 @@ We need two consequences of these identities. First,
  \qquad \|A_v\|_2\le\|\Delta v\|_2 ,
 \end{equation}
 where on frames $A_v^2$ is the absolutely continuous density of $\Gamma_2(v)$, bounding
-$|\nabla T|^2+|H(T)|^2+2\sum|B_\alpha T|^2$. Indeed the blocks bound $|k\sigma|$, $|a\cdot\beta+q\sigma|$, $|q\beta-\sigma a|$ and $|Ja\cdot\beta|$. Pair the third vector with $\beta$ and add $\sigma$ times the second signed scalar to bound $|q||T|^2$. The bound on $|a||T|$ follows using the components parallel and perpendicular to $\beta$ or directly if $|\sigma|\ge |T|/2$. Differentiate the decomposition of $T$ on the frames and use \eqref{flux3:eq:line}. The global scalar assertions for the norms follow by restriction to almost all segments and Lemma~\ref{ang:T8}. The derivative of $|\beta|$ obeys the same bound.
+$|\nabla T|^2+|H(T)|^2+2\sum|B_\alpha T|^2$. Write $S$ for the limiting ambient Hessian. Its blocks control $k\sigma$ and the three terms on the left of
+\[
+  (a\cdot\beta+q\sigma)^2+|q\beta-\sigma a|^2+(Ja\cdot\beta)^2
+                       =(|a|^2+q^2)|T|^2.
+\]
+Use $S(\nu,\nu)+k\sigma$ for the first scalar and the two components of $B_\nu T$ for the others. This works also at $\beta=0$ or $\sigma=0$. Differentiate the decomposition on the frames using \eqref{flux3:eq:line}. This bounds the derivatives of both lengths by $C A_v$. Restricting to almost all segments and applying Lemma~\ref{ang:T8} gives the global Sobolev assertions.
 
 Second, we use the following trace property for each of these gradients,
 \begin{equation}\label{flux3:eq:trace}
     |\sigma|=0\quad\text{quasi-everywhere off the union of frame regions}.
 \end{equation}
-Indeed \eqref{flux3:eq:est} gives $|\sigma||h|\le C A_v$ since $h_z=q+k$. The chain rule for bounded truncations of $\log w$ on frames follows from Lemma~\ref{density:ren} as in Section~\ref{five:S7}. Multiplying such a truncation by a smooth cutoff in $|\sigma|$ vanishing below a positive threshold gives the global product rule by Lemma~\ref{ang:T8}. Indeed on almost every segment the finitely many frames with margins give the local rule and \eqref{flux3:eq:est} gives a square integrable bound for the product derivative at the fixed threshold. These are the assumptions of Theorem~\ref{bmo:T4} for the transverse component $|\sigma|$. That result uses the rank assertion of Corollary~\ref{lastdir:co:rank} at regular points of finite corrected entropy and the split case of the tangent calculation. It has no dependence on the Poisson equation below.
+Indeed \eqref{flux3:eq:est} gives $|\sigma||h|\le C A_v$ since $h_z=q+k$. Thus Theorem~\ref{bmo:T4} applies directly. Its proof uses the split tangent calculation and full rank at regular points. It is independent of the Poisson equation below.
 
 We record a cutoff convention. For $g=|\sigma|$ one may localize a bounded field proportional to $g$ to finitely many frames by first cutting off at $g=\delta,2\delta$ with slope at most $2/\delta$, then using \eqref{flux3:eq:trace}. Indeed outside an open set of arbitrarily small capacity, take the Gram functions and $g$ continuous in the relative topology and remove the exceptional set. The compact remainder where $g\ge\delta$ has a finite covering by frame thresholds with margins. Use the corresponding Sobolev cutoffs divided by their sum truncated below a small positive number, and multiply by one minus a capacity cutoff for the open set. The frame partition derivatives cancel in a sum of intrinsic expressions. The capacity derivative cost vanishes for bounded coefficients paired with a fixed $L^2$ field. The cost of the initial cutoff is controlled by $4|\dd g|$ on a shrinking band when the factor $g$ is present. In particular the global measured divergences for tests are
 \begin{equation}\label{flux3:eq:split}
@@ -161,17 +166,17 @@ There is a nonconstant $u\in D(\Delta)$ with $\nabla u$ in the line $\R\xi$ almo
 Put $\Lt v=L v+2a\cdot\beta$. We prove the inequality
 \begin{equation}\label{flux3:eq:plane}
                 \int \Delta v\,\Lt v\,\dm\ \ge\
-                                 \tfrac12\int |\Lt v|^2\,\dm .
+                                 \tfrac12\int |\Lt v|^2\,\dm+2\int|P|^2|\beta|^2\,\dm .
 \end{equation}
 
-For a test write $S$ for its limiting ambient Hessian, and $S^\pm=(S\pm J^*S)/2$ where $J^*S(U,V)=S(JU,JV)$. By \eqref{flux3:eq:line} and \eqref{flux3:eq:normal},
+For a test use its limiting ambient Hessian $S$ and put $S^\pm=(S\pm J^*S)/2$ where $J^*S(U,V)=S(JU,JV)$. By \eqref{flux3:eq:line} and \eqref{flux3:eq:normal},
 \begin{align*}
   \tr_{\LL}S &= L v-2q\sigma,\quad
   S(\nu,\nu)=a\cdot\beta+(q-k)\sigma,\quad
   \tr_{\WW} S=2k\sigma,\\
   \Lt v &=\Delta v+S(\nu,\nu)-S(\xi,\xi) .
 \end{align*}
-In fact $\tr S=\Delta v$. The last difference has square at most $2|S^-|^2$ since $\nu=-J\xi$.
+In fact $\tr S=\Delta v$. The last difference has square at most twice the squared norm of the restriction of $S^-$ to the complex line of $\xi$, since $\nu=-J\xi$. On the orthogonal complex line $\WW$ the restriction of $S^-$ is precisely $K(T)$, of squared norm $2|P|^2|\beta|^2$.
 
 On each smooth approximant with Hessian $S_i$ of the lifted test $v_i$ we have
 \[
@@ -184,7 +189,7 @@ To see this put $\theta=\dd\dc v_i$ with $\dc v_i=-\dd v_i\circ J$. It has K\"ah
 \]
 The left side is exact. Subtract the resulting identity for $S_i^+$ from the integrated Ricci-flat Bochner formula for $S_i$. By weak lower semicontinuity in the six-frames and exhaustion of the margins we obtain
 \[
-           \|\Lt v-\Delta v\|_2^2\le 2\|S^-\|_2^2\le\|\Delta v\|_2^2.
+           \|\Lt v-\Delta v\|_2^2+4\|\,|P|\,|\beta|\,\|_2^2\le 2\|S^-\|_2^2\le\|\Delta v\|_2^2.
 \]
 Here $J$ has strongly converging components on each margin and the lifted Laplacians converge strongly. Expanding proves \eqref{flux3:eq:plane}. By \eqref{flux3:eq:est} and graph norm density it holds throughout $D(\Delta)$.
 
@@ -263,18 +268,13 @@ For the contribution $L v$ use $\chi_\delta$ equal to zero for $|\beta|\le\delta
 \]
 Indeed along almost all segments the derivative is given by this product rule, and its norm is bounded by $N|\dd\chi_\delta|+CN A_v/\delta+Q$, using \eqref{flux3:eq:est}. Apply the scalar criterion Lemma~\ref{ang:T8}. Test $\Div_{\m}\beta=L v$ against that product, then let $\delta$ decrease to zero. The cutoff term costs at most $4N|\dd|\beta||$ on a shrinking band. The omitted set $\{\beta=0\}$ has $L v=0$ almost everywhere by the frame formula and locality. This proves \eqref{flux3:eq:dir} without a global frame assumption for $\beta$.
 
-By \eqref{flux3:eq:budget} and \eqref{flux3:eq:zeta},
+By \eqref{flux3:eq:zeta} and the two orthogonal blocks in the proof of \eqref{flux3:eq:plane},
 \begin{equation}\label{flux3:eq:sharp}
  \left|\int y_N\Delta v\,\dm\right|
-       \le 2^{-1/2}\|y_N\|_2\|\Delta v\|_2+\|Q\|_2\|\dd v\|_2 .
+       \le \tfrac12\|y_N\|_2\|\Delta v\|_2+\|Q\|_2\|\dd v\|_2 .
 \end{equation}
-The inequality extends by graph norm density to all $v\in D(\Delta)$. Put $m_N=\int y_N\,\dm$ and solve $\Delta v=y_N-m_N$. Poincar\'e gives
-\[
-               \|y_N-m_N\|_2\le 2^{-1/2}\|y_N\|_2+C_X\|Q\|_2 .
-\]
-If $\|y_N\|_2$ were unbounded, along that subsequence $m_N/\|y_N\|_2$ would have positive lower limit. But
-$m_N\le R_0+\m\{y>R_0\}^{1/2}\|y_N\|_2$
-for every $R_0>0$, and $y$ is finite almost everywhere. This is impossible. Monotone convergence proves the lemma.
+Apply the truncation test of Section~\ref{ang:S3} with $\theta=1/2$ and $D=\|Q\|_2$.
+
 \end{proof}
 
 \section{The sign of the divergence}\label{flux3:divsec}\label{flux3:S6}
@@ -300,4 +300,4 @@ Use now $s$ from Lemma~\ref{flux3:le:poisson}. Multiplication by $s$ cancels the
 As $M\to\infty$ the right side tends to zero by $(\nabla s)_{\LL}=s a$. The left side tends to a strictly positive number since $Q>0$ almost everywhere and $u$ is nonconstant. This proves Theorem~\ref{flux3:th:main}.
 
 \medskip
-The argument needs a transported real plane. When all three angular directions occur, its definition uses only the kernel of a parallel real functional. In both cases the trace-free block on the two-plane gives the strict coefficient $2^{-1/2}$ in \eqref{flux3:eq:sharp}.
+The argument needs a transported real plane. When all three angular directions occur, its definition uses only the kernel of a parallel real functional. In both cases the anti-invariant part of the Hessian gives the factor $1/2$ in \eqref{flux3:eq:sharp}.

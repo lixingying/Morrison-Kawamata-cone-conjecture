@@ -36,7 +36,7 @@ Suppose \(M^n\) is complete, \(|\Ric|\le (n-1)R^{-2}\), and
 In particular every smooth exact two-form \(\alpha\) there has a primitive \(u\) on \(B_{aR}(p)\) with \(\dstar u=0\) and \(\|u\|_2\le CR\|\alpha\|_2\).
 \end{theorem}
 
-For the application to threefolds we also need the resulting decay for exact coclosed two-forms, Proposition~\ref{pri:pr:compact}. We include the local argument. A related global question under a lower Ricci bound is discussed in \cite[Conjecture~5]{arXiv-2405.19168}.
+A related global question under a lower Ricci bound is discussed in \cite[Conjecture~5]{arXiv-2405.19168}.
 
 \paragraph{Reduction and geometric constants.}
 Rescale distances by \(R^{-1}\) so that \(R=1\). Throughout the local proof \(|\Ric|\le n-1\) and \(\vol B_1(p)\ge v\). By Bishop--Gromov comparison, for all \(x\in B_2(p)\) and \(0<t\le1\),
@@ -137,36 +137,17 @@ Applying the integrated Bochner identity to a cutoff times \(u_i\) gives
 \]
 The local Sobolev inequality and \(|\dd|u_i||\le|\nabla u_i|\) give a uniform \(L^{2n/(n-2)}\) bound on \(B_{4/5}(x_i)\). On compact regular subsets of the limiting ball, Rellich compactness in the above charts now gives a subsequential strong \(L^2\) limit \(u\), weakly in \(W^{1,2}\). The limit satisfies \(\dd u=\dstar u=0\) and is smooth there. The singular set carries no missing \(L^2\) mass on interior balls. To see this, discard an open neighborhood of arbitrarily small limiting volume and use Hölder's inequality with the uniform Sobolev bound and volume convergence. Equivalently exhaust the regular set by compact smooth domains, use convergence of volume on each, and subtract from the volume of a slightly larger ball. In particular \(u,\nabla u\) have finite \(L^2\) norm on the regular part of \(B_{3/4}(o)\), the latter by lower semicontinuity.
 
-\paragraph{Radial control.}
-Bochner's formula on the Ricci-flat regular part gives \(\Delta|u|\ge0\) weakly. Nonnegative radial tests supported inside the ball are permitted, by first using capacity cutoffs and then Cauchy--Schwarz with \(|\nabla u|\in L^2\). Thus
-\[
-      h(t)=\int_{Y_0}|u(t,y)|\,d\mu_{Y_0}(y)
-      \quad\text{satisfies}\quad (t^{n-1}h')'\ge0.
-\]
-Since \(h'\in L^2(t^{n-1}\dd t)\), the increasing representative of \(t^{n-1}h'\) cannot be negative anywhere in the interior. Hence \(h\) is nondecreasing and is bounded up to radius \(2/3\).
+\paragraph{The primitive on the cone.}
+By Bochner and Kato, $\Delta|u|\ge0$ on the regular part. This holds weakly on $B_{3/4}(o)$ since $|u|$ is in $W^{1,2}$ there and the missing set has zero capacity. Indeed truncate in value before extending in $W^{1,2}$, then use capacity cutoffs on the test and Cauchy--Schwarz with $|\nabla u|\in L^2$. Thus $|u|$ is bounded up to radius $2/3$ by the scalar mean value inequality. Write $u=u_t\dd t+\gamma(t)$ in cone coordinates. On the link $|\gamma(t)|\le Ct$. Integrating $\partial_t\gamma=\dd_{Y_0}u_t$ from zero now shows that $f(t,y)=\int_0^t u_s(s,y)\,\dd s$ has $\dd f=u$ in distributions on the regular part, so there $f$ is smooth.
 
-Write \(u=u_t\dd t+\gamma(t)\). The link \(L^1\) norms of \(u_t,\gamma(t)\) are bounded by \(h(t),\,t h(t)\), respectively. The function
-\[
-                    f(t,y)=\int_0^t u_s(s,y)\,\dd s
-\]
-is therefore locally integrable. Integrate \(\partial_t\gamma=\dd_{Y_0}u_t\) starting at good radii tending to zero. The initial term goes to zero in link \(L^1\), so \(\dd f=u\) in distributions on the regular part. In particular \(f\) has a smooth representative there.
-
-On \(B_{1/2}(o)\) this gradient can be approximated in \(L^2\) by gradients of smooth functions compactly supported in the regular part of \(B_{2/3}(o)\). First truncate the values of \(f\), with the gradient error tending to zero by dominated convergence. Then use capacity cutoffs at the singular set and vertex with the truncation fixed, an outer radial cutoff equal to one on a slightly larger ball, and ordinary smooth approximation. Pull each fixed approximation back to the converging manifolds in the regular charts and extend by zero. The local strong convergence and the absence of lost mass imply
+On \(B_{1/2}(o)\) this gradient can be approximated in \(L^2\) by gradients of smooth functions compactly supported in the regular part of \(B_{2/3}(o)\). Since $f$ is bounded, use capacity cutoffs at the singular set and vertex, an outer radial cutoff equal to one on a slightly larger ball, and ordinary smooth approximation. Pull each fixed approximation back to the converging manifolds in the regular charts and extend by zero. The local strong convergence and the absence of lost mass imply
 \(\lim_i D_{u_i}(x_i,1/2)=0\). This contradicts \eqref{pri:eq:res}.
 \end{proof}
 
 \section{A comparison at one center}\label{pri:S4}
 
 \begin{proof}[Proof of Theorem~\ref{pri:th:loc}]
-Let \(K=K_{1/2}\ge1\) and \(C_0,r_*\) be as in Lemma~\ref{pri:lem:glue}. Use Lemma~\ref{pri:lem:cone} with \(\epsilon=1/(8K^2)\) to fix \(\eta\). Choose an integer
-\[
-     N>2(2+2|\log_2\eta|)/\eta,\qquad 2^N>4K .
-\]
-Take \(a>0\) small enough that
-\[
-    2^N a\le\min\{r_*,\,\eta/2,\,(10C_0)^{-1}\}.
-\]
-With \(w(x)=1-d(x,p)\) choose \(x\in B_1(p)\) so that
+Let \(K=K_{1/2}\ge1\) and \(C_0,r_*\) be as in Lemma~\ref{pri:lem:glue}. Use Lemma~\ref{pri:lem:cone} with \(\epsilon=1/(8K^2)\) to fix \(\eta\). Choose an integer $N>2(2+2|\log_2\eta|)/\eta$ with $2^N>4K$, and $a>0$ with $2^N a\le\min\{r_*,\eta/2,(10C_0)^{-1}\}$. With \(w(x)=1-d(x,p)\) choose \(x\in B_1(p)\) so that
 \[
        w(x)D(x,aw(x))\ge\tfrac12\sup_{B_1(p)}w(y)D(y,aw(y)).
 \]
@@ -185,27 +166,4 @@ For more than half of \(1\le j\le N\) the volume drop from \(\eta r_j\) to \(r_j
                         \eta^{-1}r_j\|\dd b\|_{L^2(B_1(p))}.
 \]
 This proves the estimate. For the coclosed primitive use the orthogonal residual as in \eqref{pri:eq:res}.
-\end{proof}
-
-\section{Decay of exact coclosed two-forms}\label{pri:S5}
-
-\begin{proposition}\label{pri:T6}\label{pri:pr:compact}
-In Theorem~\ref{pri:th:loc} take \(R=1\) and let \(\alpha\) be a smooth exact two-form with \(\dstar\alpha=0\) on the given neighborhood. Then on \(B_{a/2}(p)\) it has a primitive \(u\) with
-\[
-    \dstar u=0,\qquad \|u\|_\infty\le C_v\|\alpha\|_{L^2(B_1(p))}.
-\]
-For \(y\in B_{a/4}(p)\) and \(0<t<a/8\),
-\[
-       \int_{B_t(y)}|\alpha|^2
-                 \le C_v t^{n-2}\int_{B_1(p)}|\alpha|^2 .
-\]
-In particular on a noncollapsed convergent sequence with the above bounds and bounded \(L^2\) norm of \(\alpha\), weak limits of its energy measures give no mass to the singular set inside \(B_{a/4}\).
-\end{proposition}
-\begin{proof}
-The primitive from Theorem~\ref{pri:th:loc} is Hodge harmonic. Bochner's formula and the lower Ricci bound give \(\operatorname{div}\nabla |u|\ge-(n-1)|u|\) weakly. Local Moser iteration with the uniform Sobolev inequality gives the supremum bound. For a cutoff \(\chi\) supported in \(B_{2t}(y)\), equal to one on \(B_t(y)\), with \(|\dd\chi|\le2/t\), test \(\dstar\alpha=0\) against \(\chi^2 u\) to get
-\[
-   \int\chi^2|\alpha|^2
-        \le 4\int|\dd\chi|^2|u|^2 .
-\]
-Volume comparison gives the estimate. The same upper bound holds on open balls compactly inside the indicated region for any weak limiting measure, by taking slightly larger balls upstairs. The singular set has zero \(\cH^{n-2}\) measure by \cite{arXiv-1406.6534}, giving the last statement.
 \end{proof}

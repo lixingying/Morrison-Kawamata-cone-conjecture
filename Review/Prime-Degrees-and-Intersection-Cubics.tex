@@ -1,0 +1,428 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{Divisor slopes and cubics}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={Prime degrees and intersection cubics}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OOm}{\Omega^1}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\vol}{\operatorname{vol}}
+
+\begin{document}
+\notetitle{THREEFOLDS}{Prime degrees and intersection cubics}{A slope estimate on divisors and a quantitative bound across flops}
+\noindent
+Consider a smooth simply connected projective threefold $X$ over $\C$ with $K_X\sim0$. Mark its smooth projective flop models by strict transform. Write $\mathcal C$ for the closed pseudo-effective cone, $\Lambda$ for the lattice of numerical divisor classes and $\mathcal U$ for the interior of the closed movable cone. Let
+\[
+        u=\vol^{1/3},\qquad
+        \mathcal M=\{P\in\mathcal U:u(P)=1\},\qquad
+        y_P=\mathrm d u_P,\qquad
+        b(P)=\min_{0\ne D\in \mathcal C\cap\Lambda}y_P(D).
+\]
+Intersections are on the indicated model. On a nef model of $P$ one has $P^3=1$ and $y_P(D)=P^2D$. In Section~\ref{qp:wall} we justify the wall convention. We use $z_+=\max(z,0)$.
+
+\begin{theorem}\label{qp:main}
+For $P$ ample with $b=b(P)>324$, every prime $B$ satisfies
+\begin{equation}\label{qp:prime}
+       -PB^2\le \frac{8}{1-18/\sqrt b}\,P^2B .
+\end{equation}
+In particular $-PB^2\le10P^2B$ whenever $b\ge8100$. A stronger inequality in Section~\ref{qp:slopes} controls the slopes of the cotangent bundle on curves whose union is dense in a prime.
+\end{theorem}
+
+\begin{theorem}\label{qp:two}
+Let $P\in\mathcal M$ have $b(P)>8100$. On any incident nef model take $P^2w=0$ and $Pw^2=-1$. Define
+\[
+   \psi(b)=\operatorname{arsinh}\sqrt{b/10},\qquad
+   D=\exp\big(3\big(\psi(b(P))-\psi(8100)\big)\big).
+\]
+Then
+\begin{equation}\label{qp:bound}
+             |w^3|\le 2+\frac{9}{(D-1)(D+2)}=2+O(b(P)^{-3}).
+\end{equation}
+\end{theorem}
+
+The estimate allows equality with $2$. It needs neither a positive lower bound on the second Chern degree nor a count of flops. It implies a statement about hyperbolic cubic limits conditional on a sequence with diverging minima. No such sequence is constructed here.
+
+The proofs use the diagonal and polar methods of \cite{DegreeCones,ConeFurther,RankTwoFlow}. We average the orders forced by \emph{all} slopes on a curve, then bound distance along an affine line by the length for one cubic. Both results concern estimates used in the proposed threefold argument. They do not by themselves bound $b$.
+
+\section{Generation at the generic point}
+In this section take an ample $P$ on a rational ray. Twists by $tP$ are always integral line bundles. Put $E=\Omega_X^1$. The convention on $\PP(E)$ is that of one-dimensional quotients, with tautological class $\xi_E$. We prove that if
+\[
+   \delta_b=\frac{12}{b}+6\sqrt{2/b}<1,\qquad a>\frac4{1-\delta_b},
+\]
+then for arbitrarily large $m$ there is $t$ with $t/m<a$ such that
+$\Sym^m E(tP)$ is generated by its global sections at the generic point. The assertion is about the whole vector bundle.
+
+First define $\tau_E$ to be the infimum of $t/m$ over $m\ge1$ and $t>0$ for which $tP$ is Cartier and $\Sym^m E(tP)$ has a nonzero global section.
+\begin{lemma}\label{flat:T2}\label{flat:lem:coeff}
+For $E=\OOm_X$ or its dual, if a nonzero section of \(\Sym^d E\otimes B\) exists for \(d>0\) and a line bundle \(B\), then \(B\) is pseudo-effective and numerically nonzero. In particular \(P^2B\ge b(P)\).
+\end{lemma}
+
+\begin{proof}
+A nonzero morphism from a tensor power of \(\OOm_X\) to \(B\) is obtained by duality, using \(T_X\simeq\bigwedge^2\OOm_X\). The determinant of its image is pseudo-effective by Campana--P\u{a}un \cite[Theorem 1.3]{arXiv-1508.02456}, and the residual divisorial part is effective. Simple connectivity implies that a numerically trivial line bundle is trivial. The Ricci-flat metric has holonomy \(\SU(3)\), by the decomposition theorem and simple connectivity \cite{Bea,Yau}. The Bochner principle would give a nonzero invariant in a positive symmetric power of the standard representation or its dual, which is impossible.
+\end{proof}
+
+Choose a fixed smooth flag \(X\supset S\supset C\) cut by two general members of \(|lP|\) with \(l\) sufficiently large and divisible, so \(E|_C\) is semistable of degree zero. This follows by restriction \cite{Fle} from semistability for $P^2$ given by the Ricci-flat metric.
+
+On \(C\) tensor operations preserve semistability in characteristic zero, as does finite pullback. In particular \(\xi_E\) is nef on $\PP_C(E|_C)$.
+
+\begin{lemma}\label{flat:T3}\label{flat:lem:vol}
+One has $\tau_{\OOm_X}\le4$.
+\end{lemma}
+
+\begin{proof}
+Put \(r_j=\binom{j+2}{2}\). Repeated restriction to the flag and the bound by evaluation at one more point than the slope on \(C\) give
+\[
+ h^0(X,\Sym^j E(nP))\le r_j\big(n^3/6+O(n^2+1)\big)
+\]
+for \(n\ge0\) with \(nP\) integral, uniformly in \(j\). In fact the summands on \(C\) before summation are bounded by
+\((i+1)r_j((n-il)l^2+1)\) for \(0\le i\le n/l\), and vanish above this range. At each stage sufficiently negative twists have no sections by restriction to the moving curves of the flag.
+
+Apply this estimate to the conormal filtration of the diagonal of \(X\times X\). Take \(nP\) a large multiple of the fixed polarization and \(m=\lfloor n/(2+\gamma)\rfloor\) for \(\gamma>0\). Imposing order \(m\) on \(\OO(nP)\boxtimes\OO(nP)\) costs at most
+\[
+ \sum_{j<m}r_j\big((2n)^3/6+O(n^2)\big)
+   = \frac{8 n^6}{36(2+\gamma)^3}+O(n^5),
+\]
+whereas the space of sections has dimension \(n^6/36+O(n^5)\). The first nonzero normal coefficient of a surviving section gives a section of \(\Sym^j\OOm_X(2nP)\) with \(j\ge m\). Let \(\gamma\) decrease to zero.
+
+\end{proof}
+
+\subsection{Multiplicity on the generic plane}
+Let $a'>4$ be sufficiently close to $4$. Choose $0<\lambda<1$ such that
+\[
+        3\big(a'/b+\sqrt{2a'/b}\big)<\lambda,\qquad
+                     a'/(1-\lambda)<a .
+\]
+These choices are possible by the strict inequalities above.
+Since \(\tau_E\le4<a'\), take a nonzero section \(F\) of \(\Sym^m E(tP)\) with \(t/m<a'\). We can take powers on a fixed pair. Each factor of its plane form on the geometric generic fibre has multiplicity at most \(k=\lfloor t/b\rfloor\). Indeed, a horizontal prime has class \(j\xi_E+B\) with \(j>0\) and \(P^2B\ge b\) by Lemma~\ref{flat:lem:coeff}. Other components are vertical and have nonnegative base degree. Geometric generic factors are separable, and distinct primes have no common such factor.
+
+For a closed point of the generic plane let \(W\) be its closure and \(W_C\) the cut over the general flag curve. Then
+\begin{equation}\label{flat:eq:norm}
+                       \xi_E W_C\ge b l^2 .
+\end{equation}
+On the normalization of \(W\) the projection is finite flat of degree \(d\) off codimension two in \(X\). Indeed a positive-dimensional fibre over the generic point of a divisor would give a proper subset of dimension at least three, and finite torsion-free modules over a discrete valuation ring are free. Take the norm of the quotient to \(\OO(1)\). This gives a nonzero map \(\Sym^d E\to B\), with \(B\) the norm line. It is obtained by taking the determinant of multiplication by the image of a vector. Both extend across codimension two on the smooth base. On \(C\), chosen to avoid the exceptional set, \(\deg B|_C=\xi_E W_C\). Apply Lemma~\ref{flat:lem:coeff}.
+
+Let \(h\) be the largest point multiplicity on the geometric generic plane and choose \(W\) from a point attaining it. The order-\(k\) polar forms have no common curve. By Euler's homogeneous identity any common irreducible factor would divide every lower derivative, contradicting the multiplicity bound at its general smooth point. Realize all polars over \(C\) by contracting with sections of \(\Sym^k E^\vee|_C\otimes B_0\), where \(\deg B_0=2g(C)+1\). This bundle is generated by semistability and duality. The polar system on the threefold over \(C\) has class
+\((m-k)\xi_E+tP+B_0\). Its only fixed divisors can be whole fibres by the generic assertion, which holds on an open set. Remove them. Two general members then intersect properly, with multiplicity at least \((h-k)_+^2\) along each generic branch of \(W_C\). To see the order along the branch, use coordinates centered on the moving point over an étale open set. All lower fibre coefficients vanish identically there. Intersect with the nef class \(\xi_E\), whose cube over \(C\) is zero. This yields
+\[
+   (h-k)_+^2 b l^2\le 2(m-k)(t l^2+2g(C)+1).
+\]
+
+The flag may vary in an open set with $l,g(C)$ fixed. Since $k\le a'm/b$, taking powers gives
+$\limsup h/m\le a'/b+\sqrt{2a'/b}$.
+
+Take a sufficiently high power so that $3h<\lambda m$.
+\paragraph{Generation by polar forms.}
+Let $g$ be the infimum of $T/M$ for $M>0$, $TP$ an integral positive twist, such that $\Sym^M E(TP)$ is generated at the generic point. It is finite by ampleness. A system of class $D\xi_E+AP$, $D>0$, with no base point on the geometric generic plane gives $g\le A/D$. Indeed its degree-$D$ forms span a space $V$ in the generic polynomial ring $R$. By the homogeneous Nullstellensatz, $R_{j+D}=V R_j$ for all large $j$. Fix such a $j$ and a twist $B'P$ generating $\Sym^j E(B'P)$. Then multiplication generates $\Sym^{j+sD}E((B'+sA)P)$ generically for all $s$, giving the bound.
+
+Take any $q=T/M$ in the definition of $g$. For $n$ divisible by $M$, $\Sym^{nh}E(nhqP)$ is generated generically by multiplication. Thus so is $\Sym^{nh} E^\vee(2nhqP)$, since the map
+\[
+   \Sym^{nh}E\otimes\Sym^{nh}E\longrightarrow
+       \Sym^{nh}(\textstyle\bigwedge^2 E)\simeq \Sym^{nh}E^\vee
+\]
+sending $v^{nh}\otimes w^{nh}$ to $(v\wedge w)^{nh}$ is surjective by polarization and decomposability of every bivector in dimension three. Contract the resulting sections with $F^n$. They span the order-$nh$ polars over the function field. A common zero would have multiplicity greater than $nh$ on $F^n$ by Euler's identity, which is impossible. Thus
+\[
+       (m-h)g\le t+2hq .
+\]
+Taking the infimum gives $(m-3h)g\le t$.
+Thus $g\le a'/(1-\lambda)<a$. Multiplication gives the asserted arbitrarily large degrees.
+
+\section{The slopes on curves in a prime}\label{qp:slopes}
+
+Use the slope of a bundle on a smooth projective curve, computed as degree divided by rank, and its maximum slope over nonzero subbundles. For a prime $B$ define
+\[
+        A_B=\sup\left\{a\ge0:
+          \bigcup_{\gamma\,:\,\mu_{\max}(\gamma^*E)\ge a\,\deg\gamma^*P}
+                       \gamma(C_\gamma)
+                       \ \text{is Zariski dense in } B\right\}.
+\]
+Here $\gamma:C_\gamma\to B\subset X$ ranges over nonconstant maps from smooth connected projective curves. The possible value $+\infty$ is allowed at first. The degree of $\gamma^*P$ is the intersection with its image cycle. The maximum slope is nonnegative because $\det E$ is trivial. Set
+\[
+        a_b=\frac4{1-\delta_b}.
+\]
+The following sum is a supremum over finite subsets of primes, with the summand zero when $A_B=0$.
+
+\begin{proposition}\label{qp:sum}
+For $b>324$ one has
+\begin{equation}\label{qp:eq:sum}
+          \sum_B P^2B\left(\tfrac12-\frac{a_b}{A_B}\right)_+^2
+                     \ \le\ \frac{81}{16}\,a_b .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Assume first that $P$ is on a rational ray. Fix $a>a_b$. By the preceding generation result take $m$ arbitrarily large, $t/m<a$ and $R_m=\binom{m+2}{2}$ generically independent global sections of
+$G=\Sym^m E(tP)$. Their determinant cuts out a divisor
+\[
+          \Delta_m\sim R_m tP,\qquad
+          \sum_B P^2B\,\mult_B\Delta_m=R_m t .
+\]
+
+\paragraph{A filtration of the jets along the curve.}
+For $0<c<A_B$, select a curve as in the definition with $\mu_{\max}(\gamma^*E)\ge c d$, $d=\deg\gamma^*P$. Require that its image meet the smooth locus of $B$ away from all other components of $\Delta_m$. This is possible by density. At a point of the image there the ambient order of the determinant equals $\mult_B\Delta_m$. The curve can depend on $m$.
+
+Write $\lambda_1=L\ge\lambda_2\ge\lambda_3$ for the Harder--Narasimhan slopes of $\gamma^*E$ repeated according to rank. They sum to zero and $L\ge c d>0$. Set $D_0=L-\lambda_3$, so $L\le D_0\le3L$. In Taylor order $k$ on $X$, give a monomial row $j=(j_1,j_2,j_3)$, $\sum j_i=m$, the weight
+\[
+                         kD_0+td+\sum_i j_i\lambda_i .
+\]
+Use a frame adapted to the Harder--Narasimhan filtration at the centers. Equal slopes are kept as a block.
+
+Here are the details that justify this count on a possibly singular image curve. Work on the pullback to $C_\gamma$ of the bundle of principal parts on $X$, truncated at order $m$. Extend the adapted frames locally over the truncated diagonal by changing an ambient frame using matrices depending only on the center on $C_\gamma$. The constant term of a change of frame preserves the slope filtration. A term of Taylor order $s$ can lower the slope weight of at most $s$ factors, each by at most $D_0$. Thus weight cannot decrease. Coordinate changes also preserve the filtration. Filter by increasing weight of the allowed terms, removing the lowest first, and within a weight remove smaller Taylor orders first. For the same weight and Taylor order, the changes on equal-slope blocks give the ordinary associated graded bundles. The graded terms are of the form
+\[
+    \Sym^k(\gamma^*\Omega_X^1)
+       \otimes \bigotimes_\ell \Sym^{n_\ell} Q_\ell
+       \otimes \gamma^*\OO_X(tP),
+\]
+where $Q_\ell$ are the semistable slope quotients, and $n_\ell$ sums the $j_i$ of that block. In characteristic zero their maximum slopes are at most
+$kL+td+\sum_i j_i\lambda_i$, by tensor semistability and the induced filtrations. This is at most the weight. Every negative-weight piece thus has no global sections. Passing through the filtration shows that in row $j$ every column of the determinant has ambient order at least
+\[
+                         \frac{(-td-\sum_i j_i\lambda_i)_+}{D_0} .
+\]
+This lower bound is at most $m$, so the chosen truncation suffices. This calculation uses the full ambient jet, even when $\gamma$ is ramified.
+
+\paragraph{Averaging over the rows.}
+Sum the orders, divide by $mR_m$, and replace $D_0$ by $3L$. At fixed $x=j_1/m$, interchange $j_2,j_3$. The positive part is convex and $\lambda_2+\lambda_3=-L$. As $td/(mL)<a/c$,
+\[
+ \frac{\mult_B\Delta_m}{mR_m}\ \ge\
+      \frac{1}{3R_m}\sum_{j_1=0}^m(m-j_1+1)
+              \left(\tfrac12-\frac ac-\frac{3j_1}{2m}\right)_+ .
+\]
+Put $\beta=(1/2-a/c)_+\le 1/2$. The right side tends to
+\[
+   \frac13\int_0^1 2(1-x)(\beta-3x/2)_+\,\mathrm dx
+        =\frac29\beta^2(1-2\beta/9)\ \ge\ \frac{16}{81}\beta^2 .
+\]
+Apply this simultaneously to any finite list of primes with $A_B>0$, choosing $c$ separately for each. Multiply by $P^2B$, sum and use the degree of $\Delta_m$. Let $c$ tend to $A_B$ and let $a$ decrease to $a_b$. This proves \eqref{qp:eq:sum}.
+
+For real $P$ approximate by normalized ample classes $P'$ on rational rays. For each $\epsilon>0$ sufficiently close classes satisfy $(1-\epsilon)P\le P'\le(1+\epsilon)P$ in nef order. All the curve slopes divided by the degree of the polarization are thus compared uniformly. Also $b(P')\to b(P)$ by strict positivity of the functional on $\mathcal C\setminus0$ and local finiteness of the minimum. Pass to the limit for each finite list.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{qp:main}]
+Use $P^2B\ge b$ in \eqref{qp:eq:sum}. It gives
+\[
+ A_B\le \frac{2a_b}{1-(9/2)\sqrt{a_b/b}}
+   =\frac{8}{1-\delta_b-9\sqrt{1-\delta_b}/\sqrt b}
+   \le \frac{8}{1-18/\sqrt b}.
+\]
+Indeed $\sqrt{1-\delta_b}\le1-\delta_b/2$ and
+$\delta_b=12/b+6\sqrt{2/b}$, so the middle denominator is at least
+$1-(9+6\sqrt2)/\sqrt b>0$.
+For $P$ on a rational ray cut $B$ by a general sufficiently divisible high multiple of $P$ and normalize the curve. Its conormal map from $\gamma^*\OO_X(-B)$ to $\gamma^*E$ is generically injective, since $B$ is smooth at the generic point of the cut. Thus $-PB^2/(P^2B)\le A_B$ by moving the cut. This implies \eqref{qp:prime}, which extends by continuity.
+\end{proof}
+
+\section{The metric on the movable interior}\label{qp:wall}
+
+Strict transform identifies the spaces of sections of integral divisor classes, so the cone and the minimum refer to one marked lattice. We recall the facts used about flops, in part to specify the direction of the comparisons.
+
+The marked nef chambers cover $\mathcal U$ and are locally finite and rational polyhedral there, by the chamber theory for big classes \cite{arXiv-alg-geom-9701006,BCHM,arXiv-0704.1013}. Flops preserve smoothness \cite{Kollar}, the canonical class and simple connectivity. For the latter use general position on the common open set with complements of complex codimension at least two. Across a facet Wilson's formula \cite[Proposition~2.1]{arXiv-alg-geom-9707008} changes the cubic by $-\sum\beta^3$ with departing curve classes $\beta$ counted with multiplicity. In particular the volume is $C^2$ on $\mathcal U$. Higher intersections are treated by connecting the incident chambers. For $P$ in this open cone and any real class $w$ one has
+\begin{equation}\label{qp:env}
+    \vol(P)=\max_Y P_Y^3,\qquad
+    \tfrac16\mathrm d^2\vol_P(w,w)=\max_Y P_Yw_Y^2 ,
+\end{equation}
+with maxima over all projective flop models, attained on any nef model of $P$. Indeed from an arbitrary starting chamber go to $P$ along a straight segment with general starting point. Before the last point the crossings are at facets. Evaluate at the fixed destination throughout. Each $\beta(P)<0$ at a crossing, so both changes, $-\sum\beta(P)^3$ and $-\sum\beta(P)\beta(w)^2$, are nonnegative.
+
+For $P\in\mathcal M$ put
+\[
+                         |F|_P^2=2y_P(F)^2-PF^2 .
+\]
+The form is positive semidefinite by Hodge index and approximation. It is positive definite even at walls. A null vector $w$ satisfies $P^2w=Pw^2=0$ by pairing with $P$. For small $t$ of either sign, on any nef model $Y$ of $P$ one has
+\[
+                 1\ge\vol(P+tw)\ge 1+t^3w_Y^3
+\]
+by the concavity of $u$ and \eqref{qp:env}. Thus $w_Y^3=0$ and the volume is constant on the segment. A one-sided subsegment is in one nef chamber, so strict concavity off rays on big nef classes \cite[Corollary~E]{BFJ} gives $w=0$.
+
+On a nef model one can write $P=\epsilon A+M$ with $A$ ample, $\epsilon>0$ and $M$ movable in the closed sense. Indeed strict transform preserves movability. For $E$ prime, $PME,AME\ge0$ by movability. Thus $P^2\ge\epsilon^2A^2$ on $\mathcal C$. Also $A^2$ is strictly positive on nonzero classes of $C$ by Hodge index, testing with $A(A\pm tF)$ for all fixed $F$ and small $t$. Hence $b$ is positive and locally the minimum of finitely many continuous functions.
+
+At a big boundary point of the closed movable cone there is a prime on which $\mathrm d u$ vanishes. Indeed take a nef model by the same local chamber theory, using the contraction defined by the relative interior of the rational face. If the contraction is small, twisting direct images of both signs of basis divisors by sufficiently large ample multiples downstairs gives movable perturbations upstairs, contradicting the boundary assumption. In the divisorial case an exceptional prime has degree zero by projection. Real points in the face follow by continuity \cite{BFJ}. Consequently a path on $\mathcal M$ with $b$ bounded away from zero cannot exit the movable interior at a finite limit of positive volume.
+
+\section{Length on a line through several chambers}
+
+Extend Theorem~\ref{qp:main} at $b>8100$ to all incident nef chambers by continuity. Along a $C^1$ path $v$ on $\mathcal M$ in this range, $y_v(\dot v)=0$. For any prime $B$ one has
+\[
+    |B-y_v(B)v|_v^2=y_v(B)^2-vB^2
+          \le (1+10/b(v))\,y_v(B)^2.
+\]
+The norm inequality extends to every $B\in\mathcal C$ by the triangle inequality and closure. Since $\frac{\mathrm d}{\mathrm dt}y_v(B)=2v\dot v B$,
+\[
+ \left|\frac{\mathrm d}{\mathrm dt}\log y_v(B)\right|
+       \le2\sqrt{1+10/b(v)}\,|\dot v|_v \quad(0\ne B\in\mathcal C).
+\]
+Taking a locally finite minimum gives the same inequality almost everywhere for $\log b$. Equivalently,
+\begin{equation}\label{qp:dist}
+               |(\psi\circ b\circ v)'|\le |\dot v|_v .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{qp:two}]
+Choose the sign so $A=w_Y^3\ge0$ on the specified incident model. Suppose $A>2$. Let $r$ be the smaller positive root of $1-At+t^2=0$, so $0<r<1$. On the path
+\[
+ x=P+tw,\qquad f=\vol(x),\qquad v=x/f^{1/3}
+\]
+start at $t=0$ and proceed toward $r$, staying in $\mathcal U$ with $b(v)>8100$. Keep the one polynomial
+$g=1-3t^2+At^3$ of $Y$. By \eqref{qp:env}, $f''\ge g''$. Integrate starting from $f(0)=g(0)=1$, $f'(0)=g'(0)=0$, and use concavity of $u$ for the other sign of $f'$. This gives
+\[
+        g'\le f'\le0,\qquad
+        f\ge g\ge (1-t)^2(1+2t)>0 \quad (0\le t\le r)
+\]
+as long as this portion of the path is available. Direct differentiation now gives
+\begin{equation}\label{qp:line}
+  |\dot v|_v^2
+       =\frac{(f')^2}{9 f^2}-\frac{f''}{6f}
+       \le\frac{1-At+t^2}{g^2}
+       \le\frac{1}{(1-t)^2(1+2t)^2}.
+\end{equation}
+For the first inequality, if $g''<0$ compare the two summands individually with those of $g$. If $g''\ge0$, bound the numerator $(f')^2/9-ff''/6$ by $(g')^2/9-gg''/6=1-At+t^2$ before dividing. This avoids a reversed inequality from the denominator of the second summand.
+
+At $r$ the middle bound is zero, which is impossible for the normalized path since $w$ and $P$ are independent. If the length bound
+\[
+         \int_0^r \frac{\mathrm dt}{(1-t)(1+2t)}
+            =\tfrac13\log\frac{1+2r}{1-r}
+\]
+were strictly below $\psi(b(P))-\psi(8100)$, then \eqref{qp:dist} and $f\ge g>0$ would keep this entire segment available, including the endpoint, by Section~\ref{qp:wall}. Thus $D\le(1+2r)/(1-r)$. Solve for $r\ge(D-1)/(D+2)$ and use $A=r+1/r$ to obtain \eqref{qp:bound}. Finally $\psi(b)=\tfrac12\log b+O(1)$ at infinity.
+\end{proof}
+
+\section{A restriction on possible limits}\label{qp:limit}
+
+Suppose, for this section only, that $b(P_i)\to\infty$. Ranks are fixed, but the threefolds may vary. Use linear coordinates isometric for $|\cdot|_{P_i}$ taking $P_i$ to $e=(1,0)$ and $\ker y_{P_i}$ to the transverse Euclidean space. Use $\mathcal C_i$ and $\mathcal U_i$ in these coordinates. Let $F_i$ be the cubic of any one incident nef chamber in the same coordinates.
+
+\begin{corollary}
+Along a subsequence the cubics converge in coefficients to
+\[
+      F(t,z)=t^3-3t|z|^2+H(z),\qquad |H(z)|\le2|z|^3 .
+\]
+This polynomial is hyperbolic in direction $e$. Every compact subset of its open hyperbolicity cone, the component of $\{F>0\}$ containing $e$, is eventually in $\mathcal U_i$, with $b$ after volume normalization tending uniformly to infinity. For its section at $t=1$ one has the following two bounds,
+\[
+ \begin{array}{rl}
+   \{(1,z):|z|\le c\}\subset\mathcal U_i
+        &\text{eventually for each }c<1/2,\\
+   \mathcal C_i\cap\{t=1\}\subset\{(1,z):|z|\le\sqrt{1+10/b(P_i)}\}
+        &\text{eventually}.
+ \end{array}
+\]
+\end{corollary}
+\begin{proof}
+The coefficient bound follows from Theorem~\ref{qp:two} and polarization. The discriminant in $t$ is $27(4|z|^6-H(z)^2)\ge0$. The component in question consists of the points with $t$ above the largest root. The largest root is positive for $z\ne0$, since the three real roots sum to zero and do not all vanish. It is positively homogeneous in $z$. Hence the segments from $e$ to a fixed compact subset of this component stay in a compact subset of it.
+
+For each endpoint $q$, take $x=e+s(q-e)$ with $0\le s\le1$, and use $g=F_i(x)$. Uniformly on these segments $g$ is bounded below by a positive constant, and its first two derivatives are bounded. Again $f=\vol(x)$ satisfies $f''\ge g''$ with matching value and first derivative at the starting point. Thus $f\ge g$, $f'\ge g'$. The concave root of $f$ is bounded above by its initial tangent and so is its derivative. In particular $f'$ is bounded on both sides. The speed formula in \eqref{qp:line} gives a uniform upper bound. By \eqref{qp:dist} the normalized minima stay uniformly large on the entire segments, with the same continuation argument as before. This assertion does not require that a segment stay in the chamber giving $F_i$.
+
+At $t=1$ the lower estimate $F(1,z)\ge(1-2|z|)(1+|z|)^2$ gives the first inclusion. The second follows directly from the prime estimate extended to $\mathcal C_i$ at $P_i$. The first inclusion holds for the whole sequence by the same argument on every subsequence.
+\end{proof}
+
+The two inclusions concern different cones. There is no identification of the limiting hyperbolicity cone with a movable chamber, and there is no lower bound here on $2-|w^3|$.
+
+\clearpage
+\section{An alternative using one polynomial and its polars}\label{qp:minors}
+For the threshold of Proposition 2.3 of the smooth manuscript, one can dispense with the generic generation estimate altogether. Assume $b>2^{19}$ and $P$ on a rational ray. Choose one nonzero $F\in H^0(X,\Sym^m E(tP))$ with $t/m<401/100$, replacing it by powers so $m$ is divisible by $200$. The argument in Section 1 up to the multiplicity bound gives
+\[
+       h/m\le(401/100)/b+\sqrt{(401/50)/b}<1/200 .
+\]
+Indeed $h/m$ is unchanged under powers. Put $k=m/200$, $d=m-k$ and $D=3d-2$. Consider the bundle map given by contraction and multiplication,
+\[
+  \Phi:\Sym^k E^\vee\otimes\Sym^{D-d}E\longrightarrow\Sym^D E(tP).
+\]
+It is generically surjective. The order-$k$ polars have no common zero on the geometric generic plane. Choose three linear combinations with no common zero by successive dimension cuts. Their Koszul complex twisted by $D$ gives surjectivity on sections in degree $D$, since $H^1(\OO(D-2d))=H^2(\OO(-2))=0$ on the plane.
+
+Let $\Delta$ be the common divisorial part of the maximal minors. For $R=\binom{D+2}2$, the $R$th exterior power of the source maps nontrivially to $\OO_X(RtP-\Delta)$, since $\det E$ is trivial. Restricting to a general complete intersection curve as in Section 1 gives
+\[
+                     P^2\Delta\le Rt ,
+\]
+by semistability of the source of this map of slope zero on that curve.
+
+Suppose $-PB^2>10P^2B$. As in the conormal test, cut $B$ by a general $lP$ after fixing $\Phi$ and normalize the curve. Write $a=lP^2B$. The last slope quotient $Q$ of the restricted $E$ has slope $-s$ with $s>5a$, since the conormal has degree greater than $10a$. Its kernel $U$ has maximum slope at most $2s$. Give an ambient Taylor term of degree $i$ with $j$ factors from $U$ weight $i+j$. As in Section 2, losing one such factor in a frame change costs at least one Taylor degree. On this filtration the graded pieces have maximum slope at most
+\[
+      (2i+3j-m)s+ta<0\qquad (i+j<13m/200),
+\]
+since $39/200+401/500<1$. Thus the terms of $F$ have weight at least $13m/200$. Contraction can lower the weight by at most $k$, multiplication cannot lower it, and local coefficients of the map have nonnegative Taylor order. In row $j$ of the target every column therefore vanishes to order at least $H-j$, where $H=3m/50$. For $0\le j<H$ there are at least $j+1$ such rows, for either possible rank of $U$.
+
+Take a general point of the cut where the order of the ideal of minors is $\mult_B\Delta$. Such points exist since the residual ideal has codimension at least two. Summing the row bounds gives
+\[
+ b\binom{H+2}3 \le P^2\Delta \le Rt
+   \le \frac{9m^2}2\frac{401m}{100}.
+\]
+Already $\binom{H+2}3\ge H^3/6$ gives $b\le501250<2^{19}$. This proves the required prime bound. Continuity gives the real case.
+\begin{thebibliography}{99}\small\raggedright
+
+\bibitem{RankTwoFlow} \emph{Binary cubics along chains of flops}, working paper, 12 December 2026, file \texttt{RankTwoFlow.pdf}.
+
+\bibitem{ConeFurther} \emph{Descent and strict Calabi--Yau threefolds}, supplied working papers, \texttt{ConeFurther.pdf}, 12 December 2026. Includes the Hodge lattice criterion on pp.~42--48.
+
+\bibitem{Bea} A. Beauville, \emph{Variétés kählériennes dont la première classe de Chern est nulle}, J. Differential Geom. 18 (1983), 755--782.
+
+\bibitem{BCHM} C. Birkar, P. Cascini, C. Hacon and J. McKernan, \emph{Existence of minimal models for varieties of log general type}, J. Amer. Math. Soc. 23 (2010), 405--468.
+
+\bibitem{BFJ} S. Boucksom, C. Favre and M. Jonsson, \emph{Differentiability of volumes of divisors and a problem of Teissier}, J. Algebraic Geom. 18 (2009), 279--308.
+
+\bibitem{arXiv-1508.02456} F. Campana and M. P\u{a}un, \emph{Foliations with positive slopes and birational stability of orbifold cotangent bundles}, Publ. Math. IHÉS 129 (2019), 1--49, \href{https://arxiv.org/abs/1508.02456}{arXiv:1508.02456}.
+
+\bibitem{Fle} H. Flenner, \emph{Restrictions of semistable bundles on projective varieties}, Comment. Math. Helv. 59 (1984), 635--650.
+
+\bibitem{arXiv-0704.1013} Y. Kawamata, \emph{Flops connect minimal models}, \href{https://arxiv.org/abs/0704.1013}{arXiv:0704.1013}.
+
+\bibitem{arXiv-alg-geom-9701006} Y. Kawamata, \emph{On the cone of divisors of Calabi--Yau fiber spaces}, \href{https://arxiv.org/abs/alg-geom/9701006}{arXiv:alg-geom/9701006}.
+
+\bibitem{Kollar} J. Kollár, \emph{Flops}, \href{https://doi.org/10.1017/S0027763000001240}{Nagoya Math. J. 113 (1989), 15--36}.
+
+\bibitem{arXiv-alg-geom-9707008} P. M. H. Wilson, \emph{Flops, type III contractions and Gromov--Witten invariants on Calabi--Yau threefolds}, \href{https://arxiv.org/abs/alg-geom/9707008}{arXiv:alg-geom/9707008}.
+
+\bibitem{Yau} S.-T. Yau, \emph{On the Ricci curvature of a compact Kähler manifold and the complex Monge--Ampère equation, I}, Comm. Pure Appl. Math. 31 (1978), 339--411.
+
+\bibitem{DegreeCones} \emph{Degrees of divisors and the Morrison--Kawamata cone conjecture}, working papers, project file \texttt{DegreeCones.pdf}, 12 December 2026.
+
+\end{thebibliography}
+
+\end{document}

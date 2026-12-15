@@ -1,0 +1,33 @@
+@setup | 1
+21.Scale | 107 | 9.11 9.Products 9.Bounds | Comparing the three local lengths on overlapping good sets | One can assume the displayed product estimates instead. The application still checks them on fixed bounded balls.
+21.Surface | 119 | 19.1 19.Ambient 19.Horizontal 19.Degree 16.Axis 19.Surface | The oriented surface and the parallel pair
+@setup | 126
+21.1 | 127,247 | 21.Scale 21.Div 21.Signed 21.Product | The first short block on a pointed cylinder | Only the local equations and the divergence conditional on integrability are taken from Chapter 23.
+@guide | 136
+21.Form | 138 | 18.Unitary 18.5 19.1 19.Matrix 19.Normal 14.Project 21.Surface 18.Matrix 19.Ambient 18.Normal | The normal derivative on the strip
+21.2 | 149 | 21.Cover 21.Measures | Rank off a polar set and a surface gradient bound
+21.Product | 170 | 21.Scale 21.Surface 18.Collar 20.Fields 20.Cycles 20.Shape 20.Commutator 20.DiagonalCore 11.LocalHeat 18.Finer 14.HeatLift 9.Bounds 18.Sample 20.Laws 18.Cycles 18.Kernel 18.MCompact | Product convergence and truncated scalar observations on a bounded strip
+21.Edges | 181 | 21.Product 9.4 20.Hit 20.Travel 20.Compression 20.Capacity 20.Observable 20.Bounds 20.Measurable 21.Cover 16.Axis 10.2 21.StripSamples | Segment cover and local marked charts
+21.Periods | 183 | 21.Edges 20.BasisCost 20.Polygon 20.System 20.Develop 20.Subedge 20.Differential 20.Scalar 20.Compression 21.Scale 20.Scale 21.Cycle 21.Development | Local polygon identity and scalar recovery | Use the full harmonic three-basis in strip units and only local mass bounds in expectation.
+21.3 | 194 | 21.Form 21.Product 21.Edges 18.Tails 20.LocalVar 21.Constant 18.Collar 18.Variation 
+@guide | 209
+21.4 | 212 | 20.Truncation 13.Core 21.Axial 21.Pair 20.Poincare | Local norm estimate on the surface
+21.Area | 238 | 21.3 21.Form 21.4 21.Constant | Integrability of the inverse covolume
+21.Signed | 241 | 19.Degree 21.Slice 19.Area 16.Coclosed 13.Core | Identifying the transported plane or line in each rank | Apply the signed scalar argument on the surface with zero axial derivatives, including the rank three kernel.
+21.Dimension | =119-124,=160 | 19.Normal 19.Factor 19.Trace 10.Product 11.Calculus 11.Rank | Noncollapse in the exact product dimension | Use the full product trace or tensorization. No assertion of a global angular basis.
+21.Singular | =160 | 21.Surface 19.Mass 11.Capacity | Countable singular set on the closed Alexandrov factor and its polar cylinders
+21.Cover | =150,=160 | 21.Dimension 21.Singular 19.Horizontal 13.5 13.Core 20.Fields | Full-rank heat frames off zero capacity on compact substrips
+21.Measures | =162-167 | 21.Form 19.Trace 19.Hodge 10.2 10.Product 11.Calculus 14.WeakBound 13.Core 21.Dimension | Weighted Bochner comparison for surface functions | Retain the normal entries even when they vary in the axial variable.
+21.Constant | =200,=205 | 21.Product 9.12 21.Surface 19.Mass | Density of the transverse compact factor in the finer product
+21.Margin | =222 | 21.Form 20.Fields 20.Differential 20.Scalar 20.Velocity 11.Calculus 20.Compression 14.WeakBound | Local derivative of a bounded scalar supported on a frame margin
+21.Axial | =222 | 21.Margin 21.Cover 14.6 10.Product | Independence of the axial variable via capacity cutoffs
+21.Pair | =224-233 | 21.Margin 21.Axial 21.Measures 14.6 10.Product | Testing the truncated scalar against a surface gradient
+21.Slice | =241-245 | 21.Area 21.Periods 21.3 21.Form 21.Edges 20.Signed 20.LocalSign 10.Product 21.SignedData | The even scalar functions descend to the surface
+21.Plane | =247 | 21.Signed 21.Area 21.3 21.Form 21.Periods 21.Edges 20.Signed | A transported real plane in either remaining rank
+21.Field | =247-254 | 21.Plane 21.Periods 21.3 21.Form 23.Local 21.Edges | Differentiating the real functional with constant normalization
+21.Norm | =254 | 21.Field 21.4 21.Form 21.3 | The integrable norm of the strip field
+21.Div | =247,=254 | 21.Field 21.Norm 21.Form 21.3 21.Cover 14.6 23.Trace 10.Product | The axial test contradicts the divergence on the strip
+21.StripSamples | =181 | 21.Cover 21.Product 20.Observable 20.Compression 20.Bounds 20.Capacity 9.4 | Joint estimates on a bounded strip before invoking marked transport
+21.Cycle | =183 | 21.Edges 21.Scale 20.Polygon 20.BasisCost 20.Scale | Vanishing for every balanced integral assignment in a bounded strip
+21.Development | =183-187 | 21.Cycle 21.Edges 20.Develop | Measurable primitive for the endpoint equation on a strip
+21.SignedData | =241 | 20.Signed 20.Formula 21.Edges 21.Periods 21.3 21.Form 21.Area | Transported signs and the size of the derivative before the even composition

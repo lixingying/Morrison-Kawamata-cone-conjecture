@@ -1,0 +1,96 @@
+\vc{Independent checks of orientation and chart openness}{Chapter 14, lines 242, 253, 278, 293 and 347.}
+\subsection{Why rederive the two statements}
+In \arx{2412.19288v1}{18}{Brena--Bru\`e--Pigati, Theorem 5.8}, the statements needed for the harmonic map occur in (1) and (3). There is a normalization problem if one reads (5.21) in (2) with the usual operator norm. For every invertible matrix $T$,
+\[
+        \|T\|+\|T^{-1}\|\ge 2,\qquad
+        \lim_{r\uparrow1} r^{-\eps}=1 .
+\]
+The displayed bound as a sum with coefficient one cannot hold on the entire stated radius range in that convention. The manuscript never uses this numerical bound explicitly. Parts of the surrounding orientation and open-image arguments in the cited source use scale transformations. To isolate the exact input, here are independent proofs of what is needed for the manuscript. The two proofs have different roles. Orientation is needed before the passage from frames to parallel tensors. Openness is needed only after the distance estimate in lines 335--345. That estimate and the preceding iteration use functions, without any assumption that their images are open.
+
+\subsection{A single harmonic tuple and positive changes of rows}
+Let $n=5$ and use a noncollapsed $\RCD(0,n)$ space $Z$, with $\m=\HH^n$. On a sufficiently Euclidean ball $B_4(p)$ the following properties hold, with any prescribed sufficiently small tolerance $\eta>0$.
+\begin{enumerate}
+\item There is a harmonic $n$-tuple $u$ on $B_2(p)$ arbitrarily close to the Euclidean coordinate functions on the interior, with bounded gradients, small mean-square Gram error and small interior Hessian energy.
+\item For a fixed enlargement $L\ge4$ and $x\in B_{1/2}(p)$, $0<s<s_0$, one can take a constant matrix $A=A_{x,s}$ of positive determinant such that $v=Au$ satisfies on $B_{Ls}(x)$
+\[
+ \begin{split}
+       |\dd v|&\le C_n,\\
+ \frac{1}{\m(B_{Ls}(x))}\int_{B_{Ls}(x)}
+ \left((|D_v|-1)^2+s^2|\Hess v|^2\right)\,\dd\m&\le\eta^2,
+ \qquad D_v=\dd v_1\wedge\cdots\wedge\dd v_n .
+ \end{split}
+\]
+Here and below choose $L$ also larger than the enlargement in the local Poincar\'e inequality. The tolerance on the initial ball may depend on $L$ and $\eta$.
+\end{enumerate}
+
+Here is a derivation. As the original balls converge to the Euclidean one, the Hausdorff masses of fixed interior balls converge to Euclidean masses, including for moving centers in $B_{1/2}(p)$. This follows from \arx{1708.02060v3}{4}{De Philippis--Gigli, Theorem 1.3}, using a converging pointed subsequence and interior balls. Bishop comparison and Theorem 1.6 of the same source, used from twice the desired radius, give any fixed required Euclidean closeness on all sufficiently small interior scales. The convergence is measured as well by the same volume argument. In the original converging sequence lift the linear coordinates on a larger interior ball by \arx{1703.04939v1}{20}{Ambrosio--Honda, Corollary 4.12}. The interior gradient bounds, strong convergence and Bochner give (1) by contradiction. For the Hessian estimate test the nonnegative measure
+$\tfrac12\Delta|\dd u_j|^2\ge|\Hess u_j|^2\m$ with a bounded-Laplacian cutoff, subtracting one from the gradient square in the integrated expression. This uses only the limit-space inequality.
+
+For (2) repeat the real normalization argument at line 133 of Chapter 12. The details useful here are as follows. Fix a sufficiently small ratio $\theta$ first. Start at a fixed interior radius at every one of the indicated centers. By (1) the values in double-ball units can be made within $\sigma$ of linear orthonormal coordinates up to translation, with mean Gram normalized to the identity on the ball. Choose the positive definite square root for this normalization. Uniformity at the starting radius follows by compactness of the moving centers. For any fixed $\sigma$ let the permissible geometric closeness tend to zero. In a Euclidean limit the harmonic error has interior first and second derivative bounds $C_n\sigma$. On the $\theta$-ball its mean Gram differs from the central Gram by $O(\theta\sigma)$. The positive inverse square root of that mean changes the derivative at the center to within $O(\theta\sigma)$ of an orthogonal matrix. Taylor's formula on the double $\theta$-ball gives an error in the new length units at most $C_n\theta\sigma$. Take $\theta$ so this is less than $\sigma/2$. Harmonic compactness and convergence of the mean Gram pass this strict estimate back at sufficiently good geometric closeness. The next matrix multiplies the current one on the left and still has positive determinant.
+
+At each step the interior gradient bound is dimensional. As $\sigma$ and the geometric error tend to zero the Gram error and the scaled Hessian energy on a fixed inner fraction tend to zero, by exactly the argument of (1). For intermediate $Ls$ choose a geometric ball whose inner fraction contains $B_{Ls}(x)$ with a radius ratio bounded in terms of $\theta$. The cost from comparing means by inclusion and doubling is now fixed. Take $\sigma$ sufficiently small, then the geometric error sufficiently small, to realize the prescribed $\eta$. The determinant estimate follows from bounded gradients and small Gram error. This argument uses no estimate on the norm of the total change of rows. In particular it makes no choice of a continuous family of such changes.
+
+\subsection{The sign on a frame region}
+Since $D_v=(\det A)D_u$, the set on which $D_u=0$ occupies at most an $\eta^2$ fraction of every sufficiently small ball in the construction. By differentiation it is null. Define the measurable unit top form $\mathcal V=D_u/|D_u|$ there where this expression is defined. All $D_v$ have this same orientation.
+
+Take any one of the frame regions of line 242 over a compact interior subset of $B_{1/2}(p)$. Let $E$ be its oriented unit top covector multiplied by a spatial and determinant cutoff $\psi$, $0\le\psi\le1$, extended by zero with a positive margin. Thus $|E|=\psi$, and $E$ has bounded norm and square-integrable covariant derivative by the explicit frame formula. Choose $0\le\phi\le1$ a bounded Sobolev cutoff with support strictly inside the spatial region and with $\psi=1$ wherever $\phi>0$. One may choose $\phi=1$ on the desired smaller spatial and determinant plateaus. We claim
+\[
+          T=\ip{\mathcal V}{E},\qquad q=\phi T
+              \quad\Longrightarrow\quad q\in W^{1,2}(Z)
+\]
+with zero extension. Notice that $|T|=\psi$ since the top exterior space is a line almost everywhere. On the inner plateau $q=\pm1$, so its derivative there is zero by locality. This is precisely the sign used to glue the normal in line 242.
+
+\pr{Controlling changes of sign.}
+Set $a=|\nabla E|^2+|\dd\psi|^2$, extended by zero, and let $Ma$ be its centered maximal function. A ball selection by disjoint balls and their fivefold enlargements gives
+$\m\{Ma>b\}\le C_n\|a\|_1/b$ by doubling. Work at common Lebesgue points of $T,\psi,\phi$. Fix a sufficiently small $\rho>0$, and call a point good at this radius if $\rho\sqrt{Ma(x)}\le\eta$. For a good $x$ with $\phi(x)>0$, write $\langle\cdot\rangle_s$ for the average on $B_s(x)$, $s\le\rho$. Poincar\'e and telescoping the averages down to the value $\psi(x)=1$ give
+\[
+          \langle|\psi-1|^2\rangle_s^{1/2}
+             \le C s\sqrt{Ma(x)} .
+\]
+Apply Poincar\'e also to $H_s=\ip{D_v}{E}$ for the tuple chosen at $x,s$. Its derivative is bounded by $C(|\Hess v|+|\nabla E|)$ on the enlarged ball. Consequently
+\[
+   \langle|H_s-\langle H_s\rangle_s|^2\rangle_s^{1/2}
+              \le C\eta,\qquad
+   \langle|H_s-T|^2\rangle_s^{1/2}\le C\eta .
+\]
+The second estimate follows from $H_s=|D_v|T$. The constant in these two estimates is independent of the frame threshold and of the size of its derivative. The latter enters only through the good-point test. Since $|T|=\psi$, the absolute value of $\langle H_s\rangle_s$ differs from one by at most $C\eta$. There is a sign $\sigma_{x,s}$ with
+$\langle|T-\sigma_{x,s}|^2\rangle_s\le C\eta^2$.
+
+Compare the averages on two concentric balls whose radii differ by at most a factor two. Their signs agree by doubling if $\eta$ was chosen sufficiently small. Letting the radius decrease to zero shows that this sign is $T(x)$. For good $x,y$ with $\phi(x)\phi(y)>0$ and $\dist(x,y)\le\rho$, the two radius-$\rho$ balls have an overlap of relative mass bounded below in each. Use a ball about a midpoint, and doubling. Applying the same argument to this overlap gives $T(x)=T(y)$.
+
+\pr{From the scale bound to a Sobolev sign.}
+For a scalar $b$ denote by $J_\rho(b)$ the integral in $x$ of the average in $y\in B_\rho(x)$ of $|b(y)-b(x)|^2$. On good pairs the preceding calculation bounds the difference of $q$ by the difference of $\phi$ in absolute value. This remains true if one of the two scalar cutoffs is zero. All remaining pairs have a bad endpoint. By doubling, either endpoint in a set of measure $m$ contributes at most $Cm$ for a bounded integrand of size at most four. Therefore
+\[
+ J_\rho(q)\le J_\rho(\phi)+C\eta^{-2}\rho^2\|a\|_1
+      \le C\rho^2\left(\|\dd\phi\|_2^2+\eta^{-2}\|a\|_1\right).
+\]
+For the second inequality cover by radius-$\rho$ balls with bounded overlap after a fixed enlargement. Subtract the mean on each double ball for pairs whose first point is in the original ball. Apply Poincar\'e and sum. For $\rho\ge\rho_0>0$ one also has $J_\rho(q)\le C\|q\|_2^2$ by doubling.
+
+Use the Gaussian kernel upper bound in the central ball and the annuli with outer radii $2^j\sqrt t$. It bounds
+\[
+ t^{-1}\ip{q-P_tq}{q}_{L^2}
+   =\frac1{2t}\iint p_t(x,y)|q(x)-q(y)|^2\,\dd\m(x)\dd\m(y)
+   \le \frac Ct\sum_{j\ge0}2^{nj}e^{-c4^j}J_{2^j\sqrt t}(q)
+\]
+uniformly for small $t$. In fact the bounds above give $J_\rho(q)\le C_q\rho^2$ for all radii after adjusting the constant. The spectral theorem now gives $q\in W^{1,2}$. This proves the required sign assertion simultaneously for any fixed countable list of frames. It uses no openness of the regular set. In particular the argument is independent of the elliptic regularity theorem to which the parallel data will later be applied.
+
+\subsection{Openness after the distance estimate}
+For the separate argument of lines 293--347 use the tuple of the first subsection as the initial harmonic coordinates. Orthogonal changes at the initial step preserve the needed estimates. The iteration only needs the functions, the closeness of all interior scales and harmonic compactness. In testing with functions of the coordinates at line 325, use a cutoff on a fixed interior ball whose collar is mapped away from the chosen support by uniform convergence to the linear limit. Injectivity on the approximants is unnecessary. The proof yields the continuous positive Gram matrix $G$ and the uniform infinitesimal distance formula of lines 341--345.
+
+Work in a small closed ball about an interior point $p$ on which $f$ is bi-Lipschitz. If a sufficiently small coordinate ball about $f(p)$ is not covered, choose an omitted point $z$ in it. A closest image point $f(y)$ exists and is attained in the interior, since boundary image points have a fixed separation from $f(p)$. Put $D=G(y)^{-1/2}$. On $B_s(y)$ the map
+\[
+                     b\longmapsto D(f(b)-f(y))
+\]
+has both Lipschitz constants at most $1+o(1)$ as $s\downarrow0$, by applying the uniform distance formula to each pair and using continuity of $G$. Its image has volume at least $(1-o(1))\HH^n(B_s(y))$, which is at least $\tfrac34\omega_n s^n$ for sufficiently small $s$ by the interior lower volume bound. On the other hand, $|f(b)-z|\ge|f(y)-z|$. In the displayed coordinates $w$ this implies
+\[
+       2\ip{D^{-t}(z-f(y))}{w}\le |D^{-1}w|^2 .
+\]
+The left coefficient is fixed and nonzero. Inside the ball of radius $(1+o(1))s$ this bounds the volume by $(\tfrac12+o(1))\omega_n s^n$, a contradiction. This proves openness and the claimed uniform interior image radius. The argument precludes a hole before identifying the Hausdorff measure with the coordinate volume.
+
+\pr{A direct check of the remaining codifferential formula.}
+For a test $k$-form $\beta$ and a test $(k-1)$-form $\gamma$ of interior support, define $Z$ by $\ip{Z}{X}=\ip{\beta}{X^\flat\wedge\gamma}$. The coefficient formula expresses $Z$ as a finite sum of gradients with bounded Sobolev coefficients. In a noncollapsed space $\Div Z=\tr\nabla Z$ by the trace identity and the scalar product rule. Evaluating the trace in an orthonormal basis gives
+\[
+       \Div Z=\left\langle\sum_i\iota_{e_i}\nabla_{e_i}\beta,
+                    \gamma\right\rangle+\ip{\beta}{\dd\gamma}.
+\]
+Indeed exterior differentiation on test forms is alternation of the covariant derivative. Integration proves the negative contraction formula, and the joint closure follows by convergence. This provides a direct check of the use of Lemma 5.7 of the cited paper, separate from the normalization issue above.

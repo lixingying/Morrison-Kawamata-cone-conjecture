@@ -1,0 +1,55 @@
+\vc{Which products carry a product measure?}{Second reading of \texttt{lengths.tex}, lines 148--201\quad Smooth case}
+
+\pr{A finite-measure test of the unrestricted statement.}
+The cylinder in the first reading already excludes a Lebesgue factor. Here is a version for which even the conditional circle measures vary. On the complete flat cylinder $\R\times S^1$ with angular coordinate $\theta$ put
+\[
+ V(t,\theta)=2+\log\cosh t+\sin t\cos\theta,\qquad
+ \dd\mu=e^{-V(t,\theta)}\,\dd t\,\dd\theta.
+\]
+The Hessian of $\sin t\cos\theta$ has diagonal entries $-\sin t\cos\theta$ and off-diagonal entries $-\cos t\sin\theta$. Both eigenvalues have absolute value at most one. Its gradient has squared norm
+$\cos^2t\cos^2\theta+\sin^2t\sin^2\theta\le1$.
+The other nonconstant term is convex and has derivative bounded by one. Thus
+\[
+   \Ric_{\mu,3}=\Hess V-\dd V\otimes\dd V\ge-5g.
+\]
+The density is smooth and positive, and its integral is finite by comparison with $1/\cosh t$. The weighted criterion in \arx{1009.3431}{17}{Ohta, Theorem 4.6}, with quadratic Riemannian energy, gives $\RCD(-5,3)$. See also \href{https://cvgmt.sns.it/media/doc/paper/6412/Mondino-Ryborz-JFA.pdf\#page=54}{Mondino and Ryborz, Theorem 7.1} for the reduced condition.
+
+A nonzero product with Lebesgue measure on the real factor would have infinite mass. Even a product with two arbitrary factors in the given coordinates is impossible since the mixed derivative of the log density does not vanish identically. Equivalently the ratio of the conditional densities at angles $0$ and $\pi$ depends on $t$. The metric still splits. This disproves the unrestricted assertion on line 154. It gives no counterexample to a cone conjecture.
+
+\pr{The projection in the valid theorem.}
+In the nonnegative case, the existence of some abstract measure isomorphism would leave a question about the chosen coordinates. In \arx{1302.5555v2}{89}{Gigli, Definition 5.25}, the map $S$ is $(\pi,b)$ for the Busemann function $b$ of the given line. See also \arx{1302.5555v2}{94}{(6.3)} and \arx{1302.5555v2}{100}{Theorem 6.8}. For a line in an existing metric product, $b$ is its real coordinate up to sign and a constant, by the formula for the product distance. In that metric the equality
+\[
+ d((a,x),(b,y))=|a-b|
+\]
+forces $x=y$. The translation in the theorem is therefore the translation of the original factor. This identifies the measure in the given coordinates. Iteration is allowed by the dimension statement for the quotient.
+
+\clearpage
+\subsection{Harmonic coordinates on the new scales}
+\pr{A bounded choice on the first ball.}
+Here are details behind line 177. Use the coordinate on the limiting Euclidean twelve-ball. By \arx{1703.04939v1}{20}{Ambrosio--Honda, Corollary~4.12}, first take approximations converging strongly in $H^{1,2}$ on the ten-ball. Truncate to $[-11,11]$. This preserves strong convergence, by $L^2$ contraction, the upper energy bound by truncation, and lower semicontinuity. Replace harmonically on the ten-ball using the second assertion of the same corollary. The two zero-boundary spaces agree on the limiting Euclidean ball. In the approximating spaces the zero extensions have a Poincar\'e bound, since the larger ball has a uniform exterior volume fraction. The weak maximum principle gives $|f_i^a|\le11$ for each replacement. For instance, the positive excess over 11 is a zero-boundary test, by approximation of the difference from the bounded boundary data by compactly supported functions and weak closedness of the zero-boundary space.
+
+Lower the curvature bound to $\min(K,0)$. Apply \href{https://webdoc.sub.gwdg.de/ebook/serien/e/MPI_Math_Nat/preprint2014_25.pdf\#page=5}{Hua, Kell and Xia, Theorem~1.2} to $12+f_i^a$. This gives a uniform gradient bound on the five-ball. The local Lipschitz representatives with these interior bounds converge uniformly on compactly contained balls by strong $L^2$ convergence and uniform lower volume bounds there. A cutoff identically one near the three-ball with support inside the five-ball and bounded gradient and Laplacian gives
+\[
+ \Delta(\eta f_i^a)=(\Delta\eta)f_i^a+
+                       2\ip{\nabla\eta}{\nabla f_i^a}.
+\]
+Use \arx{2009.07956v2}{12}{Deng, Corollary 2.20} and \arx{2009.07956v2}{16}{Lemma 2.35} for the Hessian energy and cutoffs. One may combine finitely many smaller cutoffs as $1-\prod(1-\eta_j)$ on the fixed ball. The product rule bounds the Laplacian.
+
+\pr{Which convergence passes to a shrinking ball?}
+On the original balls Theorem~4.6(1) of Ambrosio--Honda and polarization apply to the strong approximations. Uniform boundedness upgrades $L^1$ convergence of the Gram errors to mean square. After the maximal-function selection the mean square error tends to zero on each fixed ball in every indicated zoom. The re-centered and divided coordinates converge locally uniformly after extraction. They have locally bounded Sobolev norms in the normalized measures and zero Laplacians. For these \emph{new} sequences apply \arx{1703.04939v1}{16}{Theorem~4.4(3)} on a larger ball as well as Corollary~4.5. This gives interior gradient-square convergence in $L^1$. Apply it also to sums and differences. The limiting harmonic map has the identity Gram matrix.
+
+\pr{Descent in the iteration.}
+The Sobolev-to-Lipschitz property applies to bounded truncations times large cutoffs. At fixed truncation height the excess gradient bound tends to zero with increasing cutoff radius. Thus each unit linear combination is one-Lipschitz, and so is the vector by a countable dense set of directions. On a parallel line the first coordinate uses the whole distance. The others are constant there. Use \arx{1302.5555v2}{93}{Gigli, Corollary 6.2} and polarization to descend the Gram identities. For harmonicity test by a product with a real-line cutoff of integral one.
+
+\subsection{A direct total-variation argument for Lemma 9.8}
+Write $\nu_i$ for the auxiliary projected measures \emph{with both cutoffs}. They have uniformly bounded mass on a common compact set. In the notation of \chk{9.8},
+$\nabla\ip{\nabla f^a}{\nabla f^b}$ is the sum of the two contractions of one Hessian with the other gradient. Locally this follows by adding the two instances of \arx{1703.06829}{31}{Gigli, (2.7)} with $f$ and $g_1$ interchanged. For test cutoffs on a smaller region see \arx{2001.07911v1}{5}{Bru\`e, Pasqualetto and Semola, (1.1)}. Thus the divergence calculation gives
+$\left|\int\partial_a u\,\dd\nu_i\right|\le C\|u\|_\infty$
+for smooth compactly supported target tests and every slot $a$. For $v\in\R^k$, integrate this bound on $u(\cdot+tv)$ over $0\le t\le1$ to obtain
+\[
+ \left|\int\big(u(z+v)-u(z)\big)\,\dd\nu_i(z)\right|
+        \le C\sqrt{k}\,|v|\,\|u\|_\infty .
+\]
+The same estimate holds for continuous compactly supported tests by uniform approximation. Consequently
+$\|\nu_i*\eta_\epsilon-\nu_i\|_{\rm TV}\le C'\epsilon$
+for a nonnegative smooth mollifier of unit mass supported in the $\epsilon$-ball. At each fixed $\epsilon$ the mollified densities are uniformly bounded and equicontinuous with common compact support. They form a totally bounded set in $L^1$. The displayed estimate now gives total boundedness of the original measures in total variation. The Gram cutoff costs $o(1)$ mass and the spatial cutoff adds no mass on the inner target ball. The previously identified weak limit there is thus also the total-variation limit. This proves exactly the convergence needed before the maximal estimate.

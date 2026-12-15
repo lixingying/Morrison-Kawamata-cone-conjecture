@@ -1,0 +1,41 @@
+@setup | 1
+13.Density | 84 | 11.6 11.Squared 13.Noncollapse 13.Sobolev 11.Calculus | Localization of the squared density formula to test gradient combinations | Compact case. For a noncollapsed space the density is constant and the defect is zero.
+@setup | 96
+13.1 | 103,259 | 13.2 13.3 13.4 13.Integrals 13.Heat 13.Density 13.Times 13.Barrier 13.Schur | Recovering the last gradient and positive density | Assumes normalized convergence of the mean Gram matrices, including a lower rank bound at the center.
+@context | 107
+13.Local | 109 | 11.Calculus 13.Sobolev 13.Precise 13.Measure 13.Annulus 9.Cut | Cutoffs, precise values and Bochner measures
+13.Integrals | 123 | 13.Local 11.Calculus 13.TraceIntegral 13.Fractional | Integrability of both error terms outside a capacity-zero set
+13.Heat | 137 | 13.Local 11.LocalHeat 13.Gaussian 13.Variance | Local heat comparisons and heat Poincaré | On noncompact spaces use the Gaussian estimates with ball masses, without a diameter bound.
+13.Row | 148 | 13.Local 13.Heat 13.AtCenter | The heat minimizing residual and normal equations
+13.2 | 155 | 13.Row 13.Heat 13.Local 13.Power 13.Cross 13.Envelope | Subpower control, normalized residual and the envelope formulas
+13.3 | 176 | 13.2 13.Heat 13.Local 13.Row 13.Measure 13.MixedCost | Differentiating the mixed energy
+13.Projection | 206 | 13.Local 13.Row 13.Density 11.Calculus | Projection and defect control on a Gram margin
+13.4 | 218 | 13.2 13.Projection 13.Density 13.Heat 11.6 13.Value 13.Cancel 13.Reverse | Rank-one cancellation | Scale equivalence for the minimizing row and derivative estimate for any bounded row.
+13.5 | 288 | 12.3 12.1 12.Pieces 13.1 13.Core 11.6 13.Affine 13.Noncollapse | Positive density and full rank at regular points | Retain the determinant hypothesis in dimension three.
+13.Core | 301 | 11.Calculus 13.Sobolev 13.Dense 12.QC | Fixed-time graph core and capacity approximation | This density argument does not require rank recovery.
+13.Periodic | 307 | 13.5 13.1 13.Core 13.Affine 12.3 11.6 | Passing local harmonic tuples to periodic quotients
+@context | 309
+13.Noncollapse | =94 | 11.Rank 11.Calculus 11.LocalHeat | Constant measure normalization, zero defect and unit Hausdorff density
+13.TestCut | =113-117 | 9.Cut 11.LocalHeat 11.Calculus | A test cutoff with an unchanged interior
+13.Sobolev | =90,=111,=117-119 | 13.TestCut 11.Calculus | Harmonic functions in the local test class and Sobolev scalar products
+13.Precise | =111 | 13.Sobolev 11.PI 12.QC | Square-mean differentiation outside capacity zero on arbitrary local balls
+13.Measure | =119-123,=195 | 13.Sobolev 11.Calculus 12.QC 11.LocalHeat | Polarization, sets of zero capacity and products with measures
+13.Gaussian | =117,=137-142 | 11.LocalHeat 9.Bounds | An off-diagonal Laplacian estimate and polynomial absorption
+13.Annulus | =117 | 13.Gaussian 11.Calculus 9.Cut | Exponentially small errors including second derivatives of the kernel
+13.AtCenter | =111,=153 | 13.Precise 13.Gaussian 13.Annulus | Heat limits at a specified precise value
+13.TraceIntegral | =123-135 | 13.Local 13.Measure | Time integral of the Bochner mass of the fixed rows
+13.Fractional | =132-135 | 13.Local 11.LocalHeat 12.QC | Fractional resolvent at a center with one exceptional set
+13.Variance | =142-146 | 11.LocalHeat 13.Annulus 13.Sobolev | Local heat Poincaré with errors on an annulus
+13.Power | =170-171 | 13.Local 13.Heat 13.Row 9.Bounds 13.Mean | Two-sided comparison of concentric Gram means for all rows
+13.Mean | =171,=297 | 13.Measure 13.Gaussian 9.Cut 9.Bounds 11.LocalHeat | A subharmonic gradient bound on the limit space
+13.Cross | =173 | 13.Power 13.Row 13.Heat | Normalized heat mean square convergence and a vanishing mixed scalar
+13.Envelope | =173 | 13.Row 13.Local 13.Measure | Differentiating both the minimum and the normal equations
+13.MixedCost | =190-202 | 13.2 13.Measure 13.Heat 13.Row 12.QC | Test the mixed measure and place all polynomial losses on the fixed row
+13.Value | =228-229 | 13.2 13.Cross 13.Projection 13.AtCenter 13.Density 13.Heat | Weighted energy equivalence using only the current minimizing row
+13.Cancel | =231-248 | 13.Projection 13.Density 13.Local 11.Rank 11.Calculus | Trace-defect cancellation on a line with a bounded row of arbitrary choice
+13.Reverse | =250-256 | 13.Cancel 13.Density 13.Projection 13.Local 11.Calculus | Two weighted integrations by parts
+13.Times | =260-265 | 13.4 13.2 13.Heat 13.Density 13.Row 9.Bounds 13.Measure | The earlier heat derivative with the later minimizing row
+13.Barrier | =267-280 | 13.Times 13.3 13.2 13.Integrals 13.4 | Absorption and a one-sided integral comparison
+13.Schur | =280-284 | 13.Barrier 13.4 13.AtCenter 13.Row 13.2 13.Density 11.6 13.Noncollapse | Positive lower bounds, the density limit and the Schur complement
+13.Affine | =297 | 12.1 12.Pieces 13.Mean 9.Bounds | Vanishing normalized error from subquadratic growth on every tangent
+13.Dense | =301 | 11.LocalHeat | Countable graph core from a single positive time

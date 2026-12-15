@@ -1,0 +1,50 @@
+@setup | 1
+2.1 | 41 | 1.Degree
+2.Flag | 49 | 2.Tensor | Semistable cotangent restriction to a general complete intersection
+2.2 | 53,65 | 2.Sections | Existence by imposing vanishing on the diagonal
+2.Sections | 57 | 2.Flag | Uniform section estimate before normalization | Homogeneous version on the flag. It also applies to a twist bounded above in nef order.
+2.Factors | 74 | 2.1 2.2 | A plane form with bounded factor multiplicities
+2.Norm | 79 | 2.1 | Degree bound on a horizontal multisection | The general curve avoids the nonflat locus.
+2.Point | 85 | 2.Flag 2.Norm 2.Factors | Multiplicity bound at every point of the geometric generic plane
+2.3 | 95,129 | 2.Minors 2.Weight 1.Degree 2.RealPrime | The prime intersection estimate | The last step uses continuity for a fixed prime on any given model.
+2.Minors | 104 | 2.Point 2.Flag 1.Degree 2.Factors | A generically surjective polar map and the upper bound on fixed minors
+2.Weight | 116 | 2.Factors 2.Tensor | Vanishing of low Taylor weights | Here the curve is a cut on the offending prime. No semistability on this curve is assumed.
+@guide | 139
+2.4 | 143,159 | 2.Incidence 2.LocalDegree | Degree and adjunction bounds for the selected component
+2.Incidence | 154 | | Repetition of a base component and differentiated vanishing
+2.Slice | 162 | 2.LocalDegree | The degree estimate on a smooth slice | Use only the local intersection part.
+@context | 164
+@setup | 168
+2.5 | 181,217 | 2.Monomial 2.Thickening | The jet determinant on the product
+2.Monomial | 193 | | Determinant weight and the unique fibre monomial
+2.Thickening | 205 | | Length estimate along the section over the diagonal
+@context | 222
+2.6 | 226,292,302 | 2.Reduction 2.XBlowup 2.Blowup 2.Estimate 2.5 | Semiampleness for a nef Cartier divisor | The maximal nef dimension case ends after Lemma 2.8.
+2.Reduction | 230 | | Lower nef dimension and the contradiction hypotheses | The hypotheses in lines 231–235 are local to this contradiction.
+2.7 | 237,246 | 2.Moving 2.Reduction 1.Positive 1.Good3 | Finiteness and the span exclusion
+2.Moving | 241 | 2.Reduction 2.Conductor | A zero-degree prime cannot cover in a family
+2.Conductor | =242 | | Adjunction on the resolved normalization | The conductor computation itself is independent of the assumed nef class.
+2.Growth | 249 | 2.Reduction 2.7 | Uniform growth on general curves and nonexceptional primes | P is not normalized here. The upper volume bound on the bundle is independent of r.
+2.8 | 258,285 | 2.Orbit 2.Big 2.Branch 2.Growth | A large Seshadri constant on the two-copy bundle
+2.Fibres | 262 | 2.VeryGeneral 2.Incidence 2.LocalDegree 2.Slice 2.Growth 2.7 | Exclusion of positive-dimensional fibres and small images
+2.Branch | 275 | 2.Fibres 2.4 2.Growth | Uniformly bounded degrees and finitely many Stein covers
+2.Orbit | 281 | 2.Branch 2.Incidence | A dense abelian orbit from dominating evaluation | Countably many proper images cannot cover an open subset of the complex product.
+2.Big | 283 | 2.Orbit 2.Reduction | Bigness of the transform on the abelian model
+2.Blowup | 293 | 2.8 | Point blowup on the sevenfold and jet generation
+2.Estimate | 295 | 2.Blowup 2.5 2.Sections 2.Growth | The seven-dimensional thickening costs less than one quarter of the rank
+@context | 305
+2.9 | 309,322 | 2.Terminal 2.Curves | Uniform denominators for big integral classes
+2.Terminal | 314 | 1.Chambers | A marked crepant terminal model and exceptional error
+2.Curves | 320 | 2.Terminal 2.Conductor | Covering curves with bounded negative diagonal entries
+2.10 | 330,337 | 2.Discrete 2.NefMove 2.6 1.Chambers | Effective multiples on the boundary | Discharges A.
+2.Discrete | 334 | 2.9 1.Positive | Eventual linearity of the asymptotic fixed orders
+2.NefMove | =337 | 1.Chambers 1.2 1.Graph | Termination for an integral closed movable divisor by the Chern degree
+2.Tensor | =51 | | Tensor operations, finite covers and maximal slopes on curves | Smooth complex projective curves throughout. The estimate on the last quotient of an unstable bundle applies to the pieces of its slope filtration, not to that bundle as a whole.
+2.LocalDegree | =159 | | Local intersection estimate for a given component | The first inequality alone needs no extension of lc centers.
+2.XBlowup | =293 | 2.VeryGeneral 2.Incidence 2.LocalDegree 2.Growth | The Seshadri estimate and point blowup on X | This application does not use the adjunction bound.
+2.VeryGeneral | =263 | | Existence of a single very general Seshadri value | This also applies to P on X for every fixed rational choice.
+2.SlopeZero | =49 | 2.1 | Stability of the cotangent bundle on the polarized threefold | Only rank three and trivial determinant enter after the coefficient assertion.
+2.TwoDegrees | =49 | 2.SlopeZero | Stable curves from two possibly unequal cuts | First choose a degree for a surface, then a sufficiently high multiple for a second cut. The second threshold is uniform for smooth surfaces of the first fixed degree.
+2.Nodes | =49 | 2.TwoDegrees | Euler characteristic bound on a nodal complete intersection of equal degrees | Uses saturated restrictions on the components, allowing different ranks.
+2.EqualDegree | =49 | 2.Nodes | Semistability for a general pair in one very ample system | The equal degree is a sufficiently high multiple chosen once. The proof uses projectivity of the relative Quot scheme.
+2.RealPrime | =34,=135 | 1.Degree | Reduction of a strict violation to a rational ray

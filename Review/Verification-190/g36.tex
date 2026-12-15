@@ -1,0 +1,68 @@
+\vc{A movable intersection without a uniform fibre choice}{Verification of S, line 346. The independent proof below applies to effective polyhedral cones on threefolds.}
+\subsection{The order of the choices}
+Read \arx{2406.07307v2}{9}{Gachet--Lin--Stenger--Wang, Assumption 2.5(b)} with the very general fibre allowed to depend on the divisors being tested. For the application on pp.~19--20 even one common choice works after fixing the indicated finite supports. A stronger assertion about every possible support on one preassigned fibre could fail.
+
+\pr{Test of the stronger reading.}
+Let $E$ be an elliptic curve with origin $0$, and take $Y=E^3$ with coordinates $(u,v,w)$ and zero boundary. The first projection is the contraction defined by a small positive rational multiple of one fibre. Given \emph{any} $x\in E$, put
+\[
+       F_x=\{u=x\},\qquad
+       D_x=\tfrac34\{v=0\}+\tfrac34\{v=u-x\}.
+\]
+The two components are smooth and transversal, since their conormals at the intersection are $\dd v$ and $\dd v-\dd u$ in invariant frames. The pair $(Y,D_x)$ is klt. Neither component contains $F_x$. Their restrictions coincide, and $D_x|_{F_x}$ has coefficient $3/2$ on $\{v=0\}\subset F_x$. The restricted pair is not log canonical. Here the divisor was selected \emph{after} the fibre. This example concerns only the uniform interpretation of the hypothesis.
+
+\pr{The application in the citation.}
+Fix one of the rational boundaries defining a contraction in the proof of Proposition 4.13. On the resulting marked model the perturbations to be tested in Theorem 4.14(b) are supported on the transforms of a fixed finite list. Take one log resolution of this union. Shrink the base to a smooth dense open so that the fibres downstairs are normal, the resolution induces resolutions on the fibres, and each stratum upstairs that dominates the base is smooth over it. Remove the images of the vertical strata. These assertions follow from generic smoothness upstairs, normality of the geometric generic fibre in characteristic zero and spreading out. The exceptional multiplicities and discrepancies are then restricted by adjunction. Every tested klt boundary restricts to a klt boundary, simultaneously on these fibres.
+
+In S the unperturbed canonical generator has no divisorial zero or pole on any birational contraction target, so its canonical divisor is linearly trivial. The general fibre also has trivial canonical divisor by adjunction. The effective perturbation on that fibre gives a pseudo-effective adjoint. For fibre dimension two apply \arx{1001.3902v3}{2}{Fujino, Theorem 1.1(B)}. For a curve use that a positive degree divisor is ample and a zero effective divisor vanishes. For a point the assertion is immediate. For fibre dimension three the base is a point and the threefold good model input applies. This verifies the fibre choice in the use at hand.
+
+\subsection{A direct threefold proof}
+\pr{Claim.}
+Let $X$ be a projective $\Q$-factorial complex threefold admitting a klt pair $(X,\Delta)$ with $\Delta\ge0$ and $K_X+\Delta\equiv0$. If $\Pi\subset\Eff(X)$ is rational polyhedral, then
+\[
+                  \Pi\cap\Mov(X)\quad\text{is rational polyhedral}.
+\]
+Here $\Mov(X)$ is closed. There is no assertion for an arbitrary cone in the \emph{closure} of $\Eff(X)$. The proof adapts the induction of
+\href{https://chenjiangfudan.github.io/home/pdf/kawamata_book_2024.4.pdf\#page=157}{Kawamata, Theorem 2.10.3}
+to a finite selection of programs. We include the relative step, the uniform estimate and the return to the original numerical space.
+
+\pr{A relative program from an absolute one.}
+Replace $\Delta$ by a rational klt boundary on the same support solving the same rational numerical constraints. Abundance in numerical dimension zero gives $K_X+\Delta\sim_\Q0$. This reference pair remains crepant along every program below. Indeed a fixed principal multiple of its adjoint pushes forward to the very same principal divisor on each subsequent model, and its pullbacks therefore agree on a common resolution.
+
+Allow a morphism $f:X\to T$ to a projective base. Let $D\ge0$ be real and $(X,\Delta+D)$ klt. Write $L_D=K_X+\Delta+D$. Choose a very ample Cartier class $A$ on $T$ and an effective general $\Q$-divisor $M\sim_\Q 7A$ such that $(X,\Delta+D+f^*M)$ is klt. For this, take one general divisor of $|7mA|$ divided by $m\gg1$, using Bertini on a log resolution. If $T$ is a point take the extra term zero. Run an absolute log program with this added boundary. Its adjoint is real linearly equivalent to an effective divisor. The termination and abundance argument at \texttt{1.Good3} applies.
+
+At a negative extremal ray for $L_D+f^*M$, the class $L_D$ is negative as well. Use the length bound for the pair \emph{without} $f^*M$, namely
+\href{https://www.math.kyoto-u.ac.jp/~fujino/2011-47-03-03.pdf\#page=3}{Fujino, Theorem 1.1(5)}.
+It gives a rational curve $C$ generating that ray with $0<-L_D C\le6$. Were $f(C)$ a curve, then
+\[
+                  (L_D+f^*M) C\ \ge\ -6+7=1 .
+\]
+Thus the contraction is over $T$. Indeed $f$ is constant on the connected contraction fibres. The image of the joint map to the contraction target and $T$ is finite birational over the normal contraction target, hence isomorphic to it. The map to $T$ consequently persists after a divisorial contraction or flip. The added term pushes forward to the same pullback, being pulled back already from the contraction target. The new pair with this term is klt by the program, and dropping the effective term preserves klt. Hence the argument iterates. The signs before and after every step are the signs of the original adjoint over $T$.
+
+Denote the endpoint by $Y$ and keep the same notation for transforms. The nef class $L_D+f^*M$ is a positive real combination of semiample Cartier classes up to real linear equivalence. Use their product map together with $f$, followed by Stein factorization, to obtain $g:Y\to Z$ over $T$. The class $L_D$ is real linearly equivalent to $g^*H$ for a relatively ample real class $H$ on $Z$. Indeed the sum of the positively weighted hyperplane divisors on the other factors is relatively ample, and subtracting the base term preserves relative ampleness. Finite pullback after Stein factorization does also. There is a number $c>0$ such that for any integral curve $C$ vertical over $T$ but nonconstant over $Z$ one has
+\[
+                           (g^*H)C\ge c .
+\]
+Take the smallest positive coefficient of the basepoint-free Cartier summands defining the map, with the powers absorbed in the coefficients. If no such curve exists choose any $c>0$. The lower bound persists on every later model over $Z$, since it comes from the same weighted hyperplanes and integral degrees.
+
+\pr{Finitely many programs suffice.}
+Suppose $D=D_b$ varies affinely in a compact polytope $P$ of parameters, with effective values and all pairs klt. We claim that a finite list of programs over $T$ suffices, in the sense that for every $b$ some program on the list is valid for $L_{D_b}$ and ends with this adjoint nef over $T$. The projective base and the starting variety can vary between instances of the claim. Induct on $\dim P$. The point case was proved above.
+
+Fix $b\in P$ and choose such a program ending at $Y$ with contraction $g:Y\to Z$ as just constructed. The finite sequence remains valid up to this same $Y$ throughout a small polytope $P_b\subset P$ containing a relative neighborhood of $b$ in $P$. Indeed each contracted ray has strictly negative degree, and on a flipped side the relative degree is strictly positive. With relative Picard number one these strict tests persist under small changes of coefficients. The marked transforms are affine, and klt persists by one resolution per model and the fixed finite supports. One may intersect $P$ with a small closed box about $b$. Nefness at the end of the sequence is required so far only at $b$.
+
+Every other point of $P_b$ can be written $(1-t)b+ta$ with $0<t\le1$ and $a$ in a proper face of $P_b$ missing $b$, by extending the ray. For a point sufficiently close to $b$, $t$ can be made uniformly small, since there are finitely many such faces at positive distance. On each of them apply induction on $Y$ over $Z$ to the transformed family. This is again an affine family of effective perturbations of a klt pair with rationally trivial reference adjoint. A selected continuation for $a$ is valid for the mixed adjoint for every $t>0$ in this segment. The transform of the $b$ adjoint remains the same pullback from $Z$, so the strict signs on the contracting and flipped rays are multiplied by $t$. All the contractions so selected are also absolute extremal contractions, by the construction over a base.
+
+On the endpoint of this continuation write $L_b,L_a$ for the two transformed adjoints. The first is the pullback just described and the second is nef over $Z$. If $(1-t)L_b+tL_a$ had a negative extremal ray over $T$, that ray would be negative for $L_a$ and could not be vertical over $Z$. Use the length bound now for the klt pair at $a$ over $T$. A generating curve on this ray gives
+\[
+            \big((1-t)L_b+tL_a\big) C \ \ge\ (1-t)c-6t\ >\ 0
+            \qquad\text{if}\quad 0<t<c/(c+6).
+\]
+The cone theorem for the mixed pair would provide such a ray if nefness failed. The bound is uniform in $a$ and the chosen continuation. We have a finite list on a neighborhood of $b$, including $b$ itself. Compactness gives the asserted finite list on $P$. This argument does not bound the number of arbitrary flops at a wall.
+
+\pr{Return to the movable cone.}
+For the nonzero rays of $\Pi$ choose effective rational representatives $D_i$, using rational linear algebra on finite supports. If $\Pi=\{0\}$ there is nothing to prove. Use a common small positive rational multiple of the convex hull of the $D_i$ for $P$ and $T$ a point. For a movable input no selected negative step can be divisorial. Otherwise at the first such step the transformed class is still closed movable by smallness of all earlier steps. Every movable system has nonnegative degree on the contracted ray by testing a curve through a general point of the exceptional divisor outside a chosen member. This passes to the closed cone and contradicts negativity. Thus a finite list of small markings suffices for the movable inputs.
+
+On each selected small marking $X_j$, the transforms $D_{ij}$ stay effective rational and the reference pair remains klt with trivial rational adjoint. Choose a new common small rational $\epsilon_j>0$ making all $\Delta_j+\epsilon_j D_{ij}$ klt. The adjoint is nef on a rational polytope of their convex hull by
+\href{https://chenjiangfudan.github.io/home/pdf/kawamata_book_2024.4.pdf\#page=155}{Kawamata, Theorem 2.10.1(2)}.
+Subtracting the reference boundary, projecting to numerical classes, taking the cone and pulling back by the marking gives a rational polyhedral cone precisely of those classes of $\Pi$ nef on this marking. Each such class is movable by approximation with ample classes and smallness. The finitely many cones cover the intersection by the preceding paragraph. Their sum equals it by convexity, proving the claim.
+
+For \chk{S2} one may now take $P=\Sigma\cap\Mov(X)$ directly. Every point in the movable interior carried into $\Sigma$ by the chosen group element stays movable. The translates of $P$ therefore retain coverage. This argument supplies the intersection step independently of the formulation of Proposition 4.13. The subsequent passage to the rational hull is still required.

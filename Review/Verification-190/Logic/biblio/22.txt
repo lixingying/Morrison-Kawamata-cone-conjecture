@@ -1,0 +1,1 @@
+M/arXiv-1311.1307 | exact | https://arxiv.org/pdf/1311.1307v3 | C. Ketterer, arXiv:1311.1307v3 | The title and author agree. Theorem 1.2 on p. 2 includes the endpoint N=1 in part (1). The converse direction is the one used.

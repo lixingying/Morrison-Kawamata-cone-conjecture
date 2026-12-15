@@ -1,0 +1,19 @@
+@setup | 1
+4.1 | 30,147 | 4.Geometry 4.3 4.4 4.Projection 4.Restrict | The interior primitive estimate | A large effective scale is selected at one center after controlling movement of the smaller balls.
+@context | 39
+4.Geometry | 41 | | Uniform local volume comparisons
+4.2 | 48 | 4.Geometry
+4.3 | 67 | 4.Geometry 4.2 4.Cocycle | Patching approximate gradients
+4.Cocycle | =78-89 | 4.Geometry 4.Poincare | Uniform correction to a finite cocycle | The finite fundamental group image is needed only for the subsequent period argument.
+@setup | 99
+4.4 | 107,143 | 4.Cone 4.Limit 4.Primitive 4.Projection | Improvement on an almost conical ball
+4.Cone | 118 | 4.Geometry | Smooth charts and the capacity of the singular set on the limiting cone
+4.Projection | 126 | | Orthogonal residuals on metric balls | Interior regularity only. The failure hypothesis gives the normalized sequence separately.
+4.Limit | 134 | 4.Geometry 4.Sobolev 4.Projection 4.Cone | Strong convergence without mass on the singular set
+4.Primitive | 140 | 4.Limit 4.Cone 4.Sobolev | A bounded radial primitive on the regular part
+4.Poincare | =46 | 4.Geometry | Scalar Poincaré estimate with a triple ball
+4.Sobolev | =46 | 4.Geometry | Uniform scalar Sobolev inequality for compact supports
+4.RadialIntegral | =46 | 4.Geometry | Truncated order-one potential bound on the smooth ball | The function has compact support in the ball, the dimension exceeds two and the radius in rescaled units is at most one.
+4.Maximal | =46 | 4.Geometry | Strong local maximal bound by disjoint balls and truncation | Uses only the upper ball-volume estimate at bounded radii.
+4.DirectSobolev | =46 | 4.RadialIntegral 4.Maximal | Scale-invariant scalar Sobolev bound by radial integration | Retains R to the power minus two times the squared L² norm.
+4.Restrict | =23-28 |  | Monotonicity of the error on nested balls

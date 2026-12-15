@@ -1,0 +1,1146 @@
+Step	Numbered	Explicitly conditional	Carried on at least one route	Closed here	Carried on original route	Carried on all routes	Carried with all changes	Source lines	Local qualification
+1.Volume	no	no						1.27-33+ 1.114-116+	Continuity, homogeneity, the cube-root concavity inequality, monotonicity and pullback. The derivative at a big boundary point of the movable cone is a separate input.
+1.Marking	no	no						1.27-33+	An implication for a smooth projective small modification of the given source. Existence and smoothness of the actual chamber models are checked separately.
+1.Positive	no	no						1.69-72	Integral ample degree cuts compact sections of the closed pseudo-effective cone.
+1.Chambers	no	no						1.73-78	Work only in the big region. Smoothness and strict transforms identify the lattices.
+1.Degree	no	no						1.79-80	
+1.Differential	no	no						1.81+	Includes big classes on either side of the movable boundary. This input is independent of the chamber-boundary argument.
+1.Wall	no	no						1.81-82	The argument uses a small contraction test and a rational point on a common face.
+1.2	yes	no						1.83-105	
+1.SurfaceSign	no	no						1.92-97+	Projective birational morphism q between normal varieties and a real Cartier divisor D that is relatively nef with q_*D nonpositive as a divisor. Gives D nonpositive. The proof uses cutting on a resolution and the surface index theorem.
+1.Graph	no	no						1.92-97+	The normalized graph has an exceptional divisor. Its two images are curves with opposite relative degrees. This supplies the strict Chern drop needed at 2.NefMove.
+1.Birationality	no	no						1.114+	A big integral class on the smooth source. No use of the chamber at P.
+1.Moving	no	no						1.114-118+	The degree restriction gives a bound on its cube.
+1.SupportDegree	no	no						1.120+	Use bounded supports only after reaching a reduced effective nef and big divisor.
+1.Free	no	no						1.122-126	The estimate in lines 123–126 is independent of the finite list in line 122.
+1.LevelSign	no	yes	Csign		Csign	Csign	Csign	1.133+	Use C only for the locally constant functional and its sign on ample points.
+1.Prime	no	yes	B		B	B	B	1.142-145	Assumes B.
+1.4	yes	yes	B		B	B	B	1.146-175	Assumes B alone.
+1.Dom	no	yes	B Csign		B Csign	B Csign	B Csign	1.176-180	Assumes B and C. Only the extension of positivity is needed from the level step.
+1.Fixed	no	no						1.186+ 1.274+	Additional verification by decreasing rational big approximations. On a normal projective Q-factorial variety assume the pseudo-effective cone is pointed for the full extraction. No effectiveness of the limiting class is assumed.
+1.PrimeTest	no	no						1.186+	Use the direct prime subtraction argument with the positive functional z and the normalized volume, independently of the reference to the full negative part.
+1.Dual	no	no						1.181-191	No inputs A, B or C.
+1.Support	no	yes	Bounded		Bounded	Bounded	Bounded	1.270-282	This implication needs a bounded minimum only.
+1.Good3	no	no						1.291+	The Q-factorial complex projective case with real klt boundary and numerically effective adjoint class, in the sense of numerical equivalence to an effective divisor. No use of any cone conjecture.
+2.RealPrime	no	no						2.34+ 2.135+	
+2.1	yes	no						2.41-48	
+2.SlopeZero	no	no						2.49+	Only rank three and trivial determinant enter after the coefficient assertion.
+2.TwoDegrees	no	no						2.49+	First choose a degree for a surface, then a sufficiently high multiple for a second cut. The second threshold is uniform for smooth surfaces of the first fixed degree.
+2.Nodes	no	no						2.49+	Uses saturated restrictions on the components, allowing different ranks.
+2.EqualDegree	no	no						2.49+	The equal degree is a sufficiently high multiple chosen once. The proof uses projectivity of the relative Quot scheme.
+2.Tensor	no	no						2.51+	Smooth complex projective curves throughout. The estimate on the last quotient of an unstable bundle applies to the pieces of its slope filtration, not to that bundle as a whole.
+2.Flag	no	no						2.49-52	
+2.Sections	no	no						2.57-64	Homogeneous version on the flag. It also applies to a twist bounded above in nef order.
+2.2	yes	no						2.53-56 2.65-73	
+2.Factors	no	no						2.74-78	
+2.Norm	no	no						2.79-84	The general curve avoids the nonflat locus.
+2.Point	no	no						2.85-94	
+2.Minors	no	no						2.104-115	
+2.Weight	no	no						2.116-128	Here the curve is a cut on the offending prime. No semistability on this curve is assumed.
+2.3	yes	no						2.95-103 2.129-138	The last step uses continuity for a fixed prime on any given model.
+2.Incidence	no	no						2.154-158	
+2.LocalDegree	no	no						2.159+	The first inequality alone needs no extension of lc centers.
+2.4	yes	no						2.143-153 2.159-161	
+2.Slice	no	no						2.162-163	Use only the local intersection part.
+2.Monomial	no	no						2.193-204	
+2.Thickening	no	no						2.205-216	
+2.5	yes	no						2.181-192 2.217-221	
+2.Reduction	no	no						2.230-236	The hypotheses in lines 231–235 are local to this contradiction.
+2.Conductor	no	no						2.242+	The conductor computation itself is independent of the assumed nef class.
+2.Moving	no	no						2.241-245	
+2.7	yes	no						2.237-240 2.246-248	
+2.Growth	no	no						2.249-257	P is not normalized here. The upper volume bound on the bundle is independent of r.
+2.VeryGeneral	no	no						2.263+	This also applies to P on X for every fixed rational choice.
+2.Fibres	no	no						2.262-274	
+2.Branch	no	no						2.275-280	
+2.Orbit	no	no						2.281-282	Countably many proper images cannot cover an open subset of the complex product.
+2.Big	no	no						2.283-284	
+2.8	yes	no						2.258-261 2.285-291	
+2.Blowup	no	no						2.293-294	
+2.XBlowup	no	no						2.293+	This application does not use the adjunction bound.
+2.Estimate	no	no						2.295-301	
+2.6	yes	no						2.226-229 2.292 2.302-304	The maximal nef dimension case ends after Lemma 2.8.
+2.Terminal	no	no						2.314-319	
+2.Curves	no	no						2.320-321	
+2.9	yes	no						2.309-313 2.322-329	
+2.Discrete	no	no						2.334-336	
+2.NefMove	no	no						2.337+	
+2.10	yes	no						2.330-333 2.337-338	Discharges A.
+3.1	yes	no						3.87-104	
+3.Prime	no	no						3.116-120	
+3.2	yes	no		B				3.105-115 3.121-123	Raise the threshold for the ball after obtaining B.
+4.Restrict	no	no						4.23-28+	
+4.Geometry	no	no						4.41-47	
+4.Maximal	no	no						4.46+	Uses only the upper ball-volume estimate at bounded radii.
+4.Poincare	no	no						4.46+	
+4.RadialIntegral	no	no						4.46+	The function has compact support in the ball, the dimension exceeds two and the radius in rescaled units is at most one.
+4.DirectSobolev	no	no						4.46+	Retains R to the power minus two times the squared L² norm.
+4.Sobolev	no	no						4.46+	
+4.2	yes	no						4.48-66	
+4.Cocycle	no	no						4.78-89+	The finite fundamental group image is needed only for the subsequent period argument.
+4.3	yes	no						4.67-98	
+4.Cone	no	no						4.118-125	
+4.Projection	no	no						4.126-133	Interior regularity only. The failure hypothesis gives the normalized sequence separately.
+4.Limit	no	no						4.134-139	
+4.Primitive	no	no						4.140-142	
+4.4	yes	no						4.107-117 4.143-146	
+4.1	yes	no						4.30-38 4.147-169	A large effective scale is selected at one center after controlling movement of the smaller balls.
+5.RCD	no	no						5.59+	The spaces need not be compact or have finite total volume.
+5.Charts	no	no						5.59+	
+5.Gradient	no	no						5.59+	
+5.Tube	no	no						5.59+	
+5.Regular	no	no						5.57-71	
+5.ScalarTools	no	no						5.59+	
+5.HeatCut	no	no						5.65+	Not needed when using Mondino–Naber directly.
+5.Bochner	no	no						5.72-75	
+5.2	yes	no						5.76-88	
+5.3	yes	no						5.89-121	
+5.4	yes	no						5.122-139	A bounded one-form is required.
+5.Tangent	no	no						5.151+	Diagonal approximation by rescaled smooth Ricci-flat Kähler manifolds.
+5.Scalar	no	no						5.150-159	
+5.Trace	no	no						5.160-168	
+5.5	yes	no	Primitive		Primitive	Primitive	Primitive	5.140-149 5.169-171	This is the first use of the assumed primitive.
+5.Weighted	no	no						5.197-203+	
+5.6	yes	no						5.186-220	Takes an approximate potential as data.
+5.Edge	no	no						5.221-236	
+5.Minimizer	no	no						5.237-247	
+5.Iteration	no	no	Primitive		Primitive	Primitive	Primitive	5.248-281	
+5.Potential	no	no	Primitive		Primitive	Primitive	Primitive	5.282-283	
+5.7	yes	no	Primitive		Primitive	Primitive	Primitive	5.284-299	
+5.Solve	no	no	Primitive		Primitive	Primitive	Primitive	5.300-302	Only the second assertion of 5.1.
+5.Lipschitz	no	no						5.303-306	
+5.ConeFunctions	no	no						5.311+	The functions and the complex structure are obtained on the same subsequence.
+5.ProjectCoords	no	no						5.311+	
+5.8	yes	no	Primitive		Primitive	Primitive	Primitive	5.307-315	
+5.9	yes	no	Primitive		Primitive	Primitive	Primitive	5.316-328	
+5.Proper	no	no	Primitive		Primitive	Primitive	Primitive	5.331-333+	
+5.Polynomial	no	no	Primitive		Primitive	Primitive	Primitive	5.335+	
+5.Separate	no	no	Primitive		Primitive	Primitive	Primitive	5.329-342	
+5.Lift	no	no	Primitive		Primitive	Primitive	Primitive	5.343-344	
+5.1	yes	no	Primitive		Primitive	Primitive	Primitive	5.35-54 5.345	Real potential, unweighted solution, then normal structure. There is no assertion here that a primitive always exists.
+6.Align	no	no						6.36-41+	Assume the metric product on the relevant neighborhood.
+6.Product	no	no						6.36-42	Used here to explain the model. The slice construction at a given product does not use genericity.
+6.Packing	no	no						6.45-48	
+6.1	yes	no						6.49-67	
+6.Four	no	no						6.83-93	
+6.Interior	no	no						6.104+ 6.114+	
+6.Unique	no	no						6.104+	The frequency argument here concerns a single local metric.
+6.Oscillation	no	no						6.100-105	The dimension is arbitrary here. No assumption of a parallel complex structure.
+6.Sard	no	no						6.106+	
+6.2	yes	no						6.68-82 6.94-99 6.106-108	Includes the endpoint k equal to n minus four.
+6.Extension	no	no						6.110+	Local boundary barriers allow solving on the approximants without assuming a complete product limit.
+6.Map	no	no						6.109-115	Under the product approximation and the original noncollapse hypotheses.
+6.Side	no	no						6.116-121	
+6.Symplectic	no	no						6.126+	Arbitrarily small disks of values can be used after taking sufficiently late approximants.
+6.Weak	no	no						6.128+	No product or approximation hypothesis on the interior is needed for this implication.
+6.3	yes	no						6.122-130	No exclusion of closed components is assumed.
+7.Hodge	no	no						7.72-76+ 7.175+	The Kähler class in the displayed formula has cube one. Volume one uses a different scale.
+7.Family	no	no						7.85-102	
+7.Scale	no	no						7.86-90+ 7.101+	
+7.Partition	no	no						7.103-104	
+7.Nerve	no	no						7.105-110	
+7.Good	no	yes	Good	Primitive	Good	Good	Good	7.111-119	Conditional throughout. No appeal to 7.1.
+7.Cone	no	no						7.118+	This is independent of goodness on any other limit.
+7.Completion	no	no						7.127+ 7.137+	
+7.Cutoff	no	no						7.137+	In the local problem of 7.Extension. Use the minimum of the complementary ball cutoffs.
+7.Directions	no	no						7.137+	Compact positive spectral interval for the inverse Hermitian matrix.
+7.Flux	no	no						7.137+	Same local hypotheses. Includes both the two divergence identities for the cofactor and the lower bound on the operator applied to a directional complex Hessian.
+7.Level	no	no						7.137+	Real dimension six, uniformly elliptic symmetric measurable coefficients and a fixed fraction of a half ball.
+7.Removal	no	no						7.137+	The real operator is allowed arbitrary bounded elliptic coefficients on the exceptional null set.
+7.Decay	no	no						7.137+	An independent regularity argument on the smooth domain. It uses concavity at regular points only.
+7.Bootstrap	no	no						7.137+	Under the exact local hypotheses of 7.Extension. Only linear interior estimates are required after oscillation decay.
+7.Extension	no	no						7.137+	A real six-dimensional domain, an exceptional set of locally finite real two-measure, a continuous potential with bounded first derivatives off it, a uniformly positive bounded metric there and a smooth positive determinant.
+7.Smooth	no	no	Good		Good	Good	Good	7.124-128	Applies the extension proof on the smooth chart itself.
+7.Canonical	no	no	Good		Good	Good	Good	7.129-130	
+7.Charts	no	no	Good		Good	Good	Good	7.131-136	Use the canonical and codimension-two chart argument of lines 125–129 first.
+7.2	yes	no	Good		Good	Good	Good	7.120-123 7.137-139	
+7.Link	no	no		Good				7.140-141	
+7.Net	no	no						7.155-159	Given the local gradient estimates. This part does not assume an isolated non-orbifold point on the original sequence.
+7.3	yes	no	Good		Good	Good	Good	7.145-154	
+7.Annuli	no	no						7.168-170	Only the net proof of the smooth estimate in 7.3 on a sequence tending to a cone.
+7.Negative	no	no						7.171-175+	Only these estimates are needed in the compact-class argument.
+7.4	yes	no						7.160-167 7.171-179	The bound used in this lemma is independent of the cubic constant.
+7.Stalk	no	no	Good		Good	Good	Good	7.188+ 7.190+	
+7.Contractible	no	no	Good		Good	Good	Good	7.190+ 7.436+	Under goodness at every point. No subanalytic triangulation is used.
+7.Comparison	no	no	Good		Good	Good	Good	7.190+ 7.436+	The spaces are open in the same metrizable good limit.
+7.Triangulation	no	no	Good		Good	Good	Good	7.190+ 7.436+ 7.441+	A finite triangulation on each of two sufficiently large compact neighborhoods suffices for the supported homology argument.
+7.5	yes	no	Good		Good	Good	Good	7.180-192	
+7.6	yes	no	Good		Good	Good	Good	7.193-200	
+7.Compare	no	no	Good		Good	Good	Good	7.201-215	
+7.Subband	no	no	Good		Good	Good	Good	7.219-221	
+7.PairLimit	no	no	Good		Good	Good	Good	7.222-226+	
+7.7	yes	no	Good		Good	Good	Good	7.216-218 7.222-235	At shrinking scales with the real cubic bound.
+7.Embedding	no	no		Good				7.236-239	
+7.Radial	no	no						7.251-261+	Applies to compactly supported regular tests. The radial one-form is a metric covector, so its Lie degree differs from its parallel degree.
+7.Compact	no	no						7.263+ 7.270+	Local on a bounded region where the weights and their first derivatives are uniformly bounded.
+7.Hardy	no	no						7.243-264	
+7.AnnularGap	no	no						7.272-277+	
+7.Exterior	no	no						7.265-280	
+7.Global	no	no						7.281-287	
+7.8	yes	no	Good		Good	Good	Good	7.240-242 7.288-290	One space with Euclidean growth or a sequence of cones.
+7.Tube	no	no						7.295-310	
+7.Tests	no	no						7.311-324	
+7.Size	no	no						7.325-334	
+7.Stratum	no	no	Good		Good	Good	Good	7.335-339	
+7.Controlled	no	no						7.348+ 7.350+	
+7.Pieces	no	no	Good		Good	Good	Good	7.352-354+	
+7.9	yes	no	Good		Good	Good	Good	7.340-356	
+7.Core	no	no		Good				7.357-362	
+7.Root	no	no						7.384-390+	
+7.Collar	no	no	Good		Good	Good	Good	7.383-395	
+7.Fibres	no	no	Good		Good	Good	Good	7.396-400	
+7.Outer	no	no	Good		Good	Good	Good	7.409+	
+7.Boxes	no	no	Good		Good	Good	Good	7.411+	
+7.Insert	no	no	Good		Good	Good	Good	7.413+	
+7.Filling	no	no	Good		Good	Good	Good	7.401-415	
+7.InnerPairing	no	no	Good		Good	Good	Good	7.411-415+	
+7.Split	no	no	Good		Good	Good	Good	7.416-421	
+7.Generation	no	no	Good		Good	Good	Good	7.423-425+	
+7.10	yes	no	Good		Good	Good	Good	7.372-382 7.422-427	Constants may depend on the fixed intermediate space. Take the smooth limit only after fixing it.
+7.Shrink	no	no	Good		Good	Good	Good	7.436-441+	The smaller neighborhood can depend on the chosen class. The original open set may be the complement of a compact set of regular points.
+7.MoveSupport	no	no	FourthHomology Good		Good FourthHomology	Good FourthHomology	Good FourthHomology	7.431-441+	Assume vanishing of ordinary fourth homology as in 7.11, a continuous band of positive width and compact upper sublevel. An alternative proof using the relative triple.
+7.11	yes	no	FourthHomology Good		Good FourthHomology	Good FourthHomology	Good FourthHomology	7.428-443	Takes H₄ equal to zero as a hypothesis.
+7.Exhaust	no	no	Good Zero	Primitive	Good Zero	Good Zero	Good Zero	7.447-453	Under the zero metric class assumption. Use only the trivialization argument of 7.7.
+7.Strict	no	no	Good Zero		Good Zero	Good Zero	Good Zero	7.452+	
+7.Maximum	no	no	Good Zero		Good Zero	Good Zero	Good Zero	7.454-459+	
+7.Criterion	no	no	Good Zero		Good Zero	Good Zero	Good Zero	7.459+	Replaces the printed reference to the Runge corollary. This is a correction of the locator, without changing the exhaustion.
+7.Stein	no	no	Good Zero		Good Zero	Good Zero	Good Zero	7.459+	
+7.12	yes	no	Good Zero		Good Zero	Good Zero	Good Zero	7.444-446 7.454-462	
+7.Metric	no	no	Good OuterData		Good OuterData	Good OuterData	Good OuterData	7.477-481	
+7.13	yes	no	Good OuterData	FourthHomology Zero	Good OuterData	Good OuterData	Good OuterData	7.465-476 7.482-484	
+7.Cones	no	no		FourthHomology Good				7.485-486	Use contractibility directly. No Stein assertion about general limits is needed.
+7.Transport	no	no						7.487-489	
+7.Admissible	no	no		Good				7.501+	A positive threshold attached to C applies through all sufficiently close intermediate spaces with fixed margins.
+7.14	yes	no		Good				7.490-505	
+7.Dilation	no	no						7.515+	
+7.15	yes	no						7.506-519	
+7.16	yes	no						7.525-535	Only the cones in the proof must be good.
+7.17	yes	no	DyadicData Good	OuterData	Good DyadicData	Good DyadicData	Good DyadicData	7.536-549	
+7.ScaleFamily	no	yes	Down		Down	Down	Down	7.551-560+ 7.641-645+	Assume the small-radius hypothesis of line 551 and retain a fixed allowable threshold. Use varying scaled metric spaces.
+7.Change	no	no						7.574+	
+7.18	yes	no	Down	DyadicData Good	Down	Down	Down	7.562-583	
+7.FixedShell	no	no						7.610-612+	Alternative derivation of the fixed-domain estimate, also valid under metric comparison. Use only finite patches and the trivial first homology of the lifted shell.
+7.Shell	no	no	Good RegularPeriods		Good RegularPeriods	Good RegularPeriods	Good RegularPeriods	7.599-614	Fix distance from the exceptional points before choosing the fine radius.
+7.Overlap	no	no	Good RegularPeriods		Good RegularPeriods	Good RegularPeriods	Good RegularPeriods	7.615-631	
+7.19	yes	no	Good RegularPeriods		Good RegularPeriods	Good RegularPeriods	Good RegularPeriods	7.588-598 7.632-638	
+7.WeightedBall	no	no						7.649-653+	
+7.Selection	no	no	Down	DyadicData Good RegularPeriods	Down	Down	Down	7.648-660	Uses line 551 only at the rescaled center.
+7.20	yes	no	Down		Down	Down	Down	7.639-647 7.661-668	
+7.ScaleDetect	no	yes	Down	DyadicData Good RegularPeriods	Down	Down	Down	7.655-659+	Hypothesis of line 551 at the rescaled centers. The factor four used in the formal statement also works.
+7.ScaleCone	no	yes	Down		Down	Down	Down	7.661-665+	Use volume rigidity after fixing the jump. The constant precedes that choice.
+7.ScaleWindow	no	no	Down		Down	Down	Down	7.655-665+	The symmetric window has endpoints r divided and multiplied by 2 to the power a. Shift the volume ratio and use length 2a.
+7.ScaleUniform	no	yes	Down		Down	Down	Down	7.642-645+ 7.649-665+	Under line 551. Does not need the separate estimate of 7.18.
+7.Rigidity	no	yes	Density		Density	Density	Density	7.685+	Assumes the density bound on the selected sequence, independently of the quantitative estimate.
+7.Supremum	no	yes	Bad	Density	Bad	Bad	Bad	7.670-684	Includes the volume-rigidity part of line 685. No use of 7.20 in this step.
+7.NoBad	no	no		Bad Down				7.669-685+	This proves the primitive statement on every pointed limit in the family.
+7.1	yes	no		Primitive				7.63-70 7.669 7.685-687	Only after the good-limit hypothesis has been proved on the chosen diagonal.
+7.ScaleBad	no	no		Bad Down				7.669-685+	Use j=2^i so that the supplied threshold is exactly the formal threshold at index i.
+7.21	yes	no		Down				7.688-693	
+8.Unit	no	no						8.91+ 8.95+	Apply local existence after scaling and return to the original Kähler form before rational approximation.
+8.Rational	no	no		Good				8.95-100+	
+8.Transfer	no	no						8.101+	
+8.1	yes	no						8.78-88 8.91-103	
+8.2	yes	no						8.104-119	
+8.Tests	no	no						8.120-127	Requires the scaled lower bound on the first such nonzero class.
+8.Lattice	no	no						8.129-135+ 8.149+	The fixed source is simply connected with trivial canonical bundle.
+8.Hodge	no	no						8.128-140	The triple self-intersection is one and the volume is one sixth.
+8.High	no	no						8.149+	Independent of the noncollapsed approximation.
+8.3	yes	no						8.141-154	
+9.Bounds	no	no						9.101+ 9.117+ 9.130+ 9.132+ 9.150-154+	Full support. The one-dimensional upper bound can be enlarged for regularity or compactness.
+9.Segments	no	no						9.100-107	The two-point functions on the product concern the unique geodesic off a null set.
+9.Interior	no	no						9.116-124	Subdivide near both ends before applying the interior comparison.
+9.Trim	no	no						9.125-131	
+9.3	yes	no						9.108-115 9.132-138	
+9.4	yes	no						9.139-145	
+9.Regular	no	no						9.146-156	Only the regularity and dimension assertions of line 154.
+9.Split	no	no						9.154+	Includes pointed limits of rescalings with lower bound tending to zero.
+9.Unrestricted	no	no						9.154+	False for a negative Ricci lower bound. No proof step should need this assertion.
+9.5	yes	no						9.157-170	
+9.Cut	no	no						9.177+	Use one scale or finitely many balls on a fixed interior region.
+9.Harmonic	no	no						9.177+	Use the local stability theorem also on every fixed ball of the zoomed sequence.
+9.Estimates	no	no						9.177+	
+9.Coordinates	no	no						9.176-178	
+9.Line	no	no						9.179+	
+9.Factor	no	no						9.179+	
+9.6	yes	no						9.173-175 9.179-181	
+9.7	yes	no						9.182-203	
+9.Derivatives	no	no						9.212+	
+9.Push	no	no						9.211-217	
+9.Volumes	no	no						9.218+	
+9.FiberMass	no	no						9.218+	The test on the target has a uniformly bounded preimage in the rescaled source.
+9.Selection	no	no						9.220+	
+9.8	yes	no						9.204-210 9.218-222	
+9.Next	no	no						9.238-246	Uses the two conclusions formulated in 9.2 as goals only.
+9.Relative	no	yes	Stopping		Stopping	Stopping	Stopping	9.247-253+	Stop at the common essential dimension. Keep every later selection in the earlier prescribed subsets.
+9.Absolute	no	no	Stopping		Stopping	Stopping	Stopping	9.253+	Requires a smooth reference volume at the last scale.
+9.9	yes	no		Stopping				9.223-237 9.247-255	
+9.Individual	no	no						9.256-264	
+9.1	yes	no						9.62-74 9.271-275	
+9.Products	no	no						9.265-270	
+9.2	yes	no						9.79-95 9.276-279	
+9.10	yes	no						9.280-290	
+9.11	yes	no		Stopping				9.291-297	
+9.Weighted	no	no		Stopping				9.298-300	Replace the absolute volume in the last block by the relative estimate.
+9.Localize	no	no						9.316-318	
+9.Log	no	no						9.319-320	
+9.Closed	no	no						9.321+	
+9.Bounded	no	no						9.323+	
+9.Second	no	no						9.325+	
+9.12	yes	no						9.301-315 9.321-328	
+9.Profile	no	no						9.331-335+	
+9.Grid	no	no						9.346-352+	
+9.13	yes	no						9.337-353	
+10.Hodge	no	no						10.71-73	Use only the graph argument through the sentence on degree three. The application of 8.3 at the end of the line is separate.
+1.Polarizations	no	no						1.120+	The constant period uses only the graph argument in Chapter 10.
+1.Models	no	no						1.114-121	Only the flop invariance of the polarized third lattice is used from Chapter 10.
+1.Bounded	no	no						1.127-129	Take a positive ample difference separately on each of the finitely many representatives.
+1.3	yes	no						1.110-113 1.130-132	
+1.Level	no	yes	Cdegree Csign		Csign Cdegree	Csign Cdegree	Csign Cdegree	1.133-141	Assumes C and extends its two assertions to walls.
+1.Hit	no	yes	B Cdegree Csign Unbounded		B Csign Cdegree Unbounded	B Csign Cdegree Unbounded	B Csign Cdegree Unbounded	1.192-222	Start with an unbounded sequence under B and C.
+1.Face	no	yes	B Cdegree Csign Unbounded		B Csign Cdegree Unbounded	B Csign Cdegree Unbounded	B Csign Cdegree Unbounded	1.223-235	
+1.Congruence	no	no	B Cdegree Csign Unbounded		B Csign Cdegree Unbounded	B Csign Cdegree Unbounded	B Csign Cdegree Unbounded	1.250-256+	For an integral automorphism h with αh=α and p(hv)≤c p(v) on the lattice-free face. Uniform q is chosen before h.
+1.Slice	no	no	B Cdegree Csign Unbounded		B Csign Cdegree Unbounded	B Csign Cdegree Unbounded	B Csign Cdegree Unbounded	1.236-257	Pairwise comparison on the face is extended to a norm on the whole space.
+1.Bound	no	yes	B Cdegree Csign	Unbounded	B Csign Cdegree	B Csign Cdegree	B Csign Cdegree	1.258-269	Under B and C.
+1.Contact	no	yes	Bounded		Bounded	Bounded	Bounded	1.283-290	Assumes the bound on the minimum.
+1.Hull	no	yes	B Cdegree Csign	Bounded	B Csign Cdegree	B Csign Cdegree	B Csign Cdegree	1.291+	Apply the covering criterion before assuming A.
+1.1	yes	yes	A B Cdegree Csign		A B Csign Cdegree	A B Csign Cdegree	A B Csign Cdegree	1.63-68 1.291-292	B and C for the rational hull. Add A to pass to all effective classes, chambers and nef cones.
+1.5	yes	no						1.297-314	Neither B nor C. The weaker bounded-norm statement is essential here.
+1.6	yes	no						1.315-321	
+10.Geometric	no	no						10.72+	
+10.Spectral	no	no						10.78+	Use an arbitrary compact RCD(0,N) space with finite N, including a point.
+10.Product	no	no						10.74-79	
+10.ApproxData	no	no						10.90+	Work with a common realization and smooth approximating manifolds.
+10.Mosco	no	no						10.90+	Unit-ball normalization on arbitrary pointed measured limits of the nonnegatively curved sequence.
+10.Resolvent	no	no						10.89-96	Only bounded Lipschitz data with bounded support are needed for the general form core.
+10.Rellich	no	no						10.92+ 10.154+	
+10.Mixed	no	no						10.92+	For the product tests and separately for arbitrary resolvent data of the given type.
+10.Linear	no	no						10.92-97+	
+10.2	yes	no						10.80-88 10.97-101	
+10.Poincare	no	no						10.104+ 10.163+ 10.231+	Use measure contraction up to the midpoint in each direction on the smooth approximants. No lower bound on ordinary ball volumes.
+10.Frame	no	no						10.102-105	
+10.Scale	no	no						10.106-112	Use b_i for supports in bounded pointed regions. For balls of arbitrary center use the unit mass at that center in the intermediate bound. The final O bound holds uniformly at all centers.
+10.Bump	no	no						10.113-119	
+10.Isotropic	no	no						10.120-123	Assumes the stated scaled second minimum.
+10.Three	no	no						10.124-131	Use the positive ordinary third minimum.
+10.Form	no	no						10.154-156+	
+10.Skew	no	no						10.156+	
+10.Deriv	no	no						10.142-157	
+10.Jacobian	no	no						10.158+	
+10.Distort	no	no						10.158-163+	
+10.Graph	no	no						10.165+	
+10.Action	no	no						10.158-166	Individual flows only, with the field bounds of 10.3.
+10.Transport	no	no						10.167-171+	
+10.Commute	no	no						10.167-176	
+10.Orbit	no	no						10.177+	
+10.Quotient	no	no						10.177-181+	
+10.Affine	no	no						10.181+	
+10.3	yes	no						10.132-141 10.177-182	
+10.Recovery	no	no						10.188+	
+10.Components	no	no						10.183-190	
+10.Harmonic	no	no						10.197+	Use the local approximation and gradient arguments on the product without assuming the compact factor is smooth.
+10.Build	no	no						10.191-202	Isotropy is used only in the two-line case.
+10.Torus	no	no						10.203-204	
+10.Character	no	no						10.205+	
+10.Two	no	no						10.205-217	
+10.Support	no	no						10.223-227+ 10.231+	Additional argument for the repaired reading. No estimate on the whole unit strip is inferred from the original hypothesis.
+10.Net	no	no						10.231-235+	Assume a fixed strip of bounded width and the asserted estimates at every center on that strip.
+10.Cocycle	no	no						10.237-241+	Only the finite overlap equations are needed. Connectedness of each overlap is unnecessary.
+10.Period	no	no						10.241+	Use a bump compactly supported in the interior interval of the strip.
+10.Strip	no	no						10.230-249	The estimates must cover the strip used to build the cocycle.
+10.4	yes	no						10.222-229	Needs the support correction described in the report.
+10.Balls	no	no						10.250+	This does not rely on any cocycle or one-line conclusion.
+10.Direct	no	no						10.250+	The lower volume bound supplies 4.1 everywhere on the full strip.
+10.One	no	no						10.250	This reading cites 10.4. The stronger estimates on the whole strip also give a direct route.
+10.1	yes	no						10.56-70	Assumes all the listed minimum bounds. The geometric application is a separate step.
+11.Density	no	no						11.79-84	
+11.PI	no	no						11.106+	Compact under any fixed lower bound, global under a nonnegative bound.
+11.Rank	no	no						11.106+ 11.195+ 11.257+	Applied on compact spaces of arbitrary lower bound and complete spaces of nonnegative lower bound.
+11.Calculus	no	no						11.126-134	
+11.Heat	no	no						11.135-150	
+11.LocalHeat	no	no						11.135-149+	For complete nonnegative RCD(K,N) spaces at any fixed positive time. No spectral discreteness is asserted.
+11.3	yes	no						11.164-175	
+11.Blowup	no	no						11.180+ 11.193+ 11.202-205+	
+11.Pullback	no	no						11.189-193+	
+11.4	yes	no						11.176-199	
+11.Diagonal	no	no						11.200-207	
+11.Endpoints	no	no						11.222-230+	
+11.Commutator	no	no						11.208-231	
+11.Trace	no	no						11.232-237	
+11.Derivatives	no	no						11.238-261	
+11.Dissipation	no	no						11.262-271	
+11.Uniform	no	no						11.272-273	
+11.SmallTime	no	no						11.274-277	
+11.Representative	no	no						11.278-279	
+11.BMO	no	no						11.280-287	
+11.Comparison	no	no						11.288-291	
+11.1	yes	no						11.85-97 11.292-293	The upper ball bound is last. It is not an input to 11.2.
+11.2	yes	no						11.108-123	
+11.Drop	no	no						11.294-307	
+11.5	yes	no						11.308-315	
+11.Scale	no	no						11.332-336+	
+11.Relative	no	no						11.338-345+	
+11.6	yes	no						11.316-347	
+11.Schur	no	no						11.356-358+	
+11.7	yes	no						11.348-360	
+11.Squared	no	no						11.361-367	
+11.Multiplier	no	no						11.368-379	
+11.Capacity	no	no						11.380+	
+11.Precise	no	no						11.380-381	
+11.Mixed	no	no						11.399-410+	
+11.Bochner	no	no						11.412+	
+11.Cone	no	no						11.414+	
+11.TraceEq	no	no						11.414+	
+11.Pole	no	no						11.398-415	This implication on a complete space assumes the two radial identities only.
+11.LimitKernels	no	no						11.416+ 11.428+	
+11.HeatHess	no	no						11.423-428+	The input is the vanishing of the original local Hessian error and the limiting Laplacian. No identification of ranks.
+11.Moving	no	no						11.416-429	Applies at moving centers, including constant centers with finite corrected entropy.
+11.Time	no	no						11.430+	
+11.8	yes	no						11.382-397 11.430-431	
+12.Local	no	no						12.88+ 12.103+	
+12.QC	no	no						12.103+ 12.109+	
+12.Mean	no	no						12.105+ 12.139+ 12.263+ 12.308+	
+12.Products	no	no						12.103+ 12.105-109+	
+12.Ambient	no	no						12.92-98+ 12.109+	
+12.Lifts	no	no						12.111+	
+12.Span	no	no						12.100+	
+12.Type	no	yes	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.90+ 12.92-101	In real dimension three the horizontal determinant must vanish.
+12.Harmonic	no	no						12.102-112	
+12.Spectrum	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.131+	
+12.Normalize	no	no						12.133+	
+12.Real	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.130-134	
+12.Rough	no	no						12.135-139+ 12.222+	
+12.Contractions	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.141+	
+12.Recover	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.143+	
+12.Complex	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.135-144	
+12.Update	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.145-151+	
+12.1	yes	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.122-129 12.145-153	
+12.Pieces	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.154-155	
+12.Planes	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.167+	
+12.Fraction	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.169+	
+12.2	yes	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.156-171	
+12.Extension	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.177-182+	
+12.Transfer	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.195+	
+12.Implicit	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.176-196	
+12.Coef	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.206-214+	
+12.Divergence	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.216-222+	
+12.TypeEstimate	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.219-222+	
+12.Kato	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.197-223	
+12.Oscillation	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.235-243+	
+12.Hardy	no	no						12.245-250+	
+12.Maximal	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.224-251	
+12.E	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.259-261+	
+12.Freeze	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.263+	
+12.Test	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.265-271+	
+12.Change	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.252-272	
+12.Absorb	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.275-289+	
+12.Energy	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.273-293	
+12.Frozen	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.295-306+	
+12.Pass	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.294-307	
+12.Opposite	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.308-309	
+12.Integral	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.310-315	
+12.Full	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.316+	
+12.3	yes	yes	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	12.316-319	Real dimension three still requires horizontal vanishing. The integral estimate is separate.
+13.Noncollapse	no	no						13.94+	
+13.TestCut	no	no						13.113-117+	
+13.Sobolev	no	no						13.90+ 13.111+ 13.117-119+	
+13.Density	no	no						13.84-95	Compact case. For a noncollapsed space the density is constant and the defect is zero.
+13.Precise	no	no						13.111+	
+13.Gaussian	no	no						13.117+ 13.137-142+	
+13.Annulus	no	no						13.117+	
+13.AtCenter	no	no						13.111+ 13.153+	
+13.Measure	no	no						13.119-123+ 13.195+	
+13.Local	no	no						13.109-122	
+13.TraceIntegral	no	no						13.123-135+	
+13.Fractional	no	no						13.132-135+	
+13.Integrals	no	no						13.123-136	
+13.Variance	no	no						13.142-146+	
+13.Heat	no	no						13.137-147	On noncompact spaces use the Gaussian estimates with ball masses, without a diameter bound.
+13.Row	no	no						13.148-154	
+13.Mean	no	no						13.171+ 13.297+	
+13.Power	no	no						13.170-171+	
+13.Cross	no	no						13.173+	
+13.Envelope	no	no						13.173+	
+13.2	yes	no						13.155-175	
+13.MixedCost	no	no						13.190-202+	
+13.3	yes	no						13.176-205	
+13.Projection	no	no						13.206-217	
+13.Value	no	no						13.228-229+	
+13.Cancel	no	no						13.231-248+	
+13.Reverse	no	no						13.250-256+	
+13.4	yes	no						13.218-258	Scale equivalence for the minimizing row and derivative estimate for any bounded row.
+13.Times	no	no						13.260-265+	
+13.Barrier	no	no						13.267-280+	
+13.Schur	no	no						13.280-284+	
+13.1	yes	no						13.103-106 13.259-287	Assumes normalized convergence of the mean Gram matrices, including a lower rank bound at the center.
+13.Affine	no	no	HorizontalZero		HorizontalZero	HorizontalZero	HorizontalZero	13.297+	
+13.Dense	no	no						13.301+	
+13.Core	no	no						13.301-306	This density argument does not require rank recovery.
+13.5	yes	yes	HorizontalZero RankDomain		HorizontalZero RankDomain	HorizontalZero RankDomain	HorizontalZero RankDomain	13.288-300	Retain the determinant hypothesis in dimension three.
+13.Periodic	no	yes	HorizontalZero LocalTuples RankDomain		HorizontalZero RankDomain LocalTuples	HorizontalZero RankDomain LocalTuples	HorizontalZero RankDomain LocalTuples	13.307-308	
+14.HeatLift	no	no						14.131-135+	Kernels are at fixed positive times, even on a noncompact limit.
+14.Tests	no	no						14.129-136	
+14.Collar	no	no						14.131+ 14.146+	Use only an ordinary spatial cutoff. Its derivative need not converge strongly.
+14.Margin	no	no						14.138-140+	
+14.Scalars	no	no						14.142+ 14.146+	
+14.Connection	no	no						14.140-146+ 14.152+	
+14.Horizontal	no	no						14.144-152+	
+14.Project	no	no						14.137-153	
+14.Normal	no	no						14.155-171+	
+14.Trace	no	no						14.168-171+	
+14.Shape	no	no						14.173-185+	
+14.Local	no	no						14.154-186	No global integrability or capacity bound is assumed here.
+14.Recovery	no	no						14.198-203+	
+14.WeakBound	no	no						14.203-207+	
+14.Ambient	no	no						14.197-208	The coefficient formula displayed in this dimension uses one normal direction.
+14.Expand	no	no						14.209-214+	
+14.3	yes	no						14.187-196 14.209-216	
+14.4	yes	no	Pole		Pole	Pole	Pole	14.217-225	
+14.Noncollapse	no	yes	Vanishing		Vanishing	Vanishing	Vanishing	14.226-227	
+14.Three	no	no						14.236+	
+14.Six	no	no						14.236+	
+14.5	yes	no						14.232-238	Construct the six-frame directly with no lattice assumption.
+14.Capacity	no	no						14.239+ 14.419+	This argument only needs the upper bound in the compact application.
+14.Diagonal	no	no						14.239+ 14.402+	
+14.Tangent	no	yes	NCFive		NCFive	NCFive	NCFive	14.239+	
+14.Singular	no	yes	NCFive		NCFive	NCFive	NCFive	14.239-240	
+14.Seed	no	no						14.242+ 14.293+	For a noncollapsed ball close enough to a Euclidean one.
+14.FrameScales	no	no						14.242+	
+14.UnitSign	no	no						14.242+	
+14.GoodSign	no	no						14.242+	
+14.SignEnergy	no	no						14.242+	
+14.DirectSign	no	no						14.242+	
+14.Sign	no	no	NCFive		NCFive	NCFive	NCFive	14.242+	
+14.Parallel	no	yes	NCFive Vanishing		NCFive Vanishing	NCFive Vanishing	NCFive Vanishing	14.241-245	After noncollapse and with both coefficients zero, first on frame margins.
+14.6	yes	no						14.246-252	
+14.Patch	no	no	NCFive Vanishing	HorizontalZero RankDomain	NCFive Vanishing	NCFive Vanishing	NCFive Vanishing	14.253+	
+14.TraceForms	no	no						14.253+ 14.257-262+ 14.278+	
+14.TestForms	no	no	NCFive Vanishing		NCFive Vanishing	NCFive Vanishing	NCFive Vanishing	14.253+	
+14.Extend	no	yes	NCFive Vanishing	HorizontalZero RankDomain	NCFive Vanishing	NCFive Vanishing	NCFive Vanishing	14.253-254	
+14.Stokes	no	no	ParallelData		ParallelData	ParallelData	ParallelData	14.257-262+ 14.272+ 14.278+	
+14.Primitive	no	no	ParallelData		ParallelData	ParallelData	ParallelData	14.257-262+ 14.272-278+	The local tensor and graph hypotheses are assumed independently here. No Euclidean approximation is needed.
+14.Star	no	no	ParallelData		ParallelData	ParallelData	ParallelData	14.272-278+	
+14.Caccioppoli	no	no	ParallelData		ParallelData	ParallelData	ParallelData	14.280-285+	
+14.7	yes	yes	ParallelData		ParallelData	ParallelData	ParallelData	14.264-287	
+14.SourceChart	no	no						14.293+	The original route uses existence and openness. The numerical norm sum in (5.21) is not an input.
+14.Coordinates	no	no	ParallelData		ParallelData	ParallelData	ParallelData	14.289+ 14.293+ 14.306+	
+14.Inject	no	no	ParallelData		ParallelData	ParallelData	ParallelData	14.295-304+	
+14.Initial	no	no	ParallelData		ParallelData	ParallelData	ParallelData	14.292-307	
+14.CompactForms	no	no	ParallelData		ParallelData	ParallelData	ParallelData	14.317+	
+14.Components	no	no	ParallelData		ParallelData	ParallelData	ParallelData	14.319-325+	
+14.Improve	no	no	ParallelData		ParallelData	ParallelData	ParallelData	14.308-328	
+14.Iterate	no	no	ParallelData		ParallelData	ParallelData	ParallelData	14.329-332+	
+14.Morrey	no	no	ParallelData		ParallelData	ParallelData	ParallelData	14.329-334	
+14.Distance	no	no	ParallelData		ParallelData	ParallelData	ParallelData	14.335-345+	
+14.Holes	no	no	ParallelData		ParallelData	ParallelData	ParallelData	14.293+ 14.347+	
+14.WeakMetric	no	no	ParallelData		ParallelData	ParallelData	ParallelData	14.347+	
+14.Chart	no	no	ParallelData		ParallelData	ParallelData	ParallelData	14.335-348	
+14.Symbol	no	no	ParallelData		ParallelData	ParallelData	ParallelData	14.349-353+	
+14.Elliptic	no	no	ParallelData		ParallelData	ParallelData	ParallelData	14.355-359+	Includes the derivative equations, independently of the qualitative Schauder citation.
+14.Schauder	no	no	ParallelData		ParallelData	ParallelData	ParallelData	14.355-359+	
+14.SmoothSplit	no	no	ParallelData		ParallelData	ParallelData	ParallelData	14.359+	
+14.8	yes	yes	ParallelData		ParallelData	ParallelData	ParallelData	14.288-291 14.349-362	The tensors are assumed here with joint graph approximation.
+14.9	yes	yes	Vanishing	NCFive ParallelData	Vanishing	Vanishing	Vanishing	14.363-369	No use of 14.1.
+14.Fifth	no	no	Pole		Pole	Pole	Pole	14.371-375+	Uses only the radial identities, even if the essential dimension is smaller.
+14.Rigidity	no	no	Pole	ParallelData Vanishing	Pole	Pole	Pole	14.375+	
+14.2	yes	no	Pole	ParallelData Vanishing	Pole	Pole	Pole	14.113-120 14.370-377	Does not use the general compact conclusion.
+14.Entropy	no	no						14.378-393	
+14.10	yes	no						14.394-401	
+14.Dimension	no	no						14.402-403	
+14.Connected	no	no						14.404+	
+14.Gap	no	no		Pole				14.404-405	
+14.FrostTree	no	no	LargeExceptional		LargeExceptional	LargeExceptional	LargeExceptional	14.410+	Proved directly on the closed entropy pieces.
+14.Finite	no	no	LargeExceptional		LargeExceptional	LargeExceptional	LargeExceptional	14.404+ 14.410+	
+14.Center	no	no	LargeExceptional		LargeExceptional	LargeExceptional	LargeExceptional	14.412-417+	
+14.Frostman	no	yes	LargeExceptional		LargeExceptional	LargeExceptional	LargeExceptional	14.409-418	
+14.ManyPoles	no	no	LargeExceptional		LargeExceptional	LargeExceptional	LargeExceptional	14.419+	
+14.Linear	no	no	LargeExceptional		LargeExceptional	LargeExceptional	LargeExceptional	14.419+	
+14.11	yes	no		LargeExceptional Pole				14.406-408 14.419-421	
+14.12	yes	no						14.422-434	
+14.Compact	no	no		HorizontalZero RankDomain				14.436-441	
+14.Energy	no	no						14.442-448	
+14.Fatou	no	no						14.449+	
+14.1	yes	no		Vanishing				14.100-110 14.435 14.449-450	Global integration before applying the zero-coefficient case.
+15.Input	no	no		ParallelData Vanishing				15.111-117	This step supplies the hypotheses used below. The same hypotheses on the periodic product must be verified separately.
+15.Size	no	yes	PeriodGeometry	NCFive	PeriodGeometry	PeriodGeometry	PeriodGeometry	15.120+	As throughout the geometric argument use the hypotheses at lines 111–114. Only the blowups have to be diagonal limits of the stated closed manifolds.
+15.Charts	no	no	PeriodGeometry	ParallelData	PeriodGeometry	PeriodGeometry	PeriodGeometry	15.120+	
+15.Blowup	no	no	PeriodGeometry		PeriodGeometry	PeriodGeometry	PeriodGeometry	15.118-123	Under the geometry and uniformity hypotheses at lines 111–114.
+15.Avoidance	no	yes	Avoid		Avoid	Avoid	Avoid	15.124-128	
+15.Flat	no	no	PeriodGeometry		PeriodGeometry	PeriodGeometry	PeriodGeometry	15.129-132	
+15.Density	no	no						15.142+	
+15.Exponential	no	no	PeriodGeometry	Avoid	PeriodGeometry	PeriodGeometry	PeriodGeometry	15.141-147	
+15.Deck	no	no	PeriodGeometry		PeriodGeometry	PeriodGeometry	PeriodGeometry	15.146-148+	
+15.2	yes	no	PeriodGeometry		PeriodGeometry	PeriodGeometry	PeriodGeometry	15.133-140 15.148-154	
+15.Completion	no	no	PeriodGeometry		PeriodGeometry	PeriodGeometry	PeriodGeometry	15.155-162	
+15.3	yes	no	PeriodGeometry	Avoid	PeriodGeometry	PeriodGeometry	PeriodGeometry	15.163-172	
+15.Lift	no	no	PeriodGeometry		PeriodGeometry	PeriodGeometry	PeriodGeometry	15.173-174	
+15.4	yes	no	PeriodGeometry		PeriodGeometry	PeriodGeometry	PeriodGeometry	15.175-200	
+15.5	yes	no	PeriodGeometry		PeriodGeometry	PeriodGeometry	PeriodGeometry	15.201-218	
+15.Orbits	no	no	PeriodGeometry		PeriodGeometry	PeriodGeometry	PeriodGeometry	15.230+	
+15.Link	no	no						15.236+	
+15.Circle	no	no	PeriodGeometry		PeriodGeometry	PeriodGeometry	PeriodGeometry	15.229-237	
+15.6	yes	no	PeriodGeometry		PeriodGeometry	PeriodGeometry	PeriodGeometry	15.222-228 15.238-246	Only a primitive for a product with the parallel one-form is needed.
+15.Star	no	no	PeriodGeometry		PeriodGeometry	PeriodGeometry	PeriodGeometry	15.247-252	
+15.DeRham	no	no						15.257+ 15.274-278+	
+15.Move	no	no	PeriodGeometry		PeriodGeometry	PeriodGeometry	PeriodGeometry	15.257+	
+15.Closed	no	no	PeriodGeometry		PeriodGeometry	PeriodGeometry	PeriodGeometry	15.259-263+	
+15.7	yes	no	PeriodGeometry		PeriodGeometry	PeriodGeometry	PeriodGeometry	15.253-266	
+15.Dual	no	no	NonzeroStar		NonzeroStar	NonzeroStar	NonzeroStar	15.274+	
+15.Trace	no	no	NonzeroStar		NonzeroStar	NonzeroStar	NonzeroStar	15.273-275	
+16.Scale	no	no						16.121+ 16.159+	
+17.Vanish	no	no	Min17		Min17	Min17	Min17	17.106-107	For dimension three, impose zero real cup square.
+17.Mass	no	no						17.108-116	
+17.Ambient	no	no						17.109+ 17.117-119+	Only the scalar evaluations of the parallel tensors and gradients are asserted to be compact.
+17.Lifts	no	no						17.109+ 17.117+	
+17.Approx	no	no						17.119+	
+17.Tests	no	no						17.117-120	The approximation proof works in any dimension needed here, independently of the lattice or graph hypotheses.
+15.Relative	no	no	NonzeroStar		NonzeroStar	NonzeroStar	NonzeroStar	15.276-278+	
+15.Pairing	no	no	NonzeroStar		NonzeroStar	NonzeroStar	NonzeroStar	15.280+	
+15.8	yes	yes	NonzeroStar		NonzeroStar	NonzeroStar	NonzeroStar	15.270-272 15.276-282	Works conditionally for either the compact space or the unwrapped cylinder.
+15.1	yes	no		NonzeroStar PeriodGeometry				15.102-108 15.283-285	
+16.Axis	no	no						16.99-110	Both possible dimensions. No assertion about translation invariance of the entire normal connection.
+16.2	yes	no						16.111-123	
+16.Product	no	no						16.124-126	
+16.Test	no	no						16.133+	
+16.Frame	no	no						16.133+	Uses the scalar and horizontal rules on a lifted strip, with three normal slots in rank three.
+16.Strip	no	no						16.130-138	Only the localization method is used outside dimension five.
+16.Normal	no	no						16.133+ 16.139-144+	
+16.LocalHodge	no	no						16.139-144+	In rank three use the sum over the three normal vectors.
+16.Hodge	no	no						16.139-144	In dimension three the particular normal terms are computed separately.
+16.HodgeThree	no	no						16.139-144+	
+16.Zoom	no	no						16.145-146+	This part concerns the metric and measure. The additional choice of tensor data is used only in the rank-three conditional check.
+16.Period	no	yes	FivePeriod	HorizontalZero LocalTuples RankDomain	FivePeriod	FivePeriod	FivePeriod	16.145	The additional rank-three assertion is registered separately.
+16.RankThree	no	yes	HorizontalZero	LocalTuples RankDomain	HorizontalZero	HorizontalZero	HorizontalZero	16.145+	This assertion has no role in the coclosedness test and does not invoke Chapter 19.
+16.Blowup	no	no		ParallelData Pole				16.146	Uses diagonal convergence to limits of the original class.
+16.Compact	no	no		FivePeriod Vanishing				16.147+	The blowups have a diagonal sequence of closed approximants. No such sequence for the full periodic product is assumed.
+16.Slice	no	no		PeriodGeometry				16.153-159+	
+16.1	yes	no		NonzeroStar PeriodGeometry				16.91-98 16.151-160	Apply the orientation-cover geometry to the compact quotient, then transfer on the cylinder.
+17.Stokes	no	no						17.121-126	
+16.Coclosed	no	no						16.133-138+	
+16.3	yes	no		FivePeriod				16.127-129 16.147-150	Use the compact proof on the quotient with the verified replacement inputs.
+17.Bump	no	no						17.127-133	
+17.NeedFour	no	no						17.106+ 17.157-162+ 17.186+	Scope check only. This is a counterexample to dropping the hypothesis, not a counterexample under it.
+17.NeedThree	no	no						17.106+ 17.157-162+ 17.186+	Scope check only. The paragraph at line 106 supplies the hypothesis in the actual proof.
+17.Arrow	no	no						17.134-156	
+17.Integral	no	no						17.163-171	
+17.Offsets	no	no						17.173-179+	
+17.Skeleton	no	no						17.177-181+	
+17.Prism	no	no						17.183+	
+17.Cup	no	no						17.172-184	Offsets at a cell must be joint, including a pair of identical arrows.
+17.Relation	no	yes	Min17 Relations		Min17 Relations	Min17 Relations	Min17 Relations	17.186-188+	Assume the real square condition on the finite sums whenever the chosen minimum requires it.
+17.Complex	no	yes	Min17	Relations	Min17	Min17	Min17	17.157-162+ 17.186-188+	
+17.Real	no	yes	Min17	Relations	Min17	Min17	Min17	17.157-162+ 17.186-188+	
+17.2	yes	yes	Min17		Min17	Min17	Min17	17.157-162 17.185-191	The cup-product argument is needed only in dimension three.
+17.Admissible	no	no						17.192-195	
+17.Closeness	no	no						17.203-209	
+17.Dyadic	no	yes	Assignment		Assignment	Assignment	Assignment	17.210+	
+17.Profile	no	no						17.212+	
+17.Lip	no	yes	Assignment		Assignment	Assignment	Assignment	17.210-214+	Assumes a solution of the signed equations in the relevant dimension.
+17.3	yes	no	Min17	Assignment	Min17	Min17	Min17	17.196-202 17.210-216	
+17.Square	no	yes	Assignment		Assignment	Assignment	Assignment	17.217-228	
+17.Coordinate	no	no						17.237-243	
+17.Pieces	no	yes	Assignment		Assignment	Assignment	Assignment	17.244+	
+17.Translate	no	yes	Assignment		Assignment	Assignment	Assignment	17.246+	
+17.Dilate	no	yes	Assignment		Assignment	Assignment	Assignment	17.248+	
+17.Linear	no	yes	Assignment		Assignment	Assignment	Assignment	17.244-256	
+17.Slope	no	no						17.257+	
+17.Diff	no	yes	Assignment		Assignment	Assignment	Assignment	17.257+	Conditional on the signed equations for the chosen rank. The complete statement 17.4 also records the existence inputs.
+17.4	yes	no	Min17	Assignment	Min17	Min17	Min17	17.229-236 17.257-259	
+17.Three	no	no	Min17	Assignment	Min17	Min17	Min17	17.260-264	
+17.Algebra	no	no						17.265-272	
+17.Harmonic	no	yes	Assignment		Assignment	Assignment	Assignment	17.274-283+	Given a signed solution, before the growth argument.
+17.Spectrum	no	yes	Assignment		Assignment	Assignment	Assignment	17.284-288+	
+17.Four	no	no	Min17	Assignment	Min17	Min17	Min17	17.273-291	
+17.1	yes	yes	Min17		Min17	Min17	Min17	17.90-105	The two clauses have different minimum assumptions.
+18.Volume	no	yes	Volume		Volume	Volume	Volume	18.90-95+ 18.110+ 18.117+	Read m_i as a constant multiple of Riemannian volume. The global normalization is total mass one. On pointed balls use unit ball volume. This is the convention of 9.60, 10.134 and the downstream applications.
+18.WeightTest	no	no						18.90-95+ 18.101-115+	A test for dropping the reference volume convention with ordinary divergence. No use of 10.3 for the weighted spaces and no claim about a bound on weighted divergence.
+18.Frame	no	no	Volume		Volume	Volume	Volume	18.95-102	Use the proof of the projected scalar rules in arbitrary rank.
+18.Bracket	no	no	Volume		Volume	Volume	Volume	18.103-108	
+18.SplitKernel	no	no						18.120-125+ 18.146+	
+18.Commutator	no	no	Volume		Volume	Volume	Volume	18.127-136	
+18.Convolution	no	no	Volume		Volume	Volume	Volume	18.137-145	
+18.Slots	no	no	Volume		Volume	Volume	Volume	18.146-147	
+18.Schur	no	no	Volume		Volume	Volume	Volume	18.148-149	
+18.Tails	no	no	Volume		Volume	Volume	Volume	18.150-155	Includes estimates when the observation point stays in an inner ball.
+18.MCompact	no	no	Volume		Volume	Volume	Volume	18.154+ 18.175+	
+18.Kernel	no	no						18.160-169+ 18.186+	A Euclidean space with a closed additive subgroup and Haar measure on the quotient.
+18.Sample	no	no						18.177-182+	Uses the upper and lower densities. Does not depend on any conclusion about flatness.
+18.Collar	no	yes	Collar Volume		Volume Collar	Volume Collar	Volume Collar	18.182+ 18.224+ 18.309+	Conditional on a vanishing scale. No choice of the last scale and no centrality hypothesis.
+18.Finer	no	yes	Finer Volume		Volume Finer	Volume Finer	Volume Finer	18.184+ 18.189+	Assumes the indicated local estimates at the given centers. It is independent of the random sampling used to find such centers.
+18.Base	no	no	Volume	Finer	Volume	Volume	Volume	18.174-185	At arbitrary vanishing length before the smallest length is specified.
+18.Cycles	no	no	Finer Volume		Volume Finer	Volume Finer	Volume Finer	18.188-189	On a convergent finer subsequence realizing the frame translations.
+18.Read	no	no	Volume	Finer	Volume	Volume	Volume	18.158-169+ 18.184-189+	
+18.FlatData	no	no	Volume		Volume	Volume	Volume	18.186-189+ 18.198+	Fourier recovery without a measurable choice of lattice generators.
+18.Growth	no	yes	LastScale Volume		Volume LastScale	Volume LastScale	Volume LastScale	18.190+ 18.309+	Conditional on a vanishing scale with the two ball comparisons on large sets.
+18.Last	no	no	Volume	LastScale	Volume	Volume	Volume	18.190-193	
+18.2	yes	no	Volume	Finer	Volume	Volume	Volume	18.156-173 18.186-187	
+18.3	yes	no	Volume	Finer	Volume	Volume	Volume	18.194-201	
+18.Gram	no	no	Volume		Volume	Volume	Volume	18.202-213	
+18.Weak	no	no	Volume		Volume	Volume	Volume	18.222+	
+18.Insert	no	no	Volume		Volume	Volume	Volume	18.224-234+	
+18.FlatMetric	no	no	Volume		Volume	Volume	Volume	18.236+	
+18.Variation	no	no	Volume		Volume	Volume	Volume	18.221-236	
+18.Periods	no	no						18.237-239+	The metric and probes are fixed here. Only the closed subgroup varies in a fixed-rank chart.
+18.4	yes	no	Volume		Volume	Volume	Volume	18.214-220 18.237-240	
+18.Inverse	no	no						18.241-246	
+18.Center	no	yes	LastScale Volume		Volume LastScale	Volume LastScale	Volume LastScale	18.248+	Uses the corresponding last scale, local or global.
+18.Three	no	yes	Central Volume		Volume Central	Volume Central	Volume Central	18.250+	Conditional on centrality. The symmetry of the matrix uses only the trace.
+18.1	yes	yes	Volume	Central LastScale	Volume	Volume	Volume	18.109-116 18.247-252	
+18.Normal	no	no	Volume		Volume	Volume	Volume	18.253-258	
+18.Unitary	no	no	Volume		Volume	Volume	Volume	18.259-275	
+18.Matrix	no	no	Volume		Volume	Volume	Volume	18.285-300+	
+18.5	yes	no	Volume		Volume	Volume	Volume	18.276-304	
+18.Point	no	no	Volume	LastScale	Volume	Volume	Volume	18.306-309+	A separate branch when all diameters vanish.
+18.6	yes	no	Volume	Central Collar LastScale	Volume	Volume	Volume	18.305-310	Localization of the compact proof at the last local length.
+19.Bump	no	no	ThirdBall		ThirdBall	ThirdBall	ThirdBall	19.107-113	Requires only the scaled third minimum and a collar. The circle test is separate.
+19.Circle	no	no	CylinderSquare		CylinderSquare	CylinderSquare	CylinderSquare	19.108-112+	Uses the scaled square-zero second minimum.
+19.Factor	no	no	Cylinder		Cylinder	Cylinder	Cylinder	19.114-116+	
+19.Mass	no	no	Cylinder		Cylinder	Cylinder	Cylinder	19.114-116	
+19.Calculus	no	no	Cylinder		Cylinder	Cylinder	Cylinder	19.116+	
+19.Ambient	no	no	Cylinder ThirdBall	Volume	ThirdBall Cylinder	ThirdBall Cylinder	ThirdBall Cylinder	19.117-122	
+19.Rank	no	no	Cylinder ThirdBall	Volume	ThirdBall Cylinder	ThirdBall Cylinder	ThirdBall Cylinder	19.122+	
+19.Harmonic	no	no	Cylinder		Cylinder	Cylinder	Cylinder	19.123-128+	
+19.Hodge	no	no	Cylinder ThirdBall	Volume	ThirdBall Cylinder	ThirdBall Cylinder	ThirdBall Cylinder	19.123-130	Read on the product with an axial cutoff. No translation invariance of normal coefficients is needed.
+19.Commute	no	no	CylinderSquare		CylinderSquare	CylinderSquare	CylinderSquare	19.135-139+	
+19.Spectral	no	no	Cylinder CylinderSquare		Cylinder CylinderSquare	Cylinder CylinderSquare	Cylinder CylinderSquare	19.141+	
+19.Flow	no	no	Cylinder CylinderSquare		Cylinder CylinderSquare	Cylinder CylinderSquare	Cylinder CylinderSquare	19.143+	
+19.Speed	no	no	Cylinder CylinderSquare		Cylinder CylinderSquare	Cylinder CylinderSquare	Cylinder CylinderSquare	19.143+	
+19.2	yes	no	Cylinder CylinderSquare		Cylinder CylinderSquare	Cylinder CylinderSquare	Cylinder CylinderSquare	19.131-145	
+19.Torus	no	yes	Cylinder CylinderSquare Rotation		Rotation Cylinder CylinderSquare	Rotation Cylinder CylinderSquare	Rotation Cylinder CylinderSquare	19.147+	
+19.Free	no	no	Cylinder CylinderSquare Rotation		Rotation Cylinder CylinderSquare	Rotation Cylinder CylinderSquare	Rotation Cylinder CylinderSquare	19.147+	
+19.Equivariant	no	no	Cylinder CylinderSquare Rotation		Rotation Cylinder CylinderSquare	Rotation Cylinder CylinderSquare	Rotation Cylinder CylinderSquare	19.149+	
+19.Dimension	no	no	Cylinder CylinderSquare Rotation		Rotation Cylinder CylinderSquare	Rotation Cylinder CylinderSquare	Rotation Cylinder CylinderSquare	19.151+	
+19.Interior	no	no	Cylinder CylinderSquare Rotation		Rotation Cylinder CylinderSquare	Rotation Cylinder CylinderSquare	Rotation Cylinder CylinderSquare	19.153+	
+19.Section	no	no	Cylinder CylinderSquare Rotation		Rotation Cylinder CylinderSquare	Rotation Cylinder CylinderSquare	Rotation Cylinder CylinderSquare	19.155+	
+19.Orbit	no	yes	Cylinder CylinderSquare Rotation		Rotation Cylinder CylinderSquare	Rotation Cylinder CylinderSquare	Rotation Cylinder CylinderSquare	19.146-156	Under the temporary assumption that the angular field is nonzero.
+19.Angular	no	no	Cylinder CylinderSquare FixedEndpoint Rotation		Rotation FixedEndpoint Cylinder CylinderSquare	Rotation FixedEndpoint Cylinder CylinderSquare	Rotation FixedEndpoint Cylinder CylinderSquare	19.158-174+	
+19.Patch	no	no	Cylinder CylinderSquare FixedEndpoint Rotation		Rotation FixedEndpoint Cylinder CylinderSquare	Rotation FixedEndpoint Cylinder CylinderSquare	Rotation FixedEndpoint Cylinder CylinderSquare	19.174-176+	
+19.Invariant	no	no	Cylinder CylinderSquare FixedEndpoint Rotation		Rotation FixedEndpoint Cylinder CylinderSquare	Rotation FixedEndpoint Cylinder CylinderSquare	Rotation FixedEndpoint Cylinder CylinderSquare	19.176+	
+19.Angle	no	yes	Cylinder CylinderSquare FixedEndpoint Rotation		Rotation FixedEndpoint Cylinder CylinderSquare	Rotation FixedEndpoint Cylinder CylinderSquare	Rotation FixedEndpoint Cylinder CylinderSquare	19.157-177	
+19.Full	no	no	Cylinder CylinderSquare FixedEndpoint Rotation ThirdBall		Rotation FixedEndpoint ThirdBall Cylinder CylinderSquare	Rotation FixedEndpoint ThirdBall Cylinder CylinderSquare	Rotation FixedEndpoint ThirdBall Cylinder CylinderSquare	19.188+	
+19.Matrix	no	no	Cylinder ThirdBall		ThirdBall Cylinder	ThirdBall Cylinder	ThirdBall Cylinder	19.194-200	
+19.Open	no	no	Cylinder CylinderSquare FixedEndpoint Rotation ThirdBall	Volume	Rotation FixedEndpoint ThirdBall Cylinder CylinderSquare	Rotation FixedEndpoint ThirdBall Cylinder CylinderSquare	Rotation FixedEndpoint ThirdBall Cylinder CylinderSquare	19.188-192+ 19.201-228+	
+19.3	yes	no	Cylinder CylinderSquare FixedEndpoint Rotation ThirdBall		Rotation FixedEndpoint ThirdBall Cylinder CylinderSquare	Rotation FixedEndpoint ThirdBall Cylinder CylinderSquare	Rotation FixedEndpoint ThirdBall Cylinder CylinderSquare	19.178-193 19.201-230	
+19.Super	no	no	Cylinder CylinderSquare FixedEndpoint Rotation ThirdBall		Rotation FixedEndpoint ThirdBall Cylinder CylinderSquare	Rotation FixedEndpoint ThirdBall Cylinder CylinderSquare	Rotation FixedEndpoint ThirdBall Cylinder CylinderSquare	19.235-244+	
+19.Flux	no	no	Cylinder CylinderSquare FixedEndpoint Rotation ThirdBall		Rotation FixedEndpoint ThirdBall Cylinder CylinderSquare	Rotation FixedEndpoint ThirdBall Cylinder CylinderSquare	Rotation FixedEndpoint ThirdBall Cylinder CylinderSquare	19.244-250+	
+19.Remove	no	no	Cylinder CylinderSquare FixedEndpoint Rotation ThirdBall		Rotation FixedEndpoint ThirdBall Cylinder CylinderSquare	Rotation FixedEndpoint ThirdBall Cylinder CylinderSquare	Rotation FixedEndpoint ThirdBall Cylinder CylinderSquare	19.252+	
+19.4	yes	no	Cylinder CylinderSquare Rotation ThirdBall	FixedEndpoint	Rotation ThirdBall Cylinder CylinderSquare	Rotation ThirdBall Cylinder CylinderSquare	Rotation ThirdBall Cylinder CylinderSquare	19.231-254	
+19.Horizontal	no	no	Cylinder CylinderSquare ThirdBall	Rotation	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	19.255-256	
+19.ZeroTrace	no	yes	AxialNormal Cylinder ThirdBall	Volume	AxialNormal ThirdBall Cylinder	AxialNormal ThirdBall Cylinder	AxialNormal ThirdBall Cylinder	19.258-262+	Assume the horizontal plane of K is complex and JT is vertical. Only a check on this part of the proof. The argument establishing that assumption still uses the rank bound.
+19.Normal	no	no	Cylinder CylinderSquare ThirdBall	AxialNormal Volume	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	19.258-265	Use the matrix formulas at zero speed before any division.
+19.Trace	no	no	Cylinder CylinderSquare ThirdBall		ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	19.262-266+	
+19.Lower	no	no	Cylinder CylinderSquare ThirdBall		ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	19.266+	
+19.Surface	no	no	Cylinder CylinderSquare ThirdBall		ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	19.266-267	
+19.Area	no	no	Cylinder CylinderSquare ThirdBall		ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	19.268-272+	
+19.Triangles	no	no	Cylinder CylinderSquare ThirdBall		ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	19.274-276+	
+19.Bundle	no	no	Cylinder CylinderSquare ThirdBall		ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	19.274+	
+19.Degree	no	no	Cylinder CylinderSquare ThirdBall		ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	19.268-275	
+19.Topology	no	no	Cylinder CylinderSquare ThirdBall		ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	19.276+	
+19.1	yes	yes	Cylinder CylinderSquare ThirdBall		ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	19.98-106 19.257 19.276	
+20.Scale	no	no						20.96-106+	At middle degree the ordinary L² Hodge norm does not change.
+20.Length	no	no						20.102-107	
+20.Rate	no	no	CompactGain		CompactGain	CompactGain	CompactGain	20.102-104+ 20.114+	
+20.Example	no	no						20.106+	This example is not used as a hypothesis in the compact proof.
+20.Line	no	no	CompactGain	ThirdBall	CompactGain	CompactGain	CompactGain	20.108-115	Repeat the local determinant test on the compact limit, before any use of angular transport.
+20.Fields	no	no		Volume				20.129-132	Complex independence of a pair suffices for completion even before applying the vanishing test.
+20.Hessian	no	no						20.133-137+	
+20.Budget	no	no						20.133-143	The norm bound and the separate density formula are distinguished.
+20.Cycles	no	no		Volume				20.144-147	
+20.Shape	no	yes	FineShape	Finer Volume	FineShape	FineShape	FineShape	20.148-159+ 20.299-303+	Three nonshrinking directions and a prescribed block with positive limiting ratios. No last-length hypothesis.
+20.Product	no	no		FineShape Volume				20.148-160	
+20.Commutator	no	no		Volume				20.165-173+	The field is unnormalized with bounded derivative of its divergence. Local versions require a collar and tail bounds.
+20.DiagonalCore	no	no						20.161-175+	
+20.Diagonal	no	no						20.161-174	
+20.Laws	no	no						20.175+ 20.268+ 20.282+ 20.290+	
+20.Poincare	no	no						20.175+ 20.278+ 20.292-297+ 20.316+	Derived by squaring along the connecting paths. No upgrade of the exponent on the left by Jensen.
+20.Sample	no	no						20.175+	
+20.Weights	no	no		FineShape Finer Volume				20.175-178	
+20.Mass	no	no						20.179-180	
+20.Times	no	no						20.195-203	
+20.Insertion	no	no		Volume				20.204-210+	
+20.HeatTrace	no	no						20.204-218	
+20.2	yes	no						20.187-194 20.219-222	
+20.Truncation	no	no						20.223-237	
+20.3	yes	no						20.238-254	
+20.Compression	no	no						20.257+ 20.268+ 20.449+	The subedge bound for a fixed interior time can depend on the time.
+20.Velocity	no	no						20.268+ 20.346+ 20.367+ 20.470+	
+20.Capacity	no	no						20.267-269	
+20.Hit	no	no						20.270-277	The estimate is uniform before the extraction of paths.
+20.Precise	no	no						20.278-279	
+20.Regular	no	no						20.280+	
+20.Tuples	no	no						20.280+	Uses the real part of 12.1 and the cover following it.
+20.Rank	no	no						20.280-281	
+20.Observable	no	no						20.282-283	
+20.BasisCost	no	no	ThirdBetti		ThirdBetti	ThirdBetti	ThirdBetti	20.284-289	Bounded third Betti numbers. Local observation with global normalization of each basis vector.
+20.Bounds	no	yes	VertexBounds		VertexBounds	VertexBounds	VertexBounds	20.284+ 20.290-297+	Use tight typical constants at the vertices and bounded global energies or their local substitutes.
+20.Couple	no	no		VertexBounds				20.290-298	
+20.Flat	no	no	MovingChart	FineShape	MovingChart	MovingChart	MovingChart	20.299-304	Use the prescribed growth comparison, full frame and mean estimates at the moving centers.
+20.Character	no	no	MovingChart		MovingChart	MovingChart	MovingChart	20.305-311	
+20.Identify	no	no	MovingChart	Finer Volume	MovingChart	MovingChart	MovingChart	20.312-313	Conditional on the path estimates for the countably many observations.
+20.Uniform	no	no	MovingChart		MovingChart	MovingChart	MovingChart	20.314+	
+20.Overlap	no	no	MovingChart		MovingChart	MovingChart	MovingChart	20.316+	
+20.Travel	no	yes	MovingChart		MovingChart	MovingChart	MovingChart	20.259-265+ 20.312-318+	Apply where the hypotheses are supplied. This does not extract paths on the entire compact limit.
+20.Measurable	no	no	MovingChart	Volume	MovingChart	MovingChart	MovingChart	20.321-322	
+20.4	yes	no		MovingChart				20.259-266 20.314-320	Joint subsequence for a fixed finite number of random edges. Includes times depending on the approximating index.
+20.LocalVar	no	yes	MovingChart	Volume	MovingChart	MovingChart	MovingChart	20.330-346+	Requires the local version of the first variation and the marked chart conclusions. No assumption that the character basis is globally fixed.
+20.5	yes	no		FineShape MovingChart				20.323-348	
+20.System	no	yes	MovingChart		MovingChart	MovingChart	MovingChart	20.349-368	The marked family, parallel tensors and mass are supplied on the chosen edges.
+20.Relative	no	no						20.376-396	
+20.Period	no	no	MovingChart		MovingChart	MovingChart	MovingChart	20.397-398	
+20.Motion	no	no	MovingChart		MovingChart	MovingChart	MovingChart	20.401-406	On a frame cover with the local uniform chart conclusions.
+20.Cost	no	yes	CostRate MovingChart ThirdBetti		MovingChart ThirdBetti CostRate	MovingChart ThirdBetti CostRate	MovingChart ThirdBetti CostRate	20.407-417	Requires the strengthened minimum at the chosen scale and the sample cost bounds.
+20.Step	no	no	MovingChart		MovingChart	MovingChart	MovingChart	20.418-426+	
+20.Polygon	no	yes	CostRate MovingChart ThirdBetti		MovingChart ThirdBetti CostRate	MovingChart ThirdBetti CostRate	MovingChart ThirdBetti CostRate	20.369-374+ 20.418-426+	
+20.6	yes	no	CompactGain ThirdBetti	CostRate MovingChart	ThirdBetti CompactGain	ThirdBetti CompactGain	ThirdBetti CompactGain	20.369-375 20.399-400 20.418-428	
+20.Develop	no	yes	Balanced MovingChart		MovingChart Balanced	MovingChart Balanced	MovingChart Balanced	20.438-440+	The input is the polygon conclusion for samples of a fixed finite size.
+20.7	yes	no	CompactGain ThirdBetti	Balanced MovingChart	ThirdBetti CompactGain	ThirdBetti CompactGain	ThirdBetti CompactGain	20.429-443	
+20.Subedge	no	yes	Endpoint MovingChart		MovingChart Endpoint	MovingChart Endpoint	MovingChart Endpoint	20.449+	Transport alone does not use a primitive.
+20.8	yes	no	CompactGain ThirdBetti	Endpoint MovingChart	ThirdBetti CompactGain	ThirdBetti CompactGain	ThirdBetti CompactGain	20.444-451	
+20.Scalar	no	no						20.456-468+	
+20.Differential	no	no						20.468-470+	For a bounded sampling region assume the endpoint property and the L² bound there. Identify the gradient locally in the interior.
+20.9	yes	no						20.452-473	A generating family of gradients suffices almost everywhere.
+20.Signed	no	no	MovingChart	Endpoint	MovingChart	MovingChart	MovingChart	20.475-484+	The homotopy uses no integrality of periods and no harmonic estimate.
+20.10	yes	no		Endpoint MovingChart				20.480-486	
+20.Formula	no	no						20.488-504+	Pointwise under the unitary three-space assumptions, the designated lattice and the signed functional.
+20.Choice	no	no	CompactGain SmallRank ThirdBetti		ThirdBetti CompactGain SmallRank	ThirdBetti CompactGain SmallRank	ThirdBetti CompactGain SmallRank	20.488-504+	
+20.LocalSign	no	yes	SignedScalar		SignedScalar	SignedScalar	SignedScalar	20.488-519+	Assumes signed transport, the real-linear primitive with its path rule, the local L² bounds and the scalar criterion. Outputs the Jacobian relation before any global Stokes step.
+20.Even	no	no	CompactGain SmallRank ThirdBetti	SignedScalar	ThirdBetti CompactGain SmallRank	ThirdBetti CompactGain SmallRank	ThirdBetti CompactGain SmallRank	20.499-512+	
+20.Zero	no	no	CompactGain SmallRank ThirdBetti	SignedScalar	ThirdBetti CompactGain SmallRank	ThirdBetti CompactGain SmallRank	ThirdBetti CompactGain SmallRank	20.512+	
+20.1	yes	no	CompactGain ThirdBetti	SmallRank	ThirdBetti CompactGain	ThirdBetti CompactGain	ThirdBetti CompactGain	20.118-126 20.487-521	
+20.11	yes	no	CompactGain SquareTwo	Min17	SquareTwo CompactGain	SquareTwo CompactGain	SquareTwo CompactGain	20.522-528	
+21.Scale	no	no						21.107-118	One can assume the displayed product estimates instead. The application still checks them on fixed bounded balls.
+21.Dimension	no	no	Cylinder CylinderSquare ThirdBall		ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	21.119-124+ 21.160+	Use the full product trace or tensorization. No assertion of a global angular basis.
+21.Surface	no	no	Cylinder CylinderSquare ThirdBall		ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	21.119-125	
+21.Form	no	no	Cylinder CylinderSquare ThirdBall	Volume	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	21.138-148	
+21.Singular	no	no	Cylinder CylinderSquare ThirdBall		ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	21.160+	
+21.Cover	no	no	Cylinder CylinderSquare ThirdBall	HorizontalZero RankDomain	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	21.150+ 21.160+	
+21.Measures	no	no	Cylinder CylinderSquare ThirdBall		ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	21.162-167+	Retain the normal entries even when they vary in the axial variable.
+21.2	yes	no	Cylinder CylinderSquare ThirdBall		ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	21.149-169	
+21.Product	no	no	Cylinder CylinderSquare ThirdBall	Collar FineShape Finer Volume	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	21.170-180	
+21.StripSamples	no	no	Cylinder CylinderSquare ThirdBall	VertexBounds	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	21.181+	
+21.Edges	no	no	Cylinder CylinderSquare ThirdBall	MovingChart VertexBounds	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	21.181-182	
+21.Cycle	no	no	Cylinder CylinderSquare StripGain ThirdBall ThirdBetti	CostRate MovingChart	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain	21.183+	
+21.Development	no	no	Cylinder CylinderSquare StripGain ThirdBall ThirdBetti	Balanced MovingChart	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain	21.183-187+	
+21.Periods	no	no	Cylinder CylinderSquare StripGain ThirdBall ThirdBetti	Balanced CostRate Endpoint MovingChart	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain	21.183-193	Use the full harmonic three-basis in strip units and only local mass bounds in expectation.
+21.Constant	no	no	Cylinder CylinderSquare ThirdBall		ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	21.200+ 21.205+	
+21.3	yes	no	Cylinder CylinderSquare ThirdBall	Collar MovingChart Volume	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	21.194-208	
+21.Margin	no	no	Cylinder CylinderSquare ThirdBall		ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	21.222+	
+21.Axial	no	no	Cylinder CylinderSquare ThirdBall		ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	21.222+	
+21.Pair	no	no	Cylinder CylinderSquare ThirdBall		ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	21.224-233+	
+21.4	yes	no	Cylinder CylinderSquare ThirdBall		ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	21.212-237	
+21.Area	no	no	Cylinder CylinderSquare ThirdBall		ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	ThirdBall Cylinder CylinderSquare	21.238-240	
+21.SignedData	no	no	Cylinder CylinderSquare StripGain ThirdBall ThirdBetti	MovingChart	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain	21.241+	
+21.Slice	no	no	Cylinder CylinderSquare StripGain ThirdBall ThirdBetti	MovingChart SignedScalar	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain	21.241-245+	
+21.Signed	no	no	Cylinder CylinderSquare StripGain ThirdBall ThirdBetti		ThirdBall Cylinder CylinderSquare ThirdBetti StripGain	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain	21.241-246	Apply the signed scalar argument on the surface with zero axial derivatives, including the rank three kernel.
+21.Plane	no	no	Cylinder CylinderSquare StripGain StripWide ThirdBall ThirdBetti	MovingChart	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain StripWide	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain StripWide	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain StripWide	21.247+	
+22.1	yes	no						22.81-92	
+22.2	yes	no						22.93-105	
+22.3	yes	no						22.106-126	
+22.Values	no	no	HorizontalZero TraceData	Volume	HorizontalZero TraceData	HorizontalZero TraceData	HorizontalZero TraceData	22.128-134+ 22.144-145	
+22.Marked	no	no	HorizontalZero TraceData		HorizontalZero TraceData	HorizontalZero TraceData	HorizontalZero TraceData	22.146-148	
+22.Tangents	no	no	HorizontalZero TraceData		HorizontalZero TraceData	HorizontalZero TraceData	HorizontalZero TraceData	22.149-150	
+22.Face	no	no	HorizontalZero TraceData		HorizontalZero TraceData	HorizontalZero TraceData	HorizontalZero TraceData	22.151-160	
+22.Axis	no	no	HorizontalZero TraceData		HorizontalZero TraceData	HorizontalZero TraceData	HorizontalZero TraceData	22.165-172	
+22.Capacity	no	no						22.173+	
+22.4	yes	no	HorizontalZero TraceData	RankDomain	HorizontalZero TraceData	HorizontalZero TraceData	HorizontalZero TraceData	22.136-143 22.161-164 22.173-174	Horizontal vanishing and the weighted trace bound for this heat gradient are assumptions.
+23.Angular	no	no	CompactGain CompactWide ThirdBetti		ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	23.94-102	The plane is not required to have an integral basis in rank three.
+23.Image	no	no	CompactGain CompactWide ThirdBetti	Volume	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	23.103	
+23.Test	no	no	CompactGain SquareTwo		SquareTwo CompactGain	SquareTwo CompactGain	SquareTwo CompactGain	23.104-106	The extra condition on the square-zero minimum enters here.
+23.Core	no	no						23.107-108	
+23.Margins	no	no	CompactGain CompactWide ThirdBetti	Volume	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	23.107+ 23.110+ 23.122+	Applies quasi-everywhere for the frame cover. Estimates of weak derivatives are almost everywhere.
+23.Blocks	no	no	CompactGain CompactWide ThirdBetti	Volume	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	23.109-129	
+23.Density	no	no	CompactGain CompactWide ThirdBetti	Volume	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	23.113+ 23.122+	
+23.Energy	no	no		Volume				23.130-137+	
+23.Estimate	no	no	CompactGain CompactWide ThirdBetti		ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	23.130-143	The derivative bound for a signed component is used locally. Its length is global.
+23.Capacity	no	no	CompactGain CompactWide ThirdBetti	HorizontalZero TraceData	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	23.144-149	
+23.Cut	no	no						23.150+	Use this for both the test gradient and the later Poisson solution.
+23.Split	no	no	CompactGain CompactWide ThirdBetti		ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	23.150-157	
+23.Anti	no	no						23.181-193	
+23.Bound	no	no	CompactGain CompactWide ThirdBetti		ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	23.179+ 23.192+	This part of the argument precedes the Poisson equation and needs only the anti-invariant budget on the complex normal plane.
+23.Plane	no	no	CompactGain CompactWide ThirdBetti		ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	23.166-180 23.194-195	
+23.Weight	no	no	CompactGain CompactWide ThirdBetti		ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	23.196-208	
+23.Solve	no	no	CompactGain SquareTwo		SquareTwo CompactGain	SquareTwo CompactGain	SquareTwo CompactGain	23.209-213+	This construction requires no information on the angular field.
+23.2	yes	no	CompactGain CompactWide SquareTwo ThirdBetti		SquareTwo ThirdBetti CompactGain CompactWide	SquareTwo ThirdBetti CompactGain CompactWide	SquareTwo ThirdBetti CompactGain CompactWide	23.158-165 23.209-215	
+23.Bounded	no	no	CompactGain CompactWide SquareTwo ThirdBetti		SquareTwo ThirdBetti CompactGain CompactWide	SquareTwo ThirdBetti CompactGain CompactWide	SquareTwo ThirdBetti CompactGain CompactWide	23.209-213+ 23.295-300+	An independent check on the product rule and the upper truncation. The frozen proof keeps its truncation argument.
+23.Local	no	yes	PlaneData	Volume	PlaneData	PlaneData	PlaneData	23.216-252	Assume the real plane with the stated connection, the potential equation, the normal block, d log A removing twice the scalar part, and the local segment criterion. The two settings supply these separately.
+21.Field	no	no	Cylinder CylinderSquare StripGain StripWide ThirdBall ThirdBetti	PlaneData	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain StripWide	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain StripWide	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain StripWide	21.247-254+	
+21.Norm	no	no	Cylinder CylinderSquare StripGain StripWide ThirdBall ThirdBetti		ThirdBall Cylinder CylinderSquare ThirdBetti StripGain StripWide	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain StripWide	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain StripWide	21.254+	
+23.Area	no	no	CompactGain CompactWide ThirdBetti		ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	23.219-223+ 23.236+	
+23.Field	no	no	CompactGain CompactWide ThirdBetti	MovingChart PlaneData	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	23.219-251+	
+23.LinePart	no	no	CompactGain CompactWide ThirdBetti	PlaneData	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	23.263-264	
+23.PlanePart	no	no	CompactGain CompactWide ThirdBetti	PlaneData	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	23.265-270	
+23.3	yes	no	CompactGain CompactWide ThirdBetti	PlaneData	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	23.253-262 23.271-279	
+23.Trace	no	yes	FieldNorm PlaneData	Volume	PlaneData FieldNorm	PlaneData FieldNorm	PlaneData FieldNorm	23.280-292	Includes passage through the field cutoff when Y is square integrable on the region and the coefficients are square integrable on each frame margin.
+21.Div	no	no	Cylinder CylinderSquare StripGain StripWide ThirdBall ThirdBetti	FieldNorm PlaneData	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain StripWide	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain StripWide	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain StripWide	21.247+ 21.254+	
+21.1	yes	no	Cylinder CylinderSquare StripGain ThirdBall ThirdBetti	StripWide	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain	ThirdBall Cylinder CylinderSquare ThirdBetti StripGain	21.127-135 21.247-255	Only the local equations and the divergence conditional on integrability are taken from Chapter 23.
+23.Divergence	no	no	CompactGain CompactWide ThirdBetti	FieldNorm PlaneData	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	ThirdBetti CompactGain CompactWide	23.293-294	
+23.1	yes	no	CompactGain SquareTwo ThirdBetti	CompactWide FieldNorm PlaneData	SquareTwo ThirdBetti CompactGain	SquareTwo ThirdBetti CompactGain	SquareTwo ThirdBetti CompactGain	23.89-91 23.295-301	
+24.Setting	no	no						24.84+ 24.96-106+ 24.119+	Retain the closed connected Ricci-flat Kähler threefolds and parallel unitary-normalized volume forms of Chapters 10 and 23.
+24.1	yes	no	CompactGain SquareTwo ThirdBetti		SquareTwo ThirdBetti CompactGain	SquareTwo ThirdBetti CompactGain	SquareTwo ThirdBetti CompactGain	24.83-94	
+24.BallTests	no	no						24.113+ 24.168+ 24.171+	
+24.Scale	no	no	Global		Global	Global	Global	24.119-140	
+24.Two	no	no	Global		Global	Global	Global	24.141-143	
+24.Frame	no	no	Global	Volume	Global	Global	Global	24.144-150+	
+24.Five	no	no	Global		Global	Global	Global	24.160+	
+24.Six	no	no	Global		Global	Global	Global	24.160+	Only the one-line case uses 10.4 through 10.One. The estimates on the full strip permit 10.Direct there.
+24.High	no	no	Global		Global	Global	Global	24.159-161	
+24.Four	no	no	Global	Min17	Global	Global	Global	24.162-163	
+24.Volume	no	no	Global		Global	Global	Global	24.166-167	
+24.Fine	no	no	Global	Collar FineShape Finer Volume	Global	Global	Global	24.148-150+	
+24.SquareSamples	no	no	Global	VertexBounds	Global	Global	Global	24.148+	
+24.Edges	no	no	Global	MovingChart VertexBounds	Global	Global	Global	24.148-150+	
+24.Flat	no	no	Global	Collar MovingChart Volume	Global	Global	Global	24.144-151	Uses localized proofs only. The flat coordinates supply full frames.
+24.Triangle	no	no	Global	CostRate MovingChart ThirdBetti	Global	Global	Global	24.152-158	
+24.Angle	no	no	Global	CompactGain Cylinder CylinderSquare SquareTwo StripGain ThirdBall ThirdBetti	Global	Global	Global	24.164-165	
+24.Gap	no	no	Global		Global	Global	Global	24.166-168+	
+24.Uniform	no	no	Global		Global	Global	Global	24.168-169	
+24.Average	no	no						24.171-176+	
+24.Visits	no	no						24.176-180+	
+24.Selection	no	no	Global	Cylinder CylinderSquare MovingChart ThirdBall	Global	Global	Global	24.170-179	
+24.Align	no	no	Global	MovingChart	Global	Global	Global	24.178-182+	
+24.Centers	no	no	Global		Global	Global	Global	24.180-183	
+24.Sign	no	no	Global		Global	Global	Global	24.116+ 24.182+	
+24.Period	no	no	Global		Global	Global	Global	24.184-189	
+24.2	yes	no	Global		Global	Global	Global	24.108-118 24.190-192	Keep a fixed orientation for the signed assertion. Only the absolute period is used later.
+25.Chart	no	no						25.78-85	
+25.1	yes	no						25.86-99	
+25.ChartPaths	no	no						25.108+ 25.158+	
+25.2	yes	no						25.100-115	
+25.Definition	no	no						25.116-127	
+25.Continuity	no	no						25.134+ 25.139+	
+25.3	yes	no						25.128-141	For compact measured limits of the stated class of measured manifolds. Full support alone would not control the small radius tail.
+25.Detection	no	no	Global		Global	Global	Global	25.158-161	
+25.4	yes	no	Global		Global	Global	Global	25.142-157 25.162-170	
+25.Marking	no	no						25.171-180	
+25.5	yes	no		Global				25.181-189	
+25.Ample	no	no						25.194-195	
+25.Base	no	no						25.196+	
+25.Home	no	no						25.196+	
+25.Smooth	no	no						25.196+	
+25.Approx	no	no						25.196+	
+25.Identify	no	no						25.196+	
+25.Second	no	no						25.196+	
+25.Wall	no	no						25.196-197	The principal argument uses Song. The proof recorded at 25.Second works independently of Song.
+25.Neighborhoods	no	no						25.202+	
+25.Jumps	no	no						25.204-207+	
+25.Upper	no	no						25.204+	
+25.Close	no	no						25.208+	
+25.Distance	no	no						25.198-209	
+25.Resolution	no	no						25.210+	
+25.Pullback	no	no						25.210-211	
+25.Sign	no	no		Global				25.212-213	
+25.6	yes	no						25.190-193 25.214-216	
+25.C	no	no		Global				25.225-227 25.228+	
+25.Bound	no	no		B Cdegree Csign				25.223-228+	
+25.Hull	no	no		B Cdegree Csign				25.228+	
+25.Cone	no	no		A B Cdegree Csign				25.223-224 25.228-229	This part does not require the target assertion.
+25.Faces	no	no						25.230+	Assumes connected-fibre contractions to normal targets and a finite list of effective nef domains on fixed models.
+25.Model	no	no						25.230+	Work with one fixed target and one resolution. The dimension of the target is arbitrary.
+25.Constituent	no	no						25.230+	Allows a rational source divisor to be held fixed while rationalizing the target and fixed part.
+25.Section	no	no						25.230+	
+25.Converse	no	no						25.230+	This is an additional assertion. Finiteness does not use the converse.
+25.Fixed	no	no						25.230+	The assertion includes positive Kodaira dimension and is independent of the cone conjecture.
+25.Moving	no	no						25.230+	From a fixed rational ample model over a Calabi–Yau threefold, run the program for a small multiple of a moving member.
+25.Target	no	no						25.230+	
+Q.Real	no	no						25.230+	Additional proof in the review at 25.7. Applies on a smooth source, including positive Kodaira dimension.
+25.7	yes	no						25.217-222 25.230-232	
+25.Push	no	no						25.234+	Assume that the normalized functions b are defined on the movable interiors on both sides. No descent of a fundamental domain is assumed.
+25.Fund	no	no						25.237+	
+25.Holonomy	no	no						25.237+	
+25.Cover	no	no						25.237-238	
+25.Compare	no	no						25.234+	This argument alone gives no conclusion about fundamental domains.
+25.Substitute	no	no						25.239+	
+25.Lattices	no	no						25.239+	
+25.Balls	no	no						25.239+	
+25.8	yes	no						25.233-236 25.239-241	Reuse the proof with modified hypotheses. No descent through a choice of a cone on the cover.
+R.FiniteIndex	no	no						R.81+ R.89+	For each of the three full cones, use the open-cone criterion after taking a finite union of coset representatives.
+R.Equivalence	no	no						R.80-90	
+R.Crepant	no	no						R.99+	
+R.Models	no	no						R.95-101	
+R.Field	no	no						R.110+	
+R.Trait	no	no	Smoothing		Smoothing	Smoothing	Smoothing	R.117-124	
+R.Germs	no	no						R.119+	
+R.Arc	no	no						R.110+ R.334+	
+R.Smoothing	no	no						R.110-111	Existence is needed in applying R2 to a general isolated terminal Gorenstein threefold with the stated hypotheses. R2 itself assumes a smoothing.
+R3	yes	no	Smoothing		Smoothing	Smoothing	Smoothing	R.125-135	The proof uses projectivity of the target over the ground field, automatic for the contractions in R5. See R.TargetTest on the other possible reading.
+R.TargetTest	no	no						R.126+ R.129+	Scope test for R3 and S6 if only the morphism is required to be projective. The map does not contract the whole numerical ray on the absolute variety.
+R.Positive	no	no	Smoothing		Smoothing	Smoothing	Smoothing	R.140-144+	
+R.Double	no	no	Smoothing		Smoothing	Smoothing	Smoothing	R.146-151	
+R.Algebra	no	no	Smoothing		Smoothing	Smoothing	Smoothing	R.152-158	
+R.Proj	no	no	Smoothing		Smoothing	Smoothing	Smoothing	R.159-163+	
+R.Descent	no	no	Smoothing		Smoothing	Smoothing	Smoothing	R.165-166	Applies to a flat Proj with the completed identification established before checking the central polarization.
+R4	yes	no	Smoothing		Smoothing	Smoothing	Smoothing	R.136-145 R.159-164 R.167-169	
+R5	yes	no	Smoothing		Smoothing	Smoothing	Smoothing	R.173-179	
+R.Generic	no	no	Smoothing		Smoothing	Smoothing	Smoothing	R.184-185	
+R.Curve	no	no						R.188-191	
+R.Canonical	no	no						R.192+	
+R.Inversion	no	no						R.192+	Conditional on two flat families over a smooth pointed curve with the given singularities, also before the two families are compared.
+R.Residue	no	no						R.192+	Independent check using the Gorenstein hypothesis and Grauert–Riemenschneider vanishing.
+R.Moduli	no	no						R.186-187	The theorem about relatively ample adjoints needs a further construction, given here independently of the valuation route. It is not used in R6.
+R.Separate	no	no						R.192-195	
+R6	yes	no	Smoothing		Smoothing	Smoothing	Smoothing	R.180-183 R.196-198	
+R.Lattice	no	no						R.199-202	The argument with A to the power n minus two applies in all dimensions needed by R9. On curves use degree.
+R.Transport	no	no						R.207+ R.215+	
+R.Degree	no	no						R.203-216	
+R.Small	no	no						R.221-222	
+R.Bounded	no	no						R.223-228	
+R7	yes	no	Smoothing		Smoothing	Smoothing	Smoothing	R.217-220 R.229-231	
+R.Converse	no	no	GenericEffective		GenericEffective	GenericEffective	GenericEffective	R.239-245	Requires an effective domain, independently of the forward direction and of the unproved smooth assertion.
+R.Minimize	no	no						R.246-253+	The numerical bound is needed only for the last inequality in (4).
+R.NefApprox	no	no						R.254+	
+R.Optimize	no	no	SpecialBound		SpecialBound	SpecialBound	SpecialBound	R.246-255	
+R.Lower	no	no						R.256-261	
+R.Strict	no	no	SpecialBound		SpecialBound	SpecialBound	SpecialBound	R.262-269	
+R.Uniform	no	no						R.270+	
+R.Compact	no	no	Smoothing		Smoothing	Smoothing	Smoothing	R.270-280	Independent of either assertion of the equivalence.
+R.Contacts	no	no	SpecialBound		SpecialBound	SpecialBound	SpecialBound	R.281-286	
+R.Limits	no	no	Smoothing SpecialBound		Smoothing SpecialBound	Smoothing SpecialBound	Smoothing SpecialBound	R.287+	
+R.Open	no	no						R.287+	Applies to the big cone under the given effective covering. It does not assume the bound in R8.
+R.Forward	no	no	Smoothing SpecialBound		Smoothing SpecialBound	Smoothing SpecialBound	Smoothing SpecialBound	R.287	
+R8	yes	no	Smoothing	GenericEffective SpecialBound	Smoothing	Smoothing	Smoothing	R.232-238 R.288-289	
+R.Compare	no	no	Smoothing		Smoothing	Smoothing	Smoothing	R.293-298	Comparison alone, including the first two sentences of line 299.
+R.PrimeBound	no	no	Smoothing		Smoothing	Smoothing	Smoothing	R.103-106+ R.299+	
+R2	yes	no	GenericCone Smoothing	GenericEffective SpecialBound	Smoothing GenericCone	Smoothing GenericCone	Smoothing GenericCone	R.102-109 R.290-292 R.299-301	
+R.Fixed	no	no						R.310-315	
+R.Connected	no	no						R.316+	
+R.Torsion	no	no						R.316+ R.336+ R.338+	Only the rational case is used here. Apply separately to W with zero boundary, to the index-one problem, and after rational replacement.
+R.Density	no	no						R.316+	Independent check using the finite mass of a pluricanonical density and the structure of connected algebraic groups.
+R.Kernel	no	no						R.316-317	
+R.Siegel	no	no	CoverCone		CoverCone	CoverCone	CoverCone	R.318-319	
+R.Lifts	no	no	CoverCone		CoverCone	CoverCone	CoverCone	R.320-321	
+R.Descend	no	no						R.326+	
+R9	yes	no	CoverCone		CoverCone	CoverCone	CoverCone	R.306-309 R.322-328	
+R.Irregular	no	no						R.332+ R.334+	
+R.Smooth	no	yes	SmoothCone	CoverCone	SmoothCone	SmoothCone	SmoothCone	R.332-333	Here and below assume the smooth simply connected assertion throughout the reduction.
+R.Terminal	no	yes	SmoothCone	GenericCone Smoothing	SmoothCone	SmoothCone	SmoothCone	R.334-335	
+R.Factor	no	no						R.336+	
+R.Contracts	no	no	TerminalCone		TerminalCone	TerminalCone	TerminalCone	R.336+	
+R.Index	no	no						R.336+	
+R.Terminalize	no	no						R.336+	
+R.Klt	no	yes	SmoothCone	CoverCone TerminalCone	SmoothCone	SmoothCone	SmoothCone	R.336-337	
+R.BdryProgram	no	no						R.338+	
+R.Divisorial	no	no						R.338+	
+R.Flip	no	no						R.338+	
+R.High	no	no						R.338+	
+R.Rational	no	no						R.338+	
+R.Boundary	no	yes	SmoothCone		SmoothCone	SmoothCone	SmoothCone	R.338	
+R1	yes	yes	SmoothCone		SmoothCone	SmoothCone	SmoothCone	R.91-94 R.329-331 R.339-340	Conditional on the smooth simply connected movable assertion, which enters when this reduction is applied.
+Pair.R	no	no		SmoothCone				R.91-93+	Application to the smooth result in the same candidate proof.
+S.Equivalence	no	no						S.99-100	
+S.Field	no	no						S.109-110	
+S.Trait	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.111-114	
+S.Valuation	no	no						S.121-125	
+S.Projection	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.126-127	
+S.Spread	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.128-129	
+S.Graph	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.130-131	
+S4	yes	no	Smoothing		Smoothing	Smoothing	Smoothing	S.115-120 S.132-134	
+S.Factorial	no	no						S.145-146	The hypersurface presentation by flat lifting is an elementary local argument, prior to the construction of a flop.
+S5	yes	no	Smoothing		Smoothing	Smoothing	Smoothing	S.135-144 S.147-151	
+S.Extend	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.152-153	
+S6	yes	no	Smoothing		Smoothing	Smoothing	Smoothing	S.158-168	
+S.Positive	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.173-178	
+S.Double	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.179-184	
+S.Algebra	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.185-191	
+S.Proj	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.192-197	
+S.Descent	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.198-199	
+S7	yes	no	Smoothing		Smoothing	Smoothing	Smoothing	S.169-172 S.200-202	The graded proof is repeated in full.
+S.Mark	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.203-208	
+S.Open	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.209-218	
+S.ChamberModel	no	no						S.226-227	
+S.Lift	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.228-229	
+S.Avoid	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.230-231	
+S8	yes	no	Smoothing		Smoothing	Smoothing	Smoothing	S.219-225 S.232-234	
+S9	yes	no	Smoothing		Smoothing	Smoothing	Smoothing	S.235-241	
+S.Compare	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.260+	
+S.Equality	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.262-263	
+S.Interval	no	no						S.264+	Countability already suffices, independently of the finer local finiteness statement.
+S10	yes	no	Smoothing		Smoothing	Smoothing	Smoothing	S.252-261 S.264-268	
+S11	yes	no	Smoothing		Smoothing	Smoothing	Smoothing	S.269-286	
+S.Finite	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.290-292	
+S.Types	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.293-301	
+S.Index	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.302-307	
+S.Inject	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.308-312	
+S.Galois	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.313-315	
+S1	yes	no	Smoothing		Smoothing	Smoothing	Smoothing	S.88-96 S.287-289 S.316-318	
+S.Orbits	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.245-251	
+S12	yes	no	Smoothing		Smoothing	Smoothing	Smoothing	S.319-337	
+S.Translates	no	no	Smoothing		Smoothing	Smoothing	Smoothing	S.242-244	
+S.Cover	no	yes	GenericCone Smoothing		Smoothing GenericCone	Smoothing GenericCone	Smoothing GenericCone	S.339-344+	
+S.FiniteByCover	no	yes	GenericCone Smoothing		Smoothing GenericCone	Smoothing GenericCone	Smoothing GenericCone	S.339-344+	An additional application of Dickson, independent of bounded polarized types. No other argument here needs this variant.
+S.Formal	no	no	GenericCone Smoothing		Smoothing GenericCone	Smoothing GenericCone	Smoothing GenericCone	S.291-311+ S.322-335+ S.339-344+ S.351-353	The nine printed declarations concern the order, degrees and linear actions. Their geometric inputs and the field descent are separate.
+S.FibreTest	no	no						S.346+	A test of an overly uniform interpretation. The restricted boundary can fail to be log canonical even if it is defined.
+S.OverBase	no	no						S.346+	Additional proof of the needed relative good models for a globally rationally trivial reference adjoint.
+S.FiniteChains	no	no						S.346+	Induction on parameter dimension. The conclusion allows infinitely many other programs and nef markings over a wall.
+S.Cut	no	no						S.346+	Additional proof for an effective rational polyhedral cone on a projective Q-factorial klt Calabi–Yau threefold pair. Does not require a full-dimensional cone.
+S.CutCover	no	yes	GenericCone Smoothing		Smoothing GenericCone	Smoothing GenericCone	Smoothing GenericCone	S.346+	Alternative to the use of Proposition 4.13. Does not assume S1 or finiteness of any unbounded family of polarizations.
+S.Restriction	no	no						S.346+	The boundary is chosen before taking a very general fibre. A fixed finite rational span also permits one common choice.
+S.Chambers	no	no	GenericCone Smoothing		Smoothing GenericCone	Smoothing GenericCone	Smoothing GenericCone	S.346-347	
+S2	yes	yes	GenericCone Smoothing		Smoothing GenericCone	Smoothing GenericCone	Smoothing GenericCone	S.101-104 S.338-345 S.348-350	Does not use polarized finiteness or the finite-index property in S1.
+S.Fixed	no	no						S.362-367	
+S.Kernel	no	no						S.368-369	
+S.Siegel	no	no	CoverCone		CoverCone	CoverCone	CoverCone	S.370-371	
+S.Lifts	no	no	CoverCone		CoverCone	CoverCone	CoverCone	S.372-373	
+S13	yes	no	CoverCone		CoverCone	CoverCone	CoverCone	S.358-361 S.374-380	
+S.Smooth	no	yes	SmoothCone	CoverCone	SmoothCone	SmoothCone	SmoothCone	S.384-385	
+S.Terminal	no	yes	SmoothCone	GenericCone Smoothing	SmoothCone	SmoothCone	SmoothCone	S.386-387	
+S.Klt	no	yes	SmoothCone	CoverCone TerminalCone	SmoothCone	SmoothCone	SmoothCone	S.388-389	
+S.Boundary	no	yes	SmoothCone		SmoothCone	SmoothCone	SmoothCone	S.390	
+S3	yes	yes	SmoothCone		SmoothCone	SmoothCone	SmoothCone	S.105-108 S.381-383 S.391	
+Pair.S	no	no		SmoothCone				S.105-107+	Application to the smooth result in the same candidate proof.
+Q.Scope	no	no						Q.73-79	Compare the real-boundary convention only at the separate extension step.
+Q.Abundance	no	no						Q.97+	
+Q.Sections	no	no						Q.99-103+	
+Q.Primes	no	no						Q.103+	
+Q.Base	no	no						Q.95-104	
+Q.Low	no	no						Q.105-106	
+Q.Small	no	no						Q.107-108	
+Q.Deformation	no	no						Q.109-112	
+Q.Birational	no	no						Q.113-114	
+Q.Surface	no	no						Q.115-119	
+Q.Ratios	no	no						Q.124-125	
+Q.Pencil	no	no						Q.126-127	
+Q.FibreRay	no	no						Q.128+	
+Q.Geometric	no	no						Q.128+	Separate check of descent from the geometric cone theorem.
+Q.Invariant	no	no						Q.128+	
+Q.Centralizer	no	no						Q.128+	
+Q.Components	no	no						Q.128+	
+Q.Obstruction	no	no						Q.128+	
+Q.Galois	no	no						Q.128+	Alternative to the field assertion from the cited papers.
+Q.SurfaceCone	no	no						Q.128+	The modern citation refers back to the earlier source for the smooth case.
+Q3	yes	no						Q.120-123 Q.128-130	
+Q.Mark	no	no						Q.131-132	Retain coefficient bounds and section comparisons. No claim that the transformed pair is klt.
+Q.Model	no	no						Q.146-149	
+Q4	yes	no						Q.142-145 Q.150-152	
+Q.Error	no	no						Q.153-161	
+Q.Compare	no	no						Q.169-176+	
+Q.Strict	no	no						Q.177+	
+Q5	yes	no						Q.162-179	
+Q.Degree	no	no						Q.180-181	
+Q.Contractions	no	no						Q.182-186	
+Q.Lattice	no	no						Q.187-189	
+Q.Big	no	no						Q.190-191	
+Q.Fibres	no	no						Q.192+	
+Q.Vertical	no	no						Q.192+	
+Q.Nonelliptic	no	no						Q.192-197	
+Q.One	no	no						Q.198-204	
+Q.Abel	no	no						Q.208+	
+Q.Rigidity	no	no						Q.214+	
+Q.Dual	no	no						Q.214+	
+Q.Nonvanish	no	no						Q.214+	
+Q.Translate	no	no						Q.214-217	
+Q.Minimal	no	no						Q.218-219	
+Q6	yes	no						Q.210-213 Q.220-222	
+Q.Residue	no	no						Q.230-234+	
+Q.Torsor	no	no						Q.236-240+	
+Q.FibreSpan	no	no						Q.242+	
+Q7	yes	no						Q.223-244	
+Q.Positive	no	no						Q.245-247+	
+Q.Aug	no	no						Q.253+	
+Q.Finite	no	yes	SmoothCone	CoverCone	SmoothCone	SmoothCone	SmoothCone	Q.253-254	Assume the conjecture on the smooth simply connected cover. This is the only branch of Q2 that requires it.
+Q.Veronese	no	no						Q.257-261+	
+Q.Moving	no	no						Q.257-264	
+Q.ByCone	no	yes	TorsionCone		TorsionCone	TorsionCone	TorsionCone	Q.255-256 Q.265-267	
+Q1	yes	no		TorsionCone				Q.80-83 Q.245-248	The two cases are positive Kodaira dimension or Kodaira dimension zero with a positive-irregularity étale cover.
+Q.UnconditionalReal	no	no						Q.74-82+	
+Q2	yes	yes	SmoothCone	TorsionCone	SmoothCone	SmoothCone	SmoothCone	Q.84-87 Q.249-252	The smooth simply connected movable assertion is an assumption here.
+Target	no	no		SmoothCone				Q.84-86+	All Kodaira dimensions on a smooth projective threefold, retaining smoothness of the target.
+Q.Singular	no	yes	SmoothCone	TorsionCone	SmoothCone	SmoothCone	SmoothCone	Q.268+	Conditional in the finite-cover case only.

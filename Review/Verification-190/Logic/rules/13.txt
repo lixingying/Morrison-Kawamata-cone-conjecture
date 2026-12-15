@@ -1,0 +1,6 @@
+12.90.r1 | roadmap | | Describes the proposed recovery of the last direction later. No rank improvement is assumed in Chapter 12.
+12.127.r1 | notation | | Definition of the type matrix.
+13.104.r1 13.170.r1 13.173.r1 | hypothesis | | This normalized convergence condition is an assumption in the last-direction argument.
+13.290.r1 | hypothesis | | The harmonic tuple setting includes the determinant condition in dimension three.
+13.297.r3 13.297.r4 | local | | This paragraph verifies the normalized convergence condition from the fixed tuples.
+13.301.r1 | notation | | The definition of the countable set of heat tests precedes the graph-density proof.

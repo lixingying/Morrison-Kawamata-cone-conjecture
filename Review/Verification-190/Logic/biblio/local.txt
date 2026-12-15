@@ -1,0 +1,10 @@
+M/DegreeCones R/DegreeCones | exact | ../DegreeCones.pdf | Project, 12 December 2026, SHA-256 bc1300067e6ca91d… | Part I is the lattice criterion. Part IV concerns explicit denominators. Part VI develops the polar calculation.
+M/ConeFurther | exact | ../ConeFurther.pdf | Project, 12 December 2026, SHA-256 4756c8c090a24918… | The volume starts the Hodge lattice criterion on p. 42. The note continues past p. 48. Part C is a separate determinant argument.
+M/ConeResearch | exact | ../ConeResearch.pdf | Project, 12 December 2026, SHA-256 eb0f85072c24f8d4… | The cited title is Part VI, pp. 35–43 of the volume on Calabi–Yau threefolds.
+M/FlopChains | exact | ../FlopChains.pdf | Project, 12 December 2026, SHA-256 6667495953744c05… | Parts II and V are distinct. The supplied pp. 14–26 locate the former.
+M/RankTwoFlow | exact | ../RankTwoFlow.pdf | Project, 12 December 2026, SHA-256 ba427d80444f6769… | Research Note III. Its assumptions include Picard number two.
+M/EulerCones | exact | ../EulerCones.pdf | Project, 12 December 2026, SHA-256 5034420005c1f704… | Part VIII is explicitly marked exploratory.
+M/ThreefoldTests | exact | ../ThreefoldTests.pdf | Project, 12 December 2026, SHA-256 4e1b3d2c019f75be… | The local volume identifies the separate companion papers.
+R/ConeConjecture S/ConeConjecture | exact | ../ConeConjecture.pdf | Project, 12 December 2026, SHA-256 be53b9ce7f061cc6… | Checked the finite quotient note in the local volume. There is no assumption here that an unpublished assertion has been certified.
+M/OAI | exact | ../../openai_math/math/preprints/Numerical-Semiampleness-of-Nef-Adjoint-Divisors-October-3-2026/paper.pdf | OpenAI, local 3 October 2026 preprint, SHA-256 b3f337e5dc5b1eda… | Identified from the local copy of the named repository and its source. This comparison does not verify the present availability of the remote repository.
+M/DegreeSupplements | exact | ../DegreeSupplements.pdf | Project, 12 December 2026, SHA-256 1236b90a16c88921… | Part H, pp. 70–79 of the volume. The lattice discussion is on p. 71.

@@ -1,0 +1,11 @@
+3.1 | holds | 98-102 | Compute the cup square on the single prescribed model. At each normalized interior point the nef computation has at least that square pairing, so 2y_P(D)²=G_P(D,D)+PD²>0. The normalized section of the convex open cone is connected. Its common sign is nonnegative against the whole closed dual by density of the interior. Bipolarity then gives membership in C with that sign. A vanishing real square on the fixed model implies the hypothesis there without requiring invariance under flops.
+<1.2 | holds | 98-100 | The inequality is the maximum over all models at the given P. No nefness of P on the fixed Y is required. Positive definiteness applies to every nonzero D in the given real space.
+<1.Dual | holds | 102 | Every open dual direction corresponds to a positive multiple of y_P at some normalized interior point. This argument did not assume a bound on b.
+<1.Degree | holds | 102 | For the last assertion D is integral and nonzero, so the chosen sign is one of the lattice classes defining b. Neither an effective multiple nor primitivity is required.
+3.Prime | holds | 117-119 | Set a=y_P(D). Then 2a²+10a≤4a² once a≥5. Use a threshold at least the larger of 5 and the threshold of 2.3. This gives a uniform norm bound on each prime at an ample point.
+<2.3 | holds | 117 | Work on the smooth simply connected marked model with trivial canonical class where P is ample and normalized. Each prime there meets the hypotheses of the intersection estimate.
+<1.Degree | holds | 117-119 | Every such prime gives a nonzero integral member of C, so a≥b(P)>0.
+3.2 | holds | 121 | Extend the prime bound by the triangle inequality and closure at ample points. Local continuity reaches the walls inside the strict range. Apply the radius and cubic estimate after raising the threshold. Constants are uniform in the marked model.
+<3.Prime | holds | 121 | The constant two is independent of the prime and the model. This discharges input B on normalized ample points.
+<1.4 | holds | 121 | The sole conjectural hypothesis of that implication is B, now proved with K=2. Its conclusion includes every incident cubic, even on walls.
+<1.Prime | holds | 121 | The extension uses ample approximants in a marked nef chamber with b strictly above the same threshold by continuity. Common second jets identify the norm at a wall.

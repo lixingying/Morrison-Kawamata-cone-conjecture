@@ -1,0 +1,289 @@
+Choice	Step	Prerequisites	Changes in proof	Replacements	Mathematical defects	Defects after repairs	Outstanding records	Additional wrong locator uses	New prerequisites	Removed prerequisites
+original	7.12	69	0					7.459.c1.1		
+original	10.1	60	0		10.4 10.Strip>10.4					
+original	14.1	236	0							
+original	19.1	188	0							
+original	24.2	617	0		10.4 10.Strip>10.4					
+original	25.Cone	861	0		10.4 10.Strip>10.4			7.459.c1.1		
+original	25.7	870	0		10.4 10.Strip>10.4			7.459.c1.1		
+original	R1	69	0							
+original	S2	40	0							
+original	S3	76	0							
+original	Q1	48	0							
+original	Q2	60	0							
+original	Q.UnconditionalReal	53	0							
+original	Pair.R	929	0		10.4 10.Strip>10.4			7.459.c1.1		
+original	Pair.S	938	0		10.4 10.Strip>10.4			7.459.c1.1		
+original	Target	926	0		10.4 10.Strip>10.4			7.459.c1.1		
+flag	7.12	69	0					7.459.c1.1		
+flag	10.1	60	0		10.4 10.Strip>10.4					
+flag	14.1	236	0							
+flag	19.1	188	0							
+flag	24.2	617	0		10.4 10.Strip>10.4					
+flag	25.Cone	865	1	2.EqualDegree>2.Flag	10.4 10.Strip>10.4			7.459.c1.1	2.SlopeZero 2.TwoDegrees 2.Nodes 2.EqualDegree	
+flag	25.7	874	1	2.EqualDegree>2.Flag	10.4 10.Strip>10.4			7.459.c1.1	2.SlopeZero 2.TwoDegrees 2.Nodes 2.EqualDegree	
+flag	R1	69	0							
+flag	S2	40	0							
+flag	S3	76	0							
+flag	Q1	48	0							
+flag	Q2	60	0							
+flag	Q.UnconditionalReal	53	0							
+flag	Pair.R	933	1	2.EqualDegree>2.Flag	10.4 10.Strip>10.4			7.459.c1.1	2.SlopeZero 2.TwoDegrees 2.Nodes 2.EqualDegree	
+flag	Pair.S	942	1	2.EqualDegree>2.Flag	10.4 10.Strip>10.4			7.459.c1.1	2.SlopeZero 2.TwoDegrees 2.Nodes 2.EqualDegree	
+flag	Target	930	1	2.EqualDegree>2.Flag	10.4 10.Strip>10.4			7.459.c1.1	2.SlopeZero 2.TwoDegrees 2.Nodes 2.EqualDegree	
+sobolev	7.12	72	1	4.DirectSobolev>4.Sobolev				7.459.c1.1	4.Maximal 4.RadialIntegral 4.DirectSobolev	
+sobolev	10.1	63	1	4.DirectSobolev>4.Sobolev	10.4 10.Strip>10.4				4.Maximal 4.RadialIntegral 4.DirectSobolev	
+sobolev	14.1	236	0							
+sobolev	19.1	188	0							
+sobolev	24.2	620	1	4.DirectSobolev>4.Sobolev	10.4 10.Strip>10.4				4.Maximal 4.RadialIntegral 4.DirectSobolev	
+sobolev	25.Cone	864	1	4.DirectSobolev>4.Sobolev	10.4 10.Strip>10.4			7.459.c1.1	4.Maximal 4.RadialIntegral 4.DirectSobolev	
+sobolev	25.7	873	1	4.DirectSobolev>4.Sobolev	10.4 10.Strip>10.4			7.459.c1.1	4.Maximal 4.RadialIntegral 4.DirectSobolev	
+sobolev	R1	69	0							
+sobolev	S2	40	0							
+sobolev	S3	76	0							
+sobolev	Q1	48	0							
+sobolev	Q2	60	0							
+sobolev	Q.UnconditionalReal	53	0							
+sobolev	Pair.R	932	1	4.DirectSobolev>4.Sobolev	10.4 10.Strip>10.4			7.459.c1.1	4.Maximal 4.RadialIntegral 4.DirectSobolev	
+sobolev	Pair.S	941	1	4.DirectSobolev>4.Sobolev	10.4 10.Strip>10.4			7.459.c1.1	4.Maximal 4.RadialIntegral 4.DirectSobolev	
+sobolev	Target	929	1	4.DirectSobolev>4.Sobolev	10.4 10.Strip>10.4			7.459.c1.1	4.Maximal 4.RadialIntegral 4.DirectSobolev	
+fixed	7.12	69	0					7.459.c1.1		
+fixed	10.1	60	0		10.4 10.Strip>10.4					
+fixed	14.1	236	0							
+fixed	19.1	188	0							
+fixed	24.2	617	0		10.4 10.Strip>10.4					
+fixed	25.Cone	862	1	1.PrimeTest>1.Dual	10.4 10.Strip>10.4			7.459.c1.1	1.PrimeTest	
+fixed	25.7	871	1	1.PrimeTest>1.Dual	10.4 10.Strip>10.4			7.459.c1.1	1.PrimeTest	
+fixed	R1	69	0							
+fixed	S2	40	0							
+fixed	S3	76	0							
+fixed	Q1	48	0							
+fixed	Q2	60	0							
+fixed	Q.UnconditionalReal	53	0							
+fixed	Pair.R	930	1	1.PrimeTest>1.Dual	10.4 10.Strip>10.4			7.459.c1.1	1.PrimeTest	
+fixed	Pair.S	939	1	1.PrimeTest>1.Dual	10.4 10.Strip>10.4			7.459.c1.1	1.PrimeTest	
+fixed	Target	927	1	1.PrimeTest>1.Dual	10.4 10.Strip>10.4			7.459.c1.1	1.PrimeTest	
+sign	7.12	69	0					7.459.c1.1		
+sign	10.1	60	0		10.4 10.Strip>10.4					
+sign	14.1	236	0							
+sign	19.1	188	0							
+sign	24.2	617	0		10.4 10.Strip>10.4					
+sign	25.Cone	862	4	1.SurfaceSign>1.Graph 1.SurfaceSign>2.Conductor 1.SurfaceSign>2.7 1.SurfaceSign>2.Curves	10.4 10.Strip>10.4			7.459.c1.1	1.SurfaceSign	
+sign	25.7	871	4	1.SurfaceSign>1.Graph 1.SurfaceSign>2.Conductor 1.SurfaceSign>2.7 1.SurfaceSign>2.Curves	10.4 10.Strip>10.4			7.459.c1.1	1.SurfaceSign	
+sign	R1	69	0							
+sign	S2	40	0							
+sign	S3	76	0							
+sign	Q1	49	3	1.SurfaceSign>Q.Small 1.SurfaceSign>Q.Error 1.SurfaceSign>Q.Minimal					1.SurfaceSign	
+sign	Q2	61	3	1.SurfaceSign>Q.Small 1.SurfaceSign>Q.Error 1.SurfaceSign>Q.Minimal					1.SurfaceSign	
+sign	Q.UnconditionalReal	54	3	1.SurfaceSign>Q.Small 1.SurfaceSign>Q.Error 1.SurfaceSign>Q.Minimal					1.SurfaceSign	
+sign	Pair.R	930	4	1.SurfaceSign>1.Graph 1.SurfaceSign>2.Conductor 1.SurfaceSign>2.7 1.SurfaceSign>2.Curves	10.4 10.Strip>10.4			7.459.c1.1	1.SurfaceSign	
+sign	Pair.S	939	4	1.SurfaceSign>1.Graph 1.SurfaceSign>2.Conductor 1.SurfaceSign>2.7 1.SurfaceSign>2.Curves	10.4 10.Strip>10.4			7.459.c1.1	1.SurfaceSign	
+sign	Target	927	7	1.SurfaceSign>1.Graph 1.SurfaceSign>2.Conductor 1.SurfaceSign>2.7 1.SurfaceSign>2.Curves 1.SurfaceSign>Q.Small 1.SurfaceSign>Q.Error 1.SurfaceSign>Q.Minimal	10.4 10.Strip>10.4			7.459.c1.1	1.SurfaceSign	
+cofactor	7.12	76	1	7.Bootstrap>7.Extension				7.459.c1.1	7.Cutoff 7.Directions 7.Flux 7.Level 7.Removal 7.Decay 7.Bootstrap	
+cofactor	10.1	60	0		10.4 10.Strip>10.4					
+cofactor	14.1	236	0							
+cofactor	19.1	188	0							
+cofactor	24.2	617	0		10.4 10.Strip>10.4					
+cofactor	25.Cone	868	1	7.Bootstrap>7.Extension	10.4 10.Strip>10.4			7.459.c1.1	7.Cutoff 7.Directions 7.Flux 7.Level 7.Removal 7.Decay 7.Bootstrap	
+cofactor	25.7	877	1	7.Bootstrap>7.Extension	10.4 10.Strip>10.4			7.459.c1.1	7.Cutoff 7.Directions 7.Flux 7.Level 7.Removal 7.Decay 7.Bootstrap	
+cofactor	R1	69	0							
+cofactor	S2	40	0							
+cofactor	S3	76	0							
+cofactor	Q1	48	0							
+cofactor	Q2	60	0							
+cofactor	Q.UnconditionalReal	53	0							
+cofactor	Pair.R	936	1	7.Bootstrap>7.Extension	10.4 10.Strip>10.4			7.459.c1.1	7.Cutoff 7.Directions 7.Flux 7.Level 7.Removal 7.Decay 7.Bootstrap	
+cofactor	Pair.S	945	1	7.Bootstrap>7.Extension	10.4 10.Strip>10.4			7.459.c1.1	7.Cutoff 7.Directions 7.Flux 7.Level 7.Removal 7.Decay 7.Bootstrap	
+cofactor	Target	933	1	7.Bootstrap>7.Extension	10.4 10.Strip>10.4			7.459.c1.1	7.Cutoff 7.Directions 7.Flux 7.Level 7.Removal 7.Decay 7.Bootstrap	
+band	7.12	70	1	7.Comparison>7.5				7.459.c1.1	7.Contractible 7.Comparison	7.Triangulation
+band	10.1	60	0		10.4 10.Strip>10.4					
+band	14.1	236	0							
+band	19.1	188	0							
+band	24.2	617	0		10.4 10.Strip>10.4					
+band	25.Cone	864	2	7.Comparison>7.5 7.MoveSupport>7.11	10.4 10.Strip>10.4			7.459.c1.1	7.Contractible 7.Comparison 7.Shrink 7.MoveSupport	7.Triangulation
+band	25.7	873	2	7.Comparison>7.5 7.MoveSupport>7.11	10.4 10.Strip>10.4			7.459.c1.1	7.Contractible 7.Comparison 7.Shrink 7.MoveSupport	7.Triangulation
+band	R1	69	0							
+band	S2	40	0							
+band	S3	76	0							
+band	Q1	48	0							
+band	Q2	60	0							
+band	Q.UnconditionalReal	53	0							
+band	Pair.R	932	2	7.Comparison>7.5 7.MoveSupport>7.11	10.4 10.Strip>10.4			7.459.c1.1	7.Contractible 7.Comparison 7.Shrink 7.MoveSupport	7.Triangulation
+band	Pair.S	941	2	7.Comparison>7.5 7.MoveSupport>7.11	10.4 10.Strip>10.4			7.459.c1.1	7.Contractible 7.Comparison 7.Shrink 7.MoveSupport	7.Triangulation
+band	Target	929	2	7.Comparison>7.5 7.MoveSupport>7.11	10.4 10.Strip>10.4			7.459.c1.1	7.Contractible 7.Comparison 7.Shrink 7.MoveSupport	7.Triangulation
+criterion	7.12	70	1	7.Criterion>7.Stein					7.Criterion	
+criterion	10.1	60	0		10.4 10.Strip>10.4					
+criterion	14.1	236	0							
+criterion	19.1	188	0							
+criterion	24.2	617	0		10.4 10.Strip>10.4					
+criterion	25.Cone	862	1	7.Criterion>7.Stein	10.4 10.Strip>10.4				7.Criterion	
+criterion	25.7	871	1	7.Criterion>7.Stein	10.4 10.Strip>10.4				7.Criterion	
+criterion	R1	69	0							
+criterion	S2	40	0							
+criterion	S3	76	0							
+criterion	Q1	48	0							
+criterion	Q2	60	0							
+criterion	Q.UnconditionalReal	53	0							
+criterion	Pair.R	930	1	7.Criterion>7.Stein	10.4 10.Strip>10.4				7.Criterion	
+criterion	Pair.S	939	1	7.Criterion>7.Stein	10.4 10.Strip>10.4				7.Criterion	
+criterion	Target	927	1	7.Criterion>7.Stein	10.4 10.Strip>10.4				7.Criterion	
+strip	7.12	69	0					7.459.c1.1		
+strip	10.1	59	1	10.Direct>10.One					10.Direct	10.Support 10.4
+strip	14.1	236	0							
+strip	19.1	188	0							
+strip	24.2	616	1	10.Direct>10.One					10.Direct	10.Support 10.4
+strip	25.Cone	860	1	10.Direct>10.One				7.459.c1.1	10.Direct	10.Support 10.4
+strip	25.7	869	1	10.Direct>10.One				7.459.c1.1	10.Direct	10.Support 10.4
+strip	R1	69	0							
+strip	S2	40	0							
+strip	S3	76	0							
+strip	Q1	48	0							
+strip	Q2	60	0							
+strip	Q.UnconditionalReal	53	0							
+strip	Pair.R	928	1	10.Direct>10.One				7.459.c1.1	10.Direct	10.Support 10.4
+strip	Pair.S	937	1	10.Direct>10.One				7.459.c1.1	10.Direct	10.Support 10.4
+strip	Target	925	1	10.Direct>10.One				7.459.c1.1	10.Direct	10.Support 10.4
+regularity	7.12	69	0					7.459.c1.1		
+regularity	10.1	60	0		10.4 10.Strip>10.4					
+regularity	14.1	243	6	14.DirectSign>14.Sign 14.TraceForms>14.TestForms 14.TraceForms>14.Stokes 14.Seed>14.Coordinates 14.Holes>14.WeakMetric 14.Elliptic>14.Schauder					14.Seed 14.FrameScales 14.UnitSign 14.GoodSign 14.SignEnergy 14.DirectSign 14.Holes 14.Elliptic	14.SourceChart
+regularity	19.1	188	0							
+regularity	24.2	624	6	14.DirectSign>14.Sign 14.TraceForms>14.TestForms 14.TraceForms>14.Stokes 14.Seed>14.Coordinates 14.Holes>14.WeakMetric 14.Elliptic>14.Schauder	10.4 10.Strip>10.4				14.Seed 14.FrameScales 14.UnitSign 14.GoodSign 14.SignEnergy 14.DirectSign 14.Holes 14.Elliptic	14.SourceChart
+regularity	25.Cone	868	6	14.DirectSign>14.Sign 14.TraceForms>14.TestForms 14.TraceForms>14.Stokes 14.Seed>14.Coordinates 14.Holes>14.WeakMetric 14.Elliptic>14.Schauder	10.4 10.Strip>10.4			7.459.c1.1	14.Seed 14.FrameScales 14.UnitSign 14.GoodSign 14.SignEnergy 14.DirectSign 14.Holes 14.Elliptic	14.SourceChart
+regularity	25.7	877	6	14.DirectSign>14.Sign 14.TraceForms>14.TestForms 14.TraceForms>14.Stokes 14.Seed>14.Coordinates 14.Holes>14.WeakMetric 14.Elliptic>14.Schauder	10.4 10.Strip>10.4			7.459.c1.1	14.Seed 14.FrameScales 14.UnitSign 14.GoodSign 14.SignEnergy 14.DirectSign 14.Holes 14.Elliptic	14.SourceChart
+regularity	R1	69	0							
+regularity	S2	40	0							
+regularity	S3	76	0							
+regularity	Q1	48	0							
+regularity	Q2	60	0							
+regularity	Q.UnconditionalReal	53	0							
+regularity	Pair.R	936	6	14.DirectSign>14.Sign 14.TraceForms>14.TestForms 14.TraceForms>14.Stokes 14.Seed>14.Coordinates 14.Holes>14.WeakMetric 14.Elliptic>14.Schauder	10.4 10.Strip>10.4			7.459.c1.1	14.Seed 14.FrameScales 14.UnitSign 14.GoodSign 14.SignEnergy 14.DirectSign 14.Holes 14.Elliptic	14.SourceChart
+regularity	Pair.S	945	6	14.DirectSign>14.Sign 14.TraceForms>14.TestForms 14.TraceForms>14.Stokes 14.Seed>14.Coordinates 14.Holes>14.WeakMetric 14.Elliptic>14.Schauder	10.4 10.Strip>10.4			7.459.c1.1	14.Seed 14.FrameScales 14.UnitSign 14.GoodSign 14.SignEnergy 14.DirectSign 14.Holes 14.Elliptic	14.SourceChart
+regularity	Target	933	6	14.DirectSign>14.Sign 14.TraceForms>14.TestForms 14.TraceForms>14.Stokes 14.Seed>14.Coordinates 14.Holes>14.WeakMetric 14.Elliptic>14.Schauder	10.4 10.Strip>10.4			7.459.c1.1	14.Seed 14.FrameScales 14.UnitSign 14.GoodSign 14.SignEnergy 14.DirectSign 14.Holes 14.Elliptic	14.SourceChart
+trace	7.12	69	0					7.459.c1.1		
+trace	10.1	60	0		10.4 10.Strip>10.4					
+trace	14.1	236	0							
+trace	19.1	189	1	19.ZeroTrace>19.Normal					19.ZeroTrace	
+trace	24.2	618	1	19.ZeroTrace>19.Normal	10.4 10.Strip>10.4				19.ZeroTrace	
+trace	25.Cone	862	1	19.ZeroTrace>19.Normal	10.4 10.Strip>10.4			7.459.c1.1	19.ZeroTrace	
+trace	25.7	871	1	19.ZeroTrace>19.Normal	10.4 10.Strip>10.4			7.459.c1.1	19.ZeroTrace	
+trace	R1	69	0							
+trace	S2	40	0							
+trace	S3	76	0							
+trace	Q1	48	0							
+trace	Q2	60	0							
+trace	Q.UnconditionalReal	53	0							
+trace	Pair.R	930	1	19.ZeroTrace>19.Normal	10.4 10.Strip>10.4			7.459.c1.1	19.ZeroTrace	
+trace	Pair.S	939	1	19.ZeroTrace>19.Normal	10.4 10.Strip>10.4			7.459.c1.1	19.ZeroTrace	
+trace	Target	927	1	19.ZeroTrace>19.Normal	10.4 10.Strip>10.4			7.459.c1.1	19.ZeroTrace	
+wall	7.12	69	0					7.459.c1.1		
+wall	10.1	60	0		10.4 10.Strip>10.4					
+wall	14.1	236	0							
+wall	19.1	188	0							
+wall	24.2	617	0		10.4 10.Strip>10.4					
+wall	25.Cone	863	1	25.Second>25.Wall	10.4 10.Strip>10.4			7.459.c1.1	25.Approx 25.Identify 25.Second	25.Home
+wall	25.7	872	1	25.Second>25.Wall	10.4 10.Strip>10.4			7.459.c1.1	25.Approx 25.Identify 25.Second	25.Home
+wall	R1	69	0							
+wall	S2	40	0							
+wall	S3	76	0							
+wall	Q1	48	0							
+wall	Q2	60	0							
+wall	Q.UnconditionalReal	53	0							
+wall	Pair.R	931	1	25.Second>25.Wall	10.4 10.Strip>10.4			7.459.c1.1	25.Approx 25.Identify 25.Second	25.Home
+wall	Pair.S	940	1	25.Second>25.Wall	10.4 10.Strip>10.4			7.459.c1.1	25.Approx 25.Identify 25.Second	25.Home
+wall	Target	928	1	25.Second>25.Wall	10.4 10.Strip>10.4			7.459.c1.1	25.Approx 25.Identify 25.Second	25.Home
+residue	7.12	69	0					7.459.c1.1		
+residue	10.1	60	0		10.4 10.Strip>10.4					
+residue	14.1	236	0							
+residue	19.1	188	0							
+residue	24.2	617	0		10.4 10.Strip>10.4					
+residue	25.Cone	861	0		10.4 10.Strip>10.4			7.459.c1.1		
+residue	25.7	870	0		10.4 10.Strip>10.4			7.459.c1.1		
+residue	R1	69	1	R.Residue>R.Separate					R.Residue	R.Inversion
+residue	S2	40	1	R.Residue>S.Valuation					R.Residue	R.Inversion
+residue	S3	76	1	R.Residue>S.Valuation					R.Residue	R.Inversion
+residue	Q1	48	0							
+residue	Q2	60	0							
+residue	Q.UnconditionalReal	53	0							
+residue	Pair.R	929	1	R.Residue>R.Separate	10.4 10.Strip>10.4			7.459.c1.1	R.Residue	R.Inversion
+residue	Pair.S	938	1	R.Residue>S.Valuation	10.4 10.Strip>10.4			7.459.c1.1	R.Residue	R.Inversion
+residue	Target	926	0		10.4 10.Strip>10.4			7.459.c1.1		
+density	7.12	69	0					7.459.c1.1		
+density	10.1	60	0		10.4 10.Strip>10.4					
+density	14.1	236	0							
+density	19.1	188	0							
+density	24.2	617	0		10.4 10.Strip>10.4					
+density	25.Cone	861	0		10.4 10.Strip>10.4			7.459.c1.1		
+density	25.7	870	0		10.4 10.Strip>10.4			7.459.c1.1		
+density	R1	69	2	R.Density>R.Kernel R.Density>R.Lifts					R.Density	R.Connected
+density	S2	40	0							
+density	S3	76	3	R.Density>R.Kernel R.Density>R.Lifts R.Density>S.Kernel					R.Density	R.Connected
+density	Q1	50	1	R.Density>Q.Rigidity					R.Torsion R.Density	
+density	Q2	61	3	R.Density>R.Kernel R.Density>R.Lifts R.Density>Q.Rigidity					R.Torsion R.Density	R.Connected
+density	Q.UnconditionalReal	55	1	R.Density>Q.Rigidity					R.Torsion R.Density	
+density	Pair.R	929	2	R.Density>R.Kernel R.Density>R.Lifts	10.4 10.Strip>10.4			7.459.c1.1	R.Density	R.Connected
+density	Pair.S	938	3	R.Density>R.Kernel R.Density>R.Lifts R.Density>S.Kernel	10.4 10.Strip>10.4			7.459.c1.1	R.Density	R.Connected
+density	Target	927	3	R.Density>R.Kernel R.Density>R.Lifts R.Density>Q.Rigidity	10.4 10.Strip>10.4			7.459.c1.1	R.Torsion R.Density	R.Connected
+cut	7.12	69	0					7.459.c1.1		
+cut	10.1	60	0		10.4 10.Strip>10.4					
+cut	14.1	236	0							
+cut	19.1	188	0							
+cut	24.2	617	0		10.4 10.Strip>10.4					
+cut	25.Cone	861	0		10.4 10.Strip>10.4			7.459.c1.1		
+cut	25.7	870	0		10.4 10.Strip>10.4			7.459.c1.1		
+cut	R1	69	0							
+cut	S2	44	1	S.CutCover>S2					R.Transport R.Torsion S.OverBase S.FiniteChains S.Cut S.CutCover	S.Restriction S.Chambers
+cut	S3	78	1	S.CutCover>S2					S.OverBase S.FiniteChains S.Cut S.CutCover	S.Restriction S.Chambers
+cut	Q1	48	0							
+cut	Q2	60	0							
+cut	Q.UnconditionalReal	53	0							
+cut	Pair.R	929	0		10.4 10.Strip>10.4			7.459.c1.1		
+cut	Pair.S	940	1	S.CutCover>S2	10.4 10.Strip>10.4			7.459.c1.1	S.OverBase S.FiniteChains S.Cut S.CutCover	S.Restriction S.Chambers
+cut	Target	926	0		10.4 10.Strip>10.4			7.459.c1.1		
+field	7.12	69	0					7.459.c1.1		
+field	10.1	60	0		10.4 10.Strip>10.4					
+field	14.1	236	0							
+field	19.1	188	0							
+field	24.2	617	0		10.4 10.Strip>10.4					
+field	25.Cone	861	0		10.4 10.Strip>10.4			7.459.c1.1		
+field	25.7	870	0		10.4 10.Strip>10.4			7.459.c1.1		
+field	R1	69	0							
+field	S2	40	0							
+field	S3	76	0							
+field	Q1	53	1	Q.Galois>Q3					Q.Geometric Q.Invariant Q.Centralizer Q.Components Q.Obstruction Q.Galois	Q.SurfaceCone
+field	Q2	65	1	Q.Galois>Q3					Q.Geometric Q.Invariant Q.Centralizer Q.Components Q.Obstruction Q.Galois	Q.SurfaceCone
+field	Q.UnconditionalReal	58	1	Q.Galois>Q3					Q.Geometric Q.Invariant Q.Centralizer Q.Components Q.Obstruction Q.Galois	Q.SurfaceCone
+field	Pair.R	929	0		10.4 10.Strip>10.4			7.459.c1.1		
+field	Pair.S	938	0		10.4 10.Strip>10.4			7.459.c1.1		
+field	Target	931	1	Q.Galois>Q3	10.4 10.Strip>10.4			7.459.c1.1	Q.Geometric Q.Invariant Q.Centralizer Q.Components Q.Obstruction Q.Galois	Q.SurfaceCone
+duality	7.12	69	0					7.459.c1.1		
+duality	10.1	60	0		10.4 10.Strip>10.4					
+duality	14.1	236	0							
+duality	19.1	188	0							
+duality	24.2	617	0		10.4 10.Strip>10.4					
+duality	25.Cone	861	0		10.4 10.Strip>10.4			7.459.c1.1		
+duality	25.7	870	0		10.4 10.Strip>10.4			7.459.c1.1		
+duality	R1	69	0							
+duality	S2	40	0							
+duality	S3	76	0							
+duality	Q1	48	1	Q.Dual>Q.Translate					Q.Dual	Q.Nonvanish
+duality	Q2	60	1	Q.Dual>Q.Translate					Q.Dual	Q.Nonvanish
+duality	Q.UnconditionalReal	53	1	Q.Dual>Q.Translate					Q.Dual	Q.Nonvanish
+duality	Pair.R	929	0		10.4 10.Strip>10.4			7.459.c1.1		
+duality	Pair.S	938	0		10.4 10.Strip>10.4			7.459.c1.1		
+duality	Target	926	1	Q.Dual>Q.Translate	10.4 10.Strip>10.4			7.459.c1.1	Q.Dual	Q.Nonvanish
+all	7.12	81	4	4.DirectSobolev>4.Sobolev 7.Bootstrap>7.Extension 7.Comparison>7.5 7.Criterion>7.Stein					4.Maximal 4.RadialIntegral 4.DirectSobolev 7.Cutoff 7.Directions 7.Flux 7.Level 7.Removal 7.Decay 7.Bootstrap 7.Contractible 7.Comparison 7.Criterion	7.Triangulation
+all	10.1	62	2	4.DirectSobolev>4.Sobolev 10.Direct>10.One					4.Maximal 4.RadialIntegral 4.DirectSobolev 10.Direct	10.Support 10.4
+all	14.1	243	6	14.DirectSign>14.Sign 14.TraceForms>14.TestForms 14.TraceForms>14.Stokes 14.Seed>14.Coordinates 14.Holes>14.WeakMetric 14.Elliptic>14.Schauder					14.Seed 14.FrameScales 14.UnitSign 14.GoodSign 14.SignEnergy 14.DirectSign 14.Holes 14.Elliptic	14.SourceChart
+all	19.1	189	1	19.ZeroTrace>19.Normal					19.ZeroTrace	
+all	24.2	627	9	4.DirectSobolev>4.Sobolev 10.Direct>10.One 14.DirectSign>14.Sign 14.TraceForms>14.TestForms 14.TraceForms>14.Stokes 14.Seed>14.Coordinates 14.Holes>14.WeakMetric 14.Elliptic>14.Schauder 19.ZeroTrace>19.Normal					4.Maximal 4.RadialIntegral 4.DirectSobolev 10.Direct 14.Seed 14.FrameScales 14.UnitSign 14.GoodSign 14.SignEnergy 14.DirectSign 14.Holes 14.Elliptic 19.ZeroTrace	10.Support 10.4 14.SourceChart
+all	25.Cone	890	20	2.EqualDegree>2.Flag 4.DirectSobolev>4.Sobolev 1.PrimeTest>1.Dual 1.SurfaceSign>1.Graph 1.SurfaceSign>2.Conductor 1.SurfaceSign>2.7 1.SurfaceSign>2.Curves 7.Bootstrap>7.Extension 7.Comparison>7.5 7.MoveSupport>7.11 7.Criterion>7.Stein 10.Direct>10.One 14.DirectSign>14.Sign 14.TraceForms>14.TestForms 14.TraceForms>14.Stokes 14.Seed>14.Coordinates 14.Holes>14.WeakMetric 14.Elliptic>14.Schauder 19.ZeroTrace>19.Normal 25.Second>25.Wall					1.SurfaceSign 1.PrimeTest 2.SlopeZero 2.TwoDegrees 2.Nodes 2.EqualDegree 4.Maximal 4.RadialIntegral 4.DirectSobolev 7.Cutoff 7.Directions 7.Flux 7.Level 7.Removal 7.Decay 7.Bootstrap 7.Contractible 7.Comparison 7.Shrink 7.MoveSupport 7.Criterion 10.Direct 14.Seed 14.FrameScales 14.UnitSign 14.GoodSign 14.SignEnergy 14.DirectSign 14.Holes 14.Elliptic 19.ZeroTrace 25.Approx 25.Identify 25.Second	7.Triangulation 10.Support 10.4 14.SourceChart 25.Home
+all	25.7	899	20	2.EqualDegree>2.Flag 4.DirectSobolev>4.Sobolev 1.PrimeTest>1.Dual 1.SurfaceSign>1.Graph 1.SurfaceSign>2.Conductor 1.SurfaceSign>2.7 1.SurfaceSign>2.Curves 7.Bootstrap>7.Extension 7.Comparison>7.5 7.MoveSupport>7.11 7.Criterion>7.Stein 10.Direct>10.One 14.DirectSign>14.Sign 14.TraceForms>14.TestForms 14.TraceForms>14.Stokes 14.Seed>14.Coordinates 14.Holes>14.WeakMetric 14.Elliptic>14.Schauder 19.ZeroTrace>19.Normal 25.Second>25.Wall					1.SurfaceSign 1.PrimeTest 2.SlopeZero 2.TwoDegrees 2.Nodes 2.EqualDegree 4.Maximal 4.RadialIntegral 4.DirectSobolev 7.Cutoff 7.Directions 7.Flux 7.Level 7.Removal 7.Decay 7.Bootstrap 7.Contractible 7.Comparison 7.Shrink 7.MoveSupport 7.Criterion 10.Direct 14.Seed 14.FrameScales 14.UnitSign 14.GoodSign 14.SignEnergy 14.DirectSign 14.Holes 14.Elliptic 19.ZeroTrace 25.Approx 25.Identify 25.Second	7.Triangulation 10.Support 10.4 14.SourceChart 25.Home
+all	R1	69	3	R.Residue>R.Separate R.Density>R.Kernel R.Density>R.Lifts					R.Residue R.Density	R.Inversion R.Connected
+all	S2	44	2	R.Residue>S.Valuation S.CutCover>S2					R.Residue R.Transport R.Torsion S.OverBase S.FiniteChains S.Cut S.CutCover	R.Inversion S.Restriction S.Chambers
+all	S3	78	5	R.Residue>S.Valuation R.Density>R.Kernel R.Density>R.Lifts R.Density>S.Kernel S.CutCover>S2					R.Residue R.Density S.OverBase S.FiniteChains S.Cut S.CutCover	R.Inversion R.Connected S.Restriction S.Chambers
+all	Q1	56	7	1.SurfaceSign>Q.Small 1.SurfaceSign>Q.Error 1.SurfaceSign>Q.Minimal R.Density>Q.Geometric R.Density>Q.Rigidity Q.Galois>Q3 Q.Dual>Q.Translate					1.SurfaceSign R.Torsion R.Density Q.Geometric Q.Invariant Q.Centralizer Q.Components Q.Obstruction Q.Galois Q.Dual	Q.SurfaceCone Q.Nonvanish
+all	Q2	67	9	1.SurfaceSign>Q.Small 1.SurfaceSign>Q.Error 1.SurfaceSign>Q.Minimal R.Density>R.Kernel R.Density>R.Lifts R.Density>Q.Geometric R.Density>Q.Rigidity Q.Galois>Q3 Q.Dual>Q.Translate					1.SurfaceSign R.Torsion R.Density Q.Geometric Q.Invariant Q.Centralizer Q.Components Q.Obstruction Q.Galois Q.Dual	R.Connected Q.SurfaceCone Q.Nonvanish
+all	Q.UnconditionalReal	61	7	1.SurfaceSign>Q.Small 1.SurfaceSign>Q.Error 1.SurfaceSign>Q.Minimal R.Density>Q.Geometric R.Density>Q.Rigidity Q.Galois>Q3 Q.Dual>Q.Translate					1.SurfaceSign R.Torsion R.Density Q.Geometric Q.Invariant Q.Centralizer Q.Components Q.Obstruction Q.Galois Q.Dual	Q.SurfaceCone Q.Nonvanish
+all	Pair.R	958	23	2.EqualDegree>2.Flag 4.DirectSobolev>4.Sobolev 1.PrimeTest>1.Dual 1.SurfaceSign>1.Graph 1.SurfaceSign>2.Conductor 1.SurfaceSign>2.7 1.SurfaceSign>2.Curves 7.Bootstrap>7.Extension 7.Comparison>7.5 7.MoveSupport>7.11 7.Criterion>7.Stein 10.Direct>10.One 14.DirectSign>14.Sign 14.TraceForms>14.TestForms 14.TraceForms>14.Stokes 14.Seed>14.Coordinates 14.Holes>14.WeakMetric 14.Elliptic>14.Schauder 19.ZeroTrace>19.Normal 25.Second>25.Wall R.Residue>R.Separate R.Density>R.Kernel R.Density>R.Lifts					1.SurfaceSign 1.PrimeTest 2.SlopeZero 2.TwoDegrees 2.Nodes 2.EqualDegree 4.Maximal 4.RadialIntegral 4.DirectSobolev 7.Cutoff 7.Directions 7.Flux 7.Level 7.Removal 7.Decay 7.Bootstrap 7.Contractible 7.Comparison 7.Shrink 7.MoveSupport 7.Criterion 10.Direct 14.Seed 14.FrameScales 14.UnitSign 14.GoodSign 14.SignEnergy 14.DirectSign 14.Holes 14.Elliptic 19.ZeroTrace 25.Approx 25.Identify 25.Second R.Residue R.Density	7.Triangulation 10.Support 10.4 14.SourceChart 25.Home R.Inversion R.Connected
+all	Pair.S	969	25	2.EqualDegree>2.Flag 4.DirectSobolev>4.Sobolev 1.PrimeTest>1.Dual 1.SurfaceSign>1.Graph 1.SurfaceSign>2.Conductor 1.SurfaceSign>2.7 1.SurfaceSign>2.Curves 7.Bootstrap>7.Extension 7.Comparison>7.5 7.MoveSupport>7.11 7.Criterion>7.Stein 10.Direct>10.One 14.DirectSign>14.Sign 14.TraceForms>14.TestForms 14.TraceForms>14.Stokes 14.Seed>14.Coordinates 14.Holes>14.WeakMetric 14.Elliptic>14.Schauder 19.ZeroTrace>19.Normal 25.Second>25.Wall R.Residue>S.Valuation R.Density>R.Kernel R.Density>R.Lifts R.Density>S.Kernel S.CutCover>S2					1.SurfaceSign 1.PrimeTest 2.SlopeZero 2.TwoDegrees 2.Nodes 2.EqualDegree 4.Maximal 4.RadialIntegral 4.DirectSobolev 7.Cutoff 7.Directions 7.Flux 7.Level 7.Removal 7.Decay 7.Bootstrap 7.Contractible 7.Comparison 7.Shrink 7.MoveSupport 7.Criterion 10.Direct 14.Seed 14.FrameScales 14.UnitSign 14.GoodSign 14.SignEnergy 14.DirectSign 14.Holes 14.Elliptic 19.ZeroTrace 25.Approx 25.Identify 25.Second R.Residue R.Density S.OverBase S.FiniteChains S.Cut S.CutCover	7.Triangulation 10.Support 10.4 14.SourceChart 25.Home R.Inversion R.Connected S.Restriction S.Chambers
+all	Target	961	29	2.EqualDegree>2.Flag 4.DirectSobolev>4.Sobolev 1.PrimeTest>1.Dual 1.SurfaceSign>1.Graph 1.SurfaceSign>2.Conductor 1.SurfaceSign>2.7 1.SurfaceSign>2.Curves 1.SurfaceSign>Q.Small 1.SurfaceSign>Q.Error 1.SurfaceSign>Q.Minimal 7.Bootstrap>7.Extension 7.Comparison>7.5 7.MoveSupport>7.11 7.Criterion>7.Stein 10.Direct>10.One 14.DirectSign>14.Sign 14.TraceForms>14.TestForms 14.TraceForms>14.Stokes 14.Seed>14.Coordinates 14.Holes>14.WeakMetric 14.Elliptic>14.Schauder 19.ZeroTrace>19.Normal 25.Second>25.Wall R.Density>R.Kernel R.Density>R.Lifts R.Density>Q.Geometric R.Density>Q.Rigidity Q.Galois>Q3 Q.Dual>Q.Translate					1.SurfaceSign 1.PrimeTest 2.SlopeZero 2.TwoDegrees 2.Nodes 2.EqualDegree 4.Maximal 4.RadialIntegral 4.DirectSobolev 7.Cutoff 7.Directions 7.Flux 7.Level 7.Removal 7.Decay 7.Bootstrap 7.Contractible 7.Comparison 7.Shrink 7.MoveSupport 7.Criterion 10.Direct 14.Seed 14.FrameScales 14.UnitSign 14.GoodSign 14.SignEnergy 14.DirectSign 14.Holes 14.Elliptic 19.ZeroTrace 25.Approx 25.Identify 25.Second R.Torsion R.Density Q.Geometric Q.Invariant Q.Centralizer Q.Components Q.Obstruction Q.Galois Q.Dual	7.Triangulation 10.Support 10.4 14.SourceChart 25.Home R.Connected Q.SurfaceCone Q.Nonvanish

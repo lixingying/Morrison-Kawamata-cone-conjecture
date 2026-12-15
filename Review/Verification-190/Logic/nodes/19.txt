@@ -1,0 +1,46 @@
+@setup | 1
+19.1 | 98,257,276 | 19.Horizontal 19.Normal 19.Surface 19.Degree 19.Topology | The two-dimensional factor in a three-dimensional cylinder
+19.Bump | 107 | 17.Coordinate 17.Bump 17.Tests 9.Regular 9.Bounds | Horizontal determinant vanishes by a local three-class | Requires only the scaled third minimum and a collar. The circle test is separate.
+19.Circle | =108-112 | 16.2 16.Axis | No nonzero average angular derivative and zero divergence | Uses the scaled square-zero second minimum.
+19.Factor | =114-116 | 9.Split 9.Bounds | Compact RCD factor of the three-dimensional limit
+19.Mass | 114 | 11.1 19.Factor | An upper quadratic mass bound on the compact factor
+19.Ambient | 117 | 19.Bump 18.Unitary 18.Normal 14.Project 10.2 16.Axis 18.Volume 19.Calculus | Parallel axial pair and trace defect
+19.Rank | =122 | 19.Ambient 18.6 | The vertical bracket has central image of dimension at most one
+19.Harmonic | =123-128 | 19.Factor 12.Harmonic 10.Product 9.Estimates 9.Cut 10.Mosco 19.Calculus 17.Tests | The smooth harmonic approximations and their nonnegative Bochner measures
+19.Hodge | 123 | 19.Ambient 19.Harmonic 14.Project 14.WeakBound 18.Normal | Local Bochner lower bound retaining the normal Hessian | Read on the product with an axial cutoff. No translation invariance of normal coefficients is needed.
+19.2 | 131 | 19.Flow 19.Spectral 19.Speed 19.Commute | The angular flow is an isometric action
+19.Commute | =135-139 | 19.Circle 16.Axis 10.2 10.Product | The bilinear identity from the smooth skew fields
+19.Spectral | =141 | 19.Circle 19.Commute 10.Spectral 11.Heat 19.Factor | The matrix action on eigenspaces preserves the evaluation image and its law
+19.Flow | =143 | 19.Spectral 19.Factor 11.Calculus 19.Calculus | The action is by isometries
+19.Speed | =143 | 19.Flow 19.Commute 10.Spectral 11.Heat 19.Circle 11.Calculus | Uniform Lipschitz approximation, orbital speed and the closed generator
+19.Orbit | 146 | 19.Torus 19.Free 19.Equivariant 19.Dimension 19.Interior 19.Section 19.Circle 19.2 | Reduction to an interval with a fixed orbit | Under the temporary assumption that the angular field is nonzero.
+19.Torus | =147 | 19.2 19.Factor 10.Spectral | A positive-dimensional compact torus acting effectively
+19.Free | =147 | 19.Torus 19.Factor | The quotient retains its curvature bound and almost all stabilizers are trivial
+19.Equivariant | =149 | 19.Torus 19.Free 19.Circle 19.2 | Local equivariant coordinates and the transitive case
+19.Dimension | =151 | 19.Equivariant 19.Free 9.Regular 19.Factor | Product measure on a free chart and the one-dimensional quotient
+19.Interior | =153 | 19.Dimension 19.Free 19.Factor | Every interior orbit is free
+19.Section | =155 | 19.Equivariant 19.Interior 19.Dimension 19.Circle 19.2 | A nonzero global character in the absence of fixed orbits
+19.Angle | 157 | 19.Orbit 19.2 19.Circle 19.Angular 19.Patch 19.Invariant | Local harmonic angular coordinates and squared speed
+19.Angular | =158-174 | 19.Orbit 19.Equivariant 19.Interior 19.2 19.Factor 11.Rank 19.Circle | Correcting the equivariant coordinate and testing harmonicity
+19.Patch | =174-176 | 19.Angular 19.Dimension 19.Interior 11.PI | Gluing a circle coordinate on the open interval of orbits
+19.Invariant | =176 | 19.Patch 19.Angular 19.Dimension 11.Calculus 19.Factor | Interior Sobolev regularity and one-dimensional invariant functions
+19.3 | 178,201 | 19.Matrix 19.Ambient 19.Bump 19.Angle 19.Rank 19.Open 19.Full | The skew derivative and the additional normal contribution
+19.Matrix | 194 | 19.Ambient | The SU(2) matrices before any division by the horizontal speed
+19.Full | =188 | 19.Ambient 19.Angle 14.Project 11.Calculus | Vanishing horizontal derivative where the axial rotation is horizontal
+19.Open | =188-192,=201-228 | 19.Matrix 19.Ambient 19.Bump 19.Angle 19.Rank 18.Normal | Rotation and determinant on the set with speed strictly between zero and one
+19.4 | 231 | 19.Super 19.Flux 19.Remove 19.Orbit | No fixed endpoint of the assumed action
+19.Super | =235-244 | 19.Angle 19.3 19.Hodge 11.Calculus | Testing the Bochner inequality with the inverse fourth power
+19.Flux | =244-250 | 19.Super 19.Mass 19.Angle 19.Orbit | The one-dimensional flux and the lower speed bound near a fixed orbit
+19.Remove | =252 | 19.Flux 19.Angle 19.Mass 19.Orbit 11.Calculus | Bounded-gradient extension of the angular function at a fixed point
+19.Horizontal | 255 | 19.Orbit 19.4 19.Bump | The angular field vanishes and the compact plane is complex
+19.Normal | 258 | 19.Horizontal 19.Ambient 18.6 19.Matrix 19.Rank | Vanishing bracket and trace defect | Use the matrix formulas at zero speed before any division.
+19.Trace | =262-266 | 19.Normal 11.Calculus 10.Product 10.Spectral 19.Factor | Trace equality for every function in the graph domain on the factor
+19.Lower | =266 | 19.Trace 19.Factor 11.Calculus 11.Rank | Improving the dimension parameter of the curvature bound
+19.Surface | 266 | 19.Lower 19.Trace 9.Regular | Noncollapse and Alexandrov lower curvature
+19.Area | =268-272 | 19.Surface 19.Horizontal 16.Coclosed 17.Coordinate 17.Bump 19.Factor 19.Calculus | A Lipschitz map to a sphere with nonzero area pairing
+19.Triangles | =274-276 | 19.Surface | Finite triangulation of the compact surface
+19.Bundle | =274 | 19.Area 19.Triangles 11.Calculus | Torsion of the pulled-back line would contradict the area pairing
+19.Degree | 268 | 19.Area 19.Triangles 19.Bundle | Nonzero real top cohomology and orientability
+19.Topology | =276 | 19.Degree 19.Surface 19.Lower 9.Split 19.Triangles | Sphere or flat two-torus by the universal cover
+19.Calculus | =116 | 11.Calculus 10.Mosco 19.Factor | Intrinsic calculus and availability of scalar lifts on interior strips
+19.ZeroTrace | =258-262 | 19.Matrix 19.Ambient 18.Bracket | Direct check of the final bracket calculation by traces | Assume the horizontal plane of K is complex and JT is vertical. Only a check on this part of the proof. The argument establishing that assumption still uses the rank bound.

@@ -1,0 +1,231 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{Gluing two-forms}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={Gluing two-forms along singular curves}}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\begin{document}
+\notetitle{PROOF REVIEW}{Gluing two-forms along singular curves}{A direct local argument and a sharp example at the linear rate}
+
+Let $M_i^6\to W$ be a noncollapsed pointed limit with centers $y_i\to y$ and smooth convergence on the regular part $\cR$. Let $\alpha_i$ be smooth closed real two-forms on $B_5(y_i)$. Denote their distance from exact forms by
+\[
+ E_i(z,h)=\inf_A\|\alpha_i-\dd A\|_{L^2(B_h(z))},\qquad
+ D(h)=\limsup_i\sup_{z\in B_4(y_i)}E_i(z,h),\quad 0<h<1 .
+\]
+The infimum is over one-forms smooth near the closed ball. All norms use Riemannian volume. The forms may have arbitrarily large norms.
+
+\begin{theorem}\label{dg:main}
+Use the geometric assumptions in Section~\ref{dg:geo}. Suppose the integrals of $\alpha_i$ tend to zero on every fixed compact two-cycle in $\cR\cap B_4(y)$ transported by regular convergence. Then
+\begin{equation}\label{dg:bound}
+     \limsup_i E_i(y_i,1)
+            \ \le\ C\liminf_{h\downarrow0}\frac{D(h)}{h}.
+\end{equation}
+In particular $D(h)=o(h)$ suffices for vanishing on the left. The estimate holds for good limits in Chapter 7 of \emph{The cone conjecture for smooth simply connected Calabi--Yau threefolds}, subject to the local one-form estimate of Chapter 4. The conclusion of vanishing can fail for $D(h)=O(h)$, even in a compact Ricci-flat K\"ahler example with bounded real cubic.
+\end{theorem}
+
+\paragraph{Application.}
+In the proof of Proposition 7.20 of the 198-page version, use distances in units $r$ and the closed forms $\alpha_i=r\beta_i/E_i^{\rm old}(y_i,r)$. The normalized error at the unit ball is one. Lemma 7.17 supplies the vanishing periods and the choice of ball gives $D(h)\le4h^p$ for $0<h\le1/2$, with $p>1$. Equation \eqref{dg:bound} gives a contradiction immediately.
+
+This replaces Lemma 7.19 and the argument using harmonic residuals in that version. No estimate on $E_i(y_i,4)$ is needed. The comparison of periods across a separating band and the choice of the ball remain separate inputs. In particular the argument here assumes the local structure of the limit involved in that comparison.
+
+\paragraph{Why the exponent is one.}
+Only $O(h^{-2})$ balls need gluing along the singular curves. Adjusting additive constants on a regular shell makes the error per ball at most a constant times $E_i(z,Lh)$ for a fixed $L$. Bounded overlap allows summation of squares.
+
+\clearpage
+\section{Geometric assumptions}\label{dg:geo}
+
+We work on complete manifolds, with Ricci curvature bounded below uniformly and a uniform lower bound for the volume of a unit ball at the base point. We use pointed Gromov--Hausdorff convergence. Write $\Sigma=W\setminus\cR$. We require the following local information.
+
+\begin{enumerate}
+\item On compact subsets of $B_4(y)$ an $h$-separated subset of $\Sigma$ has cardinality $O(h^{-2})$. Except for finitely many points on each such compact set, $\Sigma$ consists of smooth two-dimensional strata in smooth Riemannian orbifold charts with normal model $\R^4/\Gamma$. The local group fixes the base and acts freely on the unit normal sphere. In particular the link of the normal slice has zero first real cohomology.
+\item At each exceptional point $q$ we need a gradient estimate on annuli. Choose $q_i\to q$, write $A_i(a,b)=\{a<d(q_i,\cdot)<b\}$ and take any sufficiently small fixed $t$. For all sufficiently large $i$ and smooth one-forms $v$ on the larger annulus,
+\begin{equation}\label{dg:ann}
+   \inf_f\|v-\dd f\|_{L^2(A_i(t/2,2t))}
+                \le C_q t\|\dd v\|_{L^2(A_i(t/8,8t))}.
+\end{equation}
+The constant is independent of the small $t$. The starting index can depend on $t$.
+\item On the approximants assume the local one-form inequality with fixed $c>0$, $C<\infty$ at centers $z\in B_4(y_i)$ and all sufficiently small $s$,
+\begin{equation}\label{dg:ball}
+   \inf_f\|v-\dd f\|_{L^2(B_{cs}(z))}
+                 \le C s\|\dd v\|_{L^2(B_s(z))}.
+\end{equation}
+We use smooth competitors. Shrinking the inner regions by arbitrarily small margins allows smooth approximation.
+\end{enumerate}
+
+\paragraph{Checking the inputs in the application.}
+Property 1 follows from the tubular estimate and the quotient description in Lemma 7.2. Property 3 is Theorem 4.1. For property 2 we give the argument from Lemma 7.3 on the smooth approximants in Section~\ref{dg:annproof}. Otherwise choose $t_j\downarrow0$ and arbitrarily late violations with ratios diverging. Choose the indices so that convergence in units $t_j$ gives a tangent cone at $q$. Its link is connected with zero first real cohomology. The annular argument thus applies to this diagonal. This is the only use of the tangent cones at the exceptional points.
+
+We also use scalar Poincar\'e on balls with gradient on the concentric triple ball, and uniform upper and lower volume bounds by multiples of the sixth power of the radius. These hold on our bounded regions.
+
+\clearpage
+\section{The annulus estimate at an exceptional point}\label{dg:annproof}
+
+Here is the argument for \eqref{dg:ann} on a sequence approaching a cone at its vertex, assuming \eqref{dg:ball}. Work in units $t$. Suppose the estimate fails, with the distance to gradients on the middle annulus normalized to one and $\|\dd v_i\|_{L^2}$ on the larger annulus tending to zero. In this paragraph $v_i$ are the normalized forms.
+
+Take a small fixed $a>0$ and a finite $a$-net on the closed cone annulus of radii $1/3,3$. Transport the centers to the sequence, keeping their labels $j,k,\ell$. For each center, take a function $u_j$ with
+\[
+            \|v_i-\dd u_j\|_{L^2(B_{100a}(j))}=o(1) .
+\]
+This follows from \eqref{dg:ball} if $a$ leaves room for the enlargement. We suppress $i$ in $u_j$. Form the finite simplicial complex in which a set of labels spans a simplex if their pairwise limiting distances are below $6a$. On an edge the difference $u_j-u_k$ has gradient tending to zero on both balls of radius $40a$. By Poincar\'e, on the $10a$-balls it is within $o(1)$ in $L^2$ of a single constant $b_{jk}=-b_{kj}$. On each triangle a ball of fixed positive volume witnesses
+\[
+                         b_{jk}+b_{k\ell}+b_{\ell j}=o(1).
+\]
+Orthogonal projection in the fixed finite cochain space changes these constants by $o(1)$ into a cocycle.
+
+In the open cone annulus of radii $1/3,3$ choose a partition of unity on the $2a$-balls, giving a map to this complex. Its pullback kills the cohomology class of the cocycle, by vanishing of $H^1$ of the link. On the subgraph of edges of length at most $5a$ between centers within $3a$ of the middle annulus, every circuit has zero cocycle sum. Indeed realize the edges by short geodesics on the cone. On each half-edge the label of its nearer endpoint is within $5a/2$ of the point, so together with the partition labels it spans a simplex. At the midpoint both labels can be used at once. The resulting path in the complex is homotopic to the circuit.
+
+Thus on those edges the corrected constants are differences of vertex values. Subtract these from the $u_j$ and patch on the smooth middle annulus using a partition supported in the $2a$-balls with gradients bounded by $C/a$. All edges needed lie in the stated subgraph. On overlaps the adjusted functions now differ by $o(1)$ in $L^2$. The patched function has gradient within $o(1)$ of $v_i$ on the middle annulus, contradicting the normalization.
+
+\clearpage
+\section{Matching the primitives to a common exterior}\label{dg:shell}
+
+\begin{proof}[Proof of Theorem~\ref{dg:main}]
+Suppose the right hand side of \eqref{dg:bound} is finite. Fix a small $t>0$ so the $10t$-balls about the exceptional points in $\ov B_3(y)$ are disjoint and \eqref{dg:ann} applies. We first construct an approximate primitive on
+\[
+             B_2(y_i)\setminus\bigcup_q\ov B_{t/16}(q_i).
+\]
+Keep $t$ fixed while $h\ll t$ tends to zero. All arguments at fixed $t,h$ hold for sufficiently large $i$. Constants in the estimates below are uniform in $t,h$. The upper threshold for $h$ can depend on $t$.
+
+Take a maximal $h$-separated set of points $z_a$ of $\Sigma$ in $\ov B_{5/2}(y)$ outside the open $t/32$-balls about the exceptions. Let $z_{a,i}\to z_a$. There are at most $C h^{-2}$ centers and their balls of radius $5h$ have bounded overlap. Suppress the index $i$ at centers below. Fix $L$ large enough that $c(L-20)>120$ and $L>500$. Write
+\[
+       e=\sup_{z\in B_4(y_i)} E_i(z,Lh)+i^{-1}.
+\]
+Take $A_a$ on $B_{Lh}(z_a)$ with error at most $e$. Write $\rho$ for distance to $\Sigma$ truncated at one (one if $\Sigma$ is empty) and $\rho_i$ for a uniformly converging approximation on bounded regions, with uniformly bounded Lipschitz constant. One may use distances to approximating nets followed by smooth approximation.
+
+On the exterior $\rho_i\ge h/8$ in $\ov B_3(y_i)$ use one primitive $A_0$ with error $o_i(1)$ in $L^2$. Indeed the corresponding regular compact set, enlarged with a margin, lies inside a compact smooth domain in $\cR\cap B_4(y)$. Its transported neighborhood contains the indicated region by smooth convergence and the margins. Subtract a linear combination of fixed closed forms dual to basis cycles of that domain. The coefficients tend to zero and the difference is exact by de Rham's theorem.
+
+Use normal coordinates $u$ along the stratum and normal vectors $v$ in a smooth orthonormal frame upstairs. Thus $\rho=|v|$ in these small charts. In units $h$, on any fixed compact portion of the product away from $v=0$, the metrics become uniformly comparable to the Euclidean product, first for small $h$ and then large $i$. Uniformity as $t$ varies is obtained by choosing $h$ sufficiently small on each fixed compact orbifold region. We only need a fixed comparison factor, say two.
+
+\clearpage
+\section{Constants on overlaps}\label{dg:overlap}
+
+Put $m=e+o_i(1)$, adding the exterior error. In the transported chart about $z_a$ use the regular shell
+\[
+                |u|<200h,\qquad h/4<|v|<5h .
+\]
+On a slightly smaller shell $A_a-A_0$ is within $Chm$ in $L^2$ of a gradient. Indeed the distance to gradients on the fixed product shell in units $h$ is bounded by $C$ times the norm of the exterior derivative. Lift to the product with a round annulus, use the Hodge decomposition with absolute boundary conditions on a fixed smooth intermediate domain retracting to $S^3$, and average the primitive over the group. The bound descends since both norms acquire the same covering factor. Metric comparison suffices. Subtract this gradient from $A_a$, extending its function by a cutoff inside the shell. The exterior derivative of $A_a$ is unchanged. With strict margins we have
+\begin{equation}\label{dg:side}
+       \|A_a-A_0\|_{L^2(B_{70h}(z_a)\cap\{h/2\le\rho_i\le3h\})}
+                 \le Chm .
+\end{equation}
+
+For labels $a,b$ at distance $\le 11h$ take antisymmetric functions $f_{ab}$ such that
+\begin{equation}\label{dg:pair}
+           \|A_a-A_{b}-\dd f_{ab}\|_2\le Chm
+\end{equation}
+on the $100h$-balls of both centers. Apply \eqref{dg:ball} on the ball of radius $(L-20)h$ at one center. Write $a,b,d$ for inner labels below. At each $z_a$ choose a regular ball $P_a$ of radius $h/20$ based at transverse distance $3h/2$ over its center. Normalize $f_{ab}$ to have mean zero on $P_a$ for one ordering of each pair.
+
+By \eqref{dg:side} and \eqref{dg:pair}, $\|\dd f_{ab}\|_2\le Chm$ on a connected product shell containing the relevant overlaps with $h\le\rho_i\le2h$, and containing every $P_d$ for $d$ adjacent to both labels. For example take $|u|<30h$, $3h/4<|v|<5h/2$ about the first center. The rescaled metrics can be taken arbitrarily close to Euclidean and the radii have strict margins. Scalar Poincar\'e on this shell with mean on $P_a$ gives
+\[
+                         \|f_{ab}\|_2\le Ch^2m
+\]
+there. The ball has a uniformly positive fraction of the shell volume, by noncollapse. This estimate includes both orderings. Set $f_{a0}=f_{0a}=0$ and take zero on repeated pairs.
+
+\clearpage
+\section{The assembled form}\label{dg:assembled}
+
+For a triangle of inner labels at pairwise distances at most $11h$ we get
+\begin{equation}\label{dg:triple}
+       \|f_{ab}+f_{bd}+f_{da}\|_{L^2(B_{5h}(z_a))}\le Ch^2m .
+\end{equation}
+Indeed its gradient has norm at most $Chm$ on $B_{15h}(z_a)$ by \eqref{dg:pair}. The sum itself has the required bound on $P_a$. Use scalar Poincar\'e and the volume fraction once more. For a triangle containing the exterior label, the estimate on the relevant overlaps follows directly from the shell bound.
+
+Choose a smooth partition $\phi_a$ including $\phi_0$ with gradient bounded by $C/h$. Use the exterior label only where $\rho_i>h$ and set $\phi_0=1$ for $\rho_i\ge2h$. The inner labels have supports in the $5h$-balls. These cover the remaining part with a margin by the choice of net. Such partitions follow by smoothing distance cutoffs. Put
+\[
+          A=\sum_a\phi_a A_a
+                  +\sum_{a,b}\phi_{b} f_{ab}\,\dd\phi_a .
+\]
+On differentiating, the error $\alpha_i-\dd A$ is a sum of the partition average of the original errors and the two terms
+\[
+ -\sum_{a,b} \phi_{b}\,\dd\phi_a\wedge
+             (A_a-A_{b}-\dd f_{ab}),\qquad
+ \sum_{a,b,d}\phi_d(f_{ab}+f_{bd}+f_{da})\dd\phi_a\wedge\dd\phi_{b} .
+\]
+The last identity uses $\sum\dd\phi_a=0$. Each local term has norm $O(m)$ by \eqref{dg:side}--\eqref{dg:triple}. Bounded overlap gives a total error at most $Ch^{-1}m$.
+
+Return to the exceptional points within $5/4$ of $y$. On $B_{9t}(q_i)$ choose $A_q$ with error at most $e'= \sup_{z\in B_4(y_i)}E_i(z,9t)+i^{-1}$. By \eqref{dg:ann} subtract a gradient to match $A_q$ to $A$ on the middle annulus to within $C_q t(h^{-1}m+e')$. Interpolate there with a cutoff of gradient $O(1/t)$. Only the middle annulus is needed for the gradient, whose function can be cut off beyond the interpolation region. Thus
+\[
+        \limsup_i E_i(y_i,1)\le C(h^{-1}D(Lh)+D(9t)).
+\]
+Take the lower limit as $h\downarrow0$. Finiteness in \eqref{dg:bound} and monotonicity give $D(9t)\to0$ as $t\downarrow0$. Absorb the fixed $L$ into $C$.
+\end{proof}
+
+\clearpage
+\section{Why a uniform linear estimate is insufficient}\label{dg:ex}
+
+Take a degenerating Kummer $K3$ surface $S_i$ with Ricci-flat K\"ahler metrics converging to a flat $\mathbb T^4/\{\pm1\}$. Use the regular and rescaled convergence in \href{https://arxiv.org/pdf/2501.08491v2\#page=4}{T. Jiang, \emph{The Kummer construction}, Theorem 1.1}. At one singular point there is a scale $\epsilon_i\to0$ where the rescaled metric converges smoothly on compact subsets of Eguchi--Hanson space. Normalize the volumes of the surfaces to one. Take the product with a fixed flat elliptic curve $F$ of area one.
+
+These compact threefolds have trivial canonical bundle, bounded diameter and bounded real cubic. Indeed $H^1(S_i)=0$, so a harmonic two-form is a sum of $a\,\mathrm{vol}_F$ and a harmonic two-form $u$ on $S_i$. The absolute value of its cubic integral is at most $3|a|\|u\|_2^2$, and its squared norm is $a^2+\|u\|_2^2$. The singular curves of the limit have normal link $\mathbb{RP}^3$.
+
+Choose a compactly supported Thom form $\tau$ of the zero section in the Eguchi--Hanson space $T^*\mathbb{CP}^1$, oriented by its complex structure. Thus $\int\tau^2=-2$. Transport it inside the rescaled chart and extend by zero on $S_i$, obtaining $\tau_i$. Then
+\[
+       \int_{S_i}\tau_i^2=-2,\qquad
+       \|\tau_i\|_2\le C,\qquad \operatorname{diam}(\supp\tau_i)=O(\epsilon_i).
+\]
+The norm bound uses scale invariance for two-forms in dimension four. Set $\alpha_i=\operatorname{pr}_{S_i}^*\tau_i$. Every compact regular cycle eventually misses the support. On every small radius-$h$ ball the norm is at most $Ch$, by projection to a disk of area $O(h^2)$ in $F$.
+
+Conversely center at a point of $F$ and a point of $\supp\tau_i$. For any fixed sufficiently small $h$ choose a two-form $\psi_h$ of integral one on $F$ supported within $h/3$ of the center, with $\|\psi_h\|_2\le C/h$. For large $i$, $\tau_i\wedge\psi_h$ is supported in the product metric ball of radius $h$. For every competitor $A$, Stokes gives
+\[
+  2=\left|\int(\alpha_i-\dd A)\wedge\tau_i\wedge\psi_h\right|
+                      \le (C/h)\|\alpha_i-\dd A\|_2 .
+\]
+Hence $D(h)\asymp h$ and the unit error stays positive. The transverse quadratic period is $-2$. This example explains both the strict gain in the choice of $p$ and the use of transverse tests in Chapter 7. It gives no counterexample to the cone conjecture.
+
+\end{document}

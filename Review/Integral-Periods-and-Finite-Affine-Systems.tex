@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{Integral periods}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={Integral periods and finite affine systems}}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\R/\Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\id}{\operatorname{id}}
+\begin{document}
+\notetitle{PROOF CHECK}{Integral periods and finite affine systems}{Endpoint phases, a second proof of integrality and sharp finite tests}
+Two steps in the threefold argument concern integral coefficients. Proposition 20.6 moves forms along edges. Lemma 20.7 then recovers potentials from period relations. Here we check the first step by transverse inverse images and prove a sharp bound for the size of the samples in the second step. The geometric estimates for obtaining the edge data remain hypotheses.
+
+\section{A family of moving forms}
+
+Let $M$ be a closed smooth manifold, $d\ge1$, and let $A$ be a smooth radial $d$-form on $\R^d$ of integral one supported inside the open unit ball. Thus $R^*A=(\det R)A$ for $R\in O(d)$. On a finite directed graph take smooth maps
+\[
+ \begin{array}{ll}
+ z_v:U_v\longrightarrow\R^d &\text{at each vertex},\\
+ (Z_e,\theta_e):[0,1]\times U_e\longrightarrow\R^d\times(\T)
+                                      &\text{on each edge},
+ \end{array}
+\]
+where the domains in $M$ are open. Use $j=0,1$ for the initial and final incidences of an edge and $v(e,j)$ for their vertices. Assume $U_e\subset U_{v(e,j)}$ and
+\[
+                  Z_e(j,\cdot)=R_{e,j} z_{v(e,j)},\qquad R_{e,j}\in O(d).
+\]
+For some $\delta>0$ require the sets $|z_v|\le1+\delta$ and $|Z_e|\le1+\delta$ compact in their respective domains. Require each incident edge domain to contain the former set. Put $\epsilon_{e,j}=(-1)^{1-j}\det R_{e,j}$. The balance condition at $v$ is
+\begin{equation}\label{im:balance}
+         \sum_{(e,j):\,v(e,j)=v}\epsilon_{e,j}\,\theta_e(j,x)=0
+                \quad\text{in }\T\,,\qquad |z_v(x)|\le1+\delta.
+\end{equation}
+
+\begin{theorem}\label{im:integral}
+Under \eqref{im:balance} the following $d$-form on $M$, using zero extensions, is closed and has integral periods.
+\[
+      \beta=\sum_e\int_0^1
+              \iota_{\partial_t}\big(Z_e^*A\wedge\dd\theta_e\big)\,\dd t .
+\]
+\end{theorem}
+Here $\dd\theta_e$ includes the time derivative, with a full turn equal to one. The integral of the contraction uses restriction to each time slice.
+
+\clearpage
+\section{Reduction to curves}
+
+\begin{proof}[Proof of Theorem~\ref{im:integral}]
+The exterior derivative is the sum of the final forms minus the initial forms. At each vertex they cancel by differentiating \eqref{im:balance} and using radial symmetry. To check integrality take any smooth integral singular $d$-cycle $C$ and write its period as
+\begin{equation}\label{im:period}
+                \sum_e\int_{[0,1]\times C} Z_e^*A\wedge\dd\theta_e .
+\end{equation}
+Use the interval orientation first. Smooth singular cycles suffice by the smooth singular homology theorem.
+
+\paragraph{Synchronized perturbations.}
+One may deform all the real maps while keeping the endpoint relations and the collars, allowing a smaller $\delta$, as long as the supports at the vertices stay in the original balance sets. Indeed apply Stokes on the parameter of the deformation times $[0,1]\times C$. The end terms along the time interval still cancel since the same orthogonal transformations relate the real maps on the whole deformation. Side faces of $C$ cancel by the cycle property.
+
+Choose small vectors $p_v$ such that $p_v$ is a regular value of $z_v$ composed with every simplex of $C$ and every face, on the open sets where defined. This is possible by Sard's theorem. Subtract $p_v$ at the vertices and replace each edge map by
+\[
+ Z_e(t,x)-(1-t)R_{e,0}p_{v(e,0)}-tR_{e,1}p_{v(e,1)}-t(1-t)q_e .
+\]
+For generic small $q_e$ the new map is transverse to zero on all open faces of all prisms with $0<t<1$, since the derivative with respect to $q_e$ is onto. At the two ends this was arranged already. Use a straight homotopy with offsets much smaller than the collar margin. Denote the perturbed real maps again by $z_v,Z_e$.
+
+\paragraph{Narrowing the form.}
+Replace $A$ by the pullback under $z\mapsto z/h$, $0<h<1$. Equivalently divide all real maps by $h$, so the same argument leaves \eqref{im:period} unchanged. Compactness inside the domains and transversality on every face give compact one-dimensional inverse images of zero in the prisms. They meet codimension-one faces transversely and avoid faces of higher codimension.
+
+\clearpage
+By the implicit function theorem the integral on a prism tends as $h\downarrow0$ to the integral of $\dd\theta_e$ on this oriented inverse image. In local coordinates use the $d$ components of $Z_e$ followed by a curve parameter. At a boundary point the last parameter can be a boundary defining function by transversality. A finite partition of unity near the zero set reduces the assertion to the ordinary approximation of a point mass. The orientation uses the real coordinates first.
+
+Every closed component contributes an integer. On each oriented arc the integral modulo one is the end angle minus the initial angle. On the side faces these values cancel algebraically because they depend only on the oriented restriction of the maps to the face and the same edge is used for all simplices. More explicitly the boundary sign is $(-1)^d$ times the local degree sign on the oriented face, since the outgoing direction crosses $d$ coordinate vectors. Thus at an end $j$ the contribution of a regular zero of $z_v$ on a simplex, modulo one, is the signed simplex multiplicity times
+\[
+                         (-1)^d\epsilon_{e,j}\theta_e(j,x),
+\]
+where that multiplicity includes the local degree of $z_v$. At a vertex the zeros are the same on every incidence. Equation \eqref{im:balance} now gives the result.
+\end{proof}
+
+\section{The cost of a change of phase}
+
+For one loop take $M=S^d$, with real coordinates on a disk identified with a ball of radius two. Set $Z(t,x)=x$ there and $\theta(t,x)=t b\bmod 1$. The endpoint angular differentials on $M$ agree and the resulting form is closed. Its period on the sphere in the chart orientation equals
+\[
+                              (-1)^d b.
+\]
+Thus equality of the endpoint differentials alone would permit a nonintegral answer. The missing condition in this example is the equality of the angles in \eqref{im:balance}.
+
+For a second check, in the threefold application an endpoint is specified by a list of basis angles. Take their given integer combinations in the prescribed signs. The balance of transported lattice elements is then an equality of maps modulo one, even when the incident characters are all different. Reversing the real frame and negating the corresponding character changes neither the four-form nor the balance condition.
+
+\clearpage
+\paragraph{Number of large corrections.}
+Let $a\downarrow0$ be the real length unit. Suppose the chart motions use $O(1/a)$ steps on a fixed edge. At each step the lifted angle is only determined up to an additive constant. Starting at the first vertex, choose this constant on the next chart to give an $o(1)$ discrepancy on the overlap, after the prescribed changes of basis and signs. The discrepancy here is assumed uniform over the steps, as in Lemma 20.4. At the last vertex this leaves a single constant to be removed by an extra motion through at most half a turn. In particular no sum of real phase discrepancies needs to be small.
+
+Assume the four-form uses three real coordinates, spatial derivatives are $O(1/a)$, and support volumes in the chosen measure are $O(a^3)$. A motion over unit time with coordinate speeds at most $\eta$ contributes at most
+\[
+                C a\eta
+\]
+to the absolute value of the pairing of its slant form with a bounded three-form, multiplied by $a$. Indeed exactly three spatial derivatives remain. Thus the small interpolations with $\eta=o(1)$ cost $o(1)$ in total. The final correction costs $O(a)$. Only the motion of real centers is needed in the leading term. The harmonic projection bound for the sum in Proposition 20.6 is a separate estimate.
+
+\section{Affine equations on a complete graph}
+
+To vertex $i$ associate an affine space $V_i$ modeled on a complex vector space of dimension $m$. On each ordered pair of distinct vertices let $T_{ij}:V_i\to V_j$ be an affine isomorphism, with $T_{ji}=T_{ij}^{-1}$. The equations are
+\[
+                              c_j=T_{ij}(c_i).
+\]
+Allow a prescribed $p$-dimensional vector space of parallel translations, given by injective linear maps $J_i:\C^p\to\vec V_i$ with
+\[
+                   T_{ij}(v+J_i z)=T_{ij}(v)+J_j z .
+\]
+The case $p=0$ has no such restriction. Write $r=m-p$.
+
+\begin{theorem}\label{im:finite}
+On a finite complete graph it suffices to check consistency on every set of at most $\max(3,2r+2)$ vertices. The bound is sharp for $m\ge1$, even for integral linear parts and integral translations.
+\end{theorem}
+
+\clearpage
+\begin{proof}[Proof of sufficiency]
+Take a smallest inconsistent induced subgraph, of size $n$, and choose a vertex $0$. Use $T_{0i}$ to identify every space with $V_0$. Thus the edges from $0$ are the identity. Each edge between other vertices requires a common value at $0$ to be fixed by an affine isomorphism. Its fixed set is invariant under $J_0\C^p$, giving an affine set $E_{ij}$, possibly empty, in the quotient $V_0/J_0\C^p$ of dimension $r$. Consistency is equivalent to nonempty intersection of all these sets. If $r=0$, failure is witnessed by one edge together with $0$.
+
+Let $r\ge1$. For each $i\ne0$ choose a solution after deleting $i$, with value at $0$ projecting to $x_i$. Thus
+\[
+              x_k\in E_{ij}\quad(k\ne i,j,\ k\ne 0).
+\]
+For each $i\ne0$ some $j\ne0,i$ must satisfy $x_i\notin E_{ij}$, or the solution would extend to all vertices.
+
+Take a set of indices $B$ for an affine basis of the points $x_i$. For $i\notin B$, $i\ne0$, choose such a $j$. Necessarily $j\in B$, since otherwise $E_{ij}$ contains the entire basis. The $j$-th affine coordinate of $x_i$ is nonzero. All the other points indexed outside $B$ have zero $j$-th coordinate, since any of them with nonzero coordinate would complete the other basis points in $E_{ij}$ to a spanning set. This injects the outside indices into $B$. Consequently
+\[
+                         n-1\le2|B|\le2r+2 .
+\]
+
+If $n=2r+3$, both inequalities are equalities. Each outside point has only one nonzero affine coordinate and equals its assigned basis point. The $2r+2$ vertices other than $0$ thus come in equal pairs. For vertices in different pairs, deleting both leaves a full basis. Hence their edge fixes every value in $V_0$, since its fixed set projects onto the quotient and is invariant under translations in the fiber. These edges form a connected graph because there are at least two pairs. A solution after deleting $0$ must therefore have all its values equal. It extends to $0$, a contradiction.
+\end{proof}
+
+\clearpage
+\begin{proof}[Proof of sharpness]
+If $p=m\ge1$, use a triangle with two identity edges and a nonzero integral translation on the third. Suppose $r\ge1$. Use $\C^r\times\C^p$ with the last factor unchanged. Make $r+1$ disjoint pairs of vertices. All edges between different pairs are identities. On the first $r$ pairs negate just the corresponding coordinate of $x\in\C^r$. On the last pair use the involution
+\[
+                     x\longmapsto x+2(1-\textstyle\sum_i x_i)e_1.
+\]
+All linear parts are in $\GL_m(\Z)$. A full solution would be constant, with $x=0$ and $\sum_i x_i=1$. After deleting one vertex, either zero or a coordinate vector satisfies the remaining conditions. This proves sharpness.
+\end{proof}
+
+\section{Application to random vertices}
+
+Suppose these data are measurable in chosen coordinates on a probability space of vertices, and the identities and dimensions hold almost surely. If independent samples of the indicated sizes in Theorem~\ref{im:finite} are almost surely consistent, every fixed finite sample size is almost surely consistent by that theorem and a finite union of null sets. One can then choose a measurable $c$ satisfying the equations for almost every pair.
+
+Indeed fix a base point by Fubini for a sample with $m+1$ additional independent pairs. The edge from the base point determines the unknown at any new vertex from the initial value $v$. Each new pair thus gives equations on $(v,1)$. Let $L$ be the smallest subspace of the dual of $\C^{m+1}$ containing the rows of a random pair almost surely. It exists by minimizing dimension and taking intersections. With positive probability the rows of the $m+1$ pairs span $L$. Until this happens each new pair has positive conditional probability to increase the span. This last assertion follows for every fixed proper subspace of $L$ from the definition, and independence allows its use after each observation. Consistency on such a sample gives a value $v$ with $(v,1)$ annihilated by $L$, as required.
+
+The examples also work for independent sampling from a nonatomic space. Partition the space into positive-measure pieces indexed by the example vertices, with identity edges within pieces. Samples smaller than the bound admit solutions. Sampling every piece has positive probability and forces inconsistency.
+
+\clearpage
+\section{The three angular ranks}
+
+Use an integral basis of the oriented character lattice at each vertex. Let $\tau_{ij}$ be transport between two vertices and $I_{ij}$ the complex period, real-linear on the lattice tensored with $\R$. Assume
+\[
+ \tau_{ij}\in\GL_m(\Z),\qquad \tau_{ji}=\tau_{ij}^{-1},\qquad
+                   I_{ji}\tau_{ij}=-I_{ij}.
+\]
+View a real-linear map to $\C$ as a complex row of length $m$. The equations from Lemma 20.7 are exactly
+\[
+                 c_j=(c_i+I_{ij})\tau_{ij}^{-1}.
+\]
+On a finite sample their left-hand matrix has integer entries. Every linear relation on its rows is spanned over $\C$ by integral relations, by elimination over $\mathbb Q$. Each integral relation is a choice of integral edge vectors with incoming transported sum equal to outgoing sum at every vertex. The period test of Proposition 20.6 asserts that its right-hand side vanishes. This gives consistency.
+
+When the transported real functional $j$ of Lemma 20.10 is nonzero almost everywhere, the maps $J_x(z)=z j_x$ provide one complex dimension of parallel translations. Only the end four-form pairing is needed for this observation, independently of the existence of the potential $c$. In rank three the real span of the angular characters fills the vertical three-space, so pairing with the distinguished unit normal gives a nonzero functional at almost every point.
+
+\[
+\begin{array}{c|ccc}
+ \text{character rank }m &1&2&3\\ \hline
+ \text{without a parallel translation}&4&6&8\\
+ \text{with one parallel translation}&3&4&6
+\end{array}
+\]
+Thus at most six independent vertices at a time suffice in the geometric application. The proof in the smooth manuscript establishes the period identity on every fixed finite sample. It uses the direct spanning argument without needing the sharp bound. The sharpness examples concern affine data alone, with no claim of geometric realizability.
+
+The differential interpretation of the resulting assignment requires additional control along subsegments. In particular, consistency for almost every pair alone does not assert any regularity on the exceptional pairs. Lemmas 20.8 and 20.9 use measure contraction and estimates for the derivatives along the sampled segments.
+
+\end{document}

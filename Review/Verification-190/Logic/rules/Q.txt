@@ -1,0 +1,6 @@
+Q.105.r1 | roadmap | | The first case being proved.
+Q.169.r1 | proof | Q.Mark | The comparison after changing the field preserves section ratios.
+Q.190.r1 Q.246.r3 | part | Q.Degree | Include the final bound for exceptional curves whose valuations are missing.
+Q.246.r4 | part | Q.Contractions | Includes the configurations with and without horizontal members, recorded separately.
+Q.252.r1 | roadmap | | Completing Q1 as well as the conditional assertion.
+Q.253.r1 | hypothesis | | Only the hypothesis on the simply connected cover, not the conclusion of Q2.

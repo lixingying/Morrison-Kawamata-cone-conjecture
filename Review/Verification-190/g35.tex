@@ -1,0 +1,36 @@
+\vc{Two different finite-index arguments}{Second reading of S, lines 289--352, with the geometric hypotheses of \texttt{Specialization.lean}.}
+\subsection{What the group calculation needs}
+Take $V=N^1(Y)_\R$, $W=N^1(X)_\R$, $G=\PsAut(Y)$, $K=\PsAut(X)$, with the indicated left actions by pushforward. Use the linear map $p=\mathrm{sp}$ of \chk{S5} and homomorphism $s$ of \chk{S4}. In the order comparison use the actual effective cone $C=\Eff(X)$, the open set $U=p^{-1}(\operatorname{int}\Mov(X))$, and the linear functional $\ell=B^2\cdot(-)$ for a very ample $B$ on $X$. The inputs to \texttt{Comparison} are
+\[
+ kC=C,\qquad \ell(C\setminus\{0\})\subset\R_{>0},\qquad
+ F_g(x)-p(x)\in C\quad (x\in U),\qquad
+ F_g=s(g)^{-1}p g .
+\]
+The first two follow from the action on primes and positivity of ample degree. The last inequality is \chk{S8}. Integrality on every transported generator follows from specialization of cycles and the integral degrees of Weil cycles, without requiring a special prime to be Cartier.
+
+If $gP\in U$, the comparison for $dg^{-1}$ at $gP$, followed by $s(g)^{-1}$, gives $F_d(P)-F_g(P)\in C$. On a cone $\Pi$ with effective integral generators $v_i$, Dickson's lemma applied to $(\ell F_g(v_i))_i$ picks a single $d$ in a fixed finite set for which this difference always has nonpositive degree. Hence $F_d=F_g$ on $\Pi\cap g^{-1}U$. If there is one point $P$ in this intersection, it also contains $P+t_iv_i$ for sufficiently small $t_i>0$. Subtraction gives equality on all generators, so on the ambient space when they span. Substituting $d^{-1}x$ yields $gd^{-1}\in H$. This proves the right coset convention in \chk{S12}, including intersections confined initially to a boundary point.
+
+The nine printed declarations in the companion file separate the following statements. The order and integrality give finite lower representatives. Openness and spanning give finite cosets. The overlap test only needs openness and the order comparison. Coverage of $U$ by $G\Pi$ then gives
+\[
+        pU\ \subset\ s(H)\bigcup_{d\in D} p(d\Pi).
+\]
+The conical sum used at S, line 341 is a subsequent enlargement. Under the hypothesis of \chk{S2}, the domain is full dimensional since a countable union of lower dimensional cones cannot cover an open set. Countability here concerns the numerical image preserving the lattice. A rational effective ray has an effective integral multiple by rational linear algebra on a finite support.
+
+\subsection{Coverage versus polarized types}
+\pr{Finite index if a generic covering is given.}
+For an integral ample class $z$ on $X$ the set
+$\{k\in K:\ell(kz)\le\ell(z)\}$ is finite. Indeed the numerical classes lie in a compact slice of the closed pseudo-effective cone and in the discrete Weil lattice. Each such class comes from only finitely many maps by the stabilizer argument of \chk{S1}. Fix $d$ and put $f=p d$. For all $k$ the tuples $(\ell(k f(v_i)))_i$ have nonnegative integral entries. Apply Dickson again. If $kz=f(P)$ for $P\in\Pi$, choose a lower representative $a$ for the tuple of $k^{-1}$. Then
+\[
+             \ell(akz)=\ell(a f(P))\le\ell(k^{-1}f(P))=\ell(z).
+\]
+Only finitely many $k$ can occur. Taking the finite union over $d$, and using $Kz\subset pU$, the covering proves finite index of $s(H)$ in $K$. These are the extra hypotheses of \texttt{finite\_hits} and \texttt{Comparison.finite\_index}. This proof has a generic cover assumption. It is unnecessary for \chk{S2} and would not prove the unconditional assertion in \chk{S1}.
+
+\pr{Finite index without a generic covering.}
+Take $z=A$ and $x(k)=p^{-1}(kA)$ as at line 294. The type function in \texttt{finite\_index\_of\_types} takes values in the finite set of polarized isomorphism types from \arx{alg-geom/9708011}{12}{Szendr\H oi, Corollaries 4.4--4.5}. The same field identification is used for every endpoint. If two values agree, the marked comparison $\phi_k^{-1}u\phi_r$ takes $x(r)$ to $x(k)$. The two points are in $U$. The overlap test and the finite stabilizer give the claimed index. In \texttt{lift\_of\_types} the additional kernel assumption concerns an element acting trivially on $V$ and specializing to the identity. Such an element is automatically compatible. The finite-order and congruence argument at S, lines 309--311, gives the required triviality. The resulting section is a group lift. The Galois descent and extension on the original family at lines 314--316 still require \chk{S4}, \chk{S5}, the marked lifts and the ample comparison.
+
+\subsection{The last intersection in the descent of the conjecture}
+The coverage above gives classes in the effective cone. To retain movable classes put $\Sigma=\sum_{d\in D}p(d\Pi)$ and enlarge it by a full-dimensional rational ample cone to $\Sigma'$. Apply \arx{2406.07307v2}{18}{Gachet--Lin--Stenger--Wang, Proposition 4.13} to $\Sigma'$ with boundary zero. In Assumption 2.5(a) use good models in dimension three. The order of the quantifiers on the very general fibre in (b) matters. The next section checks the supports actually used in that application and gives an alternative proof of the intersection statement.
+
+For the approximation in line 346, let $x\in\Sigma\cap\operatorname{int}\Mov(X)$. First perturb toward an interior ample point of $\Sigma'$ to land in both full interiors. Every resulting point is big movable and has a marked small nef model. Perturb a second time, now toward an ample class on this chosen model, staying inside both interiors and within an arbitrarily prescribed distance of the first point. Thus the original point is a limit of classes in interiors of small chambers meeting $\Sigma'$. Only finitely many such chambers occur, and each retained intersection is a closed rational polyhedral cone. This proves membership in one of them by a subsequence. The perturbation uses only existence of a small nef marking at each big movable point and the two asserted conclusions of Proposition 4.13 for a full-dimensional rational cone.
+
+The resulting sum lies in $\Mov^e(X)$ and its translates cover the movable interior. The numerical action preserves the Weil lattice. Propositions 3.1 and 3.3 give coverage of the rational hull and a fundamental domain. The effective movable cone contains that hull by the coverage and is contained in it by Corollary 4.12. The argument applies to both $s(H)$ and $K$. In particular, neither finite-index proof above is used here.

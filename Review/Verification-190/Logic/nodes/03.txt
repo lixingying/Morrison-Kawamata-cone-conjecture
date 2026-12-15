@@ -1,0 +1,5 @@
+@setup | 1
+3.1 | 87 | 1.2 1.Dual 1.Degree | A sign in the closed cone for a square-zero class
+3.2 | 105,121 | 3.Prime 1.4 1.Prime | The ball and the real trilinear bound | Raise the threshold for the ball after obtaining B.
+3.Prime | 116 | 2.3 1.Degree | A uniform constant two in B
+@guide | 124

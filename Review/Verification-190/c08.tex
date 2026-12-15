@@ -1,0 +1,24 @@
+\vc{8\quad Rational approximation with bounded diameter}{Smooth case, pp.~61--62\quad\texttt{reallat.tex}\quad The denominator comes from a single finite nerve.}
+
+\va{8.1}{holds}{Which vector is approximated}
+For volume one, distances and two-form $L^2$ norms scale by $6^{1/6}$ and the real trilinear norm by its inverse cube. Apply 7.1 for local potentials. Return to the original units \emph{before} approximating the cocycle, since irrational scaling need not preserve rationality.
+
+Suppose a sequence excludes all denominators at most its index. On its compact limit use 7.6. For a cutoff supported in the regular set
+\[
+ \omega-\tau(c)-\dd(\chi A)
+   =(1-\chi)(\omega-\tau(c))-\dd\chi\wedge A .
+\]
+Both coefficients on the right are bounded. The capacity estimate gives error as small as desired. On the fixed finite nerve the alternating cocycles form the kernel of an integer matrix. Rational row reduction supplies a rational basis of this real kernel, so choose one rational cocycle $c'$ keeping the total error strictly below $\delta/2$. Its denominator $m$ is fixed.
+
+The approximating partitions are subordinate to the same nerve, possibly with some intersections missing. Their pullbacks of $mc'$ represent integral classes by the simplex integral normalization of 7.6. The other term is the differential of a transported \emph{compactly supported} smooth one-form and can be extended by zero. On compact regular sets there is smooth convergence. Off a regular exhaustion use the uniform bound on the Whitney forms and the K\"ahler forms, the fixed compact support of the correction and volume convergence. Harmonic projection is contractive and kills the correction. Hence the denominator $m$ works eventually, contradicting exclusion when the index exceeds $m$.
+
+\va{8.2}{holds}{An estimate at every radius}
+At least one endpoint of a diameter is at distance $d\ge L/2$ from $x$. For $s<d$ the annulus bound follows from comparison at that endpoint using $1-(1-u)^6\le6u$ with $u=2s/(d+s)$. For $s\ge d$ the linear bound dominates the total volume. Multiplying two copies of $B\le24sV/L$ and three copies of $B\le\omega_6s^6$ gives the power $20$ of $s$. Taking a tenth root and substituting $Rs$ yields
+\[
+  s^{-2}\vol(B_{Rs})^{1/2}
+    \le R^2\omega_6^{3/10}(24V/L)^{1/5}.
+\]
+A form of bounded pointwise norm in $s^{-2}g$ has original norm bounded by $Cs^{-2}$, and harmonic projection decreases $L^2$ norm. This verifies the unnumbered uniform assertion for \emph{integral square-zero} classes. No conclusion follows here for a general integral class with nonzero square.
+
+\va{8.3}{holds}{Why a bounded denominator excludes large minima}
+On each smooth flop model the type and lattice identifications and the two norm comparisons are those checked after 3.2. The square-zero lower bound uses the cup product on that model. Use 3.2 to fix the ball in the movable interior and bound $J_3$. For a diameter bound apply 8.1 with $\sqrt2\delta$ below both the ball radius and $1/2$. Then $\alpha/m$ belongs to the movable interior and is big, hence so is its positive integral multiple $D=\alpha$. Since $P^2$ has dual norm one for $G_P$, we have $P^2D\le m(1+\sqrt2\delta)<2N$. Thus $b(P_i)\to\infty$ forces diameter divergence.

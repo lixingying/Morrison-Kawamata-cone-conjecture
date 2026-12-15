@@ -1,0 +1,79 @@
+\addtocontents{toc}{\protect\newpage}
+\vc{All times on a sampled edge}{Second reading of Chapter 20. This separates the construction of the moving charts from the period, the local first variation and the signed endpoint test.}
+\subsection{From probability at a center to every time on a path}
+\pr{A precision about line 175.}
+For \chk{10.3} the derivative condition in the rescaled metric involves a square. A centered maximal bound on $|\nabla E_i|$ by itself would only give an estimate on an average of the first power. Include
+\[
+       M(|\nabla E_i|^2),\qquad M(|\dd b_i|^2)
+\]
+for each original frame field and cutoff scalar. The weak $(1,1)$ maximal inequality, uniform energy bounds and bounded sampling density give tightness of every one of these random variables. Countability suffices. In the almost sure realization their bounds may depend on the sample. Alternatively the averaging calculation of lines 177--184 in Chapter 18 gives, for fixed $R$,
+\[
+ \E\left[\frac{a_i^2}{\m_i(B_{R a_i}(x_i))}
+          \int_{B_{R a_i}(x_i)}|\nabla E_i|^2\,\dd\m_i\right]
+       \le C a_i^2\|\nabla E_i\|_2^2\longrightarrow0.
+\]
+One subsequence works at all positive integral radii and for the countable family. This supplies precisely the hypothesis in the text's reference to the frame argument of \chk{18.2}.
+
+\pr{One joint realization, with a fixed number of paths.}
+Use uniform topology on each path and each bounded continuous observable along it. Paths are equi-Lipschitz in a common compact realization. For the lifted scalar paths the expected integral of the squared derivative is bounded. A ball in $W^{1,2}([0,1])$ has compact closure in the uniform topology. Include all the additional nonnegative tight variables, with the harmonic costs of line 286 if proving \chk{20.6}. For total error $\eps$ choose the compact subset in coordinate $n$ with discarded probability at most $2^{-n}\eps$. Their countable product is compact. Apply \href{https://mathweb.ucsd.edu/~bdriver/280_06-07/Lecture_Notes/N24_2p.pdf\#page=169}{Driver, Theorems 13.47 and 13.45} in this separable metrizable product. Under the bounded densities the limits of strong scalar observations are prescribed at the resulting positions by approximation with continuous functions. The extra bounds may retain randomness.
+
+\pr{Difference between a one-point and a path estimate.}
+For the whole path use the stronger selection of lines 270--276. An offending ball has $\lambda\m(B_r)/r<\int_{B_r}F$. Hitting $5B_r$ costs at least $c r$ time in $6B_r$ even at an endpoint. Hence the hit probability is at most $C\m(B_r)/r$. In the disjoint-ball selection the last integrals can be summed without an overlap loss. This proves the simultaneous bound. Measurability follows by continuity of ball integrals at positive radius for an $L^1$ density, since spheres have measure zero. Supremums can be computed on a countable dense subset of the parameter and positive radius domain.
+
+For a mean-square estimate one can work directly with two independent points of $B=B_r$. The variance of $b$ is half the mean of the squared difference. The speed on their edges is at most $2r$ and the law at every time has density at most $2^6/\m(B)$ supported in $3B$. Thus
+\[
+ \frac{1}{\m(B)}\int_B|b-b_B|^2\,\dd\m
+      \le \frac{C r^2}{\m(3B)}\int_{3B}|\dd b|^2\,\dd\m .
+\]
+Combining with the path supremum gives $O(r)$ on every sufficiently small ball centered along the sampled path. Dyadic telescoping gives an $O(\sqrt r)$ error for its mean relative to its precise value. Overlapping balls give continuity of the latter along the path.
+
+\pr{The order of the rank argument.}
+By \arx{2009.07956v2}{62}{Deng, Definition 6.3 and Theorem 6.5(1)}, almost every pair can be joined entirely in the regular set. Almost sure uniqueness from \arx{1305.4849v1}{3}{Gigli--Rajala--Sturm, Corollary 1.4} identifies this edge. This is all the use of \chk{11.5} here. The corrected entropy conclusion is unnecessary. The preceding variance estimate applies to each of the countably many harmonic Gram matrices of Chapter 12, after an interior cutoff. Their real normalizations, line 133 there, imply
+\[
+     (\mathrm{Gram})_{B_r}\ \ge c r^{2\eps} I
+     \qquad (r=\theta^j r_0).
+\]
+A null vector at the precise value would give $O(\sqrt r)$ on that unit vector. The two bounds contradict each other for $2\eps<1/2$.
+
+The open sets witnessing zero capacity can be avoided by this path law. For a Sobolev cutoff $v\ge1$ almost everywhere in such an open set the hit probability is bounded by
+\[
+ \E\|v\circ\gamma\|_\infty^2\le C\,\E\|v\circ\gamma\|_{W^{1,2}([0,1])}^2
+                                 \le C'\|v\|_{W^{1,2}(X)}^2 ,
+\]
+since after a hit a nonempty relatively open interval lies in the set. Use the continuous path versions. A Lipschitz approximation with summable norm errors therefore identifies the path version with the quasi-continuous one at \emph{every} time on almost every edge. Now the approximation at line 303 of Chapter 13 transfers the rank to a heat tuple. This does not require that a heat tuple chosen in advance work at every point, or that the full conclusion of \chk{13.5} be available for this collapsed limit.
+
+\subsection{Control of the lattice and the choice of marking}
+\pr{A direct bound in lines 299--303.}
+Write $r$ for the angular rank and $j=3+r$. In every finer limit on this edge the masses $V(R)$ are bounded above and below by uniform positive multiples of $R^j$ for $R\le1$ and of $R^3$ for $R\ge1$. Constants may depend on the sample and the surviving length ratios. The small- and large-radius coefficients are $w_0/A$ and $w_0$, respectively, after division by the corresponding Euclidean ball volume. This follows by looking below the injectivity radius and above the diameter of the individual torus before taking the two limits. Hence $w_0$, $w_0/A$ and $A$ are uniformly bounded above and below. The large-radius calculation also shows why the equality of compact masses in \chk{9.12}(2) does not require a prior marked identification of the two Euclidean splittings.
+
+Let $\ell$ be a shortest period length. A Dirichlet representative of the torus coordinate in a unit ball lies in the slab of width $\ell$ perpendicular to a shortest vector. Thus $V(1)\le (w_0/A)\,\omega_{j-1}\ell$ and $\ell$ is bounded below. The torus contains the open ball of radius $\ell/2$ isometrically in the local Riemannian sense, so $\omega_r(\ell/2)^r\le A$. Project the lattice orthogonally off a shortest primitive vector. This gives a lattice of covolume $A/\ell$. Every nonzero projected vector lifts to a vector with removed component of absolute value at most $\ell/2$, hence has projected length at least $\sqrt3\,\ell/2$. Repeat in the orthogonal complement and lift a basis with these reductions. The resulting basis is bounded and has bounded inverse by the determinant bound. This argument supplies the compactness used at arbitrary moving times without a choice of reduced basis made in advance.
+
+\pr{Reconstruction without nonmeasurable endpoint choices.}
+On a compact set of marked subgroups specified by such bounds, the full list of normalized moments is continuous and separates subgroups. To see compactness use a convergent subsequence of bounded bases with bounded inverses and of the vector kernel planes. The inverse on the image of the moment map is continuous by compactness. The cutoff observations on an interval with margin therefore determine a continuous subgroup there. One positive diagonal fixes the mass. All bounded plateau truncations of its logarithm suffice. They distinguish finite values. Approaching a basis in this topology, follow its unique nearby vectors. The ratio of their covolume to that of the new lattice is a positive integer tending to one.
+
+Use a countable compact exhaustion by such bounds, a countable cover of basis neighborhoods and rational closed subdivisions with smaller margins. In continuous path spaces the tests for a closed interval to stay in a smaller closed neighborhood are Borel by rational evaluation. Continuous scalar representatives are recovered from rational evaluations by uniform interpolation limits. This gives a measurable choice of transport with the same result under refinement. The smooth lifts on individual approximants need only exist after a sample is fixed.
+
+\pr{Where the transpose in line 342 acts.}
+Let $D$ have the bracket columns in the adapted orthonormal frame and let $D_N$ be its restriction to the invariant normal space. Only invariance of the normal space was proved. The subgroup moves in it by $I-\delta D_N$ to first order. A character is a covector \emph{on this space}, vanishing on the vector kernel. Pair it with kernel vectors and periods spanning that space. Differentiating the fixed values gives
+\[
+       \lambda'=D_N^{\mathsf t}\lambda
+          =-\Gamma_X\lambda-H(X)\lambda,\qquad
+        \nabla^\perp_X\lambda=-H(X)\lambda .
+\]
+Equivalently project the full transpose onto the normal part. The horizontal component of the full transpose on the zero extension of $\lambda$ is not needed. Finitely many moment coordinates on an inverse patch give the chain rule by \chk{18.4} and its proof. The velocities exist independently by \arx{1407.0809v1}{83}{Gigli, Theorem 2.3.18}, since the finite-dimensional tangent module is separable and this path law has bounded compression and speed. Thus the proof of \chk{20.9} does not presuppose the character equation \chk{20.5}.
+
+\subsection{Three uses of the charts}
+\pr{Closed slants.}
+For $(P,Q)$ of lines 386--395 compare with $(\overline B_2,\partial B_2)\times T$. The maps on total spaces and on subspaces separately induce homology isomorphisms, so the relative map does too. The \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf\#page=285}{relative formula after Hatcher, Theorem 3B.6} gives $H_3=\Z$ from the ball at the origin of $T$, and $H_4=H_1(T;\Z)$ by product with the ball. In particular the integral of $A(z)\wedge\alpha$ on the latter generators is exactly the integral of $\alpha$ on the one-cycles. This is the integrality used to compare two fillings of the same relative three-cycle. Smooth integral chains suffice by applying the \href{https://web.math.utk.edu/~afreire/teaching/m663f25/smooth_sufficiency.pdf}{smooth inclusion theorem} to $P,Q$ and using their exact sequences. The comparison with a large closed ball avoids treating the open exterior as a CW subcomplex.
+
+At a common vertex use one map into the whole torus of basis angles. Applying a linear integral combination to that map gives a homomorphism on the target torus, preserving the slice at zero. An arbitrary translation on the target need not preserve this slice. Restoring the terminal phase by the additional motion in line 403 is therefore material to the proof. After this adjustment the contributions of all incident arrows cancel modulo one by additivity. A horizontal reflection can be absorbed by negating the angle, leaving the relative evaluation unchanged. The closed slant has an integral real class by \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf\#page=204}{Hatcher, Theorem 3.2}.
+
+\pr{Cost and endpoint pairing.}
+The sum of absolute harmonic basis pairings, bounded by line 409, controls the harmonic projection of that slant. The projection has norm $O(a_i^{-1})$, so the stronger minimum is needed here. The limiting polygon pairing uses one extra factor $a_i$ and the uniform $o(1)$ interpolation bound. Its validity supplies the measurable primitive. The separate endpoint equality for $j$ in \chk{20.10} needs only equality of the real four-classes along a motion. For that test the count is $a_i\,a_i^{-4}a_i^3=1$. Thus neither the harmonic cost calculation nor \chk{20.7} is a premise for invariance of $j$.
+
+\pr{The scalar argument.}
+For the subedge formula first fix $t\in(0,1)$. The conditional densities cost $t^{-6}$ or $(1-t)^{-6}$. These are used only for absolute continuity at a fixed $t$. Fubini is applied to the exceptional event, without integrating the density bounds. In \chk{20.9} subtract a countable list of heat tests $v$ to obtain
+\[
+       |\dd u-\dd v|\le C|\zeta-\dd v|
+\]
+on one set of full measure. Fiberwise approximation proves the equality independently of the constant $C$. This works inside each bounded open strip in the next chapter with its own hypotheses. On the zero set of the signed primitive it is important to apply this argument to the zero scalar and the restricted candidate differential. The even map alone has no derivative at the origin. Finally, \chk{20.1} uses the signed primitive and the two norm bounds, while \chk{20.11} uses the separate real branch of \chk{17.1} with its additional restricted second minimum.

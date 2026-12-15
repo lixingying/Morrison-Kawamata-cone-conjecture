@@ -1,0 +1,241 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{Cup products}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={Cup products of swept classes}}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\begin{document}
+\notetitle{LOCAL TOPOLOGY}{Cup products of swept classes}{A uniform displacement argument in three or more coordinates}
+Moving a small ball along an edge gives a form of degree one less than the number of coordinates. A sum over edges can be closed even though its individual terms are not. Here we prove that any two classes obtained this way have zero real cup product under a quantitative condition on the coordinates. For three coordinates this includes the square of a single two-class.
+
+\section{The statement}
+
+Let $M$ be a closed smooth manifold with a distance $d_M$ inducing its topology. Fix $d\ge 3$, $L\ge1$ and a finite directed graph. To a vertex $v$ assign an open set $U_v\subset M$ and a smooth map $f_v:U_v\to\R^d$. To an edge $e:v\to w$ assign an open set $U_e\subset U_v\cap U_w$, an orthogonal matrix $R_e$ and a smooth map
+\[
+   F_e:[0,1]\times U_e\to\R^d,\qquad
+   F_e(0,\cdot)=f_v,\quad F_e(1,\cdot)=R_e f_w
+\]
+on this domain. Write $F_v=f_v$ with parameter space a point. For any cell $\sigma$ (vertex or edge) assume the following.
+\begin{enumerate}
+\item $|F_\sigma|\ge 5/4$ outside a compact subset of $U_\sigma$, uniformly in the parameter. Each $U_e$ contains the subsets of the two end domains where $|f_v|\le 5/4$ or $|f_w|\le 5/4$, respectively.
+\item $|\partial_t F_e|\le L$. For some $s_\sigma>0$, all parameters $t$ and all $x,y\in U_\sigma$,
+\begin{equation}\label{cu:dist}
+ L^{-1}\frac{d_M(x,y)}{s_\sigma}-\eps
+ \ \le\ |F_\sigma(t,x)-F_\sigma(t,y)|\
+ \le L\frac{d_M(x,y)}{s_\sigma}+\eps .
+\end{equation}
+\end{enumerate}
+Use a smooth radial degree-one map $q:\R^d\to S^d$ constant near infinity and outside the unit ball. We require $q(Rz)=\widehat R q(z)$ where $\widehat R$ acts by $R$ on the first $d$ coordinates and fixes the last. Give $S^d$ its normalized volume form $\rho$. Extend $qF_e$ by the constant and set
+\[
+   \beta_e=\int_0^1\iota_{\partial_t}(q F_e)^*\rho\,\dd t,\qquad
+   B_n=\sum_e n_e\beta_e.
+\]
+Call $n$ balanced if $\sum_{e:v\to w}n_e((\det R_e)[w]-[v])=0$ in the vector space on the vertices, summed over all edges.
+
+\clearpage
+\begin{theorem}\label{cu:th}
+There is $\eps_*(d,L)>0$ such that if $\eps\le\eps_*(d,L)$ then for all balanced real assignments $n,m$ the forms $B_n,B_m$ are closed and
+\[
+                 [B_n]\smile[B_m]=0\quad\text{in } H^{2d-2}(M,\R).
+\]
+For integral $n$ the class $[B_n]$ comes from $H^{d-1}(M,\Z)$. No uniform bound on the graph size, the ratios of the scales $s_\sigma$, the cohomology of $M$ or the derivatives in the $M$ directions is needed.
+\end{theorem}
+
+Two different systems can be compared by taking their disjoint union as graphs, with both systems still defined on $M$. The product assertion concerns real cohomology. We make no assertion about torsion products.
+
+\section{Closedness and periods}
+
+The homotopy formula gives
+\[
+     \dd\beta_e=(\det R_e)(q f_w)^*\rho-(q f_v)^*\rho .
+\]
+The margin conditions give this equality globally with the same vertex map on every occurrence. Balance implies closedness.
+
+For integrality take a smooth integral $(d-1)$-cycle $Z$ on $M$. For each vertex choose a smooth integral $d$-chain $C_v$ in $S^d$ bounding $(q f_v)_*Z$, possible since $H_{d-1}(S^d,\Z)=0$. With the parameter first,
+\[
+          (q F_e)_*([0,1]\times Z)+C_v-(\widehat R_e)_*C_w
+\]
+is an integral cycle. Integration of $\rho$ thus gives an integer. Its first term integrates to $\int_Z\beta_e$. After taking the weighted sum the caps disappear by balance since $\widehat R_e^*\rho=(\det R_e)\rho$. This proves the period assertion, for any $\eps$.
+
+\paragraph{The issue with the square.}
+The identity $\dd\beta_e=(\det R_e)(q f_w)^*\rho-(q f_v)^*\rho$ gives no control on the mixed products. We will vary a pair of sphere maps over \emph{both} edge parameters. This allows a different displacement on each pair of edges, subject only to compatibility on the faces of their product. It avoids having to find a single displacement of a complicated graph that misses the original graph.
+
+The only dimension count is that the pair of parameters ranges over a square while the set of forbidden offsets has relative volume of order at most the $d$-th power of the tolerance. We prove this assertion at positive tolerance to allow additive distance errors.
+
+\clearpage
+\section{Offsets on the product of the graphs}
+
+Put $a=1/8$, $\D=\ov B_a^d\times\ov B_a^d$ with the maximum of the two Euclidean norms, and let $\mu$ be uniform probability on $\D$. Use the sup norm on each parameter cell. For a pair of cells $P=\sigma\times\tau$ and a parameter $p=(s,t)\in P$ put
+\[
+     \F_P(p,x)=(F_\sigma(s,x),F_\tau(t,x)),
+     \qquad x\in U_\sigma\cap U_\tau .
+\]
+Point coordinates are suppressed. The map is $L$-Lipschitz in $p$. An offset $b\in\D$ is forbidden at tolerance $h$ if its distance to the set of these values is at most $h$. For an empty intersection all offsets are allowed.
+
+\begin{lemma}\label{cu:vol}
+At a fixed parameter and $h\ge\eps$ the probability of forbidden offsets is at most
+\[
+                      (C h/a)^d,\qquad C=3L^2+2.
+\]
+\end{lemma}
+\begin{proof}
+Order the factors so $s_\sigma\le s_\tau$. Fix the first offset $u$. Points $x$ for which $|F_\sigma(s,x)-u|\le h$ are within $3L h s_\sigma$ of one another by the lower inequality in \eqref{cu:dist}. Their second images are within $(3L^2+1)h$ of one another by the upper inequality. The second offsets that can contribute lie in one ball of radius $Ch$. Apply Fubini, first with a slightly larger $h$ and then by continuity from above to include distances attained only in the closure.
+\end{proof}
+
+A family $b_P:P\to\D$ is compatible if restricting an edge to its initial vertex gives the offset on that face, and restricting it to its final vertex gives that offset rotated in the corresponding factor by $R_e$. The other factor is unchanged. The two prescriptions at a corner agree since the rotations act in separate factors. This convention also covers an edge with equal end vertices.
+
+\begin{lemma}\label{cu:avoid}
+There are constants $h_0>h_1>h_2>0$ depending only on $d,L$ such that for $\eps\le h_2$ there exist compatible continuous piecewise affine offsets $b_P$ satisfying
+\begin{equation}\label{cu:sep}
+                  \|\F_P(p,x)-b_P(p)\|>h_k,\qquad k=\dim P ,
+\end{equation}
+for every allowed $p,x$. One may require Lipschitz bounds $B_0=0$, $B_1=1$, $B_2=5$ on the three kinds of cells.
+\end{lemma}
+
+\clearpage
+\begin{proof}[Proof of Lemma~\ref{cu:avoid}]
+Set $h_0=a/(2C)$ and choose at each vertex pair any offset outside its forbidden set, using Lemma~\ref{cu:vol}. Proceed in order through dimensions $k=1,2$. All offset data on lower dimensions have already been fixed. Consider one cell $P=[0,1]^k$ with its prescribed boundary data $b$. As a map on the boundary, $b$ has Lipschitz constant at most $2B_{k-1}+2a$. Indeed one can pass through a common corner on adjacent faces, while opposite faces are a unit apart.
+
+Write $c$ for the cube center, $u=1-2\|p-c\|_\infty$ and $p=(1-u)z+uc$, with $z$ on the boundary. For one random $A$ of law $\mu$ use
+\[
+                      b_P(p)=(1-u)b(z)+uA .
+\]
+At the center set $b_P(c)=A$. This is piecewise affine. Its Lipschitz constant is at most $8a+4B_{k-1}=B_k$. Indeed $|u-u'|\le 2\|p-p'\|_\infty$ and
+\[
+        \min(1-u,1-u')\|z-z'\|_\infty\le2\|p-p'\|_\infty .
+\]
+
+If $u\le c_k=h_{k-1}/(2(L+2a))$, condition \eqref{cu:sep} on the boundary still gives separation at least $h_{k-1}/2$ at $p$. Here the domain at an edge lies inside both end domains, and at the boundary the data and offsets rotate together. Moving inward changes the data by at most $Lu/2$ and the offset by at most $2au$.
+
+On the remaining cube $u\ge c_k$, at each fixed point the offset has density at most $c_k^{-2d}$ relative to $\mu$. Choose $0<h_k<h_{k-1}/4$ so small that
+\begin{equation}\label{cu:union}
+      \left(\frac{3(B_k+L)}{h_k}\right)^k
+           c_k^{-2d}\left(\frac{2C h_k}{a}\right)^d <1.
+\end{equation}
+This is possible because $d>k$. A net of mesh $h_k/(B_k+L)$ in this cube has cardinality bounded by the first factor. Failure anywhere gives a forbidden offset at tolerance $2h_k$ at a net point. The union bound and Lemma~\ref{cu:vol} give probability less than one by \eqref{cu:union}. Thus a choice works on this cell. It leaves the boundary unchanged, so the construction on the other cells of the same dimension is independent. This proves the lemma.
+\end{proof}
+
+\clearpage
+\section{The product homotopy}
+\begin{proof}[Completion of Theorem~\ref{cu:th}]
+Use $\eps_*=h_2$ and the offsets of Lemma~\ref{cu:avoid}. On $P=e\times f$ write the offset as $(b_1,b_2)$ and set $\lambda_h=1-h+h h_2/2$ for $h\in[0,1]$. Form the map $H_P$ from $[0,1]\times P\times M$ to $S^d\times S^d$ whose components are
+\[
+ q\left(\frac{F_e(s,x)-h b_1(s,t)}{\lambda_h}\right),\qquad
+ q\left(\frac{F_f(t,x)-h b_2(s,t)}{\lambda_h}\right).
+\]
+Extend the components separately by the constant. This is legitimate since $5/4-a>1$ and $\lambda_h\le1$. At every face these maps are the same construction on that face, up to the specified orthogonal change in one sphere. This equality holds also outside the edge domain by the margin at both vertices. Thus the pullback of $\rho\boxtimes\rho$ acquires exactly the determinant sign on a terminal face.
+
+At $h=1$ the pullback vanishes on every cell. Indeed at least one argument of $q$ has length greater than one locally, by \eqref{cu:sep} or the constant extension. At $h=0$ its integral over $P$ is $(-1)^{d-1}\beta_e\wedge\beta_f$, using the order $s,t$ before the manifold coordinates.
+
+To compare these two ends, integrate over $[0,1]\times P\times Z$ for any smooth integral $(2d-2)$-cycle $Z$ in $M$ and apply Stokes to the closed pullback. Use a subdivision along the affine pieces, whose internal faces cancel in pairs. Multiply by $n_e m_f$ and sum over ordered pairs. For a fixed $f$ all $s$-faces cancel by the balance of $n$. For a fixed $e$ all $t$-faces cancel by the balance of $m$. This works for the full pullback on a face, including derivatives in the homotopy parameter and the remaining edge parameter. Consequently
+\[
+                  \int_Z B_n\wedge B_m=0 .
+\]
+The real product vanishes by de Rham's theorem.
+\end{proof}
+
+For $d=3$ this proof permits $m=n$. Even when $e=f$ the two parameters are independent. Requiring the offsets on these two factors to coincide along the diagonal would spoil the separation argument and is unnecessary.
+
+\clearpage
+\section{Application to balls in a metric limit}
+
+Consider a finite list of balls $B_{10r_v}(x_v)$ in a metric limit $X$, with maps $f_v$ into $\R^d$ of additive distance error at most $\delta$ in units of $r_v$. Assume $|f_v(x_v)|\le\delta$ and that the maps approximate Euclidean balls, with Lipschitz constant at most $C_v/r_v$. For an edge $e:v\to w$ set $r=\min(r_v,r_w)$, assume $\max(r_v,r_w)\le2r$ and $d_X(x_v,x_w)\le r/8$. Use the common ball of radius $6r$ about the center with the smaller radius.
+
+Choose $R_e$ aligning the coordinates there and interpolate linearly from $f_v$ to $R_e f_w$. More precisely, on the common ball
+\[
+          (r_w/r)R_e f_w=(r_v/r)f_v+b+o(1),
+              \qquad |b|\le 1/8+o(1),
+\]
+uniformly as $\delta\to0$. Otherwise take a limiting pair of distance-preserving coordinates in common units. They differ by a rigid motion, by distances to an affine basis in the common ball. Evaluating at the centers gives the translation bound. The same proof applies to closed balls with a small collar.
+
+It follows that along the interpolation, distances are reproduced up to additive $o(1)$ after multiplying $d_X$ by $(1-t)/r_v+t/r_w$. The speed in $t$ is at most $16$ for small $\delta$. On the collar near radius $6r$ the norm stays above two, and at either vertex the set of norm at most $5/4$ lies inside the ball of radius $2r_v$ or $2r_w$, respectively. These inclusions have strict margins.
+
+Take smooth lifts on approximating manifolds converging uniformly in a metric realization, using the same lift at every occurrence of a vertex. For this fixed finite list all the hypotheses hold for $L=20$, scales $r_v,r$, and $\eps\le\eps_*(d,20)$ if $\delta$ is sufficiently small and the index sufficiently large. Take outer radii slightly inside $10r_v$ if needed. Uniformity of $\eps_*$ in the list is crucial. Uniformity of the index is unnecessary.
+
+\paragraph{Consequence for the threefold argument.}
+For $d=3$ every integral balanced sum gives an integral two-class of zero real cup square. The smooth lifts with bounded gradients in Chapter 17 give a uniformly bounded representative in the working units on a fixed ball for a fixed list. Thus divergence of the minimum restricted to square-zero two-classes forces the balanced sum to be exact on the approximants. This implication requires no bound on the second Betti numbers.
+
+\clearpage
+\section{Two tests of the hypotheses}
+
+\paragraph{Failure of the mixed product assertion in two coordinates.}
+Take a flat square torus of side $N$, an integer greater than $20$, and move a unit ball along the horizontal coordinate circle. Use vertices at integer positions, with centered Euclidean coordinates on balls of radius four. Each edge translates the center one unit at constant speed, on the ball of radius three about the midpoint. These domains satisfy the margin conditions. All scales are one and \eqref{cu:dist} holds with $L=1$, $\eps=0$. Use the positive unit coefficients on the cycle. Write
+\[
+              q^*\rho=b(x,y)\,\dd x\wedge\dd y,\qquad
+              \int_{\R^2} b=1 .
+\]
+The class of the sum is represented by
+\[
+          -\left(\int_\R b(x,y)\,\dd x\right)\dd y
+\]
+periodized in $y$. It has integral $-1$ on the positive vertical circle and zero on the horizontal circle. The vertical motion gives the form with positive integral one on the horizontal circle and zero on the vertical one. Their product has integral one with the standard orientation. Here the exponent $d-k$ in \eqref{cu:union} becomes zero on the square.
+
+\paragraph{Failure of the square assertion without a lower distance bound.}
+Take $M=(\R/N\Z)^3\times(\R/N\Z)^3$. Move a three-ball along the first coordinate circle in the first factor as above, pulling back the open sets and maps by projection. Repeat in the second factor. Each edge has speed one, and the upper bound in \eqref{cu:dist} holds with $L=1$, $\eps=0$. The lower bound fails since an entire other torus is ignored. Write $\alpha,\beta$ for the two resulting classes.
+
+Each class evaluates to $-1$ on the complementary coordinate two-torus in its own factor, with the sign coming from translating the center. Both have zero square because they are pulled back from three-manifolds. But on the product of the two complementary tori the balanced sum satisfies
+\[
+                       \int(\alpha+\beta)^2=2 .
+\]
+Thus closedness, integrality and separate vanishing of two squares do not imply the conclusion of Theorem~\ref{cu:th}. The lower bound is used in Lemma~\ref{cu:vol} to control how much of one set of coordinates can be visible in a small region of the other.
+
+\end{document}

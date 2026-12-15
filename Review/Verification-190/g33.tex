@@ -1,0 +1,49 @@
+\vc{Tests for the degree and quotient arguments}{R7--R9 and the use of the conditional result R1. The specialization proof S uses the quotient argument again.}
+
+\subsection{A lattice on singular models}
+Let $V$ be a normal projective $\Q$-factorial variety of dimension $n\ge2$, $A$ a very ample Cartier divisor and $B_j$ a basis of numerical Cartier classes represented by Cartier divisors. For integral Weil $D$ the coordinates
+\[
+                       D\longmapsto \big(A^{n-2}B_jD\big)_j
+\]
+are integers by intersection with the integral cycle. Their matrix on the given basis is rational. To check injectivity one may therefore take $D$ rational in the kernel and clear denominators. Then $A^{n-1}D=A^{n-2}D^2=0$.
+
+For an arbitrary integral curve $B$ cut down to an integral surface containing $B$ by successive sufficiently high multiples of $A$. At each step in ambient dimension at least three the linear system through $B$ has base locus contained in $B$ and is generically an embedding. Indeed choose $k$ with $\mathcal I_B(kA)$ generated, take a nonzero such section, and multiply it by sections of $A$. On its nonvanishing locus the resulting subsystem separates points and tangent vectors. Bertini irreducibility therefore applies off the base locus and there is no fixed component supported on $B$. Use the integral surface cycle with its reduced structure.
+
+On a resolution of this surface, the pullback of $A$ has positive square and the pullback of $D$ has square zero and is orthogonal to it. The
+\href{https://chenjiangfudan.github.io/home/pdf/kawamata_book_2024.4.pdf\#page=73}{surface Hodge index theorem} makes the latter pullback numerically zero. A curve dominating $B$ then tests $D\cdot B=0$. This proves the separation on $V$. The numerical Weil classes form a discrete group of full rank. On curves use degree. The test with $A^{n-2}(A\pm\delta B_j)$ proves positivity of $A^{n-1}$ on the entire closed effective cone away from zero. This dimension-independent observation permits its use in \chk{R9}.
+
+\subsection{Tracking each constant in the degree proof}
+Write $r=\dim N^1(X)_\R$ and assume $r>0$. A covering by effective rational generators bounds the minimum on the entire normalized movable slice, since each generator can be scaled to an actual integral effective class. This converse uses no polarized finiteness.
+
+For the forward implication it suffices to know the bound $B$ on marked ample rational rays. Its transfer to a minimizing class for an \emph{interior} dual functional uses a local finite list. It does not assume continuity of an infinite infimum. To approximate a rational direction in the movable interior, write a point on it as a positive combination of rational moving classes. A simplex of nearby points in the generating cone can surround the point, since that cone is dense in its closure. Solve the resulting finite linear system over $\Q$ keeping the positive coordinates positive. A common multiple is represented by a system without fixed primes. In a further multiple it is birational by bigness. Only the program for a moving system in \chk{R7} is required at this stage.
+
+The integer $m$ of \arx{2006.11238v2}{5}{Birkar, Corollary~1.4} bounds the birationality threshold of \emph{every} big integral Weil divisor. The compactness assertion in \chk{R8} at height $T$ uses \chk{R7} at volume $(mT)^3$. It requires no $B$. In \chk{R7}, \arx{2006.11238v2}{6}{Corollary~1.6} is applied only after making the moving divisor nef. The support version needs effectivity. Reducedness turns the resulting support degree into a degree bound on the divisor.
+
+If $x=\sum_{i=1}^{k}\lambda_iD_i$ is a first contact with the closed convex hull, use $\lambda_i>0$, $\sum\lambda_i=1$ and $k\le r$. Put $D=\sum_iD_i$. It is $D$ that is integral and big. It is unnecessary for any one $D_i$ to be big. With $P$ the normalized optimizer for this supporting functional,
+\[
+       1/m\ \le\ g(D)\ \le\ y_P(D)=k b(P)\ \le\ r B .
+\]
+Use the independent compactness assertion at $T=rB$ and translate the whole configuration at once. For each fixed admissible $E$ one has $y_P(E)\ge1/(mr)$ along this translated set. This family of inequalities is closed under passage to limits separately for each $E$. The proof of strict positivity in \chk{R8} applies to $mr\,y_{P_\infty}$. Taking the minimum over the product with the unit section of the closed cone now bounds the norms of \emph{all} contacts in one lattice ball. This gives one finite list as the supporting functional varies.
+
+The numerical inequality in \chk{R2} uses just the one fixed smoothing, the lifts in \chk{R5}, and specialization of each prime with its integral multiplicities. To apply the criterion after this comparison, take $\D=\D_{\rm eff}$. Enlarging it to all pseudo-effective lattice points without proving their effectivity would not justify this use.
+\subsection{A second check on the connected subgroup}
+For a projective complex klt variety $W$ with $K_W\equiv0$ the needed statement is exactly \arx{1809.06905v1}{6}{Druel, Lemma~2.15}. It also follows from
+\arx{1005.2796}{2}{Gongyo, Theorem~1.2} and
+\arx{1611.01804}{7}{J.~Xu, Theorem~4.5} with zero boundary. Here is a different proof after the numerical-dimension-zero theorem.
+
+Choose a trivializing section $\sigma$ for $mK_W$. On the regular locus the density $|\sigma|^{2/m}$ has the coordinate rule for a positive measure. On a log resolution the local factors are $|z_j|^{2a_j}$ times a smooth positive density, where $a_j>-1$ by klt. Thus the measure has finite nonzero mass and full support when extended by zero on the singular set. Each regular automorphism scales it by a positive constant because the space of sections is one-dimensional. The constant is one by the mass.
+
+Suppose that $\mathbb G_a$ or $\mathbb G_m$ acts nontrivially. For every point $x$ the orbit map extends at infinity by properness. Its value there is fixed by the group since translating, respectively multiplying, the parameter fixes infinity. Choose a nonnegative continuous function that vanishes on the fixed locus and is positive at some moved point. Integrate it after acting on $x$ by positive integers tending to infinity. The integrals are constant and strictly positive, but tend to zero by dominated convergence. This is impossible.
+
+By \arx{1509.03059v1}{1}{Chevalley's structure theorem} the affine part of the connected automorphism group must therefore be trivial. Indeed a nontrivial connected linear group over $\C$ contains a copy of one of these two groups. Use the unipotent radical if it is nontrivial and a maximal torus otherwise. The connected group is an abelian variety, giving divisibility and finite $m$-torsion. This proof does not require lifting the whole group to a chosen canonical cover.
+
+For the rest of the numerical kernel, the regular stabilizer is of finite type by the graph argument at \chk{R9}, also
+\href{https://www-fourier.univ-grenoble-alpes.fr/~mbrion/auts_final.pdf\#page=5}{Brion, Lemma~2.2}. One must count \emph{marked} conjugates of $H$ and then divide out the divisible group as in lines 318--320. Counting numerical intersection sets in the Siegel property alone would not give this. The second assertion of \href{https://webspace.science.uu.nl/~looij101/conepaper.pdf\#page=10}{Looijenga, Theorem~3.8} applies to each relevant face.
+
+\subsection{The last two descents}
+In $X\to W\to Z\to V$, the first map may extract discrepancy-zero divisors over $W$. The second map is small. To get the effective assertion on $W$ one needs information on every small model $W'$ of $W$. The composite $X\dashrightarrow W'$ is a rational contraction, whereas
+\arx{2406.07307v2}{22}{Gachet--Lin--Stenger--Wang, Proposition~5.3} requires a morphism. Insert their \arx{2406.07307v2}{17}{Lemma~4.10} as in the first reading. The nef assertion is then used on a small modification of $X$. The argument also requires finiteness of the targets, which comes from (4)(b) of their Theorem~6.1. Only $W\to Z\to V$ is the input to \chk{R9}.
+
+At a divisorial step of the boundary program, write $f:U\to U'$ and $\Delta'=f_*\Delta$ for the unscaled boundary. The relative difference $\Delta-f^*\Delta'$ is supported on the exceptional prime and has positive coefficient by the negative ray. This gives the support hypothesis and preservation of the section ring in divisible degrees. The original relation $K+\Delta\sim_\Q0$ is represented by the same rational function on all models. Each contraction is crepant for those original boundaries. Apply
+\arx{2405.20899v3}{3}{F.~Xu, Theorem~1.3} with
+\arx{2405.20899v3}{8}{Proposition~2.11} at each source. The latter supplies the stated assumption even for the lc perturbations appearing in its formulation. Invoking the klt good model theorem alone would leave the scope of that hypothesis unclear. At flips, only the movable assertion is transported. Recover the nef assertion after the full comparison.

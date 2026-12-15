@@ -1,0 +1,8 @@
+4.127.r1 4.132.r1 | hypothesis | | Normalize a supposed counterexample to the displayed estimate. The estimate itself is not used.
+5.169.r1 | hypothesis | | Import the antecedent of the conditional theorem on an enlarged ball.
+5.174.r1 | notation | | The same scale and notation are used. Coercivity is proved for any data satisfying the displayed smallness.
+5.250.r1 5.293.r2 | hypothesis | | The approximate identity is an assumption in the weighted estimates. In the second use its error is zero.
+5.282.r1 5.300.r1 | local | | This identifies the part of the theorem just established.
+5.305.r1 | roadmap | | Announcement of the third assertion and definition of the sheaf.
+6.110.r1 6.110.r2 | hypothesis | | The compact sequence and transverse product model are assumed here.
+6.110.r3 | context | | The margins are arranged for the later application in the proof of 6.3.

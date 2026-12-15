@@ -1,0 +1,42 @@
+\vc{A fixed frame and a single choice of centers}{Second reading of Chapter 24. Lines 84, 96 and 119 inherit the geometric hypotheses at 10.43 and 23.84. The two uses of normalized mass are distinguished below.}
+
+\subsection{Localizing the character argument to the flat product}
+\pr{Which derivatives vanish.}
+Use units $R$ and measure $\dd\vol/B$. With two preceding lengths and a block ending at three, one obtains $\R^2\times(\R/c\Z)$ by the two-line part of Chapter 10. At every bounded radius the two axial coordinates have harmonic approximations on a larger region. Their Gram matrix tends to the identity, and their limiting plane $E$ is isotropic. Contracting with $J$ and the parallel complex volume form produces the full ambient frame from the axial pair alone. In particular this construction is single valued on a square times the whole circle.
+
+For the third direction choose a finite cover of the compact region by arcs with strict interior margins. In each patch use a local real coordinate, with the same circle orientation. For its harmonic lifts $h_i$ and a nonnegative cutoff $\chi_i$ with bounded Laplacian supported in the larger patch,
+\[
+  \int\chi_i|\Hess h_i|^2\,\dd\m_i
+  =\tfrac12\int\Delta\chi_i (|\dd h_i|^2-1)\,\dd\m_i\longrightarrow0 .
+\]
+This works also for the two axial lifts. The components of the third gradient in the ambient frame have zero weak derivative locally, and agree on overlaps by local energy convergence. Thus $u_3$ is fixed in that frame. The normal block map is linear on horizontal values by 18.253--257 and the frame rules. Its values on these three directions vanish. This is the justification of $H=0$ in 24.150. Real parts of globally defined unitary characters need not have vanishing Hessian.
+
+\pr{The heat fields needed before the cutoff.}
+On this product the heat kernel is a product. At a chosen point two shifts of the Euclidean pole along the axes with the circular pole unchanged give independent axial gradients. With Euclidean pole fixed, some shift of the circular pole gives nonzero derivative, since the first Fourier coefficient is nonzero. Approximation by poles in a countable dense family and a finite subcover give strict margins on each compact region.
+
+There is a uniform global bound on $\nabla\Delta$ of the raw unit-time kernels here and in 21.179. For $t=1/3$ put $b_i=p_t(y_i,\cdot)$ in the current pointed units. At these bounded poles the Gaussian gradient bounds give $\|\nabla b_i\|_\infty\le C$. The kernels lie in the form domain. Apply the dimensional estimate in \arx{2009.07956v2}{11}{Deng, Theorem 2.16} at $K=0$ and $N=6$,
+\[
+    (2t/6)|\Delta P_t b_i|^2\le P_t|\nabla b_i|^2 .
+\]
+Finally $\nabla\Delta p_1(y_i,\cdot)=\nabla P_t(\Delta P_t b_i)$. The integrated kernel estimate at 11.144 gives the bound uniformly in the evaluation point. This order avoids any lower bound on unit-ball masses at unbounded distance from the pole. Rotations and the skew contractions have zero divergence. The estimate is used for the raw fields in the commutator.
+
+\pr{The lifted triangle.}
+Apply the local transport calculation to the fixed frame. The equation on the normal covectors is $\lambda'=0$. The marked lattices therefore agree at almost every pair of independent endpoints. Fubini gives a fixed lattice and one countable choice of characters. Use the same one around the three oriented edges. Lift the circular coordinates of the vertices near $0,c/3,2c/3$ and use the first coordinate plus $c$ at the return. All three increments are positive and below $c/2$ on an open product of positive probability. The three velocities can be forced arbitrarily close to $(c/3)u_3$. If $\Omega(u_1,u_2,\lambda)$ is nonzero, projection onto its complex phase makes all three integrals strictly positive by $w_0>0$. This contradicts the local polygon identity. Consequently only $JE\ominus\R u_3$ can occur. This argument uses the local marking and variation proofs. It does not require a compact three-dimensional divergence estimate.
+
+\subsection{A tuple preceding the choice of scale}
+\pr{Retrieving the complex plane.}
+In the case $j=3$ the new transition has a local orthonormal frame given by the three real coordinates and the oriented arc coordinate of the new circle. At this finer scale the marked components give the complex plane in question. For any lifted heat gradient $v_i$ and these four coordinate gradients $e_{ia}$ on a smaller patch, the scalar
+\[
+           |v_i|^2-\sum_{a=1}^4\ip{v_i}{e_{ia}}^2
+\]
+converges strongly to zero by the intrinsic Gram convergence. The error from replacing their Gram by $I$ tends to zero in mean and the fields are bounded. Thus the orthogonal residual tends to zero in mean square. Expand the $4$-linear evaluation for a heat tuple in these coordinates. Its absolute value in the limit is the square root of the Gram determinant. The case $j=4$ already supplies this assertion for the horizontal tuple.
+
+\pr{Uniformity.}
+For the twice sampled case the limsup of the sampling events has probability at least the limsup of the individual probabilities. Intersect with the full-measure marking event before fixing the subsequence. At the density point on the transition freeze the Gram normalization and one orientation. Write $b_i=r_i^+/\ell_{i,4}\to0$. Choose $\rho_i\downarrow0$ with $b_i/\rho_i\to0$ by a slow diagonal. Let $\delta_i\to0$ be the average sum of the Gram and signed evaluation errors there on the $\rho_i$-ball. The bad maximal set for these restricted errors at threshold $\sqrt{\delta_i}+1/i$ costs $O(\sqrt{\delta_i})$ of its mass. The prescribed set in the half-ball has a fixed positive relative mass. Choose $x_i$ there outside the bad set. For each fixed $A$, every ball of radius $A s_i/\ell_{i,4}$ centered there now lies in the original ball eventually, simultaneously for $s_i\in I_i$. The centered potentials in those units give the required harmonic limits. Alternating reflection of one coordinate would alternate the sign. The absolute period and the integral axis are unaffected.
+
+\pr{Numerical correspondence.}
+In \texttt{FourthLength.lean} use $m>0$ a fixed finite common lower bound for the third minimum. For $j<6$ one has $B\le CR^5\ell_{j+1}$ by ordering. This is the input to \texttt{separated}. For $j=3$ put $(d,e,f)=(\ell_4,\ell_5,\ell_6)$, $B\le CR^3def$, and use \texttt{angular} and \texttt{angular\_limit} with constant lower bound $m$. After the fourth gap,
+\[
+           L^2(ef)^5(d/e)^6=(Ld^3ef)^2(f/e)^3\le M^2
+\]
+where $M$ bounds the full length product. This is \texttt{product\_gap} with $a=\ell_2$, $b=\ell_3$. It gives $L^{2/5}ef\to0$, the stronger rate needed in Chapter 25. The block separation and the volume bounds are geometric inputs to these inequalities.

@@ -1,0 +1,37 @@
+\vc{Two uses of the same extension argument}{Second reading of \texttt{short2.tex}, lines 118--140\quad Smooth case}
+
+\pr{Order of the implications.}
+The premise throughout \chk{7.2} is that every point in the particular limit under consideration is good. By \chk{5.1} this supplies continuous local potentials, smooth on the regular locus, and a normal analytic space. The following argument on an ordinary smooth domain is used twice. It has no hypothesis of a quotient presentation.
+
+\pr{A local test on a smooth domain.}
+Let $E$ be closed in a domain in $\C^3$ and of locally finite $\HH^2$ measure. Suppose $u$ is continuous, smooth off $E$, and its complex Hessian there is positive with spectrum in a compact interval in $(0,\infty)$. Suppose its ordinary first derivatives are bounded there, and the determinant is a smooth strictly positive function on the whole domain.
+
+First the distributional gradient equals the bounded gradient on the complement, and the distributional Laplacian is bounded by the trace estimate. Indeed on each compact set cover the relevant part of $E$ by finitely many balls of radii $r_j\le\delta$ with $\sum r_j^2\le C$. A cutoff formed from products of complementary bump functions has gradient of $L^1$ norm at most $C\sum r_j^5=O(\delta^3)$. Use it successively in the two integrations by parts. This proves the asserted bounds. Ordinary local Poisson regularity gives $u\in W^{2,p}_{\mathrm{loc}}$ for every finite $p$.
+
+All that is needed for the next step is a locally H\"older gradient of exponent $\alpha>1/3$. This also follows directly by localizing the bounded Laplacian and differentiating its Newton potential. For the difference of the gradients at distance $h$, the region within $2h$ of either point contributes $O(h)$ by integration of $C|x|^{-5}$. The remainder in a bounded region contributes $O(h\log(1/h))$ by the bound $C|x|^{-6}$ for the next derivative. The harmonic remainder is smooth.
+
+Let $P$ be complex Hessian projection on real symmetric matrices, with the fixed scalar convention for the potential. It preserves positivity and scales the trace of a positive semidefinite matrix by a fixed positive constant. For the prescribed positive spectral interval $\mathcal I$ put
+\[
+ F(M)=\inf_{A\in\mathcal I}
+ \left\{\log\det A+\tr\big(A^{-1}(P(M)-A)\big)\right\},
+\]
+where $A$ ranges over Hermitian matrices with spectrum in the interval. All slopes are uniformly elliptic. Consequently so is $F$, and it is concave. It agrees with $\log\det P(M)$ in the allowed region.
+
+\pr{Viscosity across $E$.}
+Write $f$ for the smooth logarithm of the prescribed density. Suppose an upper test $\phi$ violates $F(D^2\phi)\ge f$ at a contact point. Add a small positive multiple of the fourth power of the distance from that point to make the contact strict. The violation persists on a smaller closed ball. For every sufficiently small vector $v$, the maximum of $u-\phi-v\cdot x$ on that ball is interior. Each maximizing point must be in $E$, by the classical equation and ellipticity at every point of its complement. Thus the image of $E$ in this ball under $\nabla(u-\phi)$ contains an open set. This is impossible since its Hausdorff dimension is at most $2/\alpha<6$. The lower test is identical with the inequalities reversed.
+
+\clearpage
+\subsection{The regularity input and the two applications}
+\pr{Which regularity theorem is used.}
+The reference to Caffarelli--Cabr\'e is general. An explicit form with the required hypotheses is \arx{1402.0554v2}{16}{Tosatti--Wang--Weinkove--Yang, Theorem 3.4 and the paragraph following it}. The latter specifies continuous viscosity solutions. The operator here is constant in the spatial variable and the right hand side is smooth. Thus $u$ is locally $C^{2,\beta}$ for some $\beta>0$. Continuity gives the same Hermitian eigenvalue bounds everywhere. Difference quotients for the original smooth equation have uniformly elliptic H\"older coefficients, given by the averaged inverse Hermitian Hessians along the increments. Applying interior Schauder estimates on smaller balls and passing to derivatives gives smoothness by iteration.
+
+There is also a check using only the homogeneous theorem in \arx{1402.0554v2}{15}{their Theorem 3.1}, identified there with Caffarelli--Cabr\'e, Theorem 6.6. In both applications a nonzero holomorphic volume form is available. In holomorphic coordinates write it as $a(z)\,\dd z_1\wedge\dd z_2\wedge\dd z_3$. Integrating $a$ in the first variable gives a new first coordinate with nonvanishing Jacobian and constant volume density. Shrink the domain and enlarge the allowed interval if needed. Subtract a quadratic function whose positive complex Hessian has that constant determinant and lies in the interval. The translated uniformly elliptic concave operator, with the constant subtracted, then vanishes at the zero matrix. This check avoids any regularity assumption on the derivative of the extended operator.
+
+\pr{First application.}
+In a smooth analytic chart the coordinate differentials are bounded on the regular locus. Divide their wedge by the parallel form. The resulting bounded holomorphic function extends by line 305 of \texttt{kah.tex}. Its possible zero set lies in the image of the metric singular locus. The coordinates are Lipschitz, so this image has locally finite $\HH^2$ measure. A nonempty holomorphic zero divisor would have real dimension four. Consequently on compact subcharts the determinant has a positive lower bound and a finite upper bound. Gradient control gives the lower metric bound, and the determinant gives the upper one. The Lipschitz potential thus has bounded Euclidean gradient off the exceptional set. The test applies. Local comparison of lengths in the two completions gives equality of the analytic smooth and metric regular loci.
+
+\pr{Between the applications.}
+For meromorphicity in line 129 use a local ambient coordinate wedge nonzero generically. Its ratio to the parallel volume form extends across the analytic singular set by normality. Dividing the pullback wedge by the pullback ratio gives a meromorphic pullback on any resolution. A pole is excluded by the transverse integral. Only now apply \href{https://www.numdam.org/item/10.5802/aif.3326.pdf\#page=17}{Graf--Kirschner, Lemma 5.8}. It applies to analytic klt spaces. It gives the surface quotient times a line outside an analytic subset of codimension at least three. In a small surface uniformization free off the origin, pull back the volume form and extend its coefficient and inverse by Hartogs across the axis. Invariance at the origin forces transverse determinant one.
+
+\pr{Second application.}
+The first application identifies the deleted subset upstairs with the axis. The independent gradient estimate in \chk{7.2} now gives metric comparability on the complement. The potential pulled back from downstairs is continuous and satisfies the hypotheses of the same domain test. The smooth extension is invariant by density. This establishes the orbifold assertion without assuming a metric quotient in the first application.

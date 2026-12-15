@@ -1,0 +1,68 @@
+\vc{Reference volume and first variations at a finer scale}{Second reading of Chapter 18. The reference measure, the frame used in the probe and the field varying that probe have different roles.}
+\subsection{Which measure can appear on line 90?}
+Use Riemannian probability volume on each smooth compact approximant. In the pointed version use constant multiples of Riemannian volume normalized on unit balls. This is the convention of lines 60--73 of \texttt{lengths.tex} and the normalization required by lines 133--140 of \texttt{frame.tex} for the finer limits. It makes the formal adjoint of a real vector field $V$ equal to $-V-\Div V$ with the ordinary Riemannian divergence. The geometric applications use these measures. It would be helpful to specify the normalization already on line 90 of \texttt{nil.tex}.
+
+\pr{Test with a bounded positive density.}
+Consider the stronger interpretation that the field bounds with ordinary divergence and an arbitrary probability measure on the smooth spaces suffice. This fails even in dimension six with a three-dimensional limit. On
+\[
+ M_a=(\R/L\Z)^3_x\times(\R/a\Z)^3_y,\qquad
+ L=\sqrt{4/3-a^2},\qquad a\downarrow0,
+\]
+take the flat product metric, of diameter one. Multiply probability volume by the smooth density
+\[
+ 1+\delta\sum_{j=1}^3 c_j,\qquad c_j=\cos(2\pi y_j/a),
+ \qquad 0<\delta<1/3 .
+\]
+It has mean one on each fiber and is bounded above and below independently of $a$. The projection, with the base rescaled by a factor tending to one, gives measured convergence to the flat three-torus with probability volume. For the horizontal gradients use the potentials $(L/2\pi)\sin(2\pi x_j/L)$. Their gradients form a basis almost everywhere and their Laplacians are bounded. Further smooth base tests lift by projection and the constant base rescaling.
+
+Write $e_j=\partial_{y_j}$ and use the ordinary oriented cross product in the vertical three-space. Set
+\[
+ F_j=(a/2\pi)\sin(2\pi y_j/a),\qquad
+ F=\sum_j F_j e_j,\qquad Y_j=e_j+F\times e_j .
+\]
+The vertical Gram converges uniformly to $I$, the fields and derivatives are bounded, and the ordinary divergences vanish because $\nabla F$ is diagonal. Nevertheless $F_j\to0$ uniformly while $Y_j F_j=c_j$ has weak limit $\delta/2$. Indeed the weighted fiber average of $c_j$ is exactly $\delta/2$. This identifies the weak limit against continuous base tests and hence against strongly converging $L^2$ tests, by the uniform bound. Thus even the vertical scalar rule at line 101 can fail. More explicitly,
+\[
+ \nabla_{Y_j}Y_k=c_j e_j\times e_k+O(a)
+ \quad\Longrightarrow\quad
+ [e_j,e_k]_{\rm lim}=\delta\,e_j\times e_k .
+\]
+The matrix is $\delta I$. The center is zero. The example has no weighted divergence estimate of the required kind and does not satisfy the normalized-volume premise on the finer balls. It tests the scope of the short wording at line 90. It leaves the intended implication of \chk{18.1} and the cone problem unaffected.
+
+\clearpage
+\subsection{Recovering all heat coefficients without choosing a basis of periods}
+Fix a determinant plateau and make a measurable orthonormal change from the limiting frame. The argument at lines 174--189 identifies the subgroup $G=K+\Lambda$ of the resulting Euclidean space $E$. The corresponding quotient is $U\times(Q/\Lambda)$, where $Q$ is the span of $\Lambda$ and $U=(K+Q)^\perp$. At each point divide the displacement kernel at time one by its value at zero. By the Euclidean Fourier integral and the Fourier series of the flat torus this gives
+\[
+ H(z)=\int_E e^{\ii\ip z\zeta}\,\dd\pi(\zeta),\qquad
+ \dd\pi(\zeta)=
+ \frac{e^{-|\zeta|^2}\,\dd\sigma(\zeta)}{\int_E e^{-|\lambda|^2}\,\dd\sigma(\lambda)} .
+\]
+Here $\sigma$ is Lebesgue measure on $U$ times counting measure on $2\pi\Lambda^\vee\subset Q$, embedded in $K^\perp$, with the unit atom for a zero-dimensional factor. The maximum set of $H$ is exactly $G$, since a unit phase with average one equals one throughout the support. In particular, changing the lattice basis makes no change to this identification.
+
+The time-one moments, after dividing by the known $s^{m/2}$, give all the even Taylor terms by polarization. The odd terms are zero. Gaussian convergence on compact complex sets makes the Taylor series entire. Consequently $H$ is measurable in the base variable and continuous in $z$. It is jointly measurable by approximation on rational grids. For a smooth compactly supported function of frequency, Fourier inversion writes its integral against $\pi$ as an absolutely convergent integral of $H$ against a fixed rapidly decreasing function. This proves measurability of the frequency integral. For $T>0$ and a polynomial $P$ one now obtains
+\[
+ \frac{P(\partial_z)p_T^G(0,z)|_{z=0}}{p_1^G(0,0)}
+    =\int_E P(\ii\zeta)e^{(1-T)|\zeta|^2}\,\dd\pi(\zeta)
+\]
+by inserting smooth compact cutoffs in frequency and removing them pointwise in the base. The remaining Gaussian is integrable at every positive $T$. The argument also works with measurable polynomial coefficients by taking a finite sum. Division by the corresponding positive expression for a second time gives any required diagonal normalization.
+
+A cycle with constant fields on this model reduces to constant-coefficient derivatives of the convolution at its total time, using the signs of its chosen ends. If a second cycle shares just one vertex, integrate out its other variables first. By translation invariance its value is independent of that vertex. This proves the measurability needed at line 198 for all such coefficients, including mixed gradients. It does not require any particular measurability theorem for a choice of lattice basis.
+
+\pr{The subgroup differential.}
+On a single rank stratum the Gaussian sums and one parameter derivative are locally uniformly convergent on compact complex displacement sets. Indeed, locally the projected lattice basis has least singular value bounded below and its derivative is bounded. For integer indices $k$ one can majorize by $C(1+|k|)^m e^{-c|k|^2}$. Hence a zero moment differential forces zero differential of the entire normalized kernel. At a period its Hessian is $-\int\zeta\otimes\zeta\,\dd\pi$, of kernel exactly $K$. Differentiating the vanishing displacement gradient at each moving period forces its velocity into $K$. A chosen moving basis in $K^\perp$ then has zero velocity once the kernel plane has zero velocity. This justifies the finite local inverse at line 241 only on the fixed stratum.
+
+\clearpage
+\subsection{The location of the weak coefficient}
+Let $t=s b_i^2$. In each numerator slot write $E=E_i(a)$ for the original vector field and $V=V_i$ for the direction of differentiation. In particular a projected field in the center argument is used as $V$. The estimates needed for that field are
+\[
+ \|V\|_\infty+\|\nabla V\|_2\le C,\qquad
+ \|[V,E]\|_2\le\|V\|_\infty\|\nabla E\|_2+
+                      \|E\|_\infty\|\nabla V\|_2 .
+\]
+Read the boundedness of the fields in line 204 as uniform along the sequence. Projection on the normal space and scalar cutoff on a Gram margin give precisely these bounds. The sup bound on divergence in line 146 applies to the original $E$ when its derivative is moved by parts. The $L^2$ estimate for $\Div V$ is sufficient at the single new insertion.
+
+For example, at the denominator of the normalized moment the two kernels give $2S_i$ at $w$ paired with gradients of times $rT$ and $(1-r)T$, where $T=b_i^2$. Each gradient carries $\sqrt T$ after the change of variables. Use its expression in the raw frame at $w$ with a smoothly cut off Gram inverse. The inverse agrees with the actual inverse on an open neighborhood in the space of matrices of the support of the insertion. The remaining marked coefficient contains the lifted test at $y$, an independent numerator cycle at $y$, and the two gradients connecting $y$ to $w$. The two cycles meet exactly at $y$. By \chk{18.3} this gives a strongly convergent coefficient in $w$ for every fixed $0<r<1$. The weak factor at $w$ is the same along that whole sequence of approximating manifolds. In particular no new subsequence of weak factors is chosen for each $r$. The bounds at lines 148--154 are integrable in $r$, with the endpoint atoms handled outside the integral. The additional term from moving $E$ is bounded after testing by the same estimate times $C\sqrt t$.
+
+In the resulting flat integral write all coordinates relative to $w$. To fix $y$ instead, negate the displacement of $y$ and translate the other variables by its negative. This change preserves product Haar measure by inversion and translation. All inserted tensors are constant on the flat space. The cancellation of the two trace terms under integration by parts is now valid in the original slot. The remaining heat generator variation is $-2S$ contracted with the Hessian on $K^\perp$. This yields the same derivative as the quotient metric because the derivative of a minimizing lift of a fixed quotient vector lies in $K$.
+
+\pr{Pointed limits.}
+For \chk{18.6} on a nontrivial pointed limit use \chk{9.11} on a fixed larger ball of radius below the eventual diameters. Its range of allowed radii in the finer units tends to infinity. If the pointed limit is a point, connectedness forces the diameters to tend to zero, by taking a point at a fixed distance along a segment otherwise. The whole manifold is then in the unit ball. Apply \chk{9.1} directly, with smallest length bounded by the diameter. The horizontal space has rank zero. The same two volume comparisons at that length give a discrete nontrivial subgroup. The conclusion follows by the same vertical variations.

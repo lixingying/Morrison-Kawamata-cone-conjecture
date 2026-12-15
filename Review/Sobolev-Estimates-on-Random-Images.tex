@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{Random images}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={Sobolev estimates on random images}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\am}[1]{\mathop{\rlap{\raise.18ex\hbox{\scriptsize$-$}}\!\int}_{#1}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\dist}{\operatorname{dist}}
+\begin{document}
+\notetitle{METRIC ESTIMATE}{Sobolev estimates on random images}{Simultaneous control of centers and radii in collapsing families}
+\noindent
+On a random path, an estimate at a typical time may fail at the time when a chart must change. We give a bound valid at every time and every small radius. Its proof uses only the time needed to cross a ball. We also give a strong estimate for oscillation around the precise values of a Sobolev function, including at points of the image that have zero probability at any specified time. Section 5 applies the estimates to the angular argument for threefolds.
+
+\section{The cost of hitting a ball}
+
+Let $(X,d,\mu)$ be a complete separable metric space with a doubling Borel measure of full support, finite on bounded sets. Let $(P,d_P,\nu)$ be a compact metric probability space with
+\[
+        \nu(B_s^P(t))\ge c s^k\qquad (t\in P,\ 0<s\le1)
+\]
+for some $c,k>0$. Sample a Lipschitz map $Y:P\to X$ of Lipschitz constant at most $L$. Suppose its average occupation satisfies
+\begin{equation}\label{rp:avg}
+                \E[Y_*\nu]\le A\mu .
+\end{equation}
+All constants below may depend on doubling, $c,k,L$, and in the Sobolev assertions also on the indicated exponents and Poincar\'e constants. The dimension of $X$ need not equal $k$.
+
+\begin{theorem}\label{rp:hit}
+For $F\ge0$ integrable put
+\[
+ Z_h(Y,F)=\sup_{t\in P,\ 0<r\le h} r^k\am{B_r(Y(t))} F\,\dd\mu .
+\]
+For $\lambda>0$,
+\begin{equation}\label{rp:weak}
+          \Pr\{Z_1(Y,F)>\lambda\}\le CA\|F\|_1/\lambda .
+\end{equation}
+Also $Z_h(Y,F)\to0$ almost surely as $h\downarrow0$ for each fixed $F$.
+\end{theorem}
+
+The suprema are measurable. A strict violation persists on slightly reducing the radius to one with null sphere and then varying the center a little. At such a radius both integrals vary continuously at that center. One can use countable dense sets of parameters and radii, approaching the radius from below.
+
+\clearpage
+\begin{proof}[Proof of Theorem~\ref{rp:hit}]
+Cover the set of all centers with a violating radius by $5B_j$ for a disjoint selection of violating balls $B_j=B_{r_j}(x_j)$. One can take the balls in descending dyadic size classes, keeping a maximal disjoint collection in each class subject to the previous choices. The chosen family is countable. A rejected ball intersects one of at least half its radius.
+
+If the image hits $5B_j$, the inverse image of $6B_j$ contains a parameter ball of radius $r_j/(1+L)$. Consequently
+\[
+ \Pr\{Y(P)\cap5B_j\ne\varnothing\}
+       \le C A\frac{\mu(B_j)}{r_j^k}
+       \le \frac{C A}{\lambda}\int_{B_j}F\,\dd\mu .
+\]
+Summation proves \eqref{rp:weak}. To prove the last assertion split $F$ at height $M$. The part below this height contributes at most $Mh^k$. The tails tend to zero in $L^1$. Apply \eqref{rp:weak} to the tails and use monotonicity in $h$.
+\end{proof}
+
+\section{A strong estimate for averages}
+
+The following change in the order of powers and averages gives an integrable bound. For $a>1$ define
+\[
+ V_{a,h}(Y,g)=
+       \sup_{t\in P,\ 0<r\le h} r^k
+                \left(\am{B_r(Y(t))}|g|\,\dd\mu\right)^a .
+\]
+\begin{lemma}\label{rp:strong}
+If $g\in L^a(\mu)$, then $\E V_{a,1}(Y,g)\le C_a A\|g\|_a^a$.
+\end{lemma}
+\begin{proof}
+Let $\M$ be the centered maximal operator. For $d_P(t,s)< r/(1+L)$ doubling gives
+\[
+ \am{B_r(Y(t))}|g|\,\dd\mu\le C\M g(Y(s)).
+\]
+Raise to the power $a$ and integrate over these parameters. Thus $V_{a,1}$ is bounded by $C\int_P|\M g(Y(s))|^a\,\dd\nu(s)$. Now use \eqref{rp:avg} and maximal boundedness. For the latter, the disjoint-ball argument for $\{\M g>u\}$ applied to $|g|1_{\{|g|>u/2\}}$ gives a bound on its measure by $C u^{-1}\int_{|g|>u/2}|g|\,\dd\mu$. Integrate against $a u^{a-1}\,\dd u$, first with the maximal radius bounded.
+\end{proof}
+
+Also $V_{a,h}\le Z_h(Y,|g|^a)$, so $V_{a,h}\downarrow0$ almost surely and in mean.
+
+\clearpage
+\section{Precise values everywhere on a typical image}
+
+Let $p>\max(k,1)$ be finite and $f$ locally integrable. Suppose $g\ge0$ lies in $L^p(\mu)$ and
+\begin{equation}\label{rp:pi}
+       \am{B}|f-f_B|\,\dd\mu\le C r\am{\lambda B}g\,\dd\mu
+\end{equation}
+for all balls $B=B_r(x)$, where $\lambda\ge1$ is fixed and $f_B$ denotes the mean. This is the first-power Poincar\'e estimate. Compare the oscillation estimates of Haj{\l}asz and Kinnunen \cite{HK}.
+
+\begin{theorem}\label{rp:th}
+Put $\alpha=1-k/p$. On almost every image $S=Y(P)$ the precise value $f^*(x)=\lim_{s\downarrow0}f_{B_s(x)}$ exists at \emph{every} $x\in S$. For some fixed $h_0>0$ and every $0<h\le h_0$ the following two quantities are bounded by a common random variable $U_h$.
+\[
+ \sup_{x\in S,\ 0<r\le h}r^{k-p}\am{B_r(x)}|f-f^*(x)|^p\,\dd\mu ,
+ \qquad
+ \sup_{\substack{x,y\in S\\0<d(x,y)\le h}}
+       \frac{|f^*(x)-f^*(y)|^p}{d(x,y)^{p\alpha}} .
+\]
+One has $\E U_{h_0}\le C A\|g\|_p^p$ and $U_h\downarrow0$ almost surely and in mean.
+\end{theorem}
+
+\paragraph{A spatial estimate.}
+Choose a doubling exponent $D$ so that $\mu(2^j B)\le C 2^{Dj}\mu(B)$. Pick $1<q<p$ sufficiently near $p$ that $D(1/q-1/p)<1$. We give the needed local Sobolev estimate directly.
+\begin{equation}\label{rp:sob}
+       \left(\am{B}|f-f_B|^p\,\dd\mu\right)^{1/p}
+        \le C r\left(\am{4\lambda B}g^q\,\dd\mu\right)^{1/q}.
+\end{equation}
+For almost every $z\in B$, telescope averages on $B_{s_j}(z)$, $s_j=2^{-j}r$, down to the Lebesgue value. Differentiation here follows by continuous approximation and the maximal estimate. Compare the initial average with $f_B$ via $2B$. Its error is bounded by the right side by \eqref{rp:pi}. Each successive error is bounded by
+\[
+                C s_j T_j(z),\qquad
+                T_j(z)=\am{B_{\lambda s_j}(z)}g\,\dd\mu .
+\]
+
+\clearpage
+Write $G=(\am{4\lambda B}g^q\,\dd\mu)^{1/q}$. With the probability measure of $B$ the norms of $T_j$ satisfy
+\[
+       \|T_j\|_q\le C G,\qquad
+       \|T_j\|_\infty\le C2^{Dj/q}G .
+\]
+The first follows by Jensen and Fubini, since the volumes of two balls of the same radius with each center in the other ball are comparable. The second follows by comparing $B_{\lambda s_j}(z)$ to $4\lambda B$. Interpolation gives $\|T_j\|_p\le C 2^{Dj(1/q-1/p)}G$. The series of $s_j$ times these bounds converges, proving \eqref{rp:sob}.
+
+\begin{proof}[Proof of Theorem~\ref{rp:th}]
+Take $h_0=1/(8\lambda)$ and abbreviate
+\[
+            V=V_{p/q,\,8\lambda h}(Y,g^q).
+\]
+For $x\in S$ and $0<r\le2h$, \eqref{rp:sob} gives
+\[
+         \left(\am{B_r(x)}|f-f_{B_r(x)}|^p\,\dd\mu\right)^{1/p}
+                          \le C r^{1-k/p} V^{1/p}.
+\]
+This applies at all centers on the image, since it uses only spatial averages. By doubling it bounds differences of concentric means with radii in $[r/2,r]$, up to a constant. Sum over the dyadic radii. Since $1-k/p>0$, all the precise values exist and the same bound holds with $f^*(x)$ in place of the mean.
+
+If $d(x,y)=r\le h$, compare both values on $B_r(y)\subset B_{2r}(x)$ and use doubling once more. Thus $U_h=C V$ suffices. Lemma~\ref{rp:strong} and the observation following it give all the asserted properties.
+\end{proof}
+
+\paragraph{Uniformity across spaces.}
+In a family with common constants and bounded $\|g\|_p$, the bound on $U_{h_0}$ is uniform. The decay of $U_h$ for a fixed function need not be uniform across that family. One may use the uniform estimate $U_h\le U_{h_0}$ and retain the explicit factor $r^{p-k}$ in the mean error. In this way a conclusion in probability remains valid for a radius chosen after the path is sampled.
+
+\clearpage
+\section{Limits of the estimates}
+
+Let $1\le k<n$ be integers and $X=\T^n$ the flat unit torus with volume probability. Put $P=\T^k$ and
+\[
+              Y(t)=(t,0)+z,\qquad z\text{ uniform on }\T^n.
+\]
+Even at a fixed parameter the distribution is volume. All examples use the same space and sampling law.
+
+\paragraph{The weak bound cannot in general be integrated.}
+Take $F_\eps$ of integral one supported in a ball of radius $\eps$ about zero, with $F_\eps\ge0$. At distance $s$ from zero to $Y(P)$, $2\eps<s<1/8$, the ball of radius $2s$ at a closest point contains this support. Thus $Z_1\ge c s^{k-n}$. The density of $s$ here is a positive constant times $s^{n-k-1}$. It follows that
+\[
+             \E Z_1(Y,F_\eps)\ge c\log(1/(16\eps)).
+\]
+Smooth densities suffice. Replacing $r^k$ by $r^{k-\delta}$ for $\delta>0$ would even violate \eqref{rp:weak}, by looking at $s<\eps$ and radius $3\eps$.
+
+\paragraph{The exponent on the scalar values is sharp.}
+Write $u$ for the distance to zero in the first $k$ coordinates. For $p>k$, consider
+\[
+         f=\frac{u^{1-k/p}}{\log(e/u)}
+\]
+near zero, assigning value zero at zero and using a smooth cutoff equal to one near zero. This is in $W^{1,p}$, since the integral controlling the gradient there is $\int_0^{1/8}(\log(e/u))^{-p}\,\dd u/u$. On every sampled image every exponent larger than $1-k/p$ fails. Rescaling a nonconstant smooth bump in these coordinates with width $\eps$ and height $\eps^{1-k/p}$ also shows that decay of $U_h$ cannot be uniform on bounded subsets of $W^{1,p}$.
+
+\paragraph{A critical obstruction.}
+When $p=k\ge2$, use instead $\log\log(e/u)$ near zero. The same integrability holds. Every image meets the singular set and the averages there diverge. In both examples the weak derivatives can be obtained by truncation at $u=\delta$ and passage to the limit. The Euclidean Poincar\'e estimate applies in the small coordinate balls used in the proof.
+
+\clearpage
+\section{Use on a collapsing threefold}
+
+Take a fixed finite number of edges in the setting of Lemma 20.4 of the proposed smooth-case proof. Their speeds are bounded. Their evaluation laws have uniformly bounded densities relative to the working measures $\mu_i$ by contraction towards either endpoint. This also suffices on a fixed strip in Section 21.3, using a larger strip for all the balls below.
+
+Use $k=1$, $P=[0,1]$ with Lebesgue measure, and fix a frame tuple $E_{i,j}$ and finitely many smooth cut-off observables $b_i$. They obey uniform $L^2$ derivative bounds. Take
+\[
+       F_i=\left(\sum_j|\nabla E_{i,j}|\right)^2+
+                                     \sum_{b_i}|\dd b_i|^2 .
+\]
+Theorem~\ref{rp:hit} gives tight constants $K_i$ for which, at all times and all small radii,
+\[
+ r^2\am{B_r(\gamma_i(t))} F_i\,\dd\mu_i\le K_i r .
+\]
+The ordinary squared Poincar\'e inequality followed by concentric telescoping gives
+\[
+ \am{B_r(\gamma_i(t))}|b_i-b_i(\gamma_i(t))|^2\,\dd\mu_i
+                        \le C K_i r.
+\]
+The sum of the square roots of the dyadic errors is bounded by $C(K_i r)^{1/2}$. This proves what is needed even with the weak bound on $K_i$. Under the first-power Poincar\'e inequality Theorem~\ref{rp:th} gives an integrable constant for the scalar errors alone.
+
+The fourth length $a_i$ tends to zero in these units. Include the tight bounds for the countable family of tuples and cutoffs in the joint laws for the coupling. At every step and radius $R a_i$, for fixed $R$, the mean squared scaled derivative and scalar errors are $O_R(a_i)$ almost surely on the coupled subsequence. There is no multiplication by the number of steps in this estimate.
+
+The harmonic three-forms are used differently. With $H_i$ the sum of the norms of an orthonormal harmonic basis, the Betti bound and local mass bounds give a uniform local $L^1$ estimate. Thus for every fixed integer $R>0$,
+\[
+  \E\int_0^1\am{B_{R a_i}(\gamma_i(t))}H_i\,\dd\mu_i\,\dd t\le C_R
+\]
+by \eqref{rp:avg}, Fubini and doubling. On the coupled subsequence this controls the sum of the harmonic pairings by $O(1/a_i)$ using the support and volume bounds of Proposition 20.6. This last argument needs the angular charts, their collar and the integral period calculation separately.
+
+\begin{thebibliography}{99}\small\raggedright
+
+\bibitem{HK} P. Haj{\l}asz and J. Kinnunen, \href{https://sites.pitt.edu/~hajlasz/OriginalPublications/HajlaszK-Holder-RevistaMatIberoamericana-14-1998-601-622.pdf}{\emph{H\"older quasicontinuity of Sobolev functions on metric spaces}}, Rev. Mat. Iberoam. 14 (1998), 601--622.
+
+\end{thebibliography}
+
+\end{document}

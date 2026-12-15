@@ -1,0 +1,105 @@
+\vc{23\quad The Poisson solution and the angular field}{Smooth case, pp.~168--173\quad\texttt{flux3.tex}\quad Verify the scalar estimates before integrating any global field identity.}
+
+\pr{Inputs in lines 94--107.}
+Suppose the first angular rank is two or three. In rank two, 20.1 identifies the entire angular plane with $\mathcal W$ and 20.3 gives $w_0/A\in L^2$ for the covolume $A$. Thus $Q=w_0/\sqrt A$ satisfies $Q^2=w_0(w_0/A)\in L^1$ since $w_0=w$ is bounded. In rank three take $A=1$. The nonzero invariant functional of 20.10 has kernel $\mathcal W$. Use 20.7 and 20.8 over $\R$ to restrict to it. It need not be a rational plane. At this same scale 18.4 for projected normal probes gives $[v,G]\subset K$, where $K$ is the vector kernel. The span of $G$ is the entire normal space by the three Euclidean directions. Thus the bracket image is in $\R\nu$ for rank two and is zero for rank three.
+
+The real test of 20.11 uses the extra square-zero minimum hypothesis. It gives a nonconstant bounded Lipschitz $f$ with gradient along the real line $\R\xi$. The test functions for the rest of the argument must be the same countable heat family used in 22.4. There is no change from an almost-everywhere cover to an unrelated quasi-everywhere cover.
+
+\pr{The estimate in lines 110--142.}
+Use 18.5 with $a=h_L,\ h_z=q+k,\ r=k-q$. Then $H(\xi)$ has diagonal $q-k,k,k$. The complex pairing of the other rows gives the entries of $H(E)$ in lines 116--120. On each margin $\dd\log w$ denotes only the truncated chain rule of 11.7. Write $S=\mathsf H(v)$ and $T=\beta+\sigma\xi$. The integrated estimate for all blocks can be retained as a measure bound using nonnegative test weights and frame cutoffs exactly as in 21.2, this time keeping both mixed blocks. Thus
+\[
+         |\nabla T|^2+2\sum_\alpha |B_\alpha T|^2+|H(T)|^2
+          \le A_v^2=\Gamma_2^{\rm ac}(v),\qquad
+         \|A_v\|_2\le\|\Delta v\|_2 .
+\]
+The scalar $k\sigma$ is half the trace of the $\mathcal W$ block and $|P||\beta|$ is the operator norm of its trace-free part. Moreover
+\[
+ S(\nu,\nu)+k\sigma=a\cdot\beta+q\sigma,\qquad
+ B_\nu T=J(q\beta-\sigma a)+(Ja\cdot\beta)\xi .
+\]
+Squaring and adding cancels the cross terms and uses
+$(a\cdot\beta)^2+(Ja\cdot\beta)^2=|a|^2|\beta|^2$.
+This yields $(|a|+|q|)|T|\le C A_v$. Differentiating $\sigma=\ip T\xi$ with $\nabla_E\xi=-qE,\ \nabla_\xi\xi=a$ gives the derivative bound for $\sigma$, and differentiating $\beta=T-\sigma\xi$ gives it for $|\beta|$. Neither calculation divides by a component that might vanish. On the segments of 20.4 the localized functions have continuous representatives and the absolute values agree across sign changes. The $L^2$ derivative bound and 20.9 give global Sobolev membership of the two lengths.
+
+\pr{Which fields have a global divergence?}
+The bounds just proved give $|\sigma||h|\le C A_v$, so 22.4 applies with $s=|\sigma|$. For a cutoff in $g=|\sigma|$ going from zero to one on $(\delta,2\delta)$, localization of $\sigma\xi$ costs at most $4|\dd g|$ on that band. At fixed $\delta$ remove a small-capacity open set as in 14.6, obtaining a finite frame cover on the remaining compact part with $g\ge\delta$. Divide the frame cutoffs by their sum with a lower floor. In the integrals multiply also by one minus the capacity cutoff. The frame partition derivatives cancel where needed. For bounded test gradients the capacity derivative cost tends to zero first. Then the band costs vanish by dominated convergence. The local divergence $\xi\sigma+r\sigma$ vanishes a.e.\ on $\{\sigma=0\}$ by locality and is in $L^2$ by the estimates. This proves the global identity $Zv=\Div_\m(\sigma\xi)$. Subtract it from $\Delta v$ to get $Lv=\Div_\m\beta$. The $\xi$ trace of $\nabla\beta$ is $-a\cdot\beta$, canceled by the density term. Thus $Lv$ is the plane trace. One needs no separate trace on the uncovered set for $\beta$.
+
+\va{23.2}{detail}{Finding a nonconstant gradient entirely in the line}
+\pr{K\"ahler identity and weak limits.}
+The three partial traces in lines 174--176 give
+\[
+ \Delta v=Lv+S(\xi,\xi)+a\cdot\beta+(k-q)\sigma,\qquad
+ \widehat L v=\Delta v+S(\nu,\nu)-S(\xi,\xi).
+\]
+For $S^-=(S-J^*S)/2$, the $\xi,\nu$ diagonal entries of the restriction are half the difference with opposite signs. They control the squared difference by twice the block norm squared. The $\mathcal W$ block of $S^-$ is the matrix with entries $P\cdot\beta,JP\cdot\beta,JP\cdot\beta,-P\cdot\beta$. Thus twice its squared norm is $4|P|^2|\beta|^2$.
+
+On the approximants, in real orthonormal pairs diagonalizing $S_i^+$ with eigenvalues $\mu_j$ repeated twice, $\dd\dd^c v_i$ has two-form coefficients $2\mu_j$. Its K\"ahler trace is $\Delta v_i$, and its squared norm is $2|S_i^+|^2$. The coefficient of its wedge square times $\omega_i$ relative to $\omega_i^3/6$ is
+$(\sum 2\mu_j)^2-\sum(2\mu_j)^2$.
+The integral vanishes by exactness. Subtract from the integrated Bochner identity for $S_i$ to get $2\|S_i^-\|_2^2=\|\Delta v_i\|_2^2$. Use weak lower semicontinuity after testing the blocks on margins, with strong complex structure coefficients and strong Laplacians. The two blocks are orthogonal. We obtain
+\[
+ \|\widehat L v-\Delta v\|_2^2+4\|\,|P|\,|\beta|\,\|_2^2
+       \le 2\|S^-\|_2^2\le\|\Delta v\|_2^2 .
+\]
+Expansion gives line 169. The bound also controls $\|\widehat L v\|_2$ and $\|\,|P|\,|\beta|\,\|_2$ on differences of tests. The earlier bounds control $a\cdot\beta$, $Z v$ and $L v$ on differences. Thus all terms extend by graph approximation. Pointwise identification of products follows along a common subsequence with a.e.\ gradient convergence and finite coefficients on the countable frame cover.
+
+\pr{Weight and Poisson equation.}
+Apply the global directional identity of 11.7 to $T=\nabla v$ and $w^2$. For $\sigma\xi$ separately use the frame chain rule with the same cutoffs as above. The product $|\sigma||h|$ is in $L^2$ and $w^2$ is bounded. Subtraction gives
+\[
+        \Div_\m(w^2\beta)=w^2(Lv+2a\cdot\beta)=w^2\widehat L v .
+\]
+The two sides extend to graph-domain $v$ since the weighted fields and divergences converge in $L^2$. This derivation never assumes a global Sobolev bound for $w^2$.
+
+For $c=\int w^2 f/\int w^2$ solve $\Delta u=w^2(f-c)$ on the orthogonal complement of constants. The source is bounded, has mean zero and is nonzero by $w>0$ a.e.\ and nonconstancy of $f$. Test the weighted divergence for $u$ against $f-c$. Its gradient lies in the line, so $\int\Delta u\,\widehat L u=0$. The inequality just proved gives $\widehat L u=0$. Test now with $u$ to get $\int w^2|\beta_u|^2=0$. Hence $\nabla u=\sigma_u\xi$ a.e.
+
+\pr{Derivatives and capacity of the solution.}
+For smooth heat tests approximating $u$ in graph norm the absolute line components are bounded in $W^{1,2}$ by the estimate in lines 133--134 and tend in $L^2$ to $s=|\nabla u|$. The space of Sobolev functions vanishing quasi-everywhere on the specified complement is a closed linear subspace. Norm closedness follows by a quasi-everywhere convergent subsequence, hence it is weakly closed as well. The vanishing assertion from 22.4 therefore survives.
+
+For the plane equation work on an oriented frame margin and use a subsequence with convergent gradients and intrinsic Hessians a.e., possible by the integrated Bochner estimate on differences. The local identities for the derivative of $\sigma_v$ pass there since the coefficient products with $\nabla v$ are bounded on differences in $L^2$. Equivalently use the product rule in $W^{1,1}$ on the margin for the possibly unbounded limit components. On $\{s>0\}$ and $E\in\mathcal L$,
+\[
+ E\sigma_u=\Hess u(E,\xi)=\Hess u(\xi,E)
+                 =\sigma_u\,a\cdot E .
+\]
+In the first equality the derivative of $\xi$ is perpendicular to $\nabla u$, and in the last the plane component of $\nabla u$ vanishes. Passing to the absolute value and using locality on $\{s=0\}$ gives $(\nabla s)_{\mathcal L}=s a$ everywhere a.e. This is the identity needed for the final multiplier.
+
+\pr{The angular field in lines 216--251.}
+Use 20.5 for a transported normal covector $\lambda$ in the plane. Project to its metric connection to get $\nabla^{\mathcal W}_X\lambda=-H_{\mathcal W}(X)\lambda$. The transported basis is invertible on each compact edge piece, and the real potential values of 20.8 are absolutely continuous in that basis. Thus the representing vector $U$ satisfies the product rule there. Its derivative follows by moving the derivative of $\lambda$ to the right:
+\[
+      \nabla^{\mathcal W}_X U
+          =H_{\mathcal W}(X)U+w_0 RX_{\mathcal L}.
+\]
+In rank two $\dd\log A(X)=\tr H_{\mathcal W}(X)=2k\ip X\xi$ along segments, since a dual basis has area $1/A$. In rank three $A=1$ and $k=0$. These are precisely the two cases in which multiplication by $A^{-1/2}$ removes the scalar part of $H_{\mathcal W}(X)$.
+
+The real map $\ip{RE}{\lambda}=\Re\Omega(JE,\xi,\lambda)$ is anti-complex-linear and isometric by evaluation on three orthogonal complex lines. Reversal of $\xi$ changes its sign and the orientation sign of $U$, leaving $Y=A^{-1/2}R^{-1}U$ unchanged. The component of $\nabla_X^\E\xi$ along $\nu=-J\xi$ is $\ip{B_\nu\xi}{X}=-\ip{Ja}X$. Thus its component in the complex line of $\xi$ is $\ip{Ja}X J\xi$. The other off-diagonal terms in differentiating the determinant vanish by complex dependence. Consequently $\nabla_X R=\ip{Ja}X RJ$ for the projected connections. Differentiation of $R^{-1}$ gives the \emph{minus} sign in
+\[
+   \nabla^{\mathcal L}_X Y=R^{-1}K(X)R\,Y+Q X_{\mathcal L}
+                                      -\ip{Ja}X JY .
+\]
+This is initially an identity in frames on typical segments. In differentiating $y=|Y|$ the last term vanishes, so $|\zeta(X)|\le y|P||X_{\mathcal L}|+Q|X_{\mathcal L}|$ and $\zeta(\xi)=0$. At zero and at truncation levels use one-dimensional locality. A determinant cutoff times $y_N=\min(y,N)$ has $L^2$ derivative by the local bound for $P$ and 20.9. These facts do not yet provide a global integral bound for $y$.
+
+\va{23.3}{detail}{Norm estimate before integrating the divergence}
+For a test $v$, against $Z v$ insert the capacity cutoff and the small-$|\sigma|$ cutoff used above. The derivative $\zeta_N$ evaluates to zero on this part of the gradient. The errors are controlled by the same estimates with a fixed factor $N$. Against $Lv$ use a cutoff $\chi_\delta$ in the plane length $|\beta|$ instead. Along the segments the product $\chi_\delta y_N$ has predicted derivative with norm bounded by
+\[
+       N|\dd\chi_\delta|+C N A_v/\delta+Q .
+\]
+Indeed on its nonzero region $|P|\le C A_v/\delta$. This bound lies in $L^2$ for fixed parameters and 20.9 gives global Sobolev membership with that differential. In the divergence test the cutoff derivative has absolute cost at most $4N|\dd|\beta||$ on the shrinking band. Where $\beta=0$, $Lv=0$ a.e.\ by the local plane trace formula and locality of the localized components. Also $|\zeta_N(\beta)|\le N|P||\beta|+Q|\beta|$ is integrable. This proves $\int y_N\Delta v=-\int\zeta_N(\nabla v)$.
+
+The orthogonal block estimate of 23.2 gives $\|\,|P|\,|\beta|\,\|_2\le\|\Delta v\|_2/2$. Since $1_{\{y<N\}}y\le y_N$,
+\[
+ \left|\int y_N\Delta v\right|
+ \le \tfrac12\|y_N\|_2\|\Delta v\|_2+\|Q\|_2\|\dd v\|_2 .
+\]
+The common test in 20.3 applies with strict coefficient $1/2$, proving $Y\in L^2$.
+
+\va{23.1}{detail}{Checking the sign and removal of both cutoffs}
+In the plane trace the $K$ term is
+$\ip{RY}{K(e)B-K(Je)C}$ for $B=Re,\ C=JB$ since $R(Je)=-C$. The two vectors agree by the matrix in line 118. The last term in the field equation contributes $-\ip{Ja}{JY}=-a\cdot Y$. The trace in the remaining horizontal direction is $-a\cdot Y$ and the density adds $a\cdot Y$, so
+\[
+                         \Div_\m Y=2Q-a\cdot Y .
+\]
+For the weak identity on a margin first truncate $Y$ by $\psi(y/j)$. Its pairings with the test gradients after a frame cutoff satisfy 20.9 by the segment equation. The derivative bound for fixed $j$ uses only the local $L^2$ coefficients, the test Hessian and $Q$. Express the truncated field in the gradient basis and use the measured product rule. The additional derivative term is bounded by $C1_{\{y\ge j\}}(|P|y+Q)$, integrable on the margin by 23.3. The same is true of $|a|y$. Dominated convergence and $L^2$ convergence of the truncated field prove the identity against bounded Sobolev tests on the margin.
+
+Multiply first by $s_M=\min(s,M)$, with the cutoff on $(\delta,2\delta)$ in $s$ and the finite frame partition outside a small-capacity set, permissible by 23.2. For fixed $M,\delta$ the capacity cost is at most $CM\|Y\|_2\|\dd\zeta_{\rm cap}\|_2$ and tends to zero. The small-$s$ derivative costs at most $4y|\dd s|$ on the band, tending to zero in $L^1$. The other potentially singular term is bounded by $s_M|a|y\le|\dd s|y$. Using locality at zero gives
+\[
+            2\int s_M Q=\int(s_M a\cdot Y-\ip{\dd s_M}Y).
+\]
+As $M$ increases the right side tends to zero by $(\nabla s)_{\mathcal L}=s a$. But $s,Q\in L^2$, $Q>0$ a.e., and $s$ has positive norm since the Poisson solution is nonconstant. The left side has a strictly positive limit. Both higher angular ranks are impossible. If the fifth length were not of smaller order, a subsequence with positive fifth-to-fourth ratio would give one of these ranks.

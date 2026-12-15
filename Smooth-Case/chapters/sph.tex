@@ -147,9 +147,9 @@ We describe the coefficients of the ambient Hessian. For a horizontal vector $X$
 Here $P\in TK$ depends on the unit frame but $|P|$ does not. To check the formulas, the horizontal skew parts $B_a$ kill $T$, so only their rotations of $TK$ remain. The $\mathfrak{su}(3)$ trace and the vanishing bracket matrix of Corollary~\ref{nil:T6} make all these rotations zero since $\HHv(T)=0$. Symmetry of $H_{ab}$ and $S_a C=JS_aB$ give \eqref{sph:eq:H}. In particular the horizontal and normal bundles are preserved by horizontal differentiation, and the tangent connection on $K$ is the ordinary intrinsic one. We use these statements with determinant cutoffs in frames as in Chapter~\ref{ch:five}. The ambient tensors $J,\Omega$ have their parallel derivative rules there.
 
 \begin{lemma}\label{sph:T2}\label{sph:le:energy}
-On bounded open strips a countable family of heat gradient frames covers quasi-every point. For a heat test $v$ on $K$, regarded as a function on the strip, put $X=\nabla v$. Then
+On bounded open strips use the gradient frames of \eqref{lastdir:eq:core}, which cover quasi-every point. On $K$ take the same choice of heat family with its own dense set of poles. For a heat test $v$ on $K$, regarded as a function on the strip, put $X=\nabla v$. Then
 \begin{equation}\label{sph:bound}
-     2|P|^2|X|^2=|\HHv(X)|^2
+     2|P|^2|X|^2+\tfrac12(\Delta_K v)^2
                   \le \Gamma_{2,K}^{\rm ac}(v) ,
     \qquad
     \int_K\Gamma_{2,K}^{\rm ac}(v)\,\dd\nu\le\int_K(\Delta_K v)^2\,\dd\nu .
@@ -164,7 +164,7 @@ For \eqref{sph:bound} use \eqref{sph:eq:H} and the ambient Bochner inequality as
  \tfrac12\int|\dd v|^2\Delta\phi\,\dm+
  \int(\phi\Delta v+\ip{\dd\phi}{\dd v})\Delta v\,\dm .
 \]
-It is continuous in that norm for fixed bounded weight with bounded gradient and Laplacian. Use products of test weights on the two factors, or their heat regularizations. Lower semicontinuity of the squared normal block gives the inequality of measures on the inner strip, where the left Bochner measure is $\dd r$ times the surface one. Integrating over $K$ gives the last bound.
+It is continuous in that norm for fixed bounded weight with bounded gradient and Laplacian. Use products of test weights on the two factors, or their heat regularizations. Retain both the normal and the intrinsic blocks in lower semicontinuity. The first has squared norm $2|P|^2|X|^2$. The second has trace $\Delta_K v$ on the two-dimensional surface, by noncollapse, and squared norm at least $(\Delta_K v)^2/2$. This gives the inequality of measures on the inner strip, where the left Bochner measure is $\dd r$ times the surface one. Integrating over $K$ gives the last bound.
 \end{proof}
 
 \section{Transport on a strip}\label{sph:sec:transport}\label{sph:S3}
@@ -178,9 +178,9 @@ We apply the construction of Sections~\ref{ang:S2} and~\ref{ang:S4}--\ref{ang:S6
 \]
 where $\mu_y$ is Haar probability and $0<w_0<\infty$. This follows from \eqref{sph:eq:volume} and the local frame argument. Local weak limits and strong convergence of the bounded coefficient data use the same compactness on fixed balls as Corollary~\ref{localvol:T4}. For heat kernels on the noncompact limit use fixed positive times with poles in bounded regions. On larger strips the lifts have the usual uniform gradient and Laplacian bounds, including gradients of the Laplacians. These bounds follow by semigroup splitting, the local Gaussian estimates and doubling. The scalar observations for the diagonal logarithms are used only with bounded smooth truncations, for which the local derivative estimates of Section~\ref{ang:S2} suffice. For instance the commutator estimate uses local maximal functions, with the contribution from outside a larger fixed ball exponentially small in $1/a_i^2$. One can use the heat fields globally in this estimate, since they and their derivatives of the orders entering the integral have global bounded or $L^2$ bounds at fixed time with poles in the bounded region. No global bound on the centered logarithms on a long cylinder is required.
 
-Sample vertices in the strip with normalized restricted measure, using the approximating laws on a bounded region converging to that strip with bounded densities. These can be obtained by restricting the measures in a common realization since the strip has null boundary. All segments stay in a larger bounded region and the limiting segments stay in the original strip by the product structure. Bounded compression has constants depending on the strip. Lemma~\ref{sph:le:energy} supplies full frames along almost every segment without any assumption about the rest of the limit. The finite frame cover, maximal estimates and small-scale transport of Lemma~\ref{ang:T4} therefore apply. The six-fields with angular data have continuous Gram and tensor values in the chosen frames along the paths. Orientations agree with the one just specified, since the axial gradient and the surface K\"ahler form give that orientation along the full-rank paths.
+Sample vertices in the strip with normalized restricted measure, using the approximating laws on a bounded region converging to that strip with bounded densities. These can be obtained by restricting the measures in a common realization since the strip has null boundary. All segments stay in a larger bounded region and the limiting segments stay in the original strip by the product structure. Bounded compression has constants depending on the strip. Lemma~\ref{sph:le:energy} supplies full frames along almost every segment without any assumption about the rest of the limit. The finite frame cover, uniform ball estimates and small-scale transport of Lemma~\ref{ang:T4} therefore apply. The six-fields with angular data have continuous Gram and tensor values in the chosen frames along the paths. Orientations agree with the one just specified, since the axial gradient and the surface K\"ahler form give that orientation along the full-rank paths.
 
-In the polygon argument use an orthonormal harmonic three-basis for the whole $M_i$ with $L^2(\m_i)$ norms one in $h_i$ units. Their local maximal function integrals along the polygons are bounded as in Section~\ref{ang:S4}. The closed integral three-class constructed in Proposition~\ref{ang:T5} has harmonic norm $O(1/a_i)$ in these units, which is $o(\Lambda_{3,i})$ by \eqref{sph:eq:rate}. This proves the same polygon identity, including at vertices with multiple incident edges. We obtain measurable real-linear maps
+In the polygon argument use an orthonormal harmonic three-basis for the whole $M_i$ with $L^2(\m_i)$ norms one in $h_i$ units. Their ball averages integrated along the polygons are bounded as in \eqref{ang:eq:cost}. The closed integral three-class constructed in Proposition~\ref{ang:T5} has harmonic norm $O(1/a_i)$ in these units, which is $o(\Lambda_{3,i})$ by \eqref{sph:eq:rate}. This proves the same polygon identity, including at vertices with multiple incident edges. We obtain measurable real-linear maps
 \[
                   F_y:\Lambda_y^*\otimes\R\longrightarrow\C .
 \]
@@ -202,7 +202,7 @@ The mass factor $w_0$ is almost everywhere a positive constant.
 \begin{proof}
 Apply the local assertion of Lemma~\ref{ang:transport} on the bounded strips just considered. The first variation is local here since the marked-point test is supported in the strip, the ends of the time integral have the uniform estimates following \eqref{nil:eq:tail}, and the remaining Gaussian tails outside a slightly larger strip vanish. For the endpoint estimate in this localization integrate the insertion coefficient only on the larger strip. Farther away the same majorant carries a factor $C\exp(-c/a_i^2)$, which absorbs the polynomial volume growth bound from doubling on annuli. The fixed-time heat fields with poles in a bounded region and their first derivatives have bounded $L^2$ norms by smoothing and Bochner. Thus no uniform bound on the total mass of the smooth spaces in strip units is needed. With $H=\HHv$ this proves \eqref{sph:eq:dual}.
 
-For the mass use Proposition~\ref{lengths:mass} on any enclosing ball with $s_i=a_i$. The required lower comparison follows from \eqref{sph:eq:volume}. Thus $w_0$ is the rectifiable density on the cylinder, constant by Theorem~\ref{cyl3:T1} and its proof.
+For the mass use Proposition~\ref{lengths:mass} on any enclosing ball with $s_i=a_i$. The product measures just obtained are nonzero. Thus $w_0$ is the rectifiable density on the cylinder, constant by Theorem~\ref{cyl3:T1} and its proof.
 
 \end{proof}
 
@@ -214,7 +214,7 @@ Suppose $y\ge0$ is measurable and finite almost everywhere. In the sense of Sect
 \[
         \zeta_N(T)=0,\qquad
         |\zeta_N|\le c y_N |P|+M,\qquad
-        c<\sqrt2,\quad M\in L^2 .
+        0\le c<2,\quad M\in L^2 .
 \]
 Then $y$ is a function of the surface variable and belongs to $L^2(K,\nu)$.
 \end{lemma}
@@ -228,12 +228,11 @@ Let $X=\nabla v$ for a heat test on $K$. Use a nonnegative smooth axial bump $\c
 Indeed use the same partition and integration by parts with $\chi X$, whose divergence is $\chi\Delta_K v$. The right side is integrable by \eqref{sph:bound} so the cutoffs can be removed. Hence
 \[
  \left|\int y_N\Delta_K v\,d\mu\right|
-    \le \frac{c}{\sqrt2}\|y_N\|_{2,\mu}\|\Delta_K v\|_{2,\mu}
+    \le \frac c2\|y_N\|_{2,\mu}\|\Delta_K v\|_{2,\mu}
                       +\|M\|_{2,\mu}\|\dd v\|_{2,\mu}.
 \]
-Extend by graph norm density and solve $\Delta_K v=y_N-\int y_N\,d\mu$. Poincar\'e gives $\|y_N-\int y_N\,d\mu\|_2\le(c/\sqrt2)\|y_N\|_2+C$. If the norms diverged, the mean divided by the norm would have positive lower limit. This is impossible since
-$\int y_N\,d\mu\le R+\mu(y>R)^{1/2}\|y_N\|_2$
-for every $R$. Monotone convergence proves the lemma.
+The truncation test in Section~\ref{ang:S3} on $K$ applies with $\theta=c/2$. This gives the claimed integrability.
+
 \end{proof}
 
 \section{The angular ranks}\label{sph:S5}

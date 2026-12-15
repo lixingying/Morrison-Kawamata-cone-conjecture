@@ -1,0 +1,88 @@
+@setup | 1
+14.1 | 100,435,449 | 14.Compact 14.9 14.Energy 14.Fatou | The compact five-dimensional conclusion | Global integration before applying the zero-coefficient case.
+@context | 111
+14.2 | 113,370 | 14.4 14.9 14.8 14.Fifth 14.Rigidity | Radial case and Euclidean gap | Does not use the general compact conclusion.
+@guide | 121
+14.Fifth | =371-375 | 9.Bounds 11.Calculus 11.Mixed | Fifth-power volume about a pole | Uses only the radial identities, even if the essential dimension is smaller.
+14.Tests | 129 | 11.Calculus 13.Core 12.Harmonic 14.HeatLift 9.Bounds | Heat-gradient tests and strongly converging scalar products
+14.Project | 137 | 14.Tests 14.Margin 14.Connection 14.Horizontal 14.Scalars | The projected connection and its three weak derivative rules
+14.Local | 154 | 14.Project 13.Core 11.Calculus 14.Normal 14.Trace 14.Shape | Normal coefficients, trace defect and shape identities on frame margins | No global integrability or capacity bound is assumed here.
+14.3 | 187,209 | 14.Local 14.Ambient 14.Expand | Local integral inequality for the projected connection
+14.Ambient | 197 | 14.Project 14.Local 14.Tests 14.Recovery 14.WeakBound | Recovery and weak lower bound in the ambient Hodge inequality | The coefficient formula displayed in this dimension uses one normal direction.
+14.4 | 217 | 11.Pole 14.Local 14.3 14.Margin | Radial vanishing of both missing coefficients
+14.Noncollapse | 226 | 14.Local 13.Core 14.Trace | Noncollapse when the trace defect vanishes
+@context | 228
+14.5 | 232 | 10.3 12.Harmonic 14.Six 14.Three 9.Bounds | Three constant orthonormal harmonic gradients | Construct the six-frame directly with no lattice assumption.
+14.Singular | 239 | 14.5 14.Tangent 14.Capacity 14.Diagonal | Stratification, tangent rigidity and zero capacity after noncollapse
+14.Parallel | 241 | 14.Project 14.Local 14.Sign | Local orientation and the parallel tensor system | After noncollapse and with both coefficients zero, first on frame margins.
+14.6 | 246 | 12.QC | Finite localization by capacity
+14.Extend | 253 | 14.6 14.Parallel 13.5 14.Singular 14.Patch 14.TestForms | Extension in the joint graph norms across the exceptional set
+@setup | 255
+14.7 | 264 | 11.Calculus 14.Primitive 14.Star 14.Caccioppoli | Harmonic one-forms and Caccioppoli under the parallel tensor hypotheses
+14.8 | 288,349 | 14.Chart 14.Morrey 14.Symbol 14.Schauder 14.SmoothSplit 14.Coordinates | Elliptic regularity on a sufficiently Euclidean ball | The tensors are assumed here with joint graph approximation.
+14.Initial | 292 | 14.7 14.Coordinates 14.Inject | Harmonic coordinates and algebraic injectivity for the four error forms
+14.Improve | 308 | 14.7 14.Initial 11.Calculus 14.CompactForms 14.Components | Decay after a small linear change of rows
+14.Morrey | 329 | 14.Improve 14.Initial 14.7 14.Iterate 11.PI 9.Bounds | Uniform Morrey bound and continuous coefficients
+14.Chart | 335 | 14.Morrey 14.Initial 11.Calculus 14.Distance 14.WeakMetric | Distance control and the weak coordinate expression of parallelism
+14.9 | 363 | 14.Noncollapse 14.Singular 14.Extend 14.8 14.Parallel | Regularity for vanishing coefficients | No use of 14.1.
+14.Entropy | 378 | 11.1 11.2 11.Drop 11.Representative | Entropy and ball estimates on the compact weighted space
+14.10 | 394 | 14.Entropy 11.Moving 11.Time | Poles from vanishing drop at moving centers
+14.Dimension | 402 | 12.Harmonic 11.Rank 9.Regular 14.Diagonal 9.Bounds | Dimension bound for limits and diagonalization
+14.Gap | 404 | 14.Dimension 14.10 14.2 14.Entropy 14.Connected | A single Euclidean tangent suffices at finite entropy
+14.11 | 406,419 | 14.Frostman 14.10 14.5 14.Fifth 14.Entropy 11.Calculus 14.ManyPoles 14.Linear 14.Capacity 14.Diagonal | Capacity of nonregular points of finite entropy
+14.Frostman | 409 | 14.Gap 14.Entropy 14.Finite 14.Center | A simultaneous blowup supported on poles
+14.12 | 422 | 11.Multiplier 14.Local 13.Core 14.Trace | Renormalization on the determinant regions
+14.Compact | 436 | 14.11 13.5 14.6 14.Entropy 14.Local | Finite localization on a compact density superlevel
+14.Energy | 442 | 14.Compact 14.3 14.12 14.Local 14.Entropy | Integration with the density cutoff before taking limits
+14.HeatLift | =131-135 | 11.LimitKernels 11.LocalHeat 13.Dense 9.Cut | Convergence of positive-time Laplacians and gradients on a pointed region | Kernels are at fixed positive times, even on a noncompact limit.
+14.Margin | =138-140 | 14.Tests 11.Rank 12.Ambient 10.Rellich | A formal sixth direction with the correct transition sign
+14.Scalars | =142,=146 | 14.Margin 14.Tests 10.Mosco 13.Dense 9.Cut 14.Collar | Weak limits of scalar derivatives in frame directions
+14.Connection | =140-146,=152 | 14.Scalars 14.Margin 12.Ambient 11.Calculus | Weak connection transformations and the ambient parallel tensors
+14.Horizontal | =144-152 | 14.Tests 14.Connection 14.Scalars 11.Calculus | Identifying the horizontal part on the determinant margin
+14.Normal | =155-171 | 14.Project 14.Tests 14.Margin 11.Calculus | Skew shape and the two normal components of a Hessian
+14.Trace | =168-171 | 14.Normal 13.Core 11.Calculus 11.Rank | Passing the defect formula to the entire Laplacian domain
+14.Shape | =173-185 | 14.Normal 14.Project 14.Trace | The SU(3) trace, divergence sign and four-dimensional lower bound
+14.Recovery | =198-203 | 10.Mosco 14.Tests 13.Dense 14.Project | Recovering the Hodge side with strong norm convergence
+14.WeakBound | =203-207 | 14.Recovery 14.Horizontal 14.Normal 14.Scalars 14.Margin | Four blocks of the ambient covariant derivative
+14.Expand | =209-214 | 14.Shape 14.Ambient 14.Project | Ricci-flat Hodge identity and expansion on a single frame region
+14.Three | =236 | 12.Lifts 12.Products 12.Ambient 9.Cut 10.Poincare | Small Hessians and a complex independent pair on expanding balls
+14.Six | =236 | 14.Three 12.Ambient | Real and imaginary contractions supply the remaining two fields
+14.Diagonal | =239,=402 | 9.Bounds | Iterated pointed limits remain limits of the specified closed manifolds
+14.Tangent | =239 | 9.Bounds 9.Split 14.Diagonal 14.5 11.Rank | Tangents splitting three lines in a noncollapsed five-space
+14.Capacity | =239,=419 | 9.Bounds | Capacity of dimension at most two under a fifth-power upper volume bound | This argument only needs the upper bound in the compact application.
+14.Sign | =242 | 14.Project 14.Local 11.Calculus 13.TestCut | Matching a weak orientation with the frame normal
+14.Patch | =253 | 14.6 14.Parallel 13.5 14.Singular 12.QC | A finite partition with small Sobolev loss
+14.TestForms | =253 | 14.Patch 14.Parallel 11.Calculus 13.TestCut 11.LocalHeat | Test form approximation after localization
+14.Primitive | =257-262,=272-278 | 11.Calculus 13.Sobolev 13.TestCut 14.Stokes | Closure under multiplication and Stokes with a local parallel volume | The local tensor and graph hypotheses are assumed independently here. No Euclidean approximation is needed.
+14.Star | =272-278 | 14.Primitive 11.Calculus | The self-dual component and the mixed star sign
+14.Caccioppoli | =280-285 | 14.Primitive 11.Calculus | The Hodge product identity for a weakly harmonic one-form
+14.Coordinates | =289,=293,=306 | 9.Bounds 11.PI 11.Calculus 14.SourceChart | Local harmonic chart and a common initial choice on interior balls
+14.Inject | =295-304 | 14.7 11.Calculus | Quantitative injectivity on trace-free symmetric matrices
+14.CompactForms | =317 | 14.7 14.Initial 12.Local 11.Calculus | Strong limits of the rescaled error components
+14.Components | =319-325 | 14.CompactForms 14.7 14.Initial 11.Calculus 13.TestCut 14.TraceForms 13.Sobolev | Testing by a coordinate differential to obtain harmonic limiting rows
+14.Iterate | =329-332 | 14.Improve 14.Initial 14.7 11.PI 9.Bounds | Summability of the actual coordinate changes
+14.Distance | =335-345 | 14.Morrey 14.Coordinates 9.Bounds 11.Calculus | Uniform infinitesimal distance from a weak Laplacian comparison
+14.WeakMetric | =347 | 14.Distance 14.Coordinates 14.Morrey 11.Calculus 14.SourceChart | Open charts, volume and the weak Christoffel formula
+14.Symbol | =349-353 | 14.Chart | Uniform ellipticity on gradients of rank one
+14.Schauder | =355-359 | 14.Symbol 14.Chart 14.Morrey | Divergence regularity and uniform bounds of every order
+14.SmoothSplit | =359 | 14.Schauder 14.Chart | Local product and Ricci flatness of the smooth metric
+14.Rigidity | =375 | 14.8 14.Fifth 14.9 9.Bounds 14.4 | Smooth density at the radial center forces global Euclidean space
+14.Connected | =404 | 9.Bounds | Connected space of normalized tangents
+14.Finite | =404,=410 | 14.Gap 14.Entropy 9.Bounds 14.FrostTree | A compact entropy piece uniformly separated from Euclidean space
+14.Center | =412-417 | 14.Finite 9.Bounds | Almost maximal mass balls and the limiting support
+14.ManyPoles | =419 | 14.Frostman 14.10 9.Bounds | Recenter the same tangent at all limit support points
+14.Linear | =419 | 14.ManyPoles 11.Calculus 11.PI 11.Rank 11.Mixed | The isometric configuration of poles from differences of potentials
+14.Fatou | =449 | 14.Energy 14.Compact 14.Local 14.Entropy | Taking the capacity and density cutoffs in the correct order
+14.Collar | =131,=146 | 14.HeatLift 10.Mosco 13.Dense 9.Bounds | Global tests for the divergence of a localized frame field | Use only an ordinary spatial cutoff. Its derivative need not converge strongly.
+14.Stokes | =257-262,=272,=278 | 11.Calculus 13.TestCut | Negative contraction on a test closure and the volume built from the parallel data
+14.FrostTree | =410 | 9.Bounds | Finite tree version of the compact metric Frostman argument | Proved directly on the closed entropy pieces.
+14.SourceChart | =293 | 9.Bounds | The split map assertion supplied by the regular-ball citation | The original route uses existence and openness. The numerical norm sum in (5.21) is not an input.
+14.Seed | =242,=293 | 9.Bounds 12.Lifts 13.Sobolev 13.Measure 9.Cut | Harmonic starting data and interior volumes without the orientation paper | For a noncollapsed ball close enough to a Euclidean one.
+14.FrameScales | =242 | 14.Seed 12.Normalize 13.Sobolev 13.Measure 9.Cut 9.Bounds | Uniform estimates after positive changes of rows
+14.UnitSign | =242 | 14.FrameScales 11.Rank 14.Margin 11.Calculus | A measurable volume and truncated unit frame on a margin
+14.GoodSign | =242 | 14.UnitSign 14.FrameScales 11.PI 9.Bounds | Agreement of signs outside a scale-dependent bad set
+14.SignEnergy | =242 | 14.GoodSign 14.UnitSign 11.PI 9.Bounds 11.LocalHeat | Sobolev bound for the localized sign by difference quotients
+14.DirectSign | =242 | 14.SignEnergy 14.UnitSign 14.Project 11.Calculus | A consistent normal choice independently of Proposition 5.11
+14.TraceForms | =253,=257-262,=278 | 11.Calculus 13.TestCut | Negative contraction by a direct trace calculation
+14.Holes | =293,=347 | 14.Distance 14.Morrey 9.Bounds 14.Coordinates | Openness proved only after the infinitesimal distance formula
+14.Elliptic | =355-359 | 14.Symbol 14.Chart 14.Morrey | A uniform interior estimate by freezing and energy decay | Includes the derivative equations, independently of the qualitative Schauder citation.

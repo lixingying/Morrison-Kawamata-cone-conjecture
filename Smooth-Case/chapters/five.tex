@@ -128,7 +128,7 @@ The order of the proof is important. We do the local computation before making a
 
 \section{The projected connection}\label{five:sec:project}\label{five:S2}
 
-We work in essential dimension five. The calculus used is that of \cite{arXiv-1407.0809,arXiv-1412.0441,arXiv-1605.07908,arXiv-1703.04939,arXiv-1701.03906}. The measured limit is $\RCD(0,6)$. We give details of how we retain the sixth direction in weak derivatives. We use test gradients with bounded local gradient, bounded local Laplacian, and approximants on the smooth sequence with the same bounds and strongly converging Laplacians on interior balls. One can use positive-time heat kernels with a countable dense set of poles and times. They generate the tangent module. Indeed, gradients of heat regularizations generate it by convergence at time zero. The integral formula then gives generation by kernels using continuity in positive time and in the pole. Products of gradients converge strongly in local $L^2$ by the local Bochner bound, Rellich compactness and the Laplacian product rule. For the heat kernels, strong convergence of the Laplacians follows also by the semigroup identity at an earlier time and spectral convergence, or by local uniform kernel convergence and uniform bounds on the second time derivative from the spectral theorem. All cutoffs and compactness assertions in this section are local.
+We work in essential dimension five. The calculus used is that of \cite{arXiv-1407.0809,arXiv-1412.0441,arXiv-1605.07908,arXiv-1703.04939,arXiv-1701.03906}. The measured limit is $\RCD(0,6)$. We give details of how we retain the sixth direction in weak derivatives. We use test gradients with bounded local gradient, bounded local Laplacian, and approximants on the smooth sequence with the same bounds and strongly converging Laplacians on interior balls. Use the single-time heat family \eqref{lastdir:eq:core}. It gives a core for $D(\Delta)$ in graph norm, hence generates the tangent module. Products of gradients converge strongly in local $L^2$ by the local Bochner bound, Rellich compactness and the Laplacian product rule. For the heat kernels, strong convergence of the Laplacians follows also by the semigroup identity at an earlier time and spectral convergence, or by local uniform kernel convergence and uniform bounds on the second time derivative from the spectral theorem. All cutoffs and compactness assertions in this section are local.
 
 One can add a harmonic function of bounded local gradient to any one such calculation by harmonic approximation on smaller balls \cite{arXiv-1703.04939}.
 
@@ -168,7 +168,7 @@ Thus $B$ is skew, $S X=B X+\ip{h}{X}\nu$ on $\Horz$, and for any of the above te
  \Hess^{\E} f(\nu,\nu)=\ip{h}{\grad f}=\Delta f-\tr\Hess f .
 \end{gathered}
 \end{equation}
-In particular $h$ is independent of the basis and defined almost everywhere. The tensor $B$ has only the sign change of the normal. For the trace formula one uses the convergence of the Laplacians. The formula extends in the limit to all $f\in D(\Delta)$ almost everywhere. Indeed heat regularization is dense in graph norm, the Hessian is continuous in this norm by integrated Bochner, and one can take almost everywhere convergent subsequences of gradients and traces. For the initial heat-regularized functions one uses the same proof with smooth approximating heat regularizations, or approximates in graph norm by combinations of the kernel functions.
+In particular $h$ is independent of the basis and defined almost everywhere. The tensor $B$ has only the sign change of the normal. For the trace formula one uses the convergence of the Laplacians. The formula extends in the limit to all $f\in D(\Delta)$ almost everywhere. Indeed use \eqref{lastdir:eq:core}, continuity of the Hessian in graph norm by integrated Bochner and almost everywhere convergent subsequences of gradients and traces.
 
 Put
 \[
@@ -332,9 +332,19 @@ For iteration one needs no repeated normalization of the Gram matrix. On $B_{1/2
 \end{equation}
 By Poincar\'e and the Campanato estimate, the initial Gram matrix has a $C^{0,3/4}$ representative uniformly close to $I$. The same regularity holds for the components of the parallel tensors evaluated on the gradients. For instance the estimate follows by summing the mean oscillations on dyadic balls and comparing overlapping balls at the size of the distance between two centers.
 
-We justify the metric and differentiable interpretation of these coordinates. They are locally bi-Lipschitz with uniform bounds on a smaller ball. Indeed after rescaling at any center to arbitrarily small radii, the Gram estimates make the functions normalized by the Gram matrix at the center increasingly accurate splitting maps. To see the metric estimate directly, suppose for a sequence of such charts and distances $r\downarrow0$ the normalized distance ratio of two points fails to approach one. Rescale by $r$ and use the centered functions divided by $r$. On expanding balls the limiting functions have identity Gram matrix and are harmonic by \eqref{five:eq:morrey} and the uniform estimates. The limit is noncollapsed of dimension five. The five harmonic functions have vanishing Hessians by Bochner and constant gradient products. They preserve distances. Indeed take an optimal geodesic test plan between normalized volumes of bounded balls. By the second differentiation formula of Gigli and Tamanini \cite{arXiv-1802.02463} the functions are affine along almost every geodesic in the plan. The sum of their squared derivatives equals the squared speed since their gradients form an orthonormal basis almost everywhere. One can also integrate this equality using the velocity of the Wasserstein geodesic and its kinetic energy. Thus the Euclidean length of the image segment equals the distance of its endpoints. Shrink balls around any pair of points and use continuity. This contradicts the failure of the distance ratio assertion. For radii bounded away from zero one only needs an interior neighborhood of a fixed sufficiently small radius in this argument.
+There is a direct distance estimate. Center $f$ at an interior point $p$, normalize by $G(p)^{-1/2}$, and divide by $1+C r^{3/4}$ to get a map $F$ on $B_{8r}(p)$ with gradient Gram matrix between $(1-\epsilon)I$ and $I$, where $\epsilon=O(r^{3/4})$. It is $1$-Lipschitz on $B=B_{2r}(p)$ by local Sobolev to Lipschitz applied to unit linear combinations. Write $s=\dist(p,\cdot)$. Since $\Delta(|F|^2/2)\ge5(1-\epsilon)$, testing with $(2r-s)_+$ gives
+\[
+  \int_B |F|\ge5(1-\epsilon)\int_B(2r-s)
+                       \ge(1-\epsilon)\int_B s .
+\]
+The last step uses $\int_B(2r-s)=\int_0^{2r}\HHH^5(B_t(p))\,\dd t\ge 2r\HHH^5(B)/6$ by Bishop--Gromov. If $s-|F|=ar$ at a point of $B_r(p)$, this nonnegative difference is at least $ar/2$ on the ball of radius $ar/4$ there. Volume comparison gives $a^6\le C\epsilon$. Undoing the last division gives the uniform infinitesimal distance formula
+\[
+ |G(p)^{-1/2}(f(x)-f(p))|=(1+o(1))\,\dist(p,x)
+ \quad (x\to p)
+\]
+and hence uniform local bi-Lipschitz bounds.
 
-The uniform infinitesimal distance formula just proved implies equality of lengths with the continuous metric of coefficient matrix $g_{ab}=(G^{-1})_{ab}$ in the coordinates. For example subdivide curves or use metric derivatives, and use the chart homeomorphism on interior balls. The charts contain uniform smaller coordinate balls at interior points by the bi-Lipschitz bound and openness. Hausdorff measure there has the usual Riemannian density for this continuous metric by local linear comparison. Gradients and Sobolev spaces agree with the coordinate versions, by approximation and the infinitesimal distance formula. In particular $g$ and the tensor components belong to $W^{1,2}\cap C^{0,3/4}$. Their derivative energies satisfy \eqref{five:eq:morrey} up to constants in coordinate balls. The metric connection agrees with the Christoffel formula almost everywhere by the gradient-product formula of Section~\ref{five:sec:project} in this basis. Thus the parallel tensors are parallel for the Christoffel symbols in $L^2$.
+This implies equality of lengths with the continuous metric of coefficient matrix $g_{ab}=(G^{-1})_{ab}$ in the coordinates. For example subdivide curves or use metric derivatives, and use the chart homeomorphism on interior balls. The charts contain uniform smaller coordinate balls at interior points by the bi-Lipschitz bound and openness. Hausdorff measure there has the usual Riemannian density for this continuous metric by local linear comparison. Gradients and Sobolev spaces agree with the coordinate versions, by approximation and the infinitesimal distance formula. In particular $g$ and the tensor components belong to $W^{1,2}\cap C^{0,3/4}$. Their derivative energies satisfy \eqref{five:eq:morrey} up to constants in coordinate balls. The metric connection agrees with the Christoffel formula almost everywhere by the gradient-product formula of Section~\ref{five:sec:project} in this basis. Thus the parallel tensors are parallel for the Christoffel symbols in $L^2$.
 
 There is a first order elliptic system for $U=(g,\xi,\II_1,\II_2,\II_3)$. Write $A^i(U)\partial_i U=0$ for the parallelism equations and the harmonic gauge $g^{ij}\Gamma^k_{ij}=0$, which holds weakly and hence almost everywhere. To check injectivity of the symbol, take an orthonormal basis at a point with symbol covector $e^1$. Let $H$ be the symmetric metric variation. For $a>1$ the Christoffel symbol in direction $a$ is the skew map
 \[
@@ -411,35 +421,15 @@ By uniform convergence and Lemma~\ref{five:le:pole}, every point of this support
 
 \section{Renormalization and global integration}\label{five:sec:global}\label{five:S7}
 
-The function $W$ need not be known in advance to have a global square-integrable derivative. We establish the precise chain rule required for the cutoffs. Use \eqref{density:eq:vec} on vector fields formed from test functions with bounded Laplacian.
-
-For $D=\grad u\cdot\grad$ with one such test function $u$, let $h_u=\Delta u-\tr\Hess u$. Applying \eqref{density:eq:vec} to $V=g_0\grad u$ yields, distributionally,
-\begin{equation}\label{five:eq:DW}
-             DW=h_u,\qquad
-       -\int W\Div(g_0\grad u)\,\dm=\int g_0 h_u\,\dm .
-\end{equation}
-In particular $h_u\in L^2$. By \eqref{five:eq:Hess}, $h_u=\ip{h}{\grad u}$ almost everywhere.
-
 \begin{lemma}\label{five:T12}\label{five:le:chain}
-For bounded $C^1$ functions $\chi$ with bounded derivative, constant near $-\infty$, one has
-\[
-                      D\chi(W)=\chi'(W)h_u
-\]
-distributionally. If $\sigma$ is a bounded Sobolev function vanishing off a frame region $D_0>\delta$, then $\sigma\chi(W)\in W^{1,2}$ and
+If $\sigma$ is bounded and Sobolev with $\sigma h\in L^2$, then for every bounded $C^1$ function $\chi$ with bounded derivative,
 \begin{equation}\label{five:eq:chain}
-       \dd(\sigma\chi(W))=\chi(W)\dd\sigma+
-                       \sigma\chi'(W)h\dual .
+   \sigma\chi(W)\in W^{1,2},\qquad
+   \dd(\sigma\chi(W))=\chi(W)\dd\sigma+\sigma\chi'(W)h\dual .
 \end{equation}
 \end{lemma}
 \begin{proof}
-The first assertion follows from Lemma~\ref{density:ren} and \eqref{five:eq:DW}.
-
-Testing the resulting equation with $\sigma$, by bounded Sobolev approximation, gives
-\[
- \int \sigma\chi(W)\Delta u\,\dm
-   =-\int\ip{\chi(W)\dd\sigma+\sigma\chi'(W)h\dual}{\dd u}\,\dm.
-\]
-The vector on the right is in $L^2$ since $h$ is square integrable on the frame region. Using the eigenfunctions for $u$ gives membership in $W^{1,2}$ by the spectral theorem. The derivative equals the indicated one-form, as is seen by using products of $\sigma$ with scalar tests in the directional equations, with the generating gradients $D$. This proves \eqref{five:eq:chain}.
+Apply the multiplier rule in Section~\ref{density:direction} to $Z=\sigma h\dual$ using \eqref{five:eq:Hess}. In particular this works when $\sigma$ vanishes outside a fixed frame margin.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{five:th:main}]

@@ -1,0 +1,12 @@
+@setup | 1
+22.1 | 81 | 11.BMO
+22.2 | 93 | 22.1 11.2 11.1 9.Regular 11.Uniform 
+22.3 | 106 | 22.1 22.2 11.8 11.Derivatives 11.Heat 9.Log 11.Time 11.LimitKernels 9.Bounds 9.Regular | Tangents at an approximate density limit
+@setup | 127
+22.4 | 136,161,173 | 22.Tangents 22.Face 22.3 22.Axis 13.5 13.Core 22.Values 22.Capacity | Vanishing of the transverse length off the full frame set | Horizontal vanishing and the weighted trace bound for this heat gradient are assumptions.
+22.Values | 144,=128-134 | 13.Core 11.Precise 22.3 13.Precise 20.Hessian 11.Heat 12.QC 18.Normal | Simultaneous precise values and approximate density at a nonzero component
+22.Marked | 146 | 22.Values 11.Heat 12.Products 22.3 9.Split 11.Calculus 9.Bounds | The marked harmonic limit is the line coordinate
+22.Tangents | 149 | 22.Marked 22.3 9.Regular 9.Bounds 9.Split | The remaining factor is an exact two-dimensional cone
+22.Capacity | =173 | 11.1 | A set of finite one-dimensional Hausdorff measure has zero capacity
+22.Face | 151 | 22.Tangents 17.Tests 17.Stokes 12.Harmonic 22.Values 22.Marked 17.Approx 9.Cut 11.PI 12.Type 22.3 | Excluding a half-plane face by the horizontal two-form
+22.Axis | 165 | 22.Tangents 22.Face 22.3 22.Marked 9.Bounds 22.Values | Coordinate estimate for singular centers with angles in a compact interval

@@ -1,0 +1,41 @@
+\vc{An effective torus action and the surface conclusion}{Second reading of Chapter 19. The two tests, the normal estimate and the topology have separate inputs.}
+\subsection{The two minima and the analytic estimates}
+In \texttt{cyl3.tex} the three-form argument on line 108 uses the second limit of lines 93--94. Its sphere map has a fixed collar at each chosen radius. In the order $i\to\infty$ followed by radius tending to zero, its pairing with the selected parallel real component converges to a nonzero multiple of a positive density if the horizontal determinant is nonzero at a regular Lebesgue point. Fix the radius before comparing norms. The same local test applies on the compact limit of Chapter 20. The angular test of lines 108--112 uses the first limit instead. A putative circle map produces a two-class of square zero, so it is exactly the restricted second minimum that applies. The two tests have separate entries \texttt{19.Bump} and \texttt{19.Circle}.
+
+\pr{Meaning of convergence in line 128.}
+The first assertion of \arx{1703.04939v1}{20}{Ambrosio--Honda, Corollary 4.12} gives strong $H^{1,2}$ convergence of the harmonic functions on a smaller ball. In particular the gradients converge strongly in $L^2$. With the interior bounds the squared gradient norms converge strongly in $L^2$ as well, with a uniform local energy bound from the smooth Bochner formula. Take a nonnegative Lipschitz test $\phi$ with compact support and uniformly convergent strong energy lifts supported on a fixed collar. The identity
+\[
+ \int \phi_i |\Hess v_i|^2\,\dd\m_i
+   =-\tfrac12\int\ip{\dd\phi_i}{\dd|\nabla v_i|^2}\,\dd\m_i
+\]
+identifies the weak limit of the locally bounded positive measures on the left by testing the right side against a strong factor. To estimate it from below, multiply the horizontal and normal blocks of the Hessian by a smooth frame cutoff with values in $[0,1]$. On the region where it is one, weak component convergence and lower semicontinuity give the asserted density bound for that frame. Use the Radon--Nikodym densities on a common full-measure set for countably many frames. There is no need for strong convergence of Hessians or for invariance in the axial variable of the separate normal blocks.
+
+\pr{Which part of the principal orbit theorem suffices?}
+Use \arx{1704.05428v1}{3}{Galaz-Garc\'ia--Kell--Mondino--Sosa, Theorem 1.1} for the quotient. For freeness almost everywhere take a countable dense set $x_j\in K$. By \arx{1704.05428v1}{14}{Theorem 4.2}, $K$ has good quadratic transport. For each $j$ the first part of \arx{1704.05428v1}{15}{Theorem 4.7} gives a unique point $q_j(y)\in Gx_j$ nearest to $y$ for almost every $y$. Intersect these full-measure sets. For $h\in G_y$, the point $h q_j(y)$ is another closest point. Thus it equals $q_j(y)$. Since $G$ is abelian, $h$ fixes $x_j$ as well. It fixes the entire dense set, so it is the identity by continuity and effectiveness. This argument uses the stabilizer inclusion from the first part of the theorem. The assertion that almost all orbits are homeomorphic alone would not determine the stabilizers.
+
+On a free neighborhood a finite tuple of characters gives a Lipschitz equivariant map after averaging and normalization. For an invariant open subregion $U$ and angular and base tests $f,g$, average their product over $G$. This gives
+\[
+ \int_U f(z)g(x)\,\dd\nu
+     =\int_G f\,\dd\mu_G\int_{U/G}g\,\dd(x_\#\nu).
+\]
+Thus the dimension calculation in line 151 uses a Lipschitz map \emph{out of} $K$. It requires no uniform derivative estimate for the full orbit map in the opposite direction.
+
+\clearpage
+\subsection{Endpoint, normal trace and topology}
+\pr{An exceptional center is allowed.}
+The estimate $\nu(B_b(p))\le Cb^2$ comes from \chk{11.1} applied to the original compact $\RCD(0,5)$ factor, of essential dimension two, after normalizing total mass. It holds at every center including a fixed endpoint. Since the initial orbit is one point the integral of the quotient density over $(0,b)$ is bounded by $Cb^2$. The divergence of $\int_0^b\rho^{-1}$ follows by summing over dyadic intervals. The Sobolev extension on line 252 needs bounded cutoff energy, which follows from this same estimate. After weak compactness, locality identifies the weak gradient on every annulus, and the missing point is null. Apply \arx{2101.03331v2}{9}{Gigli--Violo, Proposition 1.10} on a smaller inner ball to the two real components. The resulting continuous character cannot have a value of modulus one at a fixed point.
+
+\pr{A short independent check on line 262.}
+Once $Y=0$, take $n=JT$. Use the four matrix rows in lines 196--199 with $w=X$, before any division by $t$. Symmetry gives $D_n=E_n=0$ and parallelism gives $A_n=0$. Thus
+\[
+ [n,B]=[n,C]=0,\qquad [B,C]=a B+b C .
+\]
+The vertical traces of $\operatorname{ad}_B,\operatorname{ad}_C$ are $b$ and $-a$, respectively. Both vanish by line 107 of \texttt{nil.tex}, proving $a=b=0$ directly. The argument in the manuscript by centrality is valid as well. This check concerns only the last zero-speed calculation. The determinant in line 218 at positive speed still uses the rank bound from \chk{18.6}.
+
+\pr{The smaller dimension parameter.}
+Extend trace equality to $D(\Delta_K)$ by finite spectral truncation and the graph bound. On test functions apply \arx{1412.0441v4}{11}{Han, Theorem 3.3} at parameter five. The squared Hessian norm dominates $(\Delta f)^2/2$ by rank two. In (1.7) of \arx{1303.4382}{4}{Erbar--Kuwada--Sturm} heat-regularize $f$ and $g$ with $\Delta f\in W^{1,2}$ and $g\ge0$ bounded with bounded Laplacian. The $f$ and $\Delta f$ approximations converge in energy. Both $g$ and $\Delta g$ approximations are bounded and converge a.e.\ along a sequence. This gives the inequality on the required domain. Compactness, full support and the original $\RCD$ property imply their Assumption 4.2. Theorem 7 gives $\RCD(0,2)$. A separate check is \arx{2502.20998v2}{10}{Honda--Sun, Theorem 2.15(2)}.
+
+\pr{From top cohomology to the metric of the cover.}
+A finite triangulation is available on the compact surface, allowing boundary. See \arx{1407.8478v1}{28}{Lalwani, Theorems 2.2.1 and 2.3.7}. Nonzero $H^2(K,\R)$ gives a nonzero two-cycle over $\R$. Across an interior edge the two coefficients must cancel in the induced edge orientations. The triangle adjacency graph is connected. A boundary edge would force all coefficients to vanish, and the signs now orient the surface.
+
+For finite fundamental group, \arx{1407.8478v1}{75}{the orientable classification} and \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf\#page=150}{Hatcher, Example 2.36}, force genus zero. Otherwise the ordinary simply connected cover with its lifted metric is $\RCD(0,2)$ by \arx{1605.02854v2}{3}{Mondino--Wei, Theorem 1.1}. The line obtained by cocompactness splits off. The nontrivial transverse factor has parameter one. By \arx{1505.00420v3}{3}{Kitabeppu--Lakzian, Corollary 1.2}, it is a line, ray, interval or circle. There is no boundary and the cover is simply connected, leaving the plane. A nontranslation orientation-preserving plane isometry fixes a point. The free cocompact deck group is therefore a translation lattice, giving the flat torus.

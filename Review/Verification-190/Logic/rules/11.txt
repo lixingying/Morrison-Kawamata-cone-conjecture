@@ -1,0 +1,8 @@
+11.180.r1 11.189.r1 11.262.r2 11.278.r1 | notation | | The tensor and the corrected entropy are definitions.
+11.187.r1 | proof | 9.Coordinates | The harmonic approximation and Gram convergence precede the line argument of 9.6.
+11.236.r4 11.270.r1 11.272.r1 | local | | The indicated equality or inequality is being proved here.
+11.262.r1 | notation | | Convention for an omitted dimension-defect quotient.
+11.292.r1 11.343.r1 | part | 11.Comparison | The heat-scale comparisons have been obtained before the upper ball estimate.
+11.332.r1 | part | 9.Log | Only the first, equidimensional part of 9.12 is used.
+11.399.r1 11.416.r1 | hypothesis | | The appropriate radial or drop hypothesis of the implication.
+11.416.r2 | part | 11.Dissipation | Only the entropy dissipation inequality is used here.

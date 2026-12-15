@@ -1,0 +1,190 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{Flat completions}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={Flat completions and Killing fields}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\frac{1}{\m(#1)}\int_{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\su}{\mathrm{SU}}
+\newcommand{\sch}{\operatorname{Schur}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\diam}{\operatorname{diam}}
+\begin{document}
+\notetitle{RESEARCH NOTE}{Flat completions and Killing fields}{Using the first singular hit in a family of trajectories}
+Let $U$ be a connected smooth Riemannian $n$-manifold without boundary, $n\ge3$. Let $X$ be its completion for the intrinsic distance and put $S=X\setminus U$. Then $U$ is open in $X$. Write $\mu$ for Riemannian volume extended by zero. Assume $X$ proper. On each bounded part of $X$ assume
+\begin{equation}\label{hit:ass}
+ \HH^{n-2}(S)=0,\qquad
+        \mu(B_r(x))\le C r^n\qquad(x\in S,\ 0<r<r_0)
+\end{equation}
+with local constants. Here and below the center in the second condition ranges over the indicated bounded part.
+
+\begin{theorem}\label{hit:th}
+Under \eqref{hit:ass} the following statements hold.
+\begin{enumerate}
+\item If $U$ is flat, then $X$ is a metric quotient $\R^n/G$ by a closed discrete group of Euclidean motions. If also the squared distance from some point, divided by two, is smooth on $U$ with Hessian the metric, then $G$ is finite and fixes a lift of that point.
+\item Every bounded Killing field on $U$ induces a continuous one-parameter group of isometries of $X$. It agrees with the smooth flow as long as the latter is defined. The speed of each orbit is bounded by the supremum norm of the field.
+\end{enumerate}
+\end{theorem}
+
+The second assertion needs no curvature hypothesis. It includes the parallel field on the orientation cover used in Chapter 15 of the smooth threefold manuscript. The first assertion gives the quotient description of a flat tangent cone in the same chapter.
+
+\paragraph{Method.}
+Consider the time at which any member of a one-parameter family first reaches the singular set. Until that instant the entire family is still defined. Two derivative estimates are then available, one along a trajectory and one across the family. Together they allow a covering by balls of different radii. This sidesteps any estimate on the volume of a neighborhood of the full singular set at a prescribed radius.
+
+\clearpage
+\section{Avoidance by the whole family}
+
+Consider a measurable random family $x(s,t)$, $0\le s\le1$, $0\le t\le T$, with smooth dependence on the parameters on the domain of existence in $U$. Assume the lifetime is lower semicontinuous in $s$ and the first stopping event is measurable, as holds for the smooth local flows below. Each finite stop has a limiting value in $S$. Suppose all initial points lie in one compact subset of $U$ and both parameter speeds are bounded by $L\ge1$ until the earliest stop. At each fixed $(s,t)$ suppose the subprobability law on the domain of existence satisfies
+\begin{equation}\label{hit:dens}
+  \Pr\{ x(s,t)\text{ exists and lies in } B_r(z)\}\le A r^n
+\end{equation}
+for $z\in S$ in a fixed bounded region containing all possible first hits, and all sufficiently small $r$.
+
+\begin{lemma}\label{hit:lem}
+Almost surely all trajectories are defined on the entire interval $[0,T]$.
+\end{lemma}
+\begin{proof}
+If any trajectory stops by $T$, there is a smallest such time $\tau$, reached at some $s_0$ by compactness. The speed bound and the initial separation give a deterministic lower bound $\tau\ge a>0$. Let $z$ be the limiting value at $(s_0,\tau)$. Cover the possible hit set by balls $B_{r_j}(z_j)$ with centers in $S$, radii less than $\min(1,a,r_0)/4$ and $\sum_j r_j^{n-2}$ arbitrarily small. Decrease the radii bound further if needed for \eqref{hit:dens} on the doubled balls.
+
+If $z\in B_{r_j}(z_j)$, put $\delta_j=r_j/(4L)$. Throughout
+\[
+ |s-s_0|<\delta_j,\quad s\in[0,1],\qquad \tau-\delta_j<t<\tau
+\]
+we have $d(x(s,t),z)\le L|s-s_0|+L|\tau-t|<r_j/2$. The parameter area is at least $\delta_j^2$, including when $s_0$ is an endpoint. Integrate the indicator of existence and membership in the doubled ball over all parameters. By Fubini and \eqref{hit:dens} its expectation is at most $TA(2r_j)^n$. Thus the probability of a stop is bounded by
+\[
+     \sum_j \delta_j^{-2}TA(2r_j)^n
+             \le 2^{n+4} L^2 TA\sum_j r_j^{n-2}.
+\]
+This bound tends to zero. In particular no trajectory needs to be continued past its own first hit to estimate the event.
+\end{proof}
+
+\clearpage
+\section{The exponential map}
+
+Suppose now that $U$ is flat. Sample $p$ by normalized volume on a relatively compact coordinate ball. Given $p$, take two independent uniform vectors $v_0,v_1$ in the radius $D$ ball in $T_pU$, for a positive integer $D$. Use the geodesics with initial velocities
+\[
+                v_s=(1-s)v_0+sv_1,\qquad 0\le t\le1.
+\]
+The lifetime is lower semicontinuous by smooth dependence. Finite speed gives a limit in $X$ at every finite stop. If the limit belonged to $U$, smooth geodesic continuation in a compact coordinate neighborhood would contradict stopping. The possible hits lie in a fixed compact subset of $X$.
+
+\paragraph{The two speeds.}
+Speed in $t$ is at most $D$. The derivative in $s$ is a Jacobi field with zero initial value and initial derivative $v_1-v_0$. By flatness its norm is $t|v_1-v_0|\le2D$ before the first stop. This formula holds even when the exponential map is many-to-one.
+
+\paragraph{The occupation bound.}
+At fixed $s$, condition on the vector whose coefficient is smaller. The other coefficient is at least $1/2$. Thus $v_s$ has uniformly bounded conditional density relative to Euclidean volume in the tangent space. The joint density in position and velocity is bounded relative to Liouville measure. The smooth geodesic flow preserves this measure on its domain and preserves speed. Integration over a velocity ball of radius $D$ gives \eqref{hit:dens} by \eqref{hit:ass}.
+
+Apply Lemma~\ref{hit:lem}, then Fubini and a countable intersection over $D$. We can fix $p$ so that almost every pair of velocities has its entire straight segment in the open domain $V$ of the time-one exponential. Identify $T_pU$ with $\R^n$. Within every Euclidean ball, $V$ is dense and has the Euclidean intrinsic distance on its intersection with the ball. Indeed perturb the endpoints in small interior balls, use a surviving segment, and join the original endpoints to the perturbed ones inside $V$. The same holds for $V\cap g^{-1}V$ for every Euclidean motion $g$, since each of the two exceptional sets of pairs is null.
+
+By flatness $\exp_p$ is locally isometric on $V$. Consequently it is one-Lipschitz and extends by completeness to $P:\R^n\to X$.
+
+\clearpage
+\section{The quotient}
+
+The map $P$ is a local isometry wherever its value is in $U$. Indeed a small ball mapping into a Euclidean chart has connected intersection with $V$. In that chart the restriction to this open intersection is a single Euclidean motion. It extends on the whole small ball by density.
+
+Each piecewise smooth finite path in $U$ lifts from every chosen preimage of its initial point. Local isometry gives a lift for short time. At any putative last time the lift is Cauchy by finite length, its limit maps into $U$, and the same argument continues it. Since $P(0)=p$ and $U$ is connected, the image contains $U$.
+
+If $P(v)=P(w)\in U$, a local identification near $v,w$ extends to a Euclidean motion $g$ taking $v$ to $w$. On $V\cap g^{-1}V$, the maps $P$ and $P g$ are local isometries agreeing on a nonempty open set. They agree throughout by connectedness and uniqueness of local isometries with given value and differential, hence agree everywhere by density.
+
+Define
+\[
+  G=\{g\in\Isom(\R^n):P g=P\}.
+\]
+The group is closed. It is discrete because a motion sufficiently close to the identity must agree with the identity on a small ball of local injectivity. Thus the action is proper. For $v,w$ above $U$, the quotient distance between their orbits is at least $d_X(Pv,Pw)$ by the one-Lipschitz property. Conversely lift paths in $U$ starting at $v$ and ending above $Pw$. The endpoints upstairs lie in $Gw$. Taking the infimum of lengths gives equality, since the completion used the intrinsic distance. The quotient is complete, and the points over $U$ are dense. This proves the isometry with $X$.
+
+Finally suppose $u=d_X(o,\cdot)^2/2$ has the extra regularity in Theorem~\ref{hit:th}. Then $u\circ P$ has Hessian $I$ on the connected set $V$, hence is a single quadratic there. By continuity this is true everywhere. The unique minimum projects to $o$ and is fixed by all elements of $G$. A discrete closed subgroup of its compact stabilizer is finite.
+
+\clearpage
+\section{The flow on a completion}
+
+Let $\xi$ be a bounded Killing field on $U$. Its smooth local flow $\phi_t$ is locally isometric and preserves volume on the domain of each time map. The maps are injective there by uniqueness of integral curves. Finite stops approach $S$ by the same completeness and continuation argument, now using bounded speed.
+
+Take a convex coordinate ball relatively compact in a smooth chart. Join two independent points sampled by uniform coordinate volume by their coordinate segment. Use these initial points along the segment for the flow, for a fixed positive duration. The speed bound in time is immediate. The variation along the segment is bounded since the local flow preserves the norm of the initial variation. At a fixed segment parameter the distribution has bounded density by conditioning on the endpoint with smaller coefficient, as in Section 2. Coordinate and Riemannian volumes are comparable here. Applying the local flow gives \eqref{hit:dens} by volume preservation and \eqref{hit:ass}.
+
+Lemma~\ref{hit:lem} applied in each time direction and for all integer durations shows that almost every such segment consists entirely of points with complete trajectories. In particular the set $U_0$ of these points is dense and of full measure by a countable cover. It is invariant by the group law for the local flow.
+
+To compare two points of $U_0$, approximate paths between them in length by polygons in finitely many convex coordinate charts. This follows by subdivision and uniform continuity of the smooth metric on compact subsets. Perturb all vertices, including the endpoints, independently by absolutely continuous laws on arbitrarily small neighborhoods in the charts. At a shared vertex use a neighborhood in the overlap. Almost surely every edge lies entirely in $U_0$, even though different edges can share a vertex. The image of each perturbed polygon under $\phi_t$ has the same length. For fixed $t$, use smooth dependence at the two original endpoints and let the perturbations shrink. Thus
+\[
+     d_X(\phi_t x,\phi_t y)\le d_X(x,y)\qquad (x,y\in U_0).
+\]
+Apply the inverse for equality. Each map extends by continuity to $X$. The group law persists, and the speed bound gives joint continuity. Agreement with the smooth flow on its open domain follows by density. This proves the second assertion of Theorem~\ref{hit:th}.
+
+\clearpage
+\section{Sharpness and the five-dimensional application}
+
+\paragraph{A single example at the threshold.}
+Let $C_{4\pi}$ be the flat two-dimensional cone of angle $4\pi$, and put
+\[
+ X=C_{4\pi}\times\R^{n-2},\qquad
+ U=(C_{4\pi}\setminus\{o\})\times\R^{n-2}.
+\]
+This is the intrinsic completion since paths through the vertex can be approximated by detours around circles of arbitrarily small radius. The singular axis has positive locally finite $\HH^{n-2}$ measure, and balls centered on it have volume $2\omega_n r^n$. Thus the upper mass estimate persists. A Euclidean quotient by a discrete group has local volume density at most one, so the first conclusion of Theorem~\ref{hit:th} fails.
+
+There is also a unit parallel field on $U$ with no isometric extension of its local flow. Pull the first constant coordinate field back by the two-sheeted local isometry from the punctured cone to the punctured plane. Isometries of $X$ must preserve the singular axis, detected by volume density. Therefore they preserve distance to it. On a lift of the positive first coordinate axis the local flow strictly increases this distance. This contradicts the existence of the extension. The example concerns the general completion problem and makes no Ricci-limit assertion.
+
+\paragraph{Use in Chapter 15.}
+For each tangent cone in Lemma 15.2, its regular set is flat by the radial Hessian, the local parallel line and vanishing of Ricci. Its intrinsic completion is the entire cone by geodesic approximation on the regular set. The singular set has Hausdorff dimension at most two and the upper mass bound has exponent five. The first assertion of Theorem~\ref{hit:th} gives a finite quotient. The parallel tensors determine the representation of its group.
+
+In Lemma 15.3 use the connected orientation cover of the regular region with its intrinsic distance. On completion a ball downstairs lifts into at most two balls of the same radius, by the quotient distance formula. The lifted exceptional set still has zero $\HH^3$ measure, and the upper mass bound persists. The second assertion of Theorem~\ref{hit:th} extends the parallel unit field as a flow. If the deck transformation reverses the field, it reverses the extended flow by continuity. These applications use only the size and geometry of the singular sets proved earlier in that argument.
+
+\end{document}

@@ -1,0 +1,13 @@
+15.276.r1 15.280.r1 16.121.r1 17.155.r1 17.164.r1 17.186.r2 | part | 17.Tests | Only the approximation of a fixed finite collection of functions and the strong convergence of the required tensor evaluations are needed.
+16.101.r1 | proof | 17.Tests | The ambient restriction argument uses strong convergence of scalar products and the pointwise six-dimensional algebra, also in lower rank.
+16.116.r1 | notation | | Names the scale of the estimate with a different degree and minimum.
+16.128.r2 | notation | | Identifies the desired local estimates on a periodic product. No period theorem has been used.
+16.133.r1 | hypothesis | | Isometric strips are taken in the original limiting cylinder.
+16.145.r1 | roadmap | | Horizontal vanishing is an extra assumption in the rank-three clause. The bump argument supplies it only for sequences with the required scaled third minimum.
+16.146.r1 | proof | 14.11 | The rescaled strip argument permits the pole and regularity proofs in Chapter 14. The specific prerequisites are recorded separately.
+16.153.r2 | proof | 15.Blowup | The compact quotient has the geometry required for this argument by 16.3, although it need not be a global limit of the given sequence.
+16.155.r1 | part | 15.Star | Lift the horizontal volume component to the orientation cover.
+17.115.r1 | argument | 11.1 | Upper volume growth, on the compact factor in the noncompact case.
+17.261.r1 17.273.r1 | local | | This identifies the clause of 17.1 being proved.
+16.128.r1 | notation | | Names the conclusions to be obtained. The compact theorem is not being assumed for the periodic space. Its argument is replayed with the added hypotheses verified separately.
+16.153.r1 | part | 16.Compact | Only the rank-five conclusion and its local uniformity on the periodic space are used.

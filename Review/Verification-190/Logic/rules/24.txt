@@ -1,0 +1,10 @@
+24.109.r1 24.119.r1 24.125.r2 | hypothesis | | The global bounds at the beginning of the theorem.
+24.113.r1 | argument | 24.Period | The formula stated by reference and proved at the end.
+24.142.r1 | part | 10.Two | Use only the clause on two preceding lines.
+24.148.r2 | proof | 20.Travel | Small-scale marked chart transport with bounded sampling densities.
+24.148.r4 | proof | 20.Travel | Same localization of the method to a bounded product as in 21.Edges. The flat case has its own full-rank frame.
+24.150.r1 | proof | 20.LocalVar | Local variation of lattice with Gaussian tails as in 21.3. No strip conclusion is assumed.
+24.160.r1 | part | 10.One | This is the clause about a single splitting line.
+24.162.r1 | part | 17.Four | Only the four-dimensional conclusion.
+24.166.r1 | notation | | The target product estimate for normalized local ball volumes.
+24.152.r1 | proof | 20.Polygon | Use the polygon argument on the local product under the verified numerical gain.

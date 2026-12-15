@@ -1,0 +1,40 @@
+\vc{Two cuts of the same degree}{A separate argument for line 49 of \texttt{flat.tex}. It uses only a one-divisor restriction theorem, together with a degeneration of the curve.}
+
+\pr{Quantifiers in the flag.}
+Write $H=aP$ for a very ample integral multiple on the rational ray. We need one fixed sufficiently divisible $l$ and a nonempty Zariski open set of flags cut by \emph{two} general elements of $|lP|$, on which $E=\Omega_X^1$ has semistable restriction of degree zero. Once this holds, further finite open conditions can be imposed on the flags. No uniform lower bound on $l$ as $X$ or $P$ varies is needed. In particular it is not necessary to choose a curve on which separate restriction theorems hold simultaneously for a countable family of tensor bundles.
+
+\pr{Stability on the threefold.}
+It already follows from \chk{2.1}. A saturated subsheaf $G\subset E$ of rank one or two gives a nonzero map $\det G\to\bigwedge^{\rank G}E$ by taking determinants and extending on the smooth threefold. These exterior powers are $E$ and $E^\vee$ since $\det E$ is trivial. Apply \chk{2.1} with symmetric degree one and $B=(\det G)^{-1}$. This gives $H^2 c_1(G)<0$. The slope of $E$ is zero. This use of \chk{2.1} precedes the flag argument.
+
+\pr{Two successive degrees.}
+Use \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v159-n1-p04.pdf\#page=22}{Langer, Theorem 5.2, p.~272} with all polarizations $H$, first on $X$. Choose $d$ large enough that $E|_T$ is stable with respect to $H|_T$ on a smooth integral $T\in|dH|$. For fixed $d$ the bound in the theorem on this surface can be taken independent of $T$. Indeed
+\[
+ (H|_T)^2=dH^3,\qquad
+ \Delta(E|_T)=dH\cdot\Delta(E),\qquad
+ \Delta(E)=6c_2(E)-2c_1(E)^2 ,
+\]
+where the surface discriminant denotes its degree. The term $\beta_3$ is zero in characteristic zero by the definition on p.~261. The rank remains three. Thus take $m=kd$ large enough for the second application on each such $T$. This gives stability on every smooth integral $C_T=T\cap S$ for general $S\in|mH|$. The restrictions of a vector bundle have no torsion. The \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v160-n3-p10.pdf\#page=1}{addendum, p.~1211}, correcting the proof in \S3, leaves Theorem 5.2 in force. All the polarizations used here are ample.
+
+The two choices of degrees in this argument are sequential. Directly requiring the second bound at $m=d$ would be unjustified because the surface discriminant itself depends on $d$. We now make the degrees equal.
+
+\clearpage
+\subsection{The limit subsheaf can have different ranks on the components}
+Choose $S$ as above and general $T_1,\dots,T_k$ in $|dH|$. The curve
+\[
+    C_0=S\cap (T_1+\dots+T_k)=\bigcup_{i=1}^k C_i
+\]
+is reduced nodal with smooth integral components and no triple intersections, by the base point free smooth cuts and transversality. Every $C_i$ has the same $H$-degree $h=mdH^3$ and Euler characteristic $\chi(\OO_{C_i})=\chi_0$. Each pair meets in $e=md^2H^3$ distinct points. Each $E|_{C_i}$ is stable of degree zero.
+
+\pr{The node calculation.}
+For any subsheaf $F\subset E|_{C_0}$ let $F_i$ be the saturation of its image on $C_i$ in $E|_{C_i}$, of rank $r_i$, possibly zero or three. We have $\deg F_i\le0$. The restriction to the sum of the $F_i$ on the normalization is injective since $E|_{C_0}$ is locally free on a reduced curve. At a node $x\in C_i\cap C_j$ a necessary condition on a local section is equality of the two values in $E_x$. The difference map from the two saturated bundles at the node has image the sum of their fibre subspaces in $E_x$, hence rank at least $\max(r_i,r_j)$. This is a statement on stalks. It needs no surjectivity for global sections. The lengths of the separate node conditions add. Therefore
+\[
+ \begin{split}
+ \chi(F)&\le \sum_i r_i\chi_0-e\sum_{i<j}\max(r_i,r_j)\\
+ &\le \left(\chi_0-\frac{e(k-1)}2\right)\sum_i r_i
+     =\frac{\chi(\OO_{C_0})}{k}\sum_i r_i .
+ \end{split}
+\]
+In particular if the leading coefficient of the Hilbert polynomial is $rkh$, then $\sum_i r_i=rk$ and $\chi(F)\le r\chi(\OO_{C_0})$. This treats even limits supported on a proper subcurve.
+
+\pr{Passage to the general pair.}
+Work over the open set of pairs in $|mH|\times|mH|$ giving a proper complete intersection curve. Its universal curve is flat by the fibrewise Koszul resolution and contains the pair defining $C_0$. A destabilizing subbundle on a smooth fibre has rank $r=1,2$ and degree $b>0$. Choose $q>0$ with $E\hookrightarrow\OO_X(qH)^N$ a subbundle, by generating $E^\vee(qH)$. Taking determinants gives $b\le rqkh$. Thus only finitely many Hilbert polynomials occur. For each use the corresponding quotient polynomial in \arx{math/0504590}{24}{Grothendieck's projectivity theorem, Nitsure, Theorem 5.1}. Its image in the parameter space is closed. At $C_0$ the kernel would have leading coefficient $rkh$ and Euler characteristic $r\chi(\OO_{C_0})+b$, which was just excluded. The complement of the finitely many images meets the dense smooth flags. This proves the assertion with $l=ma$, including the equality of the two degrees.

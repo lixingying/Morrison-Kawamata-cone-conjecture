@@ -1,0 +1,64 @@
+@front | 1
+Q.Scope | 73 | | Rational adjoints on the specified smooth source | Compare the real-boundary convention only at the separate extension step.
+Q1 | 80,245 | Q.Positive Q.Aug Q.ByCone | Unconditional branches for rational boundaries | The two cases are positive Kodaira dimension or Kodaira dimension zero with a positive-irregularity étale cover.
+Q2 | 84,249 | Q1 Q.Finite Q.ByCone | Conditional three-dimensional assertion for rational boundaries | The smooth simply connected movable assertion is an assumption here.
+@guide | 88
+Q.Abundance | =97 | Q.Scope | Threefold abundance for the nef canonical class
+Q.Sections | =99-103 | Q.Scope Q.Abundance 1.Good3 | A good model and equality of the divisible systems
+Q.Primes | =103 | Q.Sections | A representative outside the exceptional fixed part over each target prime
+Q.Base | 95 | Q.Scope Q.Abundance Q.Sections Q.Primes | Canonical contraction, good models, sections and prime valuations
+Q.Low | 105 | Q.Base | Point and curve targets when the Kodaira dimension is positive
+Q.Small | 107 | Q.Base | Smallness by negativity of a discrepancy difference
+Q.Deformation | 109 | Q.Small | A negative rational curve would force a fixed prime
+Q.Birational | 113 | Q.Base Q.Small Q.Deformation | Birational targets are small and minimal in the smooth case
+Q.Surface | 115 | Q.Base | Surface fields in Kodaira dimensions one and two
+Q3 | 120,128 | Q.Ratios Q.Pencil Q.Surface Q.SurfaceCone Q.FibreRay | The surface cone theorem over the base field
+Q.Ratios | 124 | Q.Surface Q.Base | Ratios on the generic fibre by twisting the direct image
+Q.Pencil | 126 | Q.Ratios Q.Base Q.Surface | A free pencil after removal of fixed curves and Stein factorization
+Q.SurfaceCone | =128 | Q.Surface | The effective nef cone theorem over the function field | The modern citation refers back to the earlier source for the smooth case.
+Q.Geometric | =128 | Q.Surface | The complex surface input and the geometric numerical kernel | Separate check of descent from the geometric cone theorem.
+Q.Invariant | =128 | Q.Geometric | Galois invariants on numerical classes and effective cones
+Q.Centralizer | =128 | Q.Invariant Q.Geometric | A covering of the invariant ample slice and finite generation
+Q.Components | =128 | Q.Centralizer Q.Geometric | Galois-fixed automorphism components have finite-index image
+Q.Obstruction | =128 | Q.Components Q.Geometric | The image of the obstruction to lifting a fixed component is finite
+Q.Galois | =128 | Q.Obstruction Q.Centralizer Q.Invariant | A direct derivation of the surface cone input over the given field | Alternative to the field assertion from the cited papers.
+Q.FibreRay | =128 | Q.Pencil Q.Surface | An isotropic nef ray determines the field
+Q.Mark | 131 | Q3 Q.Surface Q.Base | Changing the fixed field by small maps | Retain coefficient bounds and section comparisons. No claim that the transformed pair is klt.
+@setup | 133
+Q4 | 142,150 | Q.Model Q.Base Q.Mark | One smooth surface above all targets of a fixed field
+Q.Model | 146 | Q.Base Q.Surface Q.Pencil | Realizing the missing rank-one valuations by point blowups
+Q.Error | 153 | Q4 | Negativity for the difference of pullback and pushforward
+Q.Compare | =169-176 | Q4 Q.Mark Q.Base | The degree estimate for a represented valuation of a section
+Q.Strict | =177 | Q.Compare Q.Base Q.Mark Q4 | Equality for one prime over a nonexceptional curve
+Q5 | 162 | Q.Error Q4 Q.Mark Q.Base Q.Compare Q.Strict | Coefficient bound using the same functions
+Q.Degree | 180 | Q5 Q4 | Bounds for all exceptional curves including the unrepresented ones
+Q.Contractions | 182 | Q4 | The exceptional configuration determines the surface
+Q.Lattice | 187 | | Negative curves in a bounded part of the lattice
+Q.Big | 190 | Q.Degree Q.Lattice | The big base case
+Q.Fibres | =192 | Q4 Q.Pencil | The vertical numerical span and the reducible fibres
+Q.Vertical | =192 | Q.Degree Q.Fibres | Finiteness of the negative vertical primes and bounds on horizontal degrees
+Q.Nonelliptic | 192 | Q.Degree Q.Lattice Q.Surface Q.Vertical | Vertical components and generic curves of genus different from one
+Q.One | 198 | Q.Degree Q.Lattice Q.Vertical | One horizontal orbit representative controls its whole configuration
+@setup | 205
+Q6 | 210,220 | Q4 Q.Model Q.Translate Q.Minimal | Compatible action on the generic curve and the common model
+Q.Rigidity | =214 | Q.Pencil Q.Surface Q.Abel | The homomorphism to the elliptic curve over the function field
+Q.Nonvanish | =214 | Q.Rigidity | Nonzero differential by the Ricci-flat Bochner formula
+Q.Dual | =214 | Q.Rigidity | Independent surjectivity by duality on a canonical cover
+Q.Translate | 214 | Q.Pencil Q.Mark Q.Rigidity Q.Nonvanish | Lifting a multiple of all translations by an isogeny
+Q.Minimal | 218 | | Regularity of automorphisms on a relatively minimal genus-one model
+Q.Residue | =230-234 | Q6 Q.Lattice | Integral representatives, with the numerically trivial remainder retained
+Q.Torsor | =236-240 | Q6 Q.Residue Q.Abel | Degree, the sign of the translation and descent of a trivialization
+Q.FibreSpan | =242 | Q.Fibres Q.Torsor Q.Residue Q.Lattice | Recovering the class modulo the fibre and then absolutely
+Q7 | 223 | Q6 Q.Lattice Q.FibreSpan | Torsor translation, a vertical difference and the numerical lattice
+Q.Positive | =245-247 | Q.Low Q.Birational Q3 Q.Surface Q.Mark Q4 Q.Degree Q.Contractions Q.Big Q.Nonelliptic Q.One Q6 Q7 | All target dimensions for positive Kodaira dimension
+Q.Aug | =253 | Q.Base | The cone input from positive augmented irregularity when Kodaira dimension is zero
+Q.Finite | 253 | Q.Base R9 1.Good3 | The remaining finite-cover case | Assume the conjecture on the smooth simply connected cover. This is the only branch of Q2 that requires it.
+Q.ByCone | 255,265 | Q.Moving 25.Faces 1.Good3 | Finiteness of targets given the cone conjecture on a source with torsion canonical divisor
+Q.Veronese | =257-261 | Q.Base 25.Section | Generation, fixed parts and the equality of the two graded algebras
+Q.Moving | 257 | Q.Base 1.Good3 Q.Veronese | Degree-one Veronese, movable part and a small program
+@context | 268
+@bib | 271
+Q.Singular | =268 | Q.ByCone Q.Aug Q.Finite | Extension to singular targets in Kodaira dimension zero | Conditional in the finite-cover case only.
+Q.UnconditionalReal | =74-82 | Q1 Q.Real | The two independent cases with real coefficients
+Target | =84-86 | Q2 Q.Real 25.Cone | Question 1.5 for threefolds if the smooth proof is valid | All Kodaira dimensions on a smooth projective threefold, retaining smoothness of the target.
+Q.Abel | =208 | Q.Pencil | The genus-one curve as a torsor with no choice of rational point

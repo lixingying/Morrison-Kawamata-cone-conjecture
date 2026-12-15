@@ -1,0 +1,27 @@
+20.102.r1 | argument | 9.2 | The first three length slots belong to the compact block by the dimension of this limit.
+20.108.r1 20.108.r2 | notation | | Ambient and horizontal vector spaces. The analytic frame construction is recorded under 20.Fields.
+20.114.r1 | hypothesis | | The extra scaled minimum in the setup implies divergence of the diameter-scale third minimum.
+20.116.r1 | roadmap | | The angular space is defined in the product description that follows.
+20.131.r1 20.137.r1 20.280.r4 | part | 13.Core | The fixed-time graph core and capacity approximation are enough here.
+20.137.r2 | argument | 11.1 | The trace convention and upper density bound.
+20.146.r1 | notation | | The formula for the heat moments.
+20.173.r1 | proof | 18.Commutator | The smooth calculation referred to in Chapter 11 can also be read directly at Chapter 18 line 135, before the second integration by parts. No limit commutator is needed.
+20.210.r1 | proof | 18.Insert | Only the denominator insertion estimate in the proof of 18.4 is required.
+20.288.r1 | proof | 18.Sample | The bound for ball averaging is in the sampling argument.
+20.484.r1 | part | 20.Motion | The endpoint homotopy uses the movements of representatives alone.
+20.484.r2 | proof | 20.Subedge | Restrict the same transport to a subedge. Absolute continuity of its endpoint law follows by measure contraction as in 20.8.
+20.527.r1 | part | 17.Three | Only the three-dimensional result with the restricted second minimum.
+20.146.r2 | part | 18.Read | Arbitrary shrinking scale. The special last-length assertion is not used.
+20.175.r2 | proof | 18.Finer | The fine frame hypotheses are secured on the coupled realization with the additional maximal function bounds.
+20.312.r1 20.312.r2 | proof | 18.Cycles | Positive finer times and constant limiting frame components at the selected centers.
+20.131.r2 | part | 14.Tests | Use the gradient convergence and scalar rules developed in this section, with three horizontal directions here.
+20.219.r2 20.252.r1 | part | 20.Hessian | The norm inequality is independent of the additional log density equation.
+20.280.r1 | part | 20.Regular | Only the regular segment assertion from the first sentence of 11.312.
+20.280.r2 20.280.r3 | part | 20.Tuples | Take the scale inequality for the real normalizations and the cover on 12.154.
+20.282.r1 | part | 20.Fields | The original frames and all bounded cutoffs from the section.
+20.330.r1 20.342.r1 | part | 18.Variation | The general moment identity before the vertical specialization.
+20.344.r1 | proof | 18.Inverse | Last paragraph of the fixed-rank inversion.
+20.346.r1 | part | 20.Travel | Use the local conclusion with a full rank frame cover independently supplied.
+20.355.r1 20.401.r1 20.403.r1 20.405.r1 | part | 20.Travel | Apply the uniform chart assertion on the given paths.
+20.413.r2 | hypothesis | | The required product of the small length and the rescaled third minimum diverges.
+20.426.r2 | recall | 20.Cost | The local polygon step already includes the harmonic projection argument.

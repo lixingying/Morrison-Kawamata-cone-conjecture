@@ -1,0 +1,3 @@
+1.45.r1 | roadmap | | The norm is defined conditionally here. The wall argument is proved in 1.2.
+1.144.r1 | hypothesis | | This is the stated input B.
+1.306.r1 | part | 1.Bounded | The text stops at the norm estimate in 1.3. There is no lower bound on b at this point.

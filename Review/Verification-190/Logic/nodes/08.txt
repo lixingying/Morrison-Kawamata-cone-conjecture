@@ -1,0 +1,12 @@
+@setup | 1
+8.Unit | =91,=95 | 7.1 7.Scale 7.Family | Fixed conversion to unit volume | Apply local existence after scaling and return to the original Kähler form before rational approximation.
+8.Rational | =95-100 | 8.Unit 7.Compare 7.Nerve 7.Family | One regular cutoff and one finite rational cocycle
+8.Transfer | =101 | 8.Rational 7.Nerve 7.Family | Denominator and harmonic projection on every late member
+8.1 | 78,91 | 8.Unit 8.Rational 8.Transfer | Rational approximation of the Kähler class
+@context | 89
+8.2 | 104 | | Uniform ball bounds at large diameter
+8.Tests | 120 | 8.2 | All-scale vanishing for a supported square-zero integral two-class | Requires the scaled lower bound on the first such nonzero class.
+8.Lattice | =129-135,=149 | 1.Chambers 1.Marking | Preservation of the divisor lattice on the current model | The fixed source is simply connected with trivial canonical bundle.
+8.Hodge | 128 | 8.Lattice 7.Hodge | Norm comparison for the Ricci-flat Kähler metric | The triple self-intersection is one and the volume is one sixth.
+8.3 | 141 | 8.Hodge 8.High 8.1 3.2 | The bounded-diameter case for large minimum
+8.High | =149 | 8.Hodge 3.1 3.2 | Cubic bound and square-zero minimum on a high ample class | Independent of the noncollapsed approximation.

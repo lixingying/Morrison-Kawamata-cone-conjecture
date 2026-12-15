@@ -1,0 +1,30 @@
+@setup | 1
+24.1 | 83 | 23.1 20.1 24.Setting
+24.Setting | =84,=96-106,=119 | | Standing geometric conventions for the two statements | Retain the closed connected Ricci-flat Kähler threefolds and parallel unitary-normalized volume forms of Chapters 10 and 23.
+@setup | 95
+24.2 | 108,190 | 24.Gap 24.Uniform 24.Centers 24.Period 24.Sign 24.Setting | The fourth length, simultaneous scales and a nonzero period | Keep a fixed orientation for the signed assertion. Only the absolute period is used later.
+24.Scale | 119 | 9.1 9.2 8.2 24.Setting 9.Bounds 9.Split 10.Scale | Grouping the lengths and computing both local minima
+24.Two | 141 | 24.Scale 10.Two 10.Torus 10.Isotropic 10.Scale 10.Character | Two preceding lengths and the first flat transition
+24.Flat | 144 | 24.Two 24.Scale 24.Volume 24.Frame 24.Fine 24.Edges 20.System 18.Tails 20.Travel 20.LocalVar 18.Collar 18.Variation 20.Compression | Constant transport for a square times a circle | Uses localized proofs only. The flat coordinates supply full frames.
+24.Frame | =144-150 | 24.Two 10.2 10.Build 10.Character 12.Products 20.Fields 14.Project 14.HeatLift 18.Normal 9.Cut 11.PI 12.Lifts 18.Frame 12.QC | The limiting six-frame and the circle tangent are parallel
+24.Fine | =148-150 | 24.Scale 24.Volume 24.Frame 18.Collar 20.Fields 20.Cycles 20.Shape 20.Commutator 20.DiagonalCore 18.Finer 14.HeatLift 9.Bounds 18.Sample 20.Laws 18.Cycles 18.Kernel 18.MCompact 11.LocalHeat 9.Cut 12.Hardy 20.Poincare | The next torus in normalized local units
+24.Edges | =148-150 | 24.Fine 24.Frame 9.4 20.Hit 20.Compression 20.Capacity 20.Travel 20.Observable 20.Bounds 20.Measurable 20.Velocity 24.SquareSamples | Continuous marked edges in a bounded square times a circle
+24.Triangle | 152 | 24.Flat 24.Scale 20.Polygon 20.BasisCost 20.System 24.Two 24.Edges 20.Compression 20.Scale | A triangle with one turn around the circle
+24.High | 159 | 24.Scale 24.Six 24.Five | Excluding dimensions five and six with at most one preceding length
+24.Six | =160 | 24.Scale 10.One | Six-dimensional block with one preceding length | Only the one-line case uses 10.4 through 10.One. The estimates on the full strip permit 10.Direct there.
+24.Five | =160 | 24.Scale 15.1 16.1 | Five-dimensional block with at most one preceding length
+24.Four | 162 | 24.Scale 17.Four | Four directions at a transition with at most one preceding length
+24.Angle | 164 | 24.Scale 24.Volume 24.1 19.1 21.1 20.Line 21.Surface 9.1 | Three directions at a transition with at most one preceding length
+24.Volume | 166 | 9.1 9.2 24.Scale 12.Hardy 9.Bounds | Local good volume estimates from maximal functions
+24.Gap | =166-168 | 24.Scale 24.Two 24.Triangle 24.High 24.Four 24.Angle 9.1 | All alternatives and the last length product
+24.Uniform | 168 | 24.Gap 9.2 9.Bounds 24.BallTests | Simultaneous Euclidean approximation in probability
+24.Average | =171-176 | 9.Bounds | Two fixed-radius sampling inequalities
+24.Selection | 170 | 24.Uniform 24.Volume 24.Average 24.Scale 20.4 21.Edges 24.Edges 24.Angle 24.Four 24.Two 24.Triangle 20.Character 20.Laws 9.Bounds 24.BallTests 24.Visits | Preserving the prescribed set through two sampling steps
+24.Align | =178-182 | 24.Selection 17.Tests 20.Character 10.Components 12.Products 9.Regular 14.Tests 20.Travel | Passing from the four marked directions to evaluations on heat tuples
+24.Centers | 180 | 24.Selection 24.Uniform 24.Align 9.Regular 14.Tests 12.Products 12.Hardy 9.Bounds 13.Dense 17.Tests | The same centers and coordinates at all intermediate scales
+24.Sign | =116,=182 | 24.Centers 12.Products | Independence of affine coordinates and the orientation convention
+24.Period | 184 | 24.Centers 10.Bump 9.Regular 24.Sign | Integral four-form and its absolute period
+@guide | 193
+24.BallTests | =113,=168,=171 | 9.Profile 9.Regular 9.Bounds | Measurability and the order of choosing centers and radii
+24.Visits | =176-180 | 24.Average 20.Laws 9.Bounds | A marked vertex inside the moving sets on an infinite subsequence
+24.SquareSamples | =148 | 24.Frame 24.Fine 20.Observable 20.Compression 20.Bounds 9.4 | Uniform estimates for paths before choosing characters in the square

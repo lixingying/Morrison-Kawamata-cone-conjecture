@@ -1,0 +1,57 @@
+\vc{From a common class to a marked covector}{Second reading of Chapter 25, lines 79--214. The size and sign conclusions use different inequalities.}
+
+\subsection{The measurable input to the two size estimates}
+\pr{Two tolerances.}
+Let $f_i(x)$ record a missing value outside $U_{s_i}$ and otherwise the integral class modulo sign of the local chart. The zero class is a valid value. Agreement excludes missing labels. For $x,y$ independent with volume probability $\mu_i$, the event
+\[
+       S_i=\bigcup_b \{f_i=b\}\times\{f_i=b\}
+\]
+is measurable since the labelled sets are open. At radius $20s_i$ the ball score used in \chk{9.13} is the pointed metric distance in the chart test divided by twenty. With threshold $\eta_k/40$ and slack $\eta_k/80$, a segment whose score is at most their sum lies strictly inside $U_{s_i}$. The complement of $S_i$ has probability bounded by $C$ times the half-tolerance failure probability. Each section of $S_i$ in the second coordinate is empty or a single label set, so Fubini gives the same large label as the sum of squares on line 110.
+
+When a centered bump is defined on a radius-five ball only, compare on the common radius-four ball. At equal centers the translation in the limiting adjustment of coordinates is zero. Both sphere maps are constant outside this ball and the homotopy misses the support on the outer collar. For contractions a distortion bound $\epsilon_i\to0$ in original units gives an error on the radius-twenty balls in scaled units bounded by
+\[
+ C\left(\epsilon_i/s_0+|s_i/s_0-1|\right)
+\]
+for $s_i/s_0$ near one and identical image centers. Indeed truncate an image that overshoots radially, and for the reverse inclusion take an actual inverse image first, then truncate upstairs. This proves the needed margin transfer for a smaller fixed tolerance.
+
+\pr{The continuous scale.}
+The tails in line 139 are a property of the measured closure of the fixed-volume six-manifolds with $\Ric\ge0$. They follow from the smooth bounds $A_r\le \min(V,\omega_6(2r)^6)$, passed to the limit at each positive radius. For an arbitrary full-support compact measure the formula can fail to define $s$ at all. On a point of mass $V$ one has $A_r=V$ and both suprema are infinite. The measured wall limit is in the stated closure by the contraction calculation below.
+
+\pr{Matching the hypotheses in \texttt{FourthLength.lean}.}
+Use $\nu_i=\vol_{g_i}$ for balls and $\mu_i=\nu_i/V$ for probabilities. The class set contains zero, hence is inhabited. Use the option type only to add the missing value. For every fixed $a<1$ in the range of \texttt{TrimmedAgreement}, take the joint measure $\mu_i\times\mu_i$, the preceding set $S_i$ and $D=1$ on a tail. No extra density bound for trimmed pairs is needed. The proofs of \texttt{leader\_large} and \texttt{negligible\_complement} now apply.
+
+For an arbitrary negligible sequence along a subsequence, take measurable outer covers with excess at most $1/i$ if necessary. The complements intersect the good chart sets on a uniformly positive fraction. Apply \chk{24.2} to these intersections at the chosen continuous scale. After extraction use the actual chart values $b_i$ at the selected centers. Write $\tau_i(b)$ for the absolute evaluation of the class $b$ on $P_i$. The bump identity gives
+\[
+        s_i^4\tau_i(b_i)/\nu_i(B_{s_i}(x_i))\longrightarrow 1/\omega_4 .
+\]
+This checks \texttt{avoids\_of\_limit}, including its quantifier over subsequences. Its conclusion and \texttt{detect} allow the witness to be chosen in the large patch. Bishop comparison gives \texttt{BallBounds} with $W=\omega_6$. Compactness gives a diameter pair. On a tail $0<s_i\le L_i$. Thus \texttt{period\_estimates} yields both constants with $E=\omega_4$. The stronger uniform ratio on line 151 needs the additional positive-fraction selection and chart agreement along intervals already checked under \chk{25.4}. The formal size estimates alone do not imply that ratio.
+
+\subsection{Two identifications of the wall and one distance estimate}
+\pr{The natural map.}
+Clear denominators \emph{on the rational ray} before volume normalization. The section rings agree by strict transform. Both small maps are crepant since the rational volume form has zero divisor on $Z$. The null locus of the pullback polarization consists exactly of the contracted curves. Its complement maps isomorphically to $Z_{\rm reg}$. Thus \arx{0710.4579v5}{2}{Tosatti, Theorem 1.1} covers the required open set, and the continuous potential descends as on p.~13 of that paper.
+
+On the first route use uniqueness in \arx{1404.0445v1}{3}{Song, Theorem 1.1}. The paragraph following the theorem and \arx{1404.0445v1}{25}{Corollary 3.5} identify the extension of the projective embedding. Hence the identification of the completed regular locus restricts to the prescribed identity there. The convergence of spaces in Corollary 1.1 by itself would leave the contraction maps to be checked.
+
+On a separate route \arx{math/0603431v2}{31}{Eyssidieux--Guedj--Zeriahi, Theorem 7.5 and Corollary 7.6} identify the two bounded-potential solutions for the same projective class and adapted volume. On one small resolution use
+$\eta_\epsilon=\pi^*\eta_Z+\epsilon\beta$
+with a projective reference metric and a fixed K\"ahler form. Tosatti's estimate (4.7) and the subsequent argument on pp.~14--15 bound the potentials. The volume ratios to a fixed smooth positive volume upstairs have uniform positive lower and finite upper bounds by the holomorphic volume form. This supplies the density conditions, including any fixed $p>1$. Local smooth convergence holds as above. Thus \arx{2408.10747v2}{2}{Sz\'ekelyhidi, Definition 2 and Theorem 4} apply directly. For the map itself see (51)--(52) and the proof of Theorem 17. No assumption on the automorphism group from Theorem 3 is used.
+
+\pr{A bound independent of the final neighborhoods.}
+Use the compact complement $F$ of the open neighborhoods on one smooth model. It has extrinsic diameter at most $D_0+o(1)$ by the upper comparison on $F$, where $D_0=\diam(Z,d_0)>0$. This follows for varying endpoints by taking limits in $F$ and connecting to those limits in fixed smooth charts. Put $\epsilon$ equal to an upper bound on the removed probability. Bishop comparison shows that
+\[
+ \sup_x d_i(x,F)\le D_i\epsilon^{1/6},\qquad
+ (1-2\epsilon^{1/6})D_i\le D_0+o(1).
+\]
+First choose one $\epsilon$ with $2\epsilon^{1/6}<1/2$. The resulting upper bound $D$ on $D_i$ for all late indices is retained while changing the neighborhoods. If their closed diameters sum to at most $\delta$, the first-to-last visit argument gives the reverse estimate on $F$ up to $\delta+o(1)$ since $D_i$ is now bounded. A nearest-point path stays over a single removed neighborhood up to the boundary. The two endpoint adjustments therefore give
+\[
+ \limsup_i\,\sup_{x,y}|d_i(x,y)-d_0(\pi x,\pi y)|
+             \le 2D\epsilon^{1/6}+3\delta .
+\]
+Both final parameters are arbitrary. The pushforward probability is fixed by the common normalized holomorphic volume density. This proves measured convergence with the required maps.
+
+\pr{Sign and superlevel.}
+On a graph resolution the two pullbacks differ by divisors over points. The common class from $H^4(Z,\Z)$ restricts trivially to these divisors. The two covectors agree modulo sign. At the fixed wall the lower estimate gives
+\[
+       \alpha_\pm(P_0)\ \ge\ V s_0^2/(2\omega_4D_0^6)>0
+\]
+for the constant segment covectors by \texttt{positive\_limit} with common scale $s_0>0$. Use evaluation at $P_0$ as the additive map in \texttt{sign\_at\_wall}. At ample points \texttt{diameter\_control} uses the upper estimate to bound $L^2$ on each $\tau\ge\eta>0$ by $(2/\omega_4)^5\omega_6^3(24V)^2/\eta^5$.

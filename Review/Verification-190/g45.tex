@@ -1,0 +1,45 @@
+\vc{What the literature check establishes}{A guide to the source records, the reasons for retaining them and the effect of withdrawing them.}\label{sec:access}
+
+\pr{One entry, several questions.}
+The 144 bibliography entries have 105 distinct keys after identifying common works across the four texts. At the entry level there are 141 exact records, two variants and one wrong pointer inside an otherwise identifiable entry. At the 309 individual uses, 288 locators or unnumbered attributions agree, two are variants, seventeen require a more precise pointer or qualification and two point to the wrong result. A correct locator can still accompany a missing hypothesis. Conversely a mislocated theorem can have a valid proof at a different location.
+
+For example, the reference to \texttt{Nar} requires Theorem II even though the printed corollary is in the same paper. The unrestricted assertion attached to \texttt{9.154.c3.1} fails, and no corrected locator by itself could justify it. The nonnegative version has separate checks. At \texttt{7.137.c1.1} the broad comparison to the regularity book is appropriate. The precise estimate was checked through a public restatement. The independent cofactor argument above permits complete withdrawal of that use.
+
+\pr{Extent of the inspection.}
+Of the printed uses, 251 were checked against the paper or identified preprint, five against a book, notes or online text and 29 against project material. Four use the author's announcement of the zero Ricci prescription, four use indexed primary text, six use a parallel formulation and ten use an indirect attribution. These counts include nonproof roles. The use records distinguish consultation of a result from the bibliographic identification of an edition. They do not certify every proof in the cited works. In particular the ten indirect uses are not claims to have read those ten passages in the original editions.
+
+\pr{The five works with indirect attributions.}
+For Nakayama, the one-prime calculation supplies the fixed-part test on the normalized minimizer in Chapter 1. The other three printed mentions are a definition or descriptions of a method. For Caffarelli--Cabr\'e, Hironaka and Bredon the cofactor and compact-support arguments supply different proofs of the needed implications. For Koll\'ar--Mori the two uses of inversion in the algebraic comparison families are handled by the residue calculation. The occurrence on line 121 of S must be withdrawn as well as the arrow from \texttt{R.Inversion}. The occurrence on line 97 of Q points to a method. Seven additional uses of negativity, spread over the smooth and target arguments, have the common surface proof above.
+
+\pr{The indexed texts.}
+The qualification for Part II of Cheeger--Colding concerns history. For Flenner and Saloff-Coste the preceding two sections supply alternative arguments for the fixed flag and the full local Sobolev inequality. For the Ambrosio lecture notes the alternate interior estimates are in the Chapter 14 review. The later book uses different numbers and is checked separately.
+
+\clearpage
+\subsection{Withdrawing uses across different texts}
+\pr{Test by category.}
+Every column below withholds the registered mathematical defects and the wrongly located proof citations. The second column of counts then withholds all indirect uses, including unprinted ones. The third also withholds all uses relying on indexed text. Each entry is the number of choices left out of $65{,}536$, with no weight assigned to the choices.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Goal & Strict locators & Also indirect & Also indexed\\
+\midrule
+\texttt{25.Cone} & 16,384 & 1,024 & 128\\
+\texttt{Pair.R} & 16,384 & 512 & 64\\
+\texttt{Pair.S} & 16,384 & 512 & 64\\
+\texttt{Q1} & 65,536 & 32,768 & 32,768\\
+\texttt{Q2} & 65,536 & 32,768 & 32,768\\
+\texttt{Target} & 16,384 & 1,024 & 128\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, the last column for \texttt{Target} retains the smooth argument with the full strip, the corrected Stein criterion, one-prime subtraction, the surface sign test, the cofactor proof, the relative support proof, the equal-degree degeneration, the direct Sobolev estimate and the independent regularity proof. The pair arguments also use the residue proof. All these conclusions still require the mathematical justifications for the replacements. The two conditional results in Q have no use of the smooth cone conclusion. The last row is the actual application to three-dimensional targets.
+
+\pr{References shared across volumes.}
+The theorem on abundance and the correction to its numerical-dimension-two argument affect both \texttt{1.Good3} and \texttt{Q.Abundance}. In line 246 of Chapter 2, the program for a small rational boundary also meets \texttt{1.Good3} directly. A mention of threefold existence in another paper is no independent proof of the same input. A test withholding every source with any inspection qualification at once, even the corrected abundance theorem, leaves no listed route for these six goals. That is a limit of the alternatives tested. It supplies no mathematical objection to using the corrected theorem.
+
+The two initiating papers illustrate another distinction. The statements cited from \arx{2512.01516v2}{4}{Choi--Li--Li--Zhou, Theorems 1.6 and 1.7} at lines 336 of R and 388 of S serve as comparisons. The calls to \arx{2609.03305v2}{4}{Li--Li, \S2} specify the ample models to be counted. They enter the arguments about targets. The answer to their Question 1.5 is never used as a premise for the cone theorem. The dimension-three quantifier is essential here.
+
+\pr{Records.}
+See \texttt{SourceAccess.tsv} for the level of inspection and the mathematical locator, \texttt{SourceIssues.tsv} for qualifications, \texttt{SourceReach.tsv} for their effect on each step, \texttt{WorkGroups.tsv} for the same authority in several texts and \texttt{SourceWithdrawal.tsv} for the simultaneous tests. A test withdrawing a work concerns the uses assigned to it. The web of papers cited inside that work lies outside this finite graph.

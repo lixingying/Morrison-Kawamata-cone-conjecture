@@ -1,0 +1,40 @@
+\vc{The weak frame and the Hodge domain}{Chapter 14, lines 131--215 and 242--285.}
+\subsection{A test for the normal direction}
+The almost-everywhere five-frame in this argument is available before the capacity cover. In a fixed pointed ball truncate the Gram operations with a smaller positive determinant threshold. A cutoff frame vector $Y_i$ on the six-manifold also includes an outer spatial cutoff. On its fixed support its divergence is bounded in $L^2$ by the Hessian estimates and the gradient bounds for the cutoff expressions. Take a weak limit $d_0$ of these divergences. If $g$ is a heat function in the fixed countable core, with lift $g_i$, then
+\[
+ \int d_0 g\,\dd\m=-\lim_i\int Y_i g_i\,\dd\m_i
+                 =-\int Y g\,\dd\m .
+\]
+Here $Y$ is the horizontal projection with both cutoffs, hence zero for the normal. Indeed for the normal the square of its pairing with each additional gradient, before cutoff on the active region, is the Schur complement of the five-gradient block. This tends strongly to zero there by the Gram convergence and rank five. The smooth cutoff version follows from the same formula extended across the lower threshold. The space cutoff itself may be chosen to converge uniformly on the fixed region. The tested identity extends by form density and gives $d_0=\Div Y$.
+
+For a bounded sequence $a_i$ with bounded local Sobolev norms and strong local $L^2$ limit $a$, the formula
+\[
+ \int g_i\,Y_i a_i\,\dd\m_i
+ =-\int a_i g_i\Div Y_i\,\dd\m_i-\int a_i Y_i g_i\,\dd\m_i
+\]
+now identifies the weak limit as $Ya$. The entire cutoff was included in $Y_i$ before passing to the limit. This avoids any need to control a separately differentiated indicator of a frame region. It also permits adding the later scalar recoveries after the subsequence for the connection has been fixed.
+
+On an overlap, write the change of the two complete orthonormal frames on the active margins as $C_i$. Its entries have bounded local first energy. The differentiated frame transformation has the ordinary scalar term from $C_i$ and connection terms with bounded undifferentiated factors. The limit $C$ is block diagonal by the same Schur calculation. In the normal slot it has the determinant of the horizontal change, by the six-dimensional orientation. All scalar derivatives in the normal direction vanish weakly. In horizontal directions the zero blocks of $C$ have zero derivative on the overlap by scalar locality. This proves the overlap rule for the projected coefficients, including the possible sign of $B$. At no point does one need a product of two independently weak connection limits.
+
+\pr{Recovering the energy.}
+For the recovering coefficients $a_{i,j}$ at lines 198--203, first take global strong form recovery and truncate to the fixed coefficient bound. The limit is unchanged and the lower energy bound forces strong recovery after truncation. An outer cutoff leaves a neighborhood of the original compact support unchanged. In the remaining annulus the extra derivative costs $o(1)$ in $L^2$ by strong scalar convergence. The lower energy bound applies again. For an independent check on the subsequent approximation by heat combinations, the global $L^2$ Gram entry of two time-one kernels is $p_2(y,z)$. Their global gradient Gram integral is $-\partial_s p_s(y,z)|_{s=2}$. Both converge, the second by a centered difference quotient and the uniform positive-time second derivative estimate. Strong local convergence of the values and convergence of the global norms give global strong recovery of those tests. The energy pairing in \arx{1605.07908v3}{15}{Ambrosio--Honda, Theorem 5.4} gives convergence of the errors in approximating the coefficient gradients. These errors cost at most a constant times their $L^2$ norms on the Hodge side because the remaining differential in each term is uniformly bounded. On the covariant side the two mixed blocks must both be kept, as in \chk{14.3}.
+
+\subsection{Local Stokes without an extra geometric assumption}
+The integral in \arx{2412.19288v1}{20}{Brena--Bru\`e--Pigati, Proposition 5.11(2)} assumes the setting of (5.31). That setting applies to the construction of the orientation in line 242. The isolated statement of \chk{14.7} allows a general noncollapsed ball with the prescribed parallel data. The second argument in line 278 works there for the following reasons.
+
+\pr{Bounded products in the local test closure.}
+Work with a fixed interior cutoff. Suppose a bounded tensor $T$ has test approximations $T_i$ converging in $L^2$ together with their covariant derivatives. Take $M>\|T\|_\infty$ and replace $T_i$ by $\rho(|T_i|^2/M^2)T_i$, where $\rho$ is smooth, one up to one and zero from four on. The change is on a set of measure tending to zero. The new derivative is bounded by a constant times $|\nabla T_i|$, whose squares are uniformly integrable by strong convergence. Thus these intermediate approximations are uniformly bounded and still converge in the covariant norm. They are finite products of test differentials with bounded $H^1$ coefficients, since the squared norms of test tensors are locally Sobolev. Apply this procedure to both factors of a product. Each term in its derivative converges in $L^2$ along an almost everywhere subsequence by the uniform bounds and the fixed limiting derivative as majorant for the undifferentiated error term. Contractions and alternating products obey the same rule. At each fixed intermediate stage approximate the finitely many scalar coefficients by bounded heat smoothings with an outer test cutoff. The differentiated fixed test products are in $L^2$, so dominated convergence supplies genuine test approximation. For forms, alternation and the negative contraction rule of \arx{2412.19288v1}{17}{Brena--Bru\`e--Pigati, Lemma 5.7} give convergence in the joint norms.
+
+\pr{The integral.}
+Set $\mathcal V=\ell\wedge\omega_1\wedge\omega_1/2$. It is a parallel unit five-form in this local sense. For an interior four-form $\eta$ in the joint closure, choose a test cutoff $\rho$ supported in the ball and equal to one near $\supp\eta$. Then
+\[
+ \int\ip{\mathcal V}{\dd\eta}\,\dd\HH^5
+ =\int\ip{\delta(\rho\mathcal V)}{\eta}\,\dd\HH^5=0,
+\]
+since $\delta(\rho\mathcal V)$ is the negative contraction against $\nabla\rho$. In the notation of line 272 put $P=\ell\wedge\alpha-\phi\omega$. It is bounded on interior balls and
+\[
+  \dd P=-\ell\wedge\dd\alpha-\dd\phi\wedge\omega=*\dd\alpha .
+\]
+For a compactly supported test one-form $\gamma$, $\dd\gamma$ is a sum of bounded differential products with $\dd^2\gamma=0$. Apply the integral to $\eta=P\wedge\dd\gamma$, using the bounded product argument on a larger interior ball. This gives $\int\ip{\dd\alpha}{\dd\gamma}\,\dd\HH^5=0$. Skew symmetry gives $\delta\alpha=0$. Thus the general local assertion needs no closeness hypothesis beyond its stated tensor assumptions.
+
+For the Caccioppoli test with an arbitrary, possibly unbounded, harmonic form $\beta$, first approximate its localization in the joint norms. Multiplication by a fixed compactly supported Lipschitz function is bounded in those norms by the test product rules. For each fixed approximant that multiplication admits a test approximation by smoothing the scalar factor. This justifies using $\zeta^2\beta$. Apply \arx{1407.0809v1}{149}{Gigli, Corollary 3.6.4} to $\zeta\beta$. The curvature bound is zero.

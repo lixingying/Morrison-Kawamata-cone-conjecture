@@ -1,0 +1,36 @@
+@setup | 1
+5.1 | 35,345 | 5.Potential 5.Solve 5.Lift 5.9 5.Separate | The local theorem under the primitive hypothesis | Real potential, unweighted solution, then normal structure. There is no assertion here that a primitive always exists.
+@context | 55
+5.Regular | 57 | 5.RCD 5.Tube | Critical cutoff estimates through the singular set
+5.2 | 76 | 5.Regular 5.Bochner 5.Gradient 5.ScalarTools
+5.3 | 89 | 5.2 5.ScalarTools 5.Bochner
+5.4 | 122 | 4.1 4.Poincare 5.Charts 5.ScalarTools | Transfer of the primitive estimate | A bounded one-form is required.
+5.5 | 140,169 | 5.Scalar 5.Trace 5.3 5.4 4.Projection | Approximate potential and small residual | This is the first use of the assumed primitive.
+5.Scalar | 150 | 5.3 5.Tangent 5.ScalarTools 5.Gradient | The Dirichlet potential on balls tending to a cone
+5.Trace | 160 | 5.Scalar 5.2 5.Regular 5.ScalarTools | The trace-free Hessian error tends to zero
+@setup | 172
+5.Weighted | =197-203 | | The compactly supported weighted Bochner identity in degree one
+5.6 | 186 | 5.2 5.Charts 5.Weighted | Weighted coercivity with small error | Takes an approximate potential as data.
+5.Edge | 221 | 5.6 | Coercivity up to the edge without a boundary condition
+5.Minimizer | 237 | 5.Edge | The weighted minimizer and its residual estimate
+5.Iteration | 248 | 5.Minimizer 5.5 5.3 5.Gradient | Squaring the error on successively smaller sublevels
+5.Potential | 282 | 5.Iteration | The exact Lipschitz potential from summable displacements
+5.7 | 284 | 5.Minimizer 5.Potential | Weighted solution using the exact potential
+5.Solve | 300 | 5.7 5.Potential | Unweighted solution on an inner ball | Only the second assertion of 5.1.
+5.Lipschitz | 303 | 5.2 5.3 5.ScalarTools 5.Gradient | Local Lipschitz control of holomorphic functions
+5.8 | 307 | 5.Lipschitz 5.Solve 5.Tangent 5.ProjectCoords 5.ScalarTools 5.3 | Projection of cone coordinates and their correction
+5.9 | 316 | 5.7 5.8 5.Lipschitz 5.Potential
+5.Separate | 329 | 5.Proper 5.Polynomial 5.9 5.Lipschitz | Proper projection and the finite polynomial over a ball
+5.Lift | 343 | 5.Separate 5.2 5.3 5.Lipschitz | Lifting the map to the normalization
+5.RCD | =59 | | Pointed noncollapsed convergence and limiting volume | The spaces need not be compact or have finite total volume.
+5.Charts | =59 | 5.RCD | Smooth convergence of the metric and parallel complex structure
+5.Tube | =59 | 5.RCD | Singular-set packing and the order-four tube estimate
+5.ScalarTools | =59 | 5.RCD 5.Charts 5.Tube 4.Sobolev 4.Poincare | Scalar Poincaré, Sobolev, capacity and density on the limit
+5.Gradient | =59 | 5.RCD | Sobolev-to-Lipschitz and heat contraction
+5.Bochner | 72 | 5.Charts | Bochner identities in the unweighted compactly supported domain
+5.Tangent | =151 | 5.Charts 5.RCD 4.Cone | Taking a tangent at a point of the limit | Diagonal approximation by rescaled smooth Ricci-flat Kähler manifolds.
+5.ConeFunctions | =311 | 5.Tangent | Separating functions on the tangent cone | The functions and the complex structure are obtained on the same subsequence.
+5.ProjectCoords | =311 | 5.ConeFunctions 5.Lipschitz | Projection to n components retaining rank and separation
+5.Proper | =331-333 | 5.8 5.9 5.Lipschitz 5.Tube | Finite holomorphic map off the singular image
+5.Polynomial | =335 | 5.Proper 5.9 | Fibre polynomials and a bound even on exceptional fibres
+5.HeatCut | =65 | 5.RCD 5.Gradient | Alternative construction of the ball cutoffs | Not needed when using Mondino–Naber directly.

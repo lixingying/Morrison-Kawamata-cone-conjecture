@@ -1,0 +1,36 @@
+\vc{Local and global inputs on the periodic product}{Second reading of Chapter 16. The transverse factor $K$ has dimension four in the application to the third minimum. Its dimension is two in the angular test.}
+\pr{What is actually transported.}
+Write $N=(\R/\Z)\times K$ and take nested strips of width less than $1/3$. The product energy is the sum of the two partial energies by \arx{1302.5555v2}{93}{Gigli, Theorem 6.1 and Corollary 6.2}. The upper dimension parameter six follows by \arx{1303.4382}{27}{Erbar--Kuwada--Sturm, Theorem 3.23} after splitting off the given line upstairs. The heat kernel of $N$ is the product kernel with the normalization constant accounted for. At a fixed time $t>0$, $p_t^K(y,\cdot)$ and its Laplacian are bounded and Lipschitz. Apply the bounded-time smoothing to the half-time kernel and to its $L^2$ Laplacian. Consequently a restricted kernel of $N$, multiplied by a smooth axial cutoff on a larger strip, has $f-\Delta f$ bounded Lipschitz of bounded support on the real cylinder. The proof of \chk{10.2} applies to this datum. No global periodic smooth approximants are required.
+
+On a horizontal frame margin choose two complex independent rows. Even three independent real vectors cannot lie in one complex line. After a further countable subdivision the chosen complex minor has a positive lower bound. Hermitian orthogonalization and contraction of the complex volume form give a special unitary frame. For any other horizontal gradient its complex coordinates in this frame are determined by real Gram entries, K\"ahler pairings and the complex volume evaluations on triples of horizontal rows. Further orthogonalization completes the given horizontal frame by normal rows. All expressions use bounded smooth functions on smaller thresholds. The scalar differentiation rule on lines 142--146 of Chapter 14 applies separately to every normal slot. The divergence of a cutoff normal row is bounded in $L^2$ and tends weakly to zero by testing on strongly lifted gradients. Horizontal derivatives are identified by the three-gradient identity on the same strip.
+
+\pr{The estimate in more than one normal direction.}
+On one lift let $n_a$ be the normal frame and put
+\[
+ S_a=\nabla^{\rm amb}_{n_a},\qquad
+ B_aX=(\nabla^{\rm amb}_Xn_a)_H,\qquad
+ C_{ab}=-(S_a n_b)_H .
+\]
+The scalar derivative in $S_a$ is zero. For horizontal gradient rows $X,Y$, the mixed Hessian symmetry gives
+$\ip{B_a X}{Y}=-\ip{S_a Y}{X}=\ip{S_a X}{Y}$.
+Thus $B_a$ is skew. The normal block of the Hessian of any test row pairs its gradient with $C_{ab}$ and gives $C_{ab}=C_{ba}$. For $V$ a combination of the rows with bounded Sobolev coefficients localized to the margin, the four parts of the weak covariant derivative are therefore the intrinsic derivative, the two mixed blocks with entries $\ip{B_aV}{X}$ and the block with entries $\ip{C_{ab}}V$. For example the normal component of the derivative in direction $X$ is $-\ip{V}{B_a X}$. Scalar derivatives of the recovering coefficients contribute only in the intrinsic block.
+
+Use the scalar recovery on the larger lifted strip. Strong convergence of the exterior derivative and divergence norms uses just the first derivatives of the coefficients, bounded test gradients and bounded strongly converging Laplacians. Project the covariant derivative to the bounded cutoff frame before lower semicontinuity. The smooth integrated Hodge identity on the original manifolds gives
+\begin{equation*}
+ \int\left(|\nabla V|^2+2\sum_a |B_aV|^2+
+             \sum_{a,b}\ip{C_{ab}}V^2\right)\dd\m
+ \le \int\left(|\dd V^\flat|^2+|\Div V|^2\right)\dd\m .
+\end{equation*}
+In rank five, $C_{11}=h$ is determined by trace defects and $B_1=B$ is determined up to the sign of $\xi$. Indeed $\nabla_X\xi=(JBX)_H$ determines the four-plane component of $BX$, and skew symmetry with $B\xi=-Jh_0$ determines the remaining component. Frame signs are locally constant as functions on nonsingular orthogonal matrices, hence have zero weak derivative on their margins. This identifies the squared costs on overlaps. In rank three the inequality is available for the chosen lifts. Use the shrinking square partitions discussed under \chk{16.3} to select coefficients for one period if desired. A change of lift need not preserve every vertical entry.
+
+\subsection{Checks on the order of use}
+The reference to \chk{14.1} in line 128 specifies the desired conclusions. Applying that theorem directly to $N$ would require an approximation hypothesis which is absent. The following are the actual stages in the five-dimensional application.
+\begin{enumerate}
+\item The entropy estimates use the compact product with its own heat kernel and density. Full gradient rank on the Euclidean locus follows by transferring the harmonic tuples of \chk{12.3}, applying the last-direction proof and then the graph approximation of \chk{13.5} on $N$.
+\item At a shrinking radius move the real representative of the center into a bounded interval and use an interior strip of fixed width. Its boundary escapes every bounded set in the new units. Diagonal approximation from the smooth manifolds on the cylinder now gives a genuine pointed limit of the required type. Thus all smooth-approximation arguments in the radial gap and in the pole proof of \chk{14.11} apply where needed. The entropy drops themselves are those on $N$.
+\item Combine the local estimate above with a partition of squares. The algebra in \chk{14.3} gives the scalar inequality for the periodic tests. The trace formula extends from the periodic graph core, so the chain rule \chk{14.12} and the cutoff integration with the exceptional sets from the first two stages apply. After $h=B=0$, repeat the trace criterion, stratification, tensor extension and chart argument of \chk{14.9} with the same replacements.
+\item These facts supply the compact input for \chk{15.7}. Project $\beta$ to the transverse two-form before seeking its nonzero class. Restriction to the slice now proves nonvanishing on the unwrapped cylinder and permits \chk{15.8} there.
+\end{enumerate}
+
+\pr{A separate dependency in rank three.}
+The extra hypothesis of horizontal volume vanishing in line 145 is used for the optional application of the gradient rank argument. The coclosedness in lines 134--138 follows before this input, by testing against elementary forms localized by a partition of unity on the circle and using line 125 of Chapter 17 on their lifts. This is the input actually used at line 272 of Chapter 19. Its application has no dependence on either the extra rank assertion or the normal estimate. These separations are tested by the graph replay.

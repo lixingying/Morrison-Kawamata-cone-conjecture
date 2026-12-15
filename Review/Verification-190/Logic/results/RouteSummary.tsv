@@ -1,0 +1,65 @@
+Step	Test	Combinations	Combinations with no tested blocker	Smallest example by groups	Origins seen in any combination
+7.12	mathematics	65536	65536	original	
+7.12	math and locators	65536	32768	criterion	7.459.c1.1
+7.12	assessed repairs	65536	65536	original	
+7.12	repairs and locators	65536	32768	criterion	7.459.c1.1
+10.1	mathematics	65536	32768	strip	10.4 10.Strip>10.4
+10.1	math and locators	65536	32768	strip	10.4 10.Strip>10.4
+10.1	assessed repairs	65536	65536	original	
+10.1	repairs and locators	65536	65536	original	
+14.1	mathematics	65536	65536	original	
+14.1	math and locators	65536	65536	original	
+14.1	assessed repairs	65536	65536	original	
+14.1	repairs and locators	65536	65536	original	
+19.1	mathematics	65536	65536	original	
+19.1	math and locators	65536	65536	original	
+19.1	assessed repairs	65536	65536	original	
+19.1	repairs and locators	65536	65536	original	
+24.2	mathematics	65536	32768	strip	10.4 10.Strip>10.4
+24.2	math and locators	65536	32768	strip	10.4 10.Strip>10.4
+24.2	assessed repairs	65536	65536	original	
+24.2	repairs and locators	65536	65536	original	
+25.Cone	mathematics	65536	32768	strip	10.4 10.Strip>10.4
+25.Cone	math and locators	65536	16384	criterion strip	10.4 7.459.c1.1 10.Strip>10.4
+25.Cone	assessed repairs	65536	65536	original	
+25.Cone	repairs and locators	65536	32768	criterion	7.459.c1.1
+25.7	mathematics	65536	32768	strip	10.4 10.Strip>10.4
+25.7	math and locators	65536	16384	criterion strip	10.4 7.459.c1.1 10.Strip>10.4
+25.7	assessed repairs	65536	65536	original	
+25.7	repairs and locators	65536	32768	criterion	7.459.c1.1
+R1	mathematics	65536	65536	original	
+R1	math and locators	65536	65536	original	
+R1	assessed repairs	65536	65536	original	
+R1	repairs and locators	65536	65536	original	
+S2	mathematics	65536	65536	original	
+S2	math and locators	65536	65536	original	
+S2	assessed repairs	65536	65536	original	
+S2	repairs and locators	65536	65536	original	
+S3	mathematics	65536	65536	original	
+S3	math and locators	65536	65536	original	
+S3	assessed repairs	65536	65536	original	
+S3	repairs and locators	65536	65536	original	
+Q1	mathematics	65536	65536	original	
+Q1	math and locators	65536	65536	original	
+Q1	assessed repairs	65536	65536	original	
+Q1	repairs and locators	65536	65536	original	
+Q2	mathematics	65536	65536	original	
+Q2	math and locators	65536	65536	original	
+Q2	assessed repairs	65536	65536	original	
+Q2	repairs and locators	65536	65536	original	
+Q.UnconditionalReal	mathematics	65536	65536	original	
+Q.UnconditionalReal	math and locators	65536	65536	original	
+Q.UnconditionalReal	assessed repairs	65536	65536	original	
+Q.UnconditionalReal	repairs and locators	65536	65536	original	
+Pair.R	mathematics	65536	32768	strip	10.4 10.Strip>10.4
+Pair.R	math and locators	65536	16384	criterion strip	10.4 7.459.c1.1 10.Strip>10.4
+Pair.R	assessed repairs	65536	65536	original	
+Pair.R	repairs and locators	65536	32768	criterion	7.459.c1.1
+Pair.S	mathematics	65536	32768	strip	10.4 10.Strip>10.4
+Pair.S	math and locators	65536	16384	criterion strip	10.4 7.459.c1.1 10.Strip>10.4
+Pair.S	assessed repairs	65536	65536	original	
+Pair.S	repairs and locators	65536	32768	criterion	7.459.c1.1
+Target	mathematics	65536	32768	strip	10.4 10.Strip>10.4
+Target	math and locators	65536	16384	criterion strip	10.4 7.459.c1.1 10.Strip>10.4
+Target	assessed repairs	65536	65536	original	
+Target	repairs and locators	65536	32768	criterion	7.459.c1.1

@@ -1,0 +1,16 @@
+14.118.r1 14.364.r1 | notation | | These are the conclusions to be proved under other hypotheses. They do not invoke 14.1.
+14.131.r1 14.171.r1 | part | 13.Core | Use graph density of heat gradients only, independent of the full-rank assertion.
+14.219.r1 | hypothesis | | Take the radial identities as assumptions, without the conclusions of 14.2.
+14.222.r1 | part | 11.Pole | Only the exact radial case of 11.8 applies here.
+14.226.r2 | context | | Identifies a later application of the trace characterization.
+14.242.r1 14.244.r1 | argument | 14.Project | Use the normal sign and derivative rules on localized frame margins.
+14.278.r1 14.280.r1 14.319.r1 | notation | | The equation defining a harmonic one-form.
+14.347.r2 | argument | 11.Calculus | The gradient-product formula recalled there belongs to the general second-order calculus and uses no ambient six-dimensional frame.
+14.367.r1 | argument | 14.Extend | Also uses the trace and stratification arguments indexed separately.
+14.380.r1 | hypothesis | | Return to the compact case before its measure has been identified.
+14.380.r2 | argument | 11.2 | The entropy facts are stated with the trace, continuity and drop inputs registered separately.
+14.395.r2 | local | | The radial identities are the conclusion of this lemma.
+14.398.r1 | part | 11.Time | The second half of 11.8 needs both the moving-center differential limit and the identification of the potential at line 430. It does not require the separate rigidity conclusion from the pole equations.
+14.419.r3 | part | 14.Fifth | Derive ball growth by the displayed radial integration. Essential dimension five is not assumed on the limit of the blowups.
+14.419.r4 | proof | 14.Entropy | Use the elementary covering argument with the upper volume estimate before noncollapse.
+14.432.r1 | part | 11.Multiplier | This uses the unnumbered multiplier rule following 11.7, independent of the density conclusion at a Euclidean point.

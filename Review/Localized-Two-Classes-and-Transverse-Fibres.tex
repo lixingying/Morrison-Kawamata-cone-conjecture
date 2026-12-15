@@ -1,0 +1,290 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{Supported classes}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={Localized two-classes and transverse fibres}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\mathrm d}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\dstar}{\mathrm d^*}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\operatorname{id}}
+\begin{document}
+\notetitle{PROOF CHECK}{Localized two-classes\\and transverse fibres}{A uniform radius estimate, a sharp example and a fixed regular value}
+The noncollapsed argument for threefolds uses two distinct facts about a two-class supported near a point. Its intersection with the K\"ahler class is nearly negative definite, and its cube is small under a separate global bound. We give finite-scale estimates for both steps in Lemmas 7.4 and 7.7, then check the cut used in Proposition 7.10 without a single harmonic projection on the full tube.
+
+\section{Moving a representative back to its support}
+
+Let $X^n$ be closed and connected, $n\ge3$, $|\Ric|\le n-1$, $\diam X\le D$ and $\vol X\ge v>0$. Use real cohomology and the ordinary $L^2$ harmonic norm. Say that $U\in H^2(X)$ is supported in $B_r(x)$ if it restricts to zero outside that ball. It suffices to assume vanishing on the open exterior $d(x,\cdot)>r$.
+
+\begin{theorem}\label{lh:local}
+There are $C,\eta,r_0>0$ depending only on $n,D,v$ with the following properties for $0<r<r_0$. For every such $U$ with harmonic representative $u$ there is a smooth closed $u_0$ representing $U$ with
+\[
+        \supp u_0\subset B_{Cr}(x),\qquad
+        \|u_0\|_2\le C\|u\|_2 .
+\]
+Moreover, for $r\le R\le D$ and every parallel two-form $b$,
+\[
+ \int_{X\setminus B_R(x)}|u|^2\le C(r/R)^\eta\|u\|_2^2,\qquad
+ |\langle u,b\rangle_{L^2}|\le Cr^{n/2}\|u\|_2\|b\|_2.
+\]
+\end{theorem}
+
+We use the one-form estimate of Theorem 4.1 in the smooth manuscript as an input. In each sufficiently small ball $B_t$, a smooth one-form $a$ satisfies
+\[
+             \inf_f\|a-\dd f\|_{L^2(B_{\lambda t})}
+                     \le C t\|\dd a\|_{L^2(B_t)}
+\]
+for a fixed $\lambda>0$. The volume hypothesis there follows by Bishop comparison. The rest of the proof only needs the lower Ricci bound and this estimate.
+
+\clearpage
+\section{An annulus with controlled constants}
+
+Put $A(l,L)=\{l<d(x,\cdot)<L\}$. For all small $r$ there is an $s\in[16r,Cr]$ where
+\begin{equation}\label{lh:ann}
+        \inf_f \|a-\dd f\|_{L^2(A(s/2,2s))}
+                 \le Cs\|\dd a\|_{L^2(A(s/8,8s))}
+\end{equation}
+for all smooth $a$ on the larger annulus. The infimum allows smooth functions on the smaller one.
+
+\begin{proof}
+Otherwise choose failures with $C=i$ and $r_i<i^{-2}$. Divide $[16r_i,ir_i]$ into $\lfloor\sqrt{\log i}\rfloor$ intervals of equal logarithmic length. Choose the geometric midpoint $s_i$ of an interval with least drop of Bishop volume ratio. The endpoint factors tend to infinity and the drop tends to zero by monotonicity. A pointed limit in units $s_i$ is a metric measure cone by volume rigidity \cite{CC}. Its link $Y$ is compact and $\RCD^*(n-2,n-1)$ by \cite[Theorem~1.2]{arXiv-1311.1307}. Here one uses stability of the Ricci bound with its dimension parameter and the cone measure $r^{n-1}\dd r\,\dd m_Y$.
+
+Only one property of $Y$ will be used. Every continuous map from $Y$ to a finite simplicial complex pulls a real one-cocycle back to zero in periods. Indeed the universal cover of $Y$ has finite deck group \cite{MW}. Given a map to the circle, pull back the covering $\R\to S^1$. Each component is covered by the universal cover of $Y$, so its degree is finite. The winding homomorphism thus has finite image and vanishes. This suffices since real one-cohomology of a finite complex is spanned by integral classes. In particular we do not need a smooth link.
+
+In units $s_i$, choose forms with left hand side one and exterior derivatives tending to zero on the larger annulus. Take an $h$-net of the closed limit annulus of radii $1/3,3$, with fixed $h$ small enough for all the following enlargements. Transport the centres. On the $100h$-balls we have potentials $f_j$ with $a-\dd f_j=o(1)$ in $L^2$ by the input in Section~1. The net and the number of functions are fixed throughout this argument.
+
+\clearpage
+On edges of length less than $6h$ in the limit take constants $c_{jk}$ such that $f_j-f_k-c_{jk}=o(1)$ in $L^2$ on the two endpoint $10h$-balls. This follows by scalar Poincar\'e on a $17h$-ball with a threefold enlargement. Triangle sums tend to zero by noncollapse. Orthogonally project to the cocycles of the finite flag complex on these edges. This changes each coefficient by $o(1)$.
+
+A partition of unity on the limit annulus in $2h$-balls maps it to that complex. The pulled-back periods vanish by the link property. Consequently the corrected cocycle on the edges of length at most $5h$ among vertices within $3h$ of the middle annulus is a difference of vertex constants. To see this, represent any such edge loop by geodesic segments in the slightly larger annulus. Follow the labels of the endpoints, changing at each midpoint. This path in the complex and the partition image are homotopic. Near the midpoint both endpoint labels and all partition labels span one simplex, since the distances to the midpoint are at most $5h/2$. Elsewhere use the nearer endpoint. Thus the graph periods vanish. Adjust the $f_j$ by the vertex constants and patch with a partition on the approximants in $2h$-balls, with derivatives bounded for fixed $h$. Only the stated edges occur. The residual is $o(1)$ on the middle annulus, a contradiction. Lipschitz partitions and potentials here allow smoothing with arbitrarily small Sobolev error.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lh:local}]
+Write $u=\dd a$ outside the support ball. Choose $s$ as above and $f$ within a factor two of the bound in \eqref{lh:ann}. When the right hand side vanishes one can take an exact primitive there by de Rham duality. Use a smooth cutoff $0\le\chi\le1$, zero up to $3s/4$ and one from $3s/2$ on, with $|\dd\chi|\le C/s$. Then
+\[
+   u_0=u-\dd(\chi a+f\,\dd\chi)=(1-\chi)u-\dd\chi\wedge(a-\dd f)
+\]
+has the claimed norm and support. Its inner product with $b$ equals that of $u$, giving the parallel estimate by volume comparison.
+
+For $T(l)=\int_{X\setminus B_l(x)}|u|^2$, test $\dstar u=0$ against $\chi a+f\,\dd\chi$. Thus $T(8s)\le\int\chi|u|^2\le C(T(s/8)-T(8s))$. Consequently $T(8Cr)\le qT(r)$ with fixed $q<1$. Iterate up to a fixed radius and use the diameter bound for larger $R$.
+\end{proof}
+
+\clearpage
+\section{An intersection inequality at a prescribed radius}
+
+Take $X$ Ricci-flat K\"ahler of complex dimension three with volume one and diameter at most $D$. The trace part $t$ of $u$ and its real $(2,0)+(0,2)$ part $v$ are parallel by the K\"ahler identities and Bochner. Write $p=u-t-v$. Then
+\[
+ *t=\tfrac12 t\wedge\omega,\qquad *v=v\wedge\omega,\qquad *p=-p\wedge\omega .
+\]
+By Theorem~\ref{lh:local}, $\|t+v\|_2\le Cr^3\|U\|$ for $U$ supported in $B_r(x)$. It follows that
+\begin{align}
+     |U[\omega]^2|&\le Cr^3\|U\|, \label{lh:trace}\\
+       U^2[\omega]+\|U\|^2&=3\|t\|_2^2+2\|v\|_2^2\le Cr^6\|U\|^2 .\label{lh:square}
+\end{align}
+Here and below products of degree six denote integrals. Three consequences will be useful.
+
+\paragraph{No closed component.}
+A closed symplectic submanifold of real codimension two in such a small ball cannot have trivial normal bundle. Its dual is supported there, nonzero by pairing with $\omega^2$ and of square zero by a push-off. This contradicts \eqref{lh:square}. The same argument excludes square-zero classes with real coefficients, with no lattice hypothesis.
+
+\paragraph{Independence.}
+The images in $H^2(X)$ of the compactly supported groups of any disjoint family of sufficiently small balls form a direct sum. Indeed different images are orthogonal for multiplication by $[\omega]$, and each is negative definite by \eqref{lh:square}. Their total dimension is at most $h^{1,1}-1$.
+
+\paragraph{The test in Lemma 7.7.}
+Suppose $|U^3|\le J\|U\|^3$, let $r=As$ and put $V=s^{-1}\|U\|$. Then
+\[
+       (1-C A^6s^6-Js^3 V)V^2
+               \le \left|U^2(s^{-2}[\omega]-U)\right|.
+\]
+Thus for fixed $A$ and bounded $V$, vanishing of the right side as $s\to0$ implies $V\to0$ if $Js^3\to0$. In the application, $U$ is the class of a closed form built from a finite partition. Bounded pointwise norm in the rescaled metric and bounded support radius there give exactly the required bound for $V$.
+
+\clearpage
+\section{A compact example testing both powers}
+
+The powers $3$ and $6$ in \eqref{lh:trace} and \eqref{lh:square} are optimal without control of the cubic. We give the estimates for a Kummer construction so that the scale in the support condition can be checked. For a general gluing result for conical singularities see \cite{Chan}.
+
+Put $\zeta=e^{2\pi i/3}$ and take the scalar quotient of $(\C/\Z[\zeta])^3$ by $\zeta$. It has $27$ points of type $\C^3/\langle\zeta\rangle$. Replace each point by the zero section of $\cO_{\PP^2}(-3)$, using the map from a nonzero vector on a complex line to its third tensor power. In coordinates $z=(z_1,z_1w_2,z_1w_3)$ the volume form is
+\[
+   \dd z_1\wedge\dd z_2\wedge\dd z_3
+             =\tfrac13\dd(z_1^3)\wedge\dd w_2\wedge\dd w_3 ,
+\]
+so the resolution is crepant. It is projective by the local description as the blowup of the vertex of the third Veronese cone.
+
+For small $t>0$ put $a=|z|^2$ and use $i\partial\bar\partial F_t(a)$ near the exceptional set with
+\[
+  f=F'_t(a)=(1+t^6/a^3)^{1/3}.
+\]
+The determinant $f^2(f+af')$ is one. Near zero,
+\[
+      F_t(a)=t^2\log a+\frac{a^3}{9t^4}+O_t(a^6)+\text{constant}.
+\]
+The remainder after the logarithm is smooth in $a^3$. Since $a^3=|z_1^3|^2(1+|w|^2)^3$, the form extends smoothly and positively. It restricts to $t^2 i\partial\bar\partial\log(1+|w|^2)$ on $\PP^2$, with line area $2\pi t^2$.
+
+Interpolate the potentials with $a$ on disjoint fixed annuli. Choose the additive constant by matching at one fixed radius. The error on the annuli is $O(t^6)$ with every fixed number of derivatives. The resulting metric has uniformly bounded diameter and a uniform lower Ricci bound. Indeed the radial length coefficient at radius $\rho$ in the inserted part is a fixed multiple of $f^{-1}\le1$, and the exceptional divisor has diameter $O(t)$. The volume stays bounded above and away from zero.
+
+\clearpage
+\subsection{Correcting the metric at fixed radius}
+
+Write $\hat\omega$ for the interpolated form. Normalize the smooth volume form from the holomorphic three-form to agree with the flat volume in the exterior, then multiply it by a constant so the total masses agree. The ratio to $\hat\omega^3/6$ is $1+e$, with $e$ of mean zero and size $O(t^6)$ in $C^\alpha$ measured in length units $t$, for fixed $0<\alpha<1$.
+
+After division of lengths by $t$ there are uniformly regular charts of fixed radius $c>0$. Indeed $z=tZ$ gives one fixed metric on the inserted model, with uniform charts also at infinity by the formula for $f$. The remaining charts are uniformly regular already at fixed scale.
+
+Let $\mathcal L$ be the complex Laplacian of $\hat\omega$, with sign given by the trace of $i\partial\bar\partial$. For mean-zero $b$ put $Tb=i\partial\bar\partial\mathcal L^{-1}b$. Then
+\[
+       \|Tb\|_{C^\alpha_t}\le Ct^{-2}\|b\|_{C^\alpha_t}.
+\]
+Measure tensor size with $\hat\omega$ and H\"older variation on the scaled charts. To bound $w=\mathcal L^{-1}b$ use the real heat flow $P_s$. Since $\Ric\ge-K_t$ with $K_t=O(t^6)$, Bochner and the maximum principle give
+\[
+ 2L e^{-2K_t L}|\nabla P_L w|^2
+ \le 2\int_0^L P_s|\nabla P_{L-s}w|^2\,\dd s
+ =P_L w^2-(P_Lw)^2\le(\sup w-\inf w)^2 .
+\]
+For fixed $L$ large in terms of the diameter, then $t$ small, $P_L$ halves oscillation. Since $\|P_L w-w\|_\infty\le 2L\|b\|_\infty$, this bounds $\|w\|_\infty$ by $C\|b\|_\infty$. Interior Schauder on the indicated charts proves the estimate.
+
+Write $(\hat\omega+H)^3/\hat\omega^3=1+\tr H+Q(H)$ with $Q$ at least quadratic. Stokes gives $\int Q(Tb)\hat\omega^3=0$. On a mean-zero ball of radius $C_0t^6$ the map $b\mapsto e-Q(Tb)$ has nonlinear term $O(t^8)$ and Lipschitz constant $O(t^2)$ in $C^\alpha_t$. For $C_0$ large and $t$ small it is a contraction into the ball. The correction $Tb$ has size $O(t^4)$, so the solution is positive, smooth by elliptic regularity and Ricci-flat by the prescribed volume. Finally normalize to volume one by a factor $c_t$ tending to a positive constant. The divisors still have diameter $O(t)$.
+
+\clearpage
+\subsection{Testing the cubic on the exceptional divisor}
+
+Take one exceptional divisor $E$ and write $P=[\omega_t]$ for the normalized class. The normal bundle is $\cO(-3)$ and $P|_E=a_t H$ with $H$ the hyperplane class and $a_t=2\pi c_t t^2$. Thus
+\[
+   E^3=9,\qquad PE^2=-3a_t,\qquad P^2E=a_t^2,\qquad P^3=6.
+\]
+The harmonic norm of $E$ satisfies
+\[
+           \|E\|^2=\tfrac14(P^2E)^2-PE^2=3a_t+a_t^4/4 .
+\]
+In particular one can take $r=Ct$ and obtain
+\[
+ \frac{|EP^2|}{\|E\|}\asymp r^3,\qquad
+ \frac{E^2P+\|E\|^2}{\|E\|^2}\asymp r^6.
+\]
+Here the class can be represented by a Thom form in any small tubular neighborhood of $E$.
+
+In fact $J_3=\sup_{\|D\|\le1}|D^3|\asymp t^{-3}$. The lower bound uses $E$. For the upper bound, cut out small neighborhoods of all exceptional divisors. Each boundary is a rational homology five-sphere. Mayer--Vietoris splits $H^2$ into the invariant torus part and the span of the $27$ exceptional classes. The summands have zero mixed products by representatives with disjoint supports. The torus part is of type $(1,1)$ since there are no invariant holomorphic two-forms. Equivalently any holomorphic two-form pulls back off the fixed points and extends by Hartogs. On this part $P$ is $c_t$ times the fixed flat class. In the harmonic norm formula the torus block tends to the positive flat norm on the quotient. In the basis $E_j/t$ the exceptional block tends to a positive multiple of the identity and the mixed terms tend to zero. The cubic coefficients in this combined basis are $O(t^{-3})$, as asserted.
+
+Finally $s=t$ and $U=-a_t E/(3t^2)$ have $s^{-1}\|U\|\asymp1$ and $U^2(s^{-2}P-U)=0$ identically by restriction to $E$. Here $J_3s^3\asymp1$. Thus replacing the smallness in the last paragraph of Section~3 by an arbitrary bound fails for that test. This example makes no claim against the cone conjecture.
+
+\clearpage
+\section{Realizing a prescribed ordinary fibre}
+
+Here is a second construction for the transverse comparison. Keep one intermediate space $W$ fixed in Proposition 7.10. In particular all the following geometry is an input.
+\begin{itemize}
+\item In rescaled units there is smooth convergence on compact regular sets to $W$ from the manifolds above, with the K\"ahler structures. The original distance units used for these rescalings tend to zero.
+\item In a bounded tube in $W$ a map $g$ to a planar disk is proper over compact subdisks, including its lateral boundary. The side is regular and fibred by $S^3/\Gamma$ with $\Gamma\subset\SU(2)$. The value $v$ is regular on the smooth locus and on all strata it meets. Its fibre is a complex orbifold surface, with boundary data positive on the standard contact planes. Assume the submersion has complex orientation there. Each of its finitely many singular points lies on a smooth quotient stratum with local model $\C\times\C^2/\Gamma_z$. Here $g$ is a holomorphic submersion along that stratum.
+\end{itemize}
+Positivity on the contact planes is used together with the boundary orientation. Write $L$ for the compact regular piece after removing small open quotient disks from this fibre.
+
+\begin{proposition}\label{lh:fibre}
+For all late approximants there is a smooth approximation to $g$ with regular value $v$ whose full truncated fibre is symplectic and contains a copy of $L$ with product collars. It is a connected filling, with zero first real cohomology and negative definite intersection form. The same three conclusions hold for $L$, where the first conclusion for $L$ means connectedness.
+\end{proposition}
+
+\paragraph{Choice of boxes.}
+Choose coordinates $(u,y)$ on each local cover so that $u=c_z(g-v)$ and the metric is standard at the origin. The invariant differential kills the normal representation, so this follows by a linear change and the equivariant inverse function theorem. The group acts only in the $y$ coordinates. In length units $h\downarrow0$, the maps $u/h$ approach linear projection on the flat product with its spherical quotient. Use boxes $|u|,|y|\le2h$ with room for a fixed large ball in units $h$. Distinct boxes can use different maps and different target shifts.
+
+\clearpage
+\subsection{Proof of Proposition~\ref{lh:fibre}}
+
+Transport $g$ smoothly on compact regular sets and take smooth uniform approximations inside, using partitions of unity and interpolation. For fixed small $h$, the level near $v$ outside the boxes persists up to isotopy and is symplectic. In fact on the compact part of that level regular convergence gives this conclusion including the cutting sides. Elsewhere uniform approximation keeps the value out by compactness. One first works over a compact subdisk with room on each side. Shrink the subdisk when needed.
+
+Take $h=h_i\downarrow0$ sufficiently slowly. At each singular point there is now convergence to the flat product on the chosen large ball in these new units. We may require that the transported normalized coordinates converge uniformly there and smoothly on compact regular shells. For each fixed $h$ all necessary errors on the smooth approximants can be taken arbitrarily small relative to $h$ before decreasing $h$. Use the same diagonal for the finitely many boxes. The compact part outside the boxes varies only by adding collars to $L$.
+
+By Chapter 6 or the uniform Sard estimate in the accompanying note, in each ball there are harmonic approximations $f_i$ to the linear complex coordinate with symplectic fibres at values $w_i\to0$. Indeed $\sup|\bar\partial f_i|\to0$ on the working box by harmonicity, Bochner and smooth convergence on regular sets with no loss of gradient mass. In each fixed target disk about zero, exclude a smaller area than that of the disk to get a good value, then decrease the disk by a diagonal choice.
+
+In the normalized base coordinate replace the transported function by $f_i-w_i$ on the inner box. Interpolate on $1<|y|/h_i<2$ with $|u|/h_i<1$. There the two maps are smoothly close to the projection and the cutoff derivative is bounded in the new units. Hence the zero level remains regular and symplectic with its orientation. Close the cutoff in $1<|u|/h_i<2$, where uniform closeness excludes zero. The coordinate norms in these instructions may be smoothly approximated off the regular shells. Use slightly nested cutoffs to leave fixed margins. Returning to the original base coordinate changes the map by $o(h_i)$ and realizes the required full fibre with value $v$.
+
+\clearpage
+The fibre lies in a shrinking ball in the original metric and has trivial normal bundle. Section~3 excludes closed components. Since the outer boundary is connected, the fibre is connected. For this weak filling, \cite[Lemma~1.1 and Theorem~1]{OO} give negative definiteness. A nonzero first Betti number would give a primitive integral homomorphism to $\Z$. Its connected double cover would have two boundary components since the homomorphism vanishes on the spherical space form. The lifted symplectic form gives a filling of their union, contradicting \cite[Theorem~3]{OO}.
+
+Every inner piece attaches along a single connected sphere quotient. Thus $L$ is connected. Cutting along these rational homology spheres splits the first cohomology as a direct sum and the degree-two pairing as an orthogonal sum by Mayer--Vietoris. This proves Proposition~\ref{lh:fibre}.\hfill$\square$
+
+\subsection{Identity for unrestricted real classes}
+
+On a side collar, $H^1=H^2=0$ over a disk. Make a closed two-form $\beta$ vanish there by subtracting a cut-off differential and denote the resulting form by $\beta_0$. For a compactly supported top form $\psi$ on the disk of integral one the number
+\[
+                    I=\int\beta_0^2\wedge g_i^*\psi
+\]
+is independent of the primitive by $H^1=0$ and Stokes. It is independent of $\psi$ by compactly supported exactness. A small change of projection fixed near the side also keeps $I$ by the homotopy formula. Thus evaluate it at $v$ by concentrating $\psi$ there. Use fixed cutting sides around the quotient points, well outside the shrinking boxes. The changes inside leave every corresponding inner number $w_z$ unchanged. The base orientations agree since all changes of linear coordinates on the strata are complex linear. Hence in any fixed basis of periods $p_L$,
+\[
+            -I=B_L(p_L,p_L)+\sum_z(-w_z),\qquad
+                    B_L>0,\quad -w_z\ge0 .
+\]
+This equality holds on the approximants simultaneously for all classes. It uses no bound on $\|\beta\|$. The existence of the holomorphic projection and the comparison of tests on different cones remain separate inputs from Chapter 7.
+
+\clearpage
+
+\begin{thebibliography}{99}\small\raggedright
+
+\bibitem{Chan} Y.-M. Chan, \href{https://arxiv.org/abs/math/0410260}{\emph{Desingularizations of Calabi--Yau 3-folds with a conical singularity}}.
+
+\bibitem{CC} J. Cheeger and T. H. Colding, \emph{Lower bounds on Ricci curvature and the almost rigidity of warped products}, Ann. of Math. \textbf{144} (1996), 189--237.
+
+\bibitem{arXiv-1311.1307} C. Ketterer, \emph{Cones over metric measure spaces and the maximal diameter theorem}, \href{https://arxiv.org/abs/1311.1307}{arXiv:1311.1307}.
+
+\bibitem{MW} A. Mondino and G. Wei, \href{https://arxiv.org/abs/1605.02854}{\emph{On the universal cover and the fundamental group of an $\mathrm{RCD}^*(K,N)$-space}}, Theorems~1.1 and~1.2.
+
+\bibitem{OO} H. Ohta and K. Ono, \href{https://ems.press/content/serial-article-files/42843}{\emph{Simple singularities and topology of symplectically filling 4-manifold}}, Comment. Math. Helv. \textbf{74} (1999), 575--590.
+
+\end{thebibliography}
+
+\end{document}

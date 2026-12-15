@@ -1,0 +1,1 @@
+X.22.Unit | 22.Marked | 147 | Gigli–Violo | holds | Proposition 1.10, (1.7), p. 9 | The normalized harmonic limit on any enlarged ball has weak upper gradient one almost everywhere. Take the ball so the two points have distance below the boundary margin. This yields the exact Lipschitz constant one globally for the continuous limit. | https://arxiv.org/pdf/2101.03331v2#page=9

@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper,oneside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[scale=.98]{sourcesans}
+\usepackage[hmargin=26mm,top=26mm,bottom=25mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,longtable,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{172F45}
+\definecolor{teal}{HTML}{126468}
+\definecolor{grayblue}{HTML}{4B6072}
+\definecolor{pale}{HTML}{B6CACC}
+\definecolor{red}{HTML}{A23123}
+\definecolor{rust}{HTML}{8F4F19}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pdfstringdefDisableCommands{\def\quad{ }\def\qquad{ }\def\enspace{ }}
+\hypersetup{pdftitle={Checking the proposed proof of the threefold cone conjecture},pdfsubject={Independent derivations, source checks and open issues for the 190-page manuscript}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{grayblue}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height\headrulewidth\hfill}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\titleformat{\section}{\raggedright\sffamily\LARGE\bfseries\color{ink}}{}{0pt}{}
+
+\titleformat{\subsection}{\raggedright\sffamily\large\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{13pt}
+\titlespacing*{\subsection}{0pt}{1.7ex plus 0.6ex}{.5ex}
+\setcounter{secnumdepth}{-1}
+\setcounter{tocdepth}{1}
+\emergencystretch=2em
+\parindent=0pt
+\parskip=5pt plus 1pt
+\raggedbottom
+\widowpenalty=4000 \clubpenalty=4000
+\allowdisplaybreaks
+\newcommand{\holds}{\textcolor{teal}{Checked}}
+\newcommand{\detail}{\textcolor{grayblue}{Detail supplied}}
+\newcommand{\repair}{\textcolor{rust}{Correction supplied}}
+\newcommand{\unresolved}{\textcolor{red}{Unresolved}}
+\newcommand{\falseclaim}{\textcolor{red}{False as stated}}
+\newcommand{\depends}{\textcolor{rust}{Conditional}}
+\newcommand{\vc}[2]{\clearpage\section{#1}\vspace{-.65em}{\sffamily\small\color{grayblue}#2}\par}
+\newcommand{\va}[3]{\par\Needspace{5\baselineskip}\vspace{.45em}\hypertarget{item.#1}{}\par
+{\sffamily\bfseries\color{ink}\csname kind#1\endcsname~#1\quad #3}\par\nobreak\vspace{-.35em}{\sffamily\small\bfseries\csname state#2\endcsname\enspace\textcolor{grayblue}{\mdseries\csname line#1\endcsname}}\par\nobreak}
+\expandafter\def\csname stateholds\endcsname{\holds}
+\expandafter\def\csname statedetail\endcsname{\detail}
+\expandafter\def\csname staterepair\endcsname{\repair}
+\expandafter\def\csname stateopen\endcsname{\unresolved}
+\expandafter\def\csname statefalse\endcsname{\falseclaim}
+\expandafter\def\csname stateinput\endcsname{\depends}
+\newcommand{\chk}[1]{\hyperlink{item.#1}{#1}}
+\newcommand{\arx}[3]{\href{https://arxiv.org/pdf/#1\#page=#2}{#3}}
+\newcommand{\pr}[1]{\par\Needspace{3\baselineskip}\textbf{\color{ink}#1}\enspace}
+\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathbb P}\newcommand{\E}{\mathbb E}\newcommand{\Prob}{\mathbb P}
+\newcommand{\OO}{\mathcal O}\newcommand{\HH}{\mathcal H}\newcommand{\LL}{\mathcal L}
+\newcommand{\F}{\mathcal F}\newcommand{\M}{\mathcal M}\newcommand{\D}{\mathcal D}
+\newcommand{\U}{\mathcal U}\newcommand{\B}{\mathcal B}\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}\newcommand{\K}{\mathcal K}\newcommand{\RR}{\mathcal R}
+\newcommand{\eps}{\varepsilon}\newcommand{\dd}{\mathrm d}\newcommand{\ii}{\mathrm i}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\loc}{\mathrm{loc}}\newcommand{\m}{\mathfrak m}
+\newcommand{\dbar}{\bar\partial}\newcommand{\ddc}{\dd\dd^c}
+\newcommand{\Id}{\mathrm{Id}}\newcommand{\wto}{\rightharpoonup}
+\newcommand{\avint}{\mathchoice{\displaystyle\mathop{\rlap{\smash{\mkern3mu-}}\int}}{\textstyle\mathop{\rlap{\smash{\mkern1mu-}}\int}}{\int}{\int}}
+\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\Vol}{Vol}\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\dist}{dist}\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Hess}{Hess}\DeclareMathOperator{\Ric}{Ric}\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\RCD}{RCD}\DeclareMathOperator{\capacity}{Cap}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}\DeclareMathOperator{\Sym}{Sym}\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Aut}{Aut}\DeclareMathOperator{\PsAut}{PsAut}\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Eff}{Eff}\DeclareMathOperator{\Nef}{Nef}\DeclareMathOperator{\Mov}{Mov}
+\DeclareMathOperator{\codim}{codim}\DeclareMathOperator{\Spec}{Spec}

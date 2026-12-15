@@ -160,8 +160,7 @@ For small $t$ there are constants $C,a>0$ with
 \end{equation}
 almost everywhere on a neighborhood of $\supp\lambda$, increasing $a$ as needed. Moreover
 \begin{align}
- &\frac{[|U|^2]_t}{E(t)}\longrightarrow0,\qquad
-              \frac{[|U_t|^2]_{ct}}{E(t)}\longrightarrow0,\label{lastdir:eq:U0}\\
+ &\frac{[|U|^2]_t}{E(t)}\longrightarrow0,\label{lastdir:eq:U0}\\
  &E'(t)=2\int\lambda p_t\,\dd\bB_{z_t}+O_*(t),\qquad
    |b'(t)|\le C\sqrt{D(t)\int\lambda p_t\,\dd\bB_{z_t}}+O_*(t).
                                       \label{lastdir:eq:env}
@@ -171,40 +170,37 @@ almost everywhere on a neighborhood of $\supp\lambda$, increasing $a$ as needed.
 Condition \eqref{lastdir:eq:normalize} and doubling give
 $(1-o(1))G_r\le G_{r/2}\le (1+o(1))G_r$ as quadratic forms, also at all intermediate radii. For all rows simultaneously, energy means on concentric balls therefore differ by at most a fixed factor times a fixed power of the ratio of the radii. They are bounded below by a positive power of the radius times the squared row norm. By Gaussian estimates the heat quadratic form is comparable to $G_{\sqrt t}$, and a row realizes its energy on all fixed multiples of $\sqrt t$ up to fixed factors. Taking minima proves the first two estimates in \eqref{lastdir:eq:power}. The subharmonic mean value estimate for squared gradients on successively larger balls gives the third, using local gradient bounds away from the center.
 
-In fact on every fixed multiple of the scale, the heat Gram forms, normalized using $G_{\sqrt t}$, tend to the identity. The corresponding normalized pointwise Gram matrices tend to the identity in heat mean square. This follows on bounded multiples from \eqref{lastdir:eq:normalize}, and the Gaussian tails are uniform by the polynomial comparison and mean value bound just proved for arbitrary rows. The $f_j$ and $z_t/\sqrt{E(t)}$ have bounded row lengths in this normalization. Their cross entries have mean zero at time $t$, giving \eqref{lastdir:eq:U0} even on changing the heat time by a fixed factor. Lastly differentiate the minimum with the minimizing row held fixed, using the normal equations, and differentiate $[U]_t=0$ including its row change. Integration by parts in both identities gives \eqref{lastdir:eq:env}, by the polarization estimate for $\bB$.
+In fact on every fixed multiple of the scale, the heat Gram forms, normalized using $G_{\sqrt t}$, tend to the identity. The corresponding normalized pointwise Gram matrices tend to the identity in heat mean square. This follows on bounded multiples from \eqref{lastdir:eq:normalize}, and the Gaussian tails are uniform by the polynomial comparison and mean value bound just proved for arbitrary rows. The $f_j$ and $z_t/\sqrt{E(t)}$ have bounded row lengths in this normalization. Their cross entries have mean zero at time $t$, giving \eqref{lastdir:eq:U0}. Lastly differentiate the minimum with the minimizing row held fixed, using the normal equations, and differentiate $[U]_t=0$ including its row change. Integration by parts in both identities gives \eqref{lastdir:eq:env}, by the polarization estimate for $\bB$.
 \end{proof}
 
 Define
 \[
-  L(t)=E(t)^{-1}\int\lambda p_t\,\dd\bB_{z_t},\qquad
-       J(\tau)=\int_\tau^{t_0}L(t)\,\dd t \quad (0<\tau<t_0).
+ L(t)=E(t)^{-1}\int\lambda p_t\,\dd\bB_{z_t},\quad
+     I(t)=\frac{[|\dd U|^2]_t}{E(t)},\quad M(t)=\frac{[|U|^2]_t}{E(t)}.
 \]
-Thus $\log(E(t_0)/E(\tau))=2J(\tau)+O(1)$ by \eqref{lastdir:eq:env}. All estimates will be uniform as $\tau\downarrow0$. For $c\ge1$ fixed,
-\begin{align}
-    &|b(t)-b(ct)|\le C\sqrt{E(t)},\nonumber\\
-    & E(t)^{-1}\int\lambda p_{ct}\,\dd\bB_{z_t}
-                            \le C(L(ct)+D(ct)).\label{lastdir:eq:enlarged}
-\end{align}
-For the first bound compare the gradients of the two rows at heat time $ct$ using $[A]_{ct}\ge\gamma I$, \eqref{lastdir:eq:power} and their two energies. The second follows by polarization. We take $t_0$ small enough that all the required estimates apply also at the finitely many enlargements of $t_0$.
+Thus $(\log E)'=2L+O_*(t)$ and $M\to0$.
 
 \begin{lemma}\label{lastdir:T3}\label{lastdir:le:mixed}
-For each fixed $c\ge1$ and every $\eps>0$,
+For some fixed $c>1$,
 \begin{equation}\label{lastdir:eq:mixed}
-      \int_\tau^{t_0}\frac{[|\dd U_t|^2]_{ct}}{E(t)}\,\dd t
-                   \le C_{\eps,c}+\eps J(\tau).
+        M'=2I-2ML+O\left(\sqrt{D(ct)L}\right)+O_*(t).
 \end{equation}
 \end{lemma}
 \begin{proof}
-First take $c=1$. Differentiate $M(t)=[|U_t|^2]_t/E(t)$. Before division by $E(t)$, the derivative of the numerator is
+Differentiate $[|U|^2]_t$ and integrate by parts. In addition to $2EI$ this gives
 \[
-  2[|\dd U|^2]_t+4\sum_j\int \lambda p_t U_j\,\dd\bB_{f_j,z}
-                    -2[U\cdot A b']_t+O_*(t).
+    4\sum_j\int\lambda p_t U_j\,\dd\bB_{f_j,z}-2[U\cdot A b']_t+O_*(t).
 \]
-In this measure formula we use the precise representatives. Bochner measures do not charge capacity-zero sets, by the local Sobolev bound on the function whose Laplacian defines each positive measure. The polynomial supremum estimate for $V$ applies to contractions also quasi-everywhere, by localization on balls. The absolute value of the measure term divided by $E(t)$ is bounded by
+
+The products with measures use precise values. Positive Bochner measures do not charge sets of zero capacity since locally they are Laplacians of Sobolev functions. The bound $|U_j|^2/E\le C(1+r_t)^a$ holds quasi-everywhere by \eqref{lastdir:eq:power}. Put the whole polynomial on the fixed row in Cauchy--Schwarz. By \eqref{lastdir:eq:heat},
 \[
-            C\sqrt{D(ct)(L(ct)+D(ct))}
+ \frac{\left|\int\lambda p_t U_j\,\dd\bB_{f_j,z}\right|}{E}
+ \le \left(\int\lambda p_t\frac{|U_j|^2}{E}\,\dd\bB_{f_j}\right)^{1/2}
+       L(t)^{1/2}
+ \le C\sqrt{D(ct)L(t)}.
 \]
-by \eqref{lastdir:eq:heat}, \eqref{lastdir:eq:power}, \eqref{lastdir:eq:enlarged} and polarization. The row term after division is at most $C\sqrt{D(t)L(t)}+O_*(t)$ by \eqref{lastdir:eq:env}. Both cost at most $C_\eps+\eps J(\tau)$ on integration, by \eqref{lastdir:eq:T2}. For the derivative of $1/E(t)$ the cost is bounded by the integral of $2M(t)L(t)+O_*(t)$, with $M(t)\to0$ by \eqref{lastdir:eq:U0}. Splitting off a fixed interval away from zero proves the same estimate for this term. The integrated derivative of $M$ is bounded. This proves the assertion for $c=1$ with arbitrary small coefficient by starting with smaller coefficients. For general $c$ compare $\dd U_t$ and $\dd U_{ct}$. Their difference is bounded by $C\sqrt{E(t)}T$ by \eqref{lastdir:eq:enlarged}. Use \eqref{lastdir:eq:T2} and change variables, observing $c\tau\ge\tau$.
+The row derivative costs at most $C\sqrt{D(t)L(t)}+O_*(t)$ by \eqref{lastdir:eq:env}. Here both costs include division by $E$. Use $D(t)\le C D(ct)$ and the logarithmic derivative of $E$.
+
 \end{proof}
 
 \section{Cancellation in one remaining dimension}\label{lastdir:sec:cancel}\label{lastdir:S4}
@@ -220,7 +216,7 @@ Indeed $F=\sum_j(A^{-1}U)_j\grad f_j$ and $h(\dd f_j)=-\tr\Hess f_j$. We write $
 $\Div F=\tr\nabla F+h(F)$ by the same formula and the product rule.
 
 \begin{lemma}\label{lastdir:T4}\label{lastdir:le:cancel}
-With $H=\Hess z$, $p=p_t$ and $\Phi(t)=[\chi w^2|Y|^2]_t$, one has
+Put $\Phi(t)=[\chi w^2|Y|^2]_t$ and $p=p_t$. In the derivative estimate below one can use $z=u-b\cdot f$ for \emph{any} bounded choice of $b$, writing $H=\Hess z$ and using $U,V$ for that row. One has
 \begin{align}
  \Phi(t)&=(1+o(1))\theta_{\sqrt t}^2 E(t),\label{lastdir:eq:scale}\\
  |\Phi'(t)|&\le C\int\lambda w^2
@@ -229,7 +225,7 @@ With $H=\Hess z$, $p=p_t$ and $\Phi(t)=[\chi w^2|Y|^2]_t$, one has
 \end{align}
 \end{lemma}
 \begin{proof}
-By the heat Gram normalization in Lemma~\ref{lastdir:le:power},
+Use the minimizing row at $t$ for the first formula. By Lemma~\ref{lastdir:le:power},
 $|V|^2/E(t)\to1$ in heat mean square. Also $[|U|^2]_t/E(t)\to0$ and $\chi\to1$ in heat probability by the precise values of $A$. Thus $\chi |Y|^2/E(t)\to1$ in heat probability. The relative density estimate at the beginning of the chapter, \eqref{lastdir:eq:power} and the Gaussian tails imply \eqref{lastdir:eq:scale}, by uniform integrability of the product.
 
 Since $Y=Q\grad u$ is independent of the minimizing row, only $p_t$ is differentiated in time. With $a=\lambda\chi$, use \eqref{lastdir:eq:density} on $a|Y|^2\grad p$. Up to an error bounded by $C\int\lambda w^2 T|V|^2|\dd p|\,\dm+O_*(t)$ this gives
@@ -261,35 +257,51 @@ $|\nabla Y|+|\Div F|+|h(Y)|\le C(|H|+T|V|)$ and $|h(F)|\le CT|F|$. This proves \
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{lastdir:th:main}]
-Divide \eqref{lastdir:eq:cancel} by $\Phi(t)$ using \eqref{lastdir:eq:scale} and absorb the polynomial $(w/\theta_{\sqrt t})^2$ by \eqref{lastdir:eq:heat}. Cutoff errors remain $O_*(t)$ by the power lower bound on $E$ and Bishop comparison for $\theta_{\sqrt t}$. By \eqref{lastdir:eq:power} the first term costs at most $Ct^{-1/2}[T]_{ct}$, integrable by \eqref{lastdir:eq:T1}. For the other use
+Use \eqref{lastdir:eq:cancel} at time $t/c$ with the row chosen at time $t$, for sufficiently large fixed $c$. Then $[U]_t=0$ gives $[|U|^2]_t\le2t E(t)I(t)+O_*(t)$ by heat Poincar\'e. Bochner gives $[|H|^2]_t\le E(t)L(t)$. By \eqref{lastdir:eq:scale}, \eqref{lastdir:eq:heat} absorbs the polynomial bounds for $w^2/\theta_{\sqrt{t/c}}^2$ and $|V|^2/E(t)$. Thus, by Cauchy--Schwarz and $E(t/c)\asymp E(t)$,
 \[
-           [|U|^2]_{ct}\le C t[|\dd U|^2]_{ct}+O_*(t)
+   \left|\frac{\dd}{\dd t}\log\Phi(t/c)\right|
+     \le C t^{-1/2}[T]_t+C\sqrt{I(t)L(t)}+O_*(t).
 \]
-for a sufficiently large fixed $c$. Indeed subtract the heat mean at $ct$ and control this constant by the deviation at time $t$, using $[U]_t=0$, $p_t\le Cp_{ct}$ and heat Poincar\'e. Thus by Cauchy--Schwarz the integrated cost is at most
+Errors stay exponentially small by \eqref{lastdir:eq:power} and Bishop comparison.
+
+For a large fixed $B$ put
 \[
- C\left(\int_\tau^{t_0}\frac{[|\dd U|^2]_{ct}}{E(t)}\,\dd t\right)^{1/2}
-  \left(\int_\tau^{t_0}\frac{[|H|^2]_{ct}}{E(t)}\,\dd t\right)^{1/2}+C
-       \le C_\eps+\eps J(\tau)
+    F(t)=\log\frac{\Phi(t/c)}{\sqrt{E(t)}}-B M(t).
 \]
-by Lemma~\ref{lastdir:le:mixed}, \eqref{lastdir:eq:enlarged} and Bochner, choosing the mixed coefficient sufficiently small. Since $w$ is bounded above, $\Phi\le C E$. Hence
+By \eqref{lastdir:eq:mixed}, increasing $c$ if necessary before fixing $B$,
 \[
-  2J(\tau)-C\le\log\frac{\Phi(t_0)}{\Phi(\tau)}
-       \le\int_\tau^{t_0}\frac{|\Phi'(t)|}{\Phi(t)}\,\dd t
-       \le C_\eps+\eps J(\tau).
+  F'\le Ct^{-1/2}[T]_t+C\sqrt{IL}-L-2BI+2BM L+
+       BC\sqrt{D(ct)L}+O_*(t).
 \]
-This bounds $J$ and bounds both energies away from zero. Since $E$ is bounded above, \eqref{lastdir:eq:scale} gives positive lower density. Its limit exists by Proposition~\ref{density:polynomial} or noncollapsed volume convergence. The heat Gram matrix tends to $G(x)$, whose Schur complement relative to $A(x)$ is therefore positive.
+Use $C\sqrt{IL}\le L/4+C^2 I$, take $B\ge1+C^2$, then take $t$ small enough that $2BM\le1/4$. Absorbing the last square root with another $L/4$ gives
+\[
+ F'+L/4+B I \le C_B\big(1+t^{-1/2}[T]_t+D(ct)\big).
+\]
+The right side is integrable by \eqref{lastdir:eq:T2} and \eqref{lastdir:eq:T1}. Hence $F$ is bounded below near zero. But
+\[
+           0<c_1\le e^F\le \Phi(t/c)/\sqrt{E(t)}\le C\sqrt{E(t)}
+\]
+by boundedness of $w$ and $E(t/c)\asymp E(t)$. Thus both energies are bounded away from zero. By \eqref{lastdir:eq:scale} and boundedness of $E$ the density is positive. The heat Gram matrix tends to $G(x)$, whose Schur complement relative to $A(x)$ is therefore positive.
+
 \end{proof}
 
 \section{Application to dimensions three and five}\label{lastdir:sec:cy}\label{lastdir:S5}
 \begin{corollary}\label{lastdir:T5}\label{lastdir:co:rank}
-Suppose we are in the setting of Chapter~\ref{ch:cap}, including the vanishing condition when $d=3$. In a compact limit, quasi-everywhere on the Euclidean $d$-regular set the density is positive, the corrected entropy is finite and one of countably many local harmonic tuples has gradient rank $d$. The rank assertion also holds without compactness for a noncollapsed $\RCD(0,d)$ limit up to a constant factor. In both cases one can instead use the countable family of positive-time heat kernels with dense times and poles.
+Suppose we are in the setting of Chapter~\ref{ch:cap}, including the vanishing condition when $d=3$. In a compact limit, quasi-everywhere on the Euclidean $d$-regular set the density is positive, the corrected entropy is finite and one of countably many local harmonic tuples has gradient rank $d$. The rank assertion also holds without compactness for a noncollapsed $\RCD(0,d)$ limit up to a constant factor. In both cases one can instead use the countable family
+\begin{equation}\label{lastdir:eq:core}
+     \mathcal T=\operatorname{span}_{\mathbb Q}\{p_1(y,\cdot): y\in D\}
+\end{equation}
+for any fixed countable dense set $D$ of poles.
 \end{corollary}
 \begin{proof}
-Use the countable harmonic tuples of Proposition~\ref{cap:pr:complex}. Each piece in the construction has a fixed tuple with real mean Gram normalizations on concentric balls as in Lemma~\ref{cap:le:dec}. For a regular centre in this piece, we verify \eqref{lastdir:eq:normalize}. Take an arbitrary sequence of radii tending to zero, and use the normalized functions in the rescaled length units, centred in value at the base point. Successive normalizing matrices and their inverses have norms bounded by \(\theta^{-\epsilon}\) at fixed ratio \(\theta\), with \(\epsilon=10^{-5}\). For intermediate radii the comparison of the real Gram matrices follows by inclusion and doubling, using the two neighbouring geometric radii. On every fixed larger ball the harmonic gradient estimate and the normalization bounds thus give a gradient bound and growth at most \(C R^{1+\epsilon}\) to radius \(R\ge1\). A limit is an entire harmonic tuple on Euclidean space of subquadratic growth, hence affine. The gradients converge strongly locally \cite{arXiv-1703.04939}, with uniform bounds. The mean normalization forces the limiting Gram matrix to be the identity. This proves \eqref{lastdir:eq:normalize}.
+Use the countable harmonic tuples of Proposition~\ref{cap:pr:complex}. Each piece in the construction has a fixed tuple with real mean Gram normalizations on concentric balls as in Lemma~\ref{cap:le:dec}. At a centre in the intersection of this piece with $\RR_d$, we verify \eqref{lastdir:eq:normalize}. Take an arbitrary sequence of radii tending to zero, and use the normalized functions in the rescaled length units, centred in value at the base point. Successive normalizing matrices and their inverses have norms bounded by \(\theta^{-\epsilon}\) at fixed ratio \(\theta\), with \(\epsilon=10^{-5}\). For intermediate radii the comparison of the real Gram matrices follows by inclusion and doubling, using the two neighbouring geometric radii. On every fixed larger ball the harmonic gradient estimate and the normalization bounds thus give a gradient bound and growth at most \(C R^{1+\epsilon}\) to radius \(R\ge1\). A limit is an entire harmonic tuple on Euclidean space of subquadratic growth, hence affine. The gradients converge strongly locally \cite{arXiv-1703.04939}, with uniform bounds. The mean normalization forces the limiting Gram matrix to be the identity. This proves \eqref{lastdir:eq:normalize}.
 
 On the same piece the tuple has rank at least $d-1$ quasi-everywhere by Proposition~\ref{cap:pr:complex}. Now apply Theorem~\ref{lastdir:th:main}.
 
-Finally any harmonic gradient localized in an interior ball can be treated as a gradient of a scalar in $D(\Delta)$ by multiplication of the scalar by a cutoff. Heat regularization converges in the Laplacian graph norm, hence in the gradient and Hessian norms by Bochner. At positive times finite combinations of the countable heat kernels give the same approximation by the semigroup law and continuity in the pole in $L^2$ at half the time. Norms of differences of gradients then tend to zero in $W^{1,2}$ by the norm derivative estimate. A subsequence gives convergence of these norms quasi-everywhere. This transfers the rank assertion to heat gradients.
+We record why even one fixed positive time suffices. The real span of $p_{1/2}(y,\cdot)$ for $y\in D$ is dense in $L^2$. Indeed a function orthogonal to it has $P_{1/2}f=0$ on $D$, hence everywhere by continuity, so $f=0$ by spectral calculus. Now $P_{1/2}$ maps $L^2$ boundedly into $D(\Delta)$ with its graph norm. Its range contains every bounded spectral truncation of every $u\in D(\Delta)$, since the inverse multiplier is bounded on a bounded spectral interval. These truncations converge in graph norm. The semigroup law and approximation of coefficients give graph density of \eqref{lastdir:eq:core}, also in the noncompact case.
+
+Localize a harmonic function to an interior ball with a cutoff to obtain $u\in D(\Delta)$. If $u_j\to u$ in graph norm, then $|\nabla(u_j-u)|\to0$ in $W^{1,2}$ by integrated Bochner and the norm derivative inequality. For a finite tuple choose a common subsequence with quasi-everywhere convergence of these lengths. The Gram matrices then converge quasi-everywhere by Cauchy--Schwarz on the precise representatives. This transfers the rank of each of our countably many tuples. It also shows that any two countable graph cores of heat tests give the same full-rank set up to zero capacity, by approximation in both directions. Mere generation of the tangent module almost everywhere would not justify this transfer.
+
 \end{proof}
 
 The compact assertion also applies to a periodic quotient of a cylinder when the hypotheses on harmonic tuples hold on the unwrapped space. Restrict the local tuples to smaller strips that project isometrically. Capacity-zero exceptions transfer by multiplying cutoffs by an axial cutoff supported in a larger such strip. The Gram estimates and harmonicity are local. Use Theorem~\ref{lastdir:th:main} and the final graph approximation directly on the compact quotient with its own heat kernels and density.

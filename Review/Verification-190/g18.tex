@@ -1,0 +1,49 @@
+\vc{Uniform regularity and a compact-set argument}{Chapter 14, lines 349--359 and 404--419.}
+\subsection{The quantitative part of the elliptic step}
+The cited \href{https://cvgmt.sns.it/paper/1280/}{lecture notes}, Theorem 10.4, give the interior gradient regularity implication. The manuscript needs scale-uniform constants as well. Here is a direct check for the systems occurring here. In coordinates write
+\[
+ \Div(C(x)D u)=\Div F,\qquad
+  C^{ij}=(A^i)^t A^j,\qquad \alpha=3/4 .
+\]
+Assume on a fixed interior ball the $C^{0,\alpha}$ norms of $C,F$ and the $H^1$ norm of $u$ are bounded by fixed constants. For the first use $u=U$ and $F=0$. The symbol calculation gives
+\[
+ \sum_{ij}\ip{C^{ij}(x)z}{z}\tau_i\tau_j
+                 \ge c |z|^2|\tau|^2
+\]
+with uniform $c>0$. The form is symmetric in the combined component and derivative indices. The inequality is only imposed on rank-one arrays.
+
+Freeze $C$ at the center of $B_r$ to get $C_0$. By Plancherel on zero extensions, $\int C_0 Dv:Dv\ge c\int|Dv|^2$ for $v\in H^1_0(B_r)$. Take $w$ with zero boundary in this sense solving the frozen equation with divergence data $F-F(0)+(C_0-C)Du$, in coordinates centered at zero. Coercivity and Cauchy give
+\[
+  \int_{B_r}|Dw|^2\le C_1r^{2\alpha}(E(r)+r^n),\qquad
+  E(r)=\int_{B_r}|Du|^2.
+\]
+Then $v=u-w$ satisfies the homogeneous constant-coefficient system. Its gradient and gradient oscillation have the following two decay bounds for $\theta<1/4$.
+\[
+ E_v(\theta r)\le C_2\theta^n E_v(r),\qquad
+ \Psi_v(\theta r)\le C_2\theta^{n+2}\Psi_v(r),\quad
+ \Psi_v(r)=\inf_P\int_{B_r}|Dv-P|^2 .
+\]
+Here $P$ ranges over constant matrices. To check both bounds, use the coercive form on $\rho v$ and test the homogeneous equation with $\rho^2v$. Symmetry leaves just the quadratic cutoff cost. The same estimate for difference quotients on nested unit balls, followed by the usual integer-order Sobolev embedding, bounds $\sup_{B_{1/2}}(|Dv|+|D^2v|)$ by $C\|Dv\|_{L^2(B_1)}$. Subtracting any affine function preserves the homogeneous equation. Apply the derivative estimate also to $v-Px$, then scale back.
+
+With a fixed constant $C_3$ these estimates imply
+\[
+ \begin{split}
+ E(\theta r)&\le C_3(\theta^n+r^{2\alpha})E(r)+C_3r^{n+2\alpha},\\
+ \Psi(\theta r)&\le C_3\theta^{n+2}\Psi(r)+C_3r^{2\alpha}(E(r)+r^n).
+ \end{split}
+\]
+Choose $\theta$ so that $C_3\theta^n\le\theta^{n-\alpha}/4$ and
+$C_3\theta^{n+2}\le\theta^{n+2\alpha}/2$, then take a fixed small starting radius so that $C_3r^{2\alpha}\le\theta^{n-\alpha}/4$. Divide the first recurrence by $(\theta r)^{n-\alpha}$ and iterate. This gives $E(r)\le C r^{n-\alpha}$. The second recurrence then gives $\Psi(r)\le C r^{n+\alpha}$ by the same division, now with exponent $n+\alpha$. Intermediate radii use inclusion. Summation of mean differences gives a uniform $C^{0,\alpha/2}$ bound for the gradient on a smaller ball. In particular $E(r)\le C r^n$ there. The second recurrence once more, now with exponent $n+2\alpha$, gives the full $C^{0,\alpha}$ gradient bound. All estimates hold at every center of a fixed smaller ball by the same choices.
+
+\pr{Differentiation of the system.}
+On a small fixed ball the variable form on zero-boundary data is coercive as well, by absorbing the coefficient oscillation. The coefficients are now $C^{1,\alpha}$ since they are smooth functions of the entries of $U$ in a compact range of positive metrics. A first difference quotient $D_h U$ satisfies an equation with translated coefficients and divergence data $-(D_h C)DU$ uniformly bounded in $L^2$. For the induction use $D_h F-(D_h C)Du$ in the equation for a lower derivative $u$. Test by $\rho^2D_hu$ and use coercivity on $\rho D_hu$. The product terms are controlled by the $L^2$ bound for $D_hu$, the cutoff and the divergence data, using Young's inequality. This proves interior $H^1$ bounds for the derivative. The differentiated equation has $C^{0,\alpha}$ divergence data. More generally in the equation for $D^kU$ the right side consists of divergences of products $D^j C\,D^{k+1-j}U$ with $1\le j\le k$ and fixed binomial coefficients. If $U\in C^{k,\alpha}$, the equation one order earlier has $C^{1,\alpha}$ data, so the difference quotient step applies, followed by the preceding estimate. This proves uniform estimates at every fixed order on interior balls. Between overlapping smooth charts the originally weak harmonic coordinate functions solve scalar elliptic equations with smooth coefficients. The same interior argument makes the chart transitions smooth.
+
+\clearpage
+\subsection{The exact measure needed at line 410}
+One can prove this particular instance of Frostman's lemma on compact pieces. Fix a metric on the space of pointed measured isometry classes inducing the pointed topology in use. By the tangent alternative at a finite-entropy point, absence of any Euclidean five-tangent gives a positive separation for all sufficiently small rescalings. Otherwise a sequence of the rescalings converges to Euclidean five-space. Impose $W_*\ge-k$, separation at least $1/l$ and radius threshold $1/m$ for positive integers $k,l,m$. The resulting sets are closed by upper semicontinuity and continuity of the normalized rescaling at each fixed positive radius. Rational radii suffice. The ambient space is compact. Thus, if the exceptional set has dimension greater than two, one of these compact sets $K$ has dimension greater than some $s>2$.
+
+Here is a finite construction for a compact set in this doubling metric. Work in length units with $\diam K<1$. For each $j\ge0$ choose a maximal $2^{-j}$-separated net in $K$. The level-zero net has one vertex. Join each vertex at level $j+1$ to one nearest vertex at level $j$. Stop the tree at depth $m$ and assign each vertex at level $j$ the bound $2^{-js}$. Set its available mass recursively to this bound at the leaves, and elsewhere to the smaller of its bound and the sum of the available masses of its children. This mass at the root is the minimum total bound of a collection of vertices meeting every path to depth $m$, by induction from the leaves.
+
+Any such collection covers $K$ by balls centered at its vertices of radii $4\cdot 2^{-j}$. Indeed start with a nearest level-$m$ vertex to each point and sum the parent distances back to the chosen vertex. The $s$-dimensional Hausdorff content of $K$ is positive, since content zero would give covers of arbitrarily small total cost and hence arbitrarily small mesh, contradicting $\dim_{\mathrm H}K>s$. Thus the available root mass has a uniform positive lower bound. Distribute it down the tree within the available amounts and put the resulting measure on the terminal vertices. A ball of radius $2^{-j}$ meets descendants at depth $m\ge j$ of only boundedly many vertices at level $j$, by separation and doubling in a fixed multiple of that ball. Its mass is at most $C 2^{-js}$. Pass to a weak limit on $K$, using open balls in the inequality, and compare intermediate radii. This gives the required finite nonzero measure with a single exponent $s$.
+
+After Egorov restriction to a compact set of positive mass, the uniform convergence at the selected times extends to all smaller times using monotonicity. To check the simultaneous recentering in line 419, choose any limit support point $z$. A shrinking sequence of neighborhoods and positivity of their limiting mass give approximating points in the retained compact set. Uniform convergence of the entropy gives vanishing drop along these new centers. The geometric limit with its base point changed to $z$ and its unit-ball normalization changed by a positive constant is the same underlying measured space up to scale of measure. Apply \chk{14.10}. The two equations are invariant under this constant change. This proves the pointwise assertion at each $z$ without first choosing a subsequence common to an uncountable set of heat identities.

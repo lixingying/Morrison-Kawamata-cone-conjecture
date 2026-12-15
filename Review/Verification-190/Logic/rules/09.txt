@@ -1,0 +1,13 @@
+9.230.r1 | notation | | The convergence patterns are defined here by reference to the statement of 9.2. The proof builds the local list from scratch.
+9.292.r1 | notation | | Restates the shape of the global comparison in a ball. The local normalization is proved separately.
+9.299.r1 | notation | | Indicates which product is being replaced in the probability normalization.
+10.43.r1 | notation | | Definition of the second minimum restricted to square-zero classes.
+10.68.r1 10.68.r2 | roadmap | | Later sections explain the frame and transverse directions.
+10.72.r2 | local | | The lattice hypotheses in the setup are the goal at this application.
+10.120.r2 10.129.r1 10.212.r1 | hypothesis | | The relevant second or third minimum is assumed on the sequence.
+10.129.r2 | local | | Identifies the conclusion just proved for three splitting directions.
+10.154.r1 | proof | 10.Resolvent | Use the construction for general resolvent data only. A compact product factor is not yet known.
+10.197.r1 | hypothesis | | Checks the divergence hypothesis in preparation for the next application of 10.3.
+10.231.r2 | hypothesis | | The proof on this full strip needs estimates at all the chosen centers. The support-only hypothesis of the lemma needs a correction.
+9.295.r1 | proof | 9.Absolute | Use the construction and normalization of 9.9 with the initial ball replaced. Its statement with the diameter cannot be applied directly.
+9.299.r2 | part | 9.Relative | Only the iteration in relative volume enters. The absolute normalization on smooth manifolds has no analogue here.

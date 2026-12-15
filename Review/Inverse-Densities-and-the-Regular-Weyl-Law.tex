@@ -1,0 +1,572 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{Inverse densities}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={Inverse densities and the regular Weyl law}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\divm}{\operatorname{div}_{\mu}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\fint}{\mathop{\rlap{\raise.18ex\hbox{\scriptsize$-$}}\!\int}\nolimits}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\di}{\mathsf d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\begin{document}
+\notetitle{RESEARCH NOTE}{Inverse densities and the regular Weyl law}{A trace estimate, the dimension threshold and the case of threefold limits}
+\noindent
+For a compact space with a synthetic Ricci lower bound, the essential dimension can underestimate the growth of the eigenvalue counting function. We give a condition on the two dimensions that forces the ordinary Weyl asymptotic. The proof first estimates small values of the rectifiable density. A second argument controls volumes at positive radii, even where rescaling can lose dimension.
+
+\section{Statements}
+
+Let $(X,\di,\mu)$ be a complete nontrivial $\RCD(-\kappa,N)$ space of full support with $\kappa\ge0$, $1<N<\infty$ and essential dimension $d$. Use Euclidean normalization for $\cH^d$ and write $\omega_d$ for the volume of the Euclidean unit ball. Put
+\[
+     w(x)=\lim_{r\downarrow0}\frac{\mu(B_r(x))}{\omega_d r^d},
+     \qquad f_r(x)=\frac{r^d}{\mu(B_r(x))}.
+\]
+The limit exists in $(0,\infty)$ on a full-measure Borel subset $\cR_d^*$ of the Euclidean regular set, where $\mu=w\cH^d$ \cite{arXiv-1701.03906,arXiv-1804.07128}. Put $k=N-d$ and
+\begin{equation}\label{iw:q}
+       q=\frac{2N}{k+\sqrt{kd(N-1)}}\quad (k>0),
+                         \qquad q=\infty\quad(k=0).
+\end{equation}
+
+\begin{theorem}\label{iw:inverse}
+On each bounded ball $B$, the inverse density $1/w$ belongs to weak $L^q(B,\mu)$. For $k=0$ it is locally bounded. The finite exponent is optimal in the class with a Ricci lower bound whenever $k\ge1$.
+\end{theorem}
+
+\begin{theorem}\label{iw:regular}
+If $q>1$, the functions $f_r$ for $0<r\le1$ have uniformly bounded $L^p$ norm on each bounded ball for every $1\le p<q$. For $d\ge2$ and $k\ne0,1$ the weak $L^q$ norms are also uniformly bounded. The measure $\cH^d$ is locally finite and $\cH^d(X\setminus\cR_d^*)=0$. If $X$ is compact, the number of eigenvalues of $-\Delta$ up to $\lambda$, counted with multiplicity, satisfies
+\[
+        \lim_{\lambda\to\infty}\lambda^{-d/2}\cN_X(\lambda)
+                         =\frac{\omega_d}{(2\pi)^d}\cH^d(X).
+\]
+\end{theorem}
+
+\clearpage
+\paragraph{Threshold.}
+For $k>0$ the exponent in \eqref{iw:q} is the positive root of
+\[
+                       k q\big((d-1)q+4\big)=4N.
+\]
+Thus $q>1$ always for $d=1$. In higher dimensions it is equivalent to
+\[
+                  N<\frac{d(d+3)}{d-1}=d+4+\frac{4}{d-1}.
+\]
+In particular it holds in every essential dimension for $N<9$. For $N=6$ and $d=3,5$ the exponents are $\sqrt5-1$ and $2$. These are the compact limits relevant to the two rank arguments in the proposed proof of the threefold cone conjecture.
+
+For $d\ge1$ define
+\[
+   D_d=\max\{d,N-(N-d)q\}\quad(d<N),\qquad D_N=N
+\]
+if $N$ is integral. Write $N_r(E)$ for the least number of open radius-$r$ balls covering $E$.
+
+\begin{theorem}\label{iw:cover}
+For each bounded ball $B$ and $0<r<1/2$,
+\[
+       N_r(B)\le C_B
+       \begin{cases}
+       r^{-d},&q>1,\\
+       r^{-d}\log(2/r),&q=1,\\
+       r^{-D_d},&q<1 .
+       \end{cases}
+\]
+At $q=1$ the logarithm is necessary. For all $q\le1$ there are compact examples with infinite $\cH^d(\cR_d^*)$ and failure of the finite regular Weyl asymptotic. When $q<1$ the examples have Hausdorff dimension strictly larger than $d$. We do not claim the optimal upper exponent in this last range.
+\end{theorem}
+
+\paragraph{Relation to earlier results.}
+Ambrosio, Honda and Tewodrose \cite[Theorem~4.3]{arXiv-1701.03906} give the criterion in terms of integrals of $f_r$. The case $d=1$ is known \cite{arXiv-2302.09494}. Examples of a dimension gap and changes of spectral growth appear in \cite{arXiv-2106.03967,arXiv-2208.13962}. See also \cite{arXiv-2409.11177} on weighted Grushin spaces. Here the analytic input for the density is the logarithmic derivative identity of Ren \cite[Theorem~1.3]{arXiv-2610.41449} and the improved Bochner inequality of Han \cite[Theorem~3.3]{arXiv-1412.0441}. We explain how to retain the trace in this inequality.
+
+\clearpage
+\section{The trace and the centered operator}
+
+We take $\Delta$ nonpositive. Use the test function calculus of \cite{arXiv-1407.0809} and the heat bounds of \cite{arXiv-1407.5289}. When $d=N$, local Bishop comparison gives $\mu(B_r(x))\ge c_B r^N$ for $x\in B$, $r\le1$, proving both local boundedness assertions. In the following analytic argument let $k=N-d>0$.
+
+Set
+\[
+ \delta v=\Delta v-\tr\Hess v,\qquad
+ Rv=\delta v-\frac{k}{N}\Delta v,\qquad
+ C_0=\frac{\sqrt{kd(N-1)}}{N}.
+\]
+For $v\in D(\Delta)$ integration of the improved Bochner inequality gives
+\begin{equation}\label{iw:boch}
+ \int\left(|\Hess v|_{\HS}^2+\frac{(\delta v)^2}{k}\right)\,\dd\mu
+                \le\|\Delta v\|_2^2+\kappa\|\nabla v\|_2^2 .
+\end{equation}
+For global test functions integrate first with cutoffs equal to one on expanding balls and with gradients $O(1/R_{\rm ball})$. The gradient of $|\nabla v|^2$ is integrable by the Hessian bound for test functions and Cauchy--Schwarz. The other term of the integrated Bochner measure tends to $-\int\ip{\nabla v}{\nabla\Delta v}\,\dd\mu=\|\Delta v\|_2^2$. The inequality extends by graph norm density. One convenient core is the span of the heat averages
+\[
+             v=t^{-1}\int_t^{2t}P_s h\,\dd s,\quad
+                          h\in L^2\cap L^\infty,\quad t>0 .
+\]
+They have bounded Lipschitz values and bounded Sobolev Laplacians $(P_{2t}h-P_t h)/t$. At fixed $t$ one may approximate the $L^2$ input in norm, then let $t\downarrow0$ on $D(\Delta)$.
+
+Since $|\Hess v|_{\HS}^2\ge(\Delta v-\delta v)^2/d$, use the identity
+\[
+   \frac{(\Delta v-\delta v)^2}{d}+\frac{(\delta v)^2}{k}
+             =\frac{(\Delta v)^2}{N}+\frac{N}{dk}(Rv)^2 .
+\]
+Fix $\lambda>0$ so large that $2\lambda C_0^2\ge\kappa dk/N$. Then
+\begin{equation}\label{iw:center}
+       \|Rv\|_2\le C_0\|(\lambda-\Delta)v\|_2 .
+\end{equation}
+This uses the cross term $2\lambda\|\nabla v\|_2^2$ in the squared norm. The same bound holds with $\lambda=0$ if $\kappa=0$.
+
+\clearpage
+\section{Testing a function of the density}
+
+Write $W=\log w$. Theorem~1.3 of \cite{arXiv-2610.41449} gives $W\in L^2_{\loc}$ and
+\[
+      -\int W\divm(\eta\nabla v)\,\dd\mu=\int\eta\,\delta v\,\dd\mu
+\]
+for a test function $v$ and a compactly supported Lipschitz function $\eta$. This is a directional identity. We include the justification for composition since a full square-integrable gradient of $W$ is unavailable in general.
+
+\begin{lemma}\label{iw:chain}
+For bounded $C^1$ functions $\chi$ with bounded derivative and every $v\in D(\Delta)$,
+\begin{equation}\label{iw:ch}
+ \int \eta\chi(W)\Delta v\,\dd\mu
+ =-\int\eta\chi'(W)\delta v\,\dd\mu
+        -\int\chi(W)\ip{\nabla\eta}{\nabla v}\,\dd\mu .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First take $v$ from the core in Section 2. Let $D=\ip{\nabla v}{\nabla\,\cdot\,}$. Choose a compactly supported Lipschitz cutoff $\zeta=1$ near $\supp\eta$. Then $b=\zeta W\in L^2$ has distributional derivative $Db=H=\zeta\,\delta v+W D\zeta\in L^2$.
+
+For $0<t\le1$ the commutators $[D,P_t]$ are uniformly bounded from $L^2$ to $L^1$, with a constant allowed to depend on $v$. To see this, pair with $u\in L^2\cap L^\infty$ and differentiate the pairing of $DP_s b$ with $P_{t-s}u$. On $0<s<t$ the derivative is
+\[
+ \int 2\Hess v(\nabla P_s b,\nabla P_{t-s}u)
+         +P_{t-s}u\,\ip{\nabla\Delta v}{\nabla P_s b}\,\dd\mu .
+\]
+Indeed use $D^*=-D-\Delta v$ and integrate by parts. The Hessians of the two heat outputs combine into $D\ip{\nabla P_s b}{\nabla P_{t-s}u}$, whose integral cancels the divergence term. This calculation can first be made for bounded $L^2$ inputs with heat regularization, then extended by $L^2$ approximation. The absolute value is at most
+\[
+ C\|b\|_2\|u\|_\infty
+  \left(\frac{\|\Hess v\|_2}{\sqrt{s(t-s)}}+
+                  \frac{\|\nabla\Delta v\|_2}{\sqrt{s}}\right)
+\]
+by the $L^2$ gradient estimate and $L^\infty$ heat smoothing.
+
+\clearpage
+Integrate in $s$. At $s=t$ use strong continuity of the undifferentiated factor in $L^2$, and at $s=0$ move $D$ to that factor by its adjoint. For the localized $b$ this gives the pairing with $DP_t b-P_tH$. The distributional identity extends to heat tests here by multiplying by a cutoff on a neighborhood of the supports. The integrated estimate proves the uniform operator bound with $Db$ interpreted by duality. The commutator tends to zero in $L^1$ on $W^{1,2}$ inputs, since $\nabla v\in L^2$, heat flow is strongly continuous in $W^{1,2}$ and the product $Db$ for these inputs is integrable. Density gives convergence on all $L^2$ inputs.
+
+Thus $DP_t b\to H$ in local $L^1$. Apply the chain rule to $\chi(P_t b)$, test against $\eta$ and let $t\downarrow0$. Boundedness and convergence in measure of the multipliers suffice. This proves \eqref{iw:ch} on the core. Use \eqref{iw:boch} and graph approximation to finish.
+\end{proof}
+
+\section{A local estimate for the resolvent}
+
+Fix $a\in(1,2)$ sufficiently close to two that $N(2/a-1)<1$, and let $a'=a/(a-1)$. For $G\in L^2$ supported in a fixed bounded ball $B$ and $v=(\lambda-\Delta)^{-1}G$ with $\lambda>0$ as in Section 2, we have
+\begin{equation}\label{iw:res}
+       \|v\|_{a',B}+\|\nabla v\|_{a',B}\le C_B\|G\|_{a,B}.
+\end{equation}
+For $t\le1$ the absolute kernels of $P_t$ and $\sqrt t\,\nabla P_t$, restricted to $B\times B$, are bounded by $C_B t^{-N/2}$. They also have bounded integrals in both variables, by the Gaussian estimates and doubling on bounded regions. Interpolate the resulting $L^1$ to $L^\infty$ bounds with the $L^2$ bounds, using the scalar kernel majorants. This gives
+\[
+ \|P_tG\|_{a',B}+\sqrt t\|\nabla P_tG\|_{a',B}
+                  \le C_B t^{-\frac N2(2/a-1)}\|G\|_{a,B}.
+\]
+For $t\ge1$ use a quarter unit of heat at both ends. The first part maps $L^a(B)$ into global $L^2$ by the bounded diagonal at time $1/2$ on $B$. The last part maps $L^2$ into bounded functions with bounded gradients on $B$ by heat bounds. Use $L^2$ contraction in between. Integrating against $e^{-\lambda t}$ proves \eqref{iw:res}.
+
+\clearpage
+\section{From the logarithm to a first negative power}
+
+We first show $e^{\gamma|W|}\in L^1_{\loc}$ on each bounded region for some $\gamma>0$ allowed to depend on the region. This step avoids any a priori power estimate on $1/w$.
+
+For a cutoff $\eta$ supported in $B$ put $f=\chi(W)$ and use Lemma~\ref{iw:chain} with $v=(\lambda-\Delta)^{-1}(\eta f)$. Then
+\begin{equation}\label{iw:base}
+  \|\eta f\|_2\le C\|\eta\chi'(W)\|_2
+              + C_B\|(|\eta|+|\nabla\eta|) f\|_{a,B}.
+\end{equation}
+Indeed expand $\|\eta f\|_2^2$ by testing against $(\lambda-\Delta)v$. The first term uses $\|\delta v\|_2\le C\|\eta f\|_2$ by \eqref{iw:boch}. The value and cutoff terms use \eqref{iw:res} and $\|\eta f\|_a\le C_B\|\eta f\|_2$. Divide by $\|\eta f\|_2$ if positive. The constants are independent of $\eta,\chi$.
+
+First suppose $W\in L^{2t}_{\loc}$ with $t\ge1$. Take $s=\min(t+1,2t/a)$ and use $\chi(z)=\min(|z|^s,L)$, with smooth approximation. One can smooth the scalar clipping from below the threshold, so the derivative limit is zero at equality and its magnitude is bounded by $s|z|^{s-1}$. The right side of \eqref{iw:base} stays bounded as $L\to\infty$. Thus $W\in L^{2s}_{\loc}$. Starting at $t=1$ and iterating proves every finite local moment.
+
+Now use $\eta^j$ in \eqref{iw:base}, $0\le\eta\le1$ fixed, and let $\chi$ tend to $|z|^j$ for integers $j\ge2$. Write $1/m=1/a-1/2$. The value and cutoff term is bounded by
+\[
+       C_{B,\eta}(1+j)\|W\|_{m,B}
+                   \|(\eta W)^{j-1}\|_2
+\]
+by H\"older. The derivative term is at most $C j\|(\eta W)^{j-1}\|_2$. Hence $\|(\eta W)^j\|_2\le C_{B,\eta,W}^j j!$. Expand the exponential on the region where $\eta=1$ and use Cauchy--Schwarz there. This proves the assertion.
+
+\clearpage
+\section{The endpoint for inverse densities}
+
+\begin{proof}[Proof of Theorem~\ref{iw:inverse} for the upper estimate]
+Fix $0<p\le q/2$ and put
+\[
+ F=e^{-pW},\qquad f=\min(F,L),\qquad g=F1_{\{F<L\}},\qquad
+       c=1-pk/N\ge p C_0 .
+\]
+In the last inequality there is equality precisely at $p=q/2$. For a nonnegative compactly supported Lipschitz cutoff $\eta$ in $B$ put
+\[
+          G=\eta(f-pk g/N),\qquad v=(\lambda-\Delta)^{-1}G .
+\]
+Lemma~\ref{iw:chain} with the clipped exponential yields
+\[
+       \int G\Delta v\,\dd\mu
+          =p\int\eta g Rv\,\dd\mu
+                        -\int f\ip{\nabla\eta}{\nabla v}\,\dd\mu .
+\]
+One can again smooth the clipping from below the threshold in the variable $F$. In particular the factor multiplying $Rv$ vanishes on the discarded tail. Use \eqref{iw:center} and \eqref{iw:res} to get
+\begin{equation}\label{iw:sharp}
+   \|G\|_2^2
+    \le p C_0 \|\eta g\|_2\|G\|_2+C_{B,\eta}\|f\|_{a,B}^2 .
+\end{equation}
+Here both the term with $\lambda v$ and the cutoff error are estimated in dual exponents $a,a'$, using $|G|\le\eta f$. In particular there is no lower-order term involving $\|G\|_2$.
+
+If $p<q/2$, use $G\ge c\eta f\ge c\eta g$. Whenever $F\in L^a(B)$, absorption bounds $\|\eta f\|_2$ independently of $L$. Thus $F\in L^2$ on a smaller ball. Section 5 starts this argument for small $p$. Each step increases the allowable power by a factor $2/a>1$ up to any prescribed subcritical $p$. For a given inner ball use finitely many nested cutoffs inside a larger ball. Consequently $1/w$ belongs locally to every positive power strictly below $q$.
+
+At $p=q/2$ the last term in \eqref{iw:sharp} is now uniformly bounded. Twice the product on the right is at most $c^2\|\eta g\|_2^2+\|G\|_2^2$. Hence
+\[
+     L^2\int_{\{F\ge L\}}\eta^2\,\dd\mu
+            =\|G\|_2^2-c^2\|\eta g\|_2^2\le C_{B,\eta,W}.
+\]
+This is the claimed weak estimate. Sharpness is proved in Section 10.
+\end{proof}
+
+\clearpage
+\section{Balls retaining the essential dimension}
+
+Call $B_r(x)$ good at tolerance $\sigma>0$ if
+\begin{equation}\label{iw:good}
+ \mu\{z\in B_r(x): 1/w(z)\ge \sigma f_r(x)\}
+                             \ge\sigma\mu(B_r(x)).
+\end{equation}
+This is a measurable condition. We need it only for the ambient space in which the estimates are being proved.
+
+\begin{lemma}\label{iw:dim}
+Suppose $r_i\downarrow0$ and $B_{r_i}(x_i)$ fails \eqref{iw:good} with tolerances tending to zero. With distances divided by $r_i$ and measures by $\mu(B_{r_i}(x_i))$, every pointed measured limit has essential dimension strictly smaller than $d$. A point is allowed, with dimension zero.
+\end{lemma}
+\begin{proof}
+The rescaled density equals $f_{r_i}(x_i)w$. Thus it tends to infinity in measure on the rescaled unit ball. The limiting dimension is at most $d$ by \cite[Theorem~2.6]{BPSmap}. Suppose it equals $d$. Choose a regular point in the interior of the limiting unit ball and take a sequence of small scales there tending to zero. By a diagonal choice of these scales on the approximants, after a second rescaling we have convergence to normalized Euclidean $d$-space and still have divergence of the densities in measure on the new unit ball.
+
+Here are the details of the last choice. At each fixed small second radius $s$, take centers converging to that regular point. The masses of their $s$-balls in the first normalization are bounded below by a positive constant depending on $s$. The second scaling factor for the density is $s^d$ divided by this mass and is at least $s^d$ since the ball lies in the original unit ball. For each selected $s$ take an index large enough that the second density is above the prescribed increasing threshold except on the prescribed vanishing fraction. At the same time arrange convergence on an increasing list of bounded regions in the second units.
+
+Write $\mu_i$ for the resulting measures. Use $d$ harmonic functions $u_i$ converging to the Euclidean coordinates on the radius-three balls, first working on larger balls \cite[Corollary~4.12]{arXiv-1703.04939}. On unit balls their gradients are uniformly bounded and their Gram matrices $G_i$ converge to $I$ in measure by \cite[Theorem~4.4]{arXiv-1703.04939} and polarization. The Hessians are bounded in $L^2$ by Bochner with an interior cutoff. Equivalently one may test with the square of a Lipschitz cutoff and absorb the product of the Hessian, the bounded gradient and the cutoff gradient.
+
+\clearpage
+Choose $0\le\psi_i\le1$ equal to a spatial Lipschitz cutoff on $B_1$ times a smooth cutoff in $G_i$ near $I$. Take the first equal to one on $B_{1/2}$, supported in $B_{3/4}$, and the second equal to one on a smaller neighborhood. The measures
+\[
+                            \nu_i=(u_i)_*(\psi_i\mu_i)
+\]
+have mass bounded below. Each coordinate derivative in $\R^d$ is a measure of uniformly bounded variation. Indeed integrate by parts against
+\[
+         \psi_i\sum_l (G_i^{-1})_{jl}\nabla u_i^l
+\]
+for the $j$-th derivative. Extend the coefficient by zero outside the invertible region. The divergence is bounded in $L^1$ by the product rule, the Hessian bounds and harmonicity. The chain rule gives precisely the required Euclidean derivative.
+
+For a smooth compactly supported probability mollifier $\rho_h$ at radius $h$, the derivative bound gives
+\[
+                  \|\nu_i-\rho_h*\nu_i\|_{\rm TV}\le C h .
+\]
+Indeed test against smooth functions of supremum norm at most one and integrate their translations along line segments using the derivative measures. Also $\|\rho_h*\nu_i\|_\infty\le C h^{-d}$. Thus sets of vanishing Lebesgue measure have vanishing $\nu_i$-mass.
+
+On the other hand there are subsets of $B_1$ carrying all but $o(1)$ of $\mu_i|_{B_1}$ and having $\cH^d$-measure tending to zero. Intersect the reduced regular sets with the high-density sets and use $\cH^d=\mu_i/w_i$ there. One may take compact subsets by inner regularity. Their images have Lebesgue measure tending to zero by the uniform Lipschitz bound on a neighborhood of the supports, and carry all but $o(1)$ of $\nu_i$. This is a contradiction.
+\end{proof}
+
+\paragraph{Role of the projection.}
+Only a fixed positive fraction of the ball is needed. The compactness of the projected measures excludes concentration on small Euclidean images. Weak convergence of those measures alone would allow such concentration. This is the local projection argument used also in Chapter 9 of the threefold manuscript.
+
+\clearpage
+\section{A covering argument by dimension}
+
+\begin{proof}[Proof of Theorem~\ref{iw:cover} for the upper estimates]
+Fix $N$ and induct on the essential dimension, simultaneously for all complete spaces and all finite lower curvature bounds. The case of a point is immediate. For $d=N$ the conclusion follows from local Bishop comparison and packing. Let $d<N$ and put $D_0=0$. The numbers $D_j$ are strictly increasing for $0\le j\le d$, since
+\[
+          (N-j)q_j=\frac{2N}{1+\sqrt{j(N-1)/(N-j)}}
+\]
+strictly decreases. Here $q_j$ is \eqref{iw:q} at dimension $j$.
+
+\paragraph{Uniform covering of spaces of smaller dimension.}
+Fix $D_{d-1}<A<D_d$. For every complete $\RCD(0,N)$ space of essential dimension at most $d-1$,
+\begin{equation}\label{iw:unif}
+                  N_\rho(\overline B_1(o))\le C_A\rho^{-A},
+                              \qquad 0<\rho<1
+\end{equation}
+with the same constant. To prove this, take the family of all such pointed spaces with unit ball mass one, including points. It is compact for pointed measured convergence by volume comparison, stability and \cite[Theorem~2.6]{BPSmap}. The induction hypothesis gives an upper Minkowski dimension strictly below $A$ on every bounded ball of each member. Thus each closed unit ball has a cover by $m$ balls of some radius $b<1/2$ with $m b^A<1$. This persists in a neighborhood by leaving a margin in the radii. Indeed every converging sequence of points from the closed unit balls limits to a point of the limiting closed unit ball.
+
+Take finitely many such neighborhoods, with smallest radius $b_*>0$. The family is closed under recentering and rescaling with renormalization. Repeat the resulting finite choices of covers on each ball until reaching radii at most $\rho$. The sum of the $A$-powers of the radii never increases, and terminal radii are at least $b_*\rho$. This proves \eqref{iw:unif}.
+
+Fix a large integer $L$. At sufficiently small $r$, every ball failing \eqref{iw:good} at a fixed sufficiently small tolerance $\sigma_L$ has a cover by at most $C L^A$ balls of radius $r/L$, with $C$ independent of $L$. Otherwise let $r$ and the tolerance tend to zero for that $L$. After normalization the pointed limit is $\RCD(0,N)$ with smaller dimension by Lemma~\ref{iw:dim}. Apply \eqref{iw:unif} at radius $1/(2L)$ and transfer the cover back.
+
+\clearpage
+\paragraph{The integral recurrence.}
+Fix a ball $B$ and work inside a larger ball $B'$ leaving a collar of width three. Constants in this argument can depend on this choice. For $E\subset B'$ Borel write $E_s=\{z:\di(z,E)<s\}$ and
+\[
+     I_b(E,r)=\int_E f_r^b\,\dd\mu,\qquad
+     J_b(r)=\int_{B'} \min(1/w,C_* r^{-k})^b\,\dd\mu .
+\]
+Here $C_*$ is large enough by the local lower bound $\mu(B_r)\ge c r^N$ for $0<r\le1$. We use $1\le b\le 2$. For $E_{2r}\subset B'$ we have
+\begin{equation}\label{iw:rec}
+ I_b(E,r/L)\le C_L J_b(r)+
+          C L^{A-d+k(b-1)} I_b(E_r,r)
+\end{equation}
+at all sufficiently small $r$, where the second constant is independent of $L,b$.
+
+To verify this, put $s=r/L$ and integrate $\fint_{B_r(x)}f_s^b\,\dd\mu$ in $x\in E_r$. This controls the left side by Fubini and doubling, since $B_r(y)\subset E_r$ for $y\in E$. For $y\in B_r(x)$, Bishop comparison gives
+\[
+                    f_s(y)\le C L^k f_r(x).
+\]
+At good centers the $b$-th power of $f_r(x)$ is bounded by a constant depending on $\sigma_L$ times the average of $\min(1/w,C_* r^{-k})^b$ over $B_r(x)$. Indeed on the prescribed fraction both arguments are at least $\sigma_L f_r(x)$. Integrate these averages by Fubini and doubling for the first term.
+
+On a bad ball use the cover above. Each covering ball $B_s(z)$ satisfies $\int_{B_s(z)} f_s\,\dd\mu\le C s^d$ by doubling. Therefore
+\[
+ \fint_{B_r(x)} f_s^b\,\dd\mu
+      \le (C L^k f_r(x))^{b-1}\frac{C L^A s^d}{\mu(B_r(x))}
+      \le C L^{A-d+k(b-1)} f_r(x)^b .
+\]
+This proves \eqref{iw:rec}. The power $k$ from Bishop comparison is used only on the excess over the first power of $f_s$ in the bad-ball term.
+
+\clearpage
+\paragraph{Iteration.}
+For $q>1$ we have $D_d=d$. Choose $b>1$ close enough to one that $b<q$ and $A-d+k(b-1)<0$. Theorem~\ref{iw:inverse} gives $J_b(r)\le C_{B',b}$. Fix $L$ so large that the coefficient of $I_b$ is at most $1/2$. Iteration gives
+\begin{equation}\label{iw:ui}
+                  \sup_{0<r\le1} I_b(B,r)<\infty .
+\end{equation}
+Indeed start with any small radius and increase it by $L$ until the next step would exceed a fixed small cutoff. At the last radius local Bishop comparison gives a uniform bound since it lies in a fixed interval away from zero. The enlargements of $B$ sum to at most twice the cutoff.
+
+For $q\le1$ take $b=1$, put $\xi=D_d-d=k(1-q)$ and use the distribution function of $1/w$ in Theorem~\ref{iw:inverse}. Then
+\[
+        J_1(r)\le
+        \begin{cases}
+           C\log(2/r),& q=1,\\
+           C r^{-\xi},& q<1 .
+        \end{cases}
+\]
+Multiply \eqref{iw:rec} by $(r/L)^\xi$. The coefficient of $r^\xi I_1(E_r,r)$ is at most $C L^{A-D_d}$, again at most $1/2$ for $L$ sufficiently large. The same iteration gives $I_1(B,r)\le C\log(2/r)$ or $C r^{-\xi}$, respectively.
+
+Finally take a maximal $r$-separated set in $B$. Its $r$-balls cover and the $r/3$-balls are disjoint. Each latter ball contributes at least $c r^d$ to the integral of $f_r$ by doubling. Apply the integral estimates on a slightly larger bounded ball. This completes the induction.
+\end{proof}
+
+\section{Finite scales, Hausdorff measure and the spectrum}
+
+\begin{proof}[Proof of Theorem~\ref{iw:regular}]
+We already have \eqref{iw:ui} for some $b>1$. The claimed bounds on Hausdorff measure and spectral growth use just this input.
+
+The covering estimate gives locally finite $\cH^d$. For a compact $\mu$-null set $E$ the same packing bounds its Hausdorff content at scale $2r$ by $C I_1(E_r,r)$. This tends to zero by \eqref{iw:ui} and H\"older, since $\mu(E_r)\to0$. Inner regularity gives $\cH^d(X\setminus\cR_d^*)=0$. For compact $X$, the uniform integrability of $f_r$ gives convergence of the integrals to $\cH^d(X)/\omega_d$. Apply \cite[Theorem~4.3]{arXiv-1701.03906}.
+
+\clearpage
+\paragraph{The full subcritical range at positive radii.}
+It remains to improve the uniform integrability bound when $k>0$ and $q>1$. Put $\alpha=N-kq=d-k(q-1)$. Then
+\[
+                       D_{d-1}\le \alpha .
+\]
+Indeed $N-(N-j)q_j$ is strictly increasing for $1\le j\le d$, and $k(q-1)\le 1$. For the latter inequality, evaluating the quadratic in Section 1 at $1+1/k$ gives
+\[
+ k(1+1/k)((d-1)(1+1/k)+4)-4N=(d-1)(k+1/k-2).
+\]
+For $d=1$ one has $\alpha=0=D_0$. Equality in the dimension bound can occur only when $d=1$ or $k=1$.
+
+Thus for $1<p<q$ choose $D_{d-1}<A<d-k(p-1)$ and repeat \eqref{iw:rec} with $b=p$. The proof applies to every fixed finite $p$, allowing constants to depend on it. This proves the strong estimates.
+
+\paragraph{Uniform weak bounds.}
+Suppose $d\ge2$ and $k\ne1$. Choose $D_{d-1}<A<\alpha$. In the recurrence use
+\[
+              I(E,r,T)=\int_E f_r 1_{\{f_r>T\}}\,\dd\mu.
+\]
+At a good center contributing to the smaller-scale integral one must have $f_r(x)>T/(C L^k)$. Thus the same fraction of the ball as before satisfies $1/w>c_L T$ and $1/w\ge \sigma_L f_r(x)$. On bad balls keep the threshold $T/(C L^k)$ at the center. This gives
+\[
+ I(E,r/L,T)\le C_L\int_{B'}\frac{1_{\{1/w>c_L T\}}}{w}\,\dd\mu
+             + C L^{A-d} I(E_r,r,T/(C L^k)).
+\]
+The first term is at most $C'_L T^{1-q}$ by Theorem~\ref{iw:inverse}. Multiplication by $T^{q-1}$ and taking the supremum in $T>0$ gives coefficient $C' L^{A-\alpha}$ on the other term, with $C'$ independent of $L$. Fix $L$ so this is less than $1/2$ and apply the same iteration. Each supremum is finite at a fixed scale by volume comparison. Since
+\[
+              T^q\mu(B\cap\{f_r>T\})\le T^{q-1} I(B,r,T),
+\]
+this proves the remaining assertion. The supremum is outside the integral throughout.
+\end{proof}
+
+\clearpage
+\section{Examples at the inverse-density threshold}
+
+For $d=1$ the interval $[0,1]$ with density $x^{N-1}$ is $\RCD(0,N)$ by approximation on $[\eps,1]$ and \cite[Theorem~4.4]{arXiv-2502.20998}. Its inverse density has exact weak exponent $N/(N-1)=q$.
+
+Let $d\ge2$ and $k=N-d\ge1$. Write $l=d-1$. Choose $a\ge0$ and $b,c$ by
+\[
+     k=\frac{(1+(d+1)a)^2}{1+2a-l a^2},\qquad
+          b=1+(d+1)a,\quad c=b-l a=1+2a .
+\]
+The quotient increases strictly from one to infinity on $[0,1/(\sqrt d-1))$, by differentiation. Then
+\[
+      c=l a^2+b^2/k,\qquad
+           q=\frac{1+c}{b}=\frac{2(1+a)}{1+(d+1)a}.
+\]
+For the latter equality with \eqref{iw:q} substitute in the quadratic in Section 1.
+
+On $(0,\pi)\times S^l$ take the metric and measure
+\begin{equation}\label{iw:model}
+       g=\dd u^2+h(u)^2g_{S^l},\qquad h(u)=\delta(\sin u)^{-a},
+       \qquad \dd\mu=(\sin u)^b\,\dd\vol_g ,
+\end{equation}
+with fixed $\delta>0$ and the unit round metric. Use the metric completion, assigning zero measure to the added set. The eigenvalues of the $N$-Bakry--\'Emery tensor in the radial and unit spherical directions are respectively
+\[
+              c,\qquad -a+a(c-1)\cot^2 u+(l-1)h(u)^{-2}.
+\]
+Indeed $h'/h=-a\cot u$. The radial component of ordinary Ricci is $-l h''/h$ and the tangential component is $(l-1)h^{-2}-h''/h-(l-1)(h'/h)^2$. Subtract $\Hess\log w+k^{-1}\dd\log w\otimes\dd\log w$ with $w=(\sin u)^b$. The radial coefficient of $\cot^2 u$ vanishes by the equation for $c$.
+
+In particular the synthetic lower bound can be taken to be $-a$. If $l\ge2$ one can attain a nonnegative lower bound by taking $\delta$ sufficiently small. For $a>0$ the cotangent term already suffices near the ends and the last term suffices on the remaining compact interval.
+
+\clearpage
+\paragraph{Completion.}
+The domains $\eps\le u\le\pi-\eps$ with intrinsic distances have convex boundary, since the outward logarithmic derivatives of $h$ are nonnegative at both ends. By \cite[Theorem~4.4]{arXiv-2502.20998} each domain satisfies the stated curvature-dimension bound. Clamping $u$ to this interval is length nonincreasing and moves points at most $\eps$, so the inclusions are isometric, the completion is compact and the domains converge to it. The measures converge since $\mu$ in product coordinates has radial factor $(\sin u)^c$. Stability proves the assertion about the completion.
+
+\paragraph{Sharpness.}
+The interior is smooth of full measure. As $T\to\infty$,
+\[
+          \mu\{w^{-1}>T\}\asymp T^{-(1+c)/b}=T^{-q}.
+\]
+This proves optimality for Theorem~\ref{iw:inverse}. At $q\le1$ the ordinary volume has infinite integral near the ends because $la\ge1$. Thus the finite regular Weyl asymptotic fails by \cite[Theorem~4.2]{arXiv-1701.03906}. At $q<1$ the added end has Hausdorff dimension $l(1+a)>d$. Indeed points at small spherical distance $s$ on one end have distance comparable to $s^{1/(1+a)}$. Use a path via this height for the upper bound. A path reaching height $u$ near the end costs at least the radial excursion and at least $c_1 s u^{-a}$ in angular length. Paths leaving that neighborhood cost a fixed positive amount. This comparison also identifies the end with the sphere, by taking limits of radial segments and using compactness of $S^l$.
+
+\paragraph{Critical growth.}
+When $la=1$, let $2r<u<u_0$ for fixed small $u_0$. A radius-$r$ ball stays in a radial band of width $2r$ and its spherical projection has radius at most $C r u^a$. Thus
+\[
+           \mu(B_r(x))\le C r^d u^b,\qquad
+           \int f_r\,\dd\mu\ge c_1\int_{2r}^{u_0}u^{-1}\,\dd u .
+\]
+Since any radius-$r$ ball has $f_r$ integral at most $C r^d$, this gives the matching lower covering bound. The diagonal Gaussian bounds also give heat trace of order $t^{-d/2}\log(1/t)$ by the integral estimates in Section 8.
+
+\clearpage
+\section{The same test for angular covolume}
+
+This section concerns a distinct density from a finer scale. It gives the link with Proposition 20.3 of the proposed smooth threefold argument, specifying the geometric hypotheses used here. Work with a probability measure and a self-adjoint Laplacian with spectral gap off constants. Suppose a linear field of symmetric six-dimensional matrices $S(v)$ on its domain satisfies
+\[
+               \tr S(v)=\Delta v,\qquad
+               \|S(v)\|_{2,\HS}\le\|\Delta v\|_2 .
+\]
+Let $V$ be a measurable three-plane and $U\subset V$ an $r$-plane for $r=1,2$. Let $w,A$ be positive finite functions with $w$ bounded. In the application $V$ is vertical, $U$ is the angular space, $A$ is the covolume of its lattice and $w$ is the base density.
+
+Suppose for $z=\alpha\log w-\beta\log A$ and all bounded smooth $\chi$ with bounded derivative one has
+\begin{equation}\label{iw:angle}
+      \int\chi(z)\Delta v\,\dd\mu
+       =-\int\chi'(z)(\alpha\Pi_V-\beta\Pi_U):S(v)\,\dd\mu .
+\end{equation}
+Here $\Pi$ denotes orthogonal projection. This is the integrated chain identity of Lemma 20.2 there. It requires a geometric proof.
+
+\begin{proposition}\label{iw:ellipse}
+If
+\[
+          6\left(\alpha-\tfrac12-\tfrac r3\beta\right)^2
+                    +\tfrac53 r(3-r)\beta^2\le\tfrac{15}2 ,
+\]
+then $e^z\in L^{2,\infty}$. In particular both $A$ and $w/A$ belong to weak $L^3$.
+\end{proposition}
+\begin{proof}
+Write $T=\alpha\Pi_V-\beta\Pi_U$, $a=\tr T/6$ and let a subscript zero denote trace-free parts. Since $|T|^2=3\alpha^2-2r\alpha\beta+r\beta^2$ and $\tr T=3\alpha-r\beta$, the inequality is equivalent to
+\[
+             \tfrac56|T_0|^2\le(1+a)^2 .
+\]
+Throughout the ellipse $1+a>0$ since $a=\tfrac12(\alpha-r\beta/3)$ and $|\alpha-1/2-r\beta/3|\le\sqrt5/2$. Also $\|S(v)_0\|_2\le\sqrt{5/6}\,\|\Delta v\|_2$.
+
+\clearpage
+Take $f=\min(e^z,L)$ and $g=e^z1_{\{e^z<L\}}$. Smooth approximation in \eqref{iw:angle} gives
+\[
+       \left|\int(f+a g)\Delta v\,\dd\mu\right|
+                        \le (1+a)\|g\|_2\|\Delta v\|_2.
+\]
+As in Section 6 the clipping can be smoothed from below. Test with a solution for the mean-zero part of $f+a g$. Its variance is at most $(1+a)^2\|g\|_2^2$. Its second moment is exactly this quantity plus $L^2\mu\{e^z\ge L\}$. Thus
+\[
+ L^2\mu\{e^z\ge L\}\le C M(L)^2,\qquad
+   M(L)=\int f\,\dd\mu,\quad C=\max(1,1+a)^2 .
+\]
+Now $M$ is Lipschitz and $(1/M)'\ge-C/L^2$ almost everywhere. Integrate from a large $L_0$ with $C M(L_0)<L_0$. Such a choice exists by dominated convergence applied to $f/L$. Hence $M$ is bounded and the estimate is of weak type two.
+
+For $\beta=\pm3/2$, use $\alpha=(1\pm r)/2$ with the same sign. This gives weak $L^2$ for
+\[
+                  w^{(1+r)/2}/A^{3/2},\qquad
+                  w^{(1-r)/2} A^{3/2}.
+\]
+Multiplying by the bounded factors $w^{(2-r)/2}$ and $w^{(r-1)/2}$ gives $(w/A)^{3/2}$ and $A^{3/2}$, as required.
+\end{proof}
+
+\paragraph{Scope.}
+The application in Chapter 20 only needs $w/A\in L^2$. The argument above checks the implication from \eqref{iw:angle} and the matrix bounds. It does not identify a translation lattice in a geometric limit or supply the chain identity for that lattice. Theorems~\ref{iw:inverse}--\ref{iw:cover} concern the intrinsic rectifiable density and use no assumptions on angular data.
+\clearpage
+
+\begin{thebibliography}{99}\small\raggedright
+
+\bibitem{arXiv-1703.04939} L. Ambrosio and S. Honda, \emph{Local spectral convergence in $\RCD^*(K,N)$ spaces}, \href{https://arxiv.org/abs/1703.04939}{arXiv:1703.04939}.
+
+\bibitem{arXiv-1701.03906} L. Ambrosio, S. Honda and D. Tewodrose, \emph{Short-time behavior of the heat kernel and Weyl's law on $\RCD^*(K,N)$-spaces}, \href{https://arxiv.org/abs/1701.03906}{arXiv:1701.03906}.
+
+\bibitem{arXiv-2409.11177} S. Borza and K. Tashiro, \emph{Curvature-dimension condition of sub-Riemannian $\alpha$-Grushin half-spaces}, \href{https://arxiv.org/abs/2409.11177}{arXiv:2409.11177}.
+
+\bibitem{arXiv-1804.07128} E. Bruè and D. Semola, \emph{Constancy of the dimension for $\RCD(K,N)$ spaces via regularity of Lagrangian flows}, \href{https://arxiv.org/abs/1804.07128}{arXiv:1804.07128}.
+
+\bibitem{BPSmap} E. Bruè, E. Pasqualetto and D. Semola, \emph{Rectifiability of $\RCD(K,N)$ spaces via $\delta$-splitting maps}, \href{https://arxiv.org/abs/2001.07911}{arXiv:2001.07911}.
+
+\bibitem{arXiv-2208.13962} X. Dai, S. Honda, J. Pan and G. Wei, \emph{Singular Weyl's law with Ricci curvature bounded below}, \href{https://arxiv.org/abs/2208.13962}{arXiv:2208.13962}.
+
+\bibitem{arXiv-1407.0809} N. Gigli, \emph{Nonsmooth differential geometry. An approach tailored for spaces with Ricci curvature bounded from below}, \href{https://arxiv.org/abs/1407.0809}{arXiv:1407.0809}.
+
+\bibitem{arXiv-1412.0441} B.-X. Han, \emph{Ricci tensor on $\RCD^*(K,N)$ spaces}, \href{https://arxiv.org/abs/1412.0441}{arXiv:1412.0441}.
+
+\bibitem{arXiv-2502.20998} S. Honda and S. Sun, \emph{From almost smooth spaces to $\RCD$ spaces}, \href{https://arxiv.org/abs/2502.20998}{arXiv:2502.20998}.
+
+\bibitem{arXiv-2302.09494} A. Iwahashi, Y. Kitabeppu and A. Yonekura, \emph{One dimensional $\RCD$ spaces always satisfy the regular Weyl's law}, \href{https://arxiv.org/abs/2302.09494}{arXiv:2302.09494}.
+
+\bibitem{arXiv-1407.5289} R. Jiang, H. Li and H. Zhang, \emph{Heat kernel bounds on metric measure spaces and some applications}, \href{https://arxiv.org/abs/1407.5289}{arXiv:1407.5289}.
+
+\bibitem{arXiv-2106.03967} J. Pan and G. Wei, \emph{Examples of Ricci limit spaces with non-integer Hausdorff dimension}, \href{https://arxiv.org/abs/2106.03967}{arXiv:2106.03967}.
+
+\bibitem{arXiv-2610.41449} T. Ren, \emph{The regular set of Ricci limit spaces}, \href{https://arxiv.org/abs/2610.41449}{arXiv:2610.41449}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,190 @@
+Number	Type	Chapter source	Statement lines	Printed page	Local check	Topological index	Direct prerequisites	Direct dependents	Earlier steps required	Downstream steps	Second local reading	Frozen proof	With recorded repairs	Frozen defects	Remaining defects	Unchecked proof items	Source issues and pending checks	Named premises retained	Named premises discharged	Retained on some route	Discharged on some route
+1.1	Theorem	intro.tex	63-65	1	input	305	1.Marking 1.Chambers 1.Good3 1.Hull	25.Cone	33	7	conditional	reconstructed	reconstructed			0	0	A B Cdegree Csign		A B Cdegree Csign	
+1.2	Lemma	intro.tex	83-90	2	holds	8	1.Volume 1.Chambers	1.Prime 1.4 1.Dual 2.NefMove 3.1	3	39	holds	reconstructed	reconstructed			0	0				
+1.3	Proposition	intro.tex	110-112	3	detail	296	1.Wall 1.Bounded	1.Level 1.Contact	15	19	holds	reconstructed	reconstructed			0	0				
+1.4	Lemma	intro.tex	146-154	4	holds	17	1.Degree 1.Wall 1.2 1.Prime	1.Dom 3.2	9	31	conditional	reconstructed	reconstructed			0	0	B		B	
+1.5	Proposition	intro.tex	297-302	7	holds	306	1.Volume 1.Marking 1.Positive 1.Degree 1.Differential 1.Free 1.Fixed 1.Bounded	1.6	15	1	holds	reconstructed	reconstructed			0	0				
+1.6	Corollary	intro.tex	315-317	8	holds	307	1.5		16	0	holds	reconstructed	reconstructed			0	0				
+2.1	Lemma	flat.tex	41-43	11	holds	25	1.Degree	2.SlopeZero 2.Factors 2.Norm 25.Substitute	5	34	holds	reconstructed	reconstructed			0	0				
+2.2	Lemma	flat.tex	53-55	11	holds	33	2.Sections	2.Factors	3	29	holds	reconstructed	reconstructed			0	0				
+2.3	Proposition	flat.tex	97-103	12	detail	39	1.Degree 2.RealPrime 2.Minors 2.Weight	3.Prime	16	24	holds	reconstructed	reconstructed			0	0				
+2.4	Lemma	flat.tex	143-152	13	detail	42	2.Incidence 2.LocalDegree	2.Branch	2	18	detail	reconstructed	reconstructed			0	0				
+2.5	Lemma	flat.tex	181-192	15	holds	46	2.Monomial 2.Thickening	2.Estimate 2.6	2	13	holds	reconstructed	reconstructed			0	0				
+2.6	Proposition	flat.tex	226-228	16	detail	61	2.5 2.Reduction 2.Blowup 2.XBlowup 2.Estimate	2.10 25.Substitute	26	11	detail	reconstructed	reconstructed			0	0				
+2.7	Lemma	flat.tex	237-239	16	detail	50	1.Positive 1.Good3 2.Reduction 2.Moving	2.Growth 2.Fibres	5	21	detail	reconstructed	reconstructed			0	0				
+2.8	Lemma	flat.tex	258-260	17	detail	57	2.Growth 2.Branch 2.Orbit 2.Big	2.Blowup	16	14	detail	reconstructed	reconstructed			0	0				
+2.9	Lemma	flat.tex	309-312	18	detail	64	2.Terminal 2.Curves	2.Discrete	6	12	holds	reconstructed	reconstructed			0	0				
+2.10	Lemma	flat.tex	330-332	19	detail	67	1.Chambers 2.6 2.Discrete 2.NefMove	25.Cone 25.Substitute	37	10	holds	reconstructed	reconstructed			0	0				
+3.1	Proposition	fc.tex	87-96	20	holds	68	1.Degree 1.2 1.Dual	8.High 25.Lattices	10	21	holds	reconstructed	reconstructed			0	0				
+3.2	Theorem	fc.tex	105-115	20	holds	70	1.Prime 1.4 3.Prime	8.High 8.3 25.Bound 25.Hull 25.Cone 25.Substitute	23	22	holds	reconstructed	reconstructed			0	0		B		B
+4.1	Theorem	pri.tex	30-37	21	holds	86	4.Restrict 4.Geometry 4.3 4.Projection 4.4	5.4 7.3 7.Annuli 7.FixedShell 7.Shell 7.Overlap 7.Supremum 10.Balls 10.One 10.1 25.Balls	12	131	holds	reconstructed	reconstructed			0	0				
+4.2	Lemma	pri.tex	50-56	21	holds	78	4.Geometry	4.3	1	133	holds	reconstructed	reconstructed			0	0				
+4.3	Lemma	pri.tex	67-73	22	holds	80	4.Geometry 4.2 4.Cocycle	4.1	4	132	detail	reconstructed	reconstructed			0	0				
+4.4	Lemma	pri.tex	107-116	23	detail	85	4.Cone 4.Projection 4.Limit 4.Primitive	4.1	6	132	holds	reconstructed	reconstructed			0	0				
+5.1	Theorem	kah.tex	35-51	25	detail	119	5.Potential 5.Solve 5.9 5.Separate 5.Lift	7.Good 7.1	44	101	detail	reconstructed	reconstructed			0	2	Primitive		Primitive	
+5.2	Lemma	kah.tex	76-78	26	holds	95	5.Gradient 5.Regular 5.ScalarTools 5.Bochner	5.3 5.Trace 5.6 5.Lipschitz 5.Lift 7.Good 7.Hardy 7.Exterior 7.Global	10	121	detail	reconstructed	reconstructed			0	1				
+5.3	Lemma	kah.tex	90-106	26	holds	96	5.ScalarTools 5.Bochner 5.2	5.Scalar 5.5 5.Iteration 5.Lipschitz 5.8 5.Lift 7.Good 7.8	11	117	detail	reconstructed	reconstructed			0	1				
+5.4	Lemma	kah.tex	124-131	27	holds	97	4.Poincare 4.1 5.Charts 5.ScalarTools	5.5 7.3	17	113	detail	reconstructed	reconstructed			0	0				
+5.5	Lemma	kah.tex	140-148	27	detail	101	4.Projection 5.3 5.4 5.Scalar 5.Trace	5.Iteration 7.Exhaust	26	112	detail	reconstructed	reconstructed			0	1	Primitive		Primitive	
+5.6	Lemma	kah.tex	186-195	29	holds	103	5.Charts 5.2 5.Weighted	5.Edge	12	114	holds	reconstructed	reconstructed			0	1				
+5.7	Proposition	kah.tex	284-291	31	holds	108	5.Minimizer 5.Potential	5.Solve 5.9	33	109	holds	reconstructed	reconstructed			0	1	Primitive		Primitive	
+5.8	Lemma	kah.tex	307-309	31	detail	113	5.ScalarTools 5.3 5.Tangent 5.Solve 5.Lipschitz 5.ProjectCoords	5.9 5.Proper	38	107	detail	reconstructed	reconstructed			0	2	Primitive		Primitive	
+5.9	Lemma	kah.tex	316-318	32	holds	114	5.Potential 5.7 5.Lipschitz 5.8	5.Proper 5.Polynomial 5.Separate 5.1	39	106	holds	reconstructed	reconstructed			0	2	Primitive		Primitive	
+6.1	Lemma	slice.tex	49-55	34	holds	123	6.Packing	6.Oscillation 6.Sard 6.2	2	54	holds	reconstructed	reconstructed			0	0				
+6.2	Proposition	slice.tex	70-81	35	detail	129	6.Packing 6.1 6.Four 6.Oscillation 6.Sard	6.Symplectic	9	51	holds	reconstructed	reconstructed			0	0				
+6.3	Proposition	slice.tex	122-124	36	holds	135	6.Map 6.Side 6.Symplectic 6.Weak		18	0	holds	reconstructed	reconstructed			0	1				
+7.1	Theorem	short2.tex	63-70	38	detail	235	5.1 7.Family 7.NoBad	7.21 8.Unit	141	25	holds	reconstructed	reconstructed			0	6		Primitive		Primitive
+7.2	Lemma	short2.tex	120-123	40	detail	150	7.Family 7.Good 7.Completion 7.Extension 7.Smooth 7.Canonical 7.Charts	7.Link 7.3 7.Stalk 7.Contractible 7.Triangulation 7.5 7.Stratum 7.Pieces 7.9 7.Core 7.Fibres 7.Boxes 7.11 7.MoveSupport 7.Strict 7.12 7.13 7.Shell 7.19	52	95	holds	reconstructed	reconstructed			0	2	Good		Good	
+7.3	Lemma	short2.tex	145-151	42	holds	158	4.1 5.4 7.Family 7.2 7.Link 7.Net	7.Stalk 7.19	56	51	holds	reconstructed	reconstructed			0	2	Good		Good	
+7.4	Lemma	short2.tex	160-167	42	holds	161	7.Family 7.Negative	7.Filling	59	47	holds	reconstructed	reconstructed			0	2				
+7.5	Proposition	short2.tex	180-186	43	detail	166	7.Good 7.2 7.Stalk 7.Triangulation	7.6 7.Metric	59	48	holds	reconstructed	reconstructed			0	2	Good		Good	
+7.6	Lemma	short2.tex	193-195	43	holds	167	7.Family 7.Good 7.5	7.Compare 7.Metric	60	47	holds	reconstructed	reconstructed			0	2	Good		Good	
+7.7	Lemma	short2.tex	216-218	44	holds	171	7.Family 7.Scale 7.Negative 7.Compare 7.Subband 7.PairLimit	7.Metric	70	37	holds	reconstructed	reconstructed			0	2	Good		Good	
+7.8	Proposition	short2.tex	240-242	45	detail	179	5.3 5.Lipschitz 7.Family 7.Good 7.Cone 7.Global	7.Collar	62	53	holds	reconstructed	reconstructed			0	2	Good		Good	
+7.9	Lemma	short2.tex	340-346	49	detail	186	7.Family 7.2 7.Tube 7.Tests 7.Stratum 7.Controlled 7.Pieces	7.13 7.14	58	41	holds	reconstructed	reconstructed			0	2	Good		Good	
+7.10	Proposition	short2.tex	372-379	50	detail	198	7.Family 7.Stratum 7.Core 7.Collar 7.Fibres 7.Filling 7.Split 7.Generation	7.Metric 7.13 7.Cones	95	43	detail	reconstructed	reconstructed			0	3	Good		Good	
+7.11	Lemma	short2.tex	430-432	53	holds	199	7.Family 7.2 7.Triangulation	7.13 7.Cones	54	42	detail	reconstructed	reconstructed			0	2	FourthHomology Good		FourthHomology Good	
+7.12	Lemma	short2.tex	444-446	54	detail	207	7.Good 7.2 7.Stein	7.13	69	36	holds	reconstructed	reconstructed			0	5	Good Zero		Good Zero	
+7.13	Proposition	short2.tex	465-476	54	holds	209	7.2 7.Stratum 7.9 7.10 7.11 7.12 7.Metric	7.17	119	35	holds	reconstructed	reconstructed			0	6	Good OuterData	FourthHomology Zero	Good OuterData	FourthHomology Zero
+7.14	Lemma	short2.tex	490-497	55	detail	213	7.Family 7.Tests 7.9 7.Core 7.Cones 7.Transport 7.Admissible	7.15 7.17	105	39	holds	reconstructed	reconstructed			0	3		Good		Good
+7.15	Lemma	short2.tex	506-513	56	holds	215	7.Family 7.Transport 7.14 7.Dilation	7.16 7.ScaleCone	107	35	holds	reconstructed	reconstructed			0	3				
+7.16	Proposition	short2.tex	525-531	56	holds	216	7.Family 7.Size 7.15	7.18 7.Supremum	110	31	holds	reconstructed	reconstructed			0	3				
+7.17	Lemma	short2.tex	538-545	57	holds	217	7.Family 7.13 7.Transport 7.14	7.18 7.Selection 7.ScaleDetect	124	34	holds	reconstructed	reconstructed			0	6	DyadicData Good	OuterData	DyadicData Good	OuterData
+7.18	Proposition	short2.tex	562-567	57	holds	220	7.Family 7.Tests 7.Size 7.16 7.17 7.Change	7.20	130	28	holds	reconstructed	reconstructed			0	6	Down	DyadicData Good	Down	DyadicData Good
+7.19	Lemma	short2.tex	588-598	58	detail	224	7.2 7.3 7.Size 7.Overlap	7.Selection 7.ScaleDetect	64	33	holds	reconstructed	reconstructed			0	2	Good RegularPeriods		Good RegularPeriods	
+7.20	Proposition	short2.tex	641-647	59	holds	227	7.Tests 7.Change 7.18 7.WeightedBall 7.Selection	7.NoBad 7.21	137	27	holds	reconstructed	reconstructed			0	6	Down		Down	
+7.21	Corollary	short2.tex	688-690	60	holds	237	7.Tests 7.Size 7.20 7.1		142	0	holds	reconstructed	reconstructed			0	6		Down		Down
+8.1	Theorem	reallat.tex	78-87	61	holds	241	8.Unit 8.Rational 8.Transfer	8.3	145	20	holds	reconstructed	reconstructed			0	6				
+8.2	Lemma	reallat.tex	105-111	61	holds	242		8.Tests 10.Scale 24.Scale 25.4	0	54	holds	reconstructed	reconstructed			0	0				
+8.3	Proposition	reallat.tex	141-147	62	holds	247	3.2 8.1 8.Hodge 8.High	10.Geometric 25.5 25.C 25.Lattices	176	19	holds	reconstructed	reconstructed			0	6				
+9.1	Theorem	lengths.tex	62-73	63	holds	277	9.Bounds 9.3 9.Individual	9.2 9.10 18.Last 18.Point 20.Example 20.Product 24.Scale 24.Volume 24.Angle 24.Gap 25.3 25.4	27	144	holds	reconstructed	reconstructed			0	1				
+9.2	Theorem	lengths.tex	79-94	63	holds	279	9.9 9.1 9.Products	18.Last 20.Length 20.Product 23.1 24.Scale 24.Volume 24.Uniform	29	92	holds	reconstructed	reconstructed			0	1				
+9.3	Proposition	lengths.tex	108-114	64	detail	252	9.Bounds 9.Segments 9.Interior 9.Trim	9.4 9.1 9.11 9.Weighted 9.Log 11.Diagonal 11.BMO 11.5 20.Diagonal	4	245	holds	reconstructed	reconstructed			0	0				
+9.4	Corollary	lengths.tex	139-141	64	holds	253	9.3	20.Bounds 21.StripSamples 21.Edges 24.SquareSamples 24.Edges	5	79	holds	reconstructed	reconstructed			0	0				
+9.5	Lemma	lengths.tex	157-164	65	holds	257	9.Bounds 9.Regular	9.Next 9.9 9.11 9.Localize 9.Second	2	206	holds	reconstructed	reconstructed			0	0				
+9.6	Lemma	lengths.tex	173-175	65	detail	264	9.Split 9.Coordinates 9.Line 9.Factor	9.7 9.FiberMass 9.8	8	209	holds	reconstructed	reconstructed			0	1				
+9.7	Lemma	lengths.tex	182-189	66	holds	265	9.Bounds 9.Regular 9.6	9.Volumes 9.FiberMass 9.8 9.Next 9.9 9.11 9.Weighted 9.Log 9.Second	10	208	holds	reconstructed	reconstructed			0	1				
+9.8	Lemma	lengths.tex	204-210	66	detail	271	9.6 9.7 9.Push 9.Volumes 9.FiberMass 9.Selection	9.Next 9.9 9.Log 9.Bounded 9.Second	16	205	holds	reconstructed	reconstructed			0	1				
+9.9	Proposition	lengths.tex	225-236	67	detail	275	9.5 9.7 9.8 9.Next 9.Absolute	9.Individual 9.2	21	146	holds	reconstructed	reconstructed			0	1		Stopping		Stopping
+9.10	Corollary	lengths.tex	280-286	68	holds	280	9.1 9.Products		29	0	holds	reconstructed	reconstructed			0	1				
+9.11	Corollary	lengths.tex	291-293	68	holds	281	9.Bounds 9.3 9.5 9.7 9.Next 9.Absolute 9.Products	18.6 21.Scale	26	75	detail	reconstructed	reconstructed			0	1		Stopping		Stopping
+9.12	Proposition	lengths.tex	303-315	69	detail	288	9.Localize 9.Log 9.Closed 9.Bounded 9.Second	20.Mass 21.Constant	27	67	holds	reconstructed	reconstructed			0	1				
+9.13	Proposition	lengths.tex	337-342	70	holds	291	9.Bounds 9.Profile 9.Grid	17.Profile 25.ChartPaths 25.2	4	52	holds	reconstructed	reconstructed			0	0				
+10.1	Theorem	frame.tex	56-69	71	detail	353	4.1 10.Three 10.Torus 10.Two 10.One		60	0	holds	blocked	reconstructed with changes	10.4 10.Strip>10.4		0	0				
+10.2	Lemma	frame.tex	80-88	72	holds	317	10.Product 10.Resolvent 10.Mixed 10.Linear	10.Frame 10.Bump 10.Harmonic 10.Build 10.Character 10.Support 10.Net 10.Strip 10.4 10.Balls 10.One 16.Axis 16.Strip 19.Ambient 19.Commute 20.Character 20.Uniform 21.Measures 21.Edges 24.Frame	10	189	holds	reconstructed	reconstructed			0	0				
+10.3	Proposition	frame.tex	133-140	74	detail	336	10.Deriv 10.Action 10.Commute 10.Quotient 10.Affine	10.Torus 10.Character 10.Two 14.5 18.Finer 18.Base 18.Cycles 20.Flat 20.Character	20	212	holds	reconstructed	reconstructed			0	0				
+10.4	Lemma	frame.tex	222-228	77	repair	349	10.2 10.Bump 10.Support 10.Strip	10.One	22	30	repair	repair	reconstructed with changes	10.4 10.Strip>10.4		0	0				
+11.1	Theorem	density.tex	85-96	79	detail	375	11.Trace 11.Representative 11.Comparison	14.Entropy 17.Mass 19.Mass 20.Budget 20.Choice 22.2 22.Capacity 23.Angular 23.Weight 23.Solve 23.2 23.Bounded	30	148	holds	reconstructed	reconstructed			0	1				
+11.2	Theorem	density.tex	108-122	79	holds	376	11.Dissipation 11.SmallTime 11.Comparison	14.Entropy 22.2	29	69	holds	reconstructed	reconstructed			0	1				
+11.3	Lemma	density.tex	164-170	80	holds	360	11.Heat	11.4 11.Commutator 11.Trace 11.Schur 11.7	3	195	holds	reconstructed	reconstructed			0	0				
+11.4	Lemma	density.tex	176-178	81	detail	363	9.Bounds 9.Coordinates 11.Density 11.Rank 11.Calculus 11.Heat 11.3 11.Blowup 11.Pullback	11.Trace 11.7	14	192	detail	reconstructed	reconstructed			0	1				
+11.5	Corollary	density.tex	308-310	84	holds	378	9.Segments 9.3 11.Density 11.Drop		30	0	detail	reconstructed	reconstructed			0	2				
+11.6	Proposition	density.tex	318-330	84	detail	381	11.Scale 11.Relative	13.Density 13.4 13.Schur 13.5 13.Periodic	45	100	holds	reconstructed	reconstructed			0	1				
+11.7	Lemma	density.tex	348-354	85	detail	383	11.Calculus 11.Heat 11.3 11.4 11.Diagonal 11.Commutator 11.Schur	11.Squared 11.Multiplier 23.Density	23	110	detail	reconstructed	reconstructed			0	1				
+11.8	Proposition	density.tex	384-396	86	detail	397	11.Drop 11.Pole 11.Moving 11.Time	22.3	41	46	detail	reconstructed	reconstructed			0	1				
+12.1	Lemma	cap.tex	122-128	89	detail	415	12.Type 12.Harmonic 12.Real 12.Complex 12.Update	12.Pieces 12.Planes 12.Fraction 12.2 13.Affine 13.5	27	116	holds	reconstructed	reconstructed			0	1	HorizontalZero		HorizontalZero	
+12.2	Lemma	cap.tex	156-165	91	detail	419	12.Harmonic 12.1 12.Pieces 12.Planes 12.Fraction	12.Extension 12.Transfer 12.Implicit 12.Oscillation 12.Maximal 12.Freeze 12.Change 12.Opposite	31	111	holds	reconstructed	reconstructed			0	1	HorizontalZero		HorizontalZero	
+12.3	Proposition	cap.tex	317-319	95	detail	441	12.QC 12.Type 12.Pieces 12.Energy 12.Pass 12.Opposite 12.Full	13.5 13.Periodic 16.Period 16.RankThree	52	90	conditional	reconstructed	reconstructed			0	1	HorizontalZero		HorizontalZero	
+13.1	Theorem	lastdir.tex	103-105	96	detail	473	13.Density 13.Integrals 13.Heat 13.2 13.3 13.4 13.Times 13.Barrier 13.Schur	13.5 13.Periodic	84	90	holds	reconstructed	reconstructed			0	2				
+13.2	Lemma	lastdir.tex	155-168	98	holds	462	13.Local 13.Heat 13.Row 13.Power 13.Cross 13.Envelope	13.MixedCost 13.3 13.Value 13.4 13.Times 13.Barrier 13.Schur 13.1	22	98	holds	reconstructed	reconstructed			0	1				
+13.3	Lemma	lastdir.tex	183-188	98	holds	464	13.Measure 13.Local 13.Heat 13.Row 13.2 13.MixedCost	13.Barrier 13.1	24	93	holds	reconstructed	reconstructed			0	1				
+13.4	Lemma	lastdir.tex	218-226	99	detail	469	11.6 13.Density 13.Heat 13.2 13.Projection 13.Value 13.Cancel 13.Reverse	13.Times 13.Barrier 13.Schur 13.1	75	94	holds	reconstructed	reconstructed			0	2				
+13.5	Corollary	lastdir.tex	289-295	100	detail	477	11.6 12.1 12.Pieces 12.3 13.Noncollapse 13.1 13.Affine 13.Core	13.Periodic 14.Patch 14.Extend 14.Compact 16.Period 16.RankThree 21.Cover 22.4	130	89	conditional	reconstructed	reconstructed			0	2	HorizontalZero RankDomain		HorizontalZero RankDomain	
+14.1	Theorem	five.tex	100-107	102	detail	561	14.9 14.Compact 14.Energy 14.Fatou	15.Input	236	30	holds	reconstructed	reconstructed			0	3		Vanishing		Vanishing
+14.2	Theorem	five.tex	113-119	102	holds	544	14.4 14.8 14.9 14.Fifth 14.Rigidity	14.Gap 16.Blowup	212	46	holds	reconstructed	reconstructed			0	3	Pole	ParallelData Vanishing	Pole	ParallelData Vanishing
+14.3	Proposition	five.tex	189-196	105	detail	495	14.Local 14.Ambient 14.Expand	14.4 14.Energy 16.Compact	39	49	holds	reconstructed	reconstructed			0	2				
+14.4	Proposition	five.tex	218-220	106	holds	496	11.Pole 14.Margin 14.Local 14.3	14.Rigidity 14.2	46	48	holds	reconstructed	reconstructed			0	2	Pole		Pole	
+14.5	Lemma	five.tex	232-234	106	holds	500	9.Bounds 10.3 12.Harmonic 14.Three 14.Six	14.Tangent 14.Singular 14.11 15.Input 15.Size 16.Blowup	36	73	holds	reconstructed	reconstructed			0	1				
+14.6	Lemma	five.tex	246-248	107	detail	513	12.QC	14.Patch 14.Extend 14.Compact 21.Axial 21.Pair 23.Cut 21.Div	6	77	holds	reconstructed	reconstructed			0	0				
+14.7	Lemma	five.tex	264-270	108	detail	522	11.Calculus 14.Primitive 14.Star 14.Caccioppoli	14.Inject 14.Initial 14.CompactForms 14.Components 14.Improve 14.Iterate 14.Morrey	10	83	conditional	reconstructed	reconstructed			0	2	ParallelData		ParallelData	
+14.8	Proposition	five.tex	288-290	108	detail	540	14.Coordinates 14.Morrey 14.Chart 14.Symbol 14.Schauder 14.SmoothSplit	14.9 14.Rigidity 14.2 15.Input 15.Charts 16.Blowup	29	67	conditional	reconstructed	reconstructed			0	2	ParallelData		ParallelData	
+14.9	Corollary	five.tex	363-365	111	holds	541	14.Noncollapse 14.Singular 14.Parallel 14.Extend 14.8	14.Rigidity 14.2 14.1 15.Input 16.Compact	198	48	conditional	reconstructed	reconstructed			0	3	Vanishing	NCFive ParallelData	Vanishing	NCFive ParallelData
+14.10	Lemma	five.tex	394-396	112	holds	546	11.Moving 11.Time 14.Entropy	14.Gap 14.ManyPoles 14.11 16.Blowup	39	46	holds	reconstructed	reconstructed			0	1				
+14.11	Proposition	five.tex	406-408	112	detail	556	11.Calculus 14.5 14.Capacity 14.Diagonal 14.Fifth 14.Entropy 14.10 14.Frostman 14.ManyPoles 14.Linear	14.Compact 16.Blowup	230	39	holds	reconstructed	reconstructed			0	3		LargeExceptional Pole		LargeExceptional Pole
+14.12	Lemma	five.tex	424-430	113	holds	557	11.Multiplier 13.Core 14.Trace 14.Local	14.Energy 16.Compact	52	37	holds	reconstructed	reconstructed			0	2				
+15.1	Theorem	fivep.tex	102-107	114	holds	598	15.Input 15.Blowup 15.Star 15.7 15.8	24.Five	270	28	holds	reconstructed	reconstructed			0	3		NonzeroStar PeriodGeometry		NonzeroStar PeriodGeometry
+15.2	Lemma	fivep.tex	133-140	115	detail	571	15.Blowup 15.Flat 15.Exponential 15.Deck	15.Lift 15.4 15.5	74	41	holds	reconstructed	reconstructed			0	3	PeriodGeometry		PeriodGeometry	
+15.3	Lemma	fivep.tex	163-165	117	holds	573	15.Avoidance 15.Density 15.Completion	15.Lift 15.4 15.5 15.Orbits 15.Circle 15.6	72	41	holds	reconstructed	reconstructed			0	3	PeriodGeometry	Avoid	PeriodGeometry	Avoid
+15.4	Proposition	fivep.tex	175-177	117	detail	575	15.2 15.3 15.Lift	15.5 15.Orbits 15.Circle 15.6	78	39	detail	reconstructed	reconstructed			0	3	PeriodGeometry		PeriodGeometry	
+15.5	Proposition	fivep.tex	206-208	118	detail	576	15.Blowup 15.2 15.Completion 15.3 15.Lift 15.4	15.Orbits 15.Circle 15.6 15.Star 15.Move 15.Closed 15.7	79	38	detail	reconstructed	reconstructed			0	3	PeriodGeometry		PeriodGeometry	
+15.6	Lemma	fivep.tex	222-228	119	detail	580	15.3 15.4 15.5 15.Circle	15.Closed 15.7	83	33	holds	reconstructed	reconstructed			0	3	PeriodGeometry		PeriodGeometry	
+15.7	Proposition	fivep.tex	253-255	119	holds	585	15.Completion 15.5 15.6 15.Star 15.Move 15.Closed	15.1 16.Slice 16.1	88	31	holds	reconstructed	reconstructed			0	3	PeriodGeometry		PeriodGeometry	
+15.8	Lemma	fivep.tex	270-272	120	detail	597	15.Trace 17.Tests 15.Relative 15.Pairing	15.1 16.1	16	30	conditional	reconstructed	reconstructed			0	0	NonzeroStar		NonzeroStar	
+16.1	Theorem	cyl.tex	91-97	122	holds	615	15.Blowup 15.Star 15.7 16.Scale 15.8 16.Axis 16.Product 16.Compact 16.Slice	24.Five	287	28	holds	reconstructed	reconstructed			0	3		NonzeroStar PeriodGeometry		NonzeroStar PeriodGeometry
+16.2	Lemma	cyl.tex	111-117	122	holds	600	16.Scale 17.Tests 16.Axis	19.Circle	21	90	holds	reconstructed	reconstructed			0	0				
+16.3	Lemma	cyl.tex	127-129	123	detail	618	16.Strip 16.Hodge 16.HodgeThree 16.Period 16.Blowup 16.Compact 16.Coclosed		260	0	detail	reconstructed	reconstructed			0	3		FivePeriod		FivePeriod
+17.1	Theorem	sweep.tex	90-104	125	holds	652	17.Three 17.Four		78	0	conditional	reconstructed	reconstructed			0	1	Min17		Min17	
+17.2	Lemma	sweep.tex	157-162	127	detail	631	17.Complex 17.Real	17.3	23	2	conditional	reconstructed	reconstructed			0	0	Min17		Min17	
+17.3	Lemma	sweep.tex	196-202	128	detail	637	17.2 17.Admissible 17.Closeness 17.Lip	17.4	63	1	holds	reconstructed	reconstructed			0	1	Min17	Assignment	Min17	Assignment
+17.4	Proposition	sweep.tex	229-235	129	detail	646	17.Mass 17.3 17.Square 17.Linear 17.Diff		72	0	holds	reconstructed	reconstructed			0	1	Min17	Assignment	Min17	Assignment
+18.1	Theorem	nil.tex	109-115	133	detail	686	18.Frame 18.Bracket 18.Last 18.4 18.Center 18.Three		104	0	conditional	reconstructed	reconstructed			0	2	Volume	Central LastScale	Volume	Central LastScale
+18.2	Lemma	nil.tex	158-172	134	detail	674	18.MCompact 18.Base 18.Cycles 18.Read 18.Last		92	0	holds	reconstructed	reconstructed			0	2	Volume	Finer	Volume	Finer
+18.3	Lemma	nil.tex	194-196	135	holds	675	18.Convolution 18.Sample 18.Cycles 18.Read 18.FlatData	18.Insert 20.Insertion	67	112	holds	reconstructed	reconstructed			0	2	Volume	Finer	Volume	Finer
+18.4	Proposition	nil.tex	214-219	136	detail	682	18.Read 18.Gram 18.Variation 18.Periods	18.Center 18.1 18.6 23.Image	74	96	holds	reconstructed	reconstructed			0	2	Volume		Volume	
+18.5	Corollary	nil.tex	276-283	138	holds	690	14.Project 18.Bracket 18.Normal 18.Unitary 18.Matrix	21.Form 23.Margins 23.Blocks 23.Local 23.Trace	37	65	holds	reconstructed	reconstructed			0	2	Volume		Volume	
+18.6	Corollary	nil.tex	305-307	138	detail	692	9.11 18.Tails 18.Collar 18.Base 18.Growth 18.4 18.Center 18.Three 18.Point	19.Rank 19.Normal	105	73	detail	reconstructed	reconstructed			0	2	Volume	Central Collar LastScale	Volume	Central Collar LastScale
+19.1	Theorem	cyl3.tex	98-105	139	detail	737	19.Horizontal 19.Normal 19.Surface 19.Degree 19.Topology	21.Surface 21.Form 24.Angle	188	54	conditional	reconstructed	reconstructed			0	2	Cylinder CylinderSquare ThirdBall		Cylinder CylinderSquare ThirdBall	
+19.2	Lemma	cyl3.tex	131-133	140	holds	706	19.Commute 19.Spectral 19.Flow 19.Speed	19.Torus 19.Equivariant 19.Section 19.Orbit 19.Angular 19.Angle	30	84	holds	reconstructed	reconstructed			0	0	Cylinder CylinderSquare		Cylinder CylinderSquare	
+19.3	Lemma	cyl3.tex	179-186	142	holds	721	19.Bump 19.Ambient 19.Rank 19.Angle 19.Full 19.Matrix 19.Open	19.Super	147	70	holds	reconstructed	reconstructed			0	2	Cylinder CylinderSquare FixedEndpoint Rotation ThirdBall		Cylinder CylinderSquare FixedEndpoint Rotation ThirdBall	
+19.4	Proposition	cyl3.tex	231-233	143	holds	725	19.Orbit 19.Super 19.Flux 19.Remove	19.Horizontal	174	66	holds	reconstructed	reconstructed			0	2	Cylinder CylinderSquare Rotation ThirdBall	FixedEndpoint	Cylinder CylinderSquare Rotation ThirdBall	FixedEndpoint
+20.1	Theorem	ang.tex	118-125	146	holds	807	13.Core 17.Stokes 20.Line 20.Choice 20.Even 20.Zero	23.Angular 23.Image 24.1	200	48	holds	reconstructed	reconstructed			0	2	CompactGain ThirdBetti	SmallRank	CompactGain ThirdBetti	SmallRank
+20.2	Lemma	ang.tex	187-194	148	detail	760	13.Core 20.Hessian 20.Times 20.HeatTrace	20.3	119	53	holds	reconstructed	reconstructed			0	2				
+20.3	Proposition	ang.tex	238-240	149	holds	762	11.PI 20.Hessian 20.Poincare 20.2 20.Truncation	20.Choice 23.Angular	121	52	holds	reconstructed	reconstructed			0	2				
+20.4	Lemma	ang.tex	259-266	150	detail	782	20.Product 20.Weights 20.Rank 20.Couple 20.Travel 20.Measurable	20.5 20.6 20.7 20.8 20.10 23.Angular 23.Estimate 23.Field 23.PlanePart 24.Selection	130	57	detail	reconstructed	reconstructed			0	2		MovingChart		MovingChart
+20.5	Lemma	ang.tex	323-331	153	detail	784	20.Fields 20.Cycles 20.Shape 20.4 20.LocalVar	23.Area 23.Field	142	35	detail	reconstructed	reconstructed			0	2		FineShape MovingChart		FineShape MovingChart
+20.6	Proposition	ang.tex	369-374	154	detail	792	20.Length 20.Product 20.BasisCost 20.4 20.System 20.Polygon	20.7	141	54	holds	reconstructed	reconstructed			0	2	CompactGain ThirdBetti	CostRate MovingChart	CompactGain ThirdBetti	CostRate MovingChart
+20.7	Lemma	ang.tex	431-436	156	holds	794	20.4 20.System 20.6 20.Develop	20.8 20.Choice 23.Angular 23.Field	143	53	holds	reconstructed	reconstructed			0	2	CompactGain ThirdBetti	Balanced MovingChart	CompactGain ThirdBetti	Balanced MovingChart
+20.8	Lemma	ang.tex	445-447	157	holds	796	20.4 20.7 20.Subedge	20.Even 20.Zero 23.Angular 23.Field	145	51	holds	reconstructed	reconstructed			0	2	CompactGain ThirdBetti	Endpoint MovingChart	CompactGain ThirdBetti	Endpoint MovingChart
+20.9	Lemma	ang.tex	452-454	157	detail	799	11.Calculus 13.Core 20.Compression 20.Velocity 20.Scalar 20.Differential	20.Even 20.Zero 23.Estimate 23.PlanePart	20	51	holds	reconstructed	reconstructed			0	1				
+20.10	Lemma	ang.tex	480-482	158	holds	801	20.4 20.Subedge 20.Signed	20.Choice 23.Angular	135	52	holds	reconstructed	reconstructed			0	2		Endpoint MovingChart		Endpoint MovingChart
+20.11	Corollary	ang.tex	523-525	159	holds	808	17.Three 20.Line	23.Test	93	33	holds	reconstructed	reconstructed			0	1	CompactGain SquareTwo	Min17	CompactGain SquareTwo	Min17
+21.1	Theorem	sph.tex	127-134	160	detail	873	21.Scale 21.Product 21.Signed 21.Div	24.Angle	343	27	holds	reconstructed	reconstructed			0	2	Cylinder CylinderSquare StripGain ThirdBall ThirdBetti	StripWide	Cylinder CylinderSquare StripGain ThirdBall ThirdBetti	StripWide
+21.2	Lemma	sph.tex	149-158	161	detail	816	21.Cover 21.Measures		275	0	detail	reconstructed	reconstructed			0	2	Cylinder CylinderSquare ThirdBall		Cylinder CylinderSquare ThirdBall	
+21.3	Lemma	sph.tex	194-201	163	holds	824	18.Tails 18.Collar 18.Variation 20.LocalVar 21.Form 21.Product 21.Edges 21.Constant	21.Area 21.SignedData 21.Slice 21.Plane 21.Field 21.Norm 21.Div	305	36	holds	reconstructed	reconstructed			0	2	Cylinder CylinderSquare ThirdBall	Collar MovingChart Volume	Cylinder CylinderSquare ThirdBall	Collar MovingChart Volume
+21.4	Lemma	sph.tex	212-220	163	detail	828	13.Core 20.Poincare 20.Truncation 21.Axial 21.Pair	21.Area 21.Norm	285	36	holds	reconstructed	reconstructed			0	2	Cylinder CylinderSquare ThirdBall		Cylinder CylinderSquare ThirdBall	
+22.1	Theorem	bmo.tex	81-88	165	holds	834	11.BMO	22.2 22.3	27	47	holds	reconstructed	reconstructed			0	1				
+22.2	Corollary	bmo.tex	93-99	165	holds	835	9.Regular 11.Uniform 11.1 11.2 22.1	22.3	33	46	holds	reconstructed	reconstructed			0	1				
+22.3	Proposition	bmo.tex	106-116	165	holds	836	9.Bounds 9.Regular 9.Log 11.Heat 11.Derivatives 11.LimitKernels 11.Time 11.8 22.1 22.2	22.Values 22.Marked 22.Tangents 22.Face 22.Axis 22.4	60	45	holds	reconstructed	reconstructed			0	1				
+22.4	Theorem	bmo.tex	136-141	166	detail	843	13.Core 13.5 22.3 22.Values 22.Tangents 22.Face 22.Axis 22.Capacity	23.Capacity	176	39	holds	reconstructed	reconstructed			0	3	HorizontalZero TraceData	RankDomain	HorizontalZero TraceData	RankDomain
+23.1	Theorem	flux3.tex	89-91	168	detail	875	9.2 20.Product 23.Angular 23.Cut 23.2 23.3 23.Trace 23.Divergence	24.1	363	28	holds	reconstructed	reconstructed			0	3	CompactGain SquareTwo ThirdBetti	CompactWide FieldNorm PlaneData	CompactGain SquareTwo ThirdBetti	CompactWide FieldNorm PlaneData
+23.2	Lemma	flux3.tex	159-164	170	detail	861	11.Calculus 11.1 12.QC 13.Core 14.Project 23.Test 23.Margins 23.Blocks 23.Estimate 23.Capacity 23.Plane 23.Weight 23.Solve	23.Bounded 23.1	350	30	detail	reconstructed	reconstructed			0	3	CompactGain CompactWide SquareTwo ThirdBetti		CompactGain CompactWide SquareTwo ThirdBetti	
+23.3	Lemma	flux3.tex	254-256	172	detail	870	20.Poincare 20.Truncation 23.Angular 23.Core 23.Bound 23.Local 23.Field 23.LinePart 23.PlanePart	23.Divergence 23.1	327	30	holds	reconstructed	reconstructed			0	3	CompactGain CompactWide ThirdBetti	PlaneData	CompactGain CompactWide ThirdBetti	PlaneData
+24.1	Corollary	fourth.tex	83-90	174	holds	877	20.1 23.1 24.Setting	24.Angle	365	27	holds	reconstructed	reconstructed			0	3	CompactGain SquareTwo ThirdBetti		CompactGain SquareTwo ThirdBetti	
+24.2	Theorem	fourth.tex	108-114	174	detail	902	24.Setting 24.Gap 24.Uniform 24.Centers 24.Sign 24.Period	25.Detection 25.4	617	18	holds	blocked	reconstructed with changes	10.4 10.Strip>10.4		0	4	Global		Global	
+25.1	Lemma	dominant.tex	86-93	178	holds	904	25.Chart	25.ChartPaths 25.2 25.Detection 25.5 25.Ample 25.Pullback	1	20	holds	reconstructed	reconstructed			0	0				
+25.2	Theorem	dominant.tex	100-106	179	holds	906	9.13 25.1 25.ChartPaths	25.Detection 25.4	8	18	holds	reconstructed	reconstructed			0	0				
+25.3	Lemma	dominant.tex	128-135	179	holds	909	9.1 9.Products 25.Definition 25.Continuity	25.Detection 25.4 25.Ample 25.Distance	31	19	holds	reconstructed	reconstructed			0	1				
+25.4	Proposition	dominant.tex	143-156	180	holds	911	8.2 9.Bounds 9.1 24.2 25.2 25.3 25.Detection	25.5 25.Sign 25.C	626	16	holds	blocked	reconstructed with changes	10.4 10.Strip>10.4		0	4	Global		Global	
+25.5	Lemma	dominant.tex	181-185	180	holds	913	8.High 8.3 10.Hodge 25.1 25.4 25.Marking	25.Ample 25.Pullback 25.Sign 25.C	793	15	holds	blocked	reconstructed with changes	10.4 10.Strip>10.4		0	10		Global		Global
+25.6	Lemma	dominant.tex	190-192	181	detail	930	1.Chambers 1.Degree 25.Ample 25.Sign	25.C	807	11	holds	blocked	reconstructed with changes	10.4 10.Strip>10.4		0	10				
+25.7	Theorem	dominant.tex	218-221	182	input	944	25.Cone 25.Target Q.Real	25.8	870	1	holds	blocked	reconstructed with changes	10.4 10.Strip>10.4		0	10				
+25.8	Corollary	dominant.tex	233-235	183	input	953	25.7 25.Cover 25.Substitute 25.Lattices 25.Balls		878	0	holds	blocked	reconstructed with changes	10.4 10.Strip>10.4		0	10				
+R1	Theorem	Reduction-to-the-Smooth-Case.tex	91-93	1	input	1025	R.Equivalence R.Boundary	Pair.R	69	1	conditional	reconstructed	reconstructed			0	2	SmoothCone		SmoothCone	
+R2	Theorem	Reduction-to-the-Smooth-Case.tex	102-108	2	detail	1001	R.Equivalence R.Degree R.Converse R.Forward R.PrimeBound	R.Terminal	44	5	holds	reconstructed	reconstructed			0	1	GenericCone Smoothing	GenericEffective SpecialBound	GenericCone Smoothing	GenericEffective SpecialBound
+R3	Lemma	Reduction-to-the-Smooth-Case.tex	125-127	2	detail	963	R.Trait	R.Positive R.Double R.Algebra R.Proj R.Descent R4 R5 R.Compare S6	1	54	detail	reconstructed	reconstructed			0	0	Smoothing		Smoothing	
+R4	Lemma	Reduction-to-the-Smooth-Case.tex	136-138	3	detail	970	R3 R.Positive R.Double R.Algebra R.Proj R.Descent	R5 R.Compare S7	8	42	detail	reconstructed	reconstructed			0	0	Smoothing		Smoothing	
+R5	Lemma	Reduction-to-the-Smooth-Case.tex	173-175	4	holds	971	R.Models R.Trait R3 R4	R.Generic R.Compare	11	15	holds	reconstructed	reconstructed			0	0	Smoothing		Smoothing	
+R6	Proposition	Reduction-to-the-Smooth-Case.tex	180-182	4	detail	979	R.Generic R.Separate	R7	18	11	holds	reconstructed	reconstructed			0	0	Smoothing		Smoothing	
+R7	Lemma	Reduction-to-the-Smooth-Case.tex	217-219	6	holds	985	R6 R.Lattice R.Transport R.Small R.Bounded	R.Compact	23	10	holds	reconstructed	reconstructed			0	0	Smoothing		Smoothing	
+R8	Proposition	Reduction-to-the-Smooth-Case.tex	232-237	6	detail	998	R.Converse R.Compact R.Forward		39	0	holds	reconstructed	reconstructed			0	1	Smoothing	GenericEffective SpecialBound	Smoothing	GenericEffective SpecialBound
+R9	Proposition	Reduction-to-the-Smooth-Case.tex	306-308	8	detail	1010	R.Open R.Fixed R.Lifts R.Descend	R.Smooth R.Klt S13 Q.Finite	9	17	holds	reconstructed	reconstructed			0	0	CoverCone		CoverCone	
+S1	Theorem	Specialization-of-Movable-Cones.tex	88-95	1	detail	1062	S4 S5 S.Extend S.Mark S.Index S.Inject S.Galois	S.Orbits	44	1	holds	reconstructed	reconstructed			0	0	Smoothing		Smoothing	
+S2	Theorem	Specialization-of-Movable-Cones.tex	101-103	1	input	1076	1.Good3 R.Lattice S4 S5 S.Cover S.Chambers	S.Terminal	40	5	conditional	reconstructed	reconstructed			0	0	GenericCone Smoothing		GenericCone Smoothing	
+S3	Theorem	Specialization-of-Movable-Cones.tex	105-107	1	input	1086	S.Equivalence S.Boundary	Pair.S	76	1	conditional	reconstructed	reconstructed			0	2	SmoothCone		SmoothCone	
+S4	Lemma	Specialization-of-Movable-Cones.tex	115-117	2	detail	1034	S.Trait S.Valuation S.Projection S.Graph	S.Extend S.Open S8 S9 S.Index S.Inject S.Galois S1 S12 S.Cover S.Formal S2	8	23	detail	reconstructed	reconstructed			0	0	Smoothing		Smoothing	
+S5	Lemma	Specialization-of-Movable-Cones.tex	135-143	3	detail	1036	S.Trait S.Factorial	S.Extend S.Mark S.Open S.Lift S.Avoid S8 S.Compare S.Equality S10 S11 S.Finite S.Types S.Inject S.Galois S1 S12 S.Cover S.FiniteByCover S.Formal S2	4	31	detail	reconstructed	reconstructed			0	0	Smoothing		Smoothing	
+S6	Lemma	Specialization-of-Movable-Cones.tex	158-160	3	detail	1038	R3 S.Trait	S.Positive S.Double S.Proj S7 S.Mark	3	31	detail	reconstructed	reconstructed			0	0	Smoothing		Smoothing	
+S7	Lemma	Specialization-of-Movable-Cones.tex	169-171	4	detail	1044	R4 S6 S.Positive S.Double S.Algebra S.Proj S.Descent	S.Mark	16	25	holds	reconstructed	reconstructed			0	0	Smoothing		Smoothing	
+S8	Lemma	Specialization-of-Movable-Cones.tex	219-224	6	detail	1050	S4 S5 S.Open S.Lift S.Avoid	S9 S.Orbits S12 S.Cover S.Formal	35	17	holds	reconstructed	reconstructed			0	0	Smoothing		Smoothing	
+S9	Proposition	Specialization-of-Movable-Cones.tex	235-237	6	holds	1051	S4 S.Open S8	S.Index S.Orbits S.Translates S.Formal	36	5	holds	reconstructed	reconstructed			0	0	Smoothing		Smoothing	
+S10	Proposition	Specialization-of-Movable-Cones.tex	252-258	7	holds	1055	1.Volume 1.Fixed R.Lattice S.Field S5 S.ChamberModel S.Lift S.Compare S.Equality S.Interval	S11	32	1	holds	reconstructed	reconstructed			0	1	Smoothing		Smoothing	
+S11	Corollary	Specialization-of-Movable-Cones.tex	269-280	7	holds	1056	1.Differential S5 S.Mark S.Compare S.Equality S10		34	0	holds	reconstructed	reconstructed			0	1	Smoothing		Smoothing	
+S12	Proposition	Specialization-of-Movable-Cones.tex	321-323	9	holds	1064	S4 S5 S.Open S8	S.Translates S.Cover S.Formal	36	12	holds	reconstructed	reconstructed			0	0	Smoothing		Smoothing	
+S13	Proposition	Specialization-of-Movable-Cones.tex	358-360	10	holds	1081	R.Open R.Descend R9 S.Fixed S.Kernel S.Siegel S.Lifts	S.Smooth S.Klt	14	6	holds	reconstructed	reconstructed			0	0	CoverCone		CoverCone	
+Q1	Theorem	Smooth-Log-Canonical-Targets-in-Dimension-Three.tex	80-82	1	detail	1141	Q.Positive Q.Aug Q.ByCone	Q.UnconditionalReal Q2	48	3	holds	reconstructed	reconstructed			0	2		TorsionCone		TorsionCone
+Q2	Corollary	Smooth-Log-Canonical-Targets-in-Dimension-Three.tex	84-86	1	input	1143	Q.Finite Q.ByCone Q1	Target	60	1	conditional	reconstructed	reconstructed			0	2	SmoothCone	TorsionCone	SmoothCone	TorsionCone
+Q3	Lemma	Smooth-Log-Canonical-Targets-in-Dimension-Three.tex	120-122	3	holds	1108	Q.Surface Q.Ratios Q.Pencil Q.FibreRay Q.SurfaceCone	Q.Mark Q.Positive	11	24	holds	reconstructed	reconstructed			0	2				
+Q4	Lemma	Smooth-Log-Canonical-Targets-in-Dimension-Three.tex	142-144	4	detail	1111	Q.Base Q.Mark Q.Model	Q.Error Q.Compare Q.Strict Q5 Q.Degree Q.Contractions Q.Fibres Q6 Q.Positive	14	21	detail	reconstructed	reconstructed			0	2				
+Q5	Lemma	Smooth-Log-Canonical-Targets-in-Dimension-Three.tex	162-167	5	detail	1115	Q.Base Q.Mark Q4 Q.Error Q.Compare Q.Strict	Q.Degree	18	10	holds	reconstructed	reconstructed			0	2				
+Q6	Lemma	Smooth-Log-Canonical-Targets-in-Dimension-Three.tex	210-212	7	holds	1130	Q.Model Q4 Q.Translate Q.Minimal	Q.Residue Q.Torsor Q7 Q.Positive	20	9	holds	reconstructed	reconstructed			0	2				
+Q7	Lemma	Smooth-Log-Canonical-Targets-in-Dimension-Three.tex	226-228	8	holds	1134	Q.Lattice Q6 Q.FibreSpan	Q.Positive	26	5	holds	reconstructed	reconstructed			0	2				

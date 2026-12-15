@@ -1,0 +1,42 @@
+@setup | 1
+17.1 | 90 | 17.Three 17.Four | Period tests in two dimensions of the limiting space | The two clauses have different minimum assumptions.
+17.Vanish | 106 | 9.Bounds | Vanishing by the appropriately scaled integral minimum | For dimension three, impose zero real cup square.
+17.Mass | 108 | 11.1 9.Split 9.Regular | Upper ball bound and density for the compact and cylindrical cases
+17.Tests | 117 | 11.Calculus 17.Lifts 17.Ambient 17.Approx | Smooth lifts, horizontal tensors and strong gradient convergence | The approximation proof works in any dimension needed here, independently of the lattice or graph hypotheses.
+17.Stokes | 121 | 17.Tests | Weak coclosedness against elementary tests
+17.Bump | 127 | | Degree-one map to a sphere with a radial pullback
+17.Arrow | 134 | 17.Tests 17.Bump | Signed arrows, unit bump and persistence of the margins on finite lists
+17.2 | 157,185 | 17.Real 17.Complex | Solving the signed equations on the graph | The cup-product argument is needed only in dimension three.
+17.Integral | 163 | 17.Arrow 17.Tests 15.DeRham | Integral periods for the sum on each finite signed relation
+17.Cup | 172 | 17.Integral 17.Arrow 17.Prism 15.DeRham | Vanishing of the cup square using two graph parameters | Offsets at a cell must be joint, including a pair of identical arrows.
+17.Admissible | 192 | 9.Regular | Existence of admissible charts at sufficiently Euclidean scales
+17.3 | 196,210 | 17.Admissible 17.Closeness 17.2 17.Lip | A Lipschitz representative up to sign
+17.Closeness | 203 | 17.Mass 17.Admissible 17.Bump | The cost of a short arrow or a dilation
+17.Square | 217 | 17.Lip | Passing to the square in the quotient by sign
+17.4 | 229,257 | 17.Square 17.Linear 17.3 17.Mass 17.Diff | Differential, including the zero set
+17.Coordinate | 237 | 9.Regular 13.Dense 11.LocalHeat 9.Bounds | Tangent convergence of normalized scalar tests at a regular Lebesgue point
+17.Linear | 244 | 17.Coordinate 17.Mass 17.Closeness 17.Pieces 17.Translate 17.Dilate | Translation at first order and endpoint error at all smaller scales
+17.Three | 260 | 17.Diff 17.Real 17.Lip 11.Calculus | Dimension three and the real absolute value
+17.Algebra | 265 | 17.Tests | The complex four-plane test in the ambient six-space
+17.Four | 273 | 17.Square 17.Algebra 17.Mass 17.Diff 17.Complex 17.Spectrum 17.Harmonic | Compact and cylindrical conclusions in dimension four
+17.Lifts | =109,=117 | 10.Mosco 9.Bounds 11.LocalHeat | Strong lifts of a finite set of Lipschitz functions in a bounded region
+17.Ambient | =109,=117-119 | 11.Calculus 11.LimitKernels 11.LocalHeat 10.Rellich 13.Dense | A common generating family and its limiting special unitary evaluations | Only the scalar evaluations of the parallel tensors and gradients are asserted to be compact.
+17.Approx | =119 | 17.Ambient 17.Lifts 10.Mosco 11.LimitKernels 11.LocalHeat | Replacement of one slot of a bounded contraction at a time
+17.Offsets | =173-179 | 17.Arrow | Small fractions of forbidden pairs of offsets at a single parameter
+17.Skeleton | =177-181 | 17.Offsets 17.Arrow | Compatible offsets on vertices, edges and squares with a uniform separation
+17.Prism | =183 | 17.Skeleton 17.Integral 17.Bump 17.Arrow | Stokes on the deformed product for a finite integral relation
+17.Relation | =186-188 | 17.Integral 17.Vanish 17.Tests 17.Arrow | From finite relations to a signed primitive on all vertices | Assume the real square condition on the finite sums whenever the chosen minimum requires it.
+17.Real | =157-162,=186-188 | 17.Relation 17.Cup | Real signed equations in dimension three under the restricted minimum
+17.Complex | =157-162,=186-188 | 17.Relation | Complex signed equations in dimension four under the unrestricted minimum
+17.Dyadic | =210 | 17.Admissible 17.Closeness | Limit in the sign quotient from any assignment satisfying the arrow equations
+17.Profile | =212 | 9.13 9.Regular 17.Admissible | One common small scale along almost every segment
+17.Lip | =210-214 | 17.Dyadic 17.Closeness 17.Profile | Complete a dense set and recover a Lipschitz representative | Assumes a solution of the signed equations in the relevant dimension.
+17.Pieces | =244 | 17.Coordinate 17.Dyadic 17.Lip 17.Closeness | Countable measurable pieces and a signed limit at each of their points
+17.Translate | =246 | 17.Pieces 17.Coordinate 17.Closeness 17.Mass 17.Bump | First order term of the translation arrow
+17.Dilate | =248 | 17.Pieces 17.Coordinate 17.Closeness 17.Mass 17.Bump | Summable vanishing of the oriented endpoint errors
+17.Slope | =257 | 9.Bounds 11.Calculus | Detecting a differential on a measurable piece by density and countably many slopes
+17.Diff | =257 | 17.Square 17.Linear 17.Lip 17.Slope 17.Mass | Differentiation from a signed assignment, including the unsquared zero-set argument | Conditional on the signed equations for the chosen rank. The complete statement 17.4 also records the existence inputs.
+17.Harmonic | =274-283 | 17.Diff 17.Square 17.Stokes 17.Algebra 11.Calculus | Weak Cauchy–Riemann equations and harmonicity in rank four | Given a signed solution, before the growth argument.
+17.Spectrum | =284-288 | 17.Harmonic 17.Square 10.Product 11.PI 17.Mass | Constants from the compact spectrum and the two ends of a cylinder
+17.NeedThree | =106,=157-162,=186 | 17.Bump | A three-torus detects the need for the restricted minimum in the signed equations | Scope check only. The paragraph at line 106 supplies the hypothesis in the actual proof.
+17.NeedFour | =106,=157-162,=186 | 17.Bump | A four-torus detects the need for the ordinary third minimum | Scope check only. This is a counterexample to dropping the hypothesis, not a counterexample under it.

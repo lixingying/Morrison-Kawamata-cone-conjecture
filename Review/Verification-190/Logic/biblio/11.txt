@@ -1,0 +1,7 @@
+M/arXiv-1812.03712 | exact | https://arxiv.org/pdf/1812.03712v2 | Ambrosio–Honda–Portegies–Tewodrose, v2 | The title, four authors and heat kernel embedding agree. Use the starred version of the curvature condition as in their statement.
+M/arXiv-1407.0809 | exact | https://arxiv.org/pdf/1407.0809v1 | Gigli, v1 | Author and both parts of the title agree. The numbering is that of the preprint.
+M/arXiv-1412.0441 | exact | https://arxiv.org/pdf/1412.0441v4 | Han, v4 | The Ricci tensor, finite dimension and starred condition agree. Use Proposition 3.2 together with Theorem 3.3.
+M/arXiv-1407.5289 | exact | https://arxiv.org/pdf/1407.5289v2 | Jiang–Li–Zhang, v2 | The authors and title match. Distinguish the zero and negative lower bounds in Theorems 1.1 and 1.2.
+M/arXiv-1703.00752 | exact | https://arxiv.org/pdf/1703.00752v2 | A. Björn and J. Björn, v2 | The authors and title match the text containing Theorem 7.1 on Lebesgue points.
+M/arXiv-2502.20998 | exact | https://arxiv.org/pdf/2502.20998v2 | Honda–Sun, v2 | The paper title and two authors agree. The theorem numbering below refers to this preprint.
+M/arXiv-1512.03113 | variant | https://arxiv.org/pdf/1512.03113v1 | Gigli and de Philippis, v1. The journal record uses De Philippis and Gigli | The title and arXiv identifier agree. The manuscript follows the order of the published article recorded at https://iris.sissa.it/handle/20.500.11767/16037 while the linked v1 gives the opposite order. The detailed measure assertion is in Theorem 3.38 of this version.

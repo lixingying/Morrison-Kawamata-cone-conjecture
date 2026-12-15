@@ -1,0 +1,110 @@
+1.291.c1.1 | 1.Hull | The rational hull precedes the effectivity transfer in the same line.
+2.337.r1 | 2.NefMove | The Chern degree argument occurs within the last paragraph.
+9.154.c3.1 | 9.Unrestricted | The actual citation follows the unrestricted statement, to be narrowed.
+9.346.c1.1 | 9.Grid | Contracting the grid requires the measure contraction property.
+10.72.r1 10.72.r2 10.72.c2.1 | 10.Geometric | Only the numerical application at the end of the paragraph uses 8.3.
+19.108.r2 19.112.r1 | 19.Circle | The angular test is independent of the local three-form argument in the first part of the paragraph.
+23.219.r1 23.219.r2 23.223.r1 23.225.r1 23.225.r2 | 23.Field | These are the sources of the transport hypotheses in the compact application.
+25.228.r1 | 25.C | Only the big integral class step uses the bounded diameter implication.
+25.230.c1.1 | 25.Target | Finiteness from the effective covering for rational boundaries precedes the additional real argument.
+S.339.r1 S.339.r2 | S.Cover | Both inputs are used in producing the intermediate covering before cutting it back.
+Q.253.c1.1 | Q.Aug | This citation applies to positive augmented irregularity only.
+Q.246.r1 Q.246.r2 Q.246.r3 Q.246.r4 Q.246.r5 | Q.Positive | The positive Kodaira dimension assembly is independent of both cases with torsion canonical class.
+2.293.r1 2.293.r2 | 2.XBlowup | Both references concern P on X before the proof turns to the sevenfold.
+5.331.r1 5.333.r1 | 5.Proper | The local coordinate map and the separation of positive-dimensional compact fibres belong to the part over the good base.
+5.335.r1 | 5.Polynomial | Separation for an arbitrary finite list is used to bound cardinality on exceptional fibres.
+7.190.r1 | 7.Stalk | The annular proof is used to establish the stalk vanishing before the Leray sequence.
+7.277.r1 | 7.AnnularGap | The homogeneous estimate is tested in the limit of the further annular rescalings.
+7.409.r1 | 7.Outer | The number of the outer side is identified with the cone measurement before any inner surgery.
+7.413.r1 7.413.r2 | 7.Insert | These two references supply the normalized interior slice on each shrinking box.
+6.126.r1 6.126.r2 | 6.Symplectic | These two hypotheses select a symplectic fibre before the topology of its filling is known.
+7.452.c1.1 | 7.Strict | Extension of a potential minus a local quadratic term uses the complex space criterion.
+7.459.c1.1 | 7.Stein | The analytic Levi problem first identifies the space as Stein.
+7.515.r1 | 7.Dilation | Homotopy is applied first at fixed j for each consecutive pair of moving collars.
+8.91.r1 8.95.r1 | 8.Unit | The metric assertions use the volume-one theorem before any denominator choice.
+8.95.r2 8.95.r3 8.95.r4 | 8.Rational | The limiting nerve, partitions and primitive are needed to choose the finite cocycle.
+8.101.r1 | 8.Transfer | Integrality is obtained on the smooth members with one common denominator.
+8.149.r1 | 8.High | The square-zero lower bound invokes the sign criterion before the diameter condition.
+9.177.c1.1 | 9.Harmonic | The cited stability and approximation results are the inputs before the gradient estimates.
+9.218.r1 | 9.Volumes | The inverse inequality first supplies the lower volume estimate for radii at least the last contracted distance.
+9.323.r1 | 9.Bounded | Choose an all-radii fraction point and use the limit for bounded contraction ratio.
+9.325.r1 | 9.Second | At the second localization use the upper volume bound even below contraction radius.
+1.114.c1.1 | 1.Birationality | The floor is used independently on line 289.
+1.118.c1.1 | 1.Moving | Run the program with a moving boundary before applying boundedness.
+1.120.c1.1 | 1.SupportDegree | The first citation gives bounded supports.
+1.120.c2.1 | 1.Polarizations | Only the second citation concerns actual finiteness.
+1.81.c1.1 | 1.Differential | Continuity of the derivative on the entire big cone is also needed by the dual and rank-two arguments.
+10.90.c1.1 | 10.Mosco | The convergence theorem is used for general sequences of compatible data.
+11.332.r1 11.336.r1 | 11.Scale | The density input and the Fisher difference quotient enter before comparison across centers.
+11.343.r1 | 11.Relative | Use the all-center comparison at the second pole.
+11.193.c1.1 | 11.Blowup | Local uniform kernel convergence at a regular center.
+11.380.c1.1 | 11.Capacity | The theorem concerns Sobolev precise values, before taking a ratio.
+11.412.c1.1 | 11.Bochner | The full integrated domain is essential at this intermediate step.
+11.414.c1.1 | 11.Cone | Ball equality supplies a measured cone after passing to large radii.
+11.414.c2.1 | 11.TraceEq | This use is only for equality of the two dimensions.
+11.416.c1.1 11.416.c1.2 | 11.LimitKernels | Input to the subsequent Hessian limit.
+11.430.c1.1 | 11.Time | The sharp Gaussian exponents determine the spatial function.
+12.103.c1.1 12.103.c1.2 | 12.Local | Form compactness, local lower semicontinuity and the Laplacian stability theorem.
+12.103.c1.3 12.103.c1.5 | 12.Products | Heat kernel and second-order bounds used at lines 105 to 109.
+12.103.c1.4 | 12.QC | The scalar representatives and their level sets.
+12.111.c1.1 | 12.Lifts | Apply on a larger concentric ball before diagonalization.
+13.111.c1.1 13.111.c1.2 | 13.Sobolev | Harmonic interior regularity and measure Bochner for localized tests.
+13.111.c2.1 | 13.Precise | Square-mean differentiation concerns the individual local entries.
+13.113.c1.1 | 13.TestCut | The initial bounded-Laplacian cutoff is obtained on a larger ball.
+13.142.c1.1 | 13.Gaussian | Use the gradient bounds for the semigroup Laplacian.
+13.297.c1.1 | 13.Affine | This is the convergence step inside the proof of the normalization limit.
+15.120.c1.1 15.120.c1.2 | 15.Size | Both sources concern volume, stratification and rigidity in the first part of this passage.
+15.274.c1.1 | 15.Dual | Poincaré duality intervenes before the pushforward by summing local sheets.
+17.109.c1.1 | 17.Lifts | Heat and form convergence are used for the local lifts at line 117.
+17.109.c1.2 | 17.Ambient | The Sobolev modules apply to the horizontal tensors on lines 117–119.
+17.186.r1 17.186.r2 | 17.Relation | Pairing the sum with a parallel tensor is common to the two minimum tests after verifying the required cohomological properties.
+17.212.r1 | 17.Profile | The segment step precedes extension from a countable dense set.
+17.279.r1 | 17.Harmonic | The elementary coclosedness identity gives the harmonicity tests.
+18.224.r1 18.224.r2 18.224.r3 18.224.r4 18.234.r1 | 18.Insert | Passage to a limit in each weak insertion before combining both sides of the variation.
+18.236.r1 | 18.FlatMetric | Identification of the frozen operator variation.
+19.122.r1 19.122.r2 | 19.Rank | The rank conclusion of the last sentence is separate from the trace defect and parallel axial pair.
+19.128.c1.1 | 19.Harmonic | Source of the local harmonic approximations.
+19.139.r1 | 19.Commute | Approximate the spectral tests on a fixed strip.
+19.147.c1.1 | 19.Torus | Lie group of isometries.
+19.147.c2.1 | 19.Free | Principal orbits and curvature of the metric quotient.
+19.151.c1.1 | 19.Dimension | Classification of a nontrivial quotient of essential dimension one.
+19.153.c1.1 | 19.Interior | Apply nonbranching to two entire minimizing geodesics.
+19.235.r1 19.235.r2 19.235.r3 | 19.Super | Combine the normal term with the intrinsic term before testing the inequality.
+19.266.c1.1 | 19.Lower | The second-order Bochner inequality gives a lower dimension parameter.
+19.272.r1 19.272.r2 19.272.r3 | 19.Area | Coclosedness followed by local coordinates and a degree-one bump.
+19.274.c1.1 | 19.Bundle | Line bundle classification applies after finite triangulability.
+19.116.c1.1 19.116.c1.2 | 19.Calculus | The general scalar calculus and approximation references at this line are distinct from the ball mass conclusion.
+20.137.r1 | 20.Hessian | Extension in graph norm precedes the density pairing on the same line.
+20.173.r1 | 20.Commutator | Formula for unnormalized fields before truncation of scalar functions.
+20.210.r1 20.210.r2 | 20.Insertion | The two citations concern convergence with the marked point at a weak Hessian.
+20.314.r1 | 20.Uniform | The compactness contradiction uses a lift with a uniform gradient bound.
+20.330.r1 20.342.r1 20.344.r1 20.346.r1 | 20.LocalVar | First variation and the fixed-rank inverse are used on the local frames.
+20.484.r1 20.484.r2 | 20.Signed | Homotopy for four-forms and restriction to shorter paths.
+20.504.r1 | 20.Choice | Bounds the covector before applying the even map.
+20.512.r1 20.512.r2 | 20.Even | Endpoint representatives and the scalar chain rule away from zero.
+20.512.r3 | 20.Zero | Application to the zero function to identify the covector on the zero set.
+20.290.r1 20.290.r2 | 20.Bounds | Tight constants for the path energy and the all-center volume comparison on each segment.
+21.150.r1 21.160.r2 | 21.Cover | Exact regular-set rank hypothesis and the fixed dense family.
+21.160.r1 | 21.Singular | The closed surface and its curvature bound are used before checking the polar set.
+21.162.r2 21.162.r3 | 21.Measures | Only the method of the weighted Bochner estimate is imported.
+21.205.r1 21.205.r2 | 21.Constant | Separate the numerical mass from the variation equation.
+21.222.r1 | 21.Margin | Differential identification is local on frame cutoffs.
+21.222.r2 21.222.r3 | 21.Axial | Full coverage and the cutoff partition.
+21.228.r1 | 21.Pair | The square-integrable product estimate, with no global norm of the coefficient alone.
+21.241.r1 21.241.r2 21.241.r3 | 21.Slice | Endpoint calculation and the even functions before the surface integral.
+21.247.r1 | 21.Plane | Restrict the primitive to the transported real plane.
+21.247.r2 21.250.r1 21.254.r1 21.254.r2 | 21.Field | Local derivative alone. The two equations of transport are used here.
+21.247.r3 21.254.r5 21.254.r6 | 21.Div | Conditional local divergence computation and the removal of frame cutoffs.
+21.254.r3 21.254.r4 | 21.Norm | Apply the scalar criterion with the matrix norm in the strip setting.
+24.148.r6 | 24.Frame | Interior Hessian estimates for flat coordinate lifts.
+24.148.r1 | 24.Fine | Frame and observation construction at the next scale.
+24.160.r1 | 24.Six | Only the k=1, j=6 alternative uses the statement on a single line.
+24.160.r2 24.160.r3 | 24.Five | Both applications have j=5.
+25.196.c1.1 | 25.Smooth | The smooth convergence along big nef paths is a separate ingredient.
+25.196.c2.1 | 25.Home | Use uniqueness and the homeomorphism induced by projective sections.
+25.196.c3.1 | 25.Second | This is an additional route to identify the completion.
+25.196.c4.1 25.196.c4.2 | 25.Approx | The estimates needed for the approximating family are checked for the second route.
+25.237.c1.1 25.237.c1.2 | 25.Holonomy | The two sources concern the universal cover with a Ricci-flat metric.
+25.239.r1 25.239.r2 | 25.Substitute | Apply the arguments with the pullback and torsion adjustments.
+25.239.r3 | 25.Balls | The relevant estimate is purely local.
+7.685.r1 7.685.r2 | 7.NoBad | Both the good-down hypothesis and the quantitative estimate enter the contradiction. The general invocation of Chapter 5 is only after the contradiction.

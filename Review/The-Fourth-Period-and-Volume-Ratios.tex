@@ -1,0 +1,286 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{The fourth period}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={The fourth period and volume ratios}}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{\mathrm d}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\RCD}{\mathrm{RCD}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\de}{\delta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\Hol}{\mathcal H}
+\begin{document}
+\notetitle{METRIC GEOMETRY}{The fourth period and volume ratios}{A top-degree form, two changes of scale and a metric formula}
+
+Let $M_i$ be closed connected Riemannian six-manifolds with $\operatorname{Ric}\ge0$, volume $V>0$ and volume probability $\mu_i$. Write $L_i\to\infty$ for their diameters. Set
+\[
+         D_i(x,r)=\frac{\vol B_r(x)}{\omega_4 r^4},\qquad
+                  H_i(x)=\sup_{r>0}D_i(x,r),
+\]
+where $\omega_4$ is the volume of the unit four-ball. The supremum over all radii makes $H_i$ intrinsic to the metric. The question is whether its typical value can be recovered by evaluating an integral class.
+
+\section{The result and its scope}
+
+The application uses the proposed geometric inputs of Chapters 9, 10, 17 and 19--25 of \emph{The cone conjecture for smooth simply connected threefolds with trivial canonical bundle}. We isolate the inputs in Section~\ref{fv:inputs}. They include a distinguished unsigned integral four-class for sufficiently large $i$. Let $\tau_i$ denote its absolute pairing with the K\"ahler class of the original metric.
+
+\begin{theorem}\label{fv:metric}
+Under the inputs in Section~\ref{fv:inputs}, $\tau_i>0$ eventually and, for centers sampled from $\mu_i$,
+\[
+   \frac{H_i(x)}{\tau_i}\longrightarrow1
+   \quad\text{in probability},\qquad
+   \tau_i\asymp\ell_{i,5}\ell_{i,6}=o(L_i^{-2/5}).
+\]
+Here the $\ell_{i,j}$ are the comparison lengths defined below. In fact $D_i(x,r)/\tau_i\to1$ in probability uniformly on every interval between the fourth and fifth lengths as in \eqref{fv:middle}.
+\end{theorem}
+
+The upper bound for all radii is an additional conclusion. The proof of the cone criterion uses only the fourth-period comparison at one intermediate scale. The geometric inputs are part of a proposed argument and are not proved here.
+
+The proof has three parts. A top-degree form identifies the dimension in the Bishop comparison at the larger scale. A selection argument gives a common period throughout the intermediate range. Monotonicity in opposite directions on the two limiting spaces then controls the supremum. The last section checks the normalization on rectangular tori.
+
+\clearpage
+\section{A unit top-degree form and the dimension}
+
+Let $(X,d,\m)$ be an $\RCD(0,N)$ space of essential dimension $k\ge2$. Use a countable graph core of bounded Lipschitz test functions whose gradients span the tangent spaces almost everywhere. Write $V_j=\nabla u_j$ for gradients from this family. Denote by $G$ the matrix of their inner products for any tuple of size $k$.
+
+\begin{proposition}\label{fv:cofactor}
+Suppose there is a measurable alternating $k$-form $\Theta$ of norm one almost everywhere. Suppose that on all such tuples $s=\Theta(V_1,\ldots,V_k)$ is locally in $W^{1,2}$, and that for every compactly supported Lipschitz $\phi$,
+\begin{equation}\label{fv:coclosed}
+   \int\Theta(\nabla\phi,V_2,\ldots,V_k)\,\dd\m=0
+\end{equation}
+for all choices of the other $k-1$ entries. Then $\m=c\HH^k$ for some $c>0$ and $X$ is $\RCD(0,k)$. In particular $t^{-k}\m(B_t(x))$ is nonincreasing at every center.
+\end{proposition}
+
+\begin{proof}
+We use the Sobolev calculus and Hessian product rule in \cite{arXiv-1407.0809,arXiv-2502.20998}. On a frame put $V^a=\sum_j (G^{-1})_{aj}V_j$. The vector obtained by leaving slot $a$ free in $\Theta$ is $s V^a$, by evaluation on the basis vectors. Its measured divergence is zero by \eqref{fv:coclosed}. Since $s^2=\det G$, differentiation gives
+\[
+  X_0(s)=s\sum_b\ip{\nabla_{X_0}V_b}{V^b},\qquad
+  \nabla_{X_0}V^a=-\sum_b\ip{\nabla_{X_0}V_b}{V^a}V^b .
+\]
+Consequently the intrinsic trace is
+\[
+   \tr\nabla(sV^a)=s\sum_b
+   \big(\Hess u_b(V^a,V^b)-\Hess u_b(V^b,V^a)\big)=0.
+\]
+Subtracting this trace from the measured divergence gives
+\begin{equation}\label{fv:defect}
+       \sum_j s(G^{-1})_{aj}\big(\Delta u_j-\tr\Hess u_j\big)=0
+                    \qquad(1\le a\le k).
+\end{equation}
+Thus the trace defect vanishes for every member of the frame.
+
+\clearpage
+For precision, the region $\det G>\eta$ need only be measurable. Insert a bounded Sobolev cutoff equal to one there and vanishing for $\det G\le\eta/2$, and a compactly supported spatial cutoff. The inverse coefficients multiplied by these cutoffs are bounded Sobolev functions by the cofactor formula. The divergence rule applies since the field in \eqref{fv:coclosed} is bounded and the identity extends to compactly supported Sobolev tests. The terms differentiating the cutoffs are identical in divergence and trace, hence cancel. This proves \eqref{fv:defect} on the indicated region. No capacity estimate is used.
+
+For any other core function $u$, expand $\nabla u$ on that region in the same frame. The coefficients are locally bounded Sobolev functions with the same cutoff convention, by the rule for inner products of gradients. Subtraction again gives zero defect. Take a countable union of frames and thresholds. Integrated Bochner and graph approximation extend $\Delta u=\tr\Hess u$ to $D(\Delta)$. Apply \cite[Theorem~2.15(2)]{arXiv-2502.20998} and Bishop--Gromov comparison.
+\end{proof}
+
+\subsection{Application to a complex horizontal space}
+
+Suppose that a pointed measured limit of Ricci-flat K\"ahler threefolds has essential dimension four. Assume the horizontal four-space in the measured six-frame is complex almost everywhere, in the sense of Section 17.2 of the smooth manuscript. Then the horizontal restriction of
+\[
+                         \Theta_i=\omega_i^2/2
+\]
+in scaled units gives precisely the form in Proposition~\ref{fv:cofactor}. A complex two-plane is calibrated by $\Theta_i$, so the limiting form has norm one. The ordering of a frame can change its sign.
+
+Here one uses the limits of the scalar evaluations on lifted gradients. The lifts have bounded local gradients and locally square-integrable Hessians with uniform bounds. Since $\Theta_i$ is parallel, the derivatives of the evaluations are locally bounded in $L^2$. Rellich compactness and lower semicontinuity give the stated Sobolev property. For \eqref{fv:coclosed} apply Stokes on the smooth spaces, using skew symmetry and parallelness, and then pass to the limit by strong convergence of the gradient pairings as in Section 17.2. For the test slot one can first use compactly supported strong energy approximations and then density. Thus the dimension bound here is four even if the original synthetic bound is six.
+
+A fixed-time heat core suffices. The span of $p_{1/2}(y,\cdot)$ at dense poles is dense in $L^2$ by continuity and injectivity. Applying $P_{1/2}$ gives a graph core since its range contains the bounded spectral truncations. Rational spans give the countable family.
+
+\clearpage
+\section{The precise geometric inputs}\label{fv:inputs}
+
+Write $d_i=\ell_{i,4}$, $e_i=\ell_{i,5}$ and $s_i=\sqrt{d_i e_i}$. Write $a_i\ll b_i$ for $a_i/b_i\to0$. Assume $M_i$ are Ricci-flat K\"ahler threefolds and impose the following hypotheses for Theorem~\ref{fv:metric}. Each selection from sets of uniformly positive probability is allowed after extraction and must work on any subsequence.
+
+\paragraph{Volume and limits.}
+We use the conclusions of Theorems 9.1 and 9.2 and the separation $e_i\ll d_i$ of Theorem 24.2. The lengths are nonincreasing, $\ell_{i,1}=L_i$, and $\prod_j\ell_{i,j}\asymp V$. Outside a set of arbitrarily small fixed probability,
+\[
+          \vol B_r(x)\asymp \prod_{j=1}^6\min(r,\ell_{i,j})
+                    \qquad\text{simultaneously for all }r>0.
+\]
+The constants may depend on the discarded probability. For any intervals
+\begin{equation}\label{fv:middle}
+           I_i=[u_i,v_i],\qquad e_i\ll u_i\le v_i\ll d_i,
+\end{equation}
+the geometry in units $r\in I_i$ converges in probability to pointed Euclidean four-space uniformly in $r$. Otherwise Theorem 9.2 inside a set of positive probability would give centers with Euclidean convergence for every sequence of radii, including a sequence with the asserted failure.
+
+\paragraph{The two limiting spaces.}
+From any sets of positive probability bounded away from zero one may choose centers giving the following pointed measured limits at the indicated scales, normalizing to unit ball mass one. The selections may be different.
+\begin{itemize}
+\item At $e_i$ the limit is $\R^4\times F$ with $F$ compact and measure $\dd z\otimes\nu$. This is the block after four longer lengths in Theorem 9.2.
+\item At $d_i$ the limit has essential dimension four and complex horizontal space almost everywhere, with the scalar and gradient convergence of Section 17.2. These are the transition limits in Theorem 24.2, before its final passage to smaller radii. The selection at this scale is discussed below.
+\end{itemize}
+
+\paragraph{Classes.}
+We use Lemma 25.1 and Theorem 25.2. A four-coordinate chart close to a pointed Euclidean ball gives an unsigned integral class by pulling back a unit bump and extending by zero. The class is locally constant in the radius while the chart tolerance holds. At $s_i$ a single unsigned class occurs with probability tending to one. Zero is allowed at this stage.
+
+\clearpage
+\section{Selection and an intermediate period}
+
+Here is a second way to keep the prescribed sets through the selections in Theorem 24.2. It uses all radii at once. If $A_i$ have $\mu_i(A_i)\ge a>0$, there are subsets $A'_i\subset A_i$ with $\mu_i(A'_i)\ge a/2$ such that
+\begin{equation}\label{fv:positive}
+       \mu_i(B_r(x)\cap A_i)\ge c(a)\mu_i(B_r(x))
+              \qquad(x\in A'_i,\ r>0).
+\end{equation}
+For each bad point take a violating ball and divide the radius by five. From the reduced balls take a disjoint subfamily whose fivefold dilates cover the bad points. The original balls have total measure at most $5^6$ by Bishop comparison. Thus the bad points in $A_i$ cost at most $5^6 c(a)$. Radii larger than twice the diameter are unnecessary. Measurability follows by taking the original tests at rational radii.
+
+\paragraph{Selecting the larger limit.}
+This clarifies how the second limiting-space hypothesis uses the preceding geometry in Chapter 24. When the block containing the third length ends with the fourth, one selects directly in the prescribed set. When it ends with the third, take initial centers in $A'_i$. The ball at the third length has a fixed fraction of $A_i$. In the coupled sampling at this scale in Chapters 20, 21 and 24, the probability of a vertex in $A_i$ is therefore bounded below on a bounded product region containing that ball. The event of infinitely many such visits has positive probability, without any independence across $i$. Choose a sample there satisfying the almost sure conclusions. The single angular direction completes the complex horizontal space at $d_i$. This argument uses the geometric conclusions of those chapters, including convergence of the angular lift in frame components.
+
+\paragraph{Returning to smaller radii.}
+Enlarge $I_i$ to contain $s_i$. With probability tending to one the common class occurs at every $r\in I_i$ by the chart comparison and connectedness. From any given sets of uniformly positive probability we may thus retain subsets $A_i$ of uniformly positive probability with this property and with Euclidean approximation errors tending uniformly to zero on $I_i$ on every fixed ball, by a slow diagonal.
+
+Select the limit at $d_i$ inside $A'_i$. By \eqref{fv:positive}, the mass restricted to $A_i$ in the unit ball has a nonzero subsequential weak limit dominated by the limit measure. Take an interior point of positive density of this submeasure where four heat gradients form a basis and all Gram and calibration entries have Lebesgue values. Spheres have zero mass by comparison. Normalize this tuple at the chosen point.
+
+\clearpage
+On balls of physical radii $h_i$ about lifts of this point, with $v_i\ll h_i\ll d_i$, one can arrange both
+\begin{itemize}
+\item vanishing mean errors in the real Gram matrix from the identity and in the evaluation of $\omega_i^2/2$ in $d_i$ units from a fixed sign, and
+\item a fixed positive fraction of $A_i$ in the concentric half balls.
+\end{itemize}
+First fix small radii in $d_i$ units and use convergence. Then let the radii decrease sufficiently slowly. By the weak maximal inequality applied to the errors restricted to the balls, there exist centers $x_i$ in the indicated half balls in $A_i$ where the maximal errors tend to zero.
+
+Choose any $r_i\in I_i$. All fixed multiples of $r_i$ about $x_i$ have vanishing mean errors. On rescaling the potentials as lengths, the gradients stay bounded and the Laplacians tend to zero locally, since the original bounds were in $d_i$ units. Their Euclidean harmonic limits have orthonormal gradients by energy convergence, hence are rigid coordinates. This also follows after any further subselection.
+
+Pull a smooth bump of integral one supported in the Euclidean unit ball back by the recentered coordinates in $r_i$ units on a ball of radius five. Extend by zero using the outer collar. The unsigned class is the common one. In the original volume measure its wedge with the original K\"ahler form is the bump density times $r_i^{-4}$ times the signed calibration evaluation. Normalizing by the original volume of the radius $r_i$ ball gives limiting measure $\dd z/\omega_4$ on bounded sets. Thus
+\[
+             \frac{\omega_4 r_i^4\tau_i}{\vol B_{r_i}(x_i)}
+                                      \longrightarrow1 .
+\]
+If $\tau_i=0$ infinitely often, this is impossible. If there were a fixed positive probability of an error above $\eps$ in
+\begin{equation}\label{fv:gap}
+          \sup_{r\in I_i}\left|D_i(x,r)/\tau_i-1\right|
+                                        \longrightarrow0,
+\end{equation}
+use that set in the selection and take offending radii. This proves convergence in probability.
+
+Testing $s_i$ also on the typical volume sets gives $\tau_i\asymp \ell_{i,5}\ell_{i,6}$. Since $L_i d_i^3\ell_{i,5}\ell_{i,6}\lesssim V$,
+\[
+     L_i^2\tau_i^5\lesssim V^2
+       \left(\frac{\ell_{i,5}\ell_{i,6}}{d_i^2}\right)^3\longrightarrow0 .
+\]
+
+\clearpage
+\section{The supremum over all radii}
+
+We give the argument since the supremum need not in advance occur inside a prescribed intermediate interval. Write $B_i(x,r)=D_i(x,r)/\tau_i$. For fixed $\eps>0$, \eqref{fv:gap} implies
+\begin{equation}\label{fv:tail}
+ \lim_{\delta\downarrow0}\limsup_i\,
+ \mu_i\left\{x:\sup_{e_i/\delta\le r\le\delta d_i}
+                         |B_i(x,r)-1|>\eps\right\}=0 .
+\end{equation}
+Otherwise a sequence $\delta_j\downarrow0$ and sufficiently late indices $i_j$ would contradict \eqref{fv:gap}. On a typical set of arbitrarily high probability the product volume comparison gives
+\[
+        B_i(x,r)\le C\min\{1,r/e_i,d_i/r\}.
+\]
+Indeed retaining a factor $r$ instead of $e_i$ gives the second bound for small $r$. Retaining $d_i$ instead of $r$ gives the third for large $r$.
+
+If $\sup_r B_i(x,r)>1+2\eps$ on sets of fixed positive probability, \eqref{fv:tail} and this comparison reduce us after extraction to sets of probability at least $a>0$ with offending radii $r_i(x)$ in one of
+\[
+       [c d_i,C d_i],\qquad [c e_i,C e_i]
+\]
+for fixed $0<c<C<\infty$. All events can be tested using continuity in the radius.
+
+For the first alternative choose a fixed $t<c$ sufficiently small that $B_i(x,td_i)\le1+\eps$ except on sets of probability less than $a/2$ eventually, by \eqref{fv:tail}. Impose this additional restriction. Select centers from the remaining sets giving the larger limit, and pass to a subsequence with $r_i/d_i\to h\in[c,C]$. By Proposition~\ref{fv:cofactor}, normalized four-volume ratios in that limit are nonincreasing. But ball convergence gives
+\[
+       \frac{\m(B_h)}{h^4}
+       \ \ge\ \frac{1+2\eps}{1+\eps}\frac{\m(B_t)}{t^4},
+\]
+at its base point, a contradiction. Taking the ratio cancels the choice of normalization.
+
+For the second alternative use a fixed $t>C$ sufficiently large at scale $e_i$. On $\R^4\times F$, at a point $(0,y)$ the ratio is
+\[
+   \frac{\m(B_h)}{\omega_4 h^4}
+       =\int_F\left(1-\frac{\dist(y,z)^2}{h^2}\right)_+^2\,\dd\nu(z).
+\]
+It is nondecreasing, contradicting the same strict inequality with $h<t$. This proves the upper bound. The lower bound follows from \eqref{fv:gap}, proving Theorem~\ref{fv:metric}.
+
+\clearpage
+\section{A continuous statistic and a model example}
+
+Choose a nonincreasing Lipschitz cutoff $\chi$ equal to one up to one and zero from two onwards. Put
+\[
+ \begin{aligned}
+ v_{i,r}(x)&=\int\chi\big(\dist(x,y)/r\big)\,\dd\vol(y),
+ & c_\chi&=\int_{\R^4}\chi(|z|)\,\dd z,\\
+ \int\frac{v_{i,r}}{v_{i,r}+A_{i,r}}\,\dd\mu_i&=\tfrac12,
+ & M_{i,4}&=\sup_{r>0}r^{-4}A_{i,r}.
+ \end{aligned}
+\]
+There is a unique positive solution defining $A_{i,r}$. As in Lemma 25.3, $M_{i,4}$ varies continuously for compact measured convergence at fixed total volume to a full-support limit. Indeed the kernels converge uniformly on compact intervals of positive radii in a common realization. The defining equation is strictly monotone in its unknown. Both tails are uniformly negligible by $v_{i,r}\le\min(V,\omega_6(2r)^6)$.
+
+\begin{corollary}
+Under the same hypotheses, $M_{i,4}/(c_\chi\tau_i)\to1$.
+\end{corollary}
+\begin{proof}
+Integration in the radius gives $v_{i,r}\le c_\chi r^4 H_i$ for all $r$, since $c_\chi=\omega_4\int t^4(-\chi'(t))\,\dd t$. At $r=s_i$, $v_{i,r}/(c_\chi r^4\tau_i)$ converges to one in probability by \eqref{fv:gap} on $[s_i,2s_i]$. Test the defining equation at $(1+\eps)c_\chi r^4\tau_i$ for all $r$, and at $(1-\eps)c_\chi s_i^4\tau_i$ for the single radius $s_i$, with $0<\eps<1$. Boundedness of the integrand and Theorem~\ref{fv:metric} put the first integral below $1/2$ uniformly and the second above $1/2$ for all large $i$.
+\end{proof}
+
+\paragraph{Rectangular tori.}
+Take four circles of length $R\to\infty$ and two of length $R^{-2}$. Give the product the flat complex structure pairing successive circles. Projection onto the first four gives the integral four-class with pairing $\tau=R^{-4}$. At $R^{-2}\ll r\ll R$ the last two circles fill the ball up to a relative error tending to zero in volume, so $D(x,r)\sim\tau$. At every radius, projection to the first four circles bounds $D(x,r)\le\tau$. This checks the factor $\omega_4$. These tori test the metric formula only.
+
+\begin{thebibliography}{99}\small\raggedright
+
+\bibitem{arXiv-1407.0809} N. Gigli, \emph{Nonsmooth differential geometry. An approach tailored for spaces with Ricci curvature bounded from below}, \href{https://arxiv.org/abs/1407.0809}{arXiv:1407.0809}.
+
+\bibitem{arXiv-2502.20998} S. Honda and S. Sun, \emph{From almost smooth spaces to $\RCD$ spaces}, \href{https://arxiv.org/abs/2502.20998}{arXiv:2502.20998}.
+
+\end{thebibliography}
+
+\end{document}

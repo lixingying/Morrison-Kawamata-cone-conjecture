@@ -1,0 +1,18 @@
+@A | 1.1 | | On the fixed source every nonzero integral pseudoeffective numerical class is in the effective cone. | Only the last inference from the rational hull uses A. The first conclusion uses B and C alone.
+25.Cone | via | 2.10 | 224,228 | Apply integral effectivity to a positive multiple and divide by its positive integer. The zero class needs no use of this assertion. The hull is available before this step.
+
+@B | 1.Prime | 1.4 1.Dom 1.Hit 1.Face 1.Congruence 1.Slice 1.Bound 1.Hull 1.1 | There are constants K and B₀ on all marked models with the specified prime norm inequality at every ample point above B₀. | Begin with the estimate on primes in lines 50–54, then extend. Neither the dual parametrization nor wall positivity requires this premise.
+3.2 | via | 3.Prime | 121 | The prime estimate follows from 2.3 before invoking the conditional radius result. The constant two is independent of the model. A higher lower threshold restricts the assertion already proved.
+25.Bound | via | 3.2 | 224,228 | Use the prime part of 3.2 on the same marked models. Its own use of the conditional result was settled separately by 3.Prime.
+25.Hull | via | 3.2 | 228 | The available bound in 25.Bound was obtained after verifying B by 3.2. The proof of the conditional hull statement therefore has this input.
+25.Cone | via | 3.2 | 224,228 | On the common range obtained by raising thresholds the same K still works. No information on a fundamental domain was used to prove the prime estimate.
+
+@Csign | 1.LevelSign | 1.Dom 1.Level 1.Hit 1.Face 1.Congruence 1.Slice 1.Bound 1.Hull 1.1 | On the high set there is a locally constant nonzero integral functional, positive on ample points. | This is the first clause in C. Positivity on the walls is an inference. No equivariance is assumed for the chosen section.
+25.Bound 25.Hull 25.Cone | via | 25.C | 228 | The sign is fixed by positive evaluation on the ample set. Wall comparison uses the same integral lattice on both sides, and a possibly higher common threshold works for both inputs.
+@Cdegree | 1.Level | 1.Hit 1.Face 1.Congruence 1.Slice 1.Bound 1.Hull 1.1 | Each positive superlevel of the evaluation with b bounded below strictly above B₀ on the ample locus has a uniform upper bound on the degree of some big integral class. | The compactness argument needs this quantification with two thresholds. A shortest vector bound by itself would not suffice.
+25.Bound 25.Hull 25.Cone | via | 25.C | 228 | For the very assignment furnished by the first clause, diameter divergence contradicts a positive lower bound on the evaluation. Raising the threshold and using 8.3 yields the required big class uniformly in this range.
+
+@Unbounded | 1.Hit | 1.Face 1.Congruence 1.Slice | A sequence in the normalized open movable cone has b tending to infinity. | The assumption is local to the argument starting at line 192. The fixed face and the normalized slice depend on that sequence.
+1.Bound | contradiction | 1.Slice 1.Face | 259-269 | For this fixed face a maximizing ratio exists on the compact slice. Varying the dual parameter while retaining the slice increases that same ratio, contradicting maximality. The resulting bound still assumes B and both clauses of C.
+@Bounded | 1.Support | 1.Contact | The minimum b is bounded above on the whole normalized movable interior. | This part can be read as an implication without reference to a proposed proof of boundedness.
+1.Hull | via | 1.Bound | 291 | The preceding contradiction has already supplied boundedness. This uses only the resulting bound and the finite-contact argument, and passes the outstanding B and C premises to the hull implication.

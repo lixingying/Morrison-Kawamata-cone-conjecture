@@ -1,0 +1,33 @@
+Reference	Caller on a main route	Destination by line	Role	Actual object	Check
+6.110.r2	6.Map	6.Product	hypothesis	6.Product	The compact sequence and transverse product model are assumed here.
+7.413.r2	7.Insert	6.3	part	6.Symplectic	Only the symplectic regularity and choice of a value tending to zero are being used.
+24.142.r1	24.Two	10.1	part	10.Two	Use only the clause on two preceding lines.
+24.160.r1	24.Six	10.1	part	10.One	This is the clause about a single splitting line.
+20.280.r1	20.Rank	11.5	part	20.Regular	Only the regular segment assertion from the first sentence of 11.312.
+16.153.r1	16.1	16.3	part	16.Compact	Only the rank-five conclusion and its local uniformity on the periodic space are used.
+19.272.r1	19.Area	16.3	part	16.Coclosed	Only the weak coclosedness on strips is used. It has a direct proof by 17.Stokes.
+17.223.r1	17.Square	17.3	part	17.Lip	This is the Lipschitz representative after fixing any signed solution. The existence of such a solution enters separately for each dimension.
+17.262.r1	17.Three	17.4	part	17.Diff	Use the differential and the zero-set assertion for a given signed solution. Supply the actual solution by the rank-specific branch.
+17.274.r1	17.Four	17.4	part	17.Diff	Use the differential and the zero-set assertion for a given signed solution. Supply the actual solution by the rank-specific branch.
+17.290.r1	17.Four	17.4	part	17.Diff	Use the differential and the zero-set assertion for a given signed solution. Supply the actual solution by the rank-specific branch.
+19.272.r2	19.Area	17.4	proof	17.Coordinate	Repeat the tangent coordinate argument in dimension two, independently of the graph and its integral minimum assumptions.
+17.261.r1	17.Three	17.1	local	17.1	This identifies the clause of 17.1 being proved.
+17.273.r1	17.Four	17.1	local	17.1	This identifies the clause of 17.1 being proved.
+20.527.r1	20.11	17.1	part	17.Three	Only the three-dimensional result with the restricted second minimum.
+24.162.r1	24.Four	17.1	part	17.Four	Only the four-dimensional conclusion.
+18.195.r1	18.3	18.2	part	18.Read	The moments and their identifying subgroup for any sequence tending to zero, before the smallest-length specialization.
+18.215.r1	18.4	18.2	part	18.Read	The moments and their identifying subgroup for any sequence tending to zero, before the smallest-length specialization.
+18.309.r2	18.6	18.2	proof	18.Base	Repeat the sampling at interior centers with local volume bounds. The smallest global length is not used.
+20.146.r2	20.Cycles	18.2	part	18.Read	Arbitrary shrinking scale. The special last-length assertion is not used.
+20.175.r2	20.Weights	18.2	proof	18.Finer	The fine frame hypotheses are secured on the coupled realization with the additional maximal function bounds.
+20.288.r1	20.BasisCost	18.2	proof	18.Sample	The bound for ball averaging is in the sampling argument.
+20.312.r1	20.Identify	18.2	proof	18.Cycles	Positive finer times and constant limiting frame components at the selected centers.
+20.312.r2	20.Identify	18.2	proof	18.Cycles	Positive finer times and constant limiting frame components at the selected centers.
+18.306.r1	18.6	18.1	proof	18.Center	Reuse the algebra killing the lattice. In the pointed case the existence of that lattice must be shown locally.
+20.219.r2	20.2	20.Budget	part	20.Hessian	The norm inequality is independent of the additional log density equation.
+20.252.r1	20.3	20.Budget	part	20.Hessian	The norm inequality is independent of the additional log density equation.
+21.181.r1	21.Edges	21.2	part	21.Cover	Only the frame assertion, independently of the surface gradient estimate.
+21.222.r2	21.Axial	21.2	part	21.Cover	The coverage assertion does not require the surface energy inequality.
+21.228.r1	21.Pair	21.2	part	21.Measures	The integrated energy estimate is independent of the coverage assertion.
+R.299.r1	R2	R8	part	R.Forward	The forward implication on the special fibre after R.Converse on the smooth fibre.
+R.326.r1	R9	R8	part	R.Open	Only the covering criterion, with the assumptions rechecked for the quotient.

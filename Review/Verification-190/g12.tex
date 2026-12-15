@@ -1,0 +1,62 @@
+\vc{The frame and the one-line contradiction}{Checks on the analytic tools of Chapter 10 and a choice between two proofs.}
+\subsection{Three issues with limits on changing spaces}
+\pr{The right hand sides.}
+The estimate needed for a general frame in \chk{10.3} must precede any product description. On \emph{any} limit of the indicated sequence start from a bounded Lipschitz datum $q$ of bounded support. Extend by the Lipschitz extension formula in a common realization, clip the range and use a cutoff farther out. On each approximating closed manifold take local convolutions in finitely many charts with fixed small metric distortion. When differentiating the partition, subtract the original function in each such term since the derivatives sum to zero. For each manifold choose the mollification errors small enough that the sum of these terms is bounded by $1/i$. This gives bounded smooth $q_i$ with uniformly bounded first derivatives on a common bounded region, with a zero exterior collar. Chart sizes may depend on $i$.
+
+Let $f_i$ solve $(1-\Delta_i)f_i=q_i$. At a maximum of the squared gradient, Bochner gives the simple direct bound
+\[
+    0\ge |\Hess f_i|^2+|\nabla f_i|^2
+                           -\ip{\nabla f_i}{\nabla q_i}.
+\]
+On integrating the Bochner identity one also gets
+$\int|\Hess f_i|^2=\int|\Delta_i f_i|^2$. All these integrals can use the normalized measures. The global convergence of the solutions and of their energies is \arx{1311.4907}{52}{Gigli--Mondino--Savar\'e, Corollary 6.10} with step one, or a consequence of \arx{1605.07908v3}{15}{Ambrosio--Honda, Theorem 5.4}. The unit normalization and comparison imply their growth bound (5.2). For the latter argument, the resolvent minimizes the Cheeger energy plus half the squared distance to $q_i$. The weak lower bound and a strong recovery give convergence of the minima. The strictly convex quadratic term then gives convergence in $L^2$ to the recovery, and the energies converge separately.
+
+\pr{Mixed products.}
+Line 92 uses the product Laplacian identity. The global tests there can indeed be used after a local extraction. Each gradient pairing has a global $L^2$ bound from one gradient bound and the other energy. For the transferred Laplacian term the test Laplacians have strong global $L^2$ convergence. In the other terms use the global bounds on the two factors in $L^2$, with the remaining factor bounded. All such tails are uniformly small. The resolvents of the indicated dense data are dense in $L^2$. For a shorter independent check use \arx{1605.07908v3}{17}{Ambrosio--Honda, Theorem 5.7(c)} directly. Strong convergence of both lifts in the form norm gives strong $L^1$ convergence of their gradient pairing. Uniform gradient bounds upgrade this to strong $L^2$ on bounded regions.
+
+\pr{Recoveries at line 188.}
+Multiplying a recovery by a distance cutoff equal to one near the test support costs $o(1)$ in the extra derivative term. The retained part has gradient norm bounded by the original one. The global lower bound on energy gives strong recovery of the same limit after cutoff. No convergence theorem for Dirichlet problems on arbitrary limit balls is needed.
+
+\clearpage
+\subsection{Constructing the expanding frame}
+Here the limit \emph{is} a product with at least one real coordinate. This argument gives the harmonic replacements of line 197 from the preceding resolvents. It also keeps the constants in the global and local parts of the estimate separate.
+
+Fix $R\ge1$. For a splitting coordinate take a cutoff equal to one on $B_{10R}$. Denote its lift by $r_i$. On $B_{4R}$ one has $|r_i|\le5R$ eventually and $\Delta_i r_i\to0$ locally uniformly on a larger ball. Let $h_i$ be its harmonic replacement on $B_{4R}$, in this paragraph writing $h_i$ for a function. The replacement is obtained by minimizing energy on $r_i+W^{1,2}_0(B_{4R})$. For $w$ in the zero-boundary space, extend by zero. The annulus $B_{8R}\setminus\overline{B}_{4R}$ has a uniformly positive fraction for this fixed $R$. Indeed the product contains a point at distance $6R$ on a line and an open radius-$R$ ball about it. Apply the ball Poincar\'e estimate on $B_{8R}$. The mean of $w$ is controlled by its variance since $w$ vanishes on that annulus. This gives coercivity and
+\[
+    \|\nabla(h_i-r_i)\|_2\le C_R\|\Delta_i r_i\|_2\longrightarrow0 ,
+\]
+by testing the equation against the difference. The zero-boundary assertion and the test follow by density from compactly supported smooth tests in the ball.
+
+Truncation of the minimizer gives $|h_i|\le5R$. Apply the positive harmonic function gradient estimate to $h_i+6R$ on $B_{4R}$, with zero lower Ricci bound. On $B_{2R}$ this gives $|\nabla h_i|\le C$ with $C$ independent of $R$. The Gram convergence follows from the comparison with the original lifts. For a cutoff $\eta_i$ with bounded Laplacian supported on a fixed inner cylinder, Bochner gives
+\[
+        2\int\eta_i|\Hess h_i|^2\,\dd m_i
+            =\int\Delta_i\eta_i (|\nabla h_i|^2-1)\,\dd m_i
+                \longrightarrow0 .
+\]
+A slow diagonal now gives the expanding fields with a uniform bound and local derivative convergence. The comparison at fixed radii involves no harmonic approximation on a prescribed ball of the limit factor.
+
+\pr{An immediate alternative.}
+If only bounded divergence is needed, take $x_a\chi(x/R)$ with $\chi=1$ on a ball containing the required region in $R$ units. Its right hand side under $1-\Delta$ has Lipschitz constant bounded independently of $R$. Use a spatial cutoff with derivative $O(1/R)$ in the extension construction, since the data have size $O(R)$. The maximum estimate gives uniformly bounded gradients. On the inner balls the lifted Laplacians tend uniformly to zero at each fixed $R$. A diagonal choice bounds their divergences there. The alternating contraction with the volume form has zero divergence by Hessian symmetry even for these gradients. Thus the frame conclusion can also be tested directly with the lifts of \chk{10.2}.
+
+\clearpage
+\subsection{The full strip and the support of the bump}
+The intermediate estimate at line 106 uses the marked unit volume $b_i$. For a ball about an arbitrary $x_i$ write $b_i(x_i)=\vol_{h_i}B_1(x_i)$. For a bounded two-form supported in $B_R(x_i)$, with the pointwise bound taken in $h_i$ units, the comparison is
+\[
+ \|\beta_i\|_{L^2(g_i)}
+     \le C_R s_i\sqrt{b_i(x_i)}
+     \le C_{R,V}\diam(g_i)^{-1/5}.
+\]
+In the actual applications $d_{h_i}(x_i,p_i)$ stays bounded for each fixed profile. Comparison by inclusion then permits $b_i$ in the first inequality. The last inequality holds for every center by \chk{8.2}.
+
+\pr{The mathematical issue.}
+A profile with support in $(-1/4,1/4)$ is allowed. Points where $r_i$ is close to $3/4$ exist by pointed convergence and can stay a definite distance from that support by the gradient bound. Thus line 231 cannot use the stated hypothesis of \chk{10.4} at every center of the unit strip. The proof with the smaller positive interval $I$ in the chapter review corrects the implication. One can choose the new net directly in the preimage of $I$. Every center there lies within $\delta/4$ of an original support center eventually. Thus its $50\delta$-ball is contained in an original $100\delta$-ball. Apply the proof on the smaller interval with scale $\delta/2$ and a new smooth profile of integral one supported in $I^\circ$. The coordinate and the tested one-form do not change.
+
+\pr{A direct route to the fourth conclusion of \chk{10.1}.}
+Suppose instead that $b_i\ge b>0$ on the contradiction subsequence of line 250. At every point $x$ with $d_{h_i}(x,p_i)\le A$,
+\[
+           \vol_{h_i}B_1(x)\ge (1+A)^{-6}b.
+\]
+Take $A$ large enough for the whole unit strip and a margin, and choose the coordinate lift with a still larger collar containing the closed unit balls. Apply \chk{4.1} with $R=1$ at all those centers. Its constants are uniform. On dividing both sides by $\sqrt{b_i}$ the estimate is in $m_i$ units, with right hand side bounded by the vanishing Hessian norm on just one larger cylinder. Take $100\delta$ strictly smaller than the output radius and approximate locally in the Sobolev norm. Thus the full hypothesis needed by lines 231--247 holds directly. The same contradiction follows with a profile supported strictly inside $(-1,1)$.
+
+\pr{Failure test.}
+The alternative replaces the proof of \texttt{10.One} by \texttt{10.Direct}. Delete the use of \chk{10.4} completely. The proof still uses \texttt{10.Strip}, hence the integral compactly supported cup products. Both facts are tested by the separate topological calculation in \texttt{DirectRoute.tsv}. This check changes no other invocation. It leaves every other unresolved premise in place.

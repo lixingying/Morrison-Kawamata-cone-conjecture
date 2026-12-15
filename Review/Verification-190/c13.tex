@@ -1,0 +1,75 @@
+\vc{13\quad The last gradient}{Smooth case, pp.~96--101\quad\texttt{lastdir.tex}\quad No positive lower bound on the density is imposed at the center.}
+
+\va{13.1}{detail}{Quantifiers, localization and integrable errors}
+Use the compact probability version of 11.6--11.7, or the constant density and trace equality on a noncollapsed $\RCD(0,d)$ space with a constant measure multiple. For $Z$ a bounded Sobolev combination of gradients in the stated class, the two coefficient derivatives in $\Div Z-\tr\nabla Z$ cancel. The product rule and the exponential specialization of 11.7 give
+\[
+              \int w^2\Div Z=-2\int w^2 h(Z).
+\]
+This only requires the specified directional identities. Testing a local harmonic gradient is justified by cutting off on a strictly larger ball. Use spatial cutoffs with bounded gradient and Laplacian, as in \arx{1405.2222}{13}{Mondino--Naber, Section 3.1}. If a cutoff in the test algebra is needed, smooth for a small fixed heat time and apply a smooth scalar truncation in the gap between the inner and outer values. Uniform convergence to a bounded Lipschitz cutoff follows from the heat first moment bound. The new cutoff is constant on both margins, with Laplacian in $W^{1,2}$ by the test rules.
+
+By the precise value theorem used for 11.7, all Gram entries converge in mean square to their precise values outside a set of zero capacity. A finite permutation chooses $A(x)>0$ under the penultimate-rank assumption. Use countably many interior balls and cutoffs. The estimates for the fixed first $d-1$ rows hold on a common full-capacity set as follows.
+
+\begin{itemize}
+\item For the nonnegative Bochner measures $\mathcal B_f=\tfrac12\Delta|\dd f|^2$, their mixed measures obey Cauchy--Schwarz by positivity for rational combinations and passage to densities. They are locally finite-energy measures in the sense needed here. For a nonnegative compactly supported test the defining pairing is bounded by its Sobolev norm on the larger compact set. Positivity and capacity cutoffs show that no $\mathcal B_f$ charges a set of zero capacity.
+\item Differentiating $[\tr A]_t$ gives $2D(t)$ plus errors from the spatial cutoff bounded by $C e^{-c/t}$. The trace is bounded. Hence $\int_0^{t_0}D(t)\dd t<\infty$ and the same is true for $[T^2]_t$ by Bochner.
+\item For a nonnegative cutoff extension $T_0\in L^2$, the increasing positive-time integrals of $s^{-1/2}e^{-s}P_sT_0$ converge in the form norm to $\sqrt\pi(1-\Delta)^{-1/2}T_0$ by spectral calculus. A subsequence converges quasi-everywhere, hence the monotone limit is finite there. This gives integrability of $t^{-1/2}[T]_{c_0t}$, with changes of variable for every fixed $c_0$.
+\end{itemize}
+
+The heat comparison in line 139 for the Laplacian follows from the identity
+\[
+ \Delta p_t(x,y)=-\int\ip{\dd_z p_{t/2}(x,z)}{\dd_z p_{t/2}(y,z)}\,\dd\m(z).
+\]
+Use the two gradient Gaussians, keep half the exponential for the separation of $x,y$ and use doubling for the remaining integral. This gives a Gaussian with the $1/t$ factor. A larger fixed time in the lower bound absorbs any fixed polynomial in the normalized distance. Thus away from the center the gradient and Laplacian errors are exponentially small. Local integrated Bochner on a slightly larger annulus gives the same conclusion for the Hessian in $L^2$. The localized heat Poincar\'e inequality follows from the global one applied to functions cut off outside the inner neighborhood. For a bounded Sobolev function, the global inequality follows by heat interpolation and the gradient estimate, with both positive-time sides continuous in the pole. This verifies use even at a prescribed center. The final deduction of 13.1 follows the next three checks.
+
+\va{13.2}{holds}{Uniformity in a time-dependent row}
+Write $G$ for the full Gram matrix and $G_r$ for its mean. On every ball of radius between $r/2$ and $r$, the operator norm error of the mean normalized by $G_r^{-1/2}$ is $o(1)$ by inclusion, doubling and the assumed mean-square convergence. On iteration this gives two-sided polynomial comparison for quadratic forms at different radii and a lower bound $c r^a I$ for small $r$. The exponent can be increased. Gaussian annuli compare the heat Gram with $G_{\sqrt t}$ from both sides, using the inner ball for the lower bound. All estimates apply uniformly to every row. The last coefficient of the minimizing row is one, so the minimum has a power lower bound and values at $t$ and $ct$ are comparable. The first block converges to $A(x)>0$, giving bounded differentiable minimizing coefficients by the normal equations.
+
+For any row, subharmonicity of its squared gradient and mean value on a ball of radius comparable with $\sqrt t+\dist(x,y)$ give the pointwise polynomial bound relative to its heat norm. Use the local gradient bound and the power lower bound outside the inner neighborhood. On each fixed multiple of $\sqrt t$ the normalized Gram converges to $I$ in mean square by a bounded number of dyadic comparisons with error $o(1)$. The preceding polynomial bound and Gaussians control the omitted tail in heat mean square, uniformly over normalized rows. For the normalized minimizing row the squared length in the $G_{\sqrt t}$ norm tends to one because its heat mean is one. The mixed constants with the fixed rows tend to zero since their heat means are exactly zero. This gives both $[|U|^2]_t/E\to0$ and $|V|^2/E\to1$ in heat mean square.
+
+The envelope derivative loses its row-change term by $[U]_t=0$. At fixed row, differentiation in time and integration by parts gives $E'=2\int\lambda p_t\,\dd\mathcal B_z+O_*(t)$. Differentiating the normal equations gives
+\[
+        [A]_t b'=2\left(\int\lambda p_t\,\dd\mathcal B_{f_j,z}\right)_j+O_*(t).
+\]
+Apply the inverse bound and measure Cauchy--Schwarz. All local norms of fixed-row expressions away from the center are bounded for bounded $b$. The power bound permits division by any fixed power of $E$ in exponential errors.
+
+\va{13.3}{holds}{Every derivative term in the mixed energy}
+At fixed row $\Delta U_j=2\mathcal B_{f_j,z}$ as measures. The product rule for $\Delta(U_j^2)$ uses the precise values on these measures. It follows by testing with $U_j$ times a test, by bounded Sobolev approximation and the no-charge property. The time derivative of the row itself is $-A b'$. Therefore
+\[
+ ([|U|^2]_t)'=2EI+4\sum_j\int\lambda p_t U_j\,\dd\mathcal B_{f_j,z}
+                -2[U\cdot A b']_t+O_*(t).
+\]
+The squared mixed scalar divided by $E$ is bounded quasi-everywhere by the polynomial estimate of 13.2, for each fixed time and row, by Sobolev comparison. In measure Cauchy--Schwarz put this entire polynomial on the fixed-row factor. The heat comparison absorbs it into $D(ct)$, keeping the $z$ factor at time $t$. After division by $E$ the cost is $C\sqrt{D(ct)L(t)}$. The $b'$ estimate and boundedness of $M$ give the same cost for the third term. Differentiation of $1/E$ contributes $-2ML+O_*(t)$, proving the formula.
+
+\va{13.4}{detail}{Rank one and the two integrations by parts}
+On a slightly larger Gram margin take the smooth inverse of $A$ multiplied by a cutoff. All expressions below on the smaller margin are thus bounded Sobolev combinations with the indicated product rules. Here $P$ projects onto the first rows, $Q=1-P$, $F=PV$ and $Y=QV$. Since $Q\nabla f_j=0$ on this region, $Y$ is independent of $b$. In particular $\Phi'$ involves no derivative of $b$. The derivative bound can therefore use a row chosen at a different time. For the value estimate take the current minimizer. By 13.2 and $|F|\le C|U|$, $\chi|Y|^2/E\to1$ in heat probability. The same holds for $w^2/\theta_{\sqrt t}^2$ by 11.6 on bounded multiples of the heat scale. Both quantities have polynomial bounds and Gaussian tails, proving $\Phi=(1+o(1))\theta_{\sqrt t}^2 E$.
+
+Apply the weighted divergence identity to $a|Y|^2\nabla p$, $a=\lambda\chi$. Differentiating $Q$ costs at most $CT$ by its Gram formula. Up to the integrated $T|V|^2|\dd p|$ and outer cutoff errors the result is
+\[
+   -\tfrac12\Phi'=\int a w^2
+       \big(\Hess z(Y,\nabla p)+|Y|^2 h(\nabla p)\big).
+\]
+Put $H=\Hess z$. Since $\Div V=0$ and $F=PV$, $\tr_Q H=-h(V)-\Div F+O(T|V|)$. Also $H(Y,P\nabla p)=\ip{\nabla_Y F}{\nabla p}+O(T|V|^2|\dd p|)$. The complementary bundle has rank one almost everywhere on the Gram margin, giving $H(Y,Q\nabla p)=(\tr_Q H)Yp$. The two fields $a(Yp)Y$ and $a|Y|^2 Q\nabla p$ agree. Applying $h$ and cancelling coefficient derivatives proves the exact cancellation of the $h(Y)$ and $h(Q\nabla p)$ terms. Since $|h(PD)|\le CT|D|$ for the bounded fields in question, the remaining principal integrand is
+\[
+           -(\Div F)Yp+\ip{\nabla_YF}{\nabla p}.
+\]
+
+Integrate the first term with the field $a(Yp)F$, producing $+a\Hess p(F,Y)$. In the second term expand $Y(Fp)-\Hess p(Y,F)$ and apply the identity to $a(Fp)Y$. The Hessians of $p$ cancel by symmetry. What remains, with common measure $w^2\dd\m$, is
+\[
+ a\big(\ip{\nabla_FY}{\nabla p}-(\Div Y)Fp\big)
+ +(Fa+2a h(F))Yp-(Ya+2a h(Y))Fp .
+\]
+Use $|F|\le C|U|$, $\Div Y=-\Div F$, $|\nabla Y|+|\Div F|+|h(Y)|\le C(|H|+T|V|)$, and $|h(F)|\le CT|F|$. This is the asserted derivative bound. None of the integrations differentiates $w$ in an arbitrary direction.
+
+\pr{Completion of 13.1.}
+At time $t/c$ use the row at $t$. Heat Poincar\'e with $[U]_t=0$ yields $[|U|^2]_t\le 2tEI+O_*(t)$ and Bochner gives $[|H|^2]_t\le EL$. Absorb the two relative polynomial bounds on the density and gradient into the kernel at time $t$, increasing $c$ once. Bishop comparison gives a power lower bound for $\theta_{\sqrt{t/c}}$ at this center, so the exponential errors remain harmless. The logarithmic derivative is bounded in absolute value by $C t^{-1/2}[T]_t+C\sqrt{IL}+O_*(t)$.
+
+Set $\mathcal F=\log\Phi(t/c)-\frac12\log E(t)-BM(t)$. Use $C\sqrt{IL}\le L/4+C^2 I$, then choose $B\ge1+C^2$, and shrink time so $2BM\le1/4$. The other mixed term costs at most $L/4+C_BD(ct)$. From 13.3 this leaves
+\[
+   \mathcal F'+L/4+B I\le C_B(1+t^{-1/2}[T]_t+D(ct)).
+\]
+Integrating from $t$ to a fixed positive time gives a \emph{lower} bound on $\mathcal F(t)$. Boundedness of $w$ and $E(t/c)\asymp E(t)$ give $0<c_1\le e^{\mathcal F}\le C\sqrt E$. Thus $E$ is bounded below and so is $\Phi(t/c)$. The value asymptotic forces positive limiting density by 11.6, or the noncollapsed regular density in the other case. Finally the full heat Gram tends to $G(x)$ and its Schur complement is $E$. Positivity gives rank $d$.
+
+\va{13.5}{detail}{Convergence of the normalizations and transfer to a graph core}
+A fixed small error in 12.1 would not alone imply the vanishing error in 13.1. For an arbitrary sequence of radii at a Euclidean point, use the inverse square root of each mean Gram to normalize the tuple in those length units. On a ball with relative radius $R\ge1$ the mean squared gradient is bounded by $C R^{2\eps}$ by multiplying the successive matrix norm bounds in 12.1. At intermediate radii two inclusions and doubling use the adjacent geometric balls. Subharmonic mean value on twice the ball gives gradient at most $C R^\eps$ on the ball. With the central value subtracted, the limit is an entire Euclidean harmonic tuple of growth $O(R^{1+\eps})$. The interior second derivative estimate on balls with $R\to\infty$ makes it affine. Strong local gradient convergence and uniform bounds imply the limiting Gram is $I$ by normalization and the mean-square error tends to zero. This works for every sequence. Apply 12.3 and 13.1 on each piece, then take the countable union. Positive density at an Euclidean point gives finite corrected entropy by 11.6.
+
+If an $L^2$ function is orthogonal to all time-$1/2$ kernels at the given dense poles, heat continuity and injectivity imply that it vanishes. Another time-$1/2$ maps $L^2$ boundedly into the Laplacian graph norm, with dense range there by bounded spectral truncation. The semigroup law and rational approximation of finite coefficients therefore give the stated graph core at time one. After cutting a local tuple off on a larger ball, graph approximation implies $|\nabla(u_j-u)|\to0$ in $W^{1,2}$ by integrated Bochner and the derivative inequality for the norm. A common quasi-everywhere subsequence and the Gram inequalities for precise representatives transfer nonzero minors. Only countably many tuples and approximations are used. In a periodic quotient work on countably many narrower isometric strips. Multiplication by a fixed cutoff on the larger strip transfers zero capacity. The heat-core argument then uses the quotient's own semigroup.

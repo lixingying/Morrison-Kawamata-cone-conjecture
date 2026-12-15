@@ -1,0 +1,34 @@
+\vc{The two directions between Chapters 1 and 10}{A check on the polarized models, the dual criterion and the geometric inputs.}
+\subsection{Exactly which third lattice is used}
+In \chk{1.3} the source is fixed. For each big integral witness choose an integral Cartier representative $D$. Use \arx{2006.11238v2}{5}{Birkar, Corollary 1.4} with auxiliary divisor zero. The birational system with the fixed part removed is still big, and a general moving member $L$ is reduced. Bertini applies at its prime generic points. At a negative divisorial contraction a family of curves through general points of its exceptional divisor has negative $L$-degree, impossible for a system with no fixed prime. Every step of the small program preserves reducedness at all prime generic points. On the final model the numerical hypotheses of \arx{2006.11238v2}{6}{Corollary 1.6} hold and $L_Y$ is effective. The last clause controls the support. If a relative embedding bounds the degree of a divisor containing this support, reducedness gives the bound on $A_Y^2L_Y$. Control of $A_Y^3$ alone does not give this particular degree bound.
+
+The period comparison used here takes only line 72 of \texttt{frame.tex} through the argument for degree three. Indeed let $U$ be the common open in two smooth models. For $A=X\setminus U$ the restriction in degree three identifies by cap product with
+\[
+       H_3(X,\Z)\longrightarrow H_3(X,A;\Z).
+\]
+Use \href{https://www.math.ias.edu/~goresky/pdf/Sheaves.pdf\#page=11}{Goresky, Theorem 10.1 and p.~14} on a simultaneous triangulation, with the complex orientation. The kernel vanishes because $A$ consists of curves and points. This gives both injections with integral coefficients. The graph operators are inverse by restriction and are adjoints by the projection formula. Thus on the free integral lattice their isomorphism respects the cup product and the Hodge decomposition. Primitivity follows from $H^5(X,\R)=0$ on each side.
+
+Consequently \arx{alg-geom/9708011v3}{10}{Szendr\H oi, Theorem 4.2} applies with one period and a common integral upper bound for the polarization cubes. The projective models have $h^1(\OO)=h^2(\OO)=0$. Equivalently take Corollaries 4.4 and 4.5 successively. The finiteness of numerical moving parts follows by the degree bound and strict positivity on each of the finitely many marked types.
+
+\pr{A dependency that would be too strong.}
+No assertion about an unbounded minimum sequence or the shape of a rescaled limit has been used. The later calculation on line 72 with \chk{8.3} uses the Hodge argument once again. Keeping these two assertions separate avoids importing \chk{10.1} into \chk{1.3}. Also, line 306 only requires the earlier norm bound at line 128. The lower bound for $b$ used after that line is unavailable at that stage of the rank-two proof.
+
+\clearpage
+\subsection{Matching the abstract domain with the geometric one}
+The file \texttt{DualRay.lean} concerns an abstract homogeneous function on a closed cone. Its domain for the lattice minimum is
+\[
+ \{P\in C:u(P)=1,\quad \dd u_P(E)>0\text{ for every }0\ne E\in C\}.
+\]
+One must identify it with $\M$. The forward geometric inclusion follows from strict positivity of the degree. In the other direction, put $z=\dd u_P$ at a point in the displayed set. This is defined since $P$ is big. By concavity and homogeneity $z\ge u$ on $C$ and $z(P)=1$. Thus $P$ minimizes $z$ at volume one. The independent proof of \texttt{1.Dual} puts every such minimizer in $\M$ and proves uniqueness. The two domains have the same subspace topology.
+
+For the hypotheses of \texttt{Gauge.bounded\_of\_step}, take the lattice of integral numerical classes. Give the function and its differential arbitrary values where the formal hypotheses put no restrictions on them. Extend the assignment by zero off the high set. Its required constancy is local at high points only. If $y_P(E)=1$ and $E\in C$, the extension of B gives $|E|_P\le K$. In the notation of \chk{1.4} take the formal step size $\epsilon/(2K)$. The point
+\[
+                 P-\frac{\epsilon}{2K}E
+\]
+is a positive multiple of a point in the component of $P$ above the \emph{original} threshold $B_0$, provided $b(P)>B_1$. This is exactly the distinction between the two thresholds in the formal step. The positive superlevel compactness comes from \chk{1.3} and C. Integral numerical transformations preserve the cone, lattice and volume as required by \texttt{Preserves}. For a point in a translate of the compact set, take the inverse transformation to move it into that set.
+
+\pr{A check on the transported assignment.}
+Fix a single transporting matrix $T$ as at line 238 of Chapter 1. At $P$ in the slice its assignment is $\alpha_{T^{-1}P}T^{-1}$. Apply the compactness conclusion to $T^{-1}P$ and compose the selected transformation with $T^{-1}$. This proves compactness modulo the action before the congruence argument. That argument supplies compactness of the slice itself. The constant in the comparison on the face is uniform by the first compactness statement. The norm proving nilpotence of $(h-I)/q$ may depend on the ordered pair. The integer $q$ does not. Multiplying the limit of $n^{-k}h^nx$ by $k!$ clears its denominator.
+
+\pr{Scope of the machine check.}
+The mathematical match above is a separate argument. The Lean theorem checks the implication up to boundedness under its explicit hypotheses. Construction of the geometric assignment, the hypotheses on real volume and the passage from contacts to a fundamental domain all require their own proofs. See \texttt{Logic/formal} for the six source hashes and the results of replaying the specified declarations.

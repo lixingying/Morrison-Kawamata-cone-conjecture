@@ -1,0 +1,45 @@
+\vc{Scope of the signed equations and their differential}{Second reading of Chapter 17. Lines 91--106 specify the two different hypotheses. Lines 128--290 contain the common construction and the two applications.}
+\subsection{Two tests for an omitted hypothesis}
+Read \chk{17.2} with the divergence hypothesis of the appropriate branch at line 106. The assumption matters even for exact Euclidean charts in a flat limit. Here are tests for the stronger, unqualified reading of the lemma.
+
+Take three pairs of unit-period real coordinates $(x_j,y_j)$ and give the torus the flat metric and complex structure specified by the following unitary coframes, with $a\downarrow0$. In both cases use $R_i=1$ and take $B_i$ to be the total volume. These are closed Ricci-flat products of elliptic curves, with parallel complex volume the wedge of the coframe. Projection to the coordinates of length one is an approximation whose fibers have diameter $O(a)$ and whose pushforward of probability volume is Lebesgue probability. For any fixed Lipschitz test from the base one may use its pullback. For smooth tests these lifts are smooth with exactly the base gradient norms and inner products. Thus the indicated horizontal evaluations are genuine tensor limits.
+\begin{enumerate}
+\item Take $\dd x_1+\ii\dd y_1,\ \dd x_2+\ii a\dd y_2,\ a(\dd x_3+\ii\dd y_3)$. The limit is a three-torus in the order $x_1,y_1,x_2$. Its horizontal K\"ahler form is $\dd x_1\wedge\dd y_1$. The same two-form on the approximants is harmonic, integral, nonzero and decomposable with zero cup square. It has probability norm one. The normalized restricted second minimum is bounded.
+\item Take $\dd x_1+\ii\dd y_1,\ \dd x_2+\ii a\dd y_2,\ \dd x_3+\ii a\dd y_3$. The limit is a four-torus in the order $x_1,x_2,x_3,y_1$. Its horizontal complex volume is $(\dd x_1+\ii\dd y_1)\wedge\dd x_2\wedge\dd x_3$. The wedge of the first three coordinate differentials on the approximants is harmonic, integral and nonzero with probability norm one. The normalized ordinary third minimum is bounded.
+\end{enumerate}
+
+On either torus fix $r<1/100$, set $h=1/m<r/8$ for an integer $m$, and take a loop of $m$ vertices at $p_j=jh e_d$ modulo the unit lattice. Use local Euclidean lifts centered at $p_j$ and coordinates $f_j(v)=(v-p_j)/r$. At the last vertex the chart is the first chart, with the consistent local lift at the seam. Every arrow uses the identity matrix. On its working ball the interpolation is
+\[
+ F_\theta(v)=(v-p_j-\theta h e_d)/r.
+\]
+The endpoint and collar bounds hold with room to spare, and the distortion in radius units is zero. Write $q^*\rho=b(v)\dd v_1\wedge\cdots\wedge\dd v_d$ with $\int b=1$. The swept form at time $\theta$ is
+\[
+ -h r^{-d} b(F_\theta(v))\,
+      \iota_{e_d}(\dd v_1\wedge\cdots\wedge\dd v_d).
+\]
+The relevant coefficient of the tested horizontal tensor on the first $d-1$ coordinate directions is one in each case. The full bump lies in the working ball. Consequently $I_F=(-1)^d h$, and the sum is $-1$ in rank three and $1$ in rank four. The proposed left-hand sides would telescope to zero. These examples explain exactly why a use of the signed equations must mention the corresponding minimum. They do not challenge the conditional statement or the cone conjecture.
+
+\subsection{A common comparison and the derivative on the zero set}
+For line 208 one can quantify the alignment directly. Write $u=f-f(x)$ and $v=(r'/r)(g-g(x))$ on the smaller six-ball in the stated units. Take $d$ points whose $u$-images are within $O(\delta)$ of the standard basis. They lie in the common two-ball around $x$. The Gram matrix of the corresponding $v$-images is $I+O_d(\delta)$ by pairwise distances. Polar decomposition supplies an orthogonal change $A$ sending these images within $O_d(\delta)$ of the same basis. For any other point, polarization of squared distances to these anchors and the center gives $Av=u+O_d(\delta)$ uniformly. Restoring the constants costs a translation bounded by $1/8+O_d(\delta)$ in the smaller units before multiplication by $r/r'$. This proves the interpolating scale and collar estimates with the required strict margins.
+
+\pr{A pointwise differential test.}
+Let $E$ be measurable, $a$ a fixed real Lipschitz tuple and $V$ a locally Lipschitz scalar function. Suppose at $x\in E$ a row $c(x)$ satisfies
+\[
+ V(y)-V(x)=c(x)\bigl(a(y)-a(x)\bigr)+o(d(x,y))
+      \quad (y\in E,\ y\to x).
+\]
+At a density point of $E$, $\dist(y,E)=o(d(x,y))$ as $y\to x$ without restriction. Otherwise some balls with radius a fixed fraction of $d(x,y)$ would miss $E$. Their masses are bounded below by a fixed fraction of the mass of $B_{2d(x,y)}(x)$ by doubling. Thus Lipschitz control extends the expansion to arbitrary $y\to x$ for this $x$.
+
+After local cutoff impose the weak differential estimate of \arx{1407.0809v1}{60}{Gigli, (2.1.4)} for $V-q a$ simultaneously for every rational row $q$. At the resulting density points we have
+\[
+ |\dd V_x-q\,\dd a_x|
+ \le \operatorname{lip}(V-qa)(x)
+ \le |c(x)-q|\operatorname{Lip}_{\rm loc}(a).
+\]
+Here the last factor may be any Lipschitz bound on a neighborhood. Let $q\to c(x)$. This proves $\dd V_x=c(x)\dd a_x$ on a full-measure subset, without a measurability requirement on the chosen rows.
+
+Apply this test on the pieces of line 244, first to the real and imaginary parts of the squared expansion at nonzero values. On the zero subset of a piece instead take $V$ identically zero in the \emph{unsquared} expansion. The endpoints there both have oriented limit zero. The resulting coefficient is the real or imaginary row of
+$\eta_x\circ(A_x\dd a_x)^{-1} A_x$. It annihilates $\dd a_x$, and $A_x\dd a_x$ is an isometry. Therefore $\eta_x=0$ there almost everywhere. This argument uses only the asserted first-order remainder, which needs the oddness and summable tail estimates at line 248.
+
+\pr{Failure propagation.}
+The real and complex assignments are separate applications of the finite relation argument. Withdrawing the real cup calculation blocks the joint statements \chk{17.2}--\chk{17.4} and the application in \chk{20.11}. It leaves the rank-four assignment and the application at line 162 of Chapter 24 available. The differential argument under a given assignment is common to both branches. Withdrawing it blocks both applications. The local coordinate fact at line 242 requires neither assignment. In particular its later use on a surface does not presuppose a period obstruction in that dimension.

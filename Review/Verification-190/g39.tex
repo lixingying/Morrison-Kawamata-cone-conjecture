@@ -1,0 +1,42 @@
+\vc{Testing the implications together}{Reading the table of alternatives. Every substitution below is supported by an argument in the review.}\label{sec:choices}
+
+\pr{Two failure tests.}
+The mathematical check of line 459 in Chapter 7 uses the named exhaustion theorem. To test the printed locator strictly, also withhold that use because the specified corollary assumes Steinness. This affects \dgnar\ steps, including \dgnarnum\ numbered results. The defect in the use of \chk{10.4} affects \dgten\ steps including the lemma itself and \dgtennum\ numbered results in total. The two sets share \dgjoint\ steps. These are different mathematical paths. For example, the first goes through \chk{7.12}, \chk{7.1}, \chk{8.3} and the last requirement of C. The second goes through the one-line contradiction in the proof of \chk{10.1}, then \chk{24.2}, \chk{25.4} and that same requirement of C.
+
+Correcting the locator uses Theorem~II in the \emph{same} article. Withdrawing the entire article still affects the result. Similarly, using the full strip in Chapter 10 bypasses \chk{10.4} but preserves the dependence on the gluing argument, the minimal integral class and \chk{4.1}. These two changes suffice to avoid the currently recorded mathematical and wrong-locator obstructions to \texttt{25.Cone}, both threefold pair applications and the three-dimensional application to Question~1.5. This check accepts the detailed justifications of imprecise references. Their scope must still be assessed individually. The false unrestricted assertion in Chapter 9 remains false on these routes and is never needed.
+
+\pr{What the combinations establish.}
+There are sixteen independently selectable groups of changes. The union of their possible arrows is acyclic. Consequently no one of the $2^{16}$ choices can create a cycle in the registered graph. For each goal set all bits at that goal, one bit for each possible choice. In reverse topological order pass a bit to a premise precisely when the corresponding choice uses that application. Take unions at a shared premise. The result includes the uses of external theorems, with several uses of a common entry distinguished. A second implementation follows each choice from six different goals, reusing unchanged segments of the direct traversals. It compares the full sets of inputs.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Goal & Original inputs & Common to every choice & With all changes\\
+\midrule
+\dgroutes
+\bottomrule
+\end{tabular}
+\end{center}
+The counts are transitive proof steps, excluding the goal and counting each shared step once. The strict test withholds the two wrongly located proof citations in addition to mathematical defects. For each of these goals the corrected locator and the full-strip argument leave the other fourteen choices free. The resulting 16,384 choices include many whose proof of that particular goal is identical. These are tests of logical dependence. They supply no statistical confidence and do not exhaust possible proofs.
+
+\subsection{Limits of the alternative routes}
+\pr{Regularity and traces.}
+The changes in Chapter 14 address the local orientation, form calculus, coordinates, openness and elliptic estimates together. The openness argument needs the distance estimate and follows it. The latter uses the harmonic tuple without a previously known open chart. In Chapter 19 the zero-speed trace calculation can replace the \emph{last} use of centrality. The proof of the horizontal plane still needs the rank bound from \chk{18.6}. It would be incorrect to delete that proposition from the requirements of this route.
+
+\pr{Wall limits.}
+On a rational small contraction one can use the independent identification of the singular metric and the second completion proof in \texttt{25.Second}. This still needs the regular convergence on both sides, the same polarization and the approximation hypotheses. An abstract homeomorphism of completions would not suffice.
+
+\pr{The two reductions.}
+The residue proof of positivity works in the algebraic comparison families in both R and S. The measure argument for the connected group works on a complex projective klt variety with numerically trivial canonical class, including the geometric surface of Q. In S, intersecting the effective covering directly with the movable cone gives an alternative to the finite chamber statement. Neither reduction is a second proof of the smooth assertion. Both assume it. Even after removing \texttt{25.Cone} and all its prerequisites from the two final applications, they still have \dgshared\ common prerequisites in the original graph. They include the smoothing, the quotient argument and the passage to boundaries. In particular disagreement about one of those steps cannot be settled by pointing to the other reduction.
+
+\pr{The two changes in Q.}
+Use the geometric cone theorem and the lift of a finite-index subgroup to replace the direct field assertion. This does not remove the other occurrence of Kawamata's article, for finiteness of minimal models in positive Kodaira dimension. Use the volume-form pairing to replace the Bochner calculation in the surjectivity proof. Both changes leave the choice of the common surface, the bounds on exceptional curves and the counting argument in force.
+
+\pr{Reproduction.}
+The explicit changes of argument and their use sites are recorded in \texttt{RouteChanges.tsv}. The file \texttt{RouteExposure.tsv} gives the counts for individual premises. In \texttt{Logic}, the following compare a locator correction with withdrawing its source and a lemma with withdrawing its underlying argument.
+\begin{quote}\small\ttfamily
+python3 routes.py --choices --goal Target --literal\\
+python3 routes.py --choices --goal Target --drop M/Nar\\
+python3 routes.py --choices --goal Pair.S --drop 10.4\\
+python3 routes.py --choices --goal Pair.S --drop 10.Strip
+\end{quote}

@@ -55,10 +55,10 @@
 \newcommand{\dist}{\operatorname{dist}}
 
 \begin{document}
-\notetitle{METRIC ESTIMATE}{Equal-radius balls along geodesics}{Exponential integrability of the largest logarithmic volume ratio}
+\notetitle{METRIC ESTIMATE}{Equal-radius balls along geodesics}{Volume ratios and a maximal inequality for entire segments}
 
 \noindent
-Choose two points independently in a ball, with normalized reference measure. How much can the volume of a ball change as its center moves along the entire minimizing segment, including the endpoints? We give an exponential moment estimate for the oscillation of the logarithm, simultaneously at every radius. The exponent depends only on the synthetic dimension bound. In particular the result applies to collapsed limits and to the manifolds before collapse.
+Choose two points independently in a ball, with normalized reference measure. How much can the volume of a ball change as its center moves along the entire minimizing segment, including the endpoints? We give an exponential moment estimate for the oscillation of the logarithm, simultaneously at every radius. The exponent depends only on the synthetic dimension bound. In particular the result applies to collapsed limits and to the manifolds before collapse. Sections 4--6 give a second estimate. A ball test with a slightly weaker tolerance can fail anywhere on a random segment only with probability proportional to the original failure probability at a single center.
 
 \section{A moment estimate}
 
@@ -146,6 +146,70 @@ Then one can fix a \emph{single} list with a random comparison factor whose $c_N
 
 \paragraph{An upper bound on the possible exponent.}
 For an integer $N\ge2$, the half-line with $m=x^{N-1}\dd x$ is $\RCD(0,N)$. Indeed its Sobolev energy is quadratic by the one-dimensional formula, first away from zero and then by relaxation. Along a monotone optimal transport $T$, the $N$-th root of the weighted Jacobian $(T(x)/x)^{N-1}T'(x)$ is concave under interpolation from the identity to $T$ by concavity of the geometric mean. This gives the curvature-dimension inequality, initially for positive smooth densities on compact intervals in the interior and then by approximation. On the ball $U=(0,1)$ small-radius comparison gives $H(x,y)\ge (N-1)|\log(x/y)|$. The moment is infinite for $c_N\ge N/(N-1)$, even just testing $1/2<y<1$ and $x\downarrow0$.
+\clearpage
+\section{A maximal inequality for ball geometry}
+
+Let $Y$ be a complete $\RCD(0,N)$ space, $1<N<\infty$, and let $\mu$ be probability obtained by restricting the measure to a bounded geodesically convex Borel region of positive measure and normalizing. For $r$ in any nonempty set $\mathcal I$ of positive radii choose pointed compact comparison spaces $K_r$. Define
+\[
+ Q(z)=\sup_{r\in\mathcal I}\frac{1}{r}
+          d_{\mathrm{pGH}}\big((\overline B_r(z),z),K_r\big).
+\]
+We use the distance inherited from $Y$ on the balls. At fixed radius the pointed distance between balls is bounded by the distance between centers, using truncation of minimizing segments. Hence $Q$ is lower semicontinuous even for uncountably many tests.
+
+\begin{theorem}\label{gm:full}
+Sample $x,y$ independently with law $\mu$. For their unique minimizing geodesic $\gamma$ of constant speed on $[0,1]$, any $b\ge0$ and $\eta>0$,
+\[
+ \Pr\{\sup_{0\le t\le1}Q(\gamma(t))>b+\eta\}
+             \le C(N,\eta)\,\mu\{Q>b\}.
+\]
+The constant is independent of the radii, the comparison spaces, the region and the length of the geodesic.
+\end{theorem}
+
+We may work on the full-measure set of pairs with unique segment by \cite[Corollary~1.4]{GRS}. On this set the segment depends continuously on its endpoints by properness and uniqueness. Thus all events above are measurable, including a hit on either half.
+
+\paragraph{Persistence inside the segment.}
+If $Q(\gamma(t))>b+\eta$ at $0<t\le1/2$, then $Q>b$ on $[(1-\delta)t,t]$ for some $\delta=\delta(N,\eta)\in(0,1/4)$. Indeed, when the segment is nonconstant normalize the piece from $0$ to $2t$ to have length one. For small radii in these units, \cite[Theorem~1.1]{arXiv-2009.07956} bounds the pointed distance between two balls divided by their radius by a dimensional H\"older modulus on the middle half. For larger radii use the distance between centers. Choose $\delta$ so the normalized error is less than $\eta$ in both regimes. Apply this at a radius witnessing the strict inequality. Constant segments satisfy the same conclusion. At $t=0$, first move a little into the segment by lower semicontinuity.
+
+\clearpage
+\section{Contraction towards a fixed target}
+
+Fix $y$ and define $F_u(x)=\gamma_{x,y}(1-e^{-u})$. For almost every $x$ there is a unique minimizing segment to $y$. Every subsegment towards $y$ is then unique, by concatenation. Thus $F_{u+v}=F_u F_v$ on this set. By convexity and measure contraction \cite[Corollary~1.5]{GRS},
+\[
+             (F_u)_*\mu\le e^{Nu}\mu,\qquad u\ge0 .
+\]
+The inequality suffices for a one-sided maximal estimate. In particular full measure preservation of the contraction is unnecessary.
+
+\paragraph{A discrete estimate.}
+Fix a grid of $m$ steps, $a=(\log 2)/m$, $Tg=e^{-Na}g\circ F_a$. For nonnegative $g$ we have $\int Tg\,\dd\mu\le\int g\,\dd\mu$. Put $f=1_{\{Q>b\}}$. For any $\lambda>0$ use the finite maximal ergodic argument with
+\[
+ Z_m=\max_{0\le k\le m}\sum_{j=0}^{k-1} T^j(f-\lambda),
+                   \qquad D_m=\{Z_m>0\}.
+\]
+Include the empty sum. On $D_m$, removal of the initial term in a maximizing sum gives $Z_m\le f-\lambda+T Z_m$. Integrating over $D_m$ and using $Z_m\ge0$ yields
+\[
+                    \lambda\mu(D_m)\le\int f\,\dd\mu .
+\]
+
+\begin{proof}[Proof of Theorem~\ref{gm:full}]
+For the first half use the time $t$ from Section 4 and put $v=-\log(1-t)$. We have $v\le 2t$ and $v\le\log 2$. The final portion of $[0,v]$ on which $f(F_u x)=1$ has length at least $\delta t\ge\delta v/2$. Among the grid points $0\le ja<v$ at least a fraction $\delta/4$ therefore have this property, for all sufficiently large $m$ depending on $x$. The weights $e^{-Nja}$ belong to $[2^{-N},1]$. Thus $x\in D_m$ eventually for $\lambda=2^{-N}\delta/8$. Fatou gives the bound $\mu\{Q>b\}/\lambda$ for the first half with $y$ fixed. Integrate in $y$ and interchange the endpoints to obtain the assertion with $C(N,\eta)=2/\lambda$.
+\end{proof}
+
+\clearpage
+\section{Two consequences for harmonic coordinates}
+
+\paragraph{One label at most centers.}
+Fix a radius with Euclidean target, and suppose $\{Q<\epsilon\}$ carries a locally constant label. This includes a class in integral cohomology, possibly taken up to sign. For instance, sufficiently accurate Euclidean coordinates give the pullback of a degree-one bump by collapse of the exterior collar, as in Lemma 25.1 of the smooth-case manuscript. Let $p=\mu\{Q>\epsilon/2\}$. By Theorem~\ref{gm:full}, outside a set of probability at most $C(N,\epsilon/4)p$ the entire segment satisfies $Q\le3\epsilon/4$. Thus both endpoints carry the same label. The disjoint open sets of the various labels are countable by separability. Their masses $p_j$ satisfy
+\[
+         1-C(N,\epsilon/4)p\le\sum_j p_j^2\le\sup_j p_j .
+\]
+If the left side is positive the supremum is attained. With a bound above $1/2$ this determines a unique majority label. This proves a linear estimate at a single scale.
+
+\paragraph{All small radii.}
+Take $K_r$ to be the radius $r$ Euclidean ball of essential dimension $d$, $\mathcal I=(0,h]$, and denote the resulting function by $Q_h$. Then $Q_h\downarrow0$ almost everywhere as $h\downarrow0$. Theorem~\ref{gm:full} implies $\sup_t Q_h(\gamma(t))\downarrow0$ almost surely, by monotonicity and a countable sequence of tolerances. This justifies the simultaneous choice of a chart radius in Lemma 17.3. The estimate concerns metric balls. The existence of suitable coordinate functions is a separate input.
+
+\paragraph{Formal verification.}
+The file \texttt{GeodesicMaximal.lean} proves the discrete estimate for a measurable transformation and a discount satisfying the pushforward bound. It treats detection of a persistent interval on all sufficiently fine grids, the limit of the probabilities and the union of the two halves under product measure. For the formal grids divide time by $\log 2$. The bound on the weights is $W=2^{-N}$ and the threshold is $W\delta/8$. The geometric hypotheses are the measure bound and persistence on a relative interval. The formal proof does not include the curvature or coordinate theory.
+
 \begin{thebibliography}{99}\small\raggedright
 
 \bibitem{arXiv-1701.03906} L. Ambrosio, S. Honda and D. Tewodrose, \emph{Short-time behavior of the heat kernel and Weyl's law on $\RCD^*(K,N)$-spaces}, \href{https://arxiv.org/abs/1701.03906}{arXiv:1701.03906}.

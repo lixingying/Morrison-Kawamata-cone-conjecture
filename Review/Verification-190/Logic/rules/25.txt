@@ -1,0 +1,6 @@
+25.129.r1 | notation | | The lengths used for the two smoothed suprema.
+25.160.r4 | local | | The uniform ratio formula to be proved by contradiction here.
+25.172.r1 | notation | | Minimum and norm conventions.
+25.187.r2 | part | 10.Hodge | Only invariance of the third Hodge lattice and Betti numbers.
+25.239.r3 | part | 4.1 | The fundamental group estimate is local in nested balls.
+25.239.r4 | proof | 25.7 | Check the substitutions in the proof rather than applying a simply connected statement downstairs.

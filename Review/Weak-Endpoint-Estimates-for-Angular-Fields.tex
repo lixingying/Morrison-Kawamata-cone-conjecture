@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm}
+\usepackage[scale=.98]{sourcesans}
+\usepackage{microtype}
+\usepackage[hmargin=27mm,top=26mm,bottom=26mm,headheight=23pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{xcolor,needspace,booktabs,tabularx,fancyhdr,titlesec,array}
+\definecolor{ink}{HTML}{163049}
+\definecolor{sea}{HTML}{11676D}
+\definecolor{quiet}{HTML}{53677A}
+\definecolor{cloud}{HTML}{ABC7CE}
+\definecolor{inkblue}{HTML}{175B85}
+\usepackage[pdfdisplaydoctitle=true,colorlinks=true,linkcolor=inkblue,citecolor=sea,urlcolor=inkblue]{hyperref}
+\usepackage[open=false,depth=2]{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}MORRISON--KAWAMATA\quad\textcolor{quiet}{Angular estimates}}
+\fancyhead[R]{\sffamily\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cloud}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{3ex plus .6ex minus .25ex}{1.15ex}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{sea}{\thesubsection}}{.7em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex}{.9ex}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex}{.6em}
+\newtheoremstyle{claim}{7pt plus 2pt minus 1pt}{7pt plus 2pt minus 1pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\allowdisplaybreaks[2]
+\emergencystretch=1.7em
+\widowpenalty=7000
+\clubpenalty=7000
+\newcommand{\notetitle}[3]{%
+\thispagestyle{plain}
+{\sffamily\raggedright
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+\vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
+\vspace{2.3ex}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
+\vspace{.9em}
+{\large\color{sea}#3\par}}\vspace{1.5ex}}
+\hypersetup{pdftitle={Weak endpoint estimates for angular fields}}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\divm}{\operatorname{div}_{\m}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\ang}{\mathcal A}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\avg}[1]{\overline{#1}}
+\newcommand{\lab}[1]{\textup{(#1)}}
+\begin{document}
+\notetitle{ANALYSIS}{Weak endpoint estimates for angular fields}{A common test for the surface and three-dimensional limits}
+
+The angular estimates in Chapters 20, 21 and 23 of \emph{The cone conjecture for smooth simply connected threefolds with trivial canonical bundle} have a common analytic part. A single application at exponent one gives all the $L^2$ bounds needed there. Keeping the terms lost on the truncated set gives more, including a weak endpoint. We prove the analytic statement independently of the geometric argument, specify its geometric inputs and give a sharp example on an interval.
+
+\section{A test with a missing tail}
+
+Let $(X,\m)$ be a probability space with a nonpositive self-adjoint Laplacian $\Delta$ generating a conservative symmetric Markov semigroup $P_t$. Assume a spectral gap on the orthogonal complement of the constants. Write $\|\dd v\|_2^2=-\int v\Delta v\,\dd\m$ and $\bar v=\int v\,\dd\m$. For a nonnegative function $y$ finite almost everywhere put
+\[
+    y_M=\min(y,M),\qquad F=y_M^p,\qquad E=\{y<M\}.
+\]
+Take $0<\theta<1$, and set $b=1/\theta$. Suppose that for all $1\le p\le b$, all positive integers $M$ and every $v$ in a graph core of $\Delta$,
+\begin{equation}\label{w:test}
+  \left|\int F\Delta v\,\dd\m\right|
+  \le p\theta\|F1_E\|_2\|\Delta v\|_2
+       +p\|D y_M^{p-1}\|_2\|\dd v\|_2
+\end{equation}
+for a fixed $D\ge0$, with $y_M^0=1$. The missing tail is the restriction in the first norm.
+
+\begin{theorem}\label{w:main}
+If $D\in L^r$ for some $r>2b$, then $y\in L^q$ for every $0<q<2b$. Suppose also that either $D=0$ or $\|P_t\|_{1\to\infty}\le C t^{-\gamma}$ for $0<t\le1$ and some finite $\gamma>0$. Then
+\[
+      \sup_{s>0}s^{2b}\m\{y\ge s\}<\infty,
+      \qquad\text{that is,}\quad y\in L^{2b,\infty}.
+\]
+For the sole conclusion $y\in L^2$, only \eqref{w:test} at $p=1$ and $D\in L^2$ are required.
+\end{theorem}
+
+\paragraph{The distinction at the endpoint.}
+The interval in Section~\ref{w:sharp} realizes equality in the tail exponent while the strong endpoint norm is infinite. It tests the scalar criterion only. No geometric example is asserted there.
+
+\clearpage
+\section{One Poisson equation for each truncation}
+
+\begin{proof}[Proof of Theorem~\ref{w:main}]
+Extend \eqref{w:test} in graph norm. Solve $\Delta v=F-\bar F$ with $\bar v=0$. Write $a=\|F-\bar F\|_2$. Poincar\'e gives $\|\dd v\|_2\le C_X a$. For $p<b$ we get
+\[
+ a\le p\theta\|F\|_2+C_Xp\|D\|_{2p}\|F\|_2^{1-1/p}
+\]
+by H\"older, also at $p=1$ with the last factor taken as one. For any fixed $R>0$,
+\[
+ \|F\|_2\le a+\bar F,\qquad
+ \bar F\le R^p+\m(y>R)^{1/2}\|F\|_2 .
+\]
+Choose $R$ so large that $p\theta+\m(y>R)^{1/2}<1$. The remaining exponent is strictly less than one, so $\|F\|_2$ is bounded independently of $M$. This proves the strong assertions.
+
+Now let $p=b$. We claim $\|D y_M^{b-1}\|_2\|\dd v\|_2\le C$ uniformly. When $D=0$ the claim is immediate. Otherwise $1/r+(b-1)/(2b)<1/2$, so the first factor is bounded by the strong assertion. For the second, put $g=F-\bar F$. For any $1<q<2$ the norm $\|g\|_q$ is uniformly bounded since $bq<2b$. The spectral theorem gives
+\[
+ \|\dd v\|_2^2=\int_0^\infty\|P_{t/2}g\|_2^2\,\dd t .
+\]
+On $0<t\le1$ the integrand is at most $C_q t^{-\gamma(2/q-1)}\|g\|_q^2$ by interpolation with the Markov bounds. Choose $q$ close enough to two. At larger times use the spectral gap after smoothing for time $1/2$. This proves the claim.
+
+Returning to \eqref{w:test} without dividing by $a$, we obtain
+\[
+  a^2\le a\|F1_E\|_2+C
+     \le\tfrac12 a^2+\tfrac12\|F1_E\|_2^2+C.
+\]
+Since $a^2=\|F1_E\|_2^2+M^{2b}\m\{y\ge M\}-(\bar F)^2$, cancellation gives
+\begin{equation}\label{w:tail}
+           M^{2b}\m\{y\ge M\}\le(\bar F)^2+2C.
+\end{equation}
+The right hand side is bounded since $b<2b$. Integer thresholds suffice by monotonicity. If $D=0$, one may take $C=0$ in \eqref{w:tail}.
+\end{proof}
+
+\clearpage
+\section{The covolume and the strip}
+
+The next applications assume the frame, transport and integration identities of the indicated chapters. They do not assume their $L^2$ conclusions. The compact spaces carry probability measures and have spectral gap. The required heat bound follows from the diagonal Gaussian bound and the polynomial lower bound for ball masses by doubling, as in Chapter 11.
+
+\subsection{The first angular lattice in Chapter 20}
+
+Write $A$ for its covolume, $r\in\{1,2,3\}$ for its rank, and $w$ for the bounded positive density. Put
+\[
+       W_3=\log w,\quad W_j=\log(w/A),\quad
+       y=w^{r/3}/A,\qquad j=3+r.
+\]
+By the chain identity of Lemma 20.2 the derivative in $\int F\Delta v$ is the contraction of the weak ambient Hessian $S(v)$ with
+\[
+           -p F1_E\big(\tfrac r3\Pi_\V-\Pi_{\ang}\big)
+\]
+since $\log y=W_j-(1-r/3)W_3$. Here $\ang\subset\V$ is the $r$-plane in the vertical three-space. For the truncation, smooth the scalar function of $\log y$ from the left of the threshold, keeping it constant to the right. Its derivative at the threshold can be taken zero. Bounded convergence gives the identity, including any atom there.
+
+The squared norm of the difference of projections with the indicated coefficients is $r(3-r)/3$. Since $\|S(v)\|_2\le\|\Delta v\|_2$, Theorem~\ref{w:main} applies with $D=0$ and $\theta=\sqrt{2/3}$. Hence
+\[
+             w/A=w^{1-r/3} y\in L^{\sqrt6,\infty}.
+\]
+Rank three gives a constant by testing the logarithm against all mean-zero functions. Section~\ref{w:sharper} improves the exponent to three.
+
+\subsection{The surface factor in Chapter 21}
+
+In the cylinder $\R\times K$ average the axial measure against a nonnegative bump of mass one and normalize the surface measure. For $v$ on $K$ let $X=\nabla v$. The normal block has squared norm $2|P|^2|X|^2$. The surface block has squared norm at least $(\Delta_K v)^2/2$, since its trace equals the Laplacian on the noncollapsed surface. Keeping both in the Bochner estimate of Lemma 21.2 gives
+\[
+                       \|\,|P|\,|X|\,\|_2\le\tfrac12\|\Delta_K v\|_2 .
+\]
+
+\clearpage
+For $y=A^{-1}$ and then for $y=|Y|$ in the two applications of Lemma 21.4, the bounded truncations have zero axial derivative and on frames satisfy
+\[
+               |\dd y_M(X)|\le 1_E(y_M |P|+D)|X|,
+\]
+where $D$ is respectively zero or the constant mass factor. The first estimate uses the eigenvalues $0,\pm |P||X|$ of the normal block, so a trace on any subspace has absolute value at most $|P||X|$. The second uses the differential equation for $Y$.
+
+For each fixed $M,p$, $y_M^p$ is a Lipschitz function of $y_M$. The partition and capacity proof in Lemma 21.4 therefore gives axial independence and integration by parts for $F=y_M^p$ on $K$. The derivative term is integrable because $|P||X|$ is in $L^2$. Cauchy--Schwarz gives \eqref{w:test} with $\theta=1/2$. Thus the surface test gives weak $L^4$ in both uses.
+
+\section{Two orthogonal complex lines in Chapter 23}
+
+Let $S$ be the ambient weak Hessian of a test $v$. Write $S^\pm=(S\pm J^*S)/2$ with $J^*S(U,V)=S(JU,JV)$. In the smooth approximants,
+\[
+             2\int |S_i^-|^2=\int(\Delta v_i)^2 .
+\]
+Indeed $\dd\dd^cv_i$ has K\"ahler trace $\Delta v_i$ and squared two-form norm $2|S_i^+|^2$. Its square wedged with $\omega_i$ integrates to zero by exactness. Diagonalization in a unitary basis gives $\int (\Delta v_i)^2=2\int |S_i^+|^2$. Now subtract from the Ricci-flat Bochner identity as in Section 23.3. Weak lower semicontinuity gives $2\|S^-\|_2^2\le\|\Delta v\|_2^2$.
+
+Decompose $\nabla v=\beta+\sigma\xi$ in the horizontal space, where $\beta\in\LL$ and $\xi$ is its unit real normal there. Two orthogonal restrictions of $S^-$ give
+\begin{align*}
+  |S^-|_{\C\xi}^2 &\ge \tfrac12\big(S(\nu,\nu)-S(\xi,\xi)\big)^2,
+                                     \qquad \nu=-J\xi,\\
+  |S^-|_{\WW}^2 &= 2|P|^2|\beta|^2 .
+\end{align*}
+The subscripts indicate restrictions of both tensor slots. On the vertical complex line $\WW$, the anti-invariant part is precisely the trace-free part of the real symmetric two-by-two block. Since $\widetilde L v-\Delta v=S(\nu,\nu)-S(\xi,\xi)$, we obtain the joint estimate
+\begin{equation}\label{w:joint}
+ \|\widetilde L v-\Delta v\|_2^2+4\|\,|P|\,|\beta|\,\|_2^2
+                           \le\|\Delta v\|_2^2 .
+\end{equation}
+
+\clearpage
+For $y=|Y|$ the real field equation gives the directional estimate
+\[
+       |\dd y_M(\nabla v)|\le 1_E(y_M |P|+Q)|\beta|.
+\]
+The rotation of the complex line contributes nothing to the length. For $F=y_M^p$, use the same two cutoffs as in the proof of Lemma 23.3. On the line part the trace of $|\sigma|$ off frames is zero and $\dd F(\xi)=0$. On the plane part cut off where $|\beta|<2\delta$. The cost from the cutoff derivative is bounded by $4M^p|\dd|\beta||$ on the shrinking positive band. The remaining derivative term is integrable for fixed $M$, by \eqref{w:joint}. These are precisely the estimates needed to pass to the integrated chain rule. The result is \eqref{w:test} with $\theta=1/2$ and $D=Q$.
+
+In rank two, $Q=w/\sqrt A$. Since $Q^2=w(w/A)$, Section 3 gives $Q\in L^r$ for all $r<2\sqrt6$, in particular for some $r>4$. In rank three the normalization of the transported real plane is $A_{\rm plane}=1$, so $Q=w$ is bounded. Consequently
+\[
+                       |Y|\in L^{4,\infty}.
+\]
+The weaker $L^2$ estimate needed in the Stokes argument follows already from the last assertion of Theorem~\ref{w:main}. This calculation requires no global $L^2$ assumption on $P$.
+
+\section{Sharpness on the interval}\label{w:sharp}
+
+Take $[0,1]$ with Lebesgue measure and the Neumann Laplacian. For any $0<\theta<1$ put $y(x)=x^{-\theta/2}$ for $x>0$. With the same $F,E$ as in \eqref{w:test}, integration by parts gives
+\[
+        \int_0^1 F v''=\frac{p\theta}{2}\int_E F\,\frac{v'}x .
+\]
+For smooth Neumann $v$ and $u=v'$ we have $u(0)=u(1)=0$ and
+\[
+      \int_0^1\frac{u^2}{x^2}=2\int_0^1\frac{uu'}x
+                          \le 2\|u/x\|_2\|u'\|_2 .
+\]
+This proves \eqref{w:test} with $D=0$ on a graph core, for instance the finite cosine sums. But for every $s\ge1$ we have $\m(y\ge s)=s^{-2/\theta}$, and $y^{2/\theta}=1/x$ is not integrable. Thus even the exact directional formula and a zero source do not imply strong integrability at the critical exponent.
+
+\clearpage
+\section{Keeping the full trace in the first lattice estimate}\label{w:sharper}
+
+In Chapter 20 the Hessian estimate contains more information than the scalar inequality \eqref{w:test}. We strengthen the conclusion of Proposition 20.3. Its short reflection proof only uses $W_j$. Here we use both variables of Lemma 20.2. At ranks $r=1,2$ set
+\[
+   F=w^{(r+1)/2}A^{-3/2},\qquad
+   R=\tfrac{r+1}{2}\Pi_\V-\tfrac32\Pi_{\ang}.
+\]
+In rank one $R$ has nonzero eigenvalues $1,1,-1/2$. In rank two the only nonzero eigenvalue is $3/2$. In the measured six-frame $\tr R=\|R\|_{\rm HS}=3/2$ and $\tr S(v)=\Delta v$. On subtracting the trace in dimension six we obtain
+\[
+      \|R_0\|_{\rm HS}^2=\frac{15}8,\qquad
+      \|S(v)_0\|_2^2\le\frac56\|\Delta v\|_2^2.
+\]
+The product of the two constants is $25/16$.
+
+Take $f=\min(F,L)$ and $g=F1_{\{F<L\}}$. Smooth approximation as in Section 3 gives
+\[
+ \int f\Delta v\,\dd\m=-\int g\,R:S(v)\,\dd\m,\qquad
+ \left|\int(f+g/4)\Delta v\,\dd\m\right|
+                    \le\tfrac54\|g\|_2\|\Delta v\|_2 .
+\]
+Thus $\operatorname{Var}(f+g/4)\le25\|g\|_2^2/16$. Its second moment contains this full quantity from below the threshold and $L^2\m\{F\ge L\}$ from the remaining set. Consequently
+\[
+         L\sqrt{\m\{F\ge L\}}\le\tfrac54 M(L),\qquad M(L)=\int f\,\dd\m.
+\]
+The function $M$ is Lipschitz with derivative $\m\{F>L\}$ almost everywhere. Thus $(1/M)'\ge-25/(16L^2)$. Integrate from $L_0$ large enough that $M(L_0)/L_0<16/25$, possible by dominated convergence since $F$ is finite almost everywhere. This gives a uniform positive lower bound on $1/M$.
+
+It follows that $F\in L^{2,\infty}$ and $w/A\in L^{3,\infty}$, since $(w/A)^{3/2}=w^{(2-r)/2}F$. In rank three $w/A$ is constant. In particular in rank two the quantity $Q=w/\sqrt A$ of Chapter 23 belongs to weak $L^6$. No sharpness for these geometric exponents is asserted.
+
+\end{document}

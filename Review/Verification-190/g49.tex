@@ -1,0 +1,20 @@
+\vc{Two tests for localization}{Distinguishing the norm estimate in Lemma 7.7 from the topological use of Lemma 7.4 in Proposition 7.10.}
+
+\pr{An additive error suffices in \chk{7.7}.}
+There is a direct check of the sign in the compact-class argument. Work with $\widehat g_i=s_i^{-2}g_i$ on the smooth compact threefold and let $\widehat\omega_i$ be its K\"ahler form. The supported smooth form $\alpha_i$ of line 220 has bounded $L^2$ norm in these units and support of bounded volume. Let $h_i$ be its harmonic projection, and write $h_i=t_i+v_i+p_i$ for the trace, real $(2,0)+(0,2)$ and primitive $(1,1)$ parts. The sum $P_i=t_i+v_i$ is parallel. If it is nonzero, $P_i/\|P_i\|_2$ has constant pointwise norm $s_i^3$, since the original volume is one. Hence
+\[
+ \|P_i\|_2=\big\langle \alpha_i,P_i/\|P_i\|_2\big\rangle_{L^2}
+       \le s_i^3\|\alpha_i\|_1=O(s_i^3).
+\]
+The Hodge identity now gives directly
+\[
+  \int\alpha_i^2\widehat\omega_i
+   =-\|h_i\|_2^2+3\|t_i\|_2^2+2\|v_i\|_2^2
+   =-\|h_i\|_2^2+O(s_i^6).
+\]
+The cubic term is $O(s_i^3)$, by the norm bound on the cubic and $\|h_i\|_2=O(1)$. Finally the difference of the integrals tends to zero by \texttt{7.PairLimit}. In particular the cutoff estimate is made with the bounded representative and its local primitive, before taking harmonic projections. This proves $\|h_i\|_2\to0$ even with the weaker additive error. The original argument uses the stronger relative estimate.
+
+\pr{Why this check does not settle \chk{7.10}.}
+For a closed level component $Z$ the class $U$ dual to $Z$ is nonzero, by symplecticity, and $U^2=0$, by the trivial normal plane. There is no comparable uniform bound on a supported representative of $U/\|U\|$. Now the relative estimate of \chk{7.4} is essential to the argument. In original units it gives $1\le Cr^6$ after division by $\|U\|^2$, impossible for a shrinking radius. Only after this step does a single connected outer boundary imply a connected filling. The result about the topology of a filling would give no control of a discarded closed component.
+
+The fixed-disk comparison \texttt{7.InnerPairing} and the splitting argument are distinct. First identify the inserted pairing for one fixed level on a smooth member. Then use negative definiteness of the whole filling to prevent cancellation among these pairings. Over the selected ordinary base annulus the singular points form a finite covering, possibly empty, by properness and submersivity along the strata. Each connected component of the covering meets any chosen fibre by path lifting. Monodromy may permute the points, which does not affect the comparison of transverse numbers along any specified path.

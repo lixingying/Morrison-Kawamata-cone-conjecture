@@ -439,21 +439,23 @@ def positive(label, c):
         raise ArithmeticError(label)
     checks.append(label)
 
-b0 = 1024
+b0 = 256
 p0 = b0 + 4
 positive("normal term absorbs the adjoint change", F(p0,8) - 2*(p0-b0)**2)
 check("power gained at the cutoff strip", p0-b0-2, 2)
 check("weighted dual pairing", F((b0-3)+(p0-1),2), b0)
-check("order of squared weighted adjoint", 2 + (2-1), 3)
-# tau = 1/(20(b0+N+20)). Cost, including one derivative, is
-# (b0+3+N+2)*tau/2, strictly below 1/40 for every N>=4.
+# With the minimizer xi, dbar*_b xi = delta^2 f.
+cost5, fun5, delta5 = symbols("cost5 fun5 delta5")
+check("weighted residual recovers the full energy",
+      delta5**4*fun5+delta5**2*cost5, delta5**2*(cost5+delta5**2*fun5))
+# l=eps^(1/(2(b0+N+2))). Clear the denominator of the one-derivative loss.
 Nd = var("Nd")
-check("uniform numerator margin for one derivative",
-      (b0+Nd+20)-(b0+3+Nd+2), 15)
-positive("strict margin in the residual exponent", F(3,2)-F(1,40)-F(4,3))
-positive("strict margin for the scalar and its gradient", F(1,2)-F(1,40)-F(1,3))
+check("one derivative costs exactly one quarter of a power",
+      F(1,2)*(b0+Nd)+1, F(1,4)*2*(b0+Nd+2))
+positive("quadratic gain in the residual", 1+F(3,2)-F(1,4)-2)
+positive("strict margin for the scalar and its gradient", 1-F(1,4)-F(1,2))
 positive("positive power after cutting off each increment",
-         F(1,3)-F(1,20*(b0+4+20)))
+         F(1,2)-F(1,2*(b0+4+2)))
 # The scalar Hessian has trace n in real dimension 2n.
 Nh, Hsq = symbols("Nh Hsq")
 check("squared distance potential Bochner constant",
@@ -966,6 +968,600 @@ check("weighted radial Bochner density",
     gam11,pow11**2*((pow11-1)**2+D11-1))
 check("radial Bochner determinant after a dimension drop",
     D11*gam11-lap11**2,pow11**2*(D11-1)*(pow11-2)**2)
+
+
+# Prime degrees and intersection cubics. These also check the constants of
+# the one-cut proof in the smooth edition.
+bhigh=2**19
+ahi=F(65,16)
+positive("polar multiplicity below one triple of 1/32", (F(1,96)-ahi/bhigh)**2-2*ahi/bhigh)
+positive("positive side before squared multiplicity comparison", F(1,96)-ahi/bhigh)
+positive("generic generation before 17/4",F(17,4)*F(31,32)-ahi)
+check("critical denominator from the one-cut determinant", 3*F(17,4)*32**3,417792)
+positive("one-cut degree margin", bhigh-417792)
+betaq,yyq,zzq=symbols("betaq yyq zzq")
+Xq=betaq*F(2,3)
+check("averaging the row order over the simplex",
+      F(2,3)*(betaq*Xq-(betaq+F(3,2))*Xq**2*F(1,2)+F(1,2)*Xq**3),
+      F(2,9)*betaq**2*(1-F(2,9)*betaq))
+check("Jensen constant at beta = 1/2", F(2,9)*(1-F(1,9)),F(16,81))
+positive("coefficient below 18 by squaring",9**2-6**2*2)
+positive("negative quadratic correction in 1/sqrt(b)",(F(9,2)*6)**2*2-12**2)
+check("prime threshold in the quantitative estimate",10*(1-F(18,90)),8)
+check("threshold square",90**2,8100)
+def hn_samples():
+    # Equal rows for repeated slopes count with their monomial multiplicity.
+    for m in (1,3,8,19,42):
+        for r in (F(1,2),F(7,11),F(1),F(4,3),F(2)):
+            for a in (F(0),F(1,10),F(83,200),F(1,2),F(3,4)):
+                rows=(m+1)*(m+2)//2
+                actual=sum(max(0, -a-(i+(r-1)*j-r*(m-i-j))/m)
+                           for i in range(m+1) for j in range(m+1-i))/((1+r)*rows)
+                beta=max(0,F(1,2)-a)
+                lower=sum((m-i+1)*max(0,beta-F(3*i,2*m)) for i in range(m+1))/(3*rows)
+                if actual<lower or lower < F(16,81)*beta**2:
+                    raise ArithmeticError((m,r,a,actual,lower))
+    checks.append("Harder-Narasimhan row estimates on 125 finite triples")
+hn_samples()
+gq=1-3*yyq**2+zzq*yyq**3
+check("squared normalized speed times the cubic squared",
+       (-2*yyq+zzq*yyq**2)**2-gq*(-1+zzq*yyq),1-zzq*yyq+yyq**2)
+check("top comparison polynomial at A=2",gq.subs({"zzq":2}),(1-yyq)**2*(1+2*yyq))
+check("bottom comparison polynomial at A=-2",gq.subs({"zzq":-2}),(1+yyq)**2*(1-2*yyq))
+check("integrated speed numerator",F(1,3)*(2*(1-yyq)+1+2*yyq),1)
+check("excess beyond two after solving for the root",
+      (zzq+2)**2+(zzq-1)**2-2*(zzq-1)*(zzq+2),9)
+check("discriminant in the center direction", -4*(-3*yyq**2)**3-27*zzq**2,
+      27*(4*yyq**6-zzq**2))
+
+# 7.12 and 7.18-21. Write h for the normalized radius and t=(1-gamma)/2.
+t7,h7=symbols("t7 h7")
+def stein7(a):
+    return F(a,4)*h7**2-F(a**3,56)
+check("difference of the dyadic potentials",stein7(2)-stein7(1),
+      F(1,4)*h7**2-F(1,8))
+check("negative inner seam",(stein7(2)-stein7(1)).subs({"h7": F(1,2)}),-F(1,16))
+check("positive outer seam",(stein7(2)-stein7(1)).subs({"h7":1}),F(1,8))
+check("positive growth of the exhaustion",stein7(1).subs({"h7":F(1,2)}),F(5,112))
+p7,gamma7,eps7=1+t7,1-2*t7,t7
+check("exponent in the normalized period comparison", (3-p7)+(p7-1+eps7), 2+eps7)
+check("margin in the choice of Morrey power",3-p7-gamma7*(2+eps7),2*t7*(1+t7))
+check("squared mass exponent above the singular dimension",2*p7-2,2*t7)
+check("norm exponent after rescaling lengths of a real six-manifold",2-6*F(1,2), -1)
+check("weight side estimate for centers at distance 16r",1-16*F(1,32),F(1,2))
+check("gluing radius in units of the chosen radius",4*F(1,16),F(1,4))
+
+# Chs. 8, 18, 24 and 25. Annuli, resampling and the geometry of the short lattice.
+hr8, sr8, ax18, by18 = symbols("hr8 sr8 ax18 by18")
+check("numerator in dimension six for annulus ratio",
+      (hr8+sr8)**6-(hr8-sr8)**6,
+      12*hr8**5*sr8 + 40*hr8**3*sr8**3 + 12*hr8*sr8**5)
+check("Bernoulli remainder at 1-h",
+      (1-hr8)**6-(1-6*hr8),
+      hr8**2*sum((5-j)*(1-hr8)**j for j in range(5)))
+check("radius power for fourth-period bound", 6*3+2,4*5)
+check("scaling a ball in the tenth power", (sr8**4)**5,sr8**20)
+check("strict trimming margin",1-12*F(1,24)*(1-hr8)-hr8,F(1,2)*(1-hr8))
+check("angular exponent with three shorter scales",6-2-3,1)
+check("additional sixth power of the length gap",
+      (ax18*by18)**5*hr8**6,(hr8**3*ax18*by18)**2*by18**3*ax18**3)
+def resampling_law(masses):
+    # Unit mesh, radius strictly between 1 and 2.
+    n=len(masses)
+    ne=[[j for j in range(n) if abs(i-j)<=1] for i in range(n)]
+    den=[sum(masses[j] for j in adj) for adj in ne]
+    dens=[sum(F(masses[k],den[k]) for k in js) for js in ne]
+    ratios=[F(den[i],den[j]) for i in range(n) for j in ne[i]]
+    C=max(ratios)
+    if min(dens)<1/C or max(dens)>C:
+        raise ArithmeticError((masses,C,dens))
+    return sum(b*d for b,d in zip(masses,dens))
+for j,ms in enumerate(((1,1),(2,3,1),(9,2,14,4),(8,12,7,21,2,11))):
+    check("resampling density on a line "+str(j+1),resampling_law(ms),sum(ms))
+# On a triangular reciprocal lattice, use the variable by18 for sqrt(3) times y.
+def triangle_moment(m):
+    return 2*ax18**m + 2*F(1,2**m)*((ax18+by18)**m+(ax18-by18)**m)
+check("triangular shell tensor of order two",triangle_moment(2),3*ax18**2+by18**2)
+check("triangular shell tensor of order four",triangle_moment(4),
+      F(1,4)*(3*ax18**2+by18**2)**2)
+check("triangular shell tensor of order six",
+      16*triangle_moment(6),33*ax18**6+15*ax18**4*by18**2+15*ax18**2*by18**4+by18**6)
+check("sixth moment distinguishes axes",33-27,6)
+
+# Changes after the review of the 195-page draft. Write T=s^2. For the
+# localized representative omit the common positive bump integral.
+check("flat quotient, support radius at s=2 or larger",
+      4-(F(4,16)+F(1,64)+1), F(175,64))
+check("flat quotient, rescaled L2 exponent in T",1-3*F(1,2),-F(1,2))
+check("flat quotient, rescaled pointwise exponent in T",1+F(1,2),F(3,2))
+check("flat quotient, harmonic norm squared",4*F(1,2),2)
+check("six-dimensional two-form, squared norm in scaled metric", 2*2-6,-2)
+# For any cotangent direction, the radial and angular numerators.
+u20,v20,du20,dv20=symbols("review_u review_v review_du review_dv")
+check("phase and radial differential numerators",
+      (u20*dv20-v20*du20)**2+(u20*du20+v20*dv20)**2,
+      (u20**2+v20**2)*(du20**2+dv20**2))
+U20,V20=symbols("review_U review_V")
+check("a constant phase leaves the normalized angular differential unchanged",
+      (U20*u20-V20*v20)*(V20*du20+U20*dv20)
+      -(V20*u20+U20*v20)*(U20*du20-V20*dv20),
+      (U20**2+V20**2)*(u20*dv20-v20*du20))
+# Distortion and center margins, epsilon=1/100, s=1.
+eps25=F(1,100)
+positive("image of B_7 inside B_12 in changed units",
+         11*(1-eps25)-7-eps25)
+positive("preimage of B_2 inside B_4 in original units",
+         4-3*(1+eps25)-eps25)
+
+# Chapters 18 and 23. Derive the allowable matrix spaces from constraints
+# alone. Use all three arbitrary 6 by 6 matrices before imposing skewness.
+def row_rank18(equations):
+    reduced = {}
+    for f in equations:
+        row = Poly.of(f).c.copy()
+        if any(len(key) != 1 for key in row):
+            raise ArithmeticError("a row is not homogeneous linear")
+        while row:
+            key = min(row)
+            a = row[key]
+            if key not in reduced:
+                reduced[key] = {k:b/a for k,b in row.items()}
+                break
+            for k,b in reduced[key].items():
+                value = row.get(k,0)-a*b
+                if value:
+                    row[k] = value
+                elif k in row:
+                    del row[k]
+    return len(reduced)
+
+
+def recover_normal_blocks18():
+    # X[a][j][l] = <S_a e_j,e_l>, with a=0,1,2 meaning nu,B,C.
+    axes = range(6)
+    normal = range(3)
+    X = [[[var("raw%d%d%d"%(i,j,k)) for k in axes] for j in axes]
+         for i in normal]
+    eq = [A[i][j]+A[j][i] for A in X for i in axes for j in axes]
+    for A in X:
+        for j,u in enumerate(basis(6)):
+            eq += plus(suJ(A[j]),times(-1,mv(transpose(A),suJ(u))))
+        eq.append(sum(dot(a,suJ(u)) for a,u in zip(A,basis(6))))
+    check("three unrestricted su(3) endomorphisms",108-row_rank18(eq),24)
+    eq += [X[i][a][3+j]-X[j][a][3+i]
+           for i,j,a in product(normal,repeat=3)]
+    eq += [sum(X[j][3+i][3+j] for j in normal) for i in normal]
+    check("dimension after Hessian symmetry and unimodularity",
+          108-row_rank18(eq),13)
+    check("the verified ansatz exhausts the ambient solution space",
+          row_rank18([x for A in mats for col in A for x in col]),13)
+    mat = [[X[i][3+j][3+l]-X[j][3+i][3+l]
+            for i,j in [(1,2),(2,0),(0,1)]] for l in normal]
+    k = F(1,2)*sum(mat[i][i] for i in normal)
+    hz = sum(X[i][2][3+i] for i in normal)
+    q = hz-k
+    # <nabla_e xi,Y> is read from the first two components of J B_nu e.
+    # The normal part in the B,C plane contributes no horizontal component.
+    dxi = [J(X[0][j][:2])+[0] for j in normal]
+    avec = [sum(X[i][j][3+i] for i in normal) for j in range(2)]
+    implied = [mat[i][j]-mat[j][i] for i,j in product(normal,repeat=2)]
+    implied += [dxi[j][i]+q*int(i==j) for j,i in product(range(2),repeat=2)]
+    implied += [dxi[2][i]-avec[i] for i in range(2)]
+    implied += [sum(dxi[j][j] for j in normal)+hz-(2*k-hz)]
+    check("normal bracket symmetry, line derivative and divergence follow",
+          row_rank18(eq+implied),row_rank18(eq))
+    eq += mat[1]+mat[2]
+    check("dimension with bracket image in the real normal line",
+          108-row_rank18(eq),8)
+    implied = [X[i][2][3+j]-int(i==j)*(hz-2*k if i==0 else k)
+               for i,j in product(normal,repeat=2)]
+    implied += [X[0][j][j+1]-q for j in (0,)]
+    check("diagonal normal Hessian on the distinguished line",
+          row_rank18(eq+implied),row_rank18(eq))
+    eq += mat[0]
+    check("dimension with zero bracket",108-row_rank18(eq),7)
+    # In a cylinder whose horizontal axis is the distinguished line, all
+    # vertical operators kill that axis. Only the two entries of P remain.
+    eq += [x for A in X for x in A[2]]
+    check("parallel cylinder axis leaves two scalar coefficients",
+          108-row_rank18(eq),2)
+    check("vanishing mixed block in the cylinder",
+          row_rank18(eq+[A[j][l] for A in X for j,l in product(normal,repeat=2)]),
+          row_rank18(eq))
+
+
+recover_normal_blocks18()
+
+# For m=2,3 let t=beta+sigma xi. These recover |a||t| and |q||t|
+# without division by either component. The mixed terms cancel exactly.
+a18=symbols("a181 a182")
+beta18=symbols("b181 b182")
+s18,q18=symbols("s18 q18")
+check("exact squared bound for a and q, including a vanishing component",
+      (dot(a18,beta18)+q18*s18)**2
+      +norm2(plus(times(q18,beta18),times(-s18,a18)))
+      +dot(J(a18),beta18)**2,
+      (norm2(a18)+q18**2)*(norm2(beta18)+s18**2))
+
+# The heat tensor of the period lattice in 20.2. On the angular
+# space a period vector varies by (H-Gamma)gamma and a frequency
+# varies by its negative transpose. Use 2*pi times the frequency.
+def heat_variation20(d):
+    H=symmatrix(d,"Ht")
+    rot=[[var("Gt%d%d"%(i,j))-var("Gt%d%d"%(j,i))
+          for j in range(d)] for i in range(d)]
+    K=[[H[i][j]-rot[i][j] for j in range(d)] for i in range(d)]
+    lam=[var("lmd%d"%i) for i in range(d)]
+    tau=var("taut")
+    dk=times(-1,mv(transpose(K),lam))
+    # Hessian at the origin of an exponential mode equals -lambda^2
+    # times its coefficient. The negative derivative of the log heat
+    # diagonal is minus the weighted derivative of the log coefficients.
+    check("dual Gaussian and Fourier sign in rank %d"%d,
+          2*tau*dot(dk,lam),-2*tau*dot(lam,mv(H,lam)))
+    # In the sum over periods the determinant also varies.
+    # The Gaussian Hessian at zero divided by the component value
+    # and then multiplied by -2*tau is I-gamma*gamma^t/(2*tau).
+    g=[var("per%d"%i) for i in range(d)]
+    dg=mv(K,g)
+    trK=sum(K[i][i] for i in range(d))
+    check("period Gaussian and covolume sign in rank %d"%d,
+          -2*tau*trK+dot(g,dg),
+          -sum(H[i][j]*(2*tau*int(i==j)-g[i]*g[j])
+               for i,j in product(range(d),repeat=2)))
+for r20 in range(1,4):
+    heat_variation20(r20)
+
+# Lemma 7.19. Vary the overlap functions independently of their
+# gradients. Neither the edge equation nor the triangle sum is exact.
+def patch_errors7(n):
+    def partition(tag, total):
+        fst=[var("pt%sp%d"%(tag,j)) for j in range(n-1)]
+        return fst+[total-sum(fst)]
+    p=partition("v",1)
+    px=partition("x",0)
+    py=partition("y",0)
+    def slot(tag, i):
+        return var("pt%s_%d"%(tag,i))
+    def pair(tag, i, j):
+        if i==j:
+            return 0
+        return (1 if i>j else -1)*var("pt%s_%d_%d"%(tag,max(i,j),min(i,j)))
+    def cross(ax,ay,bx,by):
+        return ax*by-ay*bx
+    def dp(i,j):
+        return cross(px[i],py[i],px[j],py[j])
+    a=var("ptalpha")
+    dA=0
+    residual=0
+    triangle_cost=0
+    for i in range(n):
+        dA+=cross(px[i],py[i],slot("x",i),slot("y",i))+p[i]*slot("d",i)
+        residual+=p[i]*(a-slot("d",i))
+        for j in range(n):
+            fij=pair("v",i,j)
+            fx=pair("x",i,j)
+            fy=pair("y",i,j)
+            dA+=fij*dp(j,i)+p[j]*cross(fx,fy,px[i],py[i])
+            residual-=p[j]*cross(px[i],py[i],slot("x",i)-slot("x",j)-fx,
+                                 slot("y",i)-slot("y",j)-fy)
+            for k in range(n):
+                triangle_cost+=p[k]*(fij+pair("v",j,k)+pair("v",k,i))*dp(i,j)
+    check("assembled error with %d labels and arbitrary defects"%n,
+          a-dA, residual+triangle_cost)
+for labels7 in [2,3,4,5,6]:
+    patch_errors7(labels7)
+# Squared L2 cost in dimension six on a codimension-four tube
+# is h^(2p - 2). Track exponents at the two thresholds.
+for p719 in (F(1),F(5,4),F(3,2)):
+    check("summed gluing cost for exponent %s"%p719,
+          F(-2)+2*p719,2*(p719-1))
+check("rescaled Thom form squared norm exponent in four dimensions",
+      4-2*2,0)
+check("integral-one two-form squared norm exponent on the base disk",
+      2-2*2,-2)
+# A derivative condition at a flat torus hypersurface is preserved
+# in graph norm but need not be preserved in the energy norm.
+# With normalized volume b_N=(1/N) sum sin(nx)/n satisfies b_N'(0)=1.
+for N224 in (4,16,64):
+    check("trace of the derivative of b_%d"%N224,
+          sum(F(k,k*N224) for k in range(1,N224+1)),1)
+    check("squared derivative energy of b_%d"%N224,
+          sum(F(1,2*N224**2) for k in range(1,N224+1)),F(1,2*N224))
+    check("squared Laplacian norm of b_%d"%N224,
+          sum(F(k*k,2*N224**2) for k in range(1,N224+1)),
+          F((N224+1)*(2*N224+1),12*N224))
+
+# Proposition 14.8. Bookkeeping for the loss on the concentric ball.
+# r=1.  V is the volume of B2, A the integral of 2-d, and eta=6A-2V>=0.
+ep148,A148,V148=symbols("ep148 A148 V148")
+check("Bishop to integrated distance error in dimension five",
+      (2*V148-A148)-5*(1-ep148)*A148,
+      ep148*(2*V148-A148)-(1-ep148)*(6*A148-2*V148))
+# Proposition 15.4. The alternative sheet costs an axial difference or
+# an axial sum. After both points have been moved far a reflection must
+# have strictly greater cost than the direct term for a fixed pair.
+sx154,sy154,t154=symbols("sx154 sy154 t154")
+check("cost of a reflection after translating both points",
+      (sx154+sy154+2*t154)**2-(sx154-sy154)**2,
+      4*(sx154+t154)*(sy154+t154))
+# Lemma 15.6. Check the partition cancellation with arbitrary primitives.
+axis156=one_form(symbols("e0a e1a e2a e3a e4a"))
+A156=one_form(symbols("A0a A1a A2a A3a A4a"))
+formcheck("an axial partition differentiates in the axial direction",
+          wedge(axis156,wedge(axis156,A156)))
+# Lemma 17.2, also Cup Products of Swept Classes, Lemma 3. Choose explicit
+# rational tolerances. Verify all union bounds in exact arithmetic.
+def offset_thresholds17(d,L):
+    a=F(1,8)
+    C=3*L**2+2
+    h=a/(2*C)
+    label="d=%d L=%d"%(d,L)
+    B=F(0)
+    check(label+" initial forbidden fraction",(C*h/a)**d,F(1,2**d))
+    for k in (1,2):
+        B=8*a+4*B
+        check(label+" cone extension at dimension %d"%k,B,[0,1,5][k])
+        c=h/(2*(L+2*a))
+        coeff=(3*(B+L))**k*c**(-2*d)*(2*C/a)**d
+        step=min(h/8,1/(4*coeff))
+        positive(label+" margin on the faces, k=%d"%k,h-(L/2+2*a)*c-step)
+        budget=(3*(B+L)/step)**k*c**(-2*d)*(2*C*step/a)**d
+        positive(label+" collision union bound, k=%d"%k,1-budget)
+        h=step
+    return h
+for dim17 in (3,4):
+    offset_thresholds17(dim17,F(20))
+# Product orientation. The two transgressions give ds wedge beta and
+# dt wedge gamma with beta, gamma of degree d-1. Move dt past beta.
+    beta17={tuple(range(2,dim17+1)):1}
+    gamma17={tuple(range(dim17+1,2*dim17)):1}
+    xy17=wedge(wedge({(0,):1},beta17),wedge({(1,):1},gamma17))
+    check("order of the product parameters in dimension %d"%dim17,
+          xy17[tuple(range(2*dim17))],(-1)**(dim17-1))
+check("mixed product on a square torus",
+      wedge({(1,):-1},{(0,):1})[(0,1)],1)
+two17={(1,2):-1,(4,5):-1}
+check("square when the lower distance condition is dropped",
+      wedge(two17,two17)[(1,2,4,5)],2)
+# Components of a signed balancing relation can flip orientation at
+# both ends of a square. Check the two boundary operators commute.
+for se17,sf17 in product([-1,1],repeat=2):
+    # Integrate over the boundary of the parameter square twice.
+    ll17,lr17,ul17,ur17=symbols("ll17 lr17 ul17 ur17")
+    along_s=se17*(sf17*ur17-lr17)-(sf17*ul17-ll17)
+    along_t=-sf17*(se17*ur17-ul17)+(se17*lr17-ll17)
+    check("corner cancellation for endpoint signs %d,%d"%(se17,sf17),
+          along_s+along_t)
+
+# Chapters 21 and 23. The two anti-invariant diagonal blocks and the
+# slack in the estimate of the two-dimensional intrinsic Hessian.
+aa21,bb21,cc21=symbols("aa21 bb21 cc21")
+check("trace bound for the surface block with the precise slack",
+      2*(aa21**2+2*bb21**2+cc21**2)-(aa21+cc21)**2,
+      (aa21-cc21)**2+4*bb21**2)
+dx23,dy23,xy23,kw23,kz23=symbols("dx23 dy23 xy23 kw23 kz23")
+minus_metric23=2*((dx23-dy23)*F(1,2))**2+2*xy23**2
+minus_normal23=2*(kw23**2+kz23**2)
+check("two disjoint anti-invariant blocks of the Hessian",
+      2*(minus_metric23+minus_normal23)-(dx23-dy23)**2,
+      4*(xy23**2+kw23**2+kz23**2))
+# Critical truncation. A is the L2 norm of the centered power,
+# B is the norm below the threshold and m is the mean.
+an,bn,mn=symbols("an bn mn")
+check("defect after discarding the truncated tail",
+      an**2+mn**2-bn**2,2*an*(an-bn)+mn**2-(an-bn)**2)
+# Neumann interval at exponent 4. y=x^(-1/4), p=2, M>=1.
+# E min(y,M)^2 = 2-1/M^2. Let v'(x)=x(1-x), v''(x)=1-2x.
+z23=var("z23") # 1/M
+check("Neumann interval mean of the critical power",
+      z23**2+2*(1-z23**2),2-z23**2)
+check("Neumann interval directional formula at a positive cutoff",
+      z23**2-z23**6+2*(1-z23**2)-F(4,3)*(1-z23**6),
+      F(1,2)*(2*(1-z23**2)-F(2,3)*(1-z23**6)))
+positive("room in the compact angular source exponent",24-F(9,2)**2)
+positive("product of source in L4.5 and norm in L3.75",
+         F(1,2)-F(2,9)-F(4,15))
+positive("energy of the Poisson solution with data in L7/4",
+         1-3*(F(8,7)-1))
+
+# Chapters 24 and 25. Cofactor fields in dimension four. At a point
+# in normal coordinates the vector s V^a has its j-component equal to
+# the cofactor of the (a,j) entry of the matrix of gradient rows.
+from itertools import permutations
+
+def cofactor_divergence25(a):
+    terms=[]
+    for q in permutations(range(4)):
+        inv=sum(q[i]>q[j] for i in range(4) for j in range(i+1,4))
+        for b in range(4):
+            if b==a:
+                continue
+            u,v=sorted([q[a],q[b]])
+            term=(-1)**inv * var("h25_%d_%d_%d"%(b,u,v))
+            for t in range(4):
+                if t not in (a,b):
+                    term*=var("df25_%d_%d"%(t,q[t]))
+            terms.append(term)
+    return sum(terms)
+
+for row25 in range(4):
+    check("cofactor divergence of row %d in dimension four"%row25,
+          cofactor_divergence25(row25))
+
+# Two transitions. The indicator kernel is row stochastic, not
+# assumed column stochastic with respect to the given measure.
+centers25=[0,1,2,4,8,16]
+weights25=[1,3,1,2,3,2]
+radii25=[1,3,7]
+for t25 in radii25:
+    nbrs=[[j for j,d in enumerate(centers25) if abs(c-d)<=t25]
+          for c in centers25]
+    m25=[sum(weights25[j] for j in js) for js in nbrs]
+    columns=[sum(F(weights25[j],m25[j]) for j in js) for js in nbrs]
+    comp=max(F(m25[j],m25[k]) for j,js in enumerate(nbrs) for k in js)
+    if min(columns)<1/comp or max(columns)>comp:
+        raise ArithmeticError("Fubini bounds")
+    checks.append("two-sided averaging on unequal balls at radius "+str(t25))
+u25,d25,tau25,L25=symbols("u25 d25 tau25 L25")
+check("little-o fourth-period estimate before division by d^6",
+      (L25*d25**3*tau25)**2*tau25**3,L25**2*tau25**5*d25**6)
+# For length R^(-2) on each transverse circle the squared diameter is
+# 1/(2R^4). At radius R^(-1) put u=R^(-2) in the lower bound.
+check("flat model interior-ball lower factor at radius R^(-1)",
+      (1-u25*F(1,2))**2,1-u25+F(1,4)*u25**2)
+
+# One polynomial suffices for Chapter 2. The generation argument and
+# the earlier thresholds are retained above as independent checks.
+polarA=F(401,100)
+polarC=F(1,200)
+weightL=F(13,200)
+weightH=weightL-polarC
+positive("polar order above a/b",polarC-polarA/bhigh)
+positive("point multiplicity below the polar order",
+         (polarC-polarA/bhigh)**2-2*polarA/bhigh)
+positive("negative slope for each discarded weight",1-3*weightL-polarA/5)
+check("weight after polar contraction",weightH,F(3,50))
+check("threshold from the maximal minors",27*polarA/weightH**3,501250)
+positive("margin for maximal minors",bhigh-501250)
+# On the Fermat form, the image ideal is (x^p,y^p,z^p).
+# All target monomials must occur in degree 3p-2. Exactly one is
+# missing one degree earlier. Compute the complement using only two
+# exponents and the inequalities on the third.
+def fermat_missing(target,degree):
+    return sum(1 for a in range(degree) for b in range(degree)
+               if 0<=target-a-b<degree)
+for pfermat in (2,3,11,199,398):
+    if (fermat_missing(3*pfermat-2,pfermat),
+        fermat_missing(3*pfermat-3,pfermat))!=(0,1):
+        raise ArithmeticError("Koszul degree in a monomial complete intersection")
+checks.append("sharp degree of the Fermat polar ideal in the plane")
+for imult in range(1,101):
+    mfermat=200*imult
+    Dfermat=3*(mfermat-imult)-2
+    Hfermat=12*imult
+    order=sum((j+1)*(Hfermat-j) for j in range(Hfermat))
+    if (2*Hfermat>=Dfermat or 6*order!=Hfermat*(Hfermat+1)*(Hfermat+2)
+        or bhigh*order<=(Dfermat+2)*(Dfermat+1)*mfermat*polarA/2):
+        raise ArithmeticError("maximal minors and row bounds for both kernel ranks")
+checks.append("row counts through symmetric degree 20000")
+# In a second proof, taking the infimum over the generating cost gives
+# (m-h)g <= t+2hg before collecting terms.
+mg,hg,gg,tg=symbols("mg hg gg tg")
+check("generation by powers of polars", (mg-hg)*gg-(tg+2*hg*gg),
+      (mg-3*hg)*gg-tg)
+
+# The interval test at a face and the reflection in the angular estimate.
+ell19,dl19,test19,dtest19=symbols("l19 dl19 ph19 dph19")
+# Test (1/2) Delta(l^2) >= 4 |dl|^2 with phi/l^4 and clear l^4.
+check("weak decreasing test in 19.4",
+      -ell19*dl19*dtest19+4*dl19**2*test19-4*dl19**2*test19,
+      -ell19*dl19*dtest19)
+for mr in (1,2,3):
+    diagP=[0,0,0]+[0]*mr+[1]*(3-mr)
+    reflectP=[1-2*x for x in diagP]
+    check("six-dimensional reflection factor squared in rank %d"%mr,
+          norm2(reflectP)*F(1,9),F(2,3))
+    hess20=[var("top20%d"%i) for i in range(6)]
+    check("single trace after clipping in rank %d"%mr,
+          sum(hess20)-2*dot(hess20,diagP),dot(hess20,reflectP))
+ar20,br20,rk20=symbols("ar20 br20 rk20")
+trT20=3*ar20-rk20*br20
+squareT20=3*ar20**2-2*rk20*ar20*br20+rk20*br20**2
+ellipse20=6*(ar20-F(1,2)-F(1,3)*rk20*br20)**2+F(5,3)*rk20*(3-rk20)*br20**2-F(15,2)
+check("ellipse for the joint chain identity",
+      5*(squareT20-F(1,6)*trT20**2)-6*(1+F(1,6)*trT20)**2,ellipse20)
+for mr in (1,2):
+    for sign20 in (-1,1):
+        check("weak third moment, rank %d and sign %d"%(mr,sign20),
+              ellipse20.subs({"ar20":F(1+sign20*mr,2),
+                              "br20":F(3*sign20,2),"rk20":mr}))
+
+# Full affine systems for the sharp finite-sample example.
+# Compare ranks of the coefficient and augmented matrices. Test
+# the whole graph and every single deletion, without a chosen root.
+def sample_obstruction20(mr,skip):
+    vertices=[i for i in range(2*mr+2) if i!=skip]
+    x={i:[var("aff20_%d_%d"%(i,k)) for k in range(mr)]
+       for i in vertices}
+    t=var("aug20")
+    rows=[]
+    for i,j in product(vertices,repeat=2):
+        if i>=j:
+            continue
+        target=x[i].copy()
+        if i//2==j//2:
+            k=i//2
+            if k<mr:
+                target[k]=-target[k]
+            else:
+                target[0]+=2*(t-sum(x[i]))
+        rows.extend(a-b for a,b in zip(x[j],target))
+    return row_rank18(rows)-row_rank18([a.subs({"aug20":0}) for a in rows])
+for mr in (1,2,3,4):
+    check("obstruction at %d vertices"%(2*mr+2),
+          sample_obstruction20(mr,-1),1)
+    check("consistency for each deletion in rank %d"%mr,
+          sum(sample_obstruction20(mr,i)**2 for i in range(2*mr+2)))
+
+# Inverse-density threshold and the warped interval test. Clear all
+# denominators before evaluating the quadratic k q ((d-1)q+4) = 4N.
+dIW,aIW=symbols("dIW aIW")
+bIW=1+(dIW+1)*aIW
+mIW=1+2*aIW-(dIW-1)*aIW**2
+nIW=2*(1+aIW)
+check("inverse-density threshold attained by the spherical model",
+      nIW*((dIW-1)*nIW+4*bIW),4*(dIW*mIW+bIW**2))
+check("radial singular coefficient",bIW-(dIW-1)*aIW,
+      mIW+(dIW-1)*aIW**2)
+kIW=var("kIW")
+check("gap at codimension one in the positive-radius argument",
+      (1+kIW)*((dIW-1)*(1+kIW)+4*kIW)-4*kIW*(dIW+kIW),
+      (dIW-1)*(kIW-1)**2)
+
+# Lemmas 7.4 and 7.7. Six real coordinates in three J pairs.
+# Construct the anti-invariant projection of an arbitrary two-form.
+LH7={(i,j):var("lh7_%d_%d"%(i,j)) for i,j in combinations(range(6),2)}
+omega7={(0,1):1,(2,3):1,(4,5):1}
+J7={tuple(sorted((i^1,j^1))):(-1)**(i+j)*sign((i^1,j^1))*b
+    for (i,j),b in LH7.items()}
+tau7=F(1,3)*sum(LH7[I] for I in omega7)
+v7={I:F(1,2)*(b-J7[I]) for I,b in LH7.items()}
+t7={I:tau7 for I in omega7}
+p7={I:b-v7[I]-t7.get(I,0) for I,b in LH7.items()}
+formcheck("star on the real anti-invariant part",star(6,v7),
+          {I:-b for I,b in wedge(v7,omega7).items()})
+formcheck("star on the primitive real (1,1) part",star(6,p7),wedge(p7,omega7))
+formcheck("star on the trace part",star(6,t7),
+          {I:-F(1,2)*b for I,b in wedge(t7,omega7).items()})
+check("pointwise defect in the localized intersection",
+      wedge(wedge(LH7,LH7),omega7)[tuple(range(6))]+norm2(LH7.values()),
+      3*norm2(t7.values())+2*norm2(v7.values()))
+
+# Scalar quotient by the cube roots of unity. a7 is normalized line area
+# on E. Clear s^6 in U^2(s^-2 P-U) with U=-a E/(3s^2).
+a7=var("a7")
+check("exceptional plane threshold",F(1,9)*a7**2*(-3*a7)+F(1,27)*a7**3*9)
+rho7,tmod7=symbols("rho7 tmod7")
+# f^3=1+t^6/rho^3, so rho^3 f^3=rho^3+t^6.
+# Differentiate along rho'=1, f'=fp and compare the actual determinant.
+f7,fp7=symbols("f7 fp7")
+def along7(p):
+    ans=Poly.of(0)
+    for tup,c in p.c.items():
+        for j,s in enumerate(tup):
+            if s=="rho7" or s=="f7":
+                ans+=Poly({tup[:j]+tup[j+1:]:c})*(1 if s=="rho7" else fp7)
+    return ans
+defect7=rho7**3*(f7**3-1)-tmod7**6
+check("crepant radial determinant after clearing denominators",
+      along7(defect7),3*rho7**2*(f7**2*(f7+rho7*fp7)-1))
+# A correction H=t^4 B. Test both its quadratic and cubic volume terms.
+b17,b27,b37=symbols("b17 b27 b37")
+check("relative correction orders in the gluing example",
+      (1+tmod7**4*b17)*(1+tmod7**4*b27)*(1+tmod7**4*b37)
+       -1-tmod7**4*(b17+b27+b37),
+      tmod7**8*(b17*b27+b27*b37+b17*b37+tmod7**4*b17*b27*b37))
 
 if __name__ == "__main__":
     for i, name in enumerate(checks,1):

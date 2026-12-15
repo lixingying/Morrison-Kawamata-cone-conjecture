@@ -1,0 +1,38 @@
+\input{status}
+\vc{Global audit of the implications}{Read alongside \texttt{Claims.tsv} and the tables under \texttt{Logic/results}.}\label{sec:global}
+The first reading assigns a local finding to 189 numbered statements. The second reading separates the statements from their applications. A prerequisite points towards its user. For example, the smooth cone conclusion is \texttt{25.Cone}. The assertion on targets in \chk{25.7} is a further argument. The two applications \texttt{Pair.R} and \texttt{Pair.S} each need the smooth conclusion and their own conditional reduction.
+
+\pr{Inventory.}
+The graph has \dgsteps\ steps, including \dgextras\ additional arguments, and \dgarcs\ distinct applications. The line inventory covers 32 source files. It distinguishes 1,075 internal references from the actual proof dependencies. The registered edges admit a topological order. Three computations check this, and simulated failures check propagation. These tests establish properties of the recorded graph. They cannot decide whether an implication holds or whether a premise has been omitted.
+
+\pr{Second reading.}
+The separate evidence records currently cover \dglocal\ of \dgsteps\ steps and \dguses\ of \dgarcs\ uses. The citation register distinguishes \dgpubs\ bibliography entries from \dgexternal\ individual citations at 242 sites. The detailed records currently cover \dgbibs\ entries and \dgcitations\ uses, plus \dgadded\ additional source checks. Earlier source checks in the chapter reports remain available. Each application still needs to pass in its actual setting.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Step & Prerequisites & Dependents & Defects & Pending\\
+\midrule
+\dgtable
+\bottomrule
+\end{tabular}
+\end{center}
+The first two counts are transitive and exclude the step itself. The last two include it. Defects count distinct problems in the frozen argument. Pending counts distinct mathematical checks still outstanding. A proof step, a use of a premise and a use of an external theorem are separate checks. A conditional result is assessed with its hypotheses in force. Rows overlap heavily.
+
+\pr{Two different consequences.}
+The unrestricted splitting assertion on line 154 of \texttt{lengths.tex} is false. Its restricted nonnegative version has a separate entry. No registered proof needs the unrestricted one. In contrast, \chk{10.4} lies on a route through the one-line exclusion, \chk{24.2}, \chk{25.4} and the last requirement of C. Both the smaller-strip correction and the direct proof with the entire strip have been reconstructed separately. The latter omits the lemma. See the frame note and the separate failure test. Neither a local check nor a lack of known defects constitutes a certificate for the full theorem.
+
+\clearpage
+\subsection{Forward references and the scope of a lemma}
+\pr{Two uses of the same formula.}
+Lines 247--254 of \texttt{sph.tex} point forward to two calculations in \texttt{flux3.tex}. In that chapter line 217 mentions the cylinder in return. The common inputs are a metric connection on the two planes, the orientation rule, the segment transport equations, a trace-free block of the given form and the scalar criterion on frame margins. Differentiating the real period in a transported basis gives the formula at lines 239--242. The trace computation at lines 280--292 gives an identity for a bounded truncation. Passing to the limit needs square integrability of the field on the region and local square integrability of the coefficients.
+
+In the strip case the axis and its rotation are parallel, the scalar term in the normal block vanishes, the normalization in the field is one and the mass $w_0$ is constant. The eigenvalues give the truncation estimate with coefficient one in \chk{21.4}. This supplies the required field integrability on a bounded strip. In the compact case the orthogonal blocks of the anti-invariant Hessian give a factor $1/2$ in the test in \chk{23.3}. There the capacity argument for the line component precedes this test. Neither use requires the other global integrability conclusion. The table separates \texttt{23.Local}, \texttt{23.Trace}, \texttt{23.Field} and \texttt{23.Divergence} to keep these obligations visible.
+
+\pr{Other forward references.}
+The periodic rank argument in Chapter 16 has a three-dimensional clause with horizontal determinant vanishing as a hypothesis. The three-class test in Chapter 19 proves that hypothesis where the scaled minimum is available. It does not use the periodic rank conclusion. In Chapters 15 and 16 the lifts referred to in Chapter 17 are the tests in lines 117--120, without the signed graph conclusions. The flat square times a circle in Chapter 24 requires the method of the strip calculation, with its own parallel frame. A blanket application of the strip theorem there would require an extra geometric hypothesis.
+
+In the specialization manuscript, the local factoriality argument on line 145 is a calculation on the original trait. Lifting a presentation modulo a nonzerodivisor only uses flatness and Nakayama's lemma. The flop constructed later is unnecessary at this point. Similarly, local finiteness of translates on line 243 uses the later finite-coset argument in \chk{S12}, which follows from \chk{S8} without requiring local finiteness.
+
+\pr{Interpreting failures.}
+For a step $A$, removing its proof calls into question every registered conclusion reached by following arrows out of $A$. If a hypothesis fails only at one use $A\to B$, begin the propagation at $B$. For an external source begin at the uses that depend on the disputed assertion. The diagnosis concerns the indicated route. A different proof may remain available. In particular, a defective lemma does not by itself provide a counterexample to the cone conjecture.

@@ -1,0 +1,2 @@
+17.223.r1 | part | 17.Lip | This is the Lipschitz representative after fixing any signed solution. The existence of such a solution enters separately for each dimension.
+17.262.r1 17.274.r1 17.290.r1 | part | 17.Diff | Use the differential and the zero-set assertion for a given signed solution. Supply the actual solution by the rank-specific branch.

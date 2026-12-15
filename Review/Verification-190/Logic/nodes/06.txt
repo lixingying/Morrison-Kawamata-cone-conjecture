@@ -1,0 +1,18 @@
+@setup | 1
+6.Align | =36-41 | 5.Charts 4.Geometry | Compatibility of a flat product quotient with the parallel tensors | Assume the metric product on the relevant neighborhood.
+6.Product | 36 | 6.Align 4.Geometry | The generic singular tangent and the subgroup | Used here to explain the model. The slice construction at a given product does not use genericity.
+@guide | 43
+6.Packing | 45 | 4.Geometry | Geometric hypotheses and neck decomposition
+6.1 | 49 | 6.Packing
+6.2 | 68,94,106 | 6.Packing 6.1 6.Four 6.Oscillation 6.Sard | Uniform control of near-critical values | Includes the endpoint k equal to n minus four.
+6.Four | 83 | 6.Packing | Fourth-power Hessian bound for a bounded harmonic gradient
+6.Interior | =104,=114 | 4.Sobolev 4.Geometry | Interior bounds for subharmonic functions and for harmonic gradients
+6.Unique | =104 | | Propagation of a constant on a connected smooth locus | The frequency argument here concerns a single local metric.
+6.Oscillation | 100 | 6.Packing 6.1 6.Interior 6.Unique | A lower bound on fourth-power Hessian mass when a directional gradient grows | The dimension is arbitrary here. No assumption of a parallel complex structure.
+6.Sard | =106 | 6.1 | Uniform smallness on rescaled smooth subcharts
+6.Extension | =110 | 5.Charts 4.Geometry 6.Interior | Approximating the product projection on a single fixed metric ball | Local boundary barriers allow solving on the approximants without assuming a complete product limit.
+6.Map | 109 | 5.Charts 6.Interior 6.Extension 6.Align | Harmonic line coordinates and convergence to a holomorphic map | Under the product approximation and the original noncollapse hypotheses.
+6.Side | 116 | 6.Map | Side annulus and the proper subdomain
+6.Symplectic | =126 | 6.Map 6.Side 6.2 | Choice of a full symplectic regular fibre | Arbitrarily small disks of values can be used after taking sufficiently late approximants.
+6.Weak | =128 | | Topology of a connected weak filling of the standard quotient | No product or approximation hypothesis on the interior is needed for this implication.
+6.3 | 122 | 6.Symplectic 6.Weak 6.Map 6.Side | Symplectic fibres and the component with boundary | No exclusion of closed components is assumed.

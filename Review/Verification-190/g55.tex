@@ -1,0 +1,34 @@
+\vc{The Ricci-flat metric and the finite normalization}{Individual applications of two classical results for which the precise reference used matters.}
+
+\pr{Which case of Calabi's conjecture.}
+In \href{https://www-fourier.univ-grenoble-alpes.fr/~demailly/source_files/bourbaki_190316/PNAS-1977-Yau-1798-9.pdf}{Yau's PNAS announcement, Theorem 1}, prescribe the zero form in the zero real first Chern class, retaining the initial K\"ahler class. This is the only prescription used here. The announcement contains the statement. I checked the identity of the \href{https://doi.org/10.1002/cpa.3160310304}{1978 paper} without treating its full proof as inspected. For the precise zero-class conclusion there is also \arx{1502.06855}{36}{Weinkove, Theorem 4.2}, with Cao's flow argument, and \arx{1508.04823}{38}{Tosatti, Theorem 5.1}. The former states explicitly the oscillation bound taken as input. Both start with any K\"ahler metric.
+
+\begin{itemize}
+\item At line 97 of Chapter 1 the smooth models are projective with trivial canonical class. Use an ample approximation on the model in question. Only the Chern number inequality passes to the nef limit. No convergence of these metrics at the wall is asserted here.
+\item At line 46 of Chapter 2 the holomorphic tensor has its twist removed first. The contraction of curvature on the tangent bundle is zero in this metric, hence also on its dual and tensor powers. The integral Bochner identity gives parallelism.
+\item At line 135 of Chapter 8 the specified real ample class has cube one, so Riemannian volume is $1/6$. The rational approximations are constructed later. Requiring an integral polarization at this invocation would introduce an additional hypothesis.
+\item At line 237 of Chapter 25 numerical triviality of $K_X$ suffices. Its real $(1,1)$ class is primitive for an ample polarization $A$ and has square zero against $A$. The primitive index theorem forces it to vanish. The finite universal cover is compact and the metric pulls back to a Ricci-flat metric. The holonomy and Euler characteristic arguments follow separately.
+\item At line 214 of Q the field $k$ is the function field of a complex curve. The algebraic closure of $k$ and $\C$ have the same characteristic and transcendence degree over $\Q$, since adding one transcendental element preserves this infinite cardinal. Match transcendence bases and extend to their algebraic closures. This is an abstract isomorphism. The argument does not require a $\C$-embedding fixing the constants. Under this change the smooth projective surface $U$ retains its torsion canonical class. A nonzero form from the genus-one base pulls back nontrivially by separability. Its parallel Hermitian dual has a nonzero pairing with it, detected by the differential of the homomorphism over $k$. This last test descends by faithful flatness. The proof via \texttt{Q.Dual} avoids the metric at this use.
+\end{itemize}
+
+\subsection{The estimate left out of the flow exposition}
+This is a consistency check of a literature input, outside the proof of the collapse estimates. In Weinkove's Theorem 4.3 write $\omega_\theta=\omega+\ii\partial\dbar\theta>0$ and $\omega_\theta^n=e^F\omega^n$, with $\sup F\le C$. Here $n=2$ or $3$. On the \emph{fixed} compact manifold put $u=1+\sup\theta-\theta$. The bound $\Delta_\omega\theta\ge-n$ in the complex Laplacian convention and Green's formula at a maximum, with a nonnegative Green kernel for $-\Delta_\omega$ obtained by adding a constant, give $\int u\,\omega^n\le C_\omega$. Put
+\[
+ T=\sum_{j=0}^{n-1}\omega_\theta^j\wedge\omega^{n-1-j}.
+\]
+For $q\ge2$ integration by parts gives
+\[
+ (q-1)\int u^{q-2}\ii\partial u\wedge\dbar u\wedge T
+   =\int u^{q-1}(e^F-1)\,\omega^n
+   \le e^C\int u^{q-1}\,\omega^n.
+\]
+Keep the term $\omega^{n-1}$ in $T$. The fixed Sobolev inequality on $u^{q/2}$ with $\beta=n/(n-1)$ yields
+\[
+ \|u\|_{q\beta}\le(C' q)^{1/q}\|u\|_q .
+\]
+Iterate from $2$. The product converges and $\|u\|_2^2\le\|u\|_\infty\|u\|_1$ gives the bound. No uniformity in the initial K\"ahler metric is obtained or needed. In particular this comparison cannot replace the local geometry estimates in Chapters 4--7.
+
+\subsection{A finite normalization at line 343 of Chapter 5}
+The cited \href{https://link.springer.com/book/10.1007/978-3-642-69582-7}{Grauert--Remmert volume} has a chapter on normalization of complex spaces. For the statement used, see \href{https://people.math.harvard.edu/~demarco/Math274/Demailly_ComplexAnalyticDiffGeom.pdf\#page=114}{Demailly, Chapter II, Definition 7.9 and Theorem 7.12}. The space being normalized is the \emph{reduced monic hypersurface}. No complex structure on the full original metric neighborhood has been assumed.
+
+There is a direct way to justify the local coordinates of the lift even without choosing generators of a finite analytic algebra. Around the finitely many points of the normalization over a base value take disjoint local analytic charts. Choose smaller relatively compact open sets about these points, still inside the charts. By properness a small base ball has its full preimage in their union. On that union use bounded chart coordinates extended by zero on the other sets and the characteristic functions of the separate sets. All these functions are holomorphic there. Pull them back on the complement of the discriminant. Extend on the regular source by bounded removability and across the singular set by the two estimates in the chapter. The characteristic functions still take the values zero or one and sum to one by continuity. In a still smaller base ball the extended coordinates lie in the same charts by relative compactness and density. They define a continuous lift, holomorphic on the regular part. The construction is unique on overlaps by the dense distinct-root locus. This argument uses no connectedness of the punctured source at an individual singular point.

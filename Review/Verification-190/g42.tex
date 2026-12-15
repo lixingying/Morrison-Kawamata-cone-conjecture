@@ -1,0 +1,45 @@
+\vc{Moving a two-cycle using only ordinary relative groups}{Independent check of \chk{7.5} and second proof of \chk{7.11}. This route uses no triangulation of the analytic pair and no comparison for Borel--Moore chains.}
+
+\subsection{Two local facts about the singular set}
+Let $W$ be a good limit as in Chapter 7, $M=\mathcal R$ and $\Sigma=W\setminus M$. In this section all coefficients are real. Goodness is a hypothesis. We use \chk{7.2} on this space only.
+
+\pr{Local contractibility.}
+Only a point $p$ of the closed discrete exceptional set needs a check. Embed an analytic neighborhood into a Euclidean ball with $p$ at zero. Write $\rho=|z|^2$. On the punctured neighborhood consider the smooth locus and the smooth singular curve locus separately. The sets of critical points of the restriction of $\rho$ to each locus are semianalytic in the ambient ball, locally also at zero. Indeed take local holomorphic generators for the reduced space and for its reduced singular set, shrink once, impose the appropriate ranks and then the vanishing of the augmented real minors. Exclude the origin.
+
+By \href{https://www.numdam.org/item/PMIHES_1988__67__5_0.pdf\#page=10}{Bierstone--Milman, Corollary 2.7, p.~13}, only finitely many connected components of these sets meet a small neighborhood of zero. On each component the critical value is constant by connectedness and Sard's theorem on the corresponding smooth manifold. These finitely many values are strictly positive. Thus in a sufficiently small punctured neighborhood there are no such critical points.
+
+The function $\rho$ lifts smoothly to the quotient charts. On an axis its differential there is nonzero by its restriction to the axis. In the smooth metric of the cover flow by $-\nabla\rho/|\nabla\rho|^2$. The field is invariant, and the local flows descend and agree on overlaps by agreement on the dense regular set and continuity. The flow of a regular point stays regular in the charts by uniqueness and invariance of the fixed locus. Compactness on each closed interval of positive small levels gives existence down to every smaller positive level. Flow from $x$ for time $s\rho(x)$, $0\le s<1$. The final squared radius is $(1-s)\rho(x)$. Setting the endpoint equal to $p$ and fixing $p$ gives a continuous contraction of each sufficiently small open sublevel. At all other points use ordinary charts or finite linear quotients. This proves local contractibility.
+
+Every open subset is metrizable and paracompact. Ordinary singular, constant-sheaf and \v Cech cohomology agree naturally there by \href{https://www.math.purdue.edu/~arapura/preprints/sheaves.pdf\#page=56}{Arapura, Theorem 6.1.6} and \href{https://www.math.purdue.edu/~arapura/preprints/sheaves.pdf\#page=62}{Theorem 6.4.6}. See also \arx{2102.06927}{1}{Petersen, Theorem 1.2} for the singular comparison. This supplies the required topological premise in line 190. The stalk and Leray arguments of \chk{7.5} are unchanged.
+
+\clearpage
+\subsection{A support argument on an arbitrary continuous band}
+\pr{Vanishing near a compact part of the singular locus.}
+Let $T\subset\Sigma$ be compact, $O$ an open neighborhood and $\gamma\in H^3(O)$. We claim that $\gamma$ vanishes on some open neighborhood $U\subset O$ of $T$. Represent it by a \v Cech cocycle on an open cover of $O$. Take a finite subfamily covering $T$, and on $T$ take a Lipschitz partition of unity subordinate to it. For instance, shrink the finite cover on $T$ and normalize the truncated distances to the relative complements, using a constant if a complement is empty. The denominator has a positive minimum. The map to the finite nerve has image of Hausdorff dimension at most two by the bound on $\Sigma$.
+
+In each simplex of largest dimension $d>2$ choose an interior point missed by this compact image and project radially from it to the boundary. The map on the part of the image in that simplex is Lipschitz since the chosen point is a positive distance away. These projections fix the faces. The new compact image still has Hausdorff dimension at most two by the finite union bound. Repeat down to the two-skeleton. No positive coordinate has been introduced outside the original face. The open sets where a coordinate is positive therefore refine the original cover on $T$ with multiplicity at most three. Shrink to a finite closed cover of $T$ and take small open thickenings in $O$ inside the assigned original sets. Since the closed pieces are compact and no four intersect, the thickenings can have the same multiplicity bound. Their union $U$ is the required neighborhood. On this cover the alternating \v Cech group in degree three is zero. Naturality of the comparison gives the claim. No claim about a triangulation of $T$ is needed.
+
+\pr{Moving the support.}
+Assume $H_4(W)=0$, $l<u$ and $\{t\le u\}$ compact, with $t$ continuous. For a regular two-cycle inside $\{t<l\}$ use Poincar\'e duality in the open oriented six-manifold $V=M\cap\{t<l\}$. Its dual in $H_c^4(V)$ is represented for some compact $K\subset V$ by
+\[
+       \alpha\in H^4(V,V\setminus K)=H^4(W,W\setminus K),
+\]
+where the equality is excision. By universal coefficients $H^4(W)=0$, so $\alpha$ is the connecting image of a class $\gamma\in H^3(W\setminus K)$. Apply the preceding claim with $T=\Sigma\cap\{t\le u\}$ and $O=W\setminus K$ to get $U$. Allow $U$ empty when $T$ is empty. Choose $l<a<b<u$ and put
+\[
+      A=U\cup\{t<a\},\qquad D=U\cup\{t>b\}.
+\]
+Then $D\subset W\setminus K$, $A\cap D=U$, and $W\setminus D$ is a compact subset of $M$. The restriction of the image $\alpha_D\in H^4(W,D)$ to $H^4(A,D\cap A)$ equals the connecting image of $\gamma|_U$ by naturality, hence is zero.
+
+\pr{Why this suffices.}
+The open cover by $A,D$ gives $H^4(A\cup D,D)\simeq H^4(A,A\cap D)$. Exactness for the triple $D\subset A\cup D\subset W$ gives a lift of $\alpha_D$ to $H^4(W,A\cup D)$. Its support is allowed only in
+\[
+      W\setminus(A\cup D)=\{a\le t\le b\}\setminus U ,
+\]
+a compact subset of $M\cap\{l<t<u\}$. By excision and passage to compact supports this lift and the initial class have the same image in $H_c^4(M)$. Indeed equality holds already with support in $W\setminus D$, which contains both allowed compact supports.
+
+Use \href{https://pi.math.cornell.edu/~hatcher/AT/ATch3.pdf\#page=61}{Hatcher, Theorem 3.35} on the three oriented open manifolds $V$, $M$ and $M\cap\{l<t<u\}$. Extension of compactly supported cohomology for an open inclusion corresponds to the ordinary pushforward on homology. For a fixed compact support this follows by excising the complement of the open set in the relative fundamental class, whose orientation at each point of the support is unchanged, and using naturality of cap product. Passing to the limit proves the assertion. Thus the original homology class comes from ordinary second homology of the regular band. It admits a finite chain representative there.
+
+\pr{Checks on the hypotheses.}
+The vanishing assumption is on the ordinary fourth homology of $W$. We use its dual with field coefficients. We never require $H_4(M)=0$, nor does $\alpha$ need a compactly supported primitive on $M$. Compactness in $W$ alone would be inadequate for the last use of duality. It is the neighborhood $U$ of the singular set in the compact sublevel that makes the last two supports compact in $M$. The choice of $U$ depends on $\gamma$, which is harmless for an assertion about each given finite cycle. No choice of a smooth level of $t$ is made.
+
+In the proof of \chk{7.13}, apply this check only following the vanishing supplied by \chk{7.12}. For the cone comparison used in \chk{7.14} the hypothesis follows from contractibility of that cone. The local contractibility argument above uses the smooth covering metrics of \chk{7.2} in both cases, with goodness still assumed. In particular this change does not prove goodness by itself.

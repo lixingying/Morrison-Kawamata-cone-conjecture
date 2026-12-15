@@ -1,0 +1,5 @@
+S.109.r1 | roadmap | | Independence of the proof of S2 from bounded polarizations.
+S.145.r1 | local | | Same local principal ideal argument for a flat lifting. No flop is needed.
+S.262.r1 | part | S.Lift | Use the big movable argument including boundary classes, before the cycle avoidance step.
+S.309.r2 S.316.r3 | argument | S.Extend | The observation after the Picard lemma proves the extension for matched ample classes.
+S.386.r1 | hypothesis | | The smoothing data needed to apply S2.

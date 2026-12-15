@@ -1,0 +1,49 @@
+\vc{What actually passes to a cover or to a target}{Second reading of Chapter 25, lines 217--244. The minimum, the fundamental domain and finiteness of targets are separate conclusions.}
+
+\subsection{A direct check of the finite-cover minimum}
+Let $p:Y\to X$ be a finite \'etale Galois cover of degree $d$ of connected smooth projective complex varieties of dimension $n\ge2$. This calculation does not use a conjectural input. Write $u=\vol^{1/n}$, $y_P=\dd u_P$ on the big cone and
+\[
+ b_X(P)=\inf_{0\ne D\in \overline{\Eff(X)}\cap N^1(X)_{\Z}} y_P(D).
+\]
+Use the analogous notation upstairs. For $u_X(P)=1$ in the movable interior put $Q=d^{-1/n}p^*P$. Then $Q$ lies in the volume-one movable interior and
+\[
+       \boxed{\quad d^{-1/n}b_Y(Q)\ \le\ b_X(P)\
+                    \le\ d^{(n-1)/n}b_Y(Q).\quad}
+\]
+The comparison also works if the test sets on both sides consist of nonzero effective integral divisors, with the infimum then taken just over primes when the evaluations are nonnegative.
+
+\pr{Proof.}
+Pullback preserves the absence of a fixed prime in a linear system under a finite morphism. For an interior movable class write $P$ as ample plus closed movable. The pullback of the first term is ample, so the sum is interior even in the possibly larger space upstairs.
+
+To check the volume factor, take a sufficiently positive smooth very ample divisor $A$ on $X$. The rank-$d$ bundle $p_*\OO_Y$ lies between $\OO_X(-A)^d$ and $\OO_X(A)^d$ by two injections. Indeed use generic bases of sections of the bundle and of its dual after twisting by $A$. For an integral $D$ the difference between $h^0(mD+A)$ and $h^0(mD-A)$ is $O(m^{n-1})$. Restrict twice to $A$ and dominate the two restrictions by multiples of a sufficiently positive line bundle there. Thus the projection formula and continuity give
+$u_Y(p^*D)=d^{1/n}u_X(D)$ also for real $D$.
+
+Differentiability on the big cone follows from \arx{math/0608260v2}{2}{Boucksom--Favre--Jonsson, Theorem A}. The derivative of a function homogeneous of degree one is homogeneous of degree zero. Each deck transformation preserves $u_Y$ and fixes $Q$. Consequently
+\[
+ y_Q(p^*D)=d^{1/n} y_P(D),\qquad
+ d^{1/n} y_P(p_*E)
+       =y_Q\left(\sum_{g\in\operatorname{Gal}(p)}g_*E\right)
+       =d\, y_Q(E).
+\]
+Here the equality $p^*p_*E=\sum g_*E$ holds first on prime divisors, counting residue degrees, and pullback is numerically injective by testing on curves. Thus pushforward is defined on numerical classes. It preserves integrality by smoothness and preserves the closed effective cone by continuity. A nonzero class there pairs strictly positively with $(p^*A)^{n-1}$. Indeed if the pairing vanishes, testing also with $(p^*A)^{n-2}(p^*A\pm\epsilon B)$ for arbitrary $B$ gives zero by the Hodge index theorem. Projection therefore gives nonzero pushforward. Pullback also preserves nonzero integral classes. Taking infima proves both inequalities.
+
+For \chk{25.8} this gives the bound from the single fixed universal cover with factor $d^{2/3}$. It does not construct a fundamental domain downstairs. In particular this proof of the numerical bound does not invoke the descent theorem in the other manuscript.
+
+\clearpage
+\subsection{Replaying the proof for a finite fundamental group}
+One must supply the canonical generator before using any estimates involving it. A numerically trivial $K$ has zero real first Chern class by the same Hodge index test. The Ricci-flat universal cover is compact. Its holonomy is $\mathrm{SU}(3)$ by the absence of a flat factor and the impossibility of splitting off a compact simply connected Ricci-flat curve. See Beauville's \href{https://math.univ-cotedazur.fr/u/beauvill/conf/decomp.pdf\#page=3}{Theorems A and B} and his \href{https://math.univ-cotedazur.fr/u/beauvill/pubs/Pbsymp.pdf\#page=2}{account of the holonomy argument}. Pullback and trace give the two vanishings downstairs. The \href{https://stacks.math.columbia.edu/tag/02UN}{degree-three Todd term} is $c_1c_2/24$, so $\chi(\OO)=0$ and $h^0(K)=1$. The ample degree test excludes any zero divisor of the resulting section.
+
+In \chk{2.1}, test the tensor with its twist on the cover. The twist becomes trivial by the universal coefficient theorem and $H^1(\OO)=0$. In \chk{2.6}, on the base it suffices that some positive power of a numerically trivial bundle is trivial. The exponential sequence supplies this. The coinciding opens on smooth flop models have complements of real codimension at least four, so transversality of paths and disks preserves the fundamental group. Every use of a free Hodge lattice, of polarized boundedness and of the local ball estimates is listed under \texttt{25.Lattices} and \texttt{25.Balls}. In particular the bounded polarization argument uses Szendr\H oi's cohomological convention for Calabi--Yau threefolds. It does not require an integral cohomology group to be torsion free.
+
+\subsection{Two details about the ample model}
+\pr{Rational data with a fixed source divisor.}
+In the convex argument under \chk{25.7}, if the source adjoint $D$ is already rational, impose its coefficients as additional rational equations. This allows the ample class $H$, the fixed divisor $E$ and the principal expression to be rationalized while keeping $D$ fixed. For one divisible $m$ and every $k>0$ the inequality on the entire real linear system then gives
+\[
+                |km p^*D|=kmE+q^*|kmH|
+\]
+up to the principal identification. The fixed divisor upstairs is exactly $kmE$, since $mH$ can be taken very ample. Its coefficient along every strict transform gives the fixed coefficient downstairs. Dividing out this graded fixed part respects multiplication. Taking \href{https://stacks.math.columbia.edu/tag/0B5J}{positive Veronese subrings} preserves the target. On the final semiample model the contraction is taken with connected fibres. Two such morphisms contracting the same curves have isomorphic targets. The reduced image of the joint map projects properly with point fibres to each target, hence \href{https://stacks.math.columbia.edu/tag/02LS}{finitely}. Its direct image algebra is contained in that of the original contraction, which is the structure sheaf.
+
+\pr{Checking the converse directly in the real linear system.}
+For a smooth flop model take a common resolution $p,q$ and a very ample member $H$ avoiding containment of the images of the exceptional primes of $q$. If $D$ is its strict transform on $X$, then $F=p^*D-q^*H$ is effective and $q$-exceptional. In fact both maps have the same exceptional primes, and the coefficients of $q^*H$ there are zero. For any effective $B\sim_{\R}p^*D$, the principal expression yields
+$B=q^*q_*B+F\ge F$.
+This proves the fixed-part condition of \arx{2609.03305v2}{4}{Li--Li, Section 2} directly. A sufficiently small positive rational multiple gives klt on the smooth source. The converse is independent of the finiteness proof and is unnecessary for the cone conclusion.

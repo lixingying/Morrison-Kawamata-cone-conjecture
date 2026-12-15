@@ -1,0 +1,75 @@
+\vc{What the two divergence tests share}{Second reading of Chapter 23 and the end of Chapter 21. The two compact estimates have different hypotheses. The strip uses its own estimate.}
+
+\subsection{From a horizontal frame to the coefficient bounds}
+\pr{Covering a margin.}
+Fix three of the heat gradients and a lower bound $\delta>0$ on their Gram determinant. They are bounded. On the compact set of such triples in $\R^6$ the maximum of the candidate Gram determinants for completion to six vectors is strictly positive. Indeed some pair is complex independent. Their rotations and the two contractions with the real and imaginary parts of the volume form complete a spanning list. Keeping the original three, one may select the other three from that list. All these determinants are bounded Sobolev expressions in the observed entries.
+
+To pass to representatives, apply the compact estimate at $\delta/2$ and multiply the positive-part defect by a scalar cutoff vanishing below $\delta/2$ and equal to one above $\delta$. This bounded Sobolev function vanishes almost everywhere, hence quasi-everywhere. There are countably many choices of triples and rational thresholds. Thus the relevant horizontal cover admits the needed refinements also at the level of capacity. On an oriented triple the Hodge dual of the horizontal K\"ahler form is the signed unit direction, by the same component rules.
+
+\pr{Operator bound on a margin.}
+For a spanning triple $T_j$ on the margin, $\sum T_j\otimes T_j\ge c_\delta I$ with a constant also depending on the three gradient bounds. The normal block is linear in the horizontal value. Consequently
+\[
+   c_\delta \sum_{\mu=1}^3 |H(e_\mu)|_{\rm HS}^2
+   \le \sum_{j=1}^3 |H(T_j)|_{\rm HS}^2
+\]
+in any orthonormal basis $e_\mu$ of the horizontal space. The right side is integrable. After the bracket image test in line 103 this proves local square integrability of $a,q,k,p,P$ on the entire margin. To check that test, project each of the original fields off the three-gradient span after a determinant cutoff, including the transition in the projection formula. These projected lifts have bounded values and square-integrable covariant derivatives as required at 18.204. No bound on a derivative of their divergence is imposed on the varying fields. The limiting horizontal component is zero. Apply \chk{18.4} at this particular scale. On a vector $Ea$ which is vertical at the point, the omitted derivatives of changes of extension are derivatives along a direction with zero horizontal projection. They vanish. The images of all periods and of the vector kernel therefore lie in the vector kernel. Together their real span is the full normal space by 20.153.
+
+This argument distinguishes the cover, on which precise representatives matter, from estimates of derivatives, which are taken almost everywhere. The proof of line 148 does not use $f$, the solution of the Poisson equation, or an upper bound on the global integral of $|P|^2$.
+
+\subsection{One measure bound and two uses of a tensor inequality}
+\pr{Local inequality in line 136.}
+There is a direct way to compare measures in this compact setting. Let $\phi=P_t b$, $b\ge0$ continuous, lift $b$ nonnegatively by a common compact realization and smooth at the same $t>0$. For a fixed heat test and its lifts one has
+\[
+ \int\phi_i|\Hess v_i|^2\,\dd\m_i
+ =\int\left(\tfrac12\Delta\phi_i\,|\dd v_i|^2
+       +\phi_i(\Delta v_i)^2+\Delta v_i\ip{\dd\phi_i}{\dd v_i}\right)\dd\m_i .
+\]
+This is integration by parts in the smooth Bochner identity. The right side converges to the pairing of $\phi$ with $\Gamma_2(v)$. The fixed-time estimates at 14.131--135 apply also to integrated kernels for the weight. For a fixed frame use all entries of the orthonormalized Hessian with a common scalar cutoff at most one. Against $\sqrt{\phi_i}$ their joint squared norm is bounded above by the smooth integrand on the left. Take weak lower limits. On each plateau $E$ this gives
+\[
+       \int_E\phi\,|S|_{\rm HS}^2\,\dd\m\le\int\phi\,\dd\Gamma_2(v).
+\]
+Let $t\downarrow0$ using uniform convergence on continuous data. Take the absolutely continuous parts of this measure comparison on each of the countably many plateaus. No summation of upper bounds over the cover is involved. In particular both mixed blocks are retained, and the total mass of $\Gamma_2(v)$ is $\|\Delta v\|_2^2$. The intrinsic identification can also be checked by \arx{1605.07908v3}{35}{Ambrosio--Honda, Theorem 10.3}, with strong $H^1$ heat lifts and uniformly Lipschitz strongly converging probes. This theorem alone supplies no normal entries.
+
+\pr{Dependence of the two estimates.}
+By the integrated K\"ahler calculation at 23.181--192,
+$2\|S^-\|_2^2\le\|\Delta v\|_2^2$.
+Its restriction to the normal complex line already gives
+\[
+    4\int |P|^2|\beta|^2\,\dd\m\le \|\Delta v\|_2^2.
+\]
+This is all of that calculation needed for \chk{23.3}. For \chk{23.2} retain also the orthogonal restriction to the complex line spanned by $\xi,\nu$ \emph{before} applying the integrated inequality. This gives the extra square of $\widehat L v-\Delta v$. The coercive estimate and the weighted plane divergence then give the Poisson multiplier. The nonconstant function of \chk{20.11} is used in this latter construction. It is absent from the proof of \chk{23.3}.
+
+\pr{An immediate boundedness check.}
+The source $g=w^2(f-c)$ in 23.211 is in $L^\infty$. The semigroup law in $L^2$ gives
+\[
+     u=P_1u-\int_0^1 P_tg\,\dd t,\qquad
+     \|\dd u\|_\infty
+        \le C_X\|u\|_2 + C\|g\|_\infty\int_0^1t^{-1/2}\,\dd t .
+\]
+The gradient bound is 11.144, with the fixed-time kernel gradient bound for $P_1u$. It justifies the form-domain integral by first starting at a positive time. Hence $s$ is bounded. One can choose a single upper cutoff above this bound in 23.295. The proof of the original limit as $M\to\infty$ was separately checked under \chk{23.1}. A cutoff at \emph{small} $s$ and the trace of $s$ itself still matter.
+
+\subsection{Testing the strip without a compact Poisson solution}
+Under the local period equations let $U$ be the metric representative on the transported real plane. The sign in the differentiated equation is fixed by
+\[
+   \nabla_X^{\mathcal W}\lambda=-H_{\mathcal W}(X)\lambda,\qquad
+   \nabla_X^{\mathcal W}U=H_{\mathcal W}(X)U+w_0R X_{\mathcal L}.
+\]
+In compact rank two the area of a basis of dual characters is $1/A$. Its logarithmic derivative is $-\tr H_{\mathcal W}(X)$, so the factor $A^{-1/2}$ cancels the scalar part. In rank three the matrix bracket is zero, so constant $A=1$ works. Both the representing vector and the anti-linear isometry $R$ change sign upon reversal of the orientation. No integrality of a basis of the kernel of $j$ enters.
+
+On the strip use $\xi=T$, $\nu=-n$ since $n=JT$, and $\mathcal L=TK$. The parallel pair and the vanishing mixed blocks give $\nabla R=0$. Here $a=q=k=0$ and one takes constant normalization one, also in rank two. Along the marked segments
+\[
+     \nabla_X Y=R^{-1}H_{\mathcal W}(X)R\,Y+w_0X_K .
+\]
+The operator norm of $H_{\mathcal W}(X)$ is $|P|\,|X_K|$. Hence the field length truncations have zero axial derivative and satisfy the hypotheses of \chk{21.4} with $c=1<2$ and $M=w_0$. This supplies the strip $L^2$ bound before using the divergence.
+
+For both settings the weak trace calculation in lines 281--292 requires this square bound as a hypothesis. In the frame $B=Re,\ C=JB$ write $P=p_1 e+p_2 Je$. Then
+\[
+       K(e)B=p_1B-p_2 C=K(Je)C .
+\]
+Thus the plane contraction is zero. The term $-\ip{Ja}X JY$ contributes $-a\cdot Y$, while the axial trace and the density contribution cancel. The derivative of a cutoff at field length $j$ costs at most $C1_{\{y\ge j\}}(|P|y+Q)$ on the margin. Only local $L^2$ control of $P$ is needed after the $L^2$ estimate for $Y$.
+
+In the strip the divergence on the margins is therefore $2w_0$. For a nonzero nonnegative axial bump $\phi$ compactly supported in the strip the frame partition on a compact substrip has derivative sum zero off the capacity exception, by \chk{21.2} and \chk{14.6}. The capacity error is bounded by $\|\phi\|_\infty\|Y\|_2\|\dd\zeta\|_2$. Passing to the limit gives
+\[
+    0<2w_0\int\phi\,\dd\m=-\int\ip{\dd\phi}Y\,\dd\m=0 .
+\]
+This closes the two higher ranks in \chk{21.1} without \chk{23.2} or \chk{23.3}. In the compact setting a global test is instead furnished by $s$, using the trace and cancellation checked under \chk{23.1}.

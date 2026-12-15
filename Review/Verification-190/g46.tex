@@ -1,0 +1,59 @@
+\vc{The premises of the formal scale calculation}{Check against \texttt{ScaleSelection.lean}, especially lines 436--493, 599--601 and 691--695. An alternative route to the conditional estimate in \chk{7.20}.}
+
+\pr{The inputs in units of the initial radius.}
+Let $\mathcal E$ and $N_\delta$ denote the unscaled quantities from lines 312--333 of \texttt{short2.tex}. Assume line 551 for the given sequence, with all its subsequences. Fix $0<\delta\le\delta_0$ for \chk{7.15}. In the type called \texttt{Family} use the original smooth manifolds with distances divided by $R_i$, marked at $x_i$. Write $R=R_i$ and take
+\[
+ E_i(y,r)=R^{-3}\mathcal E(\beta_i;y,Rr),\qquad
+ N_i(y,r)=R^{-2}\max_{\alpha=\omega_i,\beta_i}N_\delta(y,Rr;\alpha).
+\]
+Take $\theta_i(y,r)$ to be the Euclidean volume ratio at physical radius $Rr$ and $M_i(k)$ the formula for $N_i(x_i,1)$ at threshold $2^{-k}\delta$. Define the functions arbitrarily at nonpositive radii, where they are never tested. At positive radii they are finite. For the test integrals at any one radius one can use compactness of the given smooth manifold, the fixed derivative and group bounds on the collar, the fixed mass bound and the $L^2$ estimate there. For the entire sequence at $r\le1$ we have
+\[
+ 0\le E_i(y,r)\le C r^3,\qquad 0\le N_i(y,r)\le C_\delta r^2
+\]
+by volume comparison and the size estimate, starting with small enough initial radii. In the \texttt{Family} structure the second uniform size bound is only needed later to check detection. The volume ratios take values in $[0,1]$ and are nonincreasing at all positive radii. The numbers $M_i(k)$ are nondecreasing in $k$.
+
+\pr{The condition called \texttt{terminal}.}
+Fix $1\le t\le U$ and a center within 32 initial units. A test ball fits inside radius $32+U/\delta$ at the initial center. A cycle of unit mass in units $Rt$ has mass at most $U^2$ in units $R$. Divide its coefficients by $U^2$. The curvature neighborhood can only be reduced when passing to the new small threshold. For a tube, first and second covariant derivatives of the parametrization gain at most the factor $U$ when the target distances are multiplied by $t$. For the inverse the factors are $1/t$ and $1/t^2$. The scalar Lipschitz bounds improve. The side neighborhoods in the new units have at least their former numerical width. All bounds thus hold at a threshold $2^{-k}\delta$ depending only on $U,\delta$. The integral defining $I$ is unchanged for this same tube. Take $B=U^2$ or larger in line 448. The terminal bound is uniform over centers, forms and $t$.
+
+\clearpage
+\subsection{The two quantified geometric statements}
+\pr{Detection.}
+In \texttt{Family.Limits.detect} use $i_n\ge n$, $r_n\le1$ in selected initial units and a center $y_n$ within 32 such units. A subsequence suffices to obtain a contradiction. Write $i=i_n$, $r=r_n$, $s=R_i r$. Pass to one of the two normalizations $v_n>0$. In each case $v_n\le C_\delta r^2$. The hypothesis concerns all fixed integers $k\ge0$ and says
+\[
+          N_i(y_n,2^{k+1}r)/v_n\longrightarrow0 .
+\]
+Take a pointed limit in units $s$. It is good by line 551 and has Euclidean volume growth. The displayed hypothesis gives vanishing of the fixed exterior tests on both $\omega_i/(R_i^2 v_n)$ and $\beta_i/(R_i^2 v_n)$. It also gives vanishing for the rescaled metric form $\omega_i/s^2$ since $v_n/r^2$ is bounded. This last inference is essential to \chk{7.17}.
+
+If $v_n=N_i(y_n,r)$, choose a maximizing form on each manifold. Its normalized unit measurement equals one and \chk{7.17} makes it tend to zero. If $v_n=E_i(y_n,r)/r$ on a controlled ball, use
+\[
+   \alpha_n=\frac{\beta_i}{R_i^2v_n},\qquad
+   E^{\rm new}(\alpha_n;z,u)
+        =\frac{E_i(z,ru)}{r v_n}.
+\]
+Indeed the $L^2$ norm of a fixed two-form changes by $s^{2-6/2}=s^{-1}$. Exact approximants transform by the same rule. The unit error is one. For $d_{\rm new}(y_n,z)<16$ and $0<u\le1/2$, the formal \texttt{Controlled} hypothesis gives the upper bound $4u^p$ for the new error, including the whole radius-four region for \chk{7.19}. By \chk{7.17} all its fixed compact regular periods vanish in the limit. Consequently \chk{7.19} would give $1\le4C\liminf_{u\downarrow0}u^{p-1}=0$ since $p>1$. This checks the exact hypothesis in the code, where the factor four is weaker than the factor two in line 652.
+
+\pr{Cone comparison.}
+The constant in \texttt{Family.Limits.cone} is $\max(1,K_\delta)$ from \chk{7.15}. First fix the integer $m\ge1$. If every symmetric ratio drop at every fixed dyadic multiple tends to zero, take a limit in units $2^m s$. For any two fixed positive radii in these units their drop is squeezed by one of the tested drops with fixed index. The limit is a cone based at the vertex by rigidity. The reverse comparison in \chk{7.15} gives the inequality at radii $2^{-m},1$ eventually along this subsequence, simultaneously for both classes. This suffices for the existence of one index required in line 491. The constant was chosen before $m$. No jump tending to infinity along the smooth sequence was used.
+
+\clearpage
+\subsection{An independent reconstruction of the iteration}
+\pr{From sequences to comparisons.}
+For fixed $1<p<2$ consider $D_p=N$ except that on a controlled ball take $D_p=\max(N,E/r)$. The preceding detection gives one finite $L\ge1$ so that for all sufficiently late $i$ and every tested ball
+\[
+               D_p(y,r)\le L N(y,2^k r)\quad\text{for some }1\le k\le L.
+\]
+Otherwise choose a failure at level at least $n$ against the first $n$ jumps with factor $n$. Division by the positive failing $D_p$ contradicts detection at each fixed jump. For a fixed $\epsilon>0$ choose $m$ with $K_\delta\le 2^{m\epsilon}$. Some $a$ and $\eta>0$ suffice to guarantee $N(y,r)\le2^{m\epsilon}N(y,2^mr)$ whenever the symmetric ratio drop at index $a$ is at most $\eta$. Otherwise take failures at $a=n,\eta=1/(n+1)$. Monotonicity of the drops gives exactly the cone hypothesis.
+
+\pr{Overlapping scale intervals.}
+Set $U=2^{\max(L,m)}$, $\vartheta(t)=\theta(y,2^{-a}t)$ and
+$B(t)=\sum_{j=0}^{2a-1}\vartheta(2^jt)$. For $2r\le t$ the drop $B(r)-B(t)$ is at least $\theta(y,2^{-a}r)-\theta(y,2^ar)$. Thus for $0<r<1$ one can choose $2r\le t\le Ur$ such that
+\[
+ r^\epsilon N(y,r)\le
+ \exp\big((\log L)(B(r)-B(t))/\eta\big)t^\epsilon N(y,t).
+\]
+Use $m$ when the ratio drop is small, the finite jump otherwise. Since $0\le B\le2a$, iteration to $[1,U]$ gives $r^\epsilon N(y,r)\le C M_i(k_0)$ throughout $(0,U]$ by the terminal bound. This check needs no disjointness of the intervals on which the volume drops are measured.
+
+\pr{Interpolation and the final diagonal.}
+Choose $1<p<2$ and $\epsilon>0$ with $p<3-(2+\epsilon)\gamma$ for the prescribed $0<\gamma<1$. When $b_i=E_i(x_i,1)>0$, choose a ball with $d(x_i,y)+32r\le32$ and $E_i(y,r)/r^p$ at least $b_i$ and above half its supremum. Such a ball exists by keeping the initial ball if it already suffices. It satisfies \texttt{Controlled}. The finite jump estimate and the preceding iteration give $E_i(y,r)\le C r^{1-\epsilon}M_i(k_0)$. Interpolate with $Cr^3$ and divide by $r^p$. The remaining power of $r$ is positive, so $b_i\le C M_i(k_0)^\gamma$. This proves the quantitative conclusion without the separate moving-center estimate \chk{7.18}.
+
+For the bad sequence of line 681 set $\delta=\delta_0$ and take the subsequence $j=2^i$ starting at $i=0$. Then $2^i\ge i+1$, $\beta=\omega$ and $M_i(i)\le b_i^2/(i+1)$. By monotonicity the same bound holds at $k_0$ for $i\ge k_0$. Taking $\gamma=1/2$ yields the desired contradiction. This uses the geometric selection and rigidity at lines 670--685, separately from the formal iteration.

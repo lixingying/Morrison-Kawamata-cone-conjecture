@@ -1,0 +1,15 @@
+\vc{A regular ball with no curvature assumption outside it}{A scale check for \texttt{X.7.Radius} and the two citations to Anderson.}
+\pr{Starting from curvature in Chapter 7.}
+At a point of a compact piece as on line 99 take a ball of radius $\rho\le 1$ entirely inside the controlled neighborhood. Decrease the common $\rho$ to ensure $\rho^2|\mathrm{Rm}|\le1$. In the units of that ball, volumes at $p$ up to radius one are bounded below by $v r^6$, independently of the point. Indeed Bishop--Gromov on the original manifold gives this with $v=(1+D)^{-6}$ from the total volume one. The product of the two distance units is at most one.
+
+Use \href{https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/536.pdf\#page=32}{Cheeger--Gromov--Taylor, Theorem 4.3, (4.22)}, \emph{J.\ Differential Geom.} 17 (1982), pp.~45--47 of the article, in its local form. Smaller closed balls are compact, sectional curvatures satisfy $-2<\sec\le1$, and the unit radius is less than $\pi$. With $r_0=s=1/8$ we have $r_0+2s<1$ and $r_0<1/4$. Write $V_{-2}^6$ for the volume function in the simply connected model. A geodesic loop at $p$ of length $2l$ satisfies
+\[
+ l\ \ge\ \frac{1}{16}
+       \left(1+\frac{V_{-2}^6(1/4)}{v\,8^{-6}}\right)^{-1}.
+\]
+For this estimate only loops with $l$ smaller than the right side need to be excluded. Such a loop would remain in the ball.
+
+If the injectivity radius were smaller than this same number, a nearest cut point would occur before any conjugate point, by upper curvature comparison. There are two minimizing branches to it. Their terminal directions must be opposite. Otherwise move the endpoint so both lengths decrease, using the two nonsingular local inverses of the exponential map. This gives two distinct preimages inside the injectivity ball. Thus the two branches give a geodesic loop of twice the cut distance, a contradiction. In the original rescaled units the lower bound is multiplied by $\rho$. This verifies the passage from a local curvature scale to an injective chart. The global pinching hypotheses of Theorem 4.7 are unnecessary.
+
+\pr{Starting from the limit in Chapters 4 and 5.}
+Conversely, at a regular point choose a sufficiently small scale where the two-ball after normalization is as close as required to a Euclidean one. Use $\R^{n-1}\times C(S^0)$ with the two points at distance $\pi$ in $S^0$. Choose the lower bound for the unit volume strictly below its limit, and the closeness strictly within both tolerances in \arx{1406.6534}{12}{Cheeger--Naber, Theorem 2.11}. The Ricci norm there is arbitrarily small on the approximants. Thus the harmonic radius bound applies. In Chapter 5 the Einstein clause also applies. In Chapter 4 use the harmonic coordinate equation as in the earlier review. The order of these two arguments prevents using smooth convergence on a chart as the reason that such a chart exists.

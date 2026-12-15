@@ -64,7 +64,7 @@
 \notetitle{METRIC GEOMETRY}{Densities and mass at a change of scale}{Uniform control of ball volumes at typical centers under measured convergence}
 
 \noindent
-When a sequence collapses, the measure on a compact factor that appears on magnification has a natural normalization. We determine its total mass. When the essential dimension stays fixed we obtain convergence of the logarithmic densities, with an estimate uniform over the entire radius interval down to zero. The main device is to control the projected measures in total variation before selecting centers.
+When a sequence collapses, the measure on a compact factor that appears on magnification has a natural normalization. We determine its total mass. When the essential dimension stays fixed we obtain convergence of the logarithmic densities, with an estimate uniform over the entire radius interval down to zero. We also prove an inequality comparing every pair of radii. We control projected measures in total variation before selecting centers.
 
 \section{Two stability statements}
 Let $(X_i,d_i,m_i,p_i)\to (X,d,m,p)$ in the pointed measured Gromov--Hausdorff sense. All spaces are nontrivial complete $\RCD(K,N)$ spaces of full support with $1<N<\infty$ fixed. We can increase $N$ when splitting off lines. Write $k$ for the essential dimension of $X$, $\omega_k$ for Euclidean unit ball volume and
@@ -226,6 +226,70 @@ Put $q=q_i(z_i)$. In units of $q$, with measure divided by $q^k$, pass to a prod
 Indeed otherwise rescale about $z_i$ by some $q_i(z)\gg q$. Then the two centers coalesce and the coordinates limit to a Euclidean isometry. The maximizing pair at $z$ has distance one and projected distance at most $1/2$, which is impossible.
 
 Consequently a fixed positive fraction of the unit ball in these new units satisfies \eqref{dl:low} at some radius at most $C\epsilon_i$, with the same lower constant. This contradicts Theorem~\ref{dl:prof} for convergence to the $j$-dimensional product. In fact the supremum over $0<t\le1$ of the ball mass divided by $t^j$ is tight at these random centers by the upper profile bound and positive finite limiting density. Multiplication by $(C\epsilon_i)^{j-k}$ forces the corresponding supremum with exponent $k$ over $0<t\le C\epsilon_i$ to tend to zero in probability. This proves \eqref{dl:product}. The equality criterion follows from the unit-ball formula and full support.
+\clearpage
+\section{What happens below the first compact factor}
+
+The following argument also gives a converse to Theorem~\ref{dl:mass}. Denote by $\mathcal S_j$ the class of pointed, unit-ball-normalized $\RCD(0,N)$ spaces whose metric splits off a Euclidean $j$-factor. This class is closed in pointed measured convergence. Indeed the complementary factors are uniformly doubling as metric subspaces, so along a subsequence they have a pointed limit and the metric product passes to the limit. Measured splitting then supplies the product measure. Take distances to these classes in any compatible bounded metric, with distance one to the empty class.
+
+\begin{lemma}\label{dl:lower}
+In the Euclidean setting of Sections 2 and 3 there is the following rule for events of uniformly positive probability with good centres in $B_1$. Assume their position laws are dominated by a fixed multiple of $m_i$. Suppose $q_i(z)>0$ and the assigned radii $u$ satisfy $u/q_i(z)\to0$ uniformly on the events. Then on the events
+\[
+     v^i_u(z)\longrightarrow0,\qquad
+     \operatorname{dist}(Z_i(z,u),\mathcal S_{k+1})\longrightarrow0
+\]
+in probability, where $Z_i(z,u)$ uses distance unit $u$ and unit-ball mass one.
+\end{lemma}
+
+\begin{proof}
+The first assertion was proved with \eqref{dl:low}. For the second, suppose the distance stays above a positive threshold on portions of probability bounded below. Use their position sets for $E_i$ in the same argument. These may be taken measurable by allowing rational radii, halving the threshold and doubling the bound for $u/q_i$. Rescaling at the chosen centre by $q$ again gives a limit of dimension $j>k$ and a positive fraction in the unit balls with violating radii tending uniformly to zero in these units.
+
+In any such convergence to a space of dimension $j$, almost all centres split off $j$ directions at arbitrary shrinking scales, in the stated sense of convergence in probability. Indeed localize a failing portion as in Section 4, with the localization radius tending to zero more slowly than the assigned radii. Now use the harmonic splitting of Section 2 on this Euclidean sequence, which contradicts failure. This proves the second assertion since $\mathcal S_j\subset\mathcal S_{k+1}$ when $j>k$.
+\end{proof}
+\clearpage
+\begin{corollary}\label{dl:zero}
+In the joint limits of Theorem~\ref{dl:mass}, $\theta=0$ if and only if $Z\in\mathcal S_{k+1}$, almost surely.
+\end{corollary}
+\begin{proof}
+A compact factor in \eqref{dl:product} rules out another line. Indeed all lines through the base point lie in its Euclidean slice. Conversely if there is positive probability of $\theta=0$ and $Z$ outside the closed class, we can take events of probability bounded below with $\theta_i\to0$, $s_i\to0$ and distance to that class bounded below. Localize as in Section 4. On the good centres in this portion $u_i=s_i/r_i$ must satisfy $u_i/q_i\to0$ uniformly. Otherwise \eqref{dl:factor} gives a positive limit of $\theta_i$ on a subsequence, using full support. Apply Lemma~\ref{dl:lower}.
+\end{proof}
+
+\section{An inequality for all pairs of radii}
+
+For the original coupling put $A_i(r)=m_i(B_r(x_i))/m(B_r(x))$. A uniform estimate for the error at a single radius does not by itself control the quotient of two errors when both are small.
+
+\begin{theorem}\label{dl:order}
+For every finite $T>0$ and $1\le a<\infty$,
+\[
+       \left\|\sup_{0<s\le r\le T}
+                   \log\frac{A_i(s)}{A_i(r)}\right\|_{L^a}
+                                 \longrightarrow0 .
+\]
+In particular $A_i(t)$ is within a factor tending to one of $\inf_{t\le r\le T} A_i(r)$ in probability, uniformly for $0<t\le T$.
+\end{theorem}
+
+\begin{proof}
+We first prove for every $a_i\downarrow0$ that
+\begin{equation}\label{dl:order-small}
+   \sup_{0<s\le r\le a_i}
+              \log\frac{v_s^i(x_i)}{v_r^i(x_i)}
+                          \longrightarrow0\qquad\text{in probability}.
+\end{equation}
+Use descending induction on the integer $k$ at fixed $N$. At $k=\lfloor N\rfloor$ there is no dimension loss for large $i$. Theorem~\ref{dl:prof} gives the claim by $v_r(x)\to w(x)>0$.
+\clearpage
+Suppose a ratio larger than $1+\epsilon$ is obtained with probability bounded below, using rational witnesses. Localize as in Section 4. Keep the symbols $s,r$ for the two rescaled radii, which tend uniformly to zero. We can use good centres and the estimates in Sections 2 and 3.
+
+\paragraph{Outer radius above or comparable to the transition.}
+Fix any $C<\infty$. On the portion with $q_i\le Cr$ the violating events have probability tending to zero. To prove this, use the product at scale $r$ with total transverse mass $c$ from \eqref{dl:factor}. In particular $v_r^i$ is bounded away from zero there by compactness. When $s/r$ stays bounded below, pass to $s/r\to\lambda>0$. In the product the normalized volume at radius $b>0$ is
+\[
+              \int_L(1-d_L(o,y)^2/b^2)_+^{k/2}\,\dd\sigma(y).
+\]
+This is nondecreasing in $b$. The limit at $\lambda$ thus cannot exceed that at one. When $q_i/r\to0$ we have $v_r^i\to c$ and $\limsup v_s^i\le c$ by \eqref{dl:sharp}. Therefore any remaining violating portion here has $s/q_i\to0$ uniformly by subsequence extraction. Lemma~\ref{dl:lower} gives $v_s^i\to0$ in probability on such a portion of positive mass, again impossible.
+
+\paragraph{Both radii below the transition.}
+By diagonal choice there would now be a positive portion with $r/q_i\to0$ uniformly. Repeat the choice of a ball of radius $q$ in Section 5 on the set admitting these witnesses. In units $q$ there is a limit of dimension $j>k$ and a positive fraction violating \eqref{dl:order-small} with both radii tending uniformly to zero by $q_i(z)\le Cq$. The violation persists with exponent $j$, since it multiplies the ratio by $(r/s)^{j-k}\ge1$. This contradicts the induction hypothesis and proves \eqref{dl:order-small}.
+
+For the full assertion take $a_i\downarrow0$ slowly enough for uniform convergence of $\log A_i$ to zero in probability on $[a_i,T]$. For $r$ there use Theorem~\ref{dl:prof} at $s$. For $r<a_i$ use \eqref{dl:order-small} and $v_t(x)\to w(x)>0$. Finally the independent-copy argument of Section 4 applies with twice the oscillation bound, giving all finite moments.
+\end{proof}
 \clearpage
 
 \section{An application at every Euclidean regular point}

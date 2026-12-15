@@ -103,16 +103,27 @@ On $M_i$ use the corresponding Whitney forms $\tau_i(c')$ and transfer the fixed
 
 \section{What happens when the diameter diverges}\label{reallat:S3}
 \begin{lemma}\label{reallat:T3}\label{reallat:le:small}
-Let $M_i$ be closed connected Ricci-flat six-manifolds of fixed positive volume with $L_i=\diam M_i\to\infty$. For every fixed $R>0$,
+Let $M$ be a closed connected six-manifold with $\Ric\ge0$, volume $V$ and diameter $L$. Write $\omega_j$ for the Euclidean unit $j$-ball volume. For every $x\in M$ and $s>0$,
 \[
-    \sup_{x\in M_i,\ s>0} s^{-2}\vol B_{Rs}(x)^{1/2}\longrightarrow0 .
+ B=\vol B_s(x)\le 24sV/L,\qquad
+                (B/s^4)^5 L^2\le\omega_6^3(24 V)^2 .
 \]
 \end{lemma}
 \begin{proof}
-The small and large scales are bounded by $C_Rs$ and $Cs^{-2}$ respectively, by Bishop comparison and total volume. For every fixed radius $A$ one has $\sup_x\vol B_A(x)\to0$. Indeed along a minimizing segment of length at least $L_i/2$ starting at $x$, take centers at distances $2^j A$ for $j\ge1$. The balls of radii $2^{j-2}A$ there are disjoint and each has volume bounded below by a dimensional multiple of $\vol B_A(x)$ by relative volume comparison. This proves the uniform estimate.
+Take $y$ at distance $d\ge L/2$ from $x$. For $s<d$ the ball lies in the annulus of radii $d-s,d+s$ about $y$. Thus by Bishop comparison
+\[
+     B\le\big[1-((d-s)/(d+s))^6\big]V\le 12sV/(d+s).
+\]
+For $s\ge d$ use $B\le V$. Multiply the square of the linear bound by the cube of $B\le\omega_6 s^6$.
 \end{proof}
 
-Write $\lambda_2^0(g)$ for the least harmonic norm among nonzero real images of integral two-classes with zero cup square in $H^4(M,\mathbb R)$, using $+\infty$ for an empty set. If $\lambda_2^0\ge\eta>0$ then any such square-zero integral two-test of bounded pointwise norm in $s^{-2}g_i$, supported on a bounded ball there, has zero real class for large $i$. This is uniform in the choice of scale for fixed bounds on the radius and norm. Likewise, in the local notation of Chapter~\ref{ch:cyl}, $\lambda_2^0 s^2/\sqrt{\vol B_s}\to\infty$ at every scale.
+For fixed $V$ and $R>0$ this gives uniformly
+\[
+    \sup_{x\in M,\ s>0} s^{-2}\vol B_{Rs}(x)^{1/2}
+                 \le R^2\omega_6^{3/10}(24V/L)^{1/5}.
+\]
+
+Write $\lambda_2^0(g)$ for the least harmonic norm among nonzero real images of integral two-classes with zero cup square in $H^4(M,\mathbb R)$, using $+\infty$ for an empty set. If $V$ is fixed, $L_i\to\infty$ and $\lambda_2^0(g_i)L_i^{1/5}\to\infty$, then any such square-zero integral two-test of bounded pointwise norm in $s^{-2}g_i$, supported on a bounded ball there, has zero real class for large $i$. This is uniform in the choice of scale for fixed bounds on the radius and norm. Likewise, in the local notation of Chapter~\ref{ch:cyl}, $\lambda_2^0 s^2/\sqrt{\vol B_s}\to\infty$ at every scale.
 
 \section{An application in arbitrary Picard rank}\label{reallat:S4}
 Fix a simply connected smooth projective complex threefold $X$ with $K_X\sim0$ and its marked smooth projective flop models. On a model $Y$ write $\Lambda=N^1(Y)_\Z$ for the image of the Cartier divisors, and use

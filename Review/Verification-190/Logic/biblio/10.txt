@@ -1,0 +1,1 @@
+M/arXiv-1605.07908 | exact | https://arxiv.org/pdf/1605.07908v3 | Ambrosio–Honda, New stability results for sequences of metric measure spaces with uniform Ricci bounds from below, 5 July 2016 | Title, authors and identifier agree. The statements used below distinguish global and local form convergence, and require appropriate data in each application.

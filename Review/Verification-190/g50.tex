@@ -1,0 +1,41 @@
+\vc{One set of centers for a whole interval}{A check of the order of the choices in Theorem 24.2 and a simultaneous form of the chart comparison in Chapter 25.}
+
+\subsection{Do the exceptional sets have a common complement?}
+Write $\mu_i$ for the volume probability. Fix the interval $I_i$ and let the prescribed sets have $\mu_i$-mass at least $2\beta>0$. Test the pointed measured limit at each integer observation radius, with mass normalized on the unit ball in the current units. At fixed $i$, each test is continuous in the center and in the unit of length $s>0$. The ambient Hausdorff error of balls with centers at distance $d$ and radii $u,v$ is at most $d+|u-v|$, by truncation. The restricted measures converge weakly by testing off null spheres. The normalization denominator is positive. Thus there are measurable bad sets for the supremum over $I_i$.
+
+A failure of convergence in probability for one such supremum gives a fixed bad threshold and sets of uniformly positive mass on a subsequence. Choose centers in these failure sets by \chk{9.2} and only then offending scales. The gap conclusion proved before the selection in \chk{24.2} puts these scales strictly between the blocks, a contradiction. After a slow diagonal in the observation radius and tolerance, retain measurable sets $E_i$ in the prescribed sets with mass at least $\beta$. Every sequence of points in $E_i$ has the simultaneous Euclidean conclusion. No rate or sum over a grid of scales is required.
+
+\pr{The two lower bounds.}
+Put $d=\ell_{i,4}$, $c=\beta/128$, $c'=c/128$ and use the averaging operators of line 171. Then
+\[
+ E'_i=\{T_d1_{E_i}\ge c\},\qquad
+ E''_i=\{T_R1_{E'_i}\ge c'\}
+ \quad\Longrightarrow\quad
+ \mu_i(E'_i)\ge c,\quad \mu_i(E''_i)\ge c'.
+\]
+Indeed each mean is at least twice its threshold and each integrand at most one. For the four-dimensional transition choose in $E'_i$. In the three-dimensional case choose in $E''_i$ first. All tolerances in the local volume comparisons can be imposed there. For example, if the weak maximal constant is $C$, choose exceptions of mass $\epsilon_m$ whose maximal averages are to be at most $2^{-m}$, with $C\sum_{m\ge1}2^m\epsilon_m<c'/2$. This leaves at least half the last lower bound. The initial comparison for the selected center is retained as well by \chk{9.2}.
+
+\pr{Passing to the smaller transition.}
+In the three-dimensional case sample a marked vertex in the full compact region, or in a bounded product region containing the unit ball, with mass ratio to that ball at most $C_0$. In the coupling, the events $A_i$ that the actual vertex belongs to $E'_i$ have probability at least $c'/C_0$. Keep the upstairs positions in the joint laws. One can include the indicators as well, with values in the compact space $\{0,1\}$. In particular
+\[
+ \Pr(\limsup_i A_i)=\lim_n\Pr\big(\textstyle\bigcup_{i\ge n} A_i\big)
+           \ \ge\ c'/C_0 .
+\]
+Intersect with the almost sure marking properties before extracting the visiting subsequence. The argument uses no convergence of indicator functions evaluated at the limiting vertex.
+
+\clearpage
+\subsection{What is fixed before a bad radius is chosen}
+In both cases the new center has a fraction at least $c$ of $E_i$ in its $d$-ball. In $d$ units take an interior density point of the limiting restriction where the normalized heat tuple has the required four-plane evaluation. On a slowly shrinking ball of radius $\rho_i\gg\max I_i/d$, write $F_i$ for the sum of Gram and signed evaluation errors, with mean $\delta_i\to0$. Restrict $F_i$ to this ball and put it equal to zero elsewhere. The proportion of the large ball lost at maximal threshold $\sqrt{\delta_i}+1/i$ is at most $C\sqrt{\delta_i}$. The concentric half-ball contains $E_i$ in a positive proportion of the large ball, by density and doubling. Thus a single center $x_i$ in that intersection works for every observation radius $A<\infty$ and all $s\in I_i$ once $A\max I_i/d<\rho_i/2$. In particular a later choice of a worst radius cannot change the center, the original four functions or the frozen orientation.
+
+\subsection{A simultaneous form of the path test}
+On a closed connected manifold with $\Ric\ge0$, take any nonempty compact interval $I\subset(0,\infty)$ and the chart tolerance $\eta_k$ of \chk{25.1}. Denote the pointed comparison distance in that lemma by $D_s(x)$ and use the volume probability. Set
+\[
+ p=\mu\{\max_{s\in I}D_s(x)\ge\eta_k/2\},
+ \qquad
+ G=\{x:\max_{s\in I}D_s(x)<\eta_k\}.
+\]
+If $1-C(n,k)p>0$, there is a connected component $G_*$ of $G$ with measure at least $1-C(n,k)p$. Throughout $G_*\times I$ a single integral class modulo sign and torsion represents all the charts.
+
+Indeed take the targets in \chk{9.13} to be the Euclidean balls of radii $20s$ for $s\in I$. Then $q=\max_I D_s/20$. Take $b=\eta_k/40$ and excess $\eta_k/80$. With probability at least $1-Cp$ the entire segment joining two independent samples has all distances at most $3\eta_k/4$. Both endpoints then lie in one component of $G$. The components are disjoint open sets since $G$ is open in a manifold. Consequently $1-Cp\le\sum_H\mu(H)^2\le\max_H\mu(H)$, with a positive maximum attained. Finally apply \chk{25.1} to the identity map with nearby centers and units. Local constancy and connectedness give the claim.
+
+Only a singleton is needed in \chk{25.2}. For \chk{25.4} take the hull of $I_i$ and the continuous scale. Now $p\to0$ by the simultaneous metric assertion. Choose in $G_*$ to prove positivity of the pairing, and in the intersection with any positive-mass failure set to prove the uniform ratio. Both steps use the same selection argument. This does not require a union bound over the scales in the hull.

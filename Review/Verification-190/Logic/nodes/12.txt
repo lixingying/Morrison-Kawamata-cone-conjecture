@@ -1,0 +1,47 @@
+@setup | 1
+12.Type | =90,92 | 12.Span 12.Ambient 11.Rank | Parallel tensor evaluations and the rank of the type projection | In real dimension three the horizontal determinant must vanish.
+12.Harmonic | 102 | 11.Calculus 12.Local 12.QC 12.Lifts 12.Products 12.Ambient 9.Cut | Convergence and local bounds for harmonic gradients
+@setup | 113
+12.1 | 122,145 | 12.Real 12.Complex 12.Type 12.Harmonic 12.Update | Real normalization and improvement of complex combinations
+12.Real | 130 | 12.Harmonic 12.Type 12.Spectrum 12.Normalize 9.Cut | Propagation of real coordinate accuracy
+12.Complex | 135 | 12.Real 12.Harmonic 12.Type 12.Mean 12.Rough 12.Contractions 12.Recover | Recovery of all normalized antiholomorphic errors from a limiting frame
+12.Pieces | 154 | 12.Harmonic 12.1 | Fixed tuples on countably many compact pieces
+12.2 | 156 | 12.1 12.Pieces 12.Harmonic 12.Planes 12.Fraction
+@guide | 172
+12.Implicit | 176 | 12.2 12.Harmonic 12.Extension 12.Transfer | Hölder extensions, implicit regularization and transfer at fixed positive cutoff
+12.Kato | 197 | 12.Implicit 12.Harmonic 12.Rough 12.Coef 12.Divergence 12.TypeEstimate | Divergence and refined Kato estimates with row errors
+12.Maximal | 224 | 12.2 12.Implicit 12.Oscillation 12.Local 12.Hardy | Controlling the choice of radii by one maximal function
+12.Change | 252 | 12.Kato 12.Implicit 12.2 12.Maximal 12.Harmonic 12.E 12.Test 12.Freeze | The differentiated rows contribute an arbitrarily small energy loss
+12.Energy | 273 | 12.Kato 12.Implicit 12.Maximal 12.Change 12.Harmonic 12.Absorb | Uniform logarithmic Sobolev bound
+12.Pass | 294 | 12.Energy 12.Implicit 12.Harmonic 12.Frozen 12.QC | Transfer to a lower bound at precise values of the limiting Gram entries
+12.Opposite | 308 | 12.2 12.Harmonic 12.Pass 12.Rough 12.Mean 12.Transfer 12.QC | Vanishing of the opposite type with the same rows
+12.Integral | 310 | 12.Maximal 12.Energy 12.Pass | Integrability on the compact piece
+12.3 | 316 | 12.Pieces 12.Pass 12.Opposite 12.Energy 12.Type 12.QC 12.Full | Rank at least d minus one off a set of zero capacity | Real dimension three still requires horizontal vanishing. The integral estimate is separate.
+12.Local | =88,=103 | 9.Bounds 11.PI | Local compactness and lower semicontinuity on rescaled balls
+12.QC | =103,=109 | 12.Local 11.LocalHeat | Local quasi-continuous representatives and level set estimates
+12.Mean | =105,=139,=263,=308 | 9.Cut 11.LocalHeat 9.Bounds | An upper mean-value estimate for nonnegative subharmonic quantities
+12.Products | =103,=105-109 | 12.Local 12.Mean 9.Cut 11.Calculus 11.LocalHeat 9.Estimates | Interior estimates and convergence of intrinsic scalar products
+12.Lifts | =111 | 9.Harmonic 12.Products 12.Local 12.Mean 9.Estimates | Harmonic replacements on an enlarged ball and a diagonal choice
+12.Ambient | =92-98,=109 | 12.Local 12.Products 12.QC | Simultaneous scalar limits of the parallel tensors and their realization
+12.Span | =100 | 12.Ambient 11.Rank 11.LimitKernels 12.Lifts | Enlarging the countable system without changing the horizontal evaluations
+12.Spectrum | =131 | 12.Harmonic 12.Type 9.Cut 11.PI | Constants and a uniform gap in the complex Gram spectrum
+12.Normalize | =133 | 12.Harmonic 12.Local | Propagating the real tolerance with room for renormalization
+12.Rough | =135-139,=222 | 12.Mean 12.Local | Bochner and Caccioppoli estimates for constant type rows
+12.Contractions | =141 | 12.Real 12.Rough 12.Harmonic 12.Local | Harmonic limits of normalized scalar components
+12.Recover | =143 | 12.Type 12.Real 12.Rough 12.Contractions | Recovery of the type norm on interior balls including the rank-two case
+12.Update | =145-151 | 12.Real 12.Complex | Adjustment, transport and the relative variational estimate
+12.Planes | =167 | 12.1 12.Pieces 12.Harmonic 12.Local | Transport of small eigenspaces and a common choice of rows
+12.Fraction | =169 | 12.Planes 12.1 12.Local | Lower bound on a large fraction for the same rows
+12.Extension | =177-182 | 12.2 12.Local | Spatial and scale regularization of the continuous rows
+12.Transfer | =195 | 12.2 12.Harmonic 12.Extension 9.Bounds | Uniformity of the transferred estimates at a fixed resolution
+12.Coef | =206-214 | 12.Implicit 12.Harmonic | First derivatives on the two branches of the scale equation
+12.Divergence | =216-222 | 12.Rough 12.Coef 12.Harmonic | Cross terms in the rough Laplacian and first row derivatives
+12.TypeEstimate | =219-222 | 12.Coef 12.Harmonic | The coefficient two in the refined Kato estimate
+12.Oscillation | =235-243 | 12.2 12.Transfer 12.Implicit 12.Local | A fixed fraction with a logarithm smaller by a factor two
+12.Hardy | =245-250 | 12.Local | A single centered maximal function at all radii
+12.E | =259-261 | 12.Coef 12.Harmonic 12.Maximal | Control of the scale-dependent coefficient derivatives
+12.Freeze | =263 | 12.2 12.Transfer 12.Rough 12.Mean 12.Coef | Freezing at a nearest point gives a small type part
+12.Test | =265-271 | 12.Rough 12.Freeze 12.Coef 12.E 12.Harmonic | Weighted rough equations for the varying row
+12.Absorb | =275-289 | 12.Kato 12.Implicit 12.Harmonic | Retaining a logarithmic margin on both branches
+12.Frozen | =295-306 | 12.Energy 12.Implicit 12.QC 12.Harmonic 12.Local | Freeze the rows before passing to the capacity comparison
+12.Full | =316 | 12.Pass 12.Opposite 12.Energy 12.QC 12.Ambient | From positive complex minors to the penultimate real rank

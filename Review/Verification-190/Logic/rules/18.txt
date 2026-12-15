@@ -1,0 +1,19 @@
+17.242.r1 | part | 9.Regular | The tangent argument uses only a Lebesgue point with positive finite rectifiable density. The uniform upper bound is needed for the later arrow estimate.
+18.95.r1 18.261.r1 | context | | Describes an application of the hypotheses. General frame calculus assumes the tuple, and the three-dimensional unitary calculation assumes the complex line.
+18.97.r1 18.107.r1 18.263.r1 18.300.r2 19.117.r2 | proof | 14.Project | Use the weak derivative rules with the appropriate number of normal entries. The dimension-specific shape identity of Chapter 14 is not imported.
+18.146.r1 18.222.r1 | notation | | Definition of the cyclic quotient.
+18.146.r2 18.154.r1 | hypothesis | | These are the bounds imposed on the approximating fields.
+18.171.r1 | notation | | Identifies the last length. Its geometric use is indexed in 18.Last.
+18.250.r1 | part | 18.Bracket | The trace condition was proved before centrality.
+18.309.r2 | proof | 18.Base | Repeat the sampling at interior centers with local volume bounds. The smallest global length is not used.
+19.97.r1 | notation | | Meaning of the horizontal restriction. Translation invariance is used in the angular argument.
+19.108.r1 19.112.r1 | hypothesis | | Use the relevant scaled third or restricted second minimum.
+19.122.r2 | argument | 18.6 | This emphasizes the local version of the same application.
+19.149.r1 19.155.r1 | part | 19.Circle | The circle test on the compact factor is the obstruction in both cases.
+19.188.r1 | part | 19.Ambient | The algebra on a frame margin with a parallel axial pair.
+19.258.r1 | local | | Announces the proof of the remaining assertions.
+19.272.r1 | part | 16.Coclosed | Only the weak coclosedness on strips is used. It has a direct proof by 17.Stokes.
+19.272.r2 | proof | 17.Coordinate | Repeat the tangent coordinate argument in dimension two, independently of the graph and its integral minimum assumptions.
+18.195.r1 18.215.r1 | part | 18.Read | The moments and their identifying subgroup for any sequence tending to zero, before the smallest-length specialization.
+18.248.r1 18.248.r3 | part | 18.Last | Use the discrete nonzero lattice for the global last length.
+18.306.r1 | proof | 18.Center | Reuse the algebra killing the lattice. In the pointed case the existence of that lattice must be shown locally.

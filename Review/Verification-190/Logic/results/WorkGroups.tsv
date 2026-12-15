@@ -1,0 +1,175 @@
+Work	Bibliography records	All uses	Proof uses	Proof use count	Reach in original	Numbered results reached	Goals reached	25.Cone	Pair.R	Pair.S	Q1	Q2	Target	Combinations
+ACMnotes	M/ACMnotes	14.359.c1.1	14.359.c1.1	1	70	20	25.Cone Pair.R Pair.S Target	32768	32768	32768	0	0	32768	65536
+AGS		X.11.Newton	X.11.Newton	1	96	22	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+And	M/And	4.121.c1.1 5.59.c1.1	4.121.c1.1 5.59.c1.1	2	168	42	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+Arapura		X.7.Cech	X.7.Cech	1	3	0		32768	32768	32768	0	0	32768	65536
+BCHM	M/BCHM R/BCHM S/BCHM	1.73.c1.2 1.118.c1.1 2.315.c1.1 2.315.c2.1 R.221.c1.1 R.254.c1.1 R.336.c1.1 S.226.c1.1 S.388.c1.1	1.118.c1.1 2.315.c1.1 2.315.c2.1 R.221.c1.1 R.336.c1.1 S.388.c1.1	6	55	13	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+BFJ	M/BFJ R/BFJ S/BFJ	1.81.c1.1 1.103.c1.1 R.215.c1.1 S.264.c2.1 S.282.c1.1 X.1.Volume	1.81.c1.1 1.103.c1.1 R.215.c1.1 S.264.c2.1 S.282.c1.1 X.1.Volume	6	117	22	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+BFMT	R/BFMT	R.186.c2.1		0	0	0		0	0	0	0	0	0	65536
+BMResolution		X.7.Resolution	X.7.Resolution	1	98	27	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+BMSemi		X.7.Semi	X.7.Semi	1	4	0		32768	32768	32768	0	0	32768	65536
+BPSmap	M/BPSmap	9.201.c1.1 22.101.c1.1 X.9.Gram	9.201.c1.1 22.101.c1.1 X.9.Gram	3	212	53	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+BanaglMaxim		X.R.Quintic		0	0	0		0	0	0	0	0	0	65536
+Bea	M/Bea Q/Bea R/Bea S/Bea	2.46.c2.1 25.237.c1.2 Q.253.c2.1 R.332.c2.1 S.384.c2.1	2.46.c2.1 25.237.c1.2 Q.253.c2.1 R.332.c2.1 S.384.c2.1	5	50	11	25.Cone Pair.R Pair.S Q2 Target	65536	65536	65536	0	65536	65536	65536
+BirkarShokurov		X.1.Termination	X.1.Termination	1	118	24	25.Cone Pair.R Pair.S Q1 Q2 Target	65536	65536	65536	65536	65536	65536	65536
+Bred	M/Bred	7.441.c1.2	7.441.c1.2	1	43	16	25.Cone Pair.R Pair.S Target	32768	32768	32768	0	0	32768	65536
+BrionAutomorphisms		X.R.AutFinite		0	0	0		0	0	0	0	0	0	65536
+BrionChevalley		X.R.Chevalley	X.R.Chevalley	1	1	0		0	32768	32768	32768	32768	32768	65536
+CC	M/CC	4.46.c1.1 4.119.c1.1 5.59.c2.1 6.110.c1.1 7.92.c1.1 9.96.c1.1 12.131.c1.1 22.147.c1.2	4.46.c1.1 4.119.c1.1 5.59.c2.1 7.92.c1.1 12.131.c1.1	5	257	62	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+CC1	M/CC1	4.119.c1.2 5.59.c2.2 7.92.c1.2 9.154.c1.1 X.6.Volume	4.119.c1.2 5.59.c2.2 7.92.c1.2 X.6.Volume	4	175	43	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+CC2	M/CC2	9.96.c1.2		0	0	0		0	0	0	0	0	0	65536
+CCaf	M/CCaf	7.137.c1.1	7.137.c1.1	1	100	27	25.Cone Pair.R Pair.S Target	32768	32768	32768	0	0	32768	65536
+CGT		X.7.Radius	X.7.Radius	1	112	27	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+CKM		X.R.CDV		0	0	0		0	0	0	0	0	0	65536
+Cannas		X.Q.Hodge	X.Q.Hodge	1	1	0		0	0	0	32768	32768	32768	65536
+Ch	M/Ch	2.230.c1.1	2.230.c1.1	1	24	6	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+ChernWeil		X.1.Chern	X.1.Chern	1	40	11	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+ConeConjecture	R/ConeConjecture S/ConeConjecture	R.115.c2.1 R.304.c1.1 S.356.c1.1		0	0	0		0	0	0	0	0	0	65536
+ConeFurther	M/ConeFurther	1.372.c1.2 2.32.c1.2		0	0	0		0	0	0	0	0	0	65536
+ConeResearch	M/ConeResearch	1.372.c1.3 2.32.c2.2 2.155.c2.1 2.224.c1.2		0	0	0		0	0	0	0	0	0	65536
+DPG	M/DPG	14.239.c1.1 14.239.c2.1 14.375.c1.1 15.120.c1.1 X.4.Pointed X.5.Pointed X.9.Compact X.13.Hausdorff X.14.SeedVolume	14.239.c1.1 14.239.c2.1 14.375.c1.1 15.120.c1.1 X.4.Pointed X.5.Pointed X.9.Compact X.13.Hausdorff X.14.SeedVolume	9	775	136	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+Debarre		X.Q.Hom	X.Q.Hom	1	7	2	Q1 Q2 Target	0	0	0	65536	65536	65536	65536
+DegreeCones	M/DegreeCones R/DegreeCones	1.108.c1.1 1.372.c1.1 2.32.c1.1 2.307.c1.1 R.115.c1.1		0	0	0		0	0	0	0	0	0	65536
+DegreeSupplements	M/DegreeSupplements	10.72.c1.1		0	0	0		0	0	0	0	0	0	65536
+Demailly		X.5.Extension X.5.Mapping	X.5.Extension X.5.Mapping	2	106	28	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+Driver		X.20.Laws	X.20.Laws	1	93	21	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+Druel	Q/Druel R/Druel S/Druel	Q.214.c1.1 R.316.c1.1 S.368.c1.1 X.Q.Connected X.R.CoverIndex	Q.214.c1.1 R.316.c1.1 S.368.c1.1 X.Q.Connected	4	43	8	Pair.R Pair.S Q1 Q2 Target	0	32768	65536	32768	32768	32768	65536
+DualRay		X.1.Companion		0	0	0		0	0	0	0	0	0	65536
+Dyatlov		X.15.Hodge X.15.LinkHodge X.16.Hodge X.17.Hodge X.20.Hodge	X.15.Hodge X.16.Hodge X.17.Hodge X.20.Hodge	4	141	30	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+EGA	R/EGA S/EGA	R.123.c1.1 S.113.c1.1	R.123.c1.1 S.113.c1.1	2	68	20	Pair.R Pair.S	0	65536	65536	0	0	0	65536
+EGZ		X.25.Identify	X.25.Identify	1	2	0		32768	32768	32768	0	0	32768	65536
+EulerCones	M/EulerCones	6.34.c2.1		0	0	0		0	0	0	0	0	0	65536
+FN	M/FN	7.452.c1.1 X.7.Norguet	7.452.c1.1	1	41	13	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+Fle	M/Fle	2.49.c1.1	2.49.c1.1	1	35	10	25.Cone Pair.R Pair.S Target	32768	32768	32768	0	0	32768	65536
+FlopChains	M/FlopChains	1.372.c1.4 6.34.c1.1 7.76.c1.1 10.72.c2.1		0	0	0		0	0	0	0	0	0	65536
+Freire		X.20.Smooth	X.20.Smooth	1	71	15	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+FujinoAbundance		X.2.Abundance	X.2.Abundance	1	24	6	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+FujinoBPF		X.1.Semiample X.2.BigNef X.2.MMPBPF X.25.Base X.S.Free	X.1.Semiample X.2.BigNef X.2.MMPBPF X.25.Base X.S.Free	5	94	23	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+FujinoFoundations		X.R.GR	X.R.GR	1	1	0		0	32768	32768	0	0	0	65536
+FujinoFundamental		X.Q.Cone X.S.Length X.S.MixedLength	X.Q.Cone X.S.Length X.S.MixedLength	3	11	2	Q1 Q2 Target	0	0	32768	65536	65536	65536	65536
+FujinoNotes		X.1.Fujino		0	0	0		0	0	0	0	0	0	65536
+FujinoSurface		X.S.Surface	X.S.Surface	1	8	2	Pair.S	0	0	32768	0	0	0	65536
+GK	M/GK	7.129.c1.1	7.129.c1.1	1	98	27	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+GKKP	S/GKKP	S.291.c1.1	S.291.c1.1	1	8	1		0	0	0	0	0	0	65536
+GMS		X.10.Resolvent	X.10.Resolvent	1	365	62	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+GR	M/GR	5.343.c1.1	5.343.c1.1	1	103	28	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+GRS	M/GRS	9.106.c1.1 9.346.c1.1	9.106.c1.1 9.346.c1.1	2	355	78	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+Gachet		X.Q.Comparison		0	0	0		0	0	0	0	0	0	65536
+GarofaloMondino		X.11.LiYau		0	0	0		0	0	0	0	0	0	65536
+GenestierNgo		X.2.Kernel	X.2.Kernel	1	16	5	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+GigliLaplacian		X.5.Distance X.5.DistanceHeat X.15.Distance	X.5.Distance X.5.DistanceHeat X.15.Distance	3	145	41	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+GigliNotes		X.9.Gram	X.9.Gram	1	210	51	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+GigliPasqualetto		X.11.Module X.18.Rank	X.11.Module X.18.Rank	2	376	71	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+GigliViolo		X.13.LocalSlope X.14.LocalSlope X.14.ThreeSlope X.19.Remove X.22.Unit	X.13.LocalSlope X.14.LocalSlope X.14.ThreeSlope X.19.Remove X.22.Unit	5	149	33	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+Gongyo		X.R.Abundance	X.R.Abundance	1	15	2	Pair.R Pair.S	0	65536	65536	32768	32768	32768	65536
+Goresky		X.10.Duality	X.10.Duality	1	35	8	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+HJ	M/HJ	2.159.c1.1	2.159.c1.1	1	19	6	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+HatchVB	M/HatchVB	19.274.c1.1	19.274.c1.1	1	58	11	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+Hatcher	M/Hatcher	15.274.c1.1 X.7.PDC X.7.UCT X.15.Cup X.15.UCT X.17.Integer X.17.Sphere X.19.Homology X.20.Integer X.20.Kunneth	15.274.c1.1 X.7.PDC X.7.UCT X.15.Cup X.15.UCT X.17.Integer X.17.Sphere X.19.Homology X.20.Integer X.20.Kunneth	10	115	27	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+Holshouser		X.14.Frostman		0	0	0		0	0	0	0	0	0	65536
+HuaKellXia		X.9.Gradient X.10.Harmonic	X.9.Gradient X.10.Harmonic	2	418	82	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+KM	Q/KM R/KM S/KM	Q.97.c1.1 R.192.c1.1 S.121.c1.1 X.1.Negativity X.2.Antiample X.2.Negativity X.2.Signed X.Q.Minimal X.Q.Negative X.Q.Small	R.192.c1.1 S.121.c1.1 X.1.Negativity X.2.Antiample X.2.Negativity X.2.Signed X.Q.Minimal X.Q.Negative X.Q.Small	9	88	24	25.Cone Pair.R Pair.S Q1 Q2 Target	32768	49152	49152	32768	32768	32768	65536
+KMM		X.1.Abundance X.Q.NefK	X.1.Abundance X.Q.NefK	2	119	24	25.Cone Pair.R Pair.S Q1 Q2 Target	65536	65536	65536	65536	65536	65536	65536
+KMod	R/KMod	R.186.c1.1	R.186.c1.1	1	1	0		0	0	0	0	0	0	65536
+KW	M/KW	9.96.c1.3		0	0	0		0	0	0	0	0	0	65536
+KawamataBook		X.1.Polytope X.1.Surface X.R.Hodge X.R.Vanishing X.S.Generation X.S.NefSlice X.S.Sections X.S.Vanish	X.1.Polytope X.1.Surface X.R.Hodge X.R.Vanishing X.S.Generation X.S.NefSlice X.S.Sections X.S.Vanish	8	165	34	25.Cone Pair.R Pair.S Q1 Q2 Target	65536	65536	65536	65536	65536	65536	65536
+Kollar	M/Kollar R/Kollar S/Kollar	1.73.c1.3 2.315.c2.3 R.99.c1.2 R.119.c1.2 R.152.c1.1 S.156.c1.2 S.185.c1.1 S.203.c1.2	1.73.c1.3 2.315.c2.3	2	89	17	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+Lalwani		X.19.Classification X.19.Triangulation	X.19.Classification X.19.Triangulation	2	59	11	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+Langer		X.2.Restriction	X.2.Restriction	1	3	0		32768	32768	32768	0	0	32768	65536
+LangerAddendum		X.2.Addendum	X.2.Addendum	1	3	0		32768	32768	32768	0	0	32768	65536
+LastGradient		X.12.Companion		0	0	0		0	0	0	0	0	0	65536
+LazarsfeldII		X.2.Tensor	X.2.Tensor	1	36	10	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+Li	Q/Li	Q.113.c2.1		0	0	0		0	0	0	0	0	0	65536
+LiNaber		X.21.Stratum		0	0	0		0	0	0	0	0	0	65536
+Loo	R/Loo S/Loo	R.318.c1.1 S.370.c1.1 X.Q.Siegel	R.318.c1.1 S.370.c1.1 X.Q.Siegel	3	26	5	Pair.R Pair.S Q2 Target	0	65536	65536	32768	65536	65536	65536
+Lutz	S/Lutz	S.97.c1.1		0	0	0		0	0	0	0	0	0	65536
+MatsukiCorrection		X.1.Abundance X.Q.NefK	X.1.Abundance X.Q.NefK	2	119	24	25.Cone Pair.R Pair.S Q1 Q2 Target	65536	65536	65536	65536	65536	65536	65536
+Megy		X.1.Hodge	X.1.Hodge	1	91	18	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+Meinrenken		X.19.Closed	X.19.Closed	1	84	13	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+Milne	Q/Milne	Q.216.c1.1 X.Q.End X.Q.Quasi X.Q.Rigidity	Q.216.c1.1 X.Q.End X.Q.Quasi X.Q.Rigidity	4	16	4	Q1 Q2 Target	0	0	0	65536	65536	65536	65536
+MilneEtale		X.2.Covers	X.2.Covers	1	18	5	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+Milnor		X.6.Sard X.7.Sard X.7.SardScalar	X.6.Sard X.7.Sard X.7.SardScalar	3	59	19	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+Min	R/Min S/Min	R.110.c1.2 R.115.c3.1 R.334.c1.2 S.386.c1.2		0	0	0		0	0	0	0	0	0	65536
+MondinoRyborz		X.9.Cylinder	X.9.Cylinder	1	1	0		0	0	0	0	0	0	65536
+MondinoSemola		X.5.Stochastic	X.5.Stochastic	1	1	0		0	0	0	0	0	0	65536
+MondinoWei		X.19.Cover	X.19.Cover	1	56	11	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+NS	R/NS S/NS	R.110.c1.1 R.334.c1.1 S.386.c1.1	R.110.c1.1 S.386.c1.1	2	12	2	Pair.R Pair.S	0	65536	65536	0	0	0	65536
+Nak	M/Nak R/Nak S/Nak	1.186.c1.1 2.335.c1.1 R.250.c1.1 S.264.c1.1	1.186.c1.1	1	32	7	25.Cone Pair.R Pair.S Target	32768	32768	32768	0	0	32768	65536
+Nar	M/Nar	7.459.c1.1 X.7.Criterion	7.459.c1.1 X.7.Criterion	2	39	13	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+NefReduction		X.2.NefReduction	X.2.NefReduction	1	24	6	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+Nitsure		X.2.Quot	X.2.Quot	1	1	0		32768	32768	32768	0	0	32768	65536
+OAI	M/OAI	1.372.c2.1 2.32.c2.1 2.155.c1.1 2.166.c1.1 2.224.c1.1		0	0	0		0	0	0	0	0	0	65536
+OO	M/OO	6.128.c1.1 6.128.c2.1	6.128.c1.1 6.128.c2.1	2	49	17	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+Ohta		X.9.Cylinder	X.9.Cylinder	1	1	0		0	0	0	0	0	0	65536
+Perelman		X.21.Sphere	X.21.Sphere	1	48	10	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+Petersen		X.7.Singular	X.7.Singular	1	3	0		32768	32768	32768	0	0	32768	65536
+Popa265		X.8.Lefschetz	X.8.Lefschetz	1	37	5	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+Popa571		X.R.Lefschetz	X.R.Lefschetz	1	1	0		0	0	0	0	0	0	65536
+RCD	M/RCD	5.59.c2.3 X.5.Heat X.16.Tensor X.19.Dimension	5.59.c2.3 X.5.Heat X.16.Tensor X.19.Dimension	4	189	44	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+Rajala		X.11.PI	X.11.PI	1	439	76	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+RankTwoFlow	M/RankTwoFlow	1.372.c1.5 2.32.c1.3		0	0	0		0	0	0	0	0	0	65536
+Red	Q/Red	Q.253.c4.1	Q.253.c4.1	1	4	1	Q2 Target	0	0	0	0	65536	65536	65536
+Reid	R/Reid S/Reid	R.119.c1.1 R.146.c1.1 S.145.c1.1 S.156.c1.1 S.179.c1.1	R.119.c1.1 S.145.c1.1	2	62	17	Pair.R Pair.S	0	65536	65536	0	0	0	65536
+Richard		X.21.Atom		0	0	0		0	0	0	0	0	0	65536
+SC	M/SC	4.46.c1.2	4.46.c1.2	1	165	43	25.Cone Pair.R Pair.S Target	32768	32768	32768	0	0	32768	65536
+SGA	S/SGA	S.145.c2.1	S.145.c2.1	1	33	9	Pair.S	0	0	65536	0	0	0	65536
+SerCY	R/SerCY	R.115.c4.1		0	0	0		0	0	0	0	0	0	65536
+SerreGAGA		X.R.GAGA	X.R.GAGA	1	11	2	Pair.R Pair.S	0	65536	65536	0	0	0	65536
+SimonPDE		X.7.Linear	X.7.Linear	1	1	0		32768	32768	32768	0	0	32768	65536
+Stacks	Q/Stacks	Q.148.c1.1 Q.180.c1.1 X.2.Dual X.2.Purity X.7.Leray X.25.Finite X.25.Normal X.25.Proj X.25.RR X.25.Veronese X.Q.Abel X.Q.Finite X.Q.Normal X.Q.Veronese X.R.Algebraization X.R.Ascent X.R.Descend X.R.Excellence X.S.Irreducible X.S.Reduced	Q.148.c1.1 Q.180.c1.1 X.2.Dual X.2.Purity X.7.Leray X.25.Finite X.25.Normal X.25.Proj X.25.RR X.25.Veronese X.Q.Abel X.Q.Finite X.Q.Normal X.Q.Veronese X.R.Algebraization X.R.Ascent X.R.Descend X.R.Excellence X.S.Irreducible X.S.Reduced	20	162	44	25.Cone Pair.R Pair.S Q1 Q2 Target	65536	65536	65536	65536	65536	65536	65536
+Sz	M/Sz R/Sz S/Sz	1.120.c2.1 R.184.c1.1 S.300.c1.1	1.120.c2.1 R.184.c1.1 S.300.c1.1	3	44	12	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+TheoremBase		X.S.Base	X.S.Base	1	32	9	Pair.S	0	0	65536	0	0	0	65536
+ThreefoldTests	M/ThreefoldTests	6.34.c3.1		0	0	0		0	0	0	0	0	0	65536
+Totaro		X.Q.Totaro	X.Q.Totaro	1	6	0		0	0	0	32768	32768	32768	65536
+Tri	M/Tri	7.441.c1.1	7.441.c1.1	1	57	20	25.Cone Pair.R Pair.S Target	32768	32768	32768	0	0	32768	65536
+Wenzl		X.19.Torus	X.19.Torus	1	84	13	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+XuHomogeneous		X.R.AutCheck		0	0	0		0	0	0	0	0	0	65536
+Yau	M/Yau Q/Yau	1.97.c1.1 2.46.c2.2 25.237.c1.1 Q.214.c2.1 X.8.Yau	1.97.c1.1 2.46.c2.2 25.237.c1.1 Q.214.c2.1 X.8.Yau	5	80	17	25.Cone Pair.R Pair.S Q1 Q2 Target	65536	65536	65536	32768	32768	65536	65536
+arXiv-0704.1013	M/arXiv-0704.1013 Q/arXiv-0704.1013 R/arXiv-0704.1013 S/arXiv-0704.1013	1.73.c1.4 2.315.c2.2 Q.131.c1.1 R.99.c1.1 S.203.c1.1	1.73.c1.4 2.315.c2.2 Q.131.c1.1 R.99.c1.1 S.203.c1.1	5	154	37	25.Cone Pair.R Pair.S Q1 Q2 Target	65536	65536	65536	65536	65536	65536	65536
+arXiv-0710.4579	M/arXiv-0710.4579	25.196.c1.1 25.196.c4.1	25.196.c1.1 25.196.c4.1	2	24	3	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1102.5003	M/arXiv-1102.5003	6.104.c1.1 7.92.c1.4	6.104.c1.1 7.92.c1.4	2	116	29	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1302.5555	M/arXiv-1302.5555	9.154.c3.1 9.179.c1.1 10.76.c1.1 22.147.c1.1 X.9.Product X.9.STL X.9.Tensor X.10.STL X.16.Form	9.154.c3.1 9.179.c1.1 10.76.c1.1 22.147.c1.1 X.9.Product X.9.STL X.9.Tensor X.10.STL X.16.Form	9	353	73	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1311.1307	M/arXiv-1311.1307	22.149.c1.2		0	0	0		0	0	0	0	0	0	65536
+arXiv-1404.0445	M/arXiv-1404.0445	25.196.c2.1 25.196.c4.2	25.196.c2.1	1	21	3	25.Cone Pair.R Pair.S Target	32768	32768	32768	0	0	32768	65536
+arXiv-1405.2222	M/arXiv-1405.2222	5.65.c1.1 13.113.c1.1 17.109.c1.3 X.9.Regular X.12.SmoothCut	5.65.c1.1 13.113.c1.1 17.109.c1.3 X.9.Regular X.12.SmoothCut	5	580	116	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1406.6534	M/arXiv-1406.6534	4.121.c1.2 4.122.c1.1 5.59.c1.2 7.92.c1.3 X.6.Regular	4.121.c1.2 4.122.c1.1 5.59.c1.2 7.92.c1.3 X.6.Regular	5	170	43	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1407.0809	M/arXiv-1407.0809	11.128.c1.1 12.103.c1.5 13.111.c1.1 14.131.c1.1 14.285.c1.1 17.109.c1.2 19.116.c1.1 23.107.c1.1 X.17.Slope X.20.Velocity	11.128.c1.1 12.103.c1.5 13.111.c1.1 14.131.c1.1 14.285.c1.1 17.109.c1.2 19.116.c1.1 23.107.c1.1 X.17.Slope X.20.Velocity	10	507	82	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1407.5289	M/arXiv-1407.5289	11.135.c1.1 11.430.c1.1 13.142.c1.1 18.144.c1.1	11.135.c1.1 11.430.c1.1 13.142.c1.1 18.144.c1.1	4	302	62	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1412.0441	M/arXiv-1412.0441	11.128.c1.2 11.257.c1.1 13.111.c1.2 14.131.c1.2 19.266.c1.1 X.13.Trace X.14.FormTrace	11.128.c1.2 11.257.c1.1 13.111.c1.2 14.131.c1.2 19.266.c1.1 X.13.Trace X.14.FormTrace	7	507	82	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1505.00420	M/arXiv-1505.00420	19.151.c1.1 22.149.c1.3 X.19.Transverse	19.151.c1.1 X.19.Transverse	2	81	13	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1507.05082	M/arXiv-1507.05082	5.55.c3.1 X.7.DS	X.7.DS	1	60	17	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1508.02456	M/arXiv-1508.02456	2.46.c1.1 X.2.Slope	2.46.c1.1 X.2.Slope	2	41	11	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1509.00271	M/arXiv-1509.00271	2.281.c1.1	2.281.c1.1	1	17	5	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1512.03113	M/arXiv-1512.03113	11.414.c1.1 15.120.c1.2 22.149.c1.1 X.5.STL X.7.Cone X.14.VolumeCone	11.414.c1.1 15.120.c1.2 22.149.c1.1 X.5.STL X.7.Cone X.14.VolumeCone	6	216	58	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1605.05583	M/arXiv-1605.05583	5.59.c3.1 6.41.c1.1 6.47.c1.1 6.88.c1.1 7.92.c1.5 7.96.c1.1 X.6.Density	5.59.c3.1 6.41.c1.1 6.47.c1.1 6.88.c1.1 7.92.c1.5 7.96.c1.1 X.6.Density	7	146	39	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1605.07908	M/arXiv-1605.07908	10.90.c1.1 12.103.c1.1 14.131.c1.3 14.198.c1.1 17.109.c1.1 18.95.c1.1 18.189.c1.1 19.116.c1.2 23.107.c1.2 X.10.Compact X.10.Mixed X.10.Rellich	10.90.c1.1 12.103.c1.1 14.131.c1.3 14.198.c1.1 17.109.c1.1 18.95.c1.1 18.189.c1.1 19.116.c1.2 23.107.c1.2 X.10.Compact X.10.Rellich	11	468	73	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1609.02098	M/arXiv-1609.02098	19.147.c1.1	19.147.c1.1	1	84	13	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1701.03906	M/arXiv-1701.03906	9.154.c1.3 9.154.c2.1 11.83.c1.1 11.193.c1.1 11.202.c1.1 11.416.c1.1 12.103.c1.3 14.131.c1.5 17.109.c1.4 18.189.c1.2 20.175.c1.1 X.10.Heat X.11.Whole	9.154.c1.3 9.154.c2.1 11.83.c1.1 11.193.c1.1 11.202.c1.1 11.416.c1.1 12.103.c1.3 14.131.c1.5 17.109.c1.4 18.189.c1.2 20.175.c1.1 X.10.Heat X.11.Whole	13	558	94	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1703.00752	M/arXiv-1703.00752	11.380.c1.1 13.111.c2.1 X.11.Outer X.13.Quasi	11.380.c1.1 13.111.c2.1 X.11.Outer X.13.Quasi	4	149	34	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1703.04939	M/arXiv-1703.04939	9.177.c1.1 11.187.c1.1 11.416.c1.2 12.103.c1.2 12.111.c1.1 13.297.c1.1 14.131.c1.4 14.133.c1.1 18.95.c1.2 19.128.c1.1 22.151.c1.1 X.14.CompactLap X.17.Energy X.18.Interior	9.177.c1.1 11.187.c1.1 11.416.c1.2 12.103.c1.2 12.111.c1.1 13.297.c1.1 14.131.c1.4 14.133.c1.1 18.95.c1.2 19.128.c1.1 22.151.c1.1 X.14.CompactLap X.17.Energy X.18.Interior	14	503	90	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1703.09590	M/arXiv-1703.09590	9.96.c1.4		0	0	0		0	0	0	0	0	0	65536
+arXiv-1704.05428	M/arXiv-1704.05428	19.147.c2.1	19.147.c2.1	1	83	13	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1804.07128	M/arXiv-1804.07128	9.154.c1.2 11.83.c1.2 17.109.c1.5	9.154.c1.2 11.83.c1.2 17.109.c1.5	3	428	81	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1808.00438	M/arXiv-1808.00438	2.230.c2.1 2.244.c1.1	2.230.c2.1 2.244.c1.1	2	24	6	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1812.03712	M/arXiv-1812.03712	11.124.c1.1 11.135.c1.2	11.135.c1.2	1	235	55	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1812.08225	M/arXiv-1812.08225	19.266.c3.1 22.149.c1.4 X.21.Tangent	19.266.c3.1 22.149.c1.4 X.21.Tangent	3	77	16	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1903.04302	M/arXiv-1903.04302	12.103.c1.4	12.103.c1.4	1	342	60	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-1903.04390	M/arXiv-1903.04390	5.55.c2.1 5.55.c3.2 5.311.c1.1 7.238.c1.1	5.311.c1.1 7.238.c1.1	2	110	30	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-2006.11238	M/arXiv-2006.11238 R/arXiv-2006.11238	1.114.c1.1 1.120.c1.1 R.223.c1.1 R.270.c1.1	1.114.c1.1 1.120.c1.1 R.223.c1.1 R.270.c1.1	4	43	10	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-2009.07956	M/arXiv-2009.07956	9.117.c1.1 9.344.c1.1 11.312.c1.1 15.122.c1.1 19.153.c1.1 X.9.Cut X.9.Hess X.11.Slope X.13.Bakry X.19.Contract X.19.Slope X.20.Regular X.21.HeatDerivative X.24.HeatDerivative	9.117.c1.1 9.344.c1.1 11.312.c1.1 15.122.c1.1 19.153.c1.1 X.9.Cut X.9.Hess X.11.Slope X.13.Bakry X.19.Contract X.19.Slope X.20.Regular X.21.HeatDerivative X.24.HeatDerivative	14	491	91	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-2110.02420	M/arXiv-2110.02420	19.266.c2.1	19.266.c2.1	1	61	11	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-2405.19168	M/arXiv-2405.19168	4.39.c1.1		0	0	0		0	0	0	0	0	0	65536
+arXiv-2405.20899	Q/arXiv-2405.20899 R/arXiv-2405.20899 S/arXiv-2405.20899	Q.128.c2.1 R.338.c1.1 R.338.c2.1 S.390.c1.1 S.390.c2.1 X.R.XuHyp	R.338.c1.1 R.338.c2.1 S.390.c1.1 S.390.c2.1 X.R.XuHyp	5	8	2	Pair.R Pair.S	0	65536	65536	0	0	0	65536
+arXiv-2406.07307	M/arXiv-2406.07307 Q/arXiv-2406.07307 R/arXiv-2406.07307 S/arXiv-2406.07307	1.291.c1.1 1.291.c2.1 Q.253.c3.1 Q.255.c1.1 R.89.c1.1 R.207.c1.1 R.287.c1.1 R.299.c1.1 R.336.c2.1 R.336.c3.1 S.99.c1.1 S.226.c1.2 S.346.c1.1 S.348.c1.1 S.348.c2.1 S.378.c1.1 S.388.c2.1 S.388.c3.1 X.1.Good X.2.Good X.Q.Open X.R.Factor X.R.FiniteIndex X.R.Lattice X.S.Chambers X.S.Family	1.291.c1.1 1.291.c2.1 Q.253.c3.1 Q.255.c1.1 R.89.c1.1 R.207.c1.1 R.287.c1.1 R.336.c2.1 R.336.c3.1 S.99.c1.1 S.226.c1.2 S.346.c1.1 S.348.c1.1 S.348.c2.1 S.378.c1.1 S.388.c2.1 S.388.c3.1 X.1.Good X.Q.Open X.R.Factor X.R.FiniteIndex X.R.Lattice X.S.Chambers X.S.Family	24	151	28	25.Cone Pair.R Pair.S Q1 Q2 Target	65536	65536	65536	65536	65536	65536	65536
+arXiv-2408.10747	M/arXiv-2408.10747	25.196.c3.1	25.196.c3.1	1	1	0		32768	32768	32768	0	0	32768	65536
+arXiv-2410.04291	M/arXiv-2410.04291	7.459.c2.1	7.459.c2.1	1	37	13	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-2412.19288	M/arXiv-2412.19288	14.242.c1.1 14.253.c1.1 14.278.c1.1 14.293.c1.1 X.14.Stokes	14.242.c1.1 14.253.c1.1 14.293.c1.1 X.14.Stokes	4	95	21	25.Cone Pair.R Pair.S Target	32768	32768	32768	0	0	32768	65536
+arXiv-2501.10239	Q/arXiv-2501.10239 R/arXiv-2501.10239 S/arXiv-2501.10239	Q.253.c1.1 R.332.c1.1 S.384.c1.1	Q.253.c1.1 R.332.c1.1 S.384.c1.1	3	19	4	Pair.R Pair.S Q1 Q2 Target	0	65536	65536	65536	65536	65536	65536
+arXiv-2502.20998	M/arXiv-2502.20998	11.412.c1.1 11.414.c2.1 14.226.c1.1 X.11.Regularize X.13.Gradient X.14.Native X.19.Trace X.21.Dimension	11.412.c1.1 11.414.c2.1 14.226.c1.1 X.11.Regularize X.13.Gradient X.14.Native X.21.Dimension	7	463	73	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536
+arXiv-2512.01516	R/arXiv-2512.01516 S/arXiv-2512.01516	R.336.c4.1 S.388.c4.1		0	0	0		0	0	0	0	0	0	65536
+arXiv-2609.03305	M/arXiv-2609.03305 Q/arXiv-2609.03305	25.219.c1.1 25.230.c1.1 25.244.c1.1 Q.74.c1.1 Q.89.c1.1 X.25.Model X.Q.Target	25.230.c1.1 X.25.Model X.Q.Target	3	63	9	Q1 Q2 Target	0	0	0	65536	65536	65536	65536
+arXiv-2610.29891	M/arXiv-2610.29891	5.55.c1.1 5.203.c1.1 7.244.c1.1 7.246.c1.1 7.251.c1.1		0	0	0		0	0	0	0	0	0	65536
+arXiv-2610.41449	M/arXiv-2610.41449	1.372.c3.1 11.77.c1.1		0	0	0		0	0	0	0	0	0	65536
+arXiv-2611.14283		X.25.PI		0	0	0		0	0	0	0	0	0	65536
+arXiv-alg-geom-9701006	M/arXiv-alg-geom-9701006 Q/arXiv-alg-geom-9701006	1.73.c1.1 Q.113.c1.1 Q.128.c1.1	1.73.c1.1 Q.113.c1.1 Q.128.c1.1	3	115	24	25.Cone Pair.R Pair.S Q1 Q2 Target	65536	65536	65536	65536	65536	65536	65536
+arXiv-alg-geom-9707008	M/arXiv-alg-geom-9707008	1.73.c2.1 1.92.c1.1	1.73.c2.1 1.92.c1.1	2	89	17	25.Cone Pair.R Pair.S Target	65536	65536	65536	0	0	65536	65536

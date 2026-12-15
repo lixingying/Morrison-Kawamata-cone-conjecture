@@ -1,0 +1,111 @@
+@setup | 1
+7.1 | 63,669,685 | 7.NoBad 5.1 7.Family | A primitive on every limit | Only after the good-limit hypothesis has been proved on the chosen diagonal.
+@guide | 71
+7.Hodge | =72-76,=175 | | The Hodge norm and its real type decomposition | The Kähler class in the displayed formula has cube one. Volume one uses a different scale.
+7.Scale | =86-90,=101 | | Rescaling the cubic norm on real second cohomology
+7.Family | 85 | 4.Geometry 5.RCD 5.Tangent 5.Charts 5.Tube 5.ScalarTools | Geometry, convergence and rescalings of the noncollapsed family
+7.Partition | 103 | 7.Family | Partitions with preserved margins on a fixed finite nerve
+7.Nerve | 105 | 7.Family 7.Partition | Transfer of the finite nerve and closed two-forms
+7.Good | 111 | 5.1 5.2 5.3 7.Family | Consequences of the primitive at a good point | Conditional throughout. No appeal to 7.1.
+7.Cone | =118 | 7.Family | Every cone has a radial potential | This is independent of goodness on any other limit.
+7.2 | 120,137 | 7.Canonical 7.Charts 7.Good 7.Family 7.Extension 7.Completion 7.Smooth | Analytic regularity and the orbifold locus
+7.Extension | =137 | | Regularity on a smooth chart with bounded metric on the complement | A real six-dimensional domain, an exceptional set of locally finite real two-measure, a continuous potential with bounded first derivatives off it, a uniformly positive bounded metric there and a smooth positive determinant.
+7.Completion | =127,=137 | 7.Family | Comparison of the local completion with the extended smooth or quotient metric
+7.Smooth | 124 | 7.Good 7.Family 5.Lipschitz 7.Extension 7.Completion | The analytic smooth locus agrees with the regular set | Applies the extension proof on the smooth chart itself.
+7.Canonical | 129 | 7.Good 7.Family 7.Smooth | Extension of the top form on a resolution and the quotient description
+7.Charts | 131 | 7.Canonical 7.Good 7.Family 7.Smooth 5.ScalarTools | The coordinate estimate on a smooth uniformizing cover | Use the canonical and codimension-two chart argument of lines 125–129 first.
+7.Link | 140 | 7.Cone 7.2 7.Family | The link is an orbifold with zero first real cohomology
+@context | 142
+7.3 | 145 | 7.Net 7.Link 7.Family 7.2 4.1 5.4 | An annular estimate on a good limit and late smooth approximants
+7.Negative | =171-175 | 7.Annuli 7.Family 7.Hodge | The localized representative and the two integral estimates | Only these estimates are needed in the compact-class argument.
+7.4 | 160,171 | 7.Negative 7.Family | Negativity and absence of closed fibre components | The bound used in this lemma is independent of the cubic constant.
+7.Net | 155 | 7.Link 7.Family 4.Cocycle | Patching on annuli converging to a cone | Given the local gradient estimates. This part does not assume an isolated non-orbifold point on the original sequence.
+7.Annuli | 168 | 7.Link 7.Family 4.1 7.Net | An annulus at a comparable smooth scale | Only the net proof of the smooth estimate in 7.3 on a sequence tending to a cone.
+7.Stalk | =188,=190 | 7.2 7.3 7.Good 7.Family 7.Link | Local first cohomology on the regular part at an isolated exceptional point
+7.Triangulation | =190,=436,=441 | 7.Good 7.2 | Local contractibility and compatible triangulations on compact regions | A finite triangulation on each of two sufficiently large compact neighborhoods suffices for the supported homology argument.
+7.5 | 180 | 7.Stalk 7.Good 7.2 7.Triangulation
+7.6 | 193 | 7.5 7.Good 7.Family
+7.Compare | 201 | 7.6 7.Nerve | A bounded primitive for the difference from the nerve representative
+7.7 | 216,222 | 7.Subband 7.Compare 7.Negative 7.Family 7.Scale 7.PairLimit | A compact representative and vanishing of metric periods | At shrinking scales with the real cubic bound.
+7.Subband | 219 | 7.Compare 7.Nerve | Refinement, a zero subband and transfer of a supported representative
+7.Embedding | 236 | 7.Family 7.Cone 7.Good | Affine embedding and algebraic degrees on the cones
+7.8 | 240,288 | 7.Global 7.Good 7.Family 5.3 5.Lipschitz 7.Cone | Holomorphic approximation at infinity | One space with Euclidean growth or a sequence of cones.
+7.Hardy | 243 | 7.Link 7.Embedding 7.Family 5.2 7.Radial 7.Compact | A uniform weighted gap on cones
+7.Radial | =251-261 | 7.Link 5.Weighted | Cylindrical calculation in a parallel frame on a cone | Applies to compactly supported regular tests. The radial one-form is a metric covector, so its Lie degree differs from its parallel degree.
+7.Compact | =263,=270 | 7.Family 5.Bochner 5.Weighted 5.ScalarTools | No loss of local mass and convergence of the adjoint | Local on a bounded region where the weights and their first derivatives are uniformly bounded.
+7.AnnularGap | =272-277 | 7.Hardy 7.Family 7.Compact | The same lower bound on translated logarithmic annuli up to a factor two
+7.Exterior | 265 | 7.Hardy 5.2 7.Family 7.AnnularGap 7.Compact 5.Weighted | The annular estimate and global coercivity by logarithmic cutoffs
+7.Global | 281 | 5.2 7.Exterior | The maximal complex and its weighted solution
+@setup | 291
+7.Tube | 295 | | A transverse self-intersection independent of representatives and small deformations
+7.Tests | 311 | 7.Tube | The system of measurements, monotonicity and change of centers
+7.Size | 325 | 7.Tests 7.Tube 7.Family 7.Scale | Control of measurements by distance from exact forms
+7.Stratum | 335 | 7.Tube 7.2 7.Family | Fixed periods and transport along a singular curve
+7.Controlled | =348,=350 | 7.Tests 7.Family | Compactness of the controlled supports and collar parametrizations
+7.Pieces | =352-354 | 7.Controlled 7.Family 7.2 7.Stratum 7.Tube | A regular central piece and finitely many transverse cuts
+7.9 | 340 | 7.Controlled 7.Pieces 7.Stratum 7.Family 7.Tube 7.Tests 7.2 | Control of arbitrary tests by finitely many fixed data
+7.Core | 357 | 7.Link 7.2 7.Stratum | A finite list at the cone and its regular core
+@setup | 363
+7.Generation | =423-425 | 7.Core 7.Collar 7.Fibres 7.Filling | Homology of the regular band by the bundle and the side maps
+7.10 | 372,422 | 7.Core 7.Collar 7.Fibres 7.Filling 7.Split 7.Generation 7.Family 7.Stratum | The separating band and both period bounds | Constants may depend on the fixed intermediate space. Take the smooth limit only after fixing it.
+7.Root | =384-390 | 7.Embedding 7.Core 7.Link | The root, side and two radial coordinates on the cone
+7.Collar | 383 | 7.Root 7.Core 7.8 7.Tube 7.Family | A holomorphic root near each orbit and the interpolated radial coordinate
+7.Fibres | 396 | 7.Collar 7.2 | Finitely many exclusions and regular orbifold fibres at a fixed intermediate scale
+7.Outer | =409 | 7.Fibres 7.Collar 7.Root 7.Core 7.Stratum 7.Tube | The outer transverse number and contact sign
+7.Boxes | =411 | 7.Fibres 7.2 7.Family | Simultaneous shrinking boxes around the finitely many quotient points
+7.Insert | =413 | 7.Boxes 7.Fibres 7.Stratum 7.Tube 6.Map 6.Symplectic | Replacement of the inner levels by symplectic slices
+7.Filling | 401 | 7.Fibres 7.Tube 7.Outer 7.Insert 6.Weak 7.4 | Realize one fibre with its boundary and remove closed components on the approximants
+7.Split | 416 | 7.Filling 7.Tube 7.Outer 7.Insert 7.InnerPairing | Orthogonal splitting of the negative form across the rational homology spheres
+7.11 | 428 | 7.2 7.Family 7.Triangulation | Moving regular two-cycles to the band | Takes H₄ equal to zero as a hypothesis.
+7.Strict | =452 | 7.Exhaust 7.2 5.Lipschitz | Strict plurisubharmonicity across singular points
+7.Maximum | =454-459 | 7.Exhaust 7.Strict 7.Family | A proper continuous exhaustion by maxima
+7.Criterion | =459 | 7.Maximum 7.Good | Theorem II applied with the same function twice | Replaces the printed reference to the Runge corollary. This is a correction of the locator, without changing the exhaustion.
+7.Stein | =459 | 7.Maximum 7.Good | The implication from an exhaustion to Steinness
+7.12 | 444,454 | 7.Stein 7.Good 7.2 | Stein vanishing after the metric class vanishes
+7.Exhaust | 447 | 7.Compare 7.Subband 7.Family 5.5 5.Iteration 5.Potential 7.Good | Potentials at large radii | Under the zero metric class assumption. Use only the trivialization argument of 7.7.
+@setup | 463
+7.13 | 465,482 | 7.Metric 7.12 7.11 7.10 7.Stratum 7.9 7.2 | Propagation to arbitrary classes on a fixed good limit
+7.Metric | 477 | 7.10 7.5 7.7 7.Family 7.6 | First kill the metric class by exhausting the fixed space with collars
+7.Cones | 485 | 7.10 7.11 7.Core 7.Cone 7.Stratum | Fixed-space comparison for cones | Use contractibility directly. No Stein assertion about general limits is needed.
+7.Transport | 487 | 7.Family 7.Tube 7.Core | Alignment in a double limit
+7.Admissible | =501 | 7.Core 7.Transport 7.Tests 7.Stratum 7.Family | Admissibility of a finite cone list under double transport | A positive threshold attached to C applies through all sufficiently close intermediate spaces with fixed margins.
+7.14 | 490 | 7.9 7.Cones 7.Transport 7.Tests 7.Core 7.Admissible 7.Family | A common threshold with possibly cone-dependent constants
+7.Dilation | =515 | 7.Transport 7.Tube 7.Core | Equality of the two lists on a fixed intermediate cone before passing to a diagonal
+7.15 | 506 | 7.14 7.Transport 7.Dilation 7.Family | Uniform block comparison by exact transport before diagonal selection
+@setup | 520
+7.16 | 525 | 7.15 7.Size 7.Family | Vanishing along a fixed center in either direction | Only the cones in the proof must be good.
+7.17 | 536 | 7.Family 7.14 7.13 7.Transport | An exterior test on a good Euclidean-growth space
+@setup | 550
+7.Change | =574 | 7.Tests | Transfer of all admissibility bounds at comparable scales and bounded displacement
+7.18 | 562 | 7.Size 7.Tests 7.Family 7.16 7.17 7.Change | Changing centers under the hypothesis at line 551
+@context | 584
+7.19 | 588,632 | 7.Overlap 7.3 7.2 7.Size | Localization for arbitrary forms on a good limit
+7.FixedShell | =610-612 | 4.1 4.Cocycle | A gradient estimate on a fixed Euclidean shell | Alternative derivation of the fixed-domain estimate, also valid under metric comparison. Use only finite patches and the trivial first homology of the lifted shell.
+7.Shell | 599 | 7.Family 7.2 4.1 7.FixedShell | Regular exterior and uniform gluing to a normal shell | Fix distance from the exceptional points before choosing the fine radius.
+7.Overlap | 615 | 7.Shell 4.1 7.Family 4.Poincare | Pair and triangle corrections and the squared error sum
+7.20 | 639,661 | 7.Selection 7.18 7.Tests 7.Change 7.WeightedBall | A quantitative estimate conditional on line 551
+7.WeightedBall | =649-653 | 7.Family 7.Size | Radius and small-scale inequalities at the selected ball
+7.Selection | 648 | 7.17 7.19 7.Family 7.WeightedBall 7.Tests | A weighted maximum and a finite number of dyadic tests | Uses line 551 only at the rescaled center.
+7.Rigidity | =685 | 7.Family 7.Cone | All closer pointed limits satisfy the extra hypothesis by their volumes | Assumes the density bound on the selected sequence, independently of the quantitative estimate.
+7.Supremum | 670 | 7.16 4.1 7.Family 7.Size 7.Rigidity | Construct a sequence satisfying line 551 from a hypothetical bad point | Includes the volume-rigidity part of line 685. No use of 7.20 in this step.
+7.21 | 688 | 7.1 7.20 7.Size 7.Tests | Uniform version after the bad-point contradiction
+7.Cutoff | =137 | | Vanishing cutoff costs for the real two-dimensional exceptional set | In the local problem of 7.Extension. Use the minimum of the complementary ball cutoffs.
+7.Flux | =137 | | Differential inequality for a Hermitian Hessian on the smooth complement | Same local hypotheses. Includes both the two divergence identities for the cofactor and the lower bound on the operator applied to a directional complex Hessian.
+7.Removal | =137 | 7.Cutoff 7.Flux | Weak divergence subsolution on the whole chart | The real operator is allowed arbitrary bounded elliptic coefficients on the exceptional null set.
+7.Directions | =137 | | Positive representation on a fixed finite set of complex directions | Compact positive spectral interval for the inverse Hermitian matrix.
+7.Level | =137 | | Quantitative lower bound for a nonnegative divergence supersolution | Real dimension six, uniformly elliptic symmetric measurable coefficients and a fixed fraction of a half ball.
+7.Decay | =137 | 7.Directions 7.Removal 7.Level | Decay of the oscillation of the complex Hessian | An independent regularity argument on the smooth domain. It uses concavity at regular points only.
+7.Bootstrap | =137 | 7.Decay 7.Cutoff | Second proof of the local extension used twice in Chapter 7 | Under the exact local hypotheses of 7.Extension. Only linear interior estimates are required after oscillation decay.
+7.Contractible | =190,=436 | 7.Good 7.2 | Local contractibility by punctured radial flow | Under goodness at every point. No subanalytic triangulation is used.
+7.Comparison | =190,=436 | 7.Contractible | Singular, sheaf and Čech cohomology on open sets | The spaces are open in the same metrizable good limit.
+7.Shrink | =436-441 | 7.Comparison 5.Tube | Third cohomology vanishes after restriction to a smaller neighborhood of a compact part of the singular set | The smaller neighborhood can depend on the chosen class. The original open set may be the complement of a compact set of regular points.
+7.MoveSupport | =431-441 | 7.Shrink 7.2 | Move a compactly supported fourth cohomology class to the regular band | Assume vanishing of ordinary fourth homology as in 7.11, a continuous band of positive width and compact upper sublevel. An alternative proof using the relative triple.
+7.ScaleFamily | =551-560,=641-645 | 7.Family 7.Tests 7.Size | Put the actual scale data into the formal Family | Assume the small-radius hypothesis of line 551 and retain a fixed allowable threshold. Use varying scaled metric spaces.
+7.ScaleDetect | =655-659 | 7.ScaleFamily 7.17 7.19 | Test either positive normalization at a controlled ball | Hypothesis of line 551 at the rescaled centers. The factor four used in the formal statement also works.
+7.ScaleCone | =661-665 | 7.ScaleFamily 7.15 7.Family | The fixed-jump cone hypothesis for the formal argument | Use volume rigidity after fixing the jump. The constant precedes that choice.
+7.ScaleWindow | =655-665 | 7.ScaleDetect 7.ScaleCone 7.ScaleFamily | Uniform comparisons and a finite budget of changes of scale | The symmetric window has endpoints r divided and multiplied by 2 to the power a. Shift the volume ratio and use length 2a.
+7.ScaleUniform | =642-645,=649-665 | 7.ScaleWindow 7.ScaleFamily | Alternative conditional estimate using the numerical iteration | Under line 551. Does not need the separate estimate of 7.18.
+7.ScaleBad | =669-685 | 7.Supremum 7.ScaleUniform 7.ScaleFamily | The moving threshold in the contradiction of line 685 | Use j=2^i so that the supplied threshold is exactly the formal threshold at index i.
+7.PairLimit | =222-226 | 7.Subband 7.Compare 7.Family | Cancellation at a singular support and convergence of two integrals
+7.InnerPairing | =411-415 | 7.Tube 7.Insert 7.Boxes | A fixed transverse disk computes the pairing of a shrinking insert
+7.NoBad | =669-685 | 7.Supremum 7.20 7.Cone 7.Tests 7.Family | Discharge the bad-point assumption before using the local potential theorem | This proves the primitive statement on every pointed limit in the family.

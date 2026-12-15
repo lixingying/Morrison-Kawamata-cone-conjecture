@@ -1,0 +1,2 @@
+M/arXiv-1102.5003 | exact | https://annals.math.princeton.edu/2012/176-2/p10 | Colding–Naber, Ann. Math. 176 (2012), 1173–1229 | The journal page matches the authors, title, year and page range. The limit-geodesic formulation used below is Theorem 1.5 of the cited preprint.
+M/OO | exact | https://ems.press/content/serial-article-files/42843 | Ohta–Ono, Comment. Math. Helv. 74 (1999), 575–590 | The publisher copy identifies the authors and the title, gives the weak filling convention on pp. 576–577 and states the needed two theorems on pp. 577–579.

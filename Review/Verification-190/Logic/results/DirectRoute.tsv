@@ -1,0 +1,36 @@
+Step	Original prerequisites	Alternative prerequisites	Original defects	Alternative defects	Alternative after other repairs	Checks pending on alternative	Depends on 10.4	Depends on full strip	Replacement proof
+10.Support	9.Bounds 10.2 10.Bump	9.Bounds 10.2 10.Bump				0	no	no	
+10.Strip	10.Product 10.2 10.Scale 10.Bump 10.Net 10.Cocycle 10.Period	10.Product 10.2 10.Scale 10.Bump 10.Net 10.Cocycle 10.Period				0	no	no	
+10.4	10.2 10.Bump 10.Support 10.Strip	10.2 10.Bump 10.Support 10.Strip	10.4 10.Strip>10.4	10.4 10.Strip>10.4		0	no	yes	
+10.Balls	4.1 9.Bounds 10.2 10.Bump	4.1 9.Bounds 10.2 10.Bump				0	no	no	
+10.Direct	10.Strip 10.Balls	10.Strip 10.Balls				0	no	yes	
+10.One	4.1 10.2 10.4 10.Balls	10.Direct	10.4 10.Strip>10.4			0	no	yes	The full-strip contradiction proves exactly the one-line conclusion under its given hypotheses. The original use of Lemma 10.4 is replaced as a whole. Lines 231–247 supply the strip argument and line 250 supplies the stronger input on the entire strip. See the checks for 10.Balls and 10.Direct.
+10.1	4.1 10.Three 10.Torus 10.Two 10.One	4.1 10.Three 10.Torus 10.Two 10.One	10.4 10.Strip>10.4			0	no	yes	
+24.Six	10.One 24.Scale	10.One 24.Scale	10.4 10.Strip>10.4			0	no	yes	
+24.High	24.Scale 24.Five 24.Six	24.Scale 24.Five 24.Six	10.4 10.Strip>10.4			0	no	yes	
+24.Gap	9.1 24.Scale 24.Two 24.High 24.Four 24.Triangle 24.Angle	9.1 24.Scale 24.Two 24.High 24.Four 24.Triangle 24.Angle	10.4 10.Strip>10.4			0	no	yes	
+24.Uniform	9.Bounds 9.2 24.BallTests 24.Gap	9.Bounds 9.2 24.BallTests 24.Gap	10.4 10.Strip>10.4			0	no	yes	
+24.Selection	9.Bounds 20.Laws 20.Character 20.4 21.Edges 24.BallTests 24.Scale 24.Two 24.Four 24.Volume 24.Edges 24.Triangle 24.Angle 24.Uniform 24.Average 24.Visits	9.Bounds 20.Laws 20.Character 20.4 21.Edges 24.BallTests 24.Scale 24.Two 24.Four 24.Volume 24.Edges 24.Triangle 24.Angle 24.Uniform 24.Average 24.Visits	10.4 10.Strip>10.4			0	no	yes	
+24.Align	9.Regular 10.Components 12.Products 14.Tests 17.Tests 20.Character 20.Travel 24.Selection	9.Regular 10.Components 12.Products 14.Tests 17.Tests 20.Character 20.Travel 24.Selection	10.4 10.Strip>10.4			0	no	yes	
+24.Centers	9.Bounds 9.Regular 12.Products 12.Hardy 13.Dense 14.Tests 17.Tests 24.Uniform 24.Selection 24.Align	9.Bounds 9.Regular 12.Products 12.Hardy 13.Dense 14.Tests 17.Tests 24.Uniform 24.Selection 24.Align	10.4 10.Strip>10.4			0	no	yes	
+24.Sign	12.Products 24.Centers	12.Products 24.Centers	10.4 10.Strip>10.4			0	no	yes	
+24.Period	9.Regular 10.Bump 24.Centers 24.Sign	9.Regular 10.Bump 24.Centers 24.Sign	10.4 10.Strip>10.4			0	no	yes	
+24.2	24.Setting 24.Gap 24.Uniform 24.Centers 24.Sign 24.Period	24.Setting 24.Gap 24.Uniform 24.Centers 24.Sign 24.Period	10.4 10.Strip>10.4			0	no	yes	
+25.Detection	9.Bounds 24.BallTests 24.Period 24.2 25.1 25.2 25.3	9.Bounds 24.BallTests 24.Period 24.2 25.1 25.2 25.3	10.4 10.Strip>10.4			0	no	yes	
+25.4	8.2 9.Bounds 9.1 24.2 25.2 25.3 25.Detection	8.2 9.Bounds 9.1 24.2 25.2 25.3 25.Detection	10.4 10.Strip>10.4			0	no	yes	
+25.5	8.High 8.3 10.Hodge 25.1 25.4 25.Marking	8.High 8.3 10.Hodge 25.1 25.4 25.Marking	10.4 10.Strip>10.4			0	no	yes	
+25.Ample	25.1 25.3 25.Marking 25.5	25.1 25.3 25.Marking 25.5	10.4 10.Strip>10.4			0	no	yes	
+25.Pullback	1.Degree 25.1 25.Marking 25.5 25.Wall 25.Distance 25.Resolution	1.Degree 25.1 25.Marking 25.5 25.Wall 25.Distance 25.Resolution	10.4 10.Strip>10.4			0	no	yes	
+25.Sign	1.Degree 25.4 25.Marking 25.5 25.Ample 25.Distance 25.Pullback	1.Degree 25.4 25.Marking 25.5 25.Ample 25.Distance 25.Pullback	10.4 10.Strip>10.4			0	no	yes	
+25.6	1.Chambers 1.Degree 25.Ample 25.Sign	1.Chambers 1.Degree 25.Ample 25.Sign	10.4 10.Strip>10.4			0	no	yes	
+25.C	1.Degree 8.3 9.Bounds 25.4 25.Marking 25.5 25.6	1.Degree 8.3 9.Bounds 25.4 25.Marking 25.5 25.6	10.4 10.Strip>10.4			0	no	yes	
+25.Bound	3.2 1.Bound 25.C	3.2 1.Bound 25.C	10.4 10.Strip>10.4			0	no	yes	
+25.Hull	3.2 1.Hull 25.C 25.Bound	3.2 1.Hull 25.C 25.Bound	10.4 10.Strip>10.4			0	no	yes	
+25.Cone	2.10 3.2 1.1 25.C 25.Hull	2.10 3.2 1.1 25.C 25.Hull	10.4 10.Strip>10.4			0	no	yes	
+25.Target	1.Marking 1.Good3 25.Cone 25.Faces 25.Moving	1.Marking 1.Good3 25.Cone 25.Faces 25.Moving	10.4 10.Strip>10.4			0	no	yes	
+25.7	25.Cone 25.Target Q.Real	25.Cone 25.Target Q.Real	10.4 10.Strip>10.4			0	no	yes	
+25.Compare	1.Degree 25.Bound 25.Push 25.Cover	1.Degree 25.Bound 25.Push 25.Cover	10.4 10.Strip>10.4			0	no	yes	
+25.8	25.7 25.Cover 25.Substitute 25.Lattices 25.Balls	25.7 25.Cover 25.Substitute 25.Lattices 25.Balls	10.4 10.Strip>10.4			0	no	yes	
+Pair.R	25.Cone R1	25.Cone R1	10.4 10.Strip>10.4			0	no	yes	
+Pair.S	25.Cone S3	25.Cone S3	10.4 10.Strip>10.4			0	no	yes	
+Target	25.Cone Q.Real Q2	25.Cone Q.Real Q2	10.4 10.Strip>10.4			0	no	yes	

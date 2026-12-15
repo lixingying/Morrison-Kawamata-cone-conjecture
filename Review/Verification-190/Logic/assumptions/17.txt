@@ -1,0 +1,13 @@
+@Min17 | 17.Vanish | 17.Relation 17.Complex 17.Real 17.2 17.3 17.4 17.Three 17.Four 17.1 | In the four-dimensional alternative the ordinary normalized third minimum diverges. In the compact three-dimensional alternative the normalized second minimum restricted to classes of zero real cup square diverges. | These are separate implications indexed by dimension, with the standing convergence of the tensors. The graph lemma 17.2 requires the appropriate premise even though its display does not repeat it.
+20.11 | under | @SquareTwo | 527 | This is the compact three-dimensional use only. Put R equal to the diameter and B equal to total volume. In diameter-one probability units precisely the extra premise of 20.524 is required.
+24.Four | via | 24.Scale | 162 | At a block ending at four with at most one preceding length the ordinary third minimum diverges in the chosen local units. Use only the four-dimensional alternative on the compact limit or cylinder.
+
+@Relations | 17.Relation | | For a minimum restricted by the real square condition, each closed integral class obtained from a finite integral row relation has zero real cup square. | A bound on the representative is insufficient in the restricted branch.
+17.Real | via | 17.Cup | 186 | In dimension three each relation can first be realized using the separated diagram and the skeleton homotopy giving square zero. Constants may depend on the fixed finite list. Then use the minimum.
+17.Complex | restriction | | 186 | The four-dimensional test uses the unrestricted degree-three minimum.
+
+@Assignment | 17.Dyadic | 17.Lip 17.Square 17.Pieces 17.Translate 17.Dilate 17.Linear 17.Diff 17.Harmonic 17.Spectrum | A solution of all signed arrow equations is fixed for the appropriate real or complex system. | The values may first be chosen algebraically. All estimates with this choice are deterministic, and Lipschitz regularity of the quotient is obtained before measurability is needed.
+17.3 | via | 17.2 | 210 | Choose one solution on the entire vertex span. Dyadic chains and arbitrarily many comparable-scale chains all use this same solution.
+17.4 | via | 17.3 | 257 | Differentiate for the solution fixed in 17.3. No new independent choice is made on the differentiation pieces.
+17.Three | via | 17.Real | 262 | Take the real solution and use the signed expansion and the zero-set conclusion for this very solution.
+17.Four | via | 17.Complex | 274 | Use a complex solution in dimension four. Harmonicity and the growth bounds refer to its unique squared quotient.

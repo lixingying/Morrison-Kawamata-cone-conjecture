@@ -1,0 +1,45 @@
+\vc{Which separatedness theorem is needed?}{Second reading of \chk{R6}, lines 180--196, with an independent test of the discrepancy input in \chk{S4}.}
+
+\subsection{A curve retaining the two powers}
+A common positive exponent in the complete embeddings of the two families suffices to recover the \emph{numerical} class in line 181. It need only work for those two families. The line-bundle conclusion mentioned in line 186 can also be checked without any choice of roots of ample sheaves.
+
+Take two consecutive exponents $m$ and $m+1$ large enough for both families. For the two powers the direct images are free over the local base and commute with reduction. The ranks agree between the two families by the geometric generic isomorphism. Record the two complete embeddings at once, in a product $\PP^{a}\times\PP^{b}$. Use the Hilbert scheme of subschemes of this product and the product of the two projective linear groups. An isomorphism of generic polarized pairs acts by the corresponding two matrices after a finite extension. As in the first reading, take a curve in the closure of the incidence of projective equivalences, keeping the matrices as part of the incidence. This step produces a generic isomorphism over a curve field. Merely knowing that two closed Hilbert points are limits of two orbits separately would be insufficient.
+
+The bundles $\OO(1,0)$ and $\OO(0,1)$ on the two resulting families restrict to the given powers on the original special fibres. In particular the auxiliary choice $\OO(-1,1)$ restricts to the \emph{original} polarization. The generic isomorphism preserves that choice. A comparison between two claims of separatedness can now be made on the same smooth pointed curve.
+
+\subsection{Checking Koll\'ar's hypothesis}
+The author's \href{https://web.math.princeton.edu/~kollar/}{book page} distinguishes the obsolete draft from the final numbering.
+\href{https://web.math.princeton.edu/~kollar/FromMyHomePage/modbook-final.pdf\#page=425}{Theorem~11.40 in the final version} requires proper morphisms of slc pairs with relatively ample log canonical class, and excludes log centers contained in the part omitted from the isomorphism. In the older August 2021 file, 11.40 is a different lemma. The separatedness assertion in \arx{2508.19215}{54}{Bakker--Filipazzi--Mauri--Tsimerman, \S7.3(i)} refers to a finite-type rigidified stack. It cites the final theorem. With the Calabi--Yau boundary alone the adjoint of either family is relatively trivial. The following supplies the intervening argument in this application.
+
+Write $W_i\to C$ for the comparison families over the local curve, $V_i$ for the central fibres and $t$ for the uniformizer. The total spaces are Gorenstein and terminal by the argument at line 192, which is independent of separatedness. Choose an effective generic hyperplane divisor on one side and carry it to the other by the matrix. Use the product polarization if both powers were recorded. On each side multiply the section by an individual power of $t$ so that it extends and has nonzero reduction. This follows by taking a primitive vector in the free module of sections. Its special restriction is nonzero by the exact sequence for multiplication by $t$. The new divisors $D_i$ are horizontal, effective Cartier and relatively ample.
+
+Choose one rational $c>0$ so small that $(W_i,cD_i)$ are klt. This can be checked on fixed log resolutions. For every exceptional valuation $E$ the usual discrepancy satisfies
+\[
+ a(E,W_i,\tfrac c2 D_i)
+   =\tfrac12 a(E,W_i,0)+\tfrac12 a(E,W_i,cD_i)>0.
+\]
+Indeed the two terms before taking the average are respectively at least $1$ by terminality and integrality, and strictly greater than $-1$ by klt. The only vertical prime on $W_i$ itself is the central fibre, of discrepancy zero. Thus no log center in the sense of Definition~11.11 is contained in the omitted fibre. The log adjoints $K_{W_i}+\tfrac c2 D_i$ are relatively ample. The generic isomorphism preserves the horizontal boundaries. The theorem applies and extends that isomorphism. Once extended, two bundles agreeing generically can differ here only by an integral multiple of the principal fibre. Apply this to the indicated powers or to their quotient.
+
+\subsection{A separate derivation of strict discrepancies}
+For the direct route in lines 192--194 one can avoid the ample-adjoint theorem altogether. We also give an independent proof of the discrepancy inequality so that this route can be checked without relying on the inversion-of-adjunction locator. It applies in the algebraic curve comparison for \chk{S4} too.
+
+Let $W$ be normal Gorenstein and $V=(t=0)$ a normal integral Cartier fibre with canonical singularities. Work over the smooth complex curve used for comparison. Fix an exceptional divisor $E$ centered in $V$ and a projective log resolution $p:\widetilde W\to W$ exhibiting $E$, with strict transform $\widetilde V$. Push down the residue sequence
+\[
+ 0\longrightarrow\omega_{\widetilde W}\longrightarrow
+ \omega_{\widetilde W}(\widetilde V)\longrightarrow
+ \omega_{\widetilde V}\longrightarrow0 .
+\]
+The first higher direct image of the left term vanishes by
+\href{https://www.math.kyoto-u.ac.jp/~fujino/foundation1.pdf\#page=65}{Grauert--Riemenschneider vanishing}.
+Canonicity and adjunction give $p_*\omega_{\widetilde V}=\omega_V$ on the fibre. The middle pushforward lies in $\omega_W(V)$ by restriction in codimension one.
+
+Choose a local generator $\alpha$ of $\omega_W$. The residue of $\alpha/t$ generates $\omega_V$. Lift this residue locally to the middle pushforward. Write the lift as $u\alpha/t$ with $u$ regular by normality. Agreement of residues at the generic point of the integral fibre gives $u|_V=1$ on this neighbourhood. Thus $u$ is a unit near the centre of $E$. The lifted form has no pole along $E$, since only the strict transform is allowed in the middle term. Consequently
+\[
+                    a(E,W,0)\ \ge\ \operatorname{ord}_E(t)\ \ge\ 1 .
+\]
+In particular this proves exactly the strict positivity used for the two valuations. It does not pass a finite-type vanishing theorem directly to a formal trait.
+
+\pr{Why the signs differ.}
+After fixing a base form, the two canonical generators have ratio $u_0t^b$ on the common function field, with $u_0$ a unit from the local base. Proper geometric integrality makes their ratio a scalar on the generic fibre. This also holds for a birational comparison of smooth proper generic fibres by taking their top forms on a common resolution. Each central divisorial valuation takes the value $1$ on $t$. If the valuations are different, properness and the irreducible reduced central fibres make each exceptional over the other space. The first generator along the second divisor and the second along the first divisor have orders $b$ and $-b$. The inequality just proved makes both positive, which is impossible. Normality then gives a common open including all the relevant codimension-one points for the polarized isomorphism. Extension of the graded sections recovers the special isomorphism as under \chk{R6}.
+
+The valuation route proves \chk{R6} even if one suspends the citation in line 186. The separate construction with an extra boundary verifies how the cited extension theorem can be used. Neither argument requires boundedness of the special models in advance.

@@ -1,0 +1,50 @@
+@setup | 1
+9.1 | 62,271 | 9.Individual 9.3 9.Bounds | A common list of lengths
+@context | 75
+9.2 | 79,276 | 9.1 9.9 9.Products | Product limits using the common list
+@context | 96
+@setup | 98
+9.Bounds | =101,=117,=130,=132,=150-154 | | Measured compactness, scaling, model volume ratios and properness | Full support. The one-dimensional upper bound can be enlarged for regularity or compactness.
+9.Segments | 100 | 9.Bounds | Uniqueness and measurable choice of the two-point quantities | The two-point functions on the product concern the unique geodesic off a null set.
+9.3 | 108,132 | 9.Trim 9.Interior 9.Bounds 9.Segments | Exponential comparison at both endpoints
+9.Interior | 116 | 9.Segments 9.Bounds | Comparison inside a unique geodesic | Subdivide near both ends before applying the interior comparison.
+9.Trim | 125 | 9.Segments | The measure of pairs trimmed at both ends
+9.4 | 139 | 9.3 | A volume comparison along the whole segment
+9.Regular | 146 | 9.Bounds | Regular centers, rectifiable densities and null spheres | Only the regularity and dimension assertions of line 154.
+9.Unrestricted | =154 | | Unrestricted measured splitting for a metric product | False for a negative Ricci lower bound. No proof step should need this assertion.
+9.Split | =154 | 9.Bounds | Measured splitting for nonnegative Ricci lower bound | Includes pointed limits of rescalings with lower bound tending to zero.
+9.5 | 157 | 9.Regular 9.Bounds
+@setup | 171
+9.6 | 173,179 | 9.Split 9.Coordinates 9.Line 9.Factor | Harmonic coordinates at all smaller scales
+9.Harmonic | =177 | 9.Bounds | Approximate the Euclidean coordinates and pass to limits of harmonic functions | Use the local stability theorem also on every fixed ball of the zoomed sequence.
+9.Estimates | =177 | 9.Harmonic 9.Bounds 9.Cut | Local uniform convergence, gradient bounds and Hessian energy
+9.Coordinates | 176 | 9.Harmonic 9.Estimates 9.Bounds | Maximal control of the Gram matrix after convergence to Euclidean space
+9.Line | =179 | 9.Coordinates 9.Bounds | Lines from a harmonic function with unit gradient
+9.Factor | =179 | 9.Split 9.Line | The specified coordinate and descent of harmonicity to the quotient
+9.7 | 182 | 9.6 9.Regular 9.Bounds
+9.8 | 204,218 | 9.6 9.7 9.Push 9.Volumes 9.Selection 9.FiberMass | Volume estimates above and below the contraction radius
+9.Derivatives | =212 | 9.Estimates 9.Bounds | Bounded distributional derivatives of the projected measures
+9.Push | 211 | 9.Coordinates 9.Estimates 9.Bounds 9.Derivatives | Total variation convergence of localized pushforwards
+9.Volumes | =218 | 9.Push 9.7 9.Bounds 9.Estimates | Two-sided volume estimate and the upper bound below the last contracted radius
+9.FiberMass | =218 | 9.Push 9.Volumes 9.7 9.6 9.Split | Projected measure and the mass of the compact factor | The test on the target has a uniformly bounded preimage in the rescaled source.
+9.Selection | =220 | 9.Bounds | A fixed fraction of a set in all small balls through the selected point
+9.Relative | =247-253 | 9.Next 9.Bounds | Iteration of the relative volume estimates under a stopping rule | Stop at the common essential dimension. Keep every later selection in the earlier prescribed subsets.
+9.Absolute | =253 | 9.Relative | From relative estimates to the absolute list in the smooth case | Requires a smooth reference volume at the last scale.
+9.9 | 223,247 | 9.Next 9.5 9.7 9.8 9.Absolute | A local length list with an absolute volume comparison
+9.Next | 238 | 9.5 9.8 9.7 9.Regular 9.Bounds | One induction step at a selected center | Uses the two conclusions formulated in 9.2 as goals only.
+9.Individual | 256 | 9.9 | A measurable choice of individual product estimates
+9.Products | 265 | | Tail products as suprema
+9.10 | 280 | 9.1 9.Products
+9.11 | 291 | 9.Absolute 9.5 9.Products 9.3 9.Next 9.Bounds 9.7 | A local version on balls
+9.Weighted | 298 | 9.Next 9.Relative 9.7 9.3 9.Products 9.Regular | The version for compact RCD spaces with a probability measure | Replace the absolute volume in the last block by the relative estimate.
+9.Closed | =321 | 9.Bounds 9.Regular | Relative closedness of the product condition and selection of events from a limit law
+9.Bounded | =323 | 9.Closed 9.Localize 9.8 9.Selection | The bounded-ratio alternative at a new sampled scale
+9.Second | =325 | 9.Bounded 9.7 9.8 9.Regular 9.Split 9.5 9.Volumes | Exclusion of a diverging ratio by localization in higher dimension
+9.12 | 301,321 | 9.Log 9.Bounded 9.Second 9.Closed 9.Localize | Logarithmic densities and a second-scale product measure
+9.Localize | 316 | 9.Regular 9.5 | Conditional sampling and selection of an intermediate Euclidean radius
+9.Log | 319 | 9.Localize 9.7 9.8 9.3 | Equidimensional density convergence
+@setup | 329
+9.13 | 337 | 9.Grid 9.Profile 9.Bounds | Control of the ball profile on the whole segment
+9.Grid | =346-352 | 9.Bounds 9.Segments | A weighted maximal inequality for contracting a grid of points
+9.Cut | =177 | 9.Bounds | Lipschitz cutoffs with bounded Laplacian | Use one scale or finitely many balls on a fixed interior region.
+9.Profile | =331-335 |  | Lower semicontinuity for an arbitrary family of target balls

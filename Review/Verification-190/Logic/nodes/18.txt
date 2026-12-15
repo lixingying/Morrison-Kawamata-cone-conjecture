@@ -1,0 +1,43 @@
+@setup | 1
+18.Volume | =90-95,=110,=117 | | Reference volume on the smooth spaces | Read m_i as a constant multiple of Riemannian volume. The global normalization is total mass one. On pointed balls use unit ball volume. This is the convention of 9.60, 10.134 and the downstream applications.
+18.WeightTest | =90-95,=101-115 | | A varying density can invalidate the scalar rule and centrality | A test for dropping the reference volume convention with ordinary divergence. No use of 10.3 for the weighted spaces and no claim about a bound on weighted divergence.
+18.Frame | 95 | 18.Volume 14.Project 11.Calculus 10.Rellich 11.Rank 10.Mosco | Horizontal projection and weak connection on a general frame margin | Use the proof of the projected scalar rules in arbitrary rank.
+18.Bracket | 103 | 18.Frame 14.Project | Vertical bracket, closure and trace without assuming Jacobi
+18.1 | 109,247 | 18.Bracket 18.Last 18.4 18.Frame 18.Center 18.Three | A nonzero central vector and the rank bound in three vertical dimensions
+@guide | 117
+@setup | 119
+18.Commutator | 127 | 18.Volume | Heat commutator with separated derivatives on the smooth spaces
+18.Convolution | 137 | 18.Volume 11.LocalHeat 9.Bounds | Gaussian estimates for paths with a fixed number of edges
+18.Slots | 146 | 18.Commutator 18.SplitKernel | Quotient derivative with one insertion at a vertex
+18.Schur | 148 | 18.Slots 18.Convolution 18.Commutator | Two paths to the marked vertex
+18.Tails | 150 | 18.Schur 18.Commutator 18.Convolution | Derivatives and uniform time and space tails of normalized cycles | Includes estimates when the observation point stays in an inner ball.
+18.MCompact | =154,=175 | 18.Tails 18.Frame 10.Rellich | Compactness of the polynomial coefficients on determinant margins
+18.2 | 156,186 | 18.MCompact 18.Base 18.Cycles 18.Read 18.Last | Reading the translation subgroup and the smallest length case
+18.Sample | =177-182 | 9.Bounds | Transferring mean square estimates to balls of arbitrary vanishing radius | Uses the upper and lower densities. Does not depend on any conclusion about flatness.
+18.Base | 174 | 18.Frame 18.Sample 18.MCompact 9.Bounds 10.3 18.Volume 18.Finer | Sampling on finer balls and the flat quotient | At arbitrary vanishing length before the smallest length is specified.
+18.Cycles | 188 | 18.Tails 18.Convolution 10.3 10.Components 11.LimitKernels 11.LocalHeat 18.Finer | Local convergence of the normalized cyclic integrals | On a convergent finer subsequence realizing the frame translations.
+18.Read | =158-169,=184-189 | 18.Cycles 18.Base 18.MCompact 18.Kernel | Identifying the subgroup at any vanishing scale from all the moments
+18.FlatData | =186-189,=198 | 18.Read 18.Kernel | Borel dependence of arbitrary flat times and derivatives | Fourier recovery without a measurable choice of lattice generators.
+18.Growth | =190,=309 | 18.Read 18.Sample 9.Bounds | The two exponents force a discrete nontrivial subgroup | Conditional on a vanishing scale with the two ball comparisons on large sets.
+18.Last | 190 | 18.Growth 9.1 9.2 18.Volume | Zero continuous kernel and a nonzero lattice at the last global scale
+18.3 | 194 | 18.Cycles 18.Sample 18.Read 18.FlatData 18.Convolution | The change of the marked vertex
+18.Gram | 202 | 18.Frame | Gram differentiation for a varying test vector field
+18.4 | 214,237 | 18.Variation 18.Gram 18.Read 18.Periods | First variation and the infinitesimal constraint for a vertical field
+18.Weak | =222 | 18.Gram 18.Read 18.Frame 18.MCompact | Weak derivative of a moment tested on a larger determinant margin
+18.Insert | =224-234 | 18.Commutator 18.Slots 18.Tails 18.3 18.Gram | Insert exactly one weak coefficient into a cycle with the vertex moved to that coefficient
+18.FlatMetric | =236 | 18.Commutator 18.Read | Cancel the divergence terms and differentiate on the quotient
+18.Variation | 221 | 18.Weak 18.Insert 18.FlatMetric | First variation of the normalized moments in an arbitrary direction
+18.Periods | =237-239 | 18.Kernel | Vanishing differential of the entire normalized kernel and period velocities | The metric and probes are fixed here. Only the closed subgroup varies in a fixed-rank chart.
+18.Inverse | 241 | 18.Periods | Injectivity on each constant-rank stratum
+18.Center | =248 | 18.Bracket 18.Frame 18.4 18.Growth | The vertical bracket kills every vector of a nontrivial discrete subgroup | Uses the corresponding last scale, local or global.
+18.Three | =250 | 18.Bracket | Trace and a nonzero central vector in three dimensions | Conditional on centrality. The symmetry of the matrix uses only the trace.
+18.Normal | 253 | 18.Bracket 18.Frame | Symmetric normal Hessian block
+18.Unitary | 259 | 18.Frame 18.Normal 14.Project 14.Tests | SU(3) frames over a horizontal three-plane containing a complex line
+18.Matrix | =285-300 | 18.Unitary 18.Normal 18.Bracket | The trace and all three signed columns of the bracket matrix
+18.5 | 276 | 18.Unitary 18.Normal 18.Bracket 14.Project 18.Matrix | Horizontal derivative and divergence of the distinguished line
+18.Collar | =182,=224,=309 | 18.Sample 18.Tails 18.Frame 9.Bounds | Localization of the moment and insertion arguments | Conditional on a vanishing scale. No choice of the last scale and no centrality hypothesis.
+18.Point | =306-309 | 18.Growth 9.1 18.Volume | The case of a pointed limit which is a point | A separate branch when all diameters vanish.
+18.6 | 305 | 9.11 18.Collar 18.Base 18.Growth 18.Tails 18.4 18.Center 18.Three 18.Point | Pointed form of centrality | Localization of the compact proof at the last local length.
+18.Finer | =184,=189 | 18.Volume 10.3 9.Bounds | A single sequence of finer balls with constant limiting frame Gram and vanishing derivative energy | Assumes the indicated local estimates at the given centers. It is independent of the random sampling used to find such centers.
+18.Kernel | =160-169,=186 | | A normalized flat displacement kernel determines the subgroup | A Euclidean space with a closed additive subgroup and Haar measure on the quotient.
+18.SplitKernel | =120-125,=146 |  | Position of the differentiated factors in each heat cycle

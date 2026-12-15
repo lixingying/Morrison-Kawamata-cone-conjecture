@@ -96,8 +96,8 @@ Suppose $K$ has essential dimension four. Then with $j=3$ we have for all suffic
 One can use a smooth representative supported in a fixed ball in the $h_i$ units and of bounded pointwise norm in those units, with nonzero pairing against a parallel form. Constants may depend on the sequence.
 \end{theorem}
 
-\section{The product and the test}\label{cyl:S2}
-We first work also with compact factors of dimension two, for later use. The tests of this section require only the product limit and the indicated nonzero pairing.
+\section{Translation and a circle test}\label{cyl:S2}
+The following argument also applies when $K$ has essential dimension two.
 Use $T=\partial_r$ and $H$ for the tangent module of the limit. We use the ambient tensor description of Section~\ref{five:S2}. After extraction the evaluations of $\omega_i,\Omega_i$ in the $h_i$ normalization on lifted test gradients converge strongly on compact regions. Almost everywhere they give the restrictions $\omega_H,\Omega_H$ of the standard $\SU(3)$ tensors to $H$ in a real six-space. Here and below we use a real component of a complex form when testing against a real form. We record why the restriction tensors are translation invariant.
 
 Use as tests finite products of smooth functions in the line coordinate and eigenfunctions on $K$, with axial cutoffs. The approximations of Lemma~\ref{frame:T2} have $L^\infty$ bounds for the gradients, bounded local $L^2$ Hessians, and in the case of the linear coordinate $r$ have Hessians tending to zero in local $L^2$. For a test $f$ independent of $r$ on the region in question, write $U_i=\nabla r_i$. Then
@@ -106,39 +106,23 @@ Use as tests finite products of smooth functions in the line coordinate and eige
    =\nabla\ip{U_i}{\nabla f_i}
           -(\Hess r_i)(\nabla f_i,\cdot)^\sharp.
 \]
-The scalar being differentiated tends strongly to zero. To test the first term against the vector given by all other slots of a parallel tensor, multiply by a compactly supported scalar cutoff test and integrate by parts. The divergence is bounded in local $L^2$ by the gradient and Hessian bounds. Thus the derivatives of the evaluations in the axial direction vanish distributionally in the limit. Product tests generate the module. The same argument by approximation applies to bounded Lipschitz functions on smaller strips. In particular the forms
-\[
-           \alpha_1=\iota_T\omega_H,\qquad
-           \alpha_2=\iota_T\Omega_H
-\]
-can be regarded as tensors on $K$.
-
-We call a finite form of degree $p=1,2$ a form
-\begin{equation}\label{cyl:eq:W}
-   \Wt(c)=\sum_{a_0,\ldots,a_p} c_{a_0\cdots a_p}
-          \lambda_{a_0}\,\dd\lambda_{a_1}\wedge\cdots\wedge\dd\lambda_{a_p},
-\end{equation}
-with $\lambda$ a finite Lipschitz partition on the space under consideration and $c$ an alternating real cocycle on the nerve, summed over ordered indices. Use open supports with margins, meaning a cover with the supports of the functions inside the corresponding open sets. Refinement and interpolation of subordinate partitions preserve \eqref{cyl:eq:W} modulo elementary derivatives. Here elementary forms are sums of products of Lipschitz functions and differentials of Lipschitz functions. For the interpolation assertion use the affine path between partitions, differentiate in the parameter and integrate the contraction of the closed Whitney form on this path. This uses only polynomial identities and the product rule.
+The scalar being differentiated tends strongly to zero. To test the first term against the vector given by all other slots of a parallel tensor, multiply by a compactly supported scalar cutoff test and integrate by parts. The divergence is bounded in local $L^2$ by the gradient and Hessian bounds. Thus the derivatives of the evaluations in the axial direction vanish distributionally in the limit. Product tests generate the module. The same argument by approximation applies to bounded Lipschitz functions on smaller strips. In particular $\iota_T\omega_H$ is a one-form on $K$.
 
 \begin{lemma}\label{cyl:T3}\label{cyl:le:test}
-If a finite form on $K$ has nonzero integral pairing with $\alpha_p$ for $\nu$, the estimate \eqref{cyl:eq:out} holds with $j=p+1$ on this subsequence, also when $K$ has essential dimension two. For $p=1$ the stronger estimate with the square-zero minimum $\lambda^0_{2,i}$ in place of $\lambda_{2,i}$ holds. It suffices to obtain a finite form on $N=(\R/\Z)\times K$ pairing nontrivially with the pullback of $\alpha_p$ for product measure.
+Let $u:K\to\R/\Z$ be Lipschitz, with $\dd u$ defined using local lifts. If
+\[
+                         \int_K\ip{\dd u}{\iota_T\omega_H}\,\dd\nu\ne0,
+\]
+then \eqref{cyl:eq:out} holds on this subsequence for the square-zero minimum $\lambda^0_{2,i}$ with $j=2$.
 \end{lemma}
 \begin{proof}
-For the last assertion integrate in the circle variable. Some slice with its restricted partition has nonzero pairing, by the product differential formula. The finite cocycle equations are rational, so approximation followed by clearing denominators gives an integral cocycle with nonzero pairing.
+Take a smooth map $Q:\R\times(\R/\Z)\to S^2$ constant off $(-2,2)\times(\R/\Z)$ pulling the normalized area form back to $\rho(r)\,\dd r\wedge\dd\theta$ with $\int\rho=1$. Sweep from north to south with longitude $2\pi\theta$ and colatitude increasing smoothly from $0$ to $\pi$ on $(-1,0)$, constant near the ends. Return north along one fixed meridian on $(0,1)$.
 
-One may take the partition on $K$ to consist of smooth functions of finite spectral sums. Approximate Lipschitz entries by positive-time heat regularizations and take spectral truncations, retaining uniform convergence, strong gradient convergence and a uniform Lipschitz bound. Such truncations at each fixed time converge in Lipschitz norm by the positive-time gradient estimate. Apply smooth positive thresholding tending to the positive part, with bounded slopes, then normalize. The supports respect the cover and have margins. Gradient convergence follows also on zero levels by locality. It suffices to fix one approximation. Lift the resulting formulas to a bounded cylinder, using Lemma~\ref{frame:T2} and slightly wider axial cutoffs. Uniform convergence and the thresholds ensure the same nerve constraints.
-
-With $\rho$ a smooth bump of integral one supported in $(-1,1)$, form
-\[
-            \rho(r_i)\,\dd r_i\wedge\Wt_i(c)
-\]
-and extend by zero across an outer collar. The form is integral. On the strip the partition representative is integral as in Section~\ref{short2:S2}. For clarity, on patch $a$ in degree one use the primitive $\sum_b c_{ab}\lambda_b$. Its difference with the primitive for $d$ is $c_{ad}$ by the cocycle identity. In degree two the local primitive $\sum_{b,e}c_{abe}\lambda_b\,\dd\lambda_e$ has difference with that for $d$ equal to $\dd(\sum_e c_{ade}\lambda_e)$, with cyclic sums of the transition potentials equal up to sign to the integer $c_{adf}$ on triple intersections. This is a connection with curvature the displayed partition form, using the convention $\R/\Z$. Then use the Gysin image at a regular middle level of $r_i$, since bumps of the same integral differ by a compactly supported derivative. This construction takes place on a ball of fixed $h_i$ radius containing the full strip and a collar, using compactness of $K$.
-
-Pair with the K\"ahler or complex volume form and integrate with $\m_i$. The answer converges to the stated nonzero integral. This rules out exactness since the smooth tensors are coclosed. The form has bounded $h_i$ norm and the supporting ball has $g_i$ volume at most $C B_i$ by Bishop comparison. Scaling and harmonic projection give \eqref{cyl:eq:out}. When $p=1$ the form has zero square because it contains $\dd r_i$ as a factor.
+The map $Q(r,u)$ is constant on an exterior collar of a fixed ball. Lift $r$ and the two circle components of $u$ to smooth functions with uniform Lipschitz bounds, converging uniformly and strongly in gradient on this ball as in Section~\ref{sweep:sec:limit}. Normalize the latter pair to unit length. The composite extends smoothly by the constant, giving an integral two-class with zero cup square by pullback. Pairing its area representative with the parallel K\"ahler form in $h_i$ units against $\m_i$ gives the displayed integral in the limit by the product rule and strong convergence. Thus the class is nonzero. The representative is uniformly bounded in these units and the original volume of the ball is at most $C B_i$ by comparison. Scaling and harmonic projection give the estimate.
 \end{proof}
 
 \section{Local inputs on the periodic product}\label{cyl:sec:transfer}\label{cyl:S3}
-The circle in $N$ is used only on the limit. We give the details of applying compact arguments on this periodic product. The smooth spaces used in the argument still approximate the original cylinder. The product is compact $\RCD(0,6)$ by splitting and tensorization, with the product measure, normalized to probability when necessary. The circle one-form $\dd r$ is globally parallel. The signed and unsigned tensors descend by axial invariance.
+Put $N=(\R/\Z)\times K$. The circle is used only on the limit. We give the details of applying compact arguments on this periodic product. The smooth spaces used in the argument still approximate the original cylinder. The product is compact $\RCD(0,6)$ by splitting and tensorization, with the product measure, normalized to probability when necessary. The circle one-form $\dd r$ is globally parallel. The signed and unsigned tensors descend by axial invariance.
 
 \begin{lemma}\label{cyl:T4}\label{cyl:le:transfer}
 The local gradient and divergence identities on strips, including the Hodge estimate for localized fields, hold on $N$ in essential dimensions three and five. In essential dimension five the conclusions of Theorem~\ref{five:T1} hold on $N$, with the local estimates used in Section~\ref{fivep:S1}.
@@ -151,20 +135,18 @@ We spell out the localization by type of input.
              \int_N\ip{\omega_H}{\dd A}\,\dm=0,\qquad
              \int_N\ip{\Omega_H}{\dd B}\,\dm=0
 \]
-for elementary tests of degrees one and two, by smooth approximation on a strip and summing partitions.
+for elementary tests of degrees one and two (sums of products of Lipschitz functions and their differentials), by smooth approximation on a strip and summing partitions.
 \item The Hodge inequality with additional normal terms used for a localized vector field is valid on the periodic product. Multiply by a smooth axial partition of squares $\sum_j\chi_j^2=1$ supported in strips, and sum the local inequalities. The cross terms vanish by $\sum_j\chi_j\,\dd\chi_j=0$, and the extra diagonal terms cancel by
 \[
  |\dd\chi\wedge V\dual|^2+|\dd\chi(V)|^2
                   =|\dd\chi|^2|V|^2 .
 \]
 The additional normal terms are tensorial in the field. This also explains the use of the inequality after graph closure.
-\item Use Proposition~\ref{cap:pr:complex} on the unwrapped cylinder and transfer the local tuples to $N$ as explained after Corollary~\ref{lastdir:co:rank}. The last gradient is recovered on $N$ at finite corrected entropy. In the noncollapsed case the same corollary applies without that restriction. The pointed noncollapsed blowups use it directly.
+\item For this rank argument take dimension five, or dimension three with the additional assumption $\Omega_H=0$ almost everywhere as verified in Section~\ref{cyl3:sec:input}. Use Proposition~\ref{cap:pr:complex} on the unwrapped cylinder and transfer the local tuples to $N$ as explained after Corollary~\ref{lastdir:co:rank}. The corollary gives the last gradient quasi-everywhere on the Euclidean regular set of $N$. The pointed noncollapsed blowups use it directly.
 \item For a sequence of blowups of $N$ at shrinking radii with moving centers, lift each center to an interior strip before rescaling. Use a diagonal sequence from the original smooth manifolds on expanding balls, retaining any prescribed finite list of scalar test evaluations in local mean at each step. The strip boundary goes to infinity. Hence the pole, splitting and regularity arguments of Chapter~\ref{ch:five} apply to these blowups.
 \item Finally the global applications of cutoffs and the compact integrations use the preceding inequalities and identities on $N$. Thus the compact conclusions have the stated form.
 \end{enumerate}
 \end{proof}
-
-Here is a useful elementary observation. Suppose a bounded one-form $u$ has local Lipschitz primitives and some bounded coclosed field pairs nontrivially in the integral with $u$. Then a finite form of degree one also pairs nontrivially. Indeed after finite refinement the differences of primitives on each overlap are constants, by the scalar Poincar\'e inequality. For the refinement first shrink to smaller closed sets whose interiors still cover. Use a Lebesgue number on each compact overlap for the auxiliary cover by neighborhoods where the difference is constant, then refine to sets of smaller diameter. They form a real cocycle. Subtract the differential of the weighted sum of the primitives from $u$ to obtain \eqref{cyl:eq:W} with this cocycle, up to sign. The subtracted term pairs to zero.
 
 \section{A four-dimensional compact factor}\label{cyl:S4}
 \begin{proof}[Proof of Theorem~\ref{cyl:th:cyl}]
