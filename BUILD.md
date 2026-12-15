@@ -1,7 +1,23 @@
 # Building the manuscripts from Git
 
 The repository tracks the LaTeX sources, review notes, verification scripts
-and Lean project. PDF files and distribution archives stay local.
+and Lean project. Only the current combined PDF is tracked. Other PDF files,
+intermediate build products and distribution archives stay local.
+
+## Complete English volume
+
+From the repository root run `python3 Complete/build.py` with Python 3.9+
+and TeX Live including latexmk, TikZ, Latin Modern and Source Sans. This
+typesets [the current volume](Morrison-Kawamata-Threefolds.pdf) directly from
+the smooth manuscript and the three notes. It does not use their local
+PDFs. `Complete/build/` holds the generated TeX, labels, contents and logs.
+The date is fixed for this edition in `volume.tex` and the build environment.
+
+For the separate navigation and coverage test, install `pypdf` and
+`pypdfium2` in a Python environment, then run `python3 Complete/check.py`.
+It compares the source counts with the PDF destinations and text, checks
+the page numbers of labels and contents entries, and resolves internal
+links. It does not check external sources or mathematical correctness.
 
 ## Manuscripts and review notes
 

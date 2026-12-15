@@ -1,0 +1,51 @@
+% The build script takes the typography and theorem styles from the smooth manuscript.
+\input{preamble}
+\usepackage{tikz}
+\hypersetup{pdftitle={The Morrison--Kawamata cone conjecture in dimension three},
+ pdfsubject={A proposed proof for projective Q-factorial klt Calabi--Yau threefold pairs},
+ pdfkeywords={birational geometry, effective cones, divisor degrees, Ricci-flat limits, specialization},
+ pdflang=en-GB}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newcommand{\editiondate}{15 December 2026}
+\newcommand{\supplement}[3]{%
+  \clearpage\begingroup
+  \renewcommand{\thechapter}{#1}
+  \renewcommand{\theHchapter}{#1}
+  \chapter{#2}\label{ch:#1}
+  \input{#3}\par\clearpage
+  \endgroup
+}
+\begin{document}
+% A single page sequence lets PDF viewers open any result by physical page.
+\pagestyle{plain}
+\pdfbookmark[0]{Title}{cover}
+\input{title}
+\pdfbookmark[0]{Statement and proof route}{route}
+\input{route}
+\clearpage
+\pdfbookmark[0]{Contents}{contents}
+\tableofcontents
+\readingnote{How to follow the references}{%
+Chapters 1--25 retain their numbering. The three companion papers add R, S or Q to their local numbers. Page numbers match the PDF viewer.}
+\clearpage
+\pagestyle{maintext}
+\begingroup
+\input{notation}
+\input{order}
+\clearpage
+\endgroup
+\beginpart{Reduction to pairs and an application}
+\supplement{R}{Reduction to the smooth simply connected case}{R}
+\supplement{S}{Specialization of movable cones}{S}
+\supplement{Q}{Smooth log canonical targets of minimal threefolds}{Q}
+\backmatter
+\pagestyle{plain}
+\begingroup
+\input{notation}
+\bookmarksetup{startatroot}
+\renewcommand{\bibname}{References}
+\phantomsection
+\addcontentsline{toc}{chapter}{References}
+\input{references}
+\endgroup
+\end{document}

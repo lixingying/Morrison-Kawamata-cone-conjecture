@@ -2,7 +2,13 @@
 
 This is a proposed argument for the absolute effective nef and effective movable conjectures for complex projective Q-factorial klt Calabi–Yau threefold pairs. Treat the new claims as research material for review. No external validation is implied.
 
-## Current manuscripts
+## Current edition
+
+Read the [complete English manuscript](Morrison-Kawamata-Threefolds.pdf). Page 2 gives the proposed statement and connects the four proofs. Chapters 1–25 develop the smooth case. Chapter R treats threefold pairs, Chapter S gives a second proof of the specialization implication, and Chapter Q addresses smooth log canonical targets. The letters distinguish results such as Theorems R.2 and S.2. The PDF uses one continuous page count, internal links and a common bibliography.
+
+The [volume driver](Complete/volume.tex) reads the latest chapter and note sources through [the build script](Complete/build.py). This PDF is the only tracked PDF. The older 279-page text and the review of the 190-page smooth draft are historical versions.
+
+## Individual manuscripts
 
 The local [revision package](Threefold-Revision.zip) contains the four English manuscripts, their sources and the companion checks. The [standalone source archive](Smooth-Case/Smooth-Threefolds-source.zip) contains only the smooth manuscript and its algebraic checks.
 
@@ -59,7 +65,7 @@ The companion source archive contains a standalone LaTeX project. The master fil
 
 The manuscript uses local notation within chapters. The first minimum in degree two is computed with ordinary Riemannian volume unless a chapter explicitly normalizes the measure. In particular do not substitute a probability normalization in the final application. The proof uses both genuinely effective integral divisors and, after a nonvanishing argument, integral classes in the closed pseudo-effective cone.
 
-This consolidated manuscript supersedes the individual exploratory drafts in the project for the threefold argument. The original source papers and working notes are unchanged.
+The 279-page text records the original synthesis. Use the current edition above for the revised proof.
 
 ## Proof review
 

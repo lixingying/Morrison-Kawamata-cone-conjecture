@@ -1,0 +1,38 @@
+\chapter*{Statement and proof route}
+\label{ch:route}
+\noindent
+Let $(X,\Delta)$ be a complex projective $\mathbb Q$-factorial klt threefold pair with $\Delta\geq 0$ real and $K_X+\Delta\equiv 0$. Write $\operatorname{Eff}(X)$ for the cone of finite nonnegative real combinations of effective divisor classes and $\overline{\operatorname{Mov}}(X)$ for the closed movable cone.
+
+\paragraph{Proposed theorem.}
+Each of the following actions admits a rational polyhedral fundamental domain in $N^1(X)_{\mathbb R}$.
+\[
+\begin{aligned}
+\operatorname{Aut}(X,\Delta)&\quad\text{on }\operatorname{Nef}(X)\cap\operatorname{Eff}(X),\\
+\operatorname{PsAut}(X,\Delta)&\quad\text{on }\overline{\operatorname{Mov}}(X)\cap\operatorname{Eff}(X),\\
+\operatorname{PsAut}(X,\Delta)&\quad\text{on }\operatorname{Eff}(X).
+\end{aligned}
+\]
+The groups preserve the boundary. Translates cover the indicated cone and have disjoint interiors for distinct elements of the numerical image.
+
+\begin{proof}[Proof from the results in this volume]
+First take a smooth simply connected projective threefold $Y$ with $K_Y\sim 0$. Theorem~\ref{dominant:th:threefold} supplies the movable assertion for every such $Y$. This is precisely the hypothesis of Theorem~\ref{R:smooth:main}, which gives the three assertions for $(X,\Delta)$.
+\end{proof}
+
+\paragraph{The minimum on the smooth models.}
+For a fixed $Y$ as above, put $\Lambda=N^1(Y)_{\mathbb Z}$ and $C=\overline{\operatorname{Eff}(Y)}$. For an ample class $P$ with $P^3=1$ on a marked flop model, consider
+\[
+ b(P)=\min_{0\ne E\in C\cap\Lambda} P^2 E .
+\]
+Intersections are computed on the model carrying $P$. The proposed bound is uniform in both the model and $P$ and may depend on $Y$. In contrast, the specialization argument in Chapter~\ref{ch:R} takes a minimum over actual prime divisors.
+
+\paragraph{The smooth case.}
+Theorem~\ref{core:th:main} reduces this step to three inputs. Lemma~\ref{flat:lem:eff} gives effectivity. Proposition~\ref{flat:prop:surface} and Theorem~\ref{fc:th:main} give the prime divisor estimate. The remaining input is a locally constant integral functional where the divisor minimum is large. Chapter~\ref{ch:reallat} treats bounded diameter. Theorem~\ref{gap4:th:gap} separates the fourth length in a collapse, and Chapter~\ref{ch:dominant} constructs a common period and transports it across flops.
+
+\paragraph{Two proofs of specialization.}
+Proposition~\ref{R:smooth:transfer} uses the smooth assertion and an implication from the geometric generic fibre to the special fibre. Theorem~\ref{R:smooth:special} proves this implication by comparing prime degrees. Alternatively, Theorem~\ref{S:smooth:special} proves it by comparing movable classes. The latter argument uses Lemmas~\ref{R:liftall} and~\ref{R:opens} but bypasses the bounded polarization argument of Proposition~\ref{R:pol}.
+
+\paragraph{Smooth targets.}
+Applying Corollary~\ref{Q:q:conditional} with Theorem~\ref{dominant:th:threefold} gives finiteness up to isomorphism of the smooth targets in Question~1.5 of Li and Li \cite{arXiv-2609.03305} for each smooth projective threefold with nef canonical bundle. Theorem~\ref{Q:q:main} treats two cases independently. The question in arbitrary dimension remains outside this argument.
+
+\readingnote{Scope of this edition}{%
+This is a proposed proof for independent mathematical review. The companion Lean files verify selected auxiliary arguments. The geometric inputs and the full theorem have no end-to-end formal verification.}

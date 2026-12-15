@@ -1,5 +1,6 @@
 # Locally built documents and distribution archives
 *.pdf
+!/Morrison-Kawamata-Threefolds.pdf
 *.zip
 
 # TeX build products
@@ -18,4 +19,6 @@
 __pycache__/
 *.pyc
 
+/Website/node_modules/
+/Complete/build/
 .DS_Store
