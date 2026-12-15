@@ -33,7 +33,7 @@ slice:T3	6.2	Small singular values on slices
 slice:T4	6.3	Topology of symplectic slices
 short2:T1	7.1	Local exactness in the noncollapsed case
 short2:T3	7.2	Canonical singularities of a good limit
-short2:T5	7.3	An estimate on punctured annuli
+short2:T5	7.3	An annular estimate at every point of a good limit
 slice:noclosed	7.4	Negativity near a point
 short2:T6	7.5	Cohomology of the regular locus
 short2:T7	7.6	The Kähler class on a good limit
@@ -49,7 +49,7 @@ short2:T15	7.15	Uniform comparison across a block
 short2:T16	7.16	Vanishing in either direction
 short2:T17	7.17	From exterior tests to compact periods
 short2:T18	7.18	Outward decay at moving centers
-short2:T19	7.19	Control by smaller scales
+short2:T19	7.19	Gluing along singular curves and at exceptional points
 short2:T20	7.20	Joint choice of a ball and Hölder bounds
 short2:uniformholder	7.21	Uniformity of the Hölder estimate
 reallat:T1	8.1	Rational approximation of the Kähler class
@@ -155,7 +155,7 @@ dominant:T7	25.7	The smooth simply connected case
 dominant:fpi	25.8	Descent for finite fundamental groups
 R:smooth:main	R.1	Reduction to the smooth case
 R:smooth:T2	R.2	Specialization by prime degrees
-R:smooth:T5	R.3	Lifting a small flopping contraction
+R:smooth:T5	R.3	Lifting a small flopping contraction onto a projective target
 R:smooth:T6	R.4	Lifting the elementary flop
 R:liftall	R.5	Lifting marked models
 R:opens	R.6	Specialization on common opens

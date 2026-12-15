@@ -113,7 +113,7 @@ The left side is exact. Subtract the resulting identity for $S_i^+$ from the int
 \[
            \|\Lt v-\Delta v\|_2^2+4\|\,|P|\,|\beta|\,\|_2^2\le 2\|S^-\|_2^2\le\|\Delta v\|_2^2.
 \]
-Here $J$ has strongly converging components on each margin and the lifted Laplacians converge strongly. Expanding proves \eqref{flux3:eq:plane}. By \eqref{flux3:eq:est} and graph norm density it holds throughout $D(\Delta)$.
+Here $J$ has strongly converging components on each margin and the lifted Laplacians converge strongly. Cancel $\|\Delta v\|_2^2$ after expansion and divide by two to obtain \eqref{flux3:eq:plane}. By \eqref{flux3:eq:est} and graph norm density it holds throughout $D(\Delta)$.
 
 There is also the global identity
 \begin{equation}\label{flux3:eq:wt}
@@ -153,7 +153,12 @@ Here $R:\LL\to\WW$ is an isometry with $RJ=-JR$. Both $R$ and $U$ change sign up
 \[
                  Y=A^{-1/2}R^{-1}U,\qquad y=|Y|
 \]
-are independent of all basis choices. The factor $A^{-1/2}$ removes the scalar part of $H_{\WW}$.
+are independent of all basis choices. The transport equation and symmetry of $H_{\WW}$ give
+\[
+ \nabla^{\WW}_X U=H_{\WW}(X)U+w_0 R X_{\LL},\qquad
+ X(\log A)=\tr H_{\WW}(X)=2k\ip{X}{\xi}.
+\]
+For the second identity in rank two, the wedge of a transported dual lattice basis has norm $A^{-1}$. By \eqref{flux3:eq:parallel} its logarithmic derivative is $-\tr H_{\WW}(X)$. In rank three $A=1$ by choice and the vertical bracket vanishes, so $k=0$. The trace formula follows from \eqref{flux3:eq:normal} and the displayed $H(\xi)$ above it. Thus differentiation of $A^{-1/2}$ cancels the scalar part of $H_{\WW}(X)$ in both ranks.
 
 We give the connection term explicitly. The ambient derivative of $\xi$ paired with $\nu$ is $\ip{B_\nu\xi}{X}=-\ip{Ja}{X}$ by Section~\ref{nil:S6}. Thus its component in the complex line of $\xi$ is $\ip{Ja}{X}J\xi$. Differentiating $R$ using the projected connections of the other two complex lines gives $\nabla_X R=\ip{Ja}{X}RJ$. Indeed the off-diagonal terms between complex lines have zero evaluation in the alternating complex volume form. Consequently
 \begin{equation}\label{flux3:eq:Y}

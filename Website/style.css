@@ -197,9 +197,11 @@ h1{font-size:clamp(32px,3.12vw,58px);font-weight:440;line-height:1.1;letter-spac
 .display .katex-display{padding-block:3px;margin:8px auto;text-align:center;min-width:fit-content}
 .display .katex-display>.katex{display:flex;align-items:center;justify-content:safe center}
 .display .katex-display>.katex>.katex-html{display:block;min-width:max-content}
-.display .katex-display>.katex>.katex-html:has(>.tag){display:flex;align-items:baseline;gap:1.15em;justify-content:center;flex:1}
-.display .katex-display>.katex>.katex-html>.tag{position:static;font-size:.88em;color:var(--second,var(--soft));margin-left:auto}
-.display .katex-display>.katex>.katex-html:has(>.tag)::before{content:"";margin-right:auto}
+/* Keep KaTeX's line fragments adjacent. Only the equation number needs a gap. */
+.display .katex-display>.katex>.katex-html:has(>.katex-tag){display:flex;align-items:baseline;flex:1}
+.display .katex-display>.katex>.katex-html:has(>.katex-tag)::before{content:"";margin-right:auto}
+.display .katex-display>.katex>.katex-html>.katex-tag{position:static;margin-left:auto;padding-left:.85em;color:var(--second,var(--soft))}
+.display .katex-tag .mord.text{font-size:.9em}
 .anchor{position:absolute;top:0}
 .prose .references{list-style:none;padding:0;font-size:.96em}
 .references li{display:grid;grid-template-columns:55px minmax(0,1fr);gap:10px;margin-bottom:1.1em}

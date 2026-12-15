@@ -76,7 +76,7 @@ The [Lean guide](Review/DualRay.md) describes the hypotheses of the formal
 convex argument and the commands to run from `Review/`. That directory
 contains the pinned Lean toolchain and mathlib revision.
 
-The scale calculation for the revised Proposition 7.20 is in
+The two limits in Lemma 7.19 and the scale calculation for Proposition 7.20 are in
 `Review/JointScale.lean`. In `Review/`, with the pinned packages and
 precompiled mathlib available, run
 
@@ -84,7 +84,7 @@ precompiled mathlib available, run
 lake env lean -DwarningAsError=true JointScale.lean
 ```
 
-The file prints the axiom dependencies of its nine lemmas. It is a
+The file prints the axiom dependencies of its twelve lemmas. It is a
 standalone Lean file. The default Lake target is still `DualRay`.
 
 ## Replaying the 190-page audit

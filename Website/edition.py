@@ -30,6 +30,7 @@ CITE = re.compile(r"\\cite(?:\[([^\]]+)\])?\{([^}]+)\}")
 READING = {
     "1.1": "section.1.2",
     "5.1": "section.5.2",
+    "7.10": "subsection.7.7.1",
     "11.1": "section.11.2",
     "11.2": "section.11.4",
     "12.3": "section.12.3",

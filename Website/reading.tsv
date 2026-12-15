@@ -16,6 +16,11 @@ Q.1	Q.5	section.Q.4	The degree estimate leads into the count of exceptional curv
 7.1	7.2	section.7.6	The discussion of good limits uses canonical singularities.
 7.1	6.3	section.7.7	The slice calculation is used in the argument on the collar.
 7.1	7.21	section.7.12	Compare the uniform estimate at the end of the chapter.
+7.3	7.2	section.7.3	The discussion after Lemma 7.2 gives vanishing of first real cohomology on the link of each tangent cone.
+7.10	7.8	subsection.7.7.1	Holomorphic approximation supplies the coordinates near the singular circles.
+7.10	7.2	subsection.7.7.2	The regular value avoids the images of all exceptional points, including quotient points where the product chart fails.
+7.10	6.3	subsection.7.7.3	The harmonic replacements give symplectic fibres while preserving the outer collar.
+7.10	7.4	subsection.7.7.3	The regular fibre has real dimension four and trivial normal bundle. Lemma 7.4 excludes closed components in the shrinking ball.
 11.1	11.3	section.11.3	The volume density argument differentiates averages over segments.
 11.1	11.4	section.11.3	The limit of the normalized average supplies the trace.
 11.1	11.2	section.11.4	The logarithmic density also enters the corrected entropy.

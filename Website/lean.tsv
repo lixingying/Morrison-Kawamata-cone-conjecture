@@ -1,6 +1,6 @@
 module	result	title	scope
 DualRay	1.1	Dual rays and the lattice minimum	The abstract convex argument assumes the geometric estimates. It does not establish them for a threefold.
-JointScale	7.20	Choosing a common ball	The selection and rescaling inequalities use bounds on the geometric tests as hypotheses.
+JointScale	7.20	Two radii and a common ball	Given the geometric gluing bound, the file proves the two limits in Lemma 7.19 and checks the selection, scaling and power contradiction in Proposition 7.20.
 ScaleSelection	7.19	Distance from exact forms	The real-variable and metric argument assumes the single-scale estimates.
 GeodesicMaximal	9.13	Geodesic maximal estimate	The probability argument assumes persistence on a relative interval.
 LastDirection	13.1	Two heat times	The logarithmic energy estimates are abstract. The capacity and heat-kernel inputs are separate.

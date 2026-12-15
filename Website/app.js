@@ -118,7 +118,8 @@ function nodePanel(n){
     <div class="action-line"><a class="primary" href="${resultLink(id)}">${icon("book")} Read in context</a>${pLink(n.page)}</div>
     <section class="statement">${n.statements}</section>
     <div class="proof-line">
-      ${[...(n.start?[n.start]:[]),...n.proofs].map((s,i)=>`<a href="#read/${s}">${s.startsWith("section.")?"Argument in §"+s.slice(8):n.proofs.length>1?"Proof · "+(i+1-(n.start?1:0)):"Open proof"}</a>`).join("")}
+      ${n.start?`<a href="#read/${n.start}">Argument in §${n.start.slice(n.start.indexOf(".")+1)}</a>`:""}
+      ${n.proofs.map((s,i)=>`<a href="#read/${s}">${n.proofs.length>1?"Proof · "+(i+1):n.start?"Conclusion":"Open proof"}</a>`).join("")}
       ${linked.map(m=>`<a href="#lean/${m.module}">Lean note</a>`).join("")}
     </div>
     <div class="ref-tabs" role="group" aria-label="Connections">${links.map(([key,label,n])=>`<button data-tab="${key}" aria-pressed="${first===key}">${label} <span>${n}</span></button>`).join("")}</div>

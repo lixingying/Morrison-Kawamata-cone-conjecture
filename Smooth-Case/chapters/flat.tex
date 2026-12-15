@@ -240,11 +240,11 @@ Assume \eqref{flat:eq:maxnef} and fix $\lambda,q$ as above. For all sufficiently
 \end{lemma}
 
 \begin{proof}
-Here and on $X$ the Seshadri constant has a single very general value, by the countably many families of pointed curves stratified by degree and multiplicity. If the assertion fails, apply Lemma~\ref{flat:lem:jets} with \(t=8\). For a general member \(V\) obtained there, a positive-dimensional proper general fibre component \(F\) of the projection to the image in a slot satisfies
+Here and on $X$ the Seshadri constant has a single very general value, by the countably many families of pointed curves stratified by degree and multiplicity. If the assertion fails, apply Lemma~\ref{flat:lem:jets} with \(t=8\). Fix an irreducible incidence component dominating $Z_L$. Take a very general pair $(V,z)$ in it. Both images of $z$ in $X$ are very general, and $z$ is off the axes. For each projection of $V$ to its image in a factor $X$, use the component $F$ of the fibre through $z$. We can impose the general fibre and local restriction conditions for both projections at once, since $z$ is general on $V$. If $0<d=\dim F<4$, restriction to the corresponding ambient fibre gives
 \[
- H_0^d F\le H_0^4\le15qP^3<q,\qquad d=\dim F,
+ H_0^d F\le H_0^4/8^{4-d}\le H_0^4\le15qP^3<q,
 \]
-in the ambient \(Z_0=\PP_X(\OO\oplus\OO(L))\), where \(H_0=P+qM_0\). Use the local restriction observation following Lemma~\ref{flat:lem:jets} and the projective bundle formula. All general incidence points can be taken off the axes. If \(F\) is generically finite over a curve or surface in the other copy of \(X\), the projection lower bound diverges. If it fills the bundle over its image \(W\), use the lower bound \(dqP^{d-1}W\), also excluding a point.
+in the ambient \(Z_0=\PP_X(\OO\oplus\OO(L))\), where \(H_0=P+qM_0\). Here we used the observation following Lemma~\ref{flat:lem:jets} and the projective bundle formula. If \(F\) is generically finite over a curve or surface in the other copy of \(X\), the projection lower bound diverges. If it fills the bundle over its image \(W\), use the lower bound \(dqP^{d-1}W\), also excluding a point.
 
 The remaining possibility is a multisection over \(X\) of degree \(a>0\). Intersect with the two axes and push to \(X\) to obtain effective divisors \(B_1,B_2\) differing numerically by \(\pm aL\). Each axis \(S\) has \(H_0-qS\) nef, so
 \[
@@ -272,7 +272,11 @@ This is impossible since \(a^*N\) is big and the product of the other two nef fa
 \begin{proof}[Conclusion of Proposition~\ref{flat:prop:nef}]
 For large $r$, $\eps(P;x)>\lambda/3$ at a very general point of $X$. Otherwise apply Lemma~\ref{flat:lem:jets} again, on $X$ with $t=\lambda/3$ since $P^3>\lambda^3$. The resulting covering curves or surfaces would have bounded $P$-degree by \eqref{flat:eq:deg}, contrary to the lower bounds outside $\mathcal B$. Use the ample class \(\rho^*P-(\lambda/4)J\) on the point blowup. By Lemma~\ref{flat:lem:linejets} the system of $kH$ generates $4k$-jets off the axes at a very general mark for sufficiently divisible $k$, since on the point blowup the pullback of $H$ minus four times the exceptional divisor is ample. Use Serre vanishing with one additional negative exceptional twist.
 
-Apply Lemma~\ref{jet:compare} to $W=X$, $B=P$, the given $L$, $m=4k$ and $v=k$. Then $\theta=1/2$, $K_X=0$. On the curve of a general flag cut by two high multiples of $P$, the symmetric powers of $\OOm_X$ are semistable of degree zero. Since $2P+qL\le 3P$ in nef order, the flag estimate as in Lemma~\ref{flat:lem:vol} gives
+Apply Lemma~\ref{jet:compare} to $W=X$, $B=P$, the given $L$, $m=4k$ and $v=k$. Then $\theta=1/2$, $K_X=0$. Fix a general flag cut by two members of $|\ell P|$ for $\ell$ sufficiently large and divisible. On its curve $C$ the symmetric powers of $\OOm_X$ are semistable of degree zero. At total restriction order $a$ their twisted slope is bounded by
+\[
+        (k(2P+qL)-a\ell P)\cdot C\le (3k-a\ell)\ell^2P^3
+\]
+since $P-qL$ is nef. The summands vanish for $a>3k/\ell$. Summing the slope bound plus one with multiplicity $a+1$ and the corresponding ranks as in Lemma~\ref{flat:lem:vol} gives
 \[
  J_{4k,k}\le \binom{5k+3}{4}\left(\frac{27P^3}{6}k^3+O(k^2)\right)
                       <\tfrac14\binom{4k+7}{7}

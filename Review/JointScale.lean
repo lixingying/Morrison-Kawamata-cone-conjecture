@@ -6,13 +6,15 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-!
-# A single choice of ball for the two estimates in Proposition 7.20
+# Gluing at two scales and choosing a common ball in Chapter 7
 
 The outer radius is one. The functions M and E take an unscaled centre
 and radius. The positive number H is the unweighted value of one of
 the two terms in the maximum. This file proves the selection and its
-consequences at larger and smaller radii. The comparison of geometric
-tests and the two geometric limit lemmas remain inputs from Chapter 7.
+consequences at larger and smaller radii. It also passes from the
+two-radius estimate to (7.17) and rules out unit error in Proposition
+7.20. The geometric comparisons, outward decay and the construction
+giving the two-radius estimate remain inputs from Chapter 7.
 -/
 
 noncomputable section
@@ -197,6 +199,73 @@ theorem readout {B : ℝ} (hg : 0 < g) (hn : 0 ≤ E x 1)
   have hh := Real.rpow_le_rpow (Real.rpow_nonneg hn _) hp hg.le
   rwa [Real.rpow_inv_rpow hn hg.ne'] at hh
 
+open Filter Topology
+
+/-- The geometric estimate before the two small radii are sent to zero.
+The range of h may depend on t. The constants C and L may not. -/
+def GluingBound (A C L : ℝ) (D : ℝ → ℝ) : Prop :=
+  ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ᶠ h in 𝓝[>] (0 : ℝ),
+    A ≤ C * (D (L*h) / h + D (9*t))
+
+/-- For fixed t first take h = u m / L with m tending to infinity.
+Only after removing h do we let t = u n / 9 tend to zero. -/
+theorem twoScale {A C L b : ℝ} {D : ℝ → ℝ} {u : ℕ → ℝ}
+    (hL : 0 < L) (estimate : GluingBound A C L D)
+    (hu : Tendsto u atTop (𝓝[>] 0))
+    (hd : Tendsto (fun m => D (u m) / u m) atTop (𝓝 b)) :
+    A ≤ C * (L*b) := by
+  obtain ⟨hzero, hpos⟩ := tendsto_nhdsWithin_iff.mp hu
+  have rescale (c : ℝ) (hc : 0 < c) :
+      Tendsto (fun n => u n / c) atTop (𝓝[>] 0) := by
+    refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using hzero.div_const c, ?_⟩
+    exact hpos.mono fun n hn => div_pos hn hc
+  have inner : ∀ᶠ t in 𝓝[>] (0 : ℝ), A ≤ C * (L*b + D (9*t)) := by
+    refine estimate.mono fun t ht => ?_
+    apply ge_of_tendsto (((hd.const_mul L).add_const (D (9*t))).const_mul C)
+    refine ((rescale L hL).eventually ht).mono fun m hm => ?_
+    simpa only [mul_div_cancel₀ _ hL.ne', div_div_eq_mul_div, mul_div_assoc',
+      mul_comm (D (u m)) L] using hm
+  have hz : Tendsto (fun n => D (u n)) atTop (𝓝 0) := by
+    have h := hd.mul hzero
+    rw [mul_zero] at h
+    exact h.congr' (hpos.mono fun n hn => div_mul_cancel₀ _ (ne_of_gt hn))
+  have h := (hz.const_add (L*b)).const_mul C
+  rw [add_zero] at h
+  apply ge_of_tendsto h
+  refine ((rescale 9 (by norm_num)).eventually inner).mono fun n hn => ?_
+  simpa only [mul_div_cancel₀ _ (by norm_num : (9 : ℝ) ≠ 0)] using hn
+
+/-- The lower bound and finiteness assumptions ensure a sequence
+realizing the real liminf in (7.17). -/
+theorem gluingLiminf {A C L : ℝ} {D : ℝ → ℝ}
+    (hL : 0 < L) (estimate : GluingBound A C L D)
+    (finite : IsCoboundedUnder (· ≥ ·) (𝓝[>] (0 : ℝ)) (fun u => D u / u))
+    (lower : IsBoundedUnder (· ≥ ·) (𝓝[>] (0 : ℝ)) (fun u => D u / u)) :
+    A ≤ C * (L * liminf (fun u => D u / u) (𝓝[>] (0 : ℝ))) := by
+  obtain ⟨u, hd, hu⟩ := exists_seq_tendsto_liminf finite lower
+  exact twoScale hL estimate hu hd
+
+/-- The power bound near zero from Proposition 7.20 contradicts
+the unit normalization, with no uniform choice of h as t varies. -/
+theorem excludeUnitError {C L K p : ℝ} {D : ℝ → ℝ}
+    (hL : 0 < L) (estimate : GluingBound 1 C L D) (hp : 1 < p)
+    (powerBound : ∀ᶠ u in 𝓝[>] (0 : ℝ), 0 ≤ D u ∧ D u ≤ K * u ^ p) :
+    False := by
+  obtain ⟨u, hu⟩ := exists_seq_tendsto (𝓝[>] (0 : ℝ))
+  obtain ⟨hzero, hpos⟩ := tendsto_nhdsWithin_iff.mp hu
+  have hi := (hzero.rpow_const_nhds_zero (sub_pos.mpr hp)).const_mul K
+  rw [mul_zero] at hi
+  have hd : Tendsto (fun n => D (u n) / u n) atTop (𝓝 0) := by
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hi ?_ ?_
+    · exact (hpos.and (hu.eventually powerBound)).mono fun n hn =>
+        div_nonneg hn.2.1 (le_of_lt hn.1)
+    · refine (hpos.and (hu.eventually powerBound)).mono fun n hn => ?_
+      change D (u n) / u n ≤ K * u n ^ (p - 1)
+      rw [Real.rpow_sub_one (ne_of_gt hn.1), ← mul_div_assoc]
+      exact div_le_div_of_nonneg_right hn.2.2 (le_of_lt hn.1)
+  have h := twoScale hL estimate hu hd
+  norm_num at h
+
 #print axioms exponent
 #print axioms size
 #print axioms choose
@@ -206,6 +275,9 @@ theorem readout {B : ℝ} (hg : 0 < g) (hn : 0 ≤ E x 1)
 #print axioms shrink
 #print axioms normalize
 #print axioms readout
+#print axioms twoScale
+#print axioms gluingLiminf
+#print axioms excludeUnitError
 
 end JointScale
 end

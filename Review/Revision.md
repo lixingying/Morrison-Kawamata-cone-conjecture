@@ -4,6 +4,16 @@
 
 The checkpoint is `smooth-190-audit` at `a53778f`. The [report](Verification-190/Verification.pdf), [register](Verification-190/Claims.tsv) and [dependency graph](Verification-190/Graph.html) describe that text. The revision changes both proofs and numbering. It remains a proposed proof for independent mathematical review.
 
+## Changes since the combined edition at `9bd6e89`
+
+- In [Chapter 7](../Smooth-Case/chapters/short2.tex), a smooth orbifold metric need not give the product chart along a single singular curve. The quotient $w^2=xyz$ illustrates the distinction. Lemma 7.3 proves the annulus estimate at all exceptional points, including quotient points with a nonfree action on the link. Proposition 7.5 treats the regular locus of a general quotient ball separately.
+- In Lemma 7.19 fix the exceptional balls at radius proportional to $t$ before choosing the net scale $h$. The available chart radius can shrink with $t$. The bound of $Ch^{-2}$ for the number of centers and the scaled estimates on the shells are uniform. After taking the smooth limit, the error is at most $C(h^{-1}D(Lh)+D(9t))$. First take the lower limit in $h$ and then send $t$ to zero. Proposition 7.20 uses the resulting bound with $D(u)=O(u^p)$ and $p>1$.
+- Lemma 7.4 uses a real four-dimensional symplectic submanifold with trivial normal bundle. The regular fibres in Proposition 7.10 satisfy these conditions. [Lemma R.3](Reduction-to-the-Smooth-Case.tex) requires a normal projective target, and R.5 checks this for each step of the factorization.
+- [Chapter 2](../Smooth-Case/chapters/flat.tex) specifies the incidence component in Lemma 2.8 and gives the slope bound on the flag curve. [Lemma Q.3](Smooth-Log-Canonical-Targets-in-Dimension-Three.tex) records the surface cone theorem over the function field.
+- Chapters [12](../Smooth-Case/chapters/cap.tex) and [13](../Smooth-Case/chapters/lastdir.tex) give the capacity estimates for the quasi-everywhere conclusions. In [Chapter 18](../Smooth-Case/chapters/nil.tex) the cyclic integral is evaluated with a single weak factor at a fixed vertex. [Chapter 20](../Smooth-Case/chapters/ang.tex) separates cancellation modulo integers from the uniform error estimate over all steps of an edge. Chapters [23](../Smooth-Case/chapters/flux3.tex) and [25](../Smooth-Case/chapters/dominant.tex) expand the covolume derivative and the estimate for $L_i^2\tau_i^5$.
+
+These changes address specific steps in the proposed proof. The scale calculation in [JointScale.lean](JointScale.lean) assumes the geometric estimates. The two specialization arguments still share both the smooth case and the lifting lemmas.
+
 ## Two corrections from the register
 
 | Frozen finding | Revised argument |
@@ -35,4 +45,4 @@ Either Theorem 2 of the reduction or Theorem 2 of [Specialization of movable con
 
 ## Reproduction and scope
 
-See [BUILD.md](../BUILD.md) for compilation, Lean and the replay of the frozen audit. The 360 exact checks in [check_smooth.py](../Smooth-Case/check_smooth.py) include the 62 checks of the reference script. The final four checks concern the algebra in the ball argument in Chapter 11. The nine lemmas in [JointScale.lean](JointScale.lean) check the choice of ball and the rescaling inequalities. The geometric comparison of tests, the vanishing lemma and the gluing theorem remain mathematical inputs. A successful build or replay does not establish these assertions.
+See [BUILD.md](../BUILD.md) for compilation, Lean and the replay of the frozen audit. The 360 exact checks in [check_smooth.py](../Smooth-Case/check_smooth.py) include the 62 checks of the reference script. The final four checks concern the algebra in the ball argument in Chapter 11. The twelve lemmas in [JointScale.lean](JointScale.lean) cover the choice of ball, the rescaling inequalities and the final limits. Given the estimate with two radii, `twoScale` takes the limits in order, `gluingLiminf` gives (7.17), and `excludeUnitError` rules out unit error under the power bound. The geometric comparison of tests, outward decay and the construction giving the estimate with two radii remain mathematical inputs. A successful build or replay does not establish these assertions.
