@@ -131,15 +131,15 @@ The formula holds for every $u\in D(\Delta)$. Indeed for fixed $r$, $D_u Z_r$ is
 
 \section{Entropy with the density correction}\label{density:S4}
 
-Write $p=p_t(x,\cdot)$. For $0<t\le2$, each $x$ and almost every $y$,
+We record the heat estimates also for use on the complete, possibly noncompact $\RCD(0,N)$ spaces in Chapter~\ref{ch:lastdir}. Write $p=p_t(x,\cdot)$. For $0<t\le2$, each $x$ and almost every $y$,
 \begin{equation}\label{density:eq:heat}
  \frac{e^{-C\dist(x,y)^2/t}}{C v_{\sqrt t}(y)}
  \le p(y)\le p(y)+\sqrt t|\dd p|(y)+t|\Delta p|(y)
  \le\frac{C e^{-\dist(x,y)^2/(Ct)}}{v_{\sqrt t}(y)} .
 \end{equation}
-See \cite[(2.13)--(2.15)]{arXiv-1812.03712}. The Laplacian estimate stated there for almost every pair extends to every pole. Indeed $x\mapsto\Delta p_t(x,\cdot)$ is continuous in $L^2$ by applying $\Delta P_{t/2}$ to the continuous time-$t/2$ kernels. Approximate the pole and pass to a subsequence. Either center can be used in the volume factor by doubling and enlarging $C$.
+Here $C=C(K,N)$ by \cite[(2.13)--(2.15)]{arXiv-1812.03712}. The Laplacian estimate stated there for almost every pair extends to every pole. The identity $\ip{p_{t/2}(x,\cdot)}{p_{t/2}(z,\cdot)}_{L^2}=p_t(x,z)$ gives $L^2$ continuity in the pole. Apply the bounded operator $\Delta P_{t/2}$, approximate the pole and pass to an almost everywhere convergent subsequence. Either center can be used in the volume factor by doubling and enlarging $C$.
 
-For each fixed positive time the kernel is a test function by heat regularization and is bounded away from zero by compactness. Thus $f=-\log p$ is a test function. The chain and integration by parts rules give
+On our compact $X$ the kernel at fixed positive time is a test function by heat regularization and is bounded away from zero. Thus $f=-\log p$ is a test function. The chain and integration by parts rules give
 \begin{align}
    \partial_t\Ent&=I-d/(2t),&
    \int p\Delta f\,\dm&=I,\label{density:eq:N'}\\
