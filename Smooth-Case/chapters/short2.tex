@@ -1,57 +1,7 @@
-\newcommand{\R}{\mathbb R}
-\newcommand{\Q}{\mathbb Q}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\C}{\mathbb C}
-\newcommand{\tr}{\operatorname{tr}}
-\newcommand{\vol}{\operatorname{vol}}
-\newcommand{\diam}{\operatorname{diam}}
-\newcommand{\Rm}{\mathrm{Rm}}
-\newcommand{\reg}{\mathrm{reg}}
-\newcommand{\bc}{\mathrm{BCOV}}
-\newcommand{\cH}{\mathcal H}
-\newcommand{\cR}{\mathcal R}
-\newcommand{\fint}{\mathop{\mkern2mu\textstyle\int\mkern-13mu-\mkern2mu}\limits}
 \newcommand{\Ric}{\operatorname{Ric}}
-\newcommand{\dist}{\operatorname{dist}}
-\newcommand{\dd}{\mathrm d}
-\newcommand{\dstar}{\mathrm d^*}
-\newcommand{\ov}{\overline}
-\newcommand{\hess}{\operatorname{Hess}}
 \newcommand{\dc}{\dd^c}
-\newcommand{\ddc}{\dd\dd^c}
-\newcommand{\db}{\bar\partial}
-\newcommand{\cO}{\mathcal O}
-\newcommand{\cE}{\mathcal E}
-\newcommand{\Lip}{\operatorname{Lip}}
-\newcommand{\supp}{\operatorname{supp}}
-\newcommand{\loc}{\mathrm{loc}}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\Area}{\operatorname{Area}}
-\newcommand{\sing}{\operatorname{sing}}
-\newcommand{\SU}{\operatorname{SU}}
-\newcommand{\orb}{\mathrm{orb}}
 \newcommand{\cW}{\mathcal W}
-\newcommand{\cA}{\mathcal A}
-\newcommand{\cU}{\mathcal U}
-\newcommand{\cV}{\mathcal V}
-\newcommand{\cD}{\mathcal D}
-\newcommand{\cN}{\mathcal N}
-\newcommand{\cP}{\mathcal P}
-\newcommand{\cC}{\mathcal C}
-\newcommand{\cM}{\mathcal M}
-\newcommand{\cF}{\mathcal F}
-\newcommand{\cK}{\mathcal K}
-\newcommand{\cS}{\mathcal S}
-\newcommand{\cT}{\mathcal T}
-\newcommand{\tors}{\mathrm{tors}}
-\newcommand{\GH}{\mathrm{GH}}
-\newcommand{\id}{\mathrm{id}}
 \newcommand{\pr}{\mathrm{pr}}
-\newcommand{\im}{\mathrm{im}}
-\newcommand{\osc}{\mathrm{osc}}
-\newcommand{\av}{\mathrm{av}}
-\newcommand{\distH}{\mathrm{H}}
-\newcommand{\HH}{\operatorname{H}}
 
 \section{What has to be proved locally}\label{short2:S1}
 On a compact Kähler threefold put
@@ -62,32 +12,24 @@ Use the ordinary harmonic $L^2$ norm for Riemannian volume. We work with the rea
 
 \begin{theorem}\label{short2:T1}\label{short2:main}
 Let \(X_i\) be compact connected Ricci-flat Kähler threefolds with holomorphically trivial canonical bundle,
-\[
+\begin{equation}\label{short2:sequence}
  \vol X_i=1,\qquad \diam X_i\le D,\qquad J_3(g_i)\le J .
-\]
+\end{equation}
 Consider a pointed Gromov--Hausdorff limit of a subsequence in any distance units \(0<s_i\le1\), with the parallel structures taken along a further subsequence on the regular set. At each point of the limit the limiting Kähler form admits a local square-integrable primitive on the regular part. In particular the conclusions on potentials and the normal analytic structure in Theorem~\ref{kah:main} hold.
 
 \end{theorem}
 
-This question arose from the study of small modifications of projective Calabi--Yau threefolds. If \(h^{2,0}=0\), the integral two-classes modulo torsion are divisor classes. In this application $\alpha$ is real of type $(1,1)$. For a Kähler class \(P\) normalized by \(P^3=1\), the formula for the Hodge star gives
-\begin{equation}\label{short2:norm}
-                 \|\alpha\|^2=\tfrac32(P^2\alpha)^2-P\alpha^2 .
-\end{equation}
-The theorem itself requires neither a Betti number bound nor the vanishing of $h^{2,0}$. The next chapter will use the local potentials in order to approximate the Kähler class by a rational class of bounded denominator. This strengthens the bounded shortest vector test motivated by \cite[Part~V]{FlopChains}.
+The theorem requires neither a Betti number bound nor $h^{2,0}=0$. Chapter~\ref{ch:reallat} uses the potentials to approximate the Kähler class by rational classes of bounded denominator.
 
 \paragraph{Structure of the proof.}
 On a complete limit at shrinking scales, suppose the Kähler class is defined and vanishes on a separating band. We use its compactly supported extension from the inside. By the cubic bound its cube has integral zero. The Hodge index formula then forces all its interior regular periods to vanish. The obstruction to local exactness is more delicate and may involve very small cycles close to a whole curve of singular points.
 
 We record two kinds of numbers on the smooth manifolds. One is an ordinary period on a cycle in a region of regular convergence. The other is the signed self-intersection of a restriction to a transverse four-dimensional slice, computed using a cutoff at its boundary. The negative definite intersection form of a symplectic filling is essential. Merely controlling ordinary periods on the regular part of a limiting link could miss entire lattices in a nearby link.
 
-The argument first follows a single point of a limit down through smaller and smaller scales. On a cone the data can be compared across as many dyadic scales as desired with one constant. They vanish in the limit at each sufficiently small fixed scale. For moving centers we work directly on the smooth spaces. If all the finer limits nearby have local potentials, the same comparison bounds the growth of the data by any small power of the ratio of scales. We apply one vanishing criterion twice, first at a point and then at infinity after a change of center. This gives a quantitative estimate for the distance from exact forms. To apply it at a putative bad point we choose points with densities approaching the supremum of the bad densities. All finer limits nearby are then good, as required.
+Cone dilations compare both measurements with one constant across arbitrarily many dyadic steps. Decay by any positive power then forces vanishing, inwards at a fixed point or outwards after rescaling at moving centers. A single weighted choice of ball converts this vanishing into a local estimate for the distance from exact forms. To apply it near a bad point we approach the supremum of bad densities, ensuring that the finer limits needed in the estimate are good.
 
 \section{Limits and compactly supported classes}\label{short2:limits}\label{short2:S2}
-Fix compact connected threefolds \((X_i,g_i,\omega_i,\Omega_i)\) with the bounds
-\begin{equation}\label{short2:sequence}
-    \vol X_i=1,\quad \diam X_i\le D,\quad J_3(g_i)\le J .
-\end{equation}
-Here \(\Omega_i\) is a unit parallel holomorphic volume form. In six dimensions rescaling distances by \(s^{-1}\) multiplies the harmonic norm in degree two by \(s^{-1}\).
+Fix a sequence as in \eqref{short2:sequence}, with Kähler forms $\omega_i$ and unit parallel holomorphic volume forms $\Omega_i$. In six dimensions rescaling distances by \(s^{-1}\) multiplies the harmonic norm in degree two by \(s^{-1}\).
 
 We use the class \(\cW\) of all pointed Gromov--Hausdorff limits of subsequences with arbitrary basepoints and metrics \(s_i^{-2}g_i\), \(0<s_i\le1\). Include the complex structures and volume forms by subsequential smooth convergence on compact subsets of the regular part, with the corresponding unit normalization. Further limits, including blowing up members of \(\cW\), are taken by diagonal selection. The regular set \(\cR\) is open, with smooth Ricci-flat convergence there. Write \(\Sigma=W\setminus\cR\). We use the following facts about noncollapsed Ricci limits \cite{CC,CC1,arXiv-1406.6534,arXiv-1102.5003,arXiv-1605.05583}.
 \begin{itemize}
@@ -109,13 +51,7 @@ For an alternating real cocycle $c$ the closed Whitney form is
 It is bounded, smooth on the regular set and represents the nerve pullback class by integration on simplices. This also applies on the approximants, including integrality for integral cocycles. On a compact regular cycle the nerve maps agree up to homotopy by linear interpolation in common simplices. We need this construction both on the initial compact limit and for compact regions in a member of $\cW_0$.
 
 \section{Local exactness and the analytic locus}\label{short2:analytic}\label{short2:S3}
-Call \(x\in W\) good if on \(B_s(x)\cap\cR\) for some \(s>0\) there is an \(L^2\) one-form \(a\) with \(\dd a=\omega\) in distributions. We will use the following result of Theorem~\ref{kah:T1}.
-
-\begin{quote}
-Near a good point there are local Lipschitz potentials for \(\omega\), smooth on the regular set, and a normal complex analytic structure whose functions are the continuous functions holomorphic on the regular set.
-\end{quote}
-
-In that result one uses \(\dc=i(\db-\partial)\). Holomorphic functions in this sheaf are locally Lipschitz, by the harmonic gradient estimate or Lemmas~\ref{kah:T2} and \ref{kah:T3}. A cone is good everywhere, by its potential \(r^2/4\). We call a limit good if all its points are good. We first establish some consequences. Cohomology without displayed coefficients is real.
+Call \(x\in W\) good if on \(B_s(x)\cap\cR\) for some \(s>0\) there is an \(L^2\) one-form \(a\) with \(\dd a=\omega\) in distributions. By Theorem~\ref{kah:T1} a good point has local Lipschitz potentials, smooth on the regular part, and a normal analytic neighborhood whose sheaf consists of the continuous functions holomorphic on the regular part. Here $\dc=i(\db-\partial)$. Holomorphic functions in this sheaf are locally Lipschitz, by the harmonic gradient estimate or Lemmas~\ref{kah:T2} and \ref{kah:T3}. A cone is good everywhere, by its potential \(r^2/4\). We call a limit good if all its points are good. We first establish some consequences. Cohomology without displayed coefficients is real.
 
 \begin{lemma}\label{short2:T3}\label{short2:quotient}
 On a good limit the analytic smooth locus equals \(\cR\). The singularities are canonical. Outside a closed discrete set the space and the metric are smooth orbifolds. Along the singular curves there the local model as a complex space is
@@ -449,14 +385,14 @@ Write \(r=d(p,\cdot)\). On any compact ball use \eqref{short2:nerveA} with $c=0$
 \[
                      \sup |u_R-r^2/4|=o(R^2).
 \]
-Indeed apply Sections~\ref{kah:S3}--\ref{kah:S6} in units \(R\). Along any sequence tending to infinity a subsequence converges to a cone, with a uniform positive lower volume ratio. These and the primitive on a fixed larger multiple of the ball are all that is used in Lemma~\ref{kah:init}. No initial bound on the primitive is required. The iteration is in fixed units. Each potential is strictly plurisubharmonic. In a local embedding \(F\), the difference \(u_R-\epsilon|F|^2\) is plurisubharmonic on the regular part for small \(\epsilon>0\) by the local gradient bound for the coordinates. This extends by continuity and normality \cite{FN}.
+Indeed apply Sections~\ref{kah:S3}--\ref{kah:S6} in units \(R\). Along any sequence tending to infinity a subsequence converges to a cone, with a uniform positive lower volume ratio. These and the primitive on a fixed larger multiple of the ball are all that is used in Lemma~\ref{kah:init}. No initial bound on the primitive is required. The iteration is in fixed units. Each potential is strictly plurisubharmonic. In a local embedding \(F\), the difference \(u_R-\epsilon|F|^2\) is plurisubharmonic on the regular part for small \(\epsilon>0\) by the local gradient bound for the coordinates. It is continuous and locally bounded across the singular locus, hence weakly plurisubharmonic on the whole chart. Continuity then gives plurisubharmonicity by \cite[Theorem~1.10 and Corollary~1.12]{DemPSH}.
 
 Take \(R_j=2^j\), starting sufficiently late, and put
 \(F_j=R_j u_{R_j}-R_j^3/56\). On \(R_j/2\le r\le R_j\) use \(\max(F_j,F_{j+1})\), using the first function alone in the initial inner ball. Indeed
 \[
              F_{j+1}-F_j=R_j(r^2/4-R_j^2/8)+o(R_j^3)
 \]
-is negative near the inner end and positive near the outer end. The pieces agree across seams and \(F_j\ge cR_j^3\) on the indicated annulus. This gives a continuous strictly plurisubharmonic exhaustion. Apply Narasimhan's theorem \cite{Nar} and the homotopy dimension bound for Stein spaces \cite{arXiv-2410.04291}.
+is negative near the inner end and positive near the outer end. The pieces agree across seams and \(F_j\ge cR_j^3\) on the indicated annulus. This gives a continuous strictly plurisubharmonic exhaustion. Narasimhan's criterion \cite[Theorem~II, p.~195, and Definitions~1--2, pp.~198--199]{Nar} makes $W$ Stein. The homotopy dimension bound for a Stein threefold \cite{arXiv-2410.04291} then gives $H_4(W)=0$.
 
 \end{proof}
 
@@ -559,26 +495,16 @@ Include all subsequences. All such limits have Euclidean volume growth. We do no
   M_\delta(y,s)=\max\{N_\delta(y,s;\omega_j), N_\delta(y,s;\beta_j)\}.
 \]
 
-\begin{proposition}\label{short2:T18}\label{short2:allcenters}
-Assume \eqref{short2:gooddown}. Fix $0<\delta\le\delta_0$ and $\epsilon>0$. There are $\delta'>0$ and $C$ such that eventually for every $y\in B_{64R_j}(x_j)$ and $0<s\le R_j$,
-\begin{equation}\label{short2:subpower}
-        M_\delta(y,s) \le C(R_j/s)^\epsilon M_{\delta'}(x_j,R_j) .
-\end{equation}
-\end{proposition}
+\begin{lemma}[Outward decay at moving centers]\label{short2:T18}\label{short2:outward}
+Assume \eqref{short2:gooddown}. Take $y_j\in B_{64R_j}(x_j)$, $0<r_j\le R_j$ and $0<H_j\le C r_j^2$. Pass to a pointed limit in units $r_j$ about $y_j$. If for some $0<\delta\le\delta_0$ and $\epsilon>0$
+\[
+     \limsup_j M_\delta(y_j,2^kr_j)/H_j \le C2^{-\epsilon k}
+                        \qquad(k=0,1,\ldots),
+\]
+then $M_\delta(y_j,r_j)/H_j\to0$ and the periods of $\beta_j/H_j$ on all fixed compact regular two-cycles tend to zero.
+\end{lemma}
 \begin{proof}
-If this fails, pass to a subsequence with $\delta'=\delta/j$ and $C=2j$ failing at centers $y_j$. Write $N(t)=M_\delta(y_j,t)$. Take $0<s_j\le R_j$ with
-\[
- s_j^\epsilon N(s_j)\ \ge\ \tfrac12\sup_{0<t\le R_j}t^\epsilon N(t)
-                 >j R_j^\epsilon M_{\delta/j}(x_j,R_j).
-\]
-The supremum is finite by \eqref{short2:size}. We have $s_j/R_j\to0$. Indeed at comparable radii all the tests above are controlled by the tests at $x_j,R_j$ with a fixed smaller threshold and a fixed factor for the cycle mass.
-
-In units $s_j$ take a limit at $y_j$. It is good by \eqref{short2:gooddown} and has Euclidean volume growth. For each fixed $k\ge0$,
-\[
- \limsup_j N(2^k s_j)/N(s_j)\le 2\cdot2^{-\epsilon k}.
-\]
-By Proposition~\ref{short2:centered} applied outwards to each of $\omega_j,\beta_j$ divided by $N(s_j)$, this upper limit is zero for all sufficiently large $k$. The same vanishing holds for $s_j^{-2}\omega_j$ since $N(s_j)\le C_\delta s_j^2$. Lemma~\ref{short2:external} now forces both normalized measurements to tend to zero at scale one. Their maximum is one.
-
+Apply Proposition~\ref{short2:centered} outwards to $\omega_j/H_j$ and $\beta_j/H_j$. At all sufficiently large fixed dyadic radii both measurements tend to zero. So does the one for the rescaled Kähler form $r_j^{-2}\omega_j$, since $H_j/r_j^2$ is bounded. The limit is good with Euclidean volume growth, so Lemma~\ref{short2:external} applies to both normalized forms.
 \end{proof}
 
 \section{Localization of the distance from exact forms}\label{short2:localization}\label{short2:S11}
@@ -638,32 +564,41 @@ Take the lower limit as $h\downarrow0$, then send $t$ to zero. Indeed $D(9t)\to0
 
 \section{A quantitative estimate and the local primitive}\label{short2:finalstep}\label{short2:S12}
 
-\begin{proposition}\label{short2:T20}\label{short2:uniformglue}
-Assume \eqref{short2:gooddown} and fix $0<\gamma<1$. There are $C<\infty$ and $\delta>0$ such that eventually
-\begin{equation}\label{short2:holder}
-   \frac{E(\beta_j;x_j,R_j)}{R_j^3}
-               \le C\left(\frac{M_\delta(x_j,R_j)}{R_j^2}\right)^\gamma .
-\end{equation}
+\begin{proposition}\label{short2:T20}\label{short2:uniformglue}\label{short2:allcenters}
+Assume \eqref{short2:gooddown} and write $x=x_j$, $R=R_j$. Fix $0<\delta\le\delta_0$, $\epsilon>0$ and $0<\gamma<1$. There are $C<\infty$ and $\delta'>0$ such that eventually
+\begin{align}
+   M_\delta(y,r)&\le C(R/r)^\epsilon M_{\delta'}(x,R)
+    &&(y\in B_{64R}(x),\ 0<r\le R),\label{short2:subpower}\\
+   \frac{E(\beta_j;x,R)}{R^3}&\le C\left(\frac{M_{\delta'}(x,R)}{R^2}\right)^\gamma .
+   \label{short2:holder}
+\end{align}
 \end{proposition}
 \begin{proof}
-Fix $0<\delta\le\delta_0$. Put $\epsilon=(1-\gamma)/2$ and $p=1+\epsilon$, so $p>1$ and $3-p>(2+\epsilon)\gamma$. Write $E(y,r)=E(\beta_j;y,r)$, $x=x_j$, $R=R_j$. Assume $E(x,R)>0$. Take a ball with $E(y,r)/r^p$ at least half its supremum over $r>0$, $d(x,y)+32r\le32R$. Put $\rho=r/R$ and $e=E(y,r)/r^3$. By volume comparison and $16r+32ur\le32r$,
+Decrease $\epsilon$ so that $p=3-(2+\epsilon)\gamma>1$. We select one ball for both estimates. On the range of \eqref{short2:subpower} put
 \[
- \frac{E(x,R)}{R^3}\le 2\rho^{3-p}e,\qquad 0<e\le C,\qquad
- E(z,ur)\le 2u^p E(y,r)\quad(d(y,z)<16r,\ 0<u\le1/2).
+ e(y,r)=\frac{E(\beta_j;y,r)}{r^3},\qquad
+ F(y,r)=\max\left\{M_\delta(y,r),\
+       \mathbf1_{\{d(x,y)+8r\le8R\}}\,r^2 e(y,r)^{1/\gamma}\right\}.
 \]
+The restriction on the second term leaves room to change centers on smaller balls. By volume comparison and \eqref{short2:size}, $e\le C$ and $F\le C_\delta r^2$. It suffices to bound $\sup (r/R)^\epsilon F(y,r)$ by $C M_{\delta'}(x,R)$, using the second term at $(x,R)$.
 
-For some fixed integer $L\ge1$, eventually
+Otherwise take a failing subsequence and a ball where $H=F(y,r)$ satisfies
 \[
-          r^2 e\le L\max_{1\le k\le L} M_\delta(y,2^k r).
+   (r/R)^\epsilon H\ge\tfrac12\sup_{z,t}(t/R)^\epsilon F(z,t)
+                     >j M_{\delta/j}(x,R).
 \]
-Otherwise pass to failures with $L\to\infty$. In units $r$ take a limit at $y$, good by \eqref{short2:gooddown}. At each fixed dyadic multiple at least two the measurements tend to zero for $\alpha_j=\beta_j/(r^2e)$ and for $r^{-2}\omega_j$, since $e\le C$. Lemma~\ref{short2:external} gives vanishing of all compact regular periods of $\alpha_j$. The $L^2$ norm of a fixed two-form scales by $r^{-1}$, so the unit error of $\alpha_j$ is one whereas its error on every $u$-ball as above is at most $2u^p$. Lemma~\ref{short2:glue} bounds the upper limit of the unit errors by $C\liminf_{u\downarrow0}2u^{p-1}=0$, a contradiction.
+For each fixed $k\ge0$ with $2^kr\le R$, maximality gives $M_\delta(y,2^kr)/H\le2\cdot2^{-\epsilon k}$. If $R<2^kr\le2^kR$, comparison in the original units bounds this ratio by $C_{k,\delta}/j$ eventually. Indeed the center changes by at most $64R$ and the two units differ by at most $2^k$. The collar, curvature and support bounds then fit the threshold $\delta/j$, and dividing the cycle coefficients by $2^{2k}$ suffices for the mass bound.
 
-Now Proposition~\ref{short2:allcenters} and direct comparison of tests when $R<2^kr\le2^LR$ give
+Pass to a limit at $y$ in units $r$. Lemma~\ref{short2:outward} gives $M_\delta(y,r)=o(H)$, so the second term realizes $H$ and $e=e(y,r)>0$. Set
 \[
-    e\le C\rho^{-2-\epsilon}M_{\delta'}(x,R)/R^2
+      \alpha_j=\frac{\beta_j}{r^2e}
+               =e^{1/\gamma-1}\frac{\beta_j}{H}.
 \]
-for a fixed $\delta'>0$. In $2\rho^{3-p} e^{1-\gamma}e^\gamma$ use $e\le C$ on the first power and this last bound on the second. The remaining exponent of $\rho$ is positive, giving \eqref{short2:holder} with threshold $\delta'$.
-
+Its compact regular periods tend to zero by the same lemma and boundedness of $e$. For $d(y,z)<4r$ and $0<u\le1/2$ we have $d(x,z)+8ur\le8R$. Comparing the second terms gives
+\[
+       E(\beta_j;z,ur)\le 2^\gamma u^p E(\beta_j;y,r).
+\]
+In the new units the $L^2$ norm of a two-form is multiplied by $r^{-1}$. Thus the unit error of $\alpha_j$ is one, while the errors at these centers on $u$-balls are at most $2^\gamma u^p$. Lemma~\ref{short2:glue} gives $1\le C\liminf_{u\downarrow0}u^{p-1}=0$, a contradiction.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{short2:main}]
@@ -686,7 +621,7 @@ Now \eqref{short2:gooddown} holds. At any of the indicated new centers the asymp
 \end{proof}
 
 \begin{corollary}\label{short2:uniformholder}
-Estimate \eqref{short2:holder} holds for all smooth manifolds in the theorem, at every center and every sufficiently small radius, with $C,\delta$ and the upper cutoff on the radius depending only on $D,J,\gamma$. In particular if $N_\delta(x,R;\omega)=N_\delta(x,R;\beta)=0$, then $\beta$ is exact on $B_R(x)$, even without a size restriction on $\beta$. Conversely exactness of both forms on $B_{2R/\delta}(x)$ forces both measurements to vanish.
+Estimate \eqref{short2:holder} holds for all smooth manifolds in the theorem, at every center and every sufficiently small radius, with $C,\delta'$ and the upper cutoff on the radius depending only on $D,J,\gamma$. In particular if $N_{\delta'}(x,R;\omega)=N_{\delta'}(x,R;\beta)=0$, then $\beta$ is exact on $B_R(x)$, even without a size restriction on $\beta$. Conversely exactness of both forms on $B_{2R/\delta'}(x)$ forces both measurements to vanish.
 \end{corollary}
 \begin{proof}
 If not, choose failures with radii tending to zero, constants tending to infinity and thresholds tending to zero. The theorem just proved supplies \eqref{short2:gooddown} throughout this sequence, contradicting the proposition. By monotonicity one can use any smaller fixed threshold as well. Rescale $\beta$ by a constant for the exactness assertion and use the definition of $E$ and \eqref{short2:size}.

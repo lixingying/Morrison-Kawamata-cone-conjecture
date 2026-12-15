@@ -1,26 +1,18 @@
-\newcommand{\R}{\mathbb R}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\Q}{\mathbb Q}
-\newcommand{\C}{\mathbb C}
 \newcommand{\GL}{\mathrm{GL}}
-\newcommand{\vol}{\operatorname{vol}}
 \newcommand{\Eff}{\operatorname{Eff}}
 \newcommand{\Mov}{\overline{\operatorname{Mov}}}
 \newcommand{\Nef}{\operatorname{Nef}}
 \newcommand{\Aut}{\operatorname{Aut}}
 \newcommand{\PsAut}{\operatorname{PsAut}}
-\newcommand{\U}{\mathcal U}
-\newcommand{\M}{\mathcal M}
 \newcommand{\D}{\mathcal D}
 \newcommand{\Hi}{\mathcal H}
 \newcommand{\diff}{\mathrm d}
 \newcommand{\inp}[1]{\textsf{\textbf{\color{sea}#1}}}
 
 \noindent
-We propose a proof of the Morrison--Kawamata cone conjecture for smooth simply connected projective Calabi--Yau threefolds. The aim is a bound on the least degree of an integral pseudo-effective class on all marked minimal models. We move the derivative of the volume root along a line in the dual cone. This reduces the bound to a prime divisor estimate and the construction of an integral linear functional from the periods of degenerating Ricci-flat metrics. A third input identifies the rational hull with the effective cone.
+We propose a proof of the Morrison--Kawamata cone conjecture for smooth simply connected projective Calabi--Yau threefolds. The central estimate bounds the least degree of a nonzero integral pseudo-effective class, uniformly over all marked minimal models and all ample classes of cube one. A finite-cover argument then treats smooth threefolds with finite fundamental group and numerically trivial canonical class.
 
-\paragraph{Status.}
-This is a research draft for independent verification. Theorem~\ref{core:th:main} is explicitly conditional. The rest of the manuscript supplies proposed proofs of its inputs. The assembly is in Theorem~\ref{dominant:th:threefold}. The separate reduction to singular threefolds and pairs is not used here.
+Theorem~\ref{core:th:main} separates the argument into three geometric inputs. This chapter proves the conditional implication. The proposed proofs of the inputs are assembled in Theorem~\ref{dominant:th:threefold}. The draft is intended for independent verification and uses no reduction from singular threefolds or pairs.
 
 \section{Three inputs on a fixed threefold}\label{core:sec:inputs}
 
@@ -105,7 +97,10 @@ Thus $w_Y^3=0$ and the volume is identically one on this segment. A short one-si
 
 \section{A bounded big class gives compactness}\label{core:sec:compact}
 
-We first prove a fact independent of \inp{A}--\inp{C}. The proof uses the degree argument in \cite{DegreeCones} and the finiteness of polarized smooth models with bounded cube.
+We use the degree argument of \cite{DegreeCones} and polarized boundedness. This step is independent of \inp{A}--\inp{C}.
+
+\paragraph{The third Hodge lattice.}\label{core:hodge}
+A smooth flop preserves the polarized integral Hodge structure on $H^3$ modulo torsion \cite{DegreeSupplements}. Indeed, restriction to the common open set is injective in degree three by duality with supports, since the omitted curves and points have zero third homology. For the two projections $p,q$ of a smooth graph resolution the correspondences $q_*p^*$ and $p_*q^*$ restrict to the identity there. They are inverse, preserve Hodge types and are adjoint for cup product. Since $H^1=0$, all of $H^3$ is primitive, so this also fixes its Hodge norm independently of the polarization.
 
 \begin{proposition}\label{core:pr:compact}
 For any $T<\infty$ and $d>0$ the points $P\in\M$ with $b(P)\ge d$ and $y_P(D)\le T$ for some big integral $D$ lie in $\Gamma K_{T,d}$ for a compact $K_{T,d}\subset\M$.
@@ -117,7 +112,7 @@ By \cite[Corollary~1.4]{arXiv-2006.11238} a fixed integer $m$ makes $|mD|$ birat
 \]
 Run the program for $(X,\epsilon L)$ with small positive rational $\epsilon$ \cite{BCHM}. No divisorial step occurs because a negative family of curves covering a prime contradicts movability. The resulting $L_Y$ is nef, big, integral and reduced on a smooth flop model $Y$.
 
-By \cite[Corollary~1.6]{arXiv-2006.11238}, the pairs $(Y,\operatorname{Supp} L_Y)$ are bounded. Taking relatively very ample line bundles on a finite stratification gives very ample $A_Y$ with both $A_Y^3$ and $A_Y^2L_Y$ bounded. Here reducedness accounts for the second degree. By \cite[Theorem~4.2 and Corollaries~4.4--4.5]{Sz} the polarized models $(Y,A_Y)$ form a finite list up to isomorphism. Indeed $h^1(\mathcal O)=h^2(\mathcal O)=0$, and the polarized integral Hodge structure on $H^3$ modulo torsion is fixed by flops. All of $H^3$ is primitive. On each fixed polarized model strict positivity of $A_Y^2$ on $C\setminus0$ leaves only finitely many possible classes $[L_Y]$. Composing two markings with an isomorphism gives a pseudo-automorphism of $X$. We can therefore translate so that $L$ belongs to a fixed finite list numerically.
+By \cite[Corollary~1.6]{arXiv-2006.11238}, the pairs $(Y,\operatorname{Supp} L_Y)$ are bounded. Taking relatively very ample line bundles on a finite stratification gives very ample $A_Y$ with both $A_Y^3$ and $A_Y^2L_Y$ bounded. Here reducedness accounts for the second degree. By \cite[Theorem~4.2 and Corollaries~4.4--4.5]{Sz} the polarized models $(Y,A_Y)$ form a finite list up to isomorphism. Here $h^1(\mathcal O)=h^2(\mathcal O)=0$ on $X$ by simple connectivity and duality, hence on $Y$ by birational invariance, and the period is fixed as above. On each fixed polarized model strict positivity of $A_Y^2$ on $C\setminus0$ leaves only finitely many possible classes $[L_Y]$. Composing two markings with an isomorphism gives a pseudo-automorphism of $X$. We can therefore translate so that $L$ belongs to a fixed finite list numerically.
 
 For each representative choose $v>0$ with $L-vA$ big for a fixed very ample $A$ on $X$. For any $U\in\Mov(X)$,
 \begin{equation}\label{core:free}
@@ -183,7 +178,7 @@ Write $r=\dim V$ and $C^\circ$ for the big cone. We apply the argument of the co
 \[
                  m(z)=\min_{u(P)=1}z(P)
 \]
-and denote the minimizer by $P(z)$. Existence follows from compactness of bounded sections of $C$ by $z$. A minimizer is movable. Removing a nonzero negative part preserves volume and decreases the pairing \cite{Nak}. Differentiation along the level of $u$ gives the first assertion below and the wall observation gives the second.
+and denote the minimizer by $P(z)$. Existence follows from compactness of bounded sections of $C$ by $z$. A minimizer is movable. Removing a nonzero divisorial negative part preserves volume and decreases the pairing \cite[Chapter~III, \S1]{Nak}. Differentiation along the level of $u$ gives the first assertion below and the wall observation gives the second.
 \[
                z=m(z)y_{P(z)},\qquad P(z)\in\M.
 \]
@@ -269,7 +264,7 @@ At $t=0$ the function $s\mapsto\alpha(P(y+s\alpha))$ is strictly decreasing near
 This contradiction proves boundedness of $b$ under \inp{B} and \inp{C}.
 \section{From the minimum to a fundamental domain}\label{core:sec:hull}
 
-Write $b(P)\le B$ on $\M$, enlarging $B$ if necessary. We include this step since boundedness of a minimum on a real cone does not by itself imply finiteness of the chambers.
+Suppose $b(P)\le B$ on $\M$. We now use only the wall facts, Proposition~\ref{core:pr:compact} and the minimization formula for $m(z)$ at the start of Section~\ref{core:sec:drray}. In particular this implication from the bound on $b$ also applies when $K_X\sim0$ and $h^1(\mathcal O_X)=h^2(\mathcal O_X)=0$ on a smooth projective threefold with arbitrary fundamental group. The vanishings persist on all smooth flop models by birational invariance.
 
 Every $y\in C^\vee$ satisfying $y(E)\ge1$ on $\D$ is strictly positive on $C\setminus0$. Otherwise take $0\ne R\in C\cap\ker y$. Since $y$ is positive on primes, the negative part of $R$ is again zero, so $R\in\Mov(X)$. Fix $z\in\operatorname{int} C^\vee$ and put $y_\epsilon=y+\epsilon z=m(y_\epsilon)y_{P_\epsilon}$. By \eqref{core:free},
 \[
@@ -288,85 +283,37 @@ Only finitely many $E\in\D$ have $y(E)=1$, and $x$ is in their convex hull. Inde
 \]
 with the uniform birationality integer $m$ of Proposition~\ref{core:pr:compact}. In particular $b(P)\ge1/(mr)$. The proposition puts the corresponding points $P$ in a fixed compact subset of $\M$ after translation. There the derivatives $y_P$ are uniformly strictly positive on a fixed unit section of $C$. Thus every translated contact $E_j$ has bounded norm since $y_P(E_j)\le B$ after the same translation.
 
-The finite list of possible translated contacts spans a rational polyhedral cone whose translates cover the big cone. By Looijenga's open-cone criterion \cite[Propositions~3.1 and~3.3]{arXiv-2406.07307} this yields a rational polyhedral fundamental domain on the rational hull of $C$. This is precisely the cone generated by $C\cap\Lambda$. Under \inp{A} it equals $\Eff(X)$. The remaining assertions of Theorem~\ref{core:th:main} follow from \cite[Theorem~1.4]{arXiv-2406.07307} and good minimal models in dimension three. \qed
+The finite list of possible translated contacts spans a rational polyhedral cone whose translates cover the big cone. By Looijenga's open-cone criterion \cite[Propositions~3.1 and~3.3]{arXiv-2406.07307} this yields a rational polyhedral fundamental domain on the rational hull of $C$. This is precisely the cone generated by $C\cap\Lambda$. Under \inp{A} it equals $\Eff(X)$. The remaining assertions follow from \cite[Theorem~1.4]{arXiv-2406.07307}.
 
-\section{What simplifies in Picard rank two}\label{core:sec:two}
+For clarity, the good-model hypothesis of \cite[Definition~2.4(4)]{arXiv-2406.07307} includes real boundaries. For an effective klt threefold adjoint the program terminates by Picard number and \cite[Corollary~1.11(iii)]{BS}. On the final model intersect a small rational box of klt boundaries on the same support with the nef condition. This is a rational polytope \cite[Theorem~2.10.1(2)]{KawPoly}. Write the given adjoint as a convex combination of its rational vertices. Each has a free multiple by corrected log abundance \cite[Theorem~1.1]{KMM}. The product of the corresponding maps for the positive weights realizes the adjoint as the pullback of an ample real class on the image, up to real linear equivalence. \qed
 
-The rank-two case isolates the role of the transported functional. The following statement about the lattice minimum requires none of \inp{A}, \inp{B} or \inp{C}.
-
-\begin{proposition}\label{core:prop:two}
-Suppose $\dim V=2$. Then $b$ is bounded on $\M$ if and only if either $\Gamma$ is infinite or both boundary rays of $C$ are rational. More precisely, when $\Gamma$ is finite, every irrational boundary ray $[D]$ belongs to $\mathbb P(\Mov(X))$ and
-\[
-       b(P)\longrightarrow\infty\qquad(P\in\M,\ [P]\longrightarrow [D]).
-\]
-\end{proposition}
-\begin{proof}
-If both rays are rational, choose integral generators $D_1,D_2$ and write $P=t_1D_1+t_2D_2$. Since $1\le\max(t_1,t_2)u(D_1+D_2)$ and $1=y_P(P)\ge\max(t_1,t_2)b(P)$, the bound follows. If $\Gamma$ is infinite, it contains a nonidentity element fixing each ray. Its two positive eigenvalues are distinct since their product is one. It translates the log ratio of the two coordinates by a nonzero constant. The rays of all interior points therefore have representatives in a compact subinterval of the interior. On the corresponding normalized section the derivative of $u$ is bounded. Testing a single big integral class there gives the assertion by invariance.
-
-Suppose now that $\Gamma$ is finite and $[D]$ irrational. Its divisorial negative part is zero since otherwise an effective prime would lie on this extreme ray. Thus $D$ is movable in the closed sense. The ray is approached from $\U$ by adding small ample classes. For any such approach the volume-one representatives $P$ go to infinity in norm since $u(D)=0$. No big integral class can have bounded $y_P$-degree along a sequence of these points. In fact the proof of Proposition~\ref{core:pr:compact} up to the bound on $A^2P$ needs no lower bound on $b$, and $\Gamma$ is finite.
-
-The only remaining possible lattice points are on the opposite boundary ray. If that ray is rational take its primitive integral generator $E$. In the expansion $P=pD+qE$ one has $p\to\infty$, so $y_P(D)\le1/p\to0$. For each fixed $s>1$,
-\[
-            y_P(E)\ge u(E+sD)-s\,y_P(D).
-\]
-Choose $v>0$ so that $E+D-vA$ is big. By \eqref{core:free}, $u(E+sD)^3\ge3v^2(s-1) A^2D$. Taking the limit inferior first and then letting $s\to\infty$ gives $y_P(E)\to\infty$. This proves the claim.
-\end{proof}
-
-\begin{corollary}
-In rank two, to bound $b$ it suffices that on $\{b>B_0\}$ there is a locally constant nonzero integral covector whose evaluation on $P$ is bounded in absolute value on each component, with a bound allowed to depend on the component.
-\end{corollary}
-\begin{proof}
-In the only remaining case of Proposition~\ref{core:prop:two}, a whole terminal interval toward an irrational endpoint belongs to one component. Its covector is fixed and vanishes on the limiting ray after division by the norm of $P$. This is impossible for a nonzero integral covector in dimension two.
-\end{proof}
-
-Thus the final rank-two implication needs neither input \inp{B} nor compactness on the positive levels of $\tau$. In higher rank a rational hyperplane can contain an irrational ray. Section~\ref{core:sec:drgroup} uses the resulting extra direction in the dual space.
-
-\section{Guide to the geometric arguments}\label{intro:review}
+\section{How the three inputs fit together}\label{intro:review}
 
 \paragraph{Divisors.}
-For \inp{B}, cut a prime by a general high surface. A very negative self-intersection forces all maximal minors of a map given by polar forms to vanish to high order along the cut. This is Proposition~\ref{flat:prop:surface}. For \inp{A}, use a jet determinant over the complex numbers on a projective bundle over a product. Scaling one summand forces a single fibre monomial. Extra vanishing comes from thickening a section over the diagonal. This gives Proposition~\ref{flat:prop:nef} on nef divisors and then Lemma~\ref{flat:lem:eff}.
+For \inp{A}, a jet determinant on a projective bundle over a product gives a single fibre monomial by scaling one summand. Thickening a section over the diagonal increases its vanishing order. Proposition~\ref{flat:prop:nef} and Lemma~\ref{flat:lem:eff} turn this into effectivity. For \inp{B}, cut a prime by a general high-degree surface. A very negative self-intersection would force excessive vanishing of the maximal minors of a map of polar forms (Proposition~\ref{flat:prop:surface}). The resulting estimate controls the size of a neighborhood in the movable cone and the trilinear norm of each incident cubic.
 
-The metric argument uses two consequences of intersection theory. First, \inp{B} gives a ball in the movable interior and bounds the norm of the real cubic on each incident chamber. Second, if a nonzero class has zero square on even one marked model, one of its two signs belongs to $C$, by Proposition~\ref{fc:square}. The second fact is independent of \inp{B}.
+\paragraph{Two regimes for the metric.}
+At an ample point of $\M$ take the Ricci-flat metric in $P$, of volume $1/6$ and diameter $L$. For bounded $L$, Chapters~\ref{ch:pri}--\ref{ch:reallat} approximate $P$ by a rational class of bounded denominator. By \eqref{core:ball} this gives a big integral class of bounded degree. Thus $b(P)\to\infty$ forces $L\to\infty$.
 
-\paragraph{Periods.}
-For \inp{C} choose the Ricci-flat metric in each ample class $P\in\M$. The fixed Riemannian volume is $1/6$. If the diameter stays bounded, Theorem~\ref{reallat:th:approx} aims to approximate the K\"ahler class itself to fixed precision by a rational class of uniformly bounded denominator. This gives a big integral divisor class of bounded degree by \eqref{core:ball}. Consequently $b\to\infty$ requires the diameter to diverge. The integral functional is then constructed from a scale at which a ball in the manifold is close to a ball in four-dimensional Euclidean space.
-
-Let $\lambda_2^0$ be the least ordinary harmonic $L^2$ norm among integral two-classes nonzero modulo torsion with zero real cup square. When the set is empty put $\lambda_2^0=\infty$. The second fact and the Hodge formula give $\lambda_2^0\ge\sqrt{3/2}\,b(P)$. The polarized Hodge lattice in degree three is unchanged by the flops. In the simply connected case all of degree three is primitive, so the ordinary minimum $\lambda_3$ in that degree is a fixed positive number. The two estimates behave differently under changes of scale.
-
-\paragraph{Local tests.}
-If a closed integral $j$-form has bounded pointwise norm in length units $s$ and support in a ball of bounded radius in these units, its ordinary harmonic norm is at most
+At large diameter the key constraints are on the least harmonic norms $\lambda_2^0$ of nonzero integral two-classes of square zero and $\lambda_3$ of nonzero integral three-classes, always modulo torsion. Proposition~\ref{fc:square} and the Hodge formula give $\lambda_2^0\ge\sqrt{3/2}\,b(P)$. The third Hodge lattice is fixed by Section~\ref{core:sec:compact}. A closed integral $j$-form of bounded norm in length units $s$, supported in a ball of bounded radius in those units, has harmonic norm at most
 \[
-                    C\,\frac{\vol_g(B_s)^{1/2}}{s^j}.
+                    C\,s^{-j}\vol_g(B_s)^{1/2}.
 \]
-In dimension six, for $j=2$ this tends uniformly to zero as the diameter diverges at fixed total volume, by Lemma~\ref{reallat:le:small}. For $j=3$ one needs collapse at the scale $s$. This distinction accounts for the use of several scales. In a collapse our degree-two tests have zero square. For sums over a graph this follows from moving two bumps together on the product of the graph with itself in Lemma~\ref{sweep:T2}. At shrinking radii in the bounded diameter case we use the real cubic bound instead. The local argument at singular points is in Chapters~\ref{ch:pri}--\ref{ch:short2}, especially Lemma~\ref{short2:compactclass}.
+For $j=2$ this tends to zero uniformly in $s$ by Lemma~\ref{reallat:le:small}. For $j=3$ the same argument needs collapse at the test scale.
 
-\paragraph{Six lengths.}
-For a sequence of Ricci-flat metrics write
+\paragraph{The fourth length.}
+Chapter~\ref{ch:lengths} selects six lengths
 \[
-         L=\ell_1\ge\ell_2\ge\cdots\ge\ell_6>0,
-       \qquad \vol_g B_r(x)\asymp\prod_{a=1}^6\min(r,\ell_a)
+    L=\ell_1\ge\cdots\ge\ell_6>0,\qquad
+    \vol_g B_s(x)\asymp\prod_{a=1}^6\min(s,\ell_a).
 \]
-at typical points. Here $L$ is the diameter. Outside a set of arbitrarily small fixed volume fraction the comparison constants are uniform simultaneously in $r$ and the remaining centers. The lengths are determined only up to bounded factors. Chapter~\ref{ch:lengths} develops this description under a Ricci bound. Consecutive comparable lengths form a block after subselection. A block after $k$ longer lengths gives a product with $k$ lines and a compact factor on the scale of that block. Between separated lengths the typical limit is Euclidean.
+The comparison holds at all radii simultaneously outside an arbitrarily small fixed volume fraction. Group comparable lengths after taking a subsequence. At a block preceded by $k$ longer lengths the typical limit splits as $\R^k$ times a compact space. Between separated blocks it is Euclidean. For successive blocks $\ell_a\gg\ell_{a+1}$ means $\ell_a/\ell_{a+1}\to\infty$.
 
-\paragraph{Why the fourth length matters.}
-A bump in four coordinates defines an integral covector on the divisor lattice. For a positive period on the K\"ahler class we seek a complex four-plane at the scale of that bump. Theorem~\ref{gap4:th:gap} gives this plane and the separation
+The block containing $\ell_3$ has at most two preceding lengths. With two, Chapter~\ref{ch:frame} gives a translation quotient. With fewer, the period tests in Chapters~\ref{ch:five}--\ref{ch:sweep} handle dimensions five and four. In dimension three a horizontal complex line leaves one real direction whose rotation is vertical. Chapter~\ref{ch:nil} detects the lattice at the next scale through heat integrals. Chapters~\ref{ch:cyl3}--\ref{ch:flux3} use periods on polygons to constrain this lattice. Theorem~\ref{gap4:th:gap} assembles the cases and gives
 \[
-  \ell_4/\ell_5\to\infty,\qquad \ell_5\ell_6\to0 .
+    \ell_4\gg\ell_5,\qquad \ell_5\ell_6\to0 ,
 \]
-The common period $\tau$ is comparable to $\ell_5\ell_6$ and satisfies $\tau=o(L^{-2/5})$. Proposition~\ref{dominant:pr:dual} recovers it from ball volumes throughout the intermediate range.
+with a $J$-invariant real four-plane at intermediate scales.
 
-Consider the block containing $\ell_3$. At most two directions are longer. With two lines the parallel tensors give a full frame and the compact factor is a flat torus. With fewer lines the proof examines limits of real dimension three, four or five and a possible noncollapsed cylinder.
-
-\begin{itemize}
-\item In dimension five Chapters~\ref{ch:five}--\ref{ch:cyl} test the complex volume form using the orientation cover and a primitive on one thin band. In dimension four Chapter~\ref{ch:sweep} moves a four-dimensional bump to test the same form in degree three.
-\item In dimension three there is a complex horizontal line. The complex partner of its horizontal orthogonal direction is vertical, leaving a further normal complex line. Cyclic heat integrals in Chapter~\ref{ch:nil} detect the lattice of the next torus at scale $\ell_4$ in this splitting.
-\item Chapters~\ref{ch:ang}--\ref{ch:flux3} study periods along random polygons. For one angular direction a complex potential excludes a component in the remaining normal complex line. For several directions use the real potential of Chapter~\ref{ch:sweep} and a divergence identity for a plane of characters. Chapter~\ref{ch:sph} treats the cylinder.
-\end{itemize}
-
-\paragraph{From local classes to the group action.}
-Choose an intermediate scale continuously from smoothed ball volumes. The class of the four-dimensional bump up to sign is the same at a set of centers of probability tending to one. Proposition~\ref{lengths:profile} bounds the probability of a bad chart anywhere on a segment in terms of the failure probability at one random center. Nonzero pairing fixes the sign. At a rational wall the two small resolutions carry pullbacks of the same class on the metric completion downstairs. Exceptional divisors on a common resolution have zero pairing with that class. Local finiteness then permits passage to all internal walls. Chapter~\ref{ch:dominant} uses these facts to finish the verification of input C in Theorem~\ref{core:th:main}.
-\paragraph{Points requiring particular scrutiny.}
-For the dual argument check that the bound on an irrational face gives a norm estimate on the full space and that the final perturbation stays on the chosen level. Local exactness at a singular point in Theorem~\ref{short2:main} needs estimates uniform in moving centers. In collapsed limits, check the exceptional sets in Chapters~\ref{ch:cap} and~\ref{ch:lastdir}, the orientation cover in Chapter~\ref{ch:fivep}, and the first variation of cyclic heat integrals in Chapter~\ref{ch:nil}. The argument of Chapter~\ref{ch:flux3} needs capacity control in addition to almost everywhere convergence. Finally the centers in Theorem~\ref{gap4:th:gap} must avoid any prescribed negligible sets.
-
-\paragraph{Sources and conventions.}
-Several of the algebraic arguments were developed from the supplied working papers \cite{DegreeCones,ConeFurther,ConeResearch,FlopChains,RankTwoFlow}. Their precise contributions are indicated in the relevant chapters. The treatments of numerical semiampleness in \cite{OAI} and regularity of Ricci limits in \cite{arXiv-2610.41449} are particularly relevant to the two parts of the manuscript. The references identify working papers and preprints separately from published sources. Local notation, including choices of volume normalization and of signs for the vertical direction, is specified in each chapter. The symbol $\gg$ between positive lengths of a sequence means that their ratio tends to infinity where it denotes a gap between blocks.
+\paragraph{The functional.}
+A compactly supported bump in four coordinates pairs with divisors to give an integral covector. Chapter~\ref{ch:dominant} chooses a scale continuously from ball volumes, compares the covectors at different centers along segments and fixes their sign by positivity. At a rational wall both small resolutions use the same class on the metric completion of the contraction. Local finiteness extends the comparison to all internal walls. The resulting evaluation $\tau$ is comparable to $\ell_5\ell_6$ and controls the diameter, as required in \inp{C}.

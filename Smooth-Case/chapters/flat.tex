@@ -1,35 +1,13 @@
-\newcommand{\R}{\mathbb R}
-\newcommand{\Q}{\mathbb Q}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\C}{\mathbb C}
 \newcommand{\PP}{\mathbb P}
-\newcommand{\OO}{\mathcal O}
 \newcommand{\OOm}{\Omega^1}
 \newcommand{\cI}{\mathcal I}
-\newcommand{\cE}{\mathcal E}
-\newcommand{\cL}{\mathcal L}
-\newcommand{\Psef}{\operatorname{Psef}}
-\newcommand{\Amp}{\operatorname{Amp}}
-\newcommand{\Nef}{\operatorname{Nef}}
-\newcommand{\vol}{\operatorname{vol}}
-\newcommand{\Sym}{\operatorname{Sym}}
-\newcommand{\rk}{\operatorname{rk}}
-\newcommand{\SL}{\operatorname{SL}}
-\newcommand{\GL}{\operatorname{GL}}
-\newcommand{\SU}{\operatorname{SU}}
-\newcommand{\ch}{\operatorname{ch}}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\mult}{\operatorname{mult}}
 \newcommand{\HH}{\mathrm H}
-\newcommand{\id}{\mathrm{id}}
-\newcommand{\Pic}{\operatorname{Pic}}
-\newcommand{\Hom}{\operatorname{Hom}}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\ov}{\overline}
 
 \section{Symmetric differentials of small degree}\label{flat:sec:high}\label{flat:S2}
 
-Let $X$ be a smooth simply connected complex projective threefold with $K_X\sim0$. This chapter concerns inputs A and B of Chapter~\ref{ch:intro}. For B we allow $X$ to vary. We use the general-flag and determinant arguments of \cite{DegreeCones,ConeFurther,RankTwoFlow}. For A we use the projective bundle over a product from \cite{OAI,ConeResearch}, with a determinant in characteristic zero. The bundles $\PP(E)$ parameterize one-dimensional quotients, and $\xi_E$ denotes the tautological class.
+Let $X$ be a smooth simply connected complex projective threefold with $K_X\sim0$. This chapter concerns inputs A and B of Chapter~\ref{ch:intro}. For B we allow $X$ to vary. For the general flags and determinants we draw on \cite{DegreeCones,ConeFurther}. For the binary cubic calculation in rank two see \cite[\S\S3, 7--9]{RankTwoFlow}. For A we use the projective bundle over a product from \cite{OAI,ConeResearch}, with a determinant in characteristic zero. The bundles $\PP(E)$ parameterize one-dimensional quotients, and $\xi_E$ denotes the tautological class.
 
 Fix an ample $P$ with $P^3=1$, and write $b=b(P)$ as in Chapter~\ref{ch:intro}. Until the prime estimate is proved, take $P$ on a rational ray. This is sufficient by continuity of $b$ and the strict inequalities for any proposed violation, tested on its given prime. All tensor exponents clear the relevant denominators. Write
 \[
@@ -43,10 +21,12 @@ For $E=\OOm_X$ or its dual, if a nonzero section of \(\Sym^d E\otimes B\) exists
 \end{lemma}
 
 \begin{proof}
-A nonzero morphism from a tensor power of \(\OOm_X\) to \(B\) is obtained by duality, using \(T_X\simeq\bigwedge^2\OOm_X\). The determinant of its image is pseudo-effective by Campana--P\u{a}un \cite[Theorem 1.3]{arXiv-1508.02456}, and the residual divisorial part is effective. Simple connectivity implies that a numerically trivial line bundle is trivial. The Ricci-flat metric has holonomy \(\SU(3)\), by the decomposition theorem and simple connectivity \cite{Bea,Yau}. The Bochner principle would give a nonzero invariant in a positive symmetric power of the standard representation or its dual, which is impossible.
+On any smooth marked model $Y$ the section extends from the common open set by Hartogs, since the complements have codimension at least two. Thus $B_Y^{-1}$ injects into the corresponding symmetric power on $Y$. For every ample $P$ on $Y$ the Ricci-flat metric \cite{Yau} induces a Hermitian--Einstein metric of slope zero on this bundle. Semistability gives $P^2B_Y\ge0$. By continuity $y_P(B)\ge0$ throughout $\mathcal M$. The minimization formula at the start of Section~\ref{core:sec:drray} now gives $B\in C$ by duality.
+
+If $B$ were numerically trivial it would be trivial by simple connectivity. Bochner would give a nonzero invariant in a positive symmetric power of the standard representation of $\SU(3)$ or its dual, impossible since $X$ has full $\SU(3)$ holonomy \cite{Bea,Yau}.
 \end{proof}
 
-Choose a fixed smooth flag \(X\supset S\supset C\) cut by two general members of \(|lP|\) with \(l\) sufficiently large and divisible, so \(E|_C\) is semistable of degree zero. This follows by restriction \cite{Fle} from semistability for $P^2$ given by the Ricci-flat metric.
+Choose a fixed smooth flag \(X\supset S\supset C\) cut by two general members of \(|lP|\) with \(l\) sufficiently large and divisible, so \(E|_C\) is semistable of degree zero. This follows by applying the restriction theorem \cite[(1.1)--(1.2)]{Fle} to the slope-zero bundle above, with a fixed integral polarization on the ray of $P$.
 
 On \(C\) tensor operations preserve semistability in characteristic zero, as does finite pullback. In particular \(\xi_E\) is nef on $\PP_C(E|_C)$.
 
@@ -227,15 +207,15 @@ To identify the rational hull of the closed cone with the effective cone we need
 On a smooth simply connected complex projective threefold \(X\) with \(K_X\sim0\), every nef Cartier divisor \(L\) is semiample.
 \end{proposition}
 
-Numerical triviality is clear by simple connectivity and bigness by base point freeness. If the nef reduction has dimension one or two, apply Chaudhuri \cite[Theorem 2 and Corollary 3]{Ch} with \(K_X=0\), using surface results \cite[Corollary C]{arXiv-1808.00438}. Numerical semiampleness is enough since numerical equivalence implies rational linear equivalence on \(X\). It remains to exclude a non-big nef class of maximal nef dimension. Thus for a contradiction assume
+Numerical triviality is clear by simple connectivity and bigness by base point freeness. If the nef reduction has dimension one or two, apply Chaudhuri \cite[Corollary~3(1) and the sentence following Corollary~3]{Ch} with \(K_X=0\), using \cite[Corollary~C]{arXiv-1808.00438} in dimension two. Numerical semiampleness is enough since numerical equivalence implies rational linear equivalence on \(X\). It remains to exclude a non-big nef class of maximal nef dimension. Thus for a contradiction assume
 \begin{equation}\label{flat:eq:maxnef}
  L\not\equiv0,\qquad L^3=0,\qquad
              LC>0\ \text{on all curves through very general points}.
 \end{equation}
-In particular \(L\) has no effective multiple, by threefold log abundance applied to a small positive effective boundary. Fix an integral very ample \(A\). Put \(\nu=\max\{i:L^i A^{3-i}>0\}\in\{1,2\}\) and \(\ell(B)=L^\nu A^{2-\nu} B\).
+Fix an integral very ample \(A\). Put \(\nu=\max\{i:L^i A^{3-i}>0\}\in\{1,2\}\) and \(\ell(B)=L^\nu A^{2-\nu} B\).
 
 \begin{lemma}\label{flat:T25}\label{flat:lem:list}
-The primes with \(\ell(B)=0\) form a finite list \(\mathcal B\). Their real span does not contain \(L\).
+Under \eqref{flat:eq:maxnef}, the primes with \(\ell(B)=0\) form a finite list \(\mathcal B\). Their real span does not contain \(L\).
 \end{lemma}
 
 \begin{proof}
@@ -256,7 +236,7 @@ by integrality. On \(Z_L=\PP_{X\times X}(\OO(L_1)\oplus\OO(L_2))\) write \(M\) f
 \(\pi_*M^{1+j}=\sum_{a+b=j} L_1^a L_2^b\) and \(qL\le P\) in nef order.
 
 \begin{lemma}\label{flat:T26}\label{flat:lem:linejets}
-For large \(r\) one has \(\eps(H;z)>8\) at very general \(z\in Z_L\).
+Assume \eqref{flat:eq:maxnef} and fix $\lambda,q$ as above. For all sufficiently large \(r\) one has \(\eps(H;z)>8\) at very general \(z\in Z_L\).
 \end{lemma}
 
 \begin{proof}
@@ -332,7 +312,7 @@ Every integral pseudo-effective class on \(X\) has an effective multiple.
 \end{lemma}
 
 \begin{proof}
-Take an integral representative \(D\) and a very ample \(A\). For each prime \(E\) let \(s_j=\sigma_E(jD+A)\) be the asymptotic fixed order. By Lemma~\ref{flat:lem:big}, \(s_j\in m^{-1}\Z\) for \(m=\operatorname{lcm}(1,\ldots,3^{\rho-1})\), and at most \(\rho-1\) primes occur at any step. The supports are nested by convexity and \(s_0=0\). The differences \(s_{j+1}-s_j\) are nondecreasing and bounded above, since \(s_j=O(j+1)\) by intersection with \(A^2\). Thus these differences are eventually constant. Their limiting values are \(\lim_j s_j/j=\sigma_E(D)\) by the definition of the boundary decomposition \cite{Nak}. Hence \(mN_\sigma(D)\) is integral effective, and \(mP_\sigma(D)\) is integral in the closed movable cone by passing to the limit. 
+Take an integral representative \(D\) and a very ample \(A\). For each prime \(E\) let \(s_j=\sigma_E(jD+A)\) be the asymptotic fixed order. By Lemma~\ref{flat:lem:big}, \(s_j\in m^{-1}\Z\) for \(m=\operatorname{lcm}(1,\ldots,3^{\rho-1})\), and at most \(\rho-1\) primes occur at any step. The supports are nested by convexity and \(s_0=0\). The differences \(s_{j+1}-s_j\) are nondecreasing and bounded above, since \(s_j=O(j+1)\) by intersection with \(A^2\). Thus these differences are eventually constant. Their limiting values are \(\lim_j s_j/j=\sigma_E(D)\) by the definition of the boundary decomposition \cite[Chapter~III, \S1]{Nak}. Hence \(mN_\sigma(D)\) is integral effective, and \(mP_\sigma(D)\) is integral in the closed movable cone by passing to the limit.
 
 Any integral $U$ in the closed movable cone can be made nef. If $U$ is not nef on $Y$, move toward $U+\delta A_Y$ for ample $A_Y$ and $\delta>0$ small. The first facet crossed from a general ample point has departing labels \(\beta\) with \(\beta(U)<0\). This flop decreases \(k_Y(U)\) by at least two. This nonnegative integer cannot decrease indefinitely by Lemma~\ref{core:le:envelope}. Proposition~\ref{flat:prop:nef} gives an effective multiple on the nef model, which transfers by strict transform. Apply this to \(mP_\sigma(D)\) and add back the fixed part.
 \end{proof}

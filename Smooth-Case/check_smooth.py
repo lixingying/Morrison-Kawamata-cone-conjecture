@@ -1014,7 +1014,8 @@ check("excess beyond two after solving for the root",
 check("discriminant in the center direction", -4*(-3*yyq**2)**3-27*zzq**2,
       27*(4*yyq**6-zzq**2))
 
-# 7.12 and 7.18-21. Write h for the normalized radius and t=(1-gamma)/2.
+# 7.12 and the previous two-step proof of 7.20. See the last tests for the revision.
+# Write h for the normalized radius and t=(1-gamma)/2.
 t7,h7=symbols("t7 h7")
 def stein7(a):
     return F(a,4)*h7**2-F(a**3,56)
@@ -1562,6 +1563,49 @@ check("relative correction orders in the gluing example",
       (1+tmod7**4*b17)*(1+tmod7**4*b27)*(1+tmod7**4*b37)
        -1-tmod7**4*(b17+b27+b37),
       tmod7**8*(b17*b27+b27*b37+b17*b37+tmod7**4*b17*b27*b37))
+
+# In the joint selection any sufficiently small epsilon works. One
+# convenient choice is epsilon=1-gamma, with strict margin for gluing.
+g_joint, a_joint, b_joint = symbols("g_joint a_joint b_joint")
+p_joint = 3 - (3-g_joint)*g_joint
+check("joint choice has exponent above one for 0 < gamma < 1",
+      p_joint-1,(1-g_joint)*(2-g_joint))
+check("weighted error at the smaller ball after raising to gamma",
+      (3-g_joint)*g_joint+p_joint-3)
+check("closed margin after recentering at distance less than four radii",
+      4+8*F(1,2),8)
+# With e=t^a, gamma=a/b, H=r^2 t^b. The conversion factor has exponent b-a.
+check("normalization by the error after clearing the gamma denominator",
+      b_joint-(b_joint-a_joint),a_joint)
+
+# Corollary 9.10 and Lemma 25.3. Test the intrinsic lengths on exact
+# products, including repeated factors. Between breakpoints each ratio
+# is a monomial, so evaluating at the breakpoints suffices. Multiplying
+# over a finite sample clears the root in the geometric mean.
+def test_profile_lengths():
+    from math import prod
+    from itertools import combinations_with_replacement
+
+    for lengths in combinations_with_replacement((F(1,17), F(2,3), F(1), F(4)), 6):
+        lengths = lengths[::-1]
+        ratios = [max(prod(min(t,b) for b in lengths) / t**k for t in lengths)
+                  for k in range(7)]
+        if any(ratios[k] != prod(lengths[k:]) for k in range(7)):
+            raise ArithmeticError("maximum of the product profile")
+        if ratios[3]/ratios[5] != lengths[3]*lengths[4]:
+            raise ArithmeticError("fourth scale")
+    checks.append("ratios and the fourth scale on all 84 six-factor profiles")
+    # A mixture of profiles need not itself be a single product.
+    profiles = [(6,5,3,2,1,1),(6,6,6,2,2,1),(6,3,3,3,3,3)]
+    powers = [prod(max(F(prod(min(t,b) for b in row),t**k) for t in row)
+                   for row in profiles) for k in range(7)]
+    recovered = [a/b for a,b in zip(powers,powers[1:])]
+    if recovered != sorted(recovered,reverse=True):
+        raise ArithmeticError("ordered successive ratios")
+    check("fourth scale after geometric averaging",
+          recovered[3]*recovered[4],prod(row[3]*row[4] for row in profiles))
+
+test_profile_lengths()
 
 if __name__ == "__main__":
     for i, name in enumerate(checks,1):

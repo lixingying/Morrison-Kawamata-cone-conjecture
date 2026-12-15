@@ -42,7 +42,7 @@
 \newcommand{\notetitle}[3]{%
 \thispagestyle{plain}
 {\sffamily\raggedright
-{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill DECEMBER 2026\par}
+{\small\color{sea}\bfseries MORRISON--KAWAMATA\quad\textcolor{quiet}{#1}\hfill 15 DECEMBER 2026\par}
 \vspace{.9em}\textcolor{cloud}{\rule{\textwidth}{.85pt}}\par
 \vspace{2.3ex}
 {\fontsize{24}{27}\selectfont\color{ink}\bfseries #2\par}
@@ -59,23 +59,15 @@
 \newcommand{\Pic}{\operatorname{Pic}}
 \newcommand{\Hom}{\operatorname{Hom}}
 \newcommand{\Aut}{\operatorname{Aut}}
-\newcommand{\Mov}{\operatorname{Mov}}
-\newcommand{\PsAut}{\operatorname{PsAut}}
-\newcommand{\Proj}{\operatorname{Proj}}
 
 \newcommand{\VV}{\mathcal V}
-\newcommand{\BB}{\mathcal B}
 \newcommand{\sm}{\mathrm{sm}}
 \newcommand{\CS}{\mathcal C_{\sm}}
 \begin{document}
 \notetitle{APPLICATION}{Smooth log canonical targets\\of minimal threefolds}{A reduction of Question 1.5 of Li and Li in dimension three}
 
 \noindent
-Let $X$ be a smooth complex projective threefold with $K_X$ nef. As in \cite[Question~1.5]{arXiv-2609.03305}, let $\CS(X)$ be the set of isomorphism classes of smooth varieties $Y$ obtained as log canonical models
-\[
-                 X\dashrightarrow Y=\Proj R(X,K_X+\Delta)
-\]
-of klt pairs with $\Delta\ge0$ and $K_X+\Delta$ $\Q$-Cartier. The marking and the boundary are forgotten. The target may have any dimension.
+Let $X$ be a smooth complex projective threefold with $K_X$ nef. Following Li and Li \cite[Question~1.5 and \S2, pp.~3--5]{arXiv-2609.03305}, write $\CS(X)$ for the isomorphism classes of smooth targets of ample models of $K_X+\Delta$ for klt pairs $(X,\Delta)$ with $\Delta\ge0$ real. We forget the boundary and the map. The target may have any dimension.
 
 \begin{theorem}\label{q:main}
 If $\kappa(X)>0$, then $\CS(X)$ is finite. The same conclusion holds if $\kappa(X)=0$ and some finite \'etale cover has positive irregularity.
@@ -91,12 +83,23 @@ This is a proposed argument for review. Theorem~\ref{q:main} is independent of t
 \paragraph{The difficulty.}
 For a surface target one can first obtain finitely many possibilities for its function field, up to birational symmetries of $X$. This leaves the choice of a smooth compact model of the field. We dominate all such models by one smooth surface $W$. The coefficients of $\Delta$ bound the degrees of the exceptional curves against the pullback of a polarization from the canonical base. When that base is a curve, the pullback has square zero. In the genus-one case the degree bound alone could still allow infinitely many sections. Translations on the generic fibre give the extra identifications needed on $W$.
 
-\clearpage
+\Needspace{8\baselineskip}
 \section{The canonical base and the birational targets}
 
-We use threefold minimal model theory, including termination and log abundance, as well as the cone theorem and negativity lemma \cite{KM}. Let $f:X\to S$ be the canonical contraction. Thus $S$ is normal, the fibres are connected, $\dim S=\kappa(X)$ and $K_X\sim_\Q f^*H$ with $H$ an ample effective $\Q$-Cartier divisor on $S$, with $H=0$ when $S$ is a point. Put $D=f^*H+\Delta$.
+\paragraph{Reduction to rational boundaries.}
+Take an ample model with resolution $p:W\to X$, $q:W\to Y$, where $q$ is a contraction. The defining conditions are
+\[
+ p^*(K_X+\Delta)=q^*A+E+\sum_l t_l\operatorname{div}(f_l),\qquad E\ge0,
+ \qquad B\ge E\quad(B\in|p^*(K_X+\Delta)|_\R),
+\]
+with $A$ ample. Fix the supports of $\Delta,E$, the functions $f_l$ and a finite Cartier presentation of $A$. The equality is a rational affine system in the coefficients. The positive coefficients of the two effective divisors stay positive in a small neighborhood, and ampleness and klt are open there. A rational box in affine coordinates expresses the solution as a convex combination of rational solutions in this neighborhood, with positive weights.
 
-We record the following facts about a target $Y$. A good minimal model for the pair gives a birational contraction $X\dashrightarrow T$ followed by a morphism $T\to Y$ with connected fibres. On $T$, the transformed adjoint divisor is the pullback of an ample $\Q$-divisor up to $\Q$-linear equivalence. Consequently
+Each constituent retains the fixed-part inequality. If a representative for one had a deficit at a prime $F$, choose for each other constituent $j$ the divisor $E_j$ plus the pullback of a general member of $|mA_j|$ divided by $m$ for $m$ sufficiently divisible. It has exactly the coefficient of $E_j$ at $F$, since the member can avoid containing $q(F)$. The weighted sum would violate the original inequality. Thus the same map and target occur for a rational boundary. For such a constituent all sufficiently divisible complete systems upstairs are $mE_j+q^*|mA_j|$, up to the principal identification, by the inequality and $q_*\mathcal O_W=\mathcal O_Y$. Hence $Y$ is the Proj of the adjoint ring.
+
+\paragraph{Canonical base.}
+Corrected log abundance \cite[Theorem~1.1]{KMM} first gives a free multiple of $K_X$ itself. Let $f:X\to S$ be the canonical contraction. Thus $S$ is normal, the fibres are connected, $\dim S=\kappa(X)$ and $K_X\sim_\Q f^*H$ with $H$ an ample effective $\Q$-Cartier divisor on $S$, with $H=0$ when $S$ is a point. Put $D=f^*H+\Delta$.
+
+From now on take $\Delta$ rational. The effective adjoint admits a good minimal model by threefold termination \cite[Corollary~1.11(iii)]{BS} and \cite[Theorem~1.1]{KMM}. This gives a birational contraction $X\dashrightarrow T$ followed by a morphism $T\to Y$ with connected fibres. On $T$, the transformed adjoint divisor is the pullback of an ample $\Q$-divisor up to $\Q$-linear equivalence. Consequently
 \[
               \C(S)\subset F:=\C(Y)\subset\C(X),
 \]
@@ -104,15 +107,15 @@ where $F$ is algebraically closed in $\C(X)$. The first inclusion follows by add
 
 In proving Theorem~\ref{q:main} assume $\kappa(X)>0$. A point target is impossible and a curve target must have $\kappa(X)=1$ and $F=\C(S)$, since $\C(S)$ is algebraically closed in $\C(X)$. Thus in the latter case $Y\simeq S$.
 
-Suppose $\dim Y=3$. The map $X\dashrightarrow Y$ is a birational contraction. On a common resolution $p:V\to X$, $q:V\to Y$ the divisor $p^*K_X-q^*K_Y$ is $q$-exceptional and $q$-nef. It is nonpositive by negativity. Any divisor contracted from $X$ to $Y$ would have strictly positive coefficient by terminality of $Y$. Thus the map is small and $K_Y$ is movable, by strict transform of a free multiple of $K_X$.
+Suppose $\dim Y=3$. The map $X\dashrightarrow Y$ is a birational contraction. On a common resolution $p:V\to X$, $q:V\to Y$ the divisor $p^*K_X-q^*K_Y$ is $q$-exceptional and $q$-nef. It is nonpositive by \cite[Lemma~3.39]{KM}. Any divisor contracted from $X$ to $Y$ would have strictly positive coefficient by terminality of $Y$. Thus the map is small and $K_Y$ is movable, by strict transform of a free multiple of $K_X$.
 
-If $K_Y$ were not nef, take a $K_Y$-negative rational curve with normalization $u:\PP^1\to Y$. Smoothness gives
+If $K_Y$ were not nef, the cone theorem \cite[Theorem~3.7]{KM} would give a $K_Y$-negative rational curve with normalization $u:\PP^1\to Y$. Smoothness gives
 \[
   \dim_{[u]}\Hom(\PP^1,Y)\ge\chi(\PP^1,u^*T_Y)=3-K_Y\cdot u_*[\PP^1]>3
 \]
 by the tangent and obstruction spaces of maps. The maps with the same image near $u$ have dimension three, since the degree against an ample divisor is fixed. Thus the images move and cover at least a divisor. This contradicts movability, since every member of a divisible pluricanonical system must contain them. Therefore $Y$ is a minimal model of $X$. There are only finitely many by \cite[Theorem~4.5]{arXiv-alg-geom-9701006}, also \cite[Corollary~1.7]{Li}.
 
-\clearpage
+\Needspace{8\baselineskip}
 \section{Choosing finitely many surface fields}\label{q:fields}
 
 Suppose $\dim Y=2$. If $\kappa(X)=2$, then $F=\C(S)$ by algebraic closedness in $\C(X)$. If $\kappa(X)=1$, write $k=\C(S)$ and $U=X_\eta$ for the smooth geometrically integral generic fibre. This is a projective surface with $K_U\sim_\Q0$.
@@ -125,12 +128,12 @@ The field $F$ is the field over $k$ generated by ratios of same-degree sections 
 
 Choose a divisible multiple of $D|_U$ whose sections give this field. Its moving part $M$ is nef. It is nonzero numerically and has square zero, since bigness would give a field of transcendence degree two over $k$. Two general members have no common components and zero intersection, so $|M|$ is free. Its Stein factorization gives a morphism $p:U\to B$ to a smooth geometrically integral curve with $k(B)=F$. Here we use algebraic closedness of $F$ in $k(U)$.
 
-By the cone conjecture for surfaces over fields of characteristic zero \cite[Theorem~2.1 and Remark~2.2]{arXiv-alg-geom-9701006}, \cite[Theorem~1.9]{arXiv-2405.20899}, a rational polyhedral cone in the effective nef cone suffices up to $\Aut_k(U)$. Each nef isotropic ray is extremal by the Hodge index theorem. Thus there are only finitely many possible rays of $M$ up to this action. Each ray determines the contraction, since it determines the curves contracted after base change to an algebraic closure. This proves the lemma.
+Apply the surface cone theorem over $k=\C(S)$ to the smooth projective $U$ with $K_U\sim_\Q0$ \cite[Theorem~2.1 and Remark~2.2]{arXiv-alg-geom-9701006}. The covering of the effective nef cone by translates of a rational polyhedral cone uses $\Aut_k(U)$, as required for maps over $S$. Each nef isotropic ray is extremal by the Hodge index theorem. Thus there are only finitely many possible rays of $M$ up to this action. Each ray determines the contraction, since it determines the curves contracted after base change to an algebraic closure. This proves the lemma.
 \end{proof}
 
 Every member of $\Aut_k(U)$ induces a birational self-map of $X$ over $S$. It is small since $X$ is minimal \cite{arXiv-0704.1013}. Hence we can fix one of the fields by transforming all divisors and spaces of sections under this correspondence. It fixes $f^*H$. We use only the coefficients of the transformed boundary, which still belong to $[0,1)$, and the statements about sections and prime divisors in Section~1. All pass across a small map. No preservation of klt singularities of the transformed pair is needed.
 
-\clearpage
+\Needspace{8\baselineskip}
 \section{One surface dominating all the targets}
 
 Fix $F$. For each prime $P$ on $X$ such that $\ord_P|_F$ is nonzero, write
@@ -150,7 +153,7 @@ Each extra $v$ is divisorial. The residue field of $\ord_P$ has transcendence de
 By Section~1 the valuation of every curve on $Y$ belongs to $\VV$. If the graph of $W\dashrightarrow Y$ had a positive-dimensional fibre over $W$, its projection to $Y$ would contain a curve having centre a point on $W$. This is impossible. The graph projects finitely and birationally onto the normal surface $W$, proving the assertion.
 \end{proof}
 
-\clearpage
+\Needspace{8\baselineskip}
 \section{The degree bound}\label{q:degree}
 
 Write $L=\pi^*H$, a fixed nef $\Q$-divisor on $W$. For each target $Y$ put
@@ -179,7 +182,7 @@ If $C$ is the strict transform of a curve on $Y$, choose $P$ outside the fixed p
 
 A birational morphism of smooth surfaces is a sequence of point blowups. Every exceptional prime is smooth rational with $-\rho(W)\le C^2\le-1$, since each blowup after the first appearance can lower its square by at most one \cite{Stacks}. The curves whose valuations are outside $\VV$ form a fixed finite set. Thus $L\cdot C$ is uniformly bounded for \emph{all} exceptional curves.
 
-\clearpage
+\Needspace{8\baselineskip}
 \section{Counting the exceptional curves}\label{q:count}
 
 A birational contraction of $W$ to a normal surface is determined up to isomorphism of the target by the set of contracted curves. Indeed each contraction is constant on the connected fibres of the other if the sets agree. It suffices to bound the number of possible sets up to automorphisms of $W$.
@@ -202,7 +205,7 @@ In the remaining case $B$ has genus one. It suffices to have a group of automorp
 \]
 by negative definiteness of the exceptional intersection matrix. The bound on $G\cdot C$ is preserved. Apply the lattice observation with $\langle G,C_*\rangle$, which contains a positive vector since $G\cdot C_*>0$. This proves finiteness of the possibilities for the entire configuration once one horizontal member has been chosen.
 
-\clearpage
+\Needspace{8\baselineskip}
 \section{Translations of a genus-one generic fibre}\label{q:trans}
 
 Assume $B$ has genus one and put $E=\Pic^0(B)$. The curve $B$ is a torsor under $E$ over $k$. A section of $B$ over $k$ is not required.
@@ -220,7 +223,7 @@ Start with a relatively minimal smooth projective surface model $W_0$ of $B$ ove
 The translations therefore act on $W_0$. At each step blow up the finite invariant set of point centres of the valuations in $\VV$ still missing. This terminates as in Lemma~\ref{q:dom}, giving the desired $W$.
 \end{proof}
 
-\clearpage
+\Needspace{8\baselineskip}
 \section{The lattice of multisections}
 
 \begin{lemma}\label{q:orbits}
@@ -246,11 +249,11 @@ The numerical span of such components is generated by $G$ and the components of 
 There are finitely many fields to consider by Lemma~\ref{q:field} and Section~\ref{q:fields}. For each, the degree bounds of Section~\ref{q:degree} and the configuration argument of Section~\ref{q:count} apply. Lemma~\ref{q:orbits} supplies the missing genus-one case. The targets of other dimensions were treated in Section~1.
 \end{proof}
 
-\clearpage
+\Needspace{8\baselineskip}
 \section{The case of Kodaira dimension zero}
 
 \begin{proof}[Completion of Theorem~\ref{q:main} and proof of Corollary~\ref{q:conditional}]
-By threefold abundance only $\kappa(X)=0$ remains, so $K_X\sim_\Q0$. If some finite \'etale cover has positive irregularity, \cite[Corollary~1.5(a)]{arXiv-2501.10239} gives the effective movable cone conjecture directly. Otherwise $\pi_1(X)$ is finite by the Beauville--Bogomolov decomposition \cite{Bea}. Its universal cover is smooth and projective, with trivial canonical bundle since a torsion line bundle on a simply connected variety is trivial. Apply the hypothesis of Corollary~\ref{q:conditional} there. By the equivalence with the effective cone assertion \cite[Theorem~1.4]{arXiv-2406.07307} and finite quotient descent \cite[Proposition~9]{Red} we obtain the effective movable cone conjecture for $X$.
+By threefold abundance only $\kappa(X)=0$ remains, so $K_X\sim_\Q0$. If some finite \'etale cover has positive irregularity, \cite[Corollary~1.5(a)]{arXiv-2501.10239} gives the effective movable cone conjecture directly. Otherwise $\pi_1(X)$ is finite by the Beauville--Bogomolov decomposition \cite{Bea}. Its universal cover is smooth and projective, with trivial canonical bundle since a torsion line bundle on a simply connected variety is trivial. Apply the hypothesis of Corollary~\ref{q:conditional} there. By the equivalence with the effective cone assertion \cite[Theorem~1.4]{arXiv-2406.07307} and finite quotient descent \cite[Proposition~10]{Red} we obtain the effective movable cone conjecture for $X$.
 
 By \cite[Theorem~1.4]{arXiv-2406.07307} the projective $\Q$-factorial small modifications are finite up to isomorphism and their effective nef cones have rational polyhedral fundamental domains under automorphisms.
 
@@ -266,11 +269,11 @@ On each of the finitely many models move the nef class of this transform into a 
 \end{proof}
 
 In this last case alone the argument also gives finiteness for singular targets. In positive Kodaira dimension, smoothness of the target enters both the minimality argument in dimension three and the control of the exceptional curves in dimension two.
-\clearpage
+\Needspace{10\baselineskip}
 
 \begin{thebibliography}{99}\small\raggedright
 
-\bibitem{Red} \emph{Reduction to the smooth simply connected case in dimension three}, companion research note, Proposition~9.
+\bibitem{Red} \emph{Reduction to the smooth simply connected case in dimension three}, companion research note, Proposition~10.
 
 \bibitem{Bea} A. Beauville, \emph{Variétés kählériennes dont la première classe de Chern est nulle}, J. Differential Geom. 18 (1983), 755--782.
 
@@ -284,13 +287,15 @@ In this last case alone the argument also gives finiteness for singular targets.
 
 \bibitem{arXiv-alg-geom-9701006} Y. Kawamata, \emph{On the cone of divisors of Calabi--Yau fiber spaces}, \href{https://arxiv.org/abs/alg-geom/9701006}{arXiv:alg-geom/9701006}.
 
+\bibitem{BS} C. Birkar and V. V. Shokurov, \emph{Mld's vs thresholds and flips}, \href{https://arxiv.org/abs/math/0609539}{arXiv:math/0609539}.
+
+\bibitem{KMM} S. Keel, K. Matsuki and J. McKernan, \href{https://mathweb.ucsd.edu/~jmckerna/Papers/abu.pdf}{\emph{Log abundance theorem for threefolds}}, Duke Math. J. 75 (1994), 99--119, with the correction by the same authors, Duke Math. J. 122 (2004), 625--630. See also \href{https://arxiv.org/abs/math/0302360}{K. Matsuki's correction preprint}, pp.~1--2 and Theorem~6.3.
+
 \bibitem{KM} J. Kollár and S. Mori, \emph{Birational geometry of algebraic varieties}, Cambridge Univ. Press, 1998.
 
 \bibitem{arXiv-2609.03305} X. Li and Z. Li, \emph{Log canonical models of a fixed variety with varying boundaries}, \href{https://arxiv.org/html/2609.03305v2}{arXiv:2609.03305v2}.
 
 \bibitem{Stacks} The Stacks Project, \href{https://stacks.math.columbia.edu/tag/0C5Q}{\emph{Factorization birational maps}}, Lemma~54.17.1.
-
-\bibitem{arXiv-2405.20899} F. Xu, \href{https://arxiv.org/html/2405.20899v3}{\emph{On the cone conjecture for pairs of large Kodaira dimension}}.
 
 \bibitem{arXiv-2501.10239} F. Xu, \href{https://arxiv.org/html/2501.10239v2}{\emph{On finiteness of fiber space structures of klt Calabi--Yau pairs in dimension 3}}.
 

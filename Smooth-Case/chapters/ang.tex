@@ -1,95 +1,11 @@
-\newcommand{\R}{\mathbb R}
-\newcommand{\Q}{\mathbb Q}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\C}{\mathbb C}
-\newcommand{\PP}{\mathbb P}
-\newcommand{\OO}{\mathcal O}
-\newcommand{\OOm}{\Omega^1}
-\newcommand{\cI}{\mathcal I}
-\newcommand{\cE}{\mathcal E}
-\newcommand{\cL}{\mathcal L}
-\newcommand{\Psef}{\operatorname{Psef}}
-\newcommand{\Amp}{\operatorname{Amp}}
-\newcommand{\Nef}{\operatorname{Nef}}
-\newcommand{\vol}{\operatorname{vol}}
-\newcommand{\Sym}{\operatorname{Sym}}
-\newcommand{\rk}{\operatorname{rk}}
-\newcommand{\SL}{\operatorname{SL}}
-\newcommand{\GL}{\operatorname{GL}}
-\newcommand{\SU}{\operatorname{SU}}
-\newcommand{\ch}{\operatorname{ch}}
-\newcommand{\ord}{\operatorname{ord}}
-\newcommand{\mult}{\operatorname{mult}}
-\newcommand{\HH}{\mathrm H}
-\newcommand{\id}{\mathrm{id}}
-\newcommand{\Pic}{\operatorname{Pic}}
-\newcommand{\Hom}{\operatorname{Hom}}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\ov}{\overline}
-\newcommand{\dd}{\mathrm d}
-\newcommand{\dc}{\mathrm d^c}
-\newcommand{\dvol}{\dd\mathrm{vol}}
-\newcommand{\Lip}{\operatorname{Lip}}
-\newcommand{\supp}{\operatorname{supp}}
-\newcommand{\T}{\mathbb T}
-\newcommand{\loc}{\mathrm{loc}}
-\newcommand{\diam}{\operatorname{diam}}
-\newcommand{\RCD}{\mathrm{RCD}}
-\newcommand{\Div}{\operatorname{div}}
-\newcommand{\Hess}{\operatorname{Hess}}
 \newcommand{\MF}{\mathcal M}
-\newcommand{\av}{\operatorname{av}}
-\newcommand{\ph}{\Phi}
-\newcommand{\gi}{\gamma_i}
-\newcommand{\HHH}{\mathcal H}
 \newcommand{\pr}{\operatorname{pr}}
-\newcommand{\Rm}{\mathrm{Rm}}
-\newcommand{\dist}{\operatorname{dist}}
-\newcommand{\ip}[2]{\langle #1,#2\rangle}
-\newcommand{\osc}{\operatorname{osc}}
-\newcommand{\oscB}{\operatorname{osc}}
-\newcommand{\Ric}{\mathrm{Ric}}
-\newcommand{\volm}{\mathrm{vol}}
-\newcommand{\Mcal}{\mathcal M}
-\newcommand{\scal}[2]{(#1)^{-1}#2}
-\newcommand{\dmu}{\dd\mu}
-\newcommand{\dnu}{\dd\nu}
-\newcommand{\tr}{\operatorname{tr}}
-\newcommand{\dm}{\dd\mathfrak m}
-\newcommand{\m}{\mathfrak m}
-\newcommand{\Test}{\mathrm{Test}}
-\newcommand{\HS}{\mathrm{HS}}
-\newcommand{\grad}{\nabla}
-\newcommand{\Lipb}{\mathrm{Lip}}
-\newcommand{\oscmean}{\operatorname{osc}_2}
-\newcommand{\diag}{\mathrm{diag}}
-\newcommand{\Tt}{\mathcal T}
-\newcommand{\Kk}{\mathcal K}
-\newcommand{\RR}{\mathcal R}
-\newcommand{\Ent}{\mathcal N}
-\newcommand{\mm}{\mathcal W}
-\newcommand{\GI}{\mathcal I}
-\newcommand{\LipX}{\mathrm{Lip}(X)}
-\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
 \newcommand{\Hor}{\mathcal U}
-\newcommand{\Ver}{\mathcal V}
 \newcommand{\Lin}{\mathcal L}
-\newcommand{\WW}{\mathcal W}
-\newcommand{\Ang}{\mathcal A}
 \newcommand{\Bun}{\mathcal B}
-\newcommand{\EE}{\mathcal E}
-\newcommand{\Torus}{\mathbb T}
-\newcommand{\zz}{\mathcal Z}
 \newcommand{\volor}{\mathrm{or}}
-\newcommand{\cP}{\mathcal P}
-\newcommand{\sys}{\operatorname{sys}}
-\newcommand{\dual}{^\flat}
-\newcommand{\dth}{\dd\vartheta}
 \newcommand{\RZ}{\mathbb R/\mathbb Z}
-\newcommand{\Iso}{\operatorname{Isom}}
 \newcommand{\HessA}{\mathsf H}
-\newcommand{\inj}{\operatorname{inj}}
-\newcommand{\fint}{\mathop{\rlap{\raise.20ex\hbox{\scriptsize$-$}}\!\int}\nolimits}
 
 \section{The obstruction}\label{ang:S1}
 
@@ -441,7 +357,7 @@ By Fubini fix a first vertex for which this holds after sampling $m_0+1$ further
 
 \end{proof}
 
-We record two details about differentiating \eqref{ang:eq:dev}. They are useful also for a local version of the construction.
+We will differentiate \eqref{ang:eq:dev} first on edges and then in the weak sense.
 \begin{lemma}\label{ang:T7}\label{ang:le:acl}
 On almost every edge, in a continuously transported basis, $F$ has an absolutely continuous version with derivative $\eta(\dot\gamma)$, agreeing at both endpoints with the chosen values.
 \end{lemma}
@@ -470,6 +386,18 @@ For the second assertion take a decreasing sequence $r\downarrow0$. In the teles
 Apply this bound to $u-v$ for every rational combination $v$ of the countable heat functions, taking $G=|\zeta-\dd v|$. Indeed path velocities in the frames have norm at most the metric speed. This follows from the upper gradient bound for those same combinations and inversion of the Gram matrix. At almost every point the differentials of the combinations are dense in the cotangent space. Approximating $\zeta$ pointwise now gives $\dd u=\zeta$.
 
 \end{proof}
+
+\paragraph{Weak divergence on a frame region.}
+Here is a local consequence used in both geometries. On a positive Gram margin of a test gradient frame write
+$\Delta v=\tr\Hess v+h\cdot\nabla v$ for the frame functions. Suppose an $L^2$ tangent field $Z$ is absolutely continuous along almost all edges in these frames, with intrinsic derivative $D_XZ$ at velocity $X$, and
+\[
+       |DZ|\le G|Z|+L,\qquad h,G,L\in L^2
+\]
+on each margin. Then against bounded Sobolev tests localized on the margin,
+\begin{equation}\label{ang:eq:weakdiv}
+                  \Div_{\m} Z=\tr DZ+h\cdot Z .
+\end{equation}
+Indeed set $Z_j=\psi(|Z|/j)Z$ with $\psi$ smooth, one on $[0,1]$ and zero on $[2,\infty)$. After a frame cutoff, the scalar products of $Z_j$ with the frame gradients have the Sobolev derivatives given by the metric rule and Lemma~\ref{ang:T8}. The derivative bounds for fixed $j$ are in $L^2$ by the displayed estimate and the frame Hessian bounds. Invert the Gram matrix and apply the product rule for divergence to this bounded expansion of $Z_j$. It gives \eqref{ang:eq:weakdiv} for $Z_j$, with the cutoff on the test. Now $Z_j\to Z$ in $L^2$, and $DZ_j\to DZ$ in $L^1$ by domination by $C(G|Z|+L)$.
 
 \section{A signed character}\label{ang:S7}
 Orient $\Hor$ by $(e,Je,\xi)$, $e$ unit in $\Lin$, and put $\nu=-J\xi$. For a character with orientation $b=o\otimes\lambda$ put
@@ -516,13 +444,5 @@ Consequently almost everywhere
             \omega_H(\nabla U_1,\nabla U_2)
                          =2w_0^2|\pr_{\WW}\lambda^*|^2 .
 \]
-The integral of the left side is zero. For heat functions this follows by passage from the smooth manifolds, where $J_i\nabla U_{1,i}$ is divergence free. The identity extends to $W^{1,2}$ by strong Sobolev approximation and the bounded norm of the horizontal K\"ahler form. Thus $\pr_{\WW}\lambda^*=0$ almost everywhere. The unique circle is normal to $\WW$ in rank one. In rank two $\lambda^*=0$ implies $\Pi_{\Ang}\nu=0$, so $\Ang=\WW$.
-\end{proof}
-
-\section{The real potential}\label{ang:real}
-\begin{corollary}\label{tube:T1}
-If also $\Lambda^0_{2,i}\to\infty$, there is a nonnegative nonconstant Lipschitz function $f$ on $X$ with $\dd f=\pm w\xi^\flat$ almost everywhere.
-\end{corollary}
-\begin{proof}
-Apply Theorem~\ref{sweep:T1} with $d=3$. The restriction $\omega_{\Hor}$ is the area form of $\Lin$. Hence the differential has the stated form and its norm is positive almost everywhere.
+The integral vanishes by \eqref{sweep:eq:stokes}, extended to $W^{1,2}$ by density since $\omega_H$ is bounded. Thus $\pr_{\WW}\lambda^*=0$ almost everywhere. The unique circle is normal to $\WW$ in rank one. In rank two $\lambda^*=0$ implies $\Pi_{\Ang}\nu=0$, so $\Ang=\WW$.
 \end{proof}

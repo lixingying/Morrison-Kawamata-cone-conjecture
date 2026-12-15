@@ -1,84 +1,4 @@
-\newcommand{\R}{\mathbb R}
-\newcommand{\Q}{\mathbb Q}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\C}{\mathbb C}
-\newcommand{\PP}{\mathbb P}
-\newcommand{\OO}{\mathcal O}
-\newcommand{\OOm}{\Omega^1}
-\newcommand{\cI}{\mathcal I}
-\newcommand{\cE}{\mathcal E}
-\newcommand{\cL}{\mathcal L}
-\newcommand{\Psef}{\operatorname{Psef}}
-\newcommand{\Amp}{\operatorname{Amp}}
-\newcommand{\Nef}{\operatorname{Nef}}
-\newcommand{\vol}{\operatorname{vol}}
-\newcommand{\Sym}{\operatorname{Sym}}
-\newcommand{\rk}{\operatorname{rk}}
-\newcommand{\SL}{\operatorname{SL}}
-\newcommand{\GL}{\operatorname{GL}}
-\newcommand{\SU}{\operatorname{SU}}
-\newcommand{\ch}{\operatorname{ch}}
-\newcommand{\ord}{\operatorname{ord}}
-\newcommand{\mult}{\operatorname{mult}}
-\newcommand{\HH}{\mathrm H}
-\newcommand{\id}{\mathrm{id}}
-\newcommand{\Pic}{\operatorname{Pic}}
-\newcommand{\Hom}{\operatorname{Hom}}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\ov}{\overline}
-\newcommand{\dd}{\mathrm d}
-\newcommand{\dc}{\mathrm d^c}
-\newcommand{\dvol}{\dd\mathrm{vol}}
-\newcommand{\Lip}{\operatorname{Lip}}
-\newcommand{\supp}{\operatorname{supp}}
-\newcommand{\T}{\mathbb T}
-\newcommand{\loc}{\mathrm{loc}}
-\newcommand{\diam}{\operatorname{diam}}
-\newcommand{\RCD}{\mathrm{RCD}}
-\newcommand{\Div}{\operatorname{div}}
-\newcommand{\Hess}{\operatorname{Hess}}
-\newcommand{\MF}{\mathcal M}
-\newcommand{\av}{\operatorname{av}}
-\newcommand{\ph}{\Phi}
-\newcommand{\gi}{\gamma_i}
-\newcommand{\HHH}{\mathcal H}
-\newcommand{\pr}{\operatorname{pr}}
-\newcommand{\Rm}{\mathrm{Rm}}
-\newcommand{\dist}{\operatorname{dist}}
-\newcommand{\ip}[2]{\langle #1,#2\rangle}
-\newcommand{\osc}{\operatorname{osc}}
-\newcommand{\oscB}{\operatorname{osc}}
-\newcommand{\Ric}{\mathrm{Ric}}
-\newcommand{\volm}{\mathrm{vol}}
-\newcommand{\Mcal}{\mathcal M}
-\newcommand{\scal}[2]{(#1)^{-1}#2}
-\newcommand{\dmu}{\dd\mu}
-\newcommand{\dnu}{\dd\nu}
-\newcommand{\tr}{\operatorname{tr}}
-\newcommand{\dm}{\dd\mathfrak m}
-\newcommand{\m}{\mathfrak m}
-\newcommand{\Test}{\mathrm{Test}}
-\newcommand{\HS}{\mathrm{HS}}
-\newcommand{\grad}{\nabla}
-\newcommand{\Lipb}{\mathrm{Lip}}
-\newcommand{\oscmean}{\operatorname{osc}_2}
-\newcommand{\diag}{\mathrm{diag}}
-\newcommand{\Tt}{\mathcal T}
-\newcommand{\Kk}{\mathcal K}
-\newcommand{\RR}{\mathcal R}
-\newcommand{\Ent}{\mathcal N}
-\newcommand{\mm}{\mathcal W}
-\newcommand{\GI}{\mathcal I}
-\newcommand{\LipX}{\mathrm{Lip}(X)}
-\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
-\newcommand{\fint}{\mathop{\rlap{\raise.20ex\hbox{\scriptsize$-$}}\!\int}\nolimits}
 \newcommand{\bB}{\mathcal B}
-\newcommand{\cG}{\mathcal G}
-\newcommand{\cD}{\mathcal D}
-\newcommand{\aE}{\mathcal E}
-\newcommand{\la}{\lambda}
-\newcommand{\capc}{\operatorname{Cap}}
-\newcommand{\mc}{\mathcal M}
 
 \section{Statement and conventions}\label{lastdir:sec:statement}\label{lastdir:S1}
 Let $(X,\dist,\m)$ be a compact $\RCD(0,N)$ space with probability measure, $N<\infty$, and essential dimension $d\ge 2$. Use the nonpositive Laplacian and denote the heat kernel based at $x$ by $p_t$. Write $w$ for the rectifiable density. At a Euclidean $d$-regular point $x$ put $\theta_r=\m(B_r(x))/(\omega_d r^d)$. Proposition~\ref{density:polynomial} bounds $w/\theta_{\sqrt t}$ by a fixed polynomial in $\dist(x,\cdot)/\sqrt t$, and this ratio tends to one in measure on every fixed multiple of the heat scale with ball probability. We allow $\theta_r\to0$.
@@ -108,7 +28,7 @@ The proof uses the fact that the trace of a symmetric endomorphism of a line det
 
 \section{Localization and estimates at the center}\label{lastdir:sec:est}\label{lastdir:S2}
 
-The entries of $G$ are locally bounded Sobolev functions by the harmonic gradient estimate and Bochner inequality \cite{arXiv-1407.0809,arXiv-1412.0441}. We take their precise representatives at points of mean square convergence to these values, which excludes at most a set of zero capacity \cite{arXiv-1703.00752}. We work on countably many smaller balls. By reordering the rows write $v=(f_1,\ldots,f_{d-1},u)=(f,u)$ where the Gram matrix $A$ of $\dd f$ has $A(x)>0$.
+The harmonic gradients are locally bounded by \cite[Theorem~2.32]{arXiv-2502.20998}. Localizing with cutoffs, the Bochner inequality and gradient product rule give $G_{ab}\in W^{1,2}_{\rm loc}\cap L^\infty_{\rm loc}$ \cite[Propositions~3.1.3 and~3.3.22(i), Corollary~3.3.9]{arXiv-1407.0809}. We take their precise representatives at points of mean square convergence to these values, which excludes at most a set of zero capacity \cite{arXiv-1703.00752}. We work on countably many smaller balls. By reordering the rows write $v=(f_1,\ldots,f_{d-1},u)=(f,u)$ where the Gram matrix $A$ of $\dd f$ has $A(x)>0$.
 
 We will use the following convention throughout. Take a bounded Lipschitz cutoff $\lambda$ supported in a smaller harmonic ball, equal to one on a neighborhood of the working center, with bounded Laplacian. Such cutoffs exist on $\RCD$ spaces \cite{arXiv-1405.2222}. Use
 \[

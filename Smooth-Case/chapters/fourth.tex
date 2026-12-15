@@ -1,84 +1,6 @@
-\newcommand{\R}{\mathbb R}
-\newcommand{\Q}{\mathbb Q}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\C}{\mathbb C}
-\newcommand{\PP}{\mathbb P}
-\newcommand{\OO}{\mathcal O}
-\newcommand{\OOm}{\Omega^1}
-\newcommand{\cI}{\mathcal I}
-\newcommand{\cE}{\mathcal E}
-\newcommand{\cL}{\mathcal L}
-\newcommand{\Psef}{\operatorname{Psef}}
-\newcommand{\Amp}{\operatorname{Amp}}
-\newcommand{\Nef}{\operatorname{Nef}}
-\newcommand{\vol}{\operatorname{vol}}
-\newcommand{\Sym}{\operatorname{Sym}}
-\newcommand{\rk}{\operatorname{rk}}
-\newcommand{\SL}{\operatorname{SL}}
-\newcommand{\GL}{\operatorname{GL}}
-\newcommand{\SU}{\operatorname{SU}}
-\newcommand{\ch}{\operatorname{ch}}
-\newcommand{\ord}{\operatorname{ord}}
-\newcommand{\mult}{\operatorname{mult}}
-\newcommand{\HH}{\mathrm H}
-\newcommand{\id}{\mathrm{id}}
-\newcommand{\Pic}{\operatorname{Pic}}
-\newcommand{\Hom}{\operatorname{Hom}}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\ov}{\overline}
-\newcommand{\dd}{\mathrm d}
-\newcommand{\dc}{\mathrm d^c}
-\newcommand{\dvol}{\dd\mathrm{vol}}
-\newcommand{\Lip}{\operatorname{Lip}}
-\newcommand{\supp}{\operatorname{supp}}
-\newcommand{\T}{\mathbb T}
-\newcommand{\loc}{\mathrm{loc}}
-\newcommand{\diam}{\operatorname{diam}}
-\newcommand{\RCD}{\mathrm{RCD}}
-\newcommand{\Div}{\operatorname{div}}
-\newcommand{\Hess}{\operatorname{Hess}}
-\newcommand{\MF}{\mathcal M}
-\newcommand{\av}{\operatorname{av}}
-\newcommand{\ph}{\Phi}
-\newcommand{\gi}{\gamma_i}
-\newcommand{\HHH}{\mathcal H}
-\newcommand{\pr}{\operatorname{pr}}
-\newcommand{\Rm}{\mathrm{Rm}}
-\newcommand{\dist}{\operatorname{dist}}
-\newcommand{\ip}[2]{\langle #1,#2\rangle}
-\newcommand{\osc}{\operatorname{osc}}
-\newcommand{\oscB}{\operatorname{osc}}
-\newcommand{\Ric}{\mathrm{Ric}}
-\newcommand{\volm}{\mathrm{vol}}
-\newcommand{\Mcal}{\mathcal M}
-\newcommand{\scal}[2]{(#1)^{-1}#2}
-\newcommand{\dmu}{\dd\mu}
-\newcommand{\dnu}{\dd\nu}
-\newcommand{\tr}{\operatorname{tr}}
-\newcommand{\dm}{\dd\mathfrak m}
-\newcommand{\m}{\mathfrak m}
-\newcommand{\Test}{\mathrm{Test}}
-\newcommand{\HS}{\mathrm{HS}}
-\newcommand{\grad}{\nabla}
-\newcommand{\Lipb}{\mathrm{Lip}}
-\newcommand{\oscmean}{\operatorname{osc}_2}
-\newcommand{\diag}{\mathrm{diag}}
-\newcommand{\Tt}{\mathcal T}
-\newcommand{\Kk}{\mathcal K}
-\newcommand{\RR}{\mathcal R}
-\newcommand{\Ent}{\mathcal N}
-\newcommand{\mm}{\mathcal W}
-\newcommand{\GI}{\mathcal I}
-\newcommand{\LipX}{\mathrm{Lip}(X)}
 \newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
-\newcommand{\VV}{\mathcal V}
 \newcommand{\HHor}{\mathcal H}
-\newcommand{\WW}{\mathcal W}
-\newcommand{\LL}{\mathcal L}
 \newcommand{\AAng}{\mathcal A}
-\newcommand{\Bun}{\mathcal B}
-\newcommand{\HA}{\mathsf H}
-\newcommand{\ori}{\mathfrak o}
 
 \begin{corollary}\label{gap4:T4}\label{gap4:co:compact}
 Suppose the diameter-one limit is compact of essential dimension three, $b_3$ is bounded, $\Lambda^0_{2,i}\to\infty$, and $a_i\Lambda_{3,i}\to\infty$. We allow any relative sizes of the last three lengths. One has
@@ -106,7 +28,7 @@ Return to original units. Write $\lambda^0_{2,i}$ for the square-zero minimum an
 Write $p_{4,i}=\ell_{i,5}\ell_{i,6}$. A negligible set means a sequence of sets of volume tending to zero. Conclusions about choices of centers below are subsequential, and may be applied to any subsequence.
 
 \begin{theorem}\label{gap4:T5}\label{gap4:th:gap}
-Use the scale, period and frame inputs detailed below. Under \eqref{gap4:eq:global},
+Under \eqref{gap4:eq:global},
 \[
                 \ell_{i,4}\gg\ell_{i,5},\qquad p_{4,i}\to0 .
 \]
@@ -139,7 +61,7 @@ These formulas are the reason no lower bound for $R$ and no curvature energy est
 Choose the unique block containing $\ell_3$, and denote its final index by $j$. The number $k$ of preceding lengths is $0,1$ or $2$.
 
 \smallskip\noindent
-\emph{Two preceding lengths.} Use Theorem~\ref{frame:T1}. Its square-zero degree-two tests vanish by $\Lambda^0_2(R)\to\infty$, and its degree-three tests use only $\inf\lambda_3>0$. This includes the case in which $j=6$ is initially allowed. In that case the proof takes a sufficiently wide bump in the Euclidean directions, using the uniform upper volume bound in scale units. Thus the plane of splitting directions is isotropic and the compact factor is a flat torus in its rotation by $J$. We get $j=3$ or $4$. If $j=4$ the four directions already span a complex plane.
+\emph{Two preceding lengths.} Apply Theorem~\ref{frame:T1}(1) at scale $R$. Here the number of lines is $k=2$, whereas the total dimension is $j$. The theorem uses only \eqref{gap4:eq:global}, so even $j=6$ need not be excluded in advance. The compact factor is a flat torus tangent to a subspace of the $J$-rotation of the isotropic splitting plane. Thus $j=3$ or $4$. For $j=4$ the four directions already span a complex plane.
 
 For $j=3$ we give a direct use of the angular polygon identity, so that the same argument applies at the prescribed length $d=\ell_4$ with no lower bound for $R$. Write the limit in $R$ units as
 \[
@@ -157,7 +79,7 @@ Let $\lambda$ be any character of this fixed lattice, viewed as a vector in the 
 is zero almost surely. Here $w_0>0$ almost everywhere along each edge. If $\Omega(u_1,u_2,\lambda)\ne0$, choose a real linear functional on $\C$ positive at this number. Take the ordered vertices in small open sets around $(0,0,0)$, $(0,0,c/3)$ and $(0,0,2c/3)$, respectively. This event has positive probability. On each of the three edges the constant velocity is as close to $(c/3)u_3$ as desired, including on the last edge, by the shortest-arc choice. The real functional is therefore positive on each integral, a contradiction. It follows that $\Omega(u_1,u_2,V)=0$ for the new torus directions $V$. The first circle already occupies a line in $J\operatorname{span}(u_1,u_2)$. The orthogonal complement of that line within this rotated plane is the only possible new angular direction. Hence the block at $d$ has size one and the four directions at $d$ span a complex plane.
 
 \smallskip\noindent
-\emph{Zero or one preceding length.} If $k=0$ the case $j=6$ is impossible since $L\to\infty$ and $\prod_t\ell_t\asymp V$. If $k=1$ and $j=6$ then $B/R^6\asymp1$. Part (4) of Theorem~\ref{frame:T1} excludes this. In its proof the degree-two test is again zero by $\Lambda^0_2(R)\to\infty$. In both cases $j=5$ is excluded by Theorem~\ref{fivep:T1} for the compact limit and Theorem~\ref{cyl:T1}, dimension five for the cylinder. Indeed \eqref{gap4:eq:local} in degree three excludes both conclusions.
+\emph{Zero or one preceding length.} If $k=0$ the case $j=6$ is impossible since $L\to\infty$ and $\prod_t\ell_t\asymp V$. If $k=1$ and $j=6$ then $B/R^6\asymp1$. This contradicts Theorem~\ref{frame:T1}(2). In both cases $j=5$ is excluded by Theorem~\ref{fivep:T1} for the compact limit and Theorem~\ref{cyl:T1}, dimension five for the cylinder. Indeed \eqref{gap4:eq:local} in degree three excludes both conclusions.
 
 If $j=4$, use Theorem~\ref{sweep:T1} with \eqref{gap4:eq:local}. The horizontal four-space is complex almost everywhere on the limit. This is enough. We use no exclusion for this dimension. The passage to intermediate scales is recalled below.
 
@@ -165,21 +87,27 @@ Suppose $j=3$. For the compact limit use Corollary~\ref{gap4:co:compact} above, 
 
 For the local volume hypotheses at $j=3$, impose at the initial centers small maximal functions of the indicators of the exceptional sets in the global volume estimate. Use a sequence of growing comparison constants with summable losses by the weak maximal inequality. The total loss can be made smaller than any prescribed positive fraction. Division by $B$ on fixed balls gives \eqref{sph:eq:volume} for the lengths $\ell_t/R$, $t=4,5,6$, also for two preceding lines. This proves $\ell_4\gg\ell_5$ in every case.
 
-By ordering the lengths, a positive lower bound for $p_4$ would imply a positive lower bound for $\ell_5$, contradicting $\prod_j\ell_j\asymp V$ and $L\to\infty$. This proves $p_4\to0$. The Euclidean assertion in probability now follows from Theorem~\ref{lengths:T2}. Indeed failure on a positive fraction for the supremum over $I_i$ would give selected centers as in that theorem and a sequence of offending scales there, contradicting its simultaneous assertion.
+By ordering the lengths, a positive lower bound for $p_4$ would imply a positive lower bound for $\ell_5$, contradicting $\prod_j\ell_j\asymp V$ and $L\to\infty$. This proves $p_4\to0$. At each fixed observation radius the pointed ball comparison, with mass normalized on the unit ball, is continuous in center and scale by truncation of geodesics and nullity of spheres. Its supremum over $I_i$ is measurable. If this supremum stayed above a fixed tolerance on a positive fraction, choose centers in that fraction by Theorem~\ref{lengths:T2}, then offending scales. This contradicts the Euclidean conclusion of that theorem between separated blocks.
 
 \paragraph{Retaining a prescribed set.}
-Let $E_i$ have volume bounded below by a positive constant. Shrinking $E_i$ by a negligible set, ensure convergence to $\R^4$ at all its remaining centers uniformly on $I_i$, on each fixed radius by a slow diagonal. Only two fixed-radius averages are needed. Write $T_t f(x)=\avint_{B_t(x)}f\,\dd\mu_i$ for volume probability $\mu_i$. For any $f\ge0$,
+Starting with any prescribed sets of volume probability at least $2\beta>0$, retain subsets $E_i$ of probability at least $\beta$ with uniform convergence to $\R^4$ on $I_i$, by a slow diagonal over the integer observation radii. Only two fixed-radius averages are needed. Write $T_t f(x)=\avint_{B_t(x)}f\,\dd\mu_i$ for volume probability $\mu_i$. For any $f\ge0$,
 \[
            2^{-6}\int f\,\dd\mu_i
           \le\int T_t f\,\dd\mu_i\le 2^6\int f\,\dd\mu_i ,
 \]
-by Fubini, since the two ball volumes are comparable by this factor when their centers are within $t$. Hence for fixed small $c>0$ the sets $E_i'=\{T_{\ell_4}1_{E_i}\ge c\}$ have uniformly positive volume. If $j=4$ make the block selections there. If $j=3$ make them in $\{T_R1_{E_i'}\ge c'\}$ for sufficiently small fixed $c'>0$.
+by Fubini, since the two ball volumes are comparable by this factor when their centers are within $t$. Put $d=\ell_4$, $c=\beta/128$ and $c'=c/128$. The sets
+\[
+ E_i'=\{T_d1_{E_i}\ge c\},\qquad E_i''=\{T_R1_{E_i'}\ge c'\}
+\]
+have probabilities at least $c,c'$ respectively, since each average is at most one and its mean at least twice its threshold. Repeat the block selection inside $E_i'$ for $j=4$ and $E_i''$ for $j=3$. The maximal-function losses above may be taken below $c'/2$.
 
-If $j=4$, the chosen center already gives a transition in $\ell_4$ units of dimension four and with complex horizontal space almost everywhere. If $j=3$, the unit ball in $R$ units contains a fixed positive fraction of $E_i'$. Sample a vertex as in Lemma~\ref{ang:le:paths} on the compact limit or on a bounded product region containing that ball. The probability of $E_i'$ upstairs stays bounded below. In the coupling, membership infinitely often therefore has positive probability. Fix such a sample satisfying the almost sure conclusions and extract. In $\ell_4$ units we have $\R^3$ times a circle. The first three gradient directions and the lifted angular covector converge in frame components by that lemma. Thus the complex plane just identified is the entire horizontal space on this flat transition. In either case the transition center belongs to $E_i'$.
+If $j=4$, the chosen center already gives a transition in $\ell_4$ units of dimension four and with complex horizontal space almost everywhere. If $j=3$, the unit ball in $R$ units contains a fixed positive fraction of $E_i'$. Sample a vertex as in Lemma~\ref{ang:le:paths} on the compact limit or on a bounded product region containing that ball. Retain the upstairs vertices in the joint coupling. The sampling region has mass at most a fixed multiple of that of the unit ball by doubling. Thus the events $A_i$ of visiting $E_i'$ have $\Pr(\limsup_i A_i)\ge\limsup_i\Pr(A_i)>0$. Intersect with the almost sure marking conclusions and extract along the visits. In $\ell_4$ units we have $\R^3$ times a circle. The first three gradient directions and the lifted angular covector converge in frame components by that lemma. Thus the complex plane just identified is the entire horizontal space on this flat transition. In either case the transition center belongs to $E_i'$.
 
 Normalize at the transition by its unit ball mass. The restrictions of the measures to $E_i$ in this ball have a nonzero weak limit along a subsequence, dominated by the limit measure. Take a regular point of positive density of this submeasure where four heat gradients are independent and the Gram entries and the signed evaluation of $\omega^2/2$ have Lebesgue values. The required points have full measure for the submeasure when one allows countably many tuples. Normalize the tuple there. The gradients and Laplacians of its lifts are bounded on a smaller ball.
 
-By strong scalar convergence, on balls of radii decreasing sufficiently slowly to the point the Gram and signed evaluation errors tend to zero in mean. The physical radii can be taken much larger than $r_i^+$, with a fixed positive fraction of $E_i$ in each concentric half ball by density. Apply the maximal inequality to the sum of the errors restricted to the balls. Doubling allows a choice of centers $x_i$ in $E_i$ in the half balls with these maximal functions tending to zero. Thus the mean errors tend to zero on every fixed multiple of any $s_i\in I_i$ there. Recenter the potentials and rescale as lengths. Their Laplacians tend to zero and their gradients stay bounded. On Euclidean limits the resulting four harmonic functions have orthonormal gradients by local energy convergence, so are affine by Bochner. The signed K\"ahler square has the required evaluation.
+In $d$ units choose balls of radii $\rho_i\downarrow0$ so slowly that $r_i^+/d\ll\rho_i$, the concentric half-balls contain $E_i$ in a fixed positive proportion of the larger balls, and the mean $\delta_i$ of the sum of Gram and signed evaluation errors tends to zero. This uses density and strong scalar convergence. Extend the sum by zero outside each ball. The maximal inequality at threshold $\sqrt{\delta_i}+1/i$ loses at most $C\sqrt{\delta_i}$ of its mass fraction. Fix $x_i\in E_i$ in the remaining half-ball. For every fixed $A$, all balls of radii $A s/d$, $s\in I_i$, about this same point are eventually inside the larger ball, so the mean errors tend to zero uniformly in $s$.
+
+Now take any $s_i\in I_i$. Recenter the potentials and rescale as lengths. Their Laplacians tend to zero and their gradients stay bounded. On Euclidean limits the resulting four harmonic functions have orthonormal gradients by local energy convergence, so are affine by Bochner. The signed K\"ahler square has the required evaluation.
 
 At such centers $x_i$ use a smooth nonnegative unit-integral volume bump on $\R^4$ supported in its unit ball. Pull it back by the four functions in $s_i$ units to a ball of radius five in those units. The real coordinates stay outside the support near its outer boundary. Extend by zero, obtaining an integral class $\sigma_i$ by the compact support construction. Let $\omega_4$ denote the volume of the Euclidean unit four-ball. Then
 \begin{equation}\label{gap4:eq:period}

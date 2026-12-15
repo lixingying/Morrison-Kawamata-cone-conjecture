@@ -1,30 +1,4 @@
-\newcommand{\R}{\mathbb R}
-\newcommand{\Q}{\mathbb Q}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\C}{\mathbb C}
-\newcommand{\tr}{\operatorname{tr}}
-\newcommand{\vol}{\operatorname{vol}}
-\newcommand{\diam}{\operatorname{diam}}
 \newcommand{\Rm}{\mathrm{Rm}}
-\newcommand{\reg}{\mathrm{reg}}
-\newcommand{\bc}{\mathrm{BCOV}}
-\newcommand{\cH}{\mathcal H}
-\newcommand{\cR}{\mathcal R}
-\newcommand{\fint}{\mathop{\mkern2mu\textstyle\int\mkern-13mu-\mkern2mu}\limits}
-\newcommand{\Ric}{\operatorname{Ric}}
-\newcommand{\dist}{\operatorname{dist}}
-\newcommand{\dd}{\mathrm d}
-\newcommand{\dstar}{\mathrm d^*}
-\newcommand{\ov}{\overline}
-\newcommand{\hess}{\operatorname{Hess}}
-\newcommand{\SU}{\operatorname{SU}}
-\newcommand{\rk}{\operatorname{rk}}
-\newcommand{\Span}{\operatorname{span}}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\Area}{\operatorname{Area}}
-\newcommand{\supp}{\operatorname{supp}}
-\newcommand{\SL}{\operatorname{SL}}
-\newcommand{\cL}{\mathcal L}
 
 \section{The transverse model}\label{slice:S1}
 Consider compact connected Ricci-flat Kähler threefolds \((X_i,g_i,\omega_i)\) with trivial canonical bundle,
@@ -107,7 +81,13 @@ Now choose disjoint $B_{\gamma R}(z)$ with fivefold enlargements covering the re
 \end{proof}
 
 \section{A symplectic fibre in a product neighborhood}\label{slice:slice}\label{slice:S4}
-Return to manifolds as in \eqref{slice:setup}, in distance units $s_i\le1$. Bishop comparison gives the local volume lower bound with a constant depending only on $D$. Consider a ball of radius \(20\) in these units tending in pointed Gromov--Hausdorff distance to the corresponding ball in \eqref{slice:model}. We use only conclusions with fixed margins valid for every sufficiently close such ball. The complex structures are parallel and converge smoothly off the singular axis after taking subsequences. Choose the orientation of the complex coordinate \(z\) on the splitting line to make it holomorphic for the limit. Choose a complex valued harmonic function \(f\) on \(B_{16}\) approximating \(z\). One can solve the harmonic extension problem for the approximate coordinate on a slightly larger ball, or use the harmonic approximations to splitting functions in \cite{CC}. On passing to a slightly smaller ball the approximation is uniform and has a uniform gradient bound. We may start on larger balls to leave all margins in Proposition~\ref{slice:small}. On compact subsets of the regular locus the convergence to the coordinate is smooth. In particular
+Return to manifolds as in \eqref{slice:setup}, in distance units $s_i\le1$. Bishop comparison gives the local volume lower bound with a constant depending only on $D$. Consider a ball of radius \(20\) in these units tending in pointed Gromov--Hausdorff distance to the corresponding ball in \eqref{slice:model}. We use only conclusions with fixed margins valid for every sufficiently close such ball. The complex structures are parallel and converge smoothly off the singular axis after taking subsequences. Choose the orientation of the complex coordinate \(z\) on the splitting line to make it holomorphic for the limit. We construct harmonic approximations $f$ to $z$ on $B_{16}$ using only this product ball.
+
+For either real component $z_1$ take smooth domains $B_{18-\eps_i}\subset U_i\subset B_{18+\eps_i}$ by smoothing distance, with $\eps_i\downarrow0$. On $\partial U_i$ approximate $z_1$ uniformly by continuous data, for instance by Lipschitz extension from increasingly fine nets with the coordinate values of their images. Solve the Dirichlet problem. The maximum principle and interior gradient estimate give uniform bounds on $B_{16}$ for the solutions and their gradients, and locally uniform subsequential convergence on $B_{18}$. The limit is harmonic off the axis.
+
+To check boundary values at $y\in\partial B_{18}$ take $q$ at radius $19$ on the same ray. In the Euclidean quotient $y$ is the unique point of $\ov B_{18}$ at distance one from $q$. For $q_i\to q$ put $a_i=d(q_i,\ov U_i)\to1$. The function $a_i^{-4}-d(q_i,\cdot)^{-4}$ is nonnegative and weakly superharmonic on $U_i$ by Laplacian comparison. Off any neighborhood of $y$ it is bounded below on $\partial U_i$ by a positive constant. Near $y$ the data differ from $z_1(y)$ by arbitrarily little. Comparison with a constant times this barrier plus that error gives the desired boundary value.
+
+Lift the bounded limit to the Euclidean ball. A tube of radius $t$ about the axis has volume $O(t^4)$, so cutting it out in the distributional harmonicity test costs $O(t^2)$ even for two derivatives on the cutoff. Uniqueness on the full ball identifies the limit with $z_1$. This gives the required complex harmonic $f$ by combining the components. On compact subsets of the regular locus the convergence to the coordinate is smooth. In particular
 \begin{equation}\label{slice:almost}
                        \sup_{B_5}|\bar\partial f|\longrightarrow0.
 \end{equation}

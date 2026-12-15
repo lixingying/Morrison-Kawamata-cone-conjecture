@@ -1,83 +1,5 @@
-\newcommand{\R}{\mathbb R}
-\newcommand{\Q}{\mathbb Q}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\C}{\mathbb C}
-\newcommand{\PP}{\mathbb P}
-\newcommand{\OO}{\mathcal O}
-\newcommand{\OOm}{\Omega^1}
-\newcommand{\cI}{\mathcal I}
-\newcommand{\cE}{\mathcal E}
-\newcommand{\cL}{\mathcal L}
-\newcommand{\Psef}{\operatorname{Psef}}
-\newcommand{\Amp}{\operatorname{Amp}}
-\newcommand{\Nef}{\operatorname{Nef}}
-\newcommand{\vol}{\operatorname{vol}}
-\newcommand{\Sym}{\operatorname{Sym}}
-\newcommand{\rk}{\operatorname{rk}}
-\newcommand{\SL}{\operatorname{SL}}
-\newcommand{\GL}{\operatorname{GL}}
-\newcommand{\SU}{\operatorname{SU}}
-\newcommand{\ch}{\operatorname{ch}}
-\newcommand{\ord}{\operatorname{ord}}
-\newcommand{\mult}{\operatorname{mult}}
-\newcommand{\HH}{\mathrm H}
-\newcommand{\id}{\mathrm{id}}
-\newcommand{\Pic}{\operatorname{Pic}}
-\newcommand{\Hom}{\operatorname{Hom}}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\ov}{\overline}
-\newcommand{\dd}{\mathrm d}
 \newcommand{\dc}{\mathrm d^c}
-\newcommand{\dvol}{\dd\mathrm{vol}}
-\newcommand{\Lip}{\operatorname{Lip}}
-\newcommand{\supp}{\operatorname{supp}}
-\newcommand{\T}{\mathbb T}
-\newcommand{\loc}{\mathrm{loc}}
-\newcommand{\diam}{\operatorname{diam}}
-\newcommand{\RCD}{\mathrm{RCD}}
-\newcommand{\Div}{\operatorname{div}}
-\newcommand{\Hess}{\operatorname{Hess}}
-\newcommand{\MF}{\mathcal M}
-\newcommand{\av}{\operatorname{av}}
-\newcommand{\ph}{\Phi}
-\newcommand{\gi}{\gamma_i}
-\newcommand{\HHH}{\mathcal H}
-\newcommand{\pr}{\operatorname{pr}}
-\newcommand{\Rm}{\mathrm{Rm}}
-\newcommand{\dist}{\operatorname{dist}}
-\newcommand{\ip}[2]{\langle #1,#2\rangle}
-\newcommand{\osc}{\operatorname{osc}}
-\newcommand{\oscB}{\operatorname{osc}}
-\newcommand{\Ric}{\mathrm{Ric}}
-\newcommand{\volm}{\mathrm{vol}}
-\newcommand{\Mcal}{\mathcal M}
-\newcommand{\scal}[2]{(#1)^{-1}#2}
-\newcommand{\dmu}{\dd\mu}
-\newcommand{\dnu}{\dd\nu}
-\newcommand{\tr}{\operatorname{tr}}
-\newcommand{\dm}{\dd\mathfrak m}
-\newcommand{\m}{\mathfrak m}
-\newcommand{\Test}{\mathrm{Test}}
-\newcommand{\HS}{\mathrm{HS}}
-\newcommand{\grad}{\nabla}
-\newcommand{\Lipb}{\mathrm{Lip}}
-\newcommand{\oscmean}{\operatorname{osc}_2}
-\newcommand{\diag}{\mathrm{diag}}
-\newcommand{\Tt}{\mathcal T}
-\newcommand{\Kk}{\mathcal K}
-\newcommand{\RR}{\mathcal R}
-\newcommand{\Ent}{\mathcal N}
-\newcommand{\mm}{\mathcal W}
-\newcommand{\GI}{\mathcal I}
-\newcommand{\LipX}{\mathrm{Lip}(X)}
-\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
-\newcommand{\LL}{\mathcal L}
-\newcommand{\VV}{\mathcal V}
-\newcommand{\WW}{\mathcal W}
 \newcommand{\Hor}{\mathcal H}
-\newcommand{\dual}{^\flat}
-\newcommand{\AAng}{\mathcal A}
-\newcommand{\HessA}{\mathsf H}
 \newcommand{\Lt}{\widehat L}
 
 \section{Setting}\label{flux3:S1}
@@ -101,7 +23,7 @@ Suppose the number of angular directions is $m=2$ or $3$. We list the inputs use
 \end{equation}
 For $m=2$ take the whole angular covector space and let $A$ be the area of the period lattice, using Theorem~\ref{ang:T1}. Then \eqref{flux3:eq:ratio} follows from Lemma~\ref{ang:T2} and Proposition~\ref{ang:T3}. For $m=3$ take $A=1$ and the kernel of the parallel real functional $j$ of Lemma~\ref{gap4:le:j}. This kernel is $\WW$ and need not have an integral basis. Restrict the real-linear extension of the angular potential to this plane. All statements apply along almost every segment in the sense of Lemma~\ref{ang:T7}.
 \item By Proposition~\ref{nil:T4} the bracket of two vertical directions has image in the vector kernel of the translation subgroup at this scale. Indeed this holds when the second vector is a period or belongs to the vector kernel, and these span the whole normal space. The vector kernel is $\R\nu$ when $m=2$ and zero when $m=3$. We use the resulting local connection identities of Corollary~\ref{nil:T6}. For transport of angular covectors we use Lemma~\ref{ang:transport}.
-\item We use the nonconstant Lipschitz scalar $f$ of Corollary~\ref{tube:T1} with $\dd f=\pm w\xi^\flat$ almost everywhere, and the transverse trace criterion Theorem~\ref{bmo:T4}. We detail the hypotheses for this criterion below.
+\item Since $\omega_{\Hor}$ is the area form of $\LL$ and $\Lambda^0_{2,i}\to\infty$, Theorem~\ref{sweep:T1} gives a Lipschitz function $f$ with $\dd f=\pm w\xi^\flat$ almost everywhere. It is nonconstant since $w>0$ almost everywhere. We will verify the hypotheses of Theorem~\ref{bmo:T4} for the transverse trace.
 \end{enumerate}
 
 All norms and integrals below are on $(X,\m)$ unless indicated. We use $\Delta=\Div_{\m}\nabla$ and the second order calculus of \cite{arXiv-1407.0809,arXiv-1605.07908}. A test is an element of the same $\mathcal T$ of \eqref{lastdir:eq:core} used in Chapters~\ref{ch:ang} and~\ref{ch:bmo}. These potentials form a core for $D(\Delta)$ in graph norm. Frame regions are positive thresholds in the Gram determinants of triples of test gradients, with room for a larger region at a smaller threshold. Local scalar Sobolev formulas are understood after multiplication by bounded Sobolev cutoffs on those regions. Capacity refers to the full $W^{1,2}$ norm.
@@ -214,8 +136,6 @@ The right side is bounded, of mean zero and nonzero. Compactness and the spectra
 \end{proof}
 
 \section{The field from angular periods}\label{flux3:sec:field}\label{flux3:S4}
-The calculation in this section is local. It also applies on a bounded strip in Chapter~\ref{ch:sph}, where the plane is tangent to the surface and the distinguished line is axial. It does not use the Poisson equation or a global bound for the normal connection.
-
 On almost every minimizing segment between independent samples from $\m$, use the transported orientation and angular character basis of Sections~\ref{ang:S4}--\ref{ang:S6}. We briefly recall the differential interpretation. If $\lambda$ is a transported real angular covector in the distinguished plane $\WW$, regarded as a vector there, then along such a segment with velocity $X$,
 \begin{equation}\label{flux3:eq:parallel}
             \nabla^{\WW}_X\lambda=-H_{\WW}(X)\lambda .
@@ -286,11 +206,7 @@ Indeed the normal-to-plane contribution in the intrinsic trace is
 $\ip{\nabla_\xi Y}{\xi}=-a\cdot Y$ and the density adds $a\cdot Y$. In the plane trace of \eqref{flux3:eq:Y} the final term contributes $-a\cdot Y$. The $K$ term has zero trace in this contraction. Take $B=Re$, $C=JB$, so $R(Je)=-C$. Then
 $K(e)B-K(Je)C=0$ by \eqref{flux3:eq:normal}. This gives \eqref{flux3:eq:divY}.
 
-Here are details for the weak identity. Replace $Y$ by $Y_j=\psi(y/j)Y$ where $\psi$ is smooth, equal to one up to one and zero from two onwards. Scalar products with test gradients have the predicted localized Sobolev derivatives. This follows from \eqref{flux3:eq:Y}, the metric rule, and the scalar criterion of Chapter~\ref{ch:ang} with a frame cutoff. For fixed $j$ the derivative bound on the margin is a constant times the sum of $1+Q+|P|+|a|+|q|$ and the Hessian norm of the test. In computing the component in $\xi$ use \eqref{flux3:eq:line}. Express $Y_j$ in the heat gradient basis and apply the divergence product rule. The resulting identity has the extra term $\ip{\dd(\psi(y/j))}{Y}$ bounded by
-\[
-                      C\,1_{\{y\ge j\}}\big(|P|\,y+Q\big).
-\]
-This tends locally on margins to zero in $L^1$ by Lemma~\ref{flux3:le:norm}. The same local integrability holds for $a\cdot Y$. Thus \eqref{flux3:eq:divY} holds against bounded Sobolev functions localized in the frames, by $L^2$ convergence of $Y_j$ and these $L^1$ bounds.
+This trace is the weak divergence by \eqref{ang:eq:weakdiv}. Indeed $Y\in L^2$ by Lemma~\ref{flux3:le:norm}. For the full intrinsic derivative, recover the $\xi$ component from \eqref{flux3:eq:line}. Together with \eqref{flux3:eq:Y} this gives the required bound with $G=C(|P|+|a|+|q|)$ and $L=CQ$. These functions and $h$ are square integrable on each frame margin.
 
 Use now $s$ from Lemma~\ref{flux3:le:poisson}. Multiplication by $s$ cancels the last term in \eqref{flux3:eq:divY}. To justify the global conclusion take first $s_M=\min(s,M)$, and test with $s_M$ times the cutoffs following \eqref{flux3:eq:trace}, using $s$ in place of $|\sigma|$. At fixed $M$ the capacity cost tends to zero by $Y\in L^2$. The cutoff at small $s$ costs at most $4y|\dd s|$ on a shrinking band. In the other terms one has $s_M|a|\le s|a|\le|\dd s|$, so they are integrable by Lemma~\ref{flux3:le:norm}. The trace property used here is that of $s$ itself. After removal of both cutoffs,
 \[

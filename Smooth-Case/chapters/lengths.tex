@@ -1,59 +1,4 @@
-\newcommand{\R}{\mathbb R}
-\newcommand{\Q}{\mathbb Q}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\C}{\mathbb C}
-\newcommand{\PP}{\mathbb P}
-\newcommand{\OO}{\mathcal O}
-\newcommand{\OOm}{\Omega^1}
-\newcommand{\cI}{\mathcal I}
-\newcommand{\cE}{\mathcal E}
-\newcommand{\cL}{\mathcal L}
-\newcommand{\Psef}{\operatorname{Psef}}
-\newcommand{\Amp}{\operatorname{Amp}}
-\newcommand{\Nef}{\operatorname{Nef}}
-\newcommand{\vol}{\operatorname{vol}}
-\newcommand{\Sym}{\operatorname{Sym}}
-\newcommand{\rk}{\operatorname{rk}}
-\newcommand{\SL}{\operatorname{SL}}
-\newcommand{\GL}{\operatorname{GL}}
-\newcommand{\SU}{\operatorname{SU}}
-\newcommand{\ch}{\operatorname{ch}}
-\newcommand{\ord}{\operatorname{ord}}
-\newcommand{\mult}{\operatorname{mult}}
-\newcommand{\HH}{\mathrm H}
-\newcommand{\id}{\mathrm{id}}
-\newcommand{\Pic}{\operatorname{Pic}}
-\newcommand{\Hom}{\operatorname{Hom}}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\ov}{\overline}
-\newcommand{\dd}{\mathrm d}
-\newcommand{\dc}{\mathrm d^c}
-\newcommand{\dvol}{\dd\mathrm{vol}}
-\newcommand{\Lip}{\operatorname{Lip}}
-\newcommand{\supp}{\operatorname{supp}}
-\newcommand{\T}{\mathbb T}
-\newcommand{\loc}{\mathrm{loc}}
-\newcommand{\diam}{\operatorname{diam}}
-\newcommand{\RCD}{\mathrm{RCD}}
-\newcommand{\Div}{\operatorname{div}}
-\newcommand{\Hess}{\operatorname{Hess}}
-\newcommand{\MF}{\mathcal M}
-\newcommand{\av}{\operatorname{av}}
-\newcommand{\ph}{\Phi}
-\newcommand{\gi}{\gamma_i}
-\newcommand{\HHH}{\mathcal H}
-\newcommand{\pr}{\operatorname{pr}}
-\newcommand{\Rm}{\mathrm{Rm}}
-\newcommand{\dist}{\operatorname{dist}}
-\newcommand{\ip}[2]{\langle #1,#2\rangle}
-\newcommand{\osc}{\operatorname{osc}}
-\newcommand{\oscB}{\operatorname{osc}}
 \newcommand{\Ric}{\mathrm{Ric}}
-\newcommand{\volm}{\mathrm{vol}}
-\newcommand{\Mcal}{\mathcal M}
-\newcommand{\scal}[2]{(#1)^{-1}#2}
-\newcommand{\dmu}{\dd\mu}
-\newcommand{\dnu}{\dd\nu}
 
 \section{One list of lengths for most centres}\label{lengths:S1}
 
@@ -151,7 +96,10 @@ Pointed measured subsequences exist after normalizing volumes at the unit scale.
 \[
                       \lim_{t\downarrow0}\frac{m(B_t(x))}{t^k}
 \]
-is positive and finite. See \cite{CC1,arXiv-1804.07128,arXiv-1701.03906}, in particular \cite[Theorem~4.1]{arXiv-1701.03906}. Spheres of positive radius have limit measure zero by annulus comparison. A metric splitting with a Euclidean factor is also a measure splitting \cite{arXiv-1302.5555}. The essential dimensions of the two factors add, as follows by taking tangents at regular points. A nontrivial geodesic factor has positive essential dimension. Indeed a nontrivial connected geodesic space cannot have a point tangent.
+is positive and finite. See \cite{CC1,arXiv-1804.07128,arXiv-1701.03906}, in particular \cite[Theorem~4.1]{arXiv-1701.03906}. Spheres of positive radius have limit measure zero by annulus comparison.
+
+We use measured splitting only for $\RCD(0,N)$ spaces, including limits for which the rescaled lower bounds tend to zero. If such a space splits metrically as $\R^j\times Y$, its measure in these coordinates is Lebesgue measure times a measure on $Y$. Indeed the Busemann function of a coordinate line is the corresponding coordinate up to sign and translation. The isometries in Gigli's splitting theorem translate just that coordinate, since equality of the distance and the coordinate displacement forces the other coordinates to agree \cite[Theorems~1.4 and~6.8]{arXiv-1302.5555}. Iterate over the $j$ lines. Taking product tangents at regular points gives additivity of essential dimensions, with dimension zero for a point. A nontrivial geodesic factor has positive essential dimension since it has no point tangent.
+
 When $p_i$ is the current center we usually take $m_i$ normalized on $B_1(p_i)$. We often pass to subsequences.
 
 \begin{lemma}\label{lengths:T6}\label{lengths:le:regular}
@@ -174,9 +122,9 @@ For the next three lemmas put $V_x(t)=m_i(B_t(x))$ and assume pointed measured c
 Outside sets of $m_i$-mass tending to zero in $B_1(p_i)$, all sequences of centers $x_i$ and all $s_i\to0$ have the following property. Every limit at scale $s_i$ splits off $\R^k$, with projection given by the harmonic coordinate approximations after centering and dividing by $s_i$.
 \end{lemma}
 \begin{proof}
-Use harmonic approximations $f_i$ on $B_4$ with uniform convergence to the limiting coordinates, bounded Lipschitz constants, bounded Hessian energies and Gram matrices $G_i\to I$ in mean square on $B_3$. These follow from \cite[Corollaries~4.5, 4.12 and Theorem~4.6]{arXiv-1703.04939}, interior gradient estimates and Bochner with cutoff. Require the centered maximal function of $1_{B_3}|G_i-I|^2$ at radii up to one to be below a threshold tending to zero sufficiently slowly. This costs $o(1)$ mass by weak type $(1,1)$. In every indicated rescaling the limiting coordinates are harmonic with identity Gram matrix on expanding balls, by the same stability results. The limiting lower Ricci bound is zero.
+Use harmonic approximations $f_i$ on $B_4$ with uniform convergence to the limiting coordinates, bounded Lipschitz constants, bounded Hessian energies and Gram matrices $G_i\to I$ in mean square on $B_3$. These follow from \cite[Theorem~4.4(3), Corollaries~4.5 and~4.12 and Theorem~4.6(1)]{arXiv-1703.04939}, interior gradient estimates and Bochner with cutoff. Require the centered maximal function of $1_{B_3}|G_i-I|^2$ at radii up to one to be below a threshold tending to zero sufficiently slowly. This costs $o(1)$ mass by weak type $(1,1)$. In every indicated rescaling the limiting coordinates are harmonic with identity Gram matrix on expanding balls, by the same stability results. The limiting lower Ricci bound is zero.
 
-To obtain lines directly, a harmonic component $h$ with $|\dd h|=1$ is one-Lipschitz. At any $o$ put $A(r)=\int_{B_r(o)}e^{\lambda h}\,\dd m$, with $\lambda>0$. Testing $\Delta e^{\lambda h}=\lambda^2e^{\lambda h}$ by radial cutoffs with linear taper gives $\lambda A(r)\le A'(r)$ almost everywhere. The singular part of $\dd A$ is nonnegative. Thus $A(R)\ge e^{\lambda(R-\epsilon)} A(\epsilon)$ for $0<\epsilon<R$. Send $\lambda\to\infty$ and then $\epsilon\downarrow0$ to get $\max_{\overline B_R(o)}h=h(o)+R$, and use $-h$ too. Opposite maximizing segments give a line through $o$ by properness. Apply measured splitting \cite{arXiv-1302.5555}. Comparison with points arbitrarily far on the line gives $h-h(o)$ equal to the line coordinate. The other components are constant along that factor by orthogonality and continuity. Iterate.
+We recall why a harmonic function $h$ with $|\dd h|=1$ on any complete $\RCD(0,N)$ space is a splitting coordinate. It is one-Lipschitz by \cite[Proposition~1.10]{GV} on arbitrarily large balls. At any $o$ put $A(r)=\int_{B_r(o)}e^{\lambda h}\,\dd m$, with $\lambda>0$. Testing $\Delta e^{\lambda h}=\lambda^2e^{\lambda h}$ by radial cutoffs with linear taper gives $\lambda A(r)\le A'(r)$ almost everywhere. The singular part of $\dd A$ is nonnegative. Thus $A(R)\ge e^{\lambda(R-\epsilon)} A(\epsilon)$ for $0<\epsilon<R$. Send $\lambda\to\infty$ and then $\epsilon\downarrow0$ to get $\max_{\overline B_R(o)}h=h(o)+R$, and use $-h$ too. Opposite maximizing segments give a line through $o$ by properness. Apply measured splitting \cite[Theorems~1.4 and~6.8]{arXiv-1302.5555}. Comparison with points arbitrarily far in both directions gives $h-h(o)$ equal to the line coordinate. In the application the other components are constant along that factor by orthogonality and continuity. Iterate.
 \end{proof}
 
 \begin{lemma}[The last distance contracted by the coordinates]\label{lengths:T8}\label{lengths:le:bridge}
@@ -255,22 +203,14 @@ The change of the center of the reference ball in this comparison costs a bounde
 
 \section{Common lengths}\label{lengths:S5}
 
-Write
-\[
-      P_l(t)=\prod_{j=1}^n\min(t,l_j),\qquad
-                 D=l_1\ge\cdots\ge l_n>0 .
-\]
-For a fixed $\eta>0$, outside a subset of probability at most $\eta$ each $V_x$ admits a comparison to some $P_l$ with a constant $C(n,\eta)$. Here $l$ may depend on $x$. Otherwise choose a sequence on which sets of probability at least $\eta$ fail the comparison with constants tending to infinity and apply Proposition~\ref{lengths:pr:local}. The sets can be taken measurable by testing rational radii and taking an infimum of comparison constants over a countable dense set of normalized lengths. A multiplicative approximation of the lengths approximates the products uniformly in relative error.
-
-For any list $l$ as above,
+For $D=l_1\ge\cdots\ge l_n>0$ put $P_l(t)=\prod_j\min(t,l_j)$. Then
 \begin{equation}\label{lengths:eq:coeff}
-         \sup_{t>0}\frac{P_l(t)}{t^k}=\prod_{j=k+1}^n l_j
+         \sup_{t>0}\frac{P_l(t)}{t^k}=\prod_{j>k} l_j
                                      \qquad(0\le k\le n).
 \end{equation}
 
 \begin{proof}[Proof of Theorem~\ref{lengths:th:main}]
-Use $\eta=1/4$. By \eqref{lengths:eq:expvol} with $U=M$ one may choose a point $z$ having an individual product comparison and satisfying
-$\int \exp(c\rho(x,z))\,\dd\mu(x)\le 2C$. Take its list for $\ell$. At the diameter this gives $\prod\ell_j\asymp_n\vol M$. The comparison factor for $x$ is bounded by the factor for $z$ times $\exp(\rho(x,z))$. Markov's inequality finishes the proof.
+By \eqref{lengths:eq:expvol} on $M$, the set of centers $z$ satisfying $\int\exp(c\rho(x,z))\,\dd\mu(x)\le2C$ has probability at least $1/2$. Some such $z$ has $V_z\asymp_n P_l$ at all radii for a single list $l$. Otherwise apply Proposition~\ref{lengths:pr:local} to these sets along a sequence requiring unbounded comparison factors. Take $\ell=l$ and evaluate at $D$ for the total volume. The comparison factor at $x$ is at most that at $z$ times $\exp(\rho(x,z))$. Apply Markov's inequality.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{lengths:th:seq}]
@@ -278,14 +218,15 @@ Intersect the given sets with the sets in Theorem~\ref{lengths:th:main} using $\
 \end{proof}
 
 \begin{corollary}\label{lengths:T11}\label{lengths:co:tails}
-For $A_k(x)=\sup_{t>0}V_x(t)/t^k$ the estimate $A_k(x)\asymp_{n,\epsilon}\prod_{j>k}\ell_j$ holds simultaneously outside probability $\epsilon$. In particular the products and hence lengths are determined up to dimensional factors by the medians. If $0<r\le R$ are in a single interval $[\ell_{k+1},\ell_k]$, then
+For an intrinsic choice in Theorems~\ref{lengths:T1} and~\ref{lengths:T2}, put
 \[
-                        V_x(r)/V_x(R)\asymp_{n,\epsilon}(r/R)^k
+ A_k(x)=\sup_{t>0}\frac{V_x(t)}{t^k},\qquad
+ M_k=\exp\int\log A_k\,\dd\mu\qquad(0\le k\le n).
 \]
-on the same type of set, using $\ell_{n+1}=0$.
+One can take $\ell_1=D$ and $\ell_j=M_{j-1}/M_j$ for $2\le j\le n$.
 \end{corollary}
 \begin{proof}
-Apply \eqref{lengths:eq:coeff} and \eqref{lengths:eq:main}, using $\epsilon<1/2$ to control the medians.
+Use $z$ and its list $l$ from the proof of Theorem~\ref{lengths:T1}. Then $|\log A_k(x)-\log A_k(z)|\le\rho(x,z)$, of bounded mean. Hence $M_k\asymp_n A_k(z)\asymp_n\prod_{j>k} l_j$ by \eqref{lengths:eq:coeff}. The ratios give comparable lengths, so both theorems still apply. They are ordered since $k\mapsto\log A_k(x)$ is convex as a supremum of affine functions, and $M_0/M_1\le D$.
 \end{proof}
 
 \begin{corollary}\label{localvol:T3}\label{localvol:th:lengths}
@@ -294,9 +235,6 @@ On $B_R(p)$ for $0<R\le D$, Theorem~\ref{lengths:th:main} holds with $D$ replace
 \begin{proof}
 Start Proposition~\ref{lengths:pr:local} at this ball in $R$ units. In a pointed limit the restricted measures of the prescribed sets have a nonzero weak limit dominated by the limit measure. The unit sphere is null by volume comparison. Thus an interior point of positive density with Euclidean tangent and positive finite rectifiable density is available for Lemma~\ref{lengths:le:regular}. This first step gives the initial block of size $d$. All subsequent steps take place in smaller balls. Take suprema only over $0<t\le R$. Formula \eqref{lengths:eq:coeff} still holds on this range, and $A_0(x)=V_x(R)\asymp_n V_p(R)$. Use \eqref{lengths:eq:expvol} on the starting ball to choose one list as above. Division of successive products transfers the initial block and the separation to that list.
 \end{proof}
-
-\paragraph{The same construction for a reference measure.}
-On compact nontrivial $\RCD(0,N)$ spaces of essential dimension $d$, use $d$ lengths. With probability measure the right product in \eqref{lengths:eq:main} is replaced by $\prod_{j=1}^d\min(1,r/\ell_j)$ and constants depend on $N,\epsilon$. Indeed the argument works through \eqref{lengths:eq:local} in relative volumes. Choose regular centers of dimension $d$. If $k<d$ and $q_i=0$ infinitely often, scales so small as to realize the individual Euclidean tangents of dimension $d$ would give dimension $k$ by Lemma~\ref{lengths:le:bridge}. Thus the procedure still ends precisely at $k=d$. Multiply the relative volume comparisons starting at the diameter. The common list follows by the same exponential moment. This version also gives the block conclusion, since the suprema in \eqref{lengths:eq:coeff} for the normalized product are $1/\prod_{j\le k}\ell_j$.
 
 \section{Identifying the density at a change of scale}\label{lengths:scaling}
 

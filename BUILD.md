@@ -24,6 +24,9 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -jobname=Threefold-Cone-Arg
 
 Each file in `Review/*.tex` also compiles independently. The bibliographies
 for the two books are included in their respective `refs.tex` files.
+Keep `Smooth-Case/notation.tex` with the main source. It supplies the
+notation shared across chapters. The [revision guide](Review/Revision.md)
+identifies the four current manuscripts and the links between them.
 
 ## Verification
 
@@ -37,6 +40,40 @@ python3 Smooth-Case/check_smooth.py
 The [Lean guide](Review/DualRay.md) describes the hypotheses of the formal
 convex argument and the commands to run from `Review/`. That directory
 contains the pinned Lean toolchain and mathlib revision.
+
+The scale calculation for the revised Proposition 7.20 is in
+`Review/JointScale.lean`. In `Review/`, with the pinned packages and
+precompiled mathlib available, run
+
+```sh
+lake env lean -DwarningAsError=true JointScale.lean
+```
+
+The file prints the axiom dependencies of its nine lemmas. It is a
+standalone Lean file. The default Lake target is still `DualRay`.
+
+## Replaying the 190-page audit
+
+The tag `smooth-190-audit` identifies the proof version used for the
+chapter notes and dependency tables. Replay it in a freshly extracted
+directory. The script checks source digests, and the working text has
+changed since the audit.
+
+```sh
+audit_dir=$(mktemp -d)
+git archive smooth-190-audit | tar -x -C "$audit_dir"
+(
+  cd "$audit_dir/Review/Verification-190/Logic" &&
+  python3 check.py --root "$audit_dir" --test --check-tables &&
+  python3 diagram.py --check
+)
+```
+
+These commands check the frozen records, including the two issues they
+report. They do not certify the revised arguments. A local copy of all
+41 original inputs, including the PDFs and the old source archive, is in
+`Review/Verification-190/Frozen-inputs.zip`. Like the other distribution
+archives, this copy is outside Git.
 
 ## Earlier sources
 

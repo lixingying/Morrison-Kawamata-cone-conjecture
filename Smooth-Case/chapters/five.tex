@@ -1,97 +1,12 @@
-\newcommand{\R}{\mathbb R}
-\newcommand{\Q}{\mathbb Q}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\C}{\mathbb C}
-\newcommand{\PP}{\mathbb P}
-\newcommand{\OO}{\mathcal O}
-\newcommand{\OOm}{\Omega^1}
-\newcommand{\cI}{\mathcal I}
-\newcommand{\cE}{\mathcal E}
-\newcommand{\cL}{\mathcal L}
-\newcommand{\Psef}{\operatorname{Psef}}
-\newcommand{\Amp}{\operatorname{Amp}}
-\newcommand{\Nef}{\operatorname{Nef}}
-\newcommand{\vol}{\operatorname{vol}}
-\newcommand{\Sym}{\operatorname{Sym}}
-\newcommand{\rk}{\operatorname{rk}}
-\newcommand{\SL}{\operatorname{SL}}
-\newcommand{\GL}{\operatorname{GL}}
-\newcommand{\SU}{\operatorname{SU}}
-\newcommand{\ch}{\operatorname{ch}}
-\newcommand{\ord}{\operatorname{ord}}
-\newcommand{\mult}{\operatorname{mult}}
-\newcommand{\HH}{\mathrm H}
-\newcommand{\id}{\mathrm{id}}
-\newcommand{\Pic}{\operatorname{Pic}}
-\newcommand{\Hom}{\operatorname{Hom}}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\ov}{\overline}
-\newcommand{\dd}{\mathrm d}
-\newcommand{\dc}{\mathrm d^c}
-\newcommand{\dvol}{\dd\mathrm{vol}}
-\newcommand{\Lip}{\operatorname{Lip}}
-\newcommand{\supp}{\operatorname{supp}}
-\newcommand{\T}{\mathbb T}
-\newcommand{\loc}{\mathrm{loc}}
-\newcommand{\diam}{\operatorname{diam}}
-\newcommand{\RCD}{\mathrm{RCD}}
-\newcommand{\Div}{\operatorname{div}}
-\newcommand{\Hess}{\operatorname{Hess}}
-\newcommand{\MF}{\mathcal M}
-\newcommand{\av}{\operatorname{av}}
-\newcommand{\ph}{\Phi}
-\newcommand{\gi}{\gamma_i}
-\newcommand{\HHH}{\mathcal H}
-\newcommand{\pr}{\operatorname{pr}}
-\newcommand{\Rm}{\mathrm{Rm}}
-\newcommand{\dist}{\operatorname{dist}}
-\newcommand{\ip}[2]{\langle #1,#2\rangle}
-\newcommand{\osc}{\operatorname{osc}}
-\newcommand{\oscB}{\operatorname{osc}}
-\newcommand{\Ric}{\mathrm{Ric}}
-\newcommand{\volm}{\mathrm{vol}}
-\newcommand{\Mcal}{\mathcal M}
-\newcommand{\scal}[2]{(#1)^{-1}#2}
-\newcommand{\dmu}{\dd\mu}
-\newcommand{\dnu}{\dd\nu}
-\newcommand{\tr}{\operatorname{tr}}
-\newcommand{\dm}{\dd\mathfrak m}
-\newcommand{\m}{\mathfrak m}
-\newcommand{\Test}{\mathrm{Test}}
-\newcommand{\HS}{\mathrm{HS}}
-\newcommand{\grad}{\nabla}
-\newcommand{\Lipb}{\mathrm{Lip}}
-\newcommand{\oscmean}{\operatorname{osc}_2}
-\newcommand{\diag}{\mathrm{diag}}
-\newcommand{\Tt}{\mathcal T}
-\newcommand{\Kk}{\mathcal K}
-\newcommand{\RR}{\mathcal R}
-\newcommand{\Ent}{\mathcal N}
-\newcommand{\mm}{\mathcal W}
 \newcommand{\GI}{\mathcal I}
-\newcommand{\LipX}{\mathrm{Lip}(X)}
-\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
-\newcommand{\fint}{\mathop{\rlap{\raise.20ex\hbox{\scriptsize$-$}}\!\int}\nolimits}
 \newcommand{\E}{\mathsf E}
 \newcommand{\Horz}{\mathsf H}
 \newcommand{\D}{\mathsf D}
 \newcommand{\Su}{\mathfrak{su}}
-\newcommand{\G}{\mathsf G}
-\newcommand{\bbv}{\mathsf b}
-\newcommand{\oo}{\mathrm o}
-\newcommand{\co}{\operatorname{co}}
-\newcommand{\trace}{\operatorname{tr}}
 \newcommand{\capacity}{\operatorname{Cap}}
 \newcommand{\Alt}{\operatorname{Alt}}
 \newcommand{\II}{\mathsf I}
-\newcommand{\by}{\boldsymbol y}
-\newcommand{\ve}{\varepsilon}
-\newcommand{\Riem}{\operatorname{Riem}}
-\newcommand{\Lloc}{L^2_{\loc}}
-\newcommand{\bH}{\mathbf H}
 \newcommand{\dual}{^\flat}
-\newcommand{\sgn}{\operatorname{sgn}}
-\newcommand{\Symm}{\operatorname{sym}}
 
 \section{The problem and the results}\label{five:S1}
 
@@ -275,7 +190,7 @@ Fix $j$, abbreviate $\II_j=I$, $\omega_j=\omega$, and put $\alpha=I\dd f$, $\phi
 \end{equation}
 Indeed on $\D$ the two-form $\dd\alpha$ is the action of the symmetric block of $\Hess f$ on both arguments of $\omega$. Its self-dual part in four dimensions is half the trace of that block times $\omega$, as is seen by diagonalizing the block or decomposing symmetric matrices into their trace and trace-free parts. The trace is $-\xi\phi$ since $\Delta f=\tr\Hess f=0$ and $\xi$ is parallel. The mixed part of $\dd\alpha$ is $\ell\wedge I\dd\phi$. Using $*_4(v\wedge\omega)=Iv$ for horizontal four-plane covectors gives \eqref{five:eq:star}.
 
-The right side is closed weakly by $\dd\ell=\dd\omega=0$ and $\dd^2=0$. More explicitly integrate its wedge product with $\dd\gamma$ by parts using $\ell\wedge\alpha$ and $\phi\omega$ as primitives with the appropriate signs. The integral of a differential of a compactly supported four-form vanishes by \cite[Proposition~5.11]{arXiv-2412.19288}, or by contraction against the parallel volume form. Approximation in the graph norms just described justifies this use with a test $\gamma$. This proves \eqref{five:eq:hodge}. The exact form $\dd f$ and the parallel form $\ell$ are harmonic as well.
+The right side equals $\dd(\ell\wedge\alpha-\phi\omega)$ weakly. Its wedge with $\dd\gamma$ therefore integrates to zero. Indeed the parallel unit volume form is locally in the joint graph closure and has zero codifferential. Localize it by a cutoff equal to one near the support of $\gamma$ and use adjointness against $(\ell\wedge\alpha-\phi\omega)\wedge\dd\gamma$, first for the test core and then by graph approximation. This proves \eqref{five:eq:hodge}. The exact form $\dd f$ and the parallel form $\ell$ are harmonic as well.
 
 Finally take $\gamma=\zeta^2\beta$ in \eqref{five:eq:hodge}. The product rules give
 \[
@@ -356,7 +271,9 @@ In particular $U$ solves
 \[
   \partial_i\big((A^i)^t A^j\partial_j U\big)=0
 \]
-with $C^{0,3/4}$ coefficients and a uniform Legendre--Hadamard bound by compactness. Interior Schauder estimates for divergence systems \cite[Theorem~10.4]{ACMnotes} give $C^{1,3/4}$. Difference quotients and the same estimates give all higher interior bounds. In detail, on a sufficiently small ball the energy is coercive on zero boundary values by freezing coefficients and using Plancherel. Testing the difference equation with a squared cutoff times the quotient gives local $W^{1,2}$ bounds for first derivatives. The differentiated system has divergence data of class $C^{0,3/4}$, and the argument iterates. In the smooth metric, $\xi$ splits off a line locally and the triple gives a parallel holomorphic volume form on the four-plane factor. Hence the metric is Ricci-flat.
+with $C^{0,3/4}$ coefficients and a uniform Legendre--Hadamard bound by compactness. Set $\alpha=3/4$, $C^{ij}=(A^i)^t A^j$. The interior estimate for divergence systems \cite[(3.24) and Theorem~3.17]{ACMnotes} gives $U\in C^{1,\alpha}$ with zero divergence data. We verify the $H^1_{\rm loc}$ requirement on the data at each further step. If $U\in C^{k,\alpha}$, the equation for $D^{k-1}U$ has $C^{1,\alpha}$ divergence data. Freezing the coefficients on a small ball gives coercivity for zero boundary values by Plancherel. Testing the difference equation against the difference quotient times a squared cutoff yields $D^kU\in H^1_{\rm loc}$. In the differentiated system for $D^kU$ each term of the data has the form $D^j(C^{ab}(U))D^{k+1-j}U$ with $1\le j\le k$. Both factors are locally bounded and in $H^1_{\rm loc}\cap C^{0,\alpha}_{\rm loc}$, so their product is too. The same estimate now gives $U\in C^{k+1,\alpha}_{\rm loc}$.
+
+In the smooth metric, $\xi$ splits off a line locally and the triple gives a parallel holomorphic volume form on the four-plane factor. Hence the metric is Ricci-flat.
 
 \end{proof}
 

@@ -1,79 +1,4 @@
-\newcommand{\R}{\mathbb R}
-\newcommand{\Q}{\mathbb Q}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\C}{\mathbb C}
-\newcommand{\PP}{\mathbb P}
-\newcommand{\OO}{\mathcal O}
-\newcommand{\OOm}{\Omega^1}
-\newcommand{\cI}{\mathcal I}
-\newcommand{\cE}{\mathcal E}
-\newcommand{\cL}{\mathcal L}
-\newcommand{\Psef}{\operatorname{Psef}}
-\newcommand{\Amp}{\operatorname{Amp}}
-\newcommand{\Nef}{\operatorname{Nef}}
-\newcommand{\vol}{\operatorname{vol}}
-\newcommand{\Sym}{\operatorname{Sym}}
-\newcommand{\rk}{\operatorname{rk}}
-\newcommand{\SL}{\operatorname{SL}}
-\newcommand{\GL}{\operatorname{GL}}
-\newcommand{\SU}{\operatorname{SU}}
-\newcommand{\ch}{\operatorname{ch}}
-\newcommand{\ord}{\operatorname{ord}}
-\newcommand{\mult}{\operatorname{mult}}
-\newcommand{\HH}{\mathrm H}
-\newcommand{\id}{\mathrm{id}}
-\newcommand{\Pic}{\operatorname{Pic}}
-\newcommand{\Hom}{\operatorname{Hom}}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\ov}{\overline}
-\newcommand{\dd}{\mathrm d}
-\newcommand{\dc}{\mathrm d^c}
-\newcommand{\dvol}{\dd\mathrm{vol}}
-\newcommand{\Lip}{\operatorname{Lip}}
-\newcommand{\supp}{\operatorname{supp}}
-\newcommand{\T}{\mathbb T}
-\newcommand{\loc}{\mathrm{loc}}
-\newcommand{\diam}{\operatorname{diam}}
-\newcommand{\RCD}{\mathrm{RCD}}
-\newcommand{\Div}{\operatorname{div}}
-\newcommand{\Hess}{\operatorname{Hess}}
-\newcommand{\MF}{\mathcal M}
-\newcommand{\av}{\operatorname{av}}
-\newcommand{\ph}{\Phi}
-\newcommand{\gi}{\gamma_i}
-\newcommand{\HHH}{\mathcal H}
-\newcommand{\pr}{\operatorname{pr}}
-\newcommand{\Rm}{\mathrm{Rm}}
-\newcommand{\dist}{\operatorname{dist}}
-\newcommand{\ip}[2]{\langle #1,#2\rangle}
-\newcommand{\osc}{\operatorname{osc}}
-\newcommand{\oscB}{\operatorname{osc}}
-\newcommand{\Ric}{\mathrm{Ric}}
-\newcommand{\volm}{\mathrm{vol}}
-\newcommand{\Mcal}{\mathcal M}
-\newcommand{\scal}[2]{(#1)^{-1}#2}
-\newcommand{\dmu}{\dd\mu}
-\newcommand{\dnu}{\dd\nu}
-\newcommand{\tr}{\operatorname{tr}}
-\newcommand{\dm}{\dd\mathfrak m}
-\newcommand{\m}{\mathfrak m}
-\newcommand{\Test}{\mathrm{Test}}
-\newcommand{\HS}{\mathrm{HS}}
-\newcommand{\grad}{\nabla}
-\newcommand{\Lipb}{\mathrm{Lip}}
-\newcommand{\oscmean}{\operatorname{osc}_2}
-\newcommand{\diag}{\mathrm{diag}}
-\newcommand{\Tt}{\mathcal T}
-\newcommand{\Kk}{\mathcal K}
-\newcommand{\RR}{\mathcal R}
-\newcommand{\Ent}{\mathcal N}
-\newcommand{\mm}{\mathcal W}
-\newcommand{\GI}{\mathcal I}
-\newcommand{\LipX}{\mathrm{Lip}(X)}
-\newcommand{\avint}{\mathop{\textstyle\int}\nolimits\!\!\!\!\!\!-\,}
-\newcommand{\Wt}{\mathcal W}
 \newcommand{\dual}{^{\flat}}
-\newcommand{\sk}{\mathbb S}
 
 \section{The period bound}\label{cyl:S1}
 Let $(M_i,g_i)$ be closed connected Ricci-flat K\"ahler threefolds with parallel complex volume forms, normalized in unitary frames. Take $s_i>0$ and set
@@ -125,7 +50,7 @@ The map $Q(r,u)$ is constant on an exterior collar of a fixed ball. Lift $r$ and
 Put $N=(\R/\Z)\times K$. The circle is used only on the limit. We give the details of applying compact arguments on this periodic product. The smooth spaces used in the argument still approximate the original cylinder. The product is compact $\RCD(0,6)$ by splitting and tensorization, with the product measure, normalized to probability when necessary. The circle one-form $\dd r$ is globally parallel. The signed and unsigned tensors descend by axial invariance.
 
 \begin{lemma}\label{cyl:T4}\label{cyl:le:transfer}
-The local gradient and divergence identities on strips, including the Hodge estimate for localized fields, hold on $N$ in essential dimensions three and five. In essential dimension five the conclusions of Theorem~\ref{five:T1} hold on $N$, with the local estimates used in Section~\ref{fivep:S1}.
+The local gradient and divergence identities on strips hold on $N$ in essential dimensions three and five. In dimension five the localized Hodge estimate, the conclusions of Theorem~\ref{five:T1} and the local estimates used in Section~\ref{fivep:S1} also hold on $N$.
 \end{lemma}
 \begin{proof}
 We spell out the localization by type of input.
@@ -136,13 +61,13 @@ We spell out the localization by type of input.
              \int_N\ip{\Omega_H}{\dd B}\,\dm=0
 \]
 for elementary tests of degrees one and two (sums of products of Lipschitz functions and their differentials), by smooth approximation on a strip and summing partitions.
-\item The Hodge inequality with additional normal terms used for a localized vector field is valid on the periodic product. Multiply by a smooth axial partition of squares $\sum_j\chi_j^2=1$ supported in strips, and sum the local inequalities. The cross terms vanish by $\sum_j\chi_j\,\dd\chi_j=0$, and the extra diagonal terms cancel by
+\item For the rest of the proof take dimension five. To obtain the localized Hodge inequality on the periodic product, multiply by a smooth axial partition of squares $\sum_j\chi_j^2=1$ supported in strips, and sum the local inequalities. The cross terms vanish by $\sum_j\chi_j\,\dd\chi_j=0$, and the extra diagonal terms cancel by
 \[
  |\dd\chi\wedge V\dual|^2+|\dd\chi(V)|^2
                   =|\dd\chi|^2|V|^2 .
 \]
 The additional normal terms are tensorial in the field. This also explains the use of the inequality after graph closure.
-\item For this rank argument take dimension five, or dimension three with the additional assumption $\Omega_H=0$ almost everywhere as verified in Section~\ref{cyl3:sec:input}. Use Proposition~\ref{cap:pr:complex} on the unwrapped cylinder and transfer the local tuples to $N$ as explained after Corollary~\ref{lastdir:co:rank}. The corollary gives the last gradient quasi-everywhere on the Euclidean regular set of $N$. The pointed noncollapsed blowups use it directly.
+\item For the rank argument use Proposition~\ref{cap:pr:complex} on the unwrapped cylinder and transfer the local tuples to $N$ as explained after Corollary~\ref{lastdir:co:rank}. The corollary gives the last gradient quasi-everywhere on the Euclidean regular set of $N$. The pointed noncollapsed blowups use it directly.
 \item For a sequence of blowups of $N$ at shrinking radii with moving centers, lift each center to an interior strip before rescaling. Use a diagonal sequence from the original smooth manifolds on expanding balls, retaining any prescribed finite list of scalar test evaluations in local mean at each step. The strip boundary goes to infinity. Hence the pole, splitting and regularity arguments of Chapter~\ref{ch:five} apply to these blowups.
 \item Finally the global applications of cutoffs and the compact integrations use the preceding inequalities and identities on $N$. Thus the compact conclusions have the stated form.
 \end{enumerate}
