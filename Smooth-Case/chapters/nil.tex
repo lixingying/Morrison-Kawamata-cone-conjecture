@@ -100,12 +100,12 @@ The local mean convergence below identifies the moment limits by \eqref{nil:eq:m
 \paragraph{Convergence on the finer balls.}
 Use fixed positive times in units $b_i^2$, with at most one scaled gradient or scaled Laplacian on each kernel, one inverse diagonal per cycle and bounded scalar tests with strongly converging lifts. Two cycles may meet at a single vertex. In units $b_i$ divide the measure by the mass of $B_{b_i}(x_i)$ and multiply the kernels by that mass. The factors cancel in a cycle integrated in all but one vertex, also for two cycles joined at a vertex.
 
-Fix a converging sequence of these rescalings with the frame of Proposition~\ref{sheet:T3}. On bounded balls the rescaled kernels converge locally uniformly by \cite[Theorem~3.3]{arXiv-1701.03906}. For any poles $z_i\to z$ and fixed time $s>0$ in these units write $f_i=p_s^i(z_i,\cdot)$. On each larger fixed ball $f_i,\nabla f_i,\Delta f_i$ are uniformly bounded by \eqref{density:eq:heat} and doubling. For an interior cutoff $\eta$, Bochner and integration by parts give
+Fix a converging sequence of these rescalings realizing the frame and translation action of Proposition~\ref{sheet:T3}. For $z_i\to z$ and fixed $s>0$ in these units, $f_i=p_s^i(z_i,\cdot)$ converges to $f=p_s^G(z,\cdot)$ locally uniformly by \cite[Theorem~3.3]{arXiv-1701.03906} and strongly in $H^{1,2}$ by \cite[Theorem~2.19]{arXiv-1812.03712}. Indeed the rescaled spaces are $\RCD(0,n)$ with unit ball normalization. The energy measures converge locally by lower semicontinuity on open sets and convergence of the total energies. The gradients are uniformly bounded on each fixed ball by \eqref{density:eq:heat} and doubling. Thus the last paragraph of the proof of Proposition~\ref{sheet:T3} gives
 \[
- \int\eta^2|\Hess f_i|^2
- \le C\int\big(\eta^2|\Delta f_i|^2+|\dd\eta|^2|\nabla f_i|^2\big)
+              Y_{i,a}f_i\longrightarrow D_a f
+                 \qquad\text{strongly in local }L^2 ,
 \]
-in the rescaled measures. Thus the components $Y_{i,a} f_i$ in the rescaled frame are locally bounded in $W^{1,2}$ by the product rule. Every local Rellich limit is $D_a p_s^G(z,\cdot)$ by integration by parts against the test lifts in Proposition~\ref{sheet:T3}, since $\Div Y_{i,a}\to0$ locally in $L^2$. Here $D_a$ denotes the translation derivative there. This proves strong local $L^2$ convergence on the sequence realizing that action.
+where $D_a$ is the translation derivative.
 
 The limiting components are continuous in both variables on the flat quotient. Extend them continuously from a larger compact product to a common compact realization of these balls. The squared $L^2$ errors in the differentiated variable, measured against this extension, tend to zero uniformly over poles in the smaller closed ball. Otherwise offending poles have a convergent subsequence contradicting the preceding argument. Fubini now gives strong convergence on bounded products. To contract gradients use the inverse Gram matrix where it stays uniformly invertible. The omitted set has vanishing relative mass and the original contractions are bounded. Write a Laplacian as the negative integral of a gradient pairing at half time by the semigroup identity. Split a differentiated edge with coincident ends before taking the limit, so no restriction of an $L^2$ limit to a diagonal is needed.
 
@@ -125,18 +125,25 @@ Fix one coefficient $A_i$, including its times and tests, and let $A$ be its fla
 
 \section{The first variation}\label{nil:sec:var}\label{nil:S4}
 
-Use any sequence of smooth bounded fields $V_i$ with bounded global $L^2$ norm of the covariant derivative, having strongly convergent pairings against frame entries and test gradients. They may be taken supported above a fixed positive determinant threshold by multiplying by a smooth cutoff of the Gram entries. In the calculation we use
+Let $V_i$ be smooth fields with $\sup_i(\|V_i\|_\infty+\|\nabla V_i\|_2)<\infty$ whose pairings against frame fields and test gradients converge strongly in $L^2$. Multiplication by a fixed smooth cutoff in the Gram entries preserves these conditions by \eqref{nil:eq:frame} and strong convergence of the Gram entries. For each fixed $a$ we have
 \[
-        S_i=\sym\nabla V_i,\qquad d_i=\Div V_i,\qquad
-            [V_i,E_i(a)]\rightharpoonup D(a)
+ \|[V_i,E_i(a)]\|_2
+ \le \|V_i\|_\infty\|\nabla E_i(a)\|_2
+      +\|E_i(a)\|_\infty\|\nabla V_i\|_2 .
 \]
-in the weak $L^2$ sense of all frame contractions. Write $S,d_0$ for the first two limits and $\hat V$ for the horizontal projection. In the last formula $D$ maps coefficient vectors to $\E_x$. Localizations are applied on the set of invertibility. In particular the metric derivative rule gives
+After passage to a common subsequence we therefore have weak $L^2$ convergence of all frame contractions,
+\[
+  S_i=\sym\nabla V_i\rightharpoonup S,\qquad
+  d_i=\Div V_i\rightharpoonup d_0,\qquad
+  [V_i,E_i(a)]\rightharpoonup D(a).
+\]
+It suffices to extract for a basis of coefficient vectors and use linearity. Write $\hat V$ for the horizontal projection of the limit. On each determinant margin $D$ maps coefficient vectors to $\E_x$, and the metric derivative rule gives
 \begin{equation}\label{nil:eq:Gram}
   \hat V\ip{Ea}{Ea}=2\ip{D(a)}{Ea}+2S(Ea,Ea).
 \end{equation}
 
 \begin{proposition}\label{nil:T4}\label{nil:pr:var}
-Consider the moments in Lemma~\ref{nil:le:read}, denoted by $F_{m,s}$ on the limit. At almost every point, their derivative along $\hat V$ is the following ordinary derivative of flat data. Keep the vector space and subgroup $G_x$ fixed, change its Euclidean metric by $2\epsilon S$ and the probe $Ea$ by $\epsilon D(a)$, and differentiate the normalized moments at $\epsilon=0$. The metric change on a quotient with a vector kernel is by the quotient metric. In particular if $\hat V=0$ identically then
+For $V_i$ as above, fix any joint weak limit $S,d_0,D$. Denote the limiting moments of Lemma~\ref{nil:le:read} by $F_{m,s}$. At almost every point, their derivative along $\hat V$ is the following ordinary derivative of flat data. Keep the vector space and subgroup $G_x$ fixed, change its Euclidean metric by $2\epsilon S$ and the probe $Ea$ by $\epsilon D(a)$, and differentiate the normalized moments at $\epsilon=0$. The metric change on a quotient with a vector kernel is by the quotient metric. In particular if $\hat V=0$ identically then
 \begin{equation}\label{nil:eq:sub}
                      (D E^{-1})(G_x)\subset K_x .
 \end{equation}
@@ -171,7 +178,7 @@ It also proves that the moment differential is injective on every fixed-rank str
 \section{The center of the vertical bracket}\label{nil:sec:main}\label{nil:S5}
 
 \begin{proof}[Proof of Theorem~\ref{nil:th:main}]
-Use the smallest length in Lemma~\ref{nil:le:read}. Take $V_i$ to be any of the fields projected off the $d$ horizontal gradients with Gram cutoffs, so their limit has zero horizontal projection everywhere. These fields have bounded derivatives in $L^2$ and bounded norms. At an interior threshold they span $\Nor$ in the limit. For $w\in\Nor_x$, $D E^{-1}w=[v,w]$ where $v$ is the value of the chosen normal field. Indeed any vertical field with this value has the same limiting derivative in the direction $v$, since derivatives of its scalar frame coefficients in that direction are zero. Apply \eqref{nil:eq:sub} with $K_x=0$. Each element of the nontrivial lattice in Lemma~\ref{nil:le:read} commutes with the whole vertical space. Countably many nested cutoffs suffice.
+Use the smallest length in Lemma~\ref{nil:le:read}. Take $V_i$ to be any of the fields projected off the $d$ horizontal gradients with Gram cutoffs, so their limit has zero horizontal projection everywhere. Their coefficients are smooth functions of the bounded Gram entries with bounded first derivatives after cutoff, so \eqref{nil:eq:frame} gives the required uniform $L^\infty$ and derivative bounds. At an interior threshold they span $\Nor$ in the limit. For $w\in\Nor_x$, $D E^{-1}w=[v,w]$ where $v$ is the value of the chosen normal field. Indeed any vertical field with this value has the same limiting derivative in the direction $v$, since derivatives of its scalar frame coefficients in that direction are zero. Apply \eqref{nil:eq:sub} with $K_x=0$. Each element of the nontrivial lattice in Lemma~\ref{nil:le:read} commutes with the whole vertical space. Countably many nested cutoffs suffice.
 
 In three dimensions the trace condition in Section~\ref{nil:S1} applied to the three coordinate vectors gives $A=A^*$. A nonzero central vector $n_0$ implies that $A$ kills $n_0^\perp$, since this is the image of $n_0\times(\cdot)$. Thus $A$ is a multiple of orthogonal projection on the line of $n_0$. Its image is central, proving the remaining assertions.
 \end{proof}

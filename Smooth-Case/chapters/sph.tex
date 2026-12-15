@@ -66,7 +66,7 @@ On bounded open strips use the gradient frames of \eqref{lastdir:eq:core}, which
     \qquad
     \int_K\Gamma_{2,K}^{\rm ac}(v)\,\dd\nu\le\int_K(\Delta_K v)^2\,\dd\nu .
 \end{equation}
-Here $\Gamma_{2,K}^{\rm ac}$ is the density of the absolutely continuous part of the Bochner measure relative to $\nu$.
+Here $\Gamma_{2,K}^{\rm ac}$ is the density of the absolutely continuous part of the Bochner measure relative to $\nu$. The first inequality holds $\dd r\,\dd\nu$-almost everywhere on the strip, with the surface quantities pulled back from $K$. The coefficient $|P|$ may depend on both variables.
 \end{lemma}
 \begin{proof}
 The cylinder is noncollapsed $\RCD(0,3)$ up to a constant normalization by Theorem~\ref{cyl3:T1} and its proof. Use Corollary~\ref{lastdir:co:rank} with $d=3$ on this pointed limit. A nonregular point of the closed Alexandrov surface has angle strictly smaller than $2\pi$. There are only countably many such points since each carries a positive atom of the finite curvature measure. Their products with bounded axial intervals have zero capacity by a logarithmic cutoff in the surface distance and an axial cutoff, using $\nu(B_t)\le C t^2$.
@@ -76,7 +76,7 @@ For \eqref{sph:bound} use \eqref{sph:eq:H} and the ambient Bochner inequality as
  \tfrac12\int|\dd v|^2\Delta\phi\,\dm+
  \int(\phi\Delta v+\ip{\dd\phi}{\dd v})\Delta v\,\dm .
 \]
-It is continuous in that norm for fixed bounded weight with bounded gradient and Laplacian. Use products of test weights on the two factors, or their heat regularizations. Retain both the normal and the intrinsic blocks in lower semicontinuity. The first has squared norm $2|P|^2|X|^2$. The second has trace $\Delta_K v$ on the two-dimensional surface, by noncollapse, and squared norm at least $(\Delta_K v)^2/2$. This gives the inequality of measures on the inner strip, where the left Bochner measure is $\dd r$ times the surface one. Integrating over $K$ gives the last bound.
+It is continuous in that norm for fixed bounded weight with bounded gradient and Laplacian. Use products of nonnegative test weights on the two factors, or their heat regularizations. Retain both the normal and the intrinsic blocks in lower semicontinuity. The first has squared norm $2|P|^2|X|^2$. The second has trace $\Delta_K v$ on the two-dimensional surface, by noncollapse, and squared norm at least $(\Delta_K v)^2/2$. The Bochner measure on the inner strip is $\dd r$ times the surface Bochner measure. Taking its absolutely continuous part gives the first inequality. On the compact surface the full measure is nonnegative and has mass $\int_K(\Delta_K v)^2\,\dd\nu$ by testing with $1$. This gives the second inequality.
 \end{proof}
 
 \section{Transport on a strip}\label{sph:sec:transport}\label{sph:S3}
@@ -132,13 +132,18 @@ Then $y$ is a function of the surface variable and belongs to $L^2(K,\nu)$.
 \begin{proof}
 On each frame margin $|P|$ is square integrable, by the local Hessian bounds of a spanning family with bounded inverse. Apply the scalar criterion of Lemma~\ref{ang:T8} after multiplication by a frame cutoff. This gives the local Sobolev rule for $y_N$ with differential $\zeta_N$. In the axial direction the rule holds globally in distributions. Indeed on compact substrips remove a set of arbitrarily small capacity and use a finite partition on frame margins by Lemma~\ref{sph:le:energy}, as in Section~\ref{five:sec:NC}. Derivatives of the partition cancel. The capacity cost tends to zero by $|y_N|\le N$. This proves $\partial_r y_N=0$, hence the assertion about dependence by testing with products.
 
-Let $X=\nabla v$ for a heat test on $K$. Use a nonnegative smooth axial bump $\chi$ of integral one, and divide the measure on $K$ by its total mass here. With $d\mu=\chi\,\dd r\,\dd\nu/\nu(K)$ we have
+For a heat test $v$ on $K$ put $X=\nabla v$. Choose a nonnegative smooth axial bump $\chi$ of integral one supported inside the strip and set $\dd\mu=\chi\,\dd r\,\dd\nu/\nu(K)$. Integrate the first inequality of \eqref{sph:bound} against $\mu$ and apply the second to obtain
 \[
-              \int y_N\Delta_K v\,d\mu=-\int\zeta_N(X)\,d\mu .
+  2\int |P|^2|X|^2\,\dd\mu\le\tfrac12\int(\Delta_K v)^2\,\dd\mu,
+  \qquad \|\,|P|\,|X|\,\|_{2,\mu}\le\tfrac12\|\Delta_K v\|_{2,\mu}.
 \]
-Indeed use the same partition and integration by parts with $\chi X$, whose divergence is $\chi\Delta_K v$. The right side is integrable by \eqref{sph:bound} so the cutoffs can be removed. Hence
+We can therefore integrate by parts to get
 \[
- \left|\int y_N\Delta_K v\,d\mu\right|
+              \int y_N\Delta_K v\,\dd\mu=-\int\zeta_N(X)\,\dd\mu .
+\]
+Indeed the same partition applies to $\chi X$, whose divergence is $\chi\Delta_K v$. The product $y_N|P||X|$ is integrable for $\mu$ by the preceding bound, so the cutoffs can be removed. Cauchy--Schwarz now gives
+\[
+ \left|\int y_N\Delta_K v\,\dd\mu\right|
     \le \frac c2\|y_N\|_{2,\mu}\|\Delta_K v\|_{2,\mu}
                       +\|M\|_{2,\mu}\|\dd v\|_{2,\mu}.
 \]
