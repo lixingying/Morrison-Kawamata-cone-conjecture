@@ -53,13 +53,7 @@ Suppress $i$. For a vector field $V$ put $S=\sym\nabla V$, $d=\Div V$, $g=p_{t-u
 Indeed $[V,\Delta]h=-\Div(2S\nabla h)+\ip{\dd d}{\dd h}$ by the metric variation formula. Differentiate $P_{t-u}V P_u$ and integrate by parts in $w$. This gives the integrand above with $g\Delta f$ on the entire interval. On the first half integrate $-dg\partial_u f$ by parts in time, using $\partial_u g=-\Delta g$. The lower boundary gives the term at $z$. For fixed smooth spaces this follows by taking the endpoint limit in the heat semigroup. The Laplacian is now always on a long kernel.
 
 \paragraph{Bounds at the marked point.}
-Write $v_t(x)=\m_i(B_{\sqrt t}(x))$. We use
-\begin{equation}\label{nil:eq:heat}
- |p_t|+\sqrt t\,|\nabla_x p_t|+t|\Delta_x p_t|
- \le C K_t(x,z),\quad K_t=v_t(x)^{-1}e^{-\dist(x,z)^2/(Ct)},\quad
-                 p_t(x,x)\asymp v_t(x)^{-1}.
-\end{equation}
-These follow from \cite{arXiv-1407.5289} and the semigroup law with two gradients. By doubling either endpoint can be used and convolution of two such bounds gives a bound at the sum time, enlarging $C$. For this reserve half the Gaussian exponents for the total distance and integrate the shorter kernel.
+Use \eqref{density:eq:heat} on the diameter-one manifolds, with either endpoint in the volume factor. Convolving the Gaussian upper bounds gives a bound at the sum time, enlarging $C$. Indeed reserve half the exponents for the total distance and integrate the shorter kernel.
 
 To differentiate \eqref{nil:eq:ratio}, commute $V$ through the numerator and denominator operators. The extra diagonal terms $d(y)$ cancel by the quotient rule. Each commutator with a field gives the bracket $[V,E(a)]$. For a commutator with a heat operator immediately after a derivative, first integrate that derivative by parts onto the preceding undifferentiated kernel. Its variable is internal. The extra divergence $\sqrt t\,\Div E(a)$ is uniformly $O(\sqrt t)$, by \eqref{nil:eq:frame}. All remaining kernels have at most one differentiated end. One may expand the denominator using the same $2m+1$ slots.
 

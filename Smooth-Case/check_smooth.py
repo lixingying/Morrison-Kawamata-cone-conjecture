@@ -1607,6 +1607,48 @@ def test_profile_lengths():
 
 test_profile_lengths()
 
+
+def test_ball_trace():
+    # Lemma 11.3. Dual transport potentials for contraction through
+    # fraction a toward a fixed endpoint. Clear 2(1-a) in the cost gap.
+    a, u, v = symbols("a11 u11 v11")
+    check("cost gap for a contraction toward one endpoint",
+          (1-a)*(u-v)**2-a*(1-a)*u**2+a*v**2, ((1-a)*u-v)**2)
+
+    # Lemma 11.4. Divide by omega_d r^(d+2), clear d+2 and
+    # compare the radial second moment to the kernel mass.
+    d = var("d11")
+    check("radial kernel has one coordinate second moment",
+          F(1, 2)*((d+2)-d), 1)
+
+    # Equation (11.8) in the interior of a weighted line, with dm=w(y)dy,
+    # w(y)=1+y^2, u'(y)=y^2, y=x+z. Multiply by the kernel mass.
+    x, z, r = symbols("x11 z11 r11")
+    y = x+z
+    k = F(1, 2)*(r**2-z**2)
+    w = 1+y**2
+
+    def integrate_z(poly):
+        answer = Poly.of(0)
+        for names, coefficient in poly.c.items():
+            n = names.count("z11")
+            if n % 2 == 0:
+                rest = tuple(t for t in names if t != "z11")
+                answer += Poly({rest: coefficient*F(2, n+1)}) * r**(n+1)
+        return answer
+
+    # The second derivative along the segment at time t is 2z^2(x+tz).
+    # The weighted Laplacian times w is the derivative of w u'.
+    hessian = integrate_z(w*z**2*(2*x+z))
+    laplacian = integrate_z(k*(2*y+4*y**3))
+    check("endpoint signs in the integrated segment Hessian",
+          hessian, integrate_z(w*z*(y**2-x**2)))
+    check("directional logarithmic derivative for nonconstant density",
+          laplacian-hessian, x**2*integrate_z(k*2*y))
+
+
+test_ball_trace()
+
 if __name__ == "__main__":
     for i, name in enumerate(checks,1):
         print("%2d  %s" % (i,name))
