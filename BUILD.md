@@ -19,6 +19,25 @@ It compares the source counts with the PDF destinations and text, checks
 the page numbers of labels and contents entries, and resolves internal
 links. It does not check external sources or mathematical correctness.
 
+## Offline reader
+
+Opening [Proof.html](Proof.html) requires no installation or server. To rebuild it,
+first run the volume build above. Use Python 3.9+ with `pypdf` and `pypdfium2`
+(tested with 6.21.4 and 5.13.0), and Node.js 22.12+ with npm.
+
+```sh
+npm ci --prefix Website --ignore-scripts --no-audit --no-fund
+python3 Website/build.py --zip
+python3 Website/build.py --check
+```
+
+The locked npm packages are needed only for building. The generated page
+embeds the reader, the citation map, all four manuscripts, seven Lean files,
+KaTeX and local fonts. The optional archive contains the HTML and the
+combined PDF. It is ignored by Git. The check compares a fresh build to
+the tracked HTML without updating it. See [the editorial conventions](Website/README.md)
+when updating a chapter, title, reading link or Lean companion.
+
 ## Manuscripts and review notes
 
 Run these commands from the repository root in a fresh checkout with TeX

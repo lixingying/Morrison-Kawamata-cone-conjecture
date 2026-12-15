@@ -4,7 +4,11 @@ This is a proposed argument for the absolute effective nef and effective movable
 
 ## Current edition
 
-Read the [complete English manuscript](Morrison-Kawamata-Threefolds.pdf). Page 2 gives the proposed statement and connects the four proofs. Chapters 1–25 develop the smooth case. Chapter R treats threefold pairs, Chapter S gives a second proof of the specialization implication, and Chapter Q addresses smooth log canonical targets. The letters distinguish results such as Theorems R.2 and S.2. The PDF uses one continuous page count, internal links and a common bibliography.
+Open [Proof.html](Proof.html) locally in a browser. The map, text, mathematics, search and seven Lean companions work offline. Keep [Morrison-Kawamata-Threefolds.pdf](Morrison-Kawamata-Threefolds.pdf) in the same directory for page links. These are the two files in the [portable edition](Threefold-Reading-Edition.zip) when built locally.
+
+Select a numbered result on the map or press `/` to search. Solid lines represent references in statements and identified proofs. Dashed lines are editorial reading links. See the [map conventions](Website/README.md) for the limits of this presentation.
+
+Page 2 of the complete English manuscript gives the proposed statement and connects the four texts. Chapters 1–25 develop the smooth case. Chapter R treats threefold pairs, Chapter S gives a second proof of the specialization implication, and Chapter Q addresses smooth log canonical targets. The letters distinguish results such as Theorems R.2 and S.2. The PDF uses one continuous page count, internal links and a common bibliography.
 
 The [volume driver](Complete/volume.tex) reads the latest chapter and note sources through [the build script](Complete/build.py). This PDF is the only tracked PDF. The older 279-page text and the review of the 190-page smooth draft are historical versions.
 

@@ -1,0 +1,184 @@
+label	number	title
+core:th:main	1.1	From three geometric inputs to the cone conjecture
+core:le:envelope	1.2	Intersection forms across all chambers
+core:pr:compact	1.3	Compactness from a bounded big class
+core:le:short	1.4	A uniform neighborhood and cubic bound
+flat:T2	2.1	Twisted symmetric differentials on marked models
+flat:T3	2.2	The cotangent threshold
+flat:prop:surface	2.3	The prime divisor estimate
+flat:T15	2.4	Degrees and adjunction for jet loci
+flat:T20	2.5	An ordinary jet determinant
+flat:T24	2.6	Semiampleness of nef line bundles
+flat:T25	2.7	Prime divisors of zero degree
+flat:T26	2.8	Seshadri constants at a very general point
+flat:T27	2.9	Denominators of the negative part
+flat:T28	2.10	Effectivity of an integral multiple
+fc:square	3.1	The sign of a square-zero class
+fc:T1	3.2	Norm estimates above the divisor threshold
+pri:T1	4.1	An interior estimate for one-forms
+pri:T3	4.2	Finiteness of the local fundamental group image
+pri:T4	4.3	Gluing local approximations
+pri:T5	4.4	Improvement on the half ball
+kah:T1	5.1	Local Kähler potentials and holomorphic functions
+kah:T2	5.2	Extension across the singular set
+kah:T3	5.3	Local estimates by Moser iteration
+kah:transfer	5.4	Transferring a one-form estimate
+kah:T4	5.5	An approximate potential at small scale
+kah:T5	5.6	Weighted coercivity
+kah:T8	5.7	Weighted solvability on a sublevel set
+kah:T9	5.8	Holomorphic functions of full rank
+kah:T10	5.9	Separation of points
+slice:T2	6.1	A packing estimate for selected radii
+slice:T3	6.2	Small singular values on slices
+slice:T4	6.3	Topology of symplectic slices
+short2:T1	7.1	Local exactness in the noncollapsed case
+short2:T3	7.2	Canonical singularities of a good limit
+short2:T5	7.3	An estimate on punctured annuli
+slice:noclosed	7.4	Negativity near a point
+short2:T6	7.5	Cohomology of the regular locus
+short2:T7	7.6	The Kähler class on a good limit
+short2:T2	7.7	From a separating band to compact periods
+short2:T8	7.8	Holomorphic functions on expanding scales
+short2:T9	7.9	Uniform control of transported tests
+short2:T10	7.10	The separating collar
+short2:T11	7.11	Moving interior cycles to a band
+short2:T12	7.12	The Stein property under exactness
+short2:T13	7.13	Vanishing of tests on approximants
+short2:T14	7.14	Comparison of tests near a cone
+short2:T15	7.15	Uniform comparison across a block
+short2:T16	7.16	Vanishing in either direction
+short2:T17	7.17	From exterior tests to compact periods
+short2:T18	7.18	Outward decay at moving centers
+short2:T19	7.19	Control by smaller scales
+short2:T20	7.20	Joint choice of a ball and Hölder bounds
+short2:uniformholder	7.21	Uniformity of the Hölder estimate
+reallat:T1	8.1	Rational approximation of the Kähler class
+reallat:T3	8.2	Ball volumes versus diameter
+reallat:high	8.3	The Hodge lattice at high minimum
+lengths:T1	9.1	Lengths detected by ball volumes
+lengths:T2	9.2	Geometric limits at the selected scales
+lengths:T3	9.3	Exponential integrability of the volume discrepancy
+lengths:whole	9.4	Simultaneous comparison of all ball volumes
+lengths:T6	9.5	Regular centers and volume growth
+lengths:T7	9.6	Splitting at intermediate scales
+lengths:T8	9.7	The last distance contracted by the coordinates
+lengths:T9	9.8	Uniform density at the selected centers
+lengths:T10	9.9	A local product estimate for volumes
+lengths:T11	9.10	Intrinsic lengths from geometric means
+localvol:T3	9.11	Lengths on a local ball
+lengths:mass	9.12	Sampling in pointed limits
+lengths:profile	9.13	A probability estimate along geodesics
+frame:T1	10.1	Parallel frames and translation quotients
+frame:T2	10.2	Lifting test functions
+sheet:T3	10.3	A Euclidean factor from flat coordinates
+density:T1	11.1	The trace defect and volume density
+density:T2	11.2	Entropy with a density correction
+density:T3	11.3	Averaging operators on short segments
+density:T4	11.4	The trace limit of segment averages
+density:paths	11.5	Regularity along almost every geodesic
+density:polynomial	11.6	Asymptotics of the volume density
+density:ren	11.7	Chain rule for the full Laplacian domain
+density:radial	11.8	Decay of the entropy drop
+cap:T2	12.1	Transport on almost Euclidean balls
+cap:T3	12.2	Independent complex combinations
+cap:T4	12.3	Real and complex rank outside a polar set
+lastdir:T1	13.1	Recovery of the last gradient
+lastdir:T2	13.2	Heat estimates at two times
+lastdir:T3	13.3	The mixed moment identity
+lastdir:T4	13.4	Cancellation in the weighted heat estimate
+lastdir:T5	13.5	Full gradient rank for a countable family
+five:T1	14.1	Rigidity in real dimension five
+five:T2	14.2	Radial rigidity
+five:T3	14.3	A coercive divergence identity
+five:T4	14.4	Vanishing of the two error tensors
+five:T5	14.5	The Euclidean five-space criterion
+five:T6	14.6	Patching cutoffs across a polar set
+five:T7	14.7	A Caccioppoli estimate
+five:T8	14.8	Regularity on almost Euclidean balls
+five:T9	14.9	Uniform regularity under vanishing
+five:T10	14.10	Limits at moving poles
+five:T11	14.11	A capacity bound for the singular set
+five:T12	14.12	A Sobolev chain rule for the density
+fivep:T1	15.1	A short integral three-class
+fivep:T2	15.2	Flat quotients of five-space
+fivep:T3	15.3	Flow of the signed parallel field
+fivep:T4	15.4	Tangents of the lifted space
+fivep:T5	15.5	Smoothness on the regular part
+fivep:band	15.6	Structure of the exceptional set
+fivep:pair	15.7	Nontriviality of a parallel two-form
+fivep:compacttransfer	15.8	Transfer of a compactly supported test
+cyl:T1	16.1	Period tests on a five-dimensional cylinder
+cyl:T3	16.2	A circle-valued test
+cyl:T4	16.3	Transfer of the local identities
+sweep:T1	17.1	Sweeping a ball in dimensions three and four
+sweep:T2	17.2	Vertex values for signed edge integrals
+sweep:T3	17.3	A Lipschitz potential up to sign
+sweep:T4	17.4	The differential of the potential
+nil:T1	18.1	The vertical Lie bracket
+nil:T2	18.2	Reading the coefficients of heat moments
+nil:T3	18.3	Coefficients after determinant cutoffs
+nil:T4	18.4	Changing the fine scale
+nil:T6	18.5	The horizontal derivative and measure
+localvol:T4	18.6	The local bracket criterion
+cyl3:T1	19.1	Rigidity of the surface factor
+cyl3:T2	19.2	The axial rotation
+cyl3:T3	19.3	A gradient bound on interior strips
+cyl3:T4	19.4	Exclusion of a fixed orbit
+ang:T1	20.1	The angular space of leading circles
+ang:T2	20.2	Chain rules for angular data
+ang:T3	20.3	Integrability of the mass per torus volume
+ang:T4	20.4	Transport on sampled edges
+ang:transport	20.5	Variation of characters
+ang:T5	20.6	Vanishing of polygon periods
+ang:T6	20.7	A potential for the edge integrals
+ang:T7	20.8	Absolute continuity along edges
+ang:T8	20.9	A weak differential from pathwise data
+gap4:T3	20.10	Invariance of the angular functional
+sph:T1	21.1	The angular line on a cylinder
+sph:T2	21.2	An estimate from the Bochner measure
+sph:T3	21.3	Normal transport and constant mass
+sph:scalar	21.4	Integrability on the surface factor
+bmo:T3	22.1	Density ratios and entropy
+bmo:T4	22.2	Vanishing of the transverse trace
+flux3:T1	23.1	Rank one for the first torus
+flux3:T2	23.2	A Poisson solution and its Hessian
+flux3:T3	23.3	Square integrability of the angular field
+gap4:T4	24.1	The compact three-dimensional limit
+gap4:T5	24.2	Separation of the fourth length
+dominant:T1	25.1	Chart classes and metric comparison
+dominant:T2	25.2	A common period at most centers
+dominant:T3	25.3	Continuity of the intrinsic scales
+dominant:T4	25.4	Detecting an integral period
+dominant:T5	25.5	Uniform control above the minimum threshold
+dominant:T6	25.6	Transport of the functional across flops
+dominant:T7	25.7	The smooth simply connected case
+dominant:fpi	25.8	Descent for finite fundamental groups
+R:smooth:main	R.1	Reduction to the smooth case
+R:smooth:T2	R.2	Specialization by prime degrees
+R:smooth:T5	R.3	Lifting a small flopping contraction
+R:smooth:T6	R.4	Lifting the elementary flop
+R:liftall	R.5	Lifting marked models
+R:opens	R.6	Specialization on common opens
+R:pol	R.7	Bounded polarizations
+R:smooth:movorb	R.8	Moving parts of bounded volume
+R:smooth:T3	R.9	The effective degree criterion
+R:smooth:finite	R.10	Finite quotient descent
+R:smooth:transfer	R.11	Passage from smooth threefolds to pairs
+S:liftgroup	S.1	Lifting a finite-index subgroup
+S:smooth:special	S.2	Descent of the movable cone assertion
+S:smooth:main	S.3	The alternative reduction to pairs
+S:maps	S.4	Specializing a pseudo-automorphism
+S:pic	S.5	Picard groups in a smoothing
+S:marking	S.6	Compatibility with a marking
+S:order	S.7	One-sided specialization of movable classes
+S:overlap	S.8	Overlap of open cones
+S:spvolume	S.9	Detecting movability by volume
+S:spdegree	S.10	Comparison of prime degrees
+S:dickson	S.11	Finite cosets by Dickson’s lemma
+Q:q:main	Q.1	Smooth targets in two independent cases
+Q:q:conditional	Q.2	Question 1.5 for minimal threefolds
+Q:q:field	Q.3	Finitely many surface function fields
+Q:q:dom	Q.4	One surface dominating the targets
+Q:q:control	Q.5	A degree bound on exceptional curves
+Q:q:lift	Q.6	Lifting translations of a genus-one fibre
+Q:q:orbits	Q.7	Orbits of multisections
