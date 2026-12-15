@@ -89,11 +89,6 @@ def prepare():
                             r"Chapter~\ref{ch:R}")
         text = text.replace("The argument here does not settle that question in general.",
                             r"Chapter~\ref{ch:Q} treats smooth targets for minimal threefolds.")
-        # Keep a heading, its destination and the first line on the same page.
-        for anchor in (r"\section{A jet determinant in characteristic zero}",
-                       r"\section{Coordinates over the interior}",
-                       r"\begin{theorem}\label{dominant:T2}"):
-            text = text.replace(anchor, "\\Needspace{5\\baselineskip}\n" + anchor)
         (BUILD / name).write_text(text)
     print(f"Prepared Chapters 1–25, R, S, Q and {len(items)} references.")
 
