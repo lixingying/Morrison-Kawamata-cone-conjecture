@@ -28,7 +28,7 @@ def source_counts():
 
 
 def main():
-    require(PDF.read_bytes() == (BUILD / PDF.name).read_bytes(), "Different release and build PDFs")
+    require(PDF.is_file(), "Run python3 Complete/build.py first")
     doc = PdfReader(PDF)
     pdf = pdfium.PdfDocument(str(PDF))
     pages = len(doc.pages)

@@ -40,6 +40,12 @@ says little about logical dependence. Unnumbered transitions, dependencies
 on external theorems and the validity of hypotheses still require review.
 The frozen 190-page audit and its labels belong to a different revision.
 
+The [audit procedure](../Review/Rechecking.md) describes the separate
+proof graph, its journal and the review of unnumbered arguments. The
+reader links include a role for the audit. Rebuild the local draft
+under `Complete/build/` while checking corrections. The PDF and reader
+at the root change together at a manuscript milestone.
+
 ## Maintaining the edition
 
 Follow [BUILD.md](../BUILD.md). The PDF and the reader share the generated

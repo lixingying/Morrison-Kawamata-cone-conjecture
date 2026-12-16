@@ -1,0 +1,211 @@
+name	kind	before	start	inputs	used_by	mentions	description
+Claim	argument	0.start			Pairs-R Pairs-S		Scope, cones and actions in the proposed theorem
+Roadmap	guide	0.end				@ch:R 1.1 2.10 2.3 3.2 @ch:reallat 24.2 @ch:dominant	Guide to the minimum and smooth proof
+SpecializationGuide	argument	0.end	\paragraph{Two proofs		Pairs-S	R.2 R.7	Applications of the two specialization arguments
+TargetApplication	argument	0.end	\paragraph{Smooth targets		Targets-Q		Scope of the three-dimensional answer and the limitation of the Lean files
+Aim	guide	1.1				1.1 25.7	Separation of the smooth case from specialization
+CoreData	argument	1.1	\section{Three inputs		1.1 1.2 1.3 1.4 2.10 3.2 25.5 25.6 25.7	1.2	Marked models, the minimum, and geometric inputs A to C
+WallFacts	argument	1.2		CoreData	1.1 1.2 1.3 1.4 2.9 2.10 25.6		Local chamber structure, positivity and a boundary derivative
+ThirdLattice	argument	1.3		WallFacts	1.3 25.5		Invariance of the third Hodge lattice
+TauCompact	argument	1.4		1.2			Extension to walls and compactness at positive evaluation
+PrimeClosure	argument	1.4	\section{A neighborhood	1.2	1.4		Extension of the prime inequality to the closed cone
+Domination	argument	1.end		PrimeClosure 1.4 TauCompact			The assigned covector and its transported values
+DualMinimum	argument	1.end	\section{A ray in	WallFacts	2.1 3.1		Parametrizing the interior of the dual cone
+LevelHit	argument	1.end	Suppose $b(P_i)	DualMinimum TauCompact Domination			Moving the covector to a fixed positive level
+CompactRatio	argument	1.end	\section{A compact set	LevelHit			Congruence, compactness and exclusion of a maximum
+CoreConclusion	argument	1.end	\section{From the minimum	CompactRatio WallFacts 1.2	1.1 25.7 25.8		Contact classes, a covering cone and the effective assertions
+InputOverview	guide	1.end	\section{How the three			2.6 2.10 2.3 @ch:pri @ch:reallat @core:ball 3.1 @core:sec:compact 8.2 @ch:lengths @ch:frame @ch:five @ch:sweep @ch:nil @ch:cyl3 @ch:flux3 24.2 @ch:dominant	Overview of how the geometric inputs will be obtained
+CotangentData	argument	2.1		CoreData	2.1 2.2 2.3		Scaling convention and cotangent threshold
+Flag	argument	2.2		CotangentData	2.2 2.3		Restriction to a smooth flag and semistability
+GenericPlane	argument	2.3		Flag	2.3		Invariants and multiplicity on the generic plane
+JetSetting	argument	2.4			2.4		Convention for point multiplicity and Seshadri constants
+JetSlice	argument	2.5		2.4	2.6 2.8		Restriction of the jet-kernel estimate to a slice
+JetData	argument	2.5	\section{A jet determinant		2.5		Differential operators and general points
+NefRoute	guide	2.6					Scope of the nef argument
+NefSetup	argument	2.7		CoreData	2.6 2.7 2.8		Reduction to a nef class of intermediate numerical dimension
+TwoCopies	argument	2.8		NefSetup	2.6 2.8		Projective bundle intersection estimate
+ZariskiData	argument	2.9		CoreData	2.9 2.10		Assumptions for divisorial Zariski decomposition
+CubicSetting	argument	3.1		CoreData	3.1 3.2		Conventions for the cubic and the square-zero test
+TestsOverview	guide	3.end				17.2 @ch:short2	Which cup-product tests are used
+Distance	argument	4.1			4.1 4.2 4.3 4.4		One-forms modulo gradients
+RicciConstants	argument	4.2		Distance	4.1 4.2 4.3 4.4		Rescaling and local comparison estimates
+VolumeRatio	argument	4.4		RicciConstants	4.4		Normalization of the monotone ball ratio
+KahlerData	argument	5.1			5.1 5.2 5.3 5.4 5.5		Regular locus, convergence and sign conventions
+PotentialScope	guide	5.2					Scope of the local primitive hypothesis
+Cutoffs	argument	5.2	\section{One-forms	KahlerData	5.2 5.4 5.5 5.6 5.8		Cutoffs at the singular set and domains of adjoints
+MoserSetting	argument	5.3		Cutoffs	5.3		Rescaling conventions in local regularity
+Weight	argument	5.6			5.6 5.7		Sublevels and the weighted adjoint
+WeightedEdge	argument	5.7		Weight	5.7		Duality at the edge and the residual estimate
+Iteration	argument	5.7	\section{Iteration	WeightedEdge	5.1 5.8 7.12		Iteration of the approximate potential
+LocalFunctions	argument	5.8		Iteration 5.7	5.8 5.9		Local connectivity and the sheaf on the regular set
+AnalyticConclusion	argument	5.end		LocalFunctions	5.1 7.2		Finite projection, normality and identification of functions
+SliceModel	argument	6.1			6.3	7.4 @ch:short2	Rescaled product and transverse orientation
+Packing	argument	6.1	\section{Smooth charts		6.1 6.2		Domain and geometric constants for packing
+HarmonicSlice	argument	6.3		SliceModel	6.3		Patching harmonic replacements to the regular collar
+CubicData	argument	7.1			7.1		Scale of the real intersection cubic
+GoodRoute	guide	7.2				@ch:reallat	Outline of the local exactness argument
+LimitSetup	argument	7.2	\section{Limits and	CubicData	7.1 7.4 7.7 7.16 7.18 7.19 7.20		The two classes of pointed limits and cubic scaling
+Nerve	argument	7.2	Here is the transfer construction	LimitSetup	7.6 8.1		Transfer and the Whitney representative
+GoodPoints	argument	7.2	\section{Local exactness and	LimitSetup	7.2 7.3 7.5 7.6 7.8 7.12 7.19 8.1		Consequences of exactness on the limit
+Exceptional	argument	7.3		GoodPoints	7.3 7.10 7.19		Product charts, exceptional set and link cohomology
+NervePrimitive	argument	7.7		Nerve	7.7 8.1		Bounded primitive and coboundary adjustment
+ConeFunctions	argument	7.8		GoodPoints	7.8		Holomorphic structure on tangent cones
+Tube	argument	7.9		LimitSetup	7.9 7.10		Fibre intersection and invariance under moving sides
+Measurements	argument	7.9	\subsection{Measurements	Tube	7.9 7.14 7.16 7.17 7.18 7.20		Uniform smooth tests and changes of scale
+FixedTests	argument	7.9	\subsection{Data on	Measurements Exceptional	7.9 7.10 7.13 7.14 7.15		Transport to a fixed good limit
+Link	argument	7.10		Exceptional FixedTests	7.10 7.13		Choice of cones and double limits
+CollarCoordinates	argument	p7.10		Link			Functions near singular circles
+RegularFibres	argument	p7.10	\subsection{Regular fibres	CollarCoordinates			Choosing regular fibres on approximants
+Filling	argument	p7.10	\subsection{One filling	RegularFibres	7.10		Symplectic replacement, signature and control of the measurements
+DoubleSetup	argument	7.13		Link	7.13		Order of limits for fixed cones
+ConeComparison	argument	7.14		FixedTests	7.14 7.15		Uniform tests and alignment of pointed isometries
+CenterSetup	argument	7.16		Measurements	7.16		Centered tests and their units
+MovingCenters	argument	7.18		Measurements GoodPoints	7.18 7.20		Moving balls, forms and scale-normalized measurements
+GluingSetup	argument	7.19		Measurements	7.19		Scope of the gluing estimate
+MetricNormalization	argument	8.1		CubicData	8.1 8.2 8.3		Ricci-flat threefold and normalization
+NerveScaling	argument	p8.1		MetricNormalization	8.1		Rescaling before applying local exactness
+BallCorollary	argument	8.3		8.2	10.1 24.2 25.4		Bound for a local two-form at arbitrary scales
+HodgeNorm	argument	8.3	\section{An application	CoreData	8.3 25.5 25.6		Algebraicity and norms of harmonic two-forms
+LengthData	argument	9.1			9.1 9.2 9.9 9.11		Volume and probability conventions
+LengthTail	observation	9.2		9.1 9.3			Polynomial dependence on the exceptional probability
+LengthNotation	argument	9.2	Here is a sequential version.	LengthData	9.1 9.2 9.9 9.10		Rescaling and comparability
+ScaleGuide	guide	9.3					Related rescaling results and overview
+Discrepancy	argument	9.3	\section{A comparison between		9.3 9.4 9.13		Measurability of discrepancy and geodesic functionals
+LimitFacts	argument	9.5			9.5 9.6 9.7 9.8 9.9 9.12		Measured limits, densities, products and splitting
+EuclideanSetup	argument	9.6		LimitFacts	9.6 9.7 9.8		Scope of the three Euclidean approximation lemmas
+ProductFormula	argument	p9.1		LengthNotation	9.1 9.2 9.10 9.11		Recovery of the tail products
+AllRadii	argument	9.13			9.13		Pointed models on a family of radii
+FrameUnits	argument	10.1			10.1 10.3 15.1 16.1 17.1 19.1 21.1 24.2		Hodge systoles, normalized measures and parallel forms
+ProductTests	argument	10.2			10.2 10.3		Test functions and norms on a cylinder
+LiftLocality	argument	10.3		10.2	10.3 16.2 18.3		Agreement of lifts on overlapping cylinders
+PlanePeriods	argument	10.3	\section{Periods on	FrameUnits LiftLocality	10.1		Bump form, norms and the isotropic plane
+DensitySetting	argument	11.1			11.1 11.2 11.3 11.4 11.5 11.6 11.7	@density:eq:balltrace	Logarithmic density and normalization
+EntropyData	argument	11.2		DensitySetting	11.2 11.8		Definitions of the entropy, Fisher information and trace defect
+SegmentSetting	argument	11.3		DensitySetting	11.3 11.4		Tensor evaluation and short-segment averages
+DensityTrace	argument	11.5		SegmentSetting	11.1 11.7		The trace formula in the graph norm
+HeatBounds	argument	11.5	\section{Entropy with		11.2 11.8	@ch:lastdir	Uniform Gaussian and derivative estimates for the heat kernel
+EntropyConclusion	argument	11.5	On our compact $X$	DensityTrace HeatBounds EntropyData	11.2		Fisher derivative, entropy dissipation and time-zero values
+DensityConclusion	argument	11.5	\section{An estimate at	EntropyConclusion	11.1 11.2 11.8	@density:poles	Averages of the log density and volume bounds at every pole
+DensityMultiplier	argument	11.8		11.1 11.7	13.1 14.12		Weighted chain rule, Sobolev approximation and the multiplier
+RankSetting	argument	12.1			12.1 12.2 12.3 13.5	@ch:lastdir	Rank problem and the additional hypothesis in dimension three
+RankCompactness	argument	12.1	\subsection*{Conventions	RankSetting	12.1 12.2 12.3		Harmonic maps, Bochner estimates and convergence
+RankMatrices	argument	12.1	\section{Complex combinations	RankCompactness	12.1 12.2		Matrix notation for moving type projections
+CommonRows	argument	12.2		12.1 RankMatrices	12.2 12.3		Simultaneous selection on nested radii
+ImplicitScale	argument	12.3		CommonRows			A regularized scale with moving rows
+PointwiseEnergy	argument	12.3	\subsection{Pointwise estimates	ImplicitScale			Pointwise Bochner and Kato estimates
+MaximalControl	argument	12.3	\subsection{Controlling all	PointwiseEnergy			Maximal control at all radii
+ChangingRows	argument	12.3	\subsection{The terms from	MaximalControl			Error terms caused by changes of row
+LogEnergy	argument	12.3	\subsection{The energy estimate	ChangingRows			Logarithmic energy inequality
+CapacityConclusion	argument	12.3	\subsection{Consequence for	LogEnergy	12.3		Passage to quasi-everywhere rank for a common family
+LastSetup	argument	13.1		DensityMultiplier	13.1 13.2 13.3 13.4 13.5		The weighted divergence, tuple and normalization
+LastEstimates	argument	13.2		LastSetup	13.1 13.2 13.3 13.4		Precise values, localization and estimates at a regular pole
+LastResidual	argument	13.2	\section{The minimizing residual	LastEstimates	13.2 13.3 13.4		Choice and differentiability of the minimizing coefficients
+LastMoment	argument	13.3		LastResidual 13.2	13.3		Mixed moments at a fixed time
+LastProjection	argument	13.4		LastResidual 13.2	13.4		Orthogonal projection on the last direction
+PeriodicRank	argument	13.end		13.5	16.3		Passage to the periodic quotient
+FiveSetting	argument	14.1			14.1 14.2 14.3 14.4 14.5 14.9 14.10		The class of Kähler limits and the singular set
+LineConvention	argument	14.2		FiveSetting	14.1 14.2	14.1	Local generators and scope of the rigidity statements
+FiveInputs	argument	14.3		FiveSetting		10.3 11.1 11.2 @five:sec:poles @five:sec:global	Roles of the analytic inputs and the definition of a pole
+ProjectedFrames	argument	14.3	\section{The projected	FiveInputs 13.5	14.3 14.4 14.8 14.9 14.12 16.3		Local frames, weak coefficients and the extra direction
+ProjectedAlgebra	argument	14.3	\subsection{The algebra at	ProjectedFrames	14.1 14.3 14.4 14.9 14.12 16.3		Relations for the connection and the divergence
+ZeroDefect	argument	14.5		ProjectedAlgebra	14.9	14.4	From the vanishing trace defect to noncollapse
+TangentRestriction	argument	14.6		14.5	14.9 14.11		Dimension and capacity at a noncollapsed singular set
+HarmonicScales	argument	14.6	\paragraph{Harmonic coordinates at small scales.}				Interior harmonic approximation and matrix bounds on a fixed sequence of radii
+OpenChart	argument	14.6	\paragraph{Open image.}	HarmonicScales			Injectivity and openness from Euclidean coordinates at small scales
+LocalOrientation	argument	14.6	\paragraph{Local orientation.}	HarmonicScales			Integrable inverse determinant and the weak derivative of orientation pairings
+ParallelTensors	argument	14.6	\subsection{Local parallel	LocalOrientation ProjectedAlgebra	14.8		Weak parallelism of the local parallel frame
+Patching	argument	14.7		14.6 ParallelTensors TangentRestriction	14.7 14.8 14.9		Removing determinant cutoffs and passing to local Hodge tests
+PoleDrop	argument	14.10		FiveSetting 11.2 11.8	14.10 14.11		Heat entropy and compact pole normalization
+PoleDimension	argument	14.11		14.5 PoleDrop	14.11		Dimensions of tangent limits at a point of finite entropy
+FivePeriodData	argument	15.1		FrameUnits	15.1		Volume and lattice units for a compact five-dimensional limit
+FiveExclusion	observation	15.2		FivePeriodData			Exclusion of dimension five at fixed volume and positive third minimum
+BlowupInput	argument	15.2	Work under the hypotheses	FivePeriodData	15.1		Data inherited on the regular part and on blowups
+FirstHit	argument	15.2	\section{Blowups and	BlowupInput	15.2 15.3 15.6		Avoidance by paths and first hits by trajectories
+ConeVertex	argument	15.2	\section{Flat quotient	FirstHit	15.2		Flatness on the regular part of a volume cone
+SignedCover	argument	15.3		BlowupInput	15.3 15.4 15.5		Intrinsic completion and the lifted parallel line
+CoverBlowup	argument	15.4		SignedCover 15.3	15.4		Limits of the projection and the flow
+CoverRegular	argument	15.5		SignedCover 15.3	15.5 15.6		Open union of translates of the oriented regular part
+CoverPrimitive	argument	15.6		CoverRegular 15.5	15.6 15.7		Dual of the lifted parallel field
+Orientation	argument	15.7		CoverPrimitive SignedCover BlowupInput	15.7		Orientation, horizontal Kähler form and parity
+TransferSetup	argument	15.8			15.8		Scope of compact-support transfer
+CylinderUnits	argument	16.1		FrameUnits	16.1 16.2 16.3		Scale and product assumptions for a cylindrical limit
+CircleInputs	argument	16.2		CylinderUnits	16.2 16.3		Horizontal limits, translation invariance and liftable tests
+PeriodicSetup	argument	16.3		CircleInputs	16.3		Periodic replacement on the limit only
+SweepUnits	argument	17.1		FrameUnits	17.1 17.3		Two lattice obstructions in the moving-ball argument
+SweepObstruction	argument	17.2		SweepUnits	17.1 17.3		Vanishing of classes carried by finite diagrams
+SweepDensity	argument	17.2	\section{Preliminaries on	SweepUnits	17.3 17.4		Mass and pointwise densities on compact and product limits
+TensorLimit	argument	17.2	We recall the details of the tensor limit		17.4		Limits of contractions and the local Stokes identity
+SweepCells	argument	17.2	\section{Equations on	SweepDensity SweepObstruction TensorLimit	17.2 17.3 17.4		Cells, overlaps and the admissible homotopies
+SignedMetric	argument	17.3			17.3 17.4		Metric and lifting convention on the signed plane
+HarmonicBasis	argument	17.4		SweepCells	17.4		Basis and representative at almost every point
+PlaneAlgebra	argument	p17.1		17.4	17.1		Algebraic alternatives for the horizontal plane
+WeakFrames	argument	18.1			18.1 18.2 18.3 18.4 18.5 18.6	@nil:sec:CY	Ambient connection, determinant cutoffs and the vertical bracket
+MomentSetup	argument	18.2		WeakFrames	18.2 18.3 18.4		Separated derivatives in heat kernel cycles
+HeatCommutator	argument	18.2	\paragraph{The commutator	MomentSetup	18.3 18.4		Heat commutator with marked points and endpoint bounds
+VariationData	argument	18.4		WeakFrames	18.4		First variation, weak slots and Gram compatibility
+NormalBlock	argument	18.5		WeakFrames	18.5 18.6		Pointwise normal derivative of a horizontal field
+ThreePlane	argument	18.5	\section{A three-dimensional limit	NormalBlock	18.5 18.6	@ch:cyl3 @ch:ang	Frame completion by parallel tensors in complex dimension three
+SurfaceData	argument	19.1		FrameUnits	19.1 19.2		Cylinder assumptions and the real three-plane
+AxialField	argument	19.2		SurfaceData LiftLocality	19.2		Volume pairing, the horizontal complex line and the circle test
+SurfaceInputs	argument	19.2	We list the analytic inputs	AxialField	19.2 19.3 19.4		Analytic inputs for the axial rotation
+Orbits	argument	19.3		AxialField 19.2	19.3 19.4		Orbit structure and exclusion of free actions
+OrbitCoordinates	argument	19.3	\section{Coordinates over	Orbits	19.3 19.4		Interior coordinates, speed and weak coefficients
+CylinderConclusion	argument	19.end		Orbits 19.4 SurfaceInputs	19.1		Vanishing bracket, noncollapse and topology of the surface
+AngularSetup	argument	20.1		FrameUnits 9.1 9.2	20.1 20.2 20.4 20.6 22.2 23.1		Compact three-dimensional setting and separated lengths
+AngularFrames	argument	20.2		AngularSetup ThreePlane 18.5	20.2 20.4 20.5 20.10 22.2		Horizontal fields, trace budget and weak Hessians
+AngularLimit	argument	20.2	\subsection{The torus	AngularFrames	20.2 20.4 20.5 20.6 20.7 20.10		Joint laws of flat quotients and their mass normalization
+Truncation	argument	20.3		AngularFrames	20.3		Truncation to remove a potentially unbounded factor
+EdgeSampling	argument	20.4		AngularLimit	20.4 20.5 20.6 20.7 20.8 20.9		Sampling with common vertices and minimizing edges
+PathConvention	argument	20.5		EdgeSampling	20.5 20.6		Almost-sure quantifiers on sampled edges
+AngularIntegrals	argument	20.6		PathConvention	20.6 20.7		Characters, orientation and the edge integrands
+RelativeForms	argument	p20.6		AngularIntegrals	20.6		Integral slant forms and the chain argument
+DifferentiateEdges	argument	20.8			20.8		Differentiation convention for edge potentials
+FrameDivergence	argument	20.10		AngularFrames			Testing divergence on Gram margins
+SignedCharacter	argument	20.10	\section{A signed character	AngularLimit	20.10		Choice of a character up to sign
+StripSetting	argument	21.1		FrameUnits	21.1 21.2 21.3 21.4		Cylindrical scale, lattice inequalities and the normal plane
+StripDerivative	argument	21.2		StripSetting	21.2 21.3 21.4		Normal derivative and trace on the compact cross section
+StripSampling	argument	21.3		StripDerivative	21.3 21.4		Joint measures and the local bracket criterion on enlarged strips
+StripEdges	argument	21.3	Sample vertices in the strip	StripSampling	21.3		Edge transport, rates and periods
+StripLocal	argument	21.4		StripSetting	21.4		Scope of the scalar argument
+StripConclusion	argument	p21.1		21.3	21.1		Covolume identity and elimination of the extra directions
+RatioSetup	argument	22.1			22.1		Probability measure and tangent normalization
+TraceSetup	argument	22.2		AngularFrames	22.2		Scope of the transverse trace
+FluxSetup	argument	23.1		9.1 9.2	23.1		Diameter units, volume and the lattice assumptions
+FluxInputs	argument	23.2		FluxSetup		24.1	Frames, trace and potential for the remaining angular ranks
+FluxDerivative	argument	23.2	\section{The gradient along	FluxInputs			Normal coefficients and gradient of the transported line
+FluxCutoffs	argument	23.2	We next establish the trace property	FluxDerivative 14.6	23.2 23.3		Trace at the exceptional set and global divergence
+FluxField	argument	23.3		FluxDerivative	23.3		Angular potential, derivative and the connection term
+FluxConclusion	argument	23.end		FluxField FluxCutoffs	23.1	23.1	Divergence identity and sign contradiction
+OriginalUnits	argument	24.2		FrameUnits 9.1 9.2	24.2 25.4		Original and rescaled length parameters
+PlaneIndependence	argument	p24.2		OriginalUnits	24.2		Independence of the choice of approximate coordinates
+PeriodGuide	guide	24.end					From gap estimates to common periods
+ChartSetup	argument	25.1			25.1 25.2 25.4		The integral class up to sign of a local chart
+ChamberSetup	argument	25.5		CoreData	25.5 25.6 25.7		Marked-model notation and intrinsic scales
+ScopeGuide	guide	25.end				@ch:R @ch:Q	Scope of the reductions and the question on targets
+PairSetup	argument	R.1			R.1 R.2 R.9 R.10 R.11		Cone assertions for projective klt pairs and their equivalence
+PrimeSetup	argument	R.2		PairSetup	R.2 R.5 R.7 R.8 R.9 R.11		Prime degrees on all markings for terminal threefolds
+SmoothingFacts	argument	R.3		PrimeSetup Text-R.2	R.2 R.11	R.1 @R:smooth:sec:degree @R:sec:pol	Existence of a smoothing, base field and scope
+RelativePicard	argument	R.3	\section{Lifting flops	PrimeSetup	R.3 R.4 R.5 R.6		Extension of line bundles, relative duality and lifting hypersurfaces
+SpecializeSetup	argument	R.5		PrimeSetup	R.5 R.6 R.7 R.8 R.9		Specialization on a projective smoothing
+DegreeSetup	argument	R.8		SpecializeSetup	R.8 R.9		Admissible classes for the degree criterion
+DescentSetup	argument	R.10		PairSetup	R.10		Scope of finite quotient descent
+LastReduction	guide	R.11					Conditional character of the return to pairs
+ReductionScope	guide	R.end					Scope of specialization
+MapSetup	argument	S.1			S.1 S.2 S.3 S.4 S.5 S.6 S.7 S.8 S.9 S.10 S.11		One smoothing, groups and actions
+MapCones	argument	S.2		MapSetup	S.2 S.3		Movable assertion on the geometric generic fibre
+MapTransfer	argument	S.4		MapSetup	S.4 S.5 S.6 S.7	R.5 R.6 S.2 @ch:R R.11	Common opens, base identification and specialization map
+GenericAmple	argument	S.6		S.5	S.1		An isomorphism criterion over the base
+MovingOpen	argument	S.7		MapSetup MapCones	S.1 S.2 S.7 S.8 S.11		The pulled-back open cone and conjugation on numerical spaces
+TranslateObservation	observation	S.9		MovingOpen			Local finiteness and an orbit interpretation
+LeanScope	guide	pS.3					Scope of the Lean specialization argument
+TargetSetup	argument	Q.1			Q.1 Q.2		Definition of the set of smooth targets
+TargetOverview	guide	Q.3				Q.1 Q.2	Two cases for targets and the obstruction in dimension two
+RationalBoundary	argument	Q.3	\section{The canonical base	TargetSetup	Q.1 Q.2		Passage to rational boundaries and section rings
+CanonicalBase	argument	Q.3	\paragraph{Canonical base	RationalBoundary	Q.1 Q.2		Iitaka base and factorization for adjoint maps
+BirationalTarget	argument	Q.3	In proving Theorem	CanonicalBase	Q.1	Q.1	Curve targets and minimality for a birational target
+SurfaceFields	argument	Q.3	\section{Choosing finitely	CanonicalBase	Q.3		Fields of transcendence degree two
+Valuations	argument	Q.4		Q.3	Q.4 Q.5 Q.6		Normalization of fields and divisorial valuations
+NegativePart	argument	Q.5		Q.4 CanonicalBase	Q.5		Nef pullback and the exceptional part
+CurveCount	argument	Q.6		Q.5 SurfaceFields NegativePart	Q.1 Q.7		Exceptional curves, lattice bound and configurations
+Torsor	argument	Q.6	\section{Translations of	SurfaceFields	Q.6 Q.7		Translation on a genus-one generic fibre
+SingularTargets	observation	Q.end		Q.2			Additional scope in Kodaira dimension zero

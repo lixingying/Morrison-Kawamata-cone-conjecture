@@ -14,8 +14,8 @@ import unicodedata
 HOME = Path(__file__).resolve().parent
 ROOT = HOME.parent
 TEX = ROOT / "Complete/build"
-PDF = ROOT / "Morrison-Kawamata-Threefolds.pdf"
-HTML = ROOT / "Proof.html"
+PDF = TEX / "Morrison-Kawamata-Threefolds.pdf"
+HTML = TEX / "Proof.html"
 RESULT = r"lemma|theorem|corollary|proposition"
 LABEL = re.compile(r"\\label\{([^}]+)\}")
 REF = re.compile(r"\\(eq)?ref\{([^}]+)\}")
@@ -146,7 +146,8 @@ def ordered_results(sources, labels):
             node["start"] = READING[num]
         for target in node["uses"]:
             check(target in results, (num, target))
-    check(len(results) == 183, f"Found {len(results)} results")
+    numbered = {num for num, _, dest in labels.values() if dest.startswith("theorem.")}
+    check(set(results) == numbered, ("Result mismatch with PDF", numbered ^ set(results)))
     return results, blocks
 
 
@@ -362,7 +363,8 @@ def read_edition():
     sources = list(source_chapters())
     results, blocks = ordered_results(sources, labels)
     titles = rows("results.tsv")
-    check(len(titles) == len(results), "Update result titles")
+    check(len(titles) == len(results) and {r["number"] for r in titles} == set(results),
+          "Update result titles")
     for row in titles:
         node = results[row["number"]]
         check(node["key"] == row["label"], row)

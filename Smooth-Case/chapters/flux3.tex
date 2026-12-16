@@ -22,7 +22,7 @@ Suppose the number of angular directions is $m=2$ or $3$. We list the inputs use
                           Q=w_0/\sqrt A\in L^2(\m).
 \end{equation}
 For $m=2$ take the whole angular covector space and let $A$ be the area of the period lattice, using Theorem~\ref{ang:T1}. Then \eqref{flux3:eq:ratio} follows from Lemma~\ref{ang:T2} and Proposition~\ref{ang:T3}. For $m=3$ take $A=1$ and the kernel of the parallel real functional $j$ of Lemma~\ref{gap4:le:j}. This kernel is $\WW$ and need not have an integral basis. Restrict the real-linear extension of the angular potential to this plane. All statements apply along almost every segment in the sense of Lemma~\ref{ang:T7}.
-\item By Proposition~\ref{nil:T4} the bracket of two vertical directions has image in the vector kernel of the translation subgroup at this scale. Indeed this holds when the second vector is a period or belongs to the vector kernel, and these span the whole normal space. The vector kernel is $\R\nu$ when $m=2$ and zero when $m=3$. We use the resulting local connection identities of Corollary~\ref{nil:T6}. For transport of angular covectors we use Lemma~\ref{ang:transport}.
+\item By Proposition~\ref{nil:T4} the bracket of two vertical directions has image in the vector kernel of the translation subgroup at this scale. For the first vector use the Gram-cutoff projections in the proof of Theorem~\ref{nil:th:main}. Here the observation scale is $a_i$. The second vector can be a period or belong to the vector kernel, and these span the whole normal space since the real factor is three-dimensional. The vector kernel is $\R\nu$ when $m=2$ and zero when $m=3$. We use the resulting local connection identities of Corollary~\ref{nil:T6}. For transport of angular covectors we use Lemma~\ref{ang:transport}.
 \item Since $\omega_{\Hor}$ is the area form of $\LL$ and $\Lambda^0_{2,i}\to\infty$, Theorem~\ref{sweep:T1} gives a Lipschitz function $f$ with $\dd f=\pm w\xi^\flat$ almost everywhere. It is nonconstant since $w>0$ almost everywhere. We will verify the hypotheses of Theorem~\ref{bmo:T4} for the transverse trace.
 \end{enumerate}
 
@@ -38,7 +38,7 @@ In particular \eqref{ang:eq:budget} bounds the $L^2$ norm of each block by $\|\D
 Put $h\cdot T=\tr H(T)$, $h=a+h_z\xi$ with $a\in\LL$, $q=h_z-k$, $r=k-q$, where $k$ is half the trace of the vertical bracket matrix. By Section~\ref{nil:S6} and the image condition one has
 \begin{align}
  \nabla_E\xi&=-qE\ (E\in\LL),\quad
- \nabla_\xi\xi=a,\quad \Div_{\m}\xi=r,\quad \dd\log w=h^\flat ,
+ \nabla_\xi\xi=a,\quad \Div_{\m}\xi=r,
                                                           \label{flux3:eq:line}\\
  H(\xi)&=\diag(-r,k,k),\nonumber\\
  H(E)&=\begin{pmatrix}
@@ -47,7 +47,12 @@ Put $h\cdot T=\tr H(T)$, $h=a+h_z\xi$ with $a\in\LL$, $q=h_z-k$, $r=k-q$, where 
         Jp\cdot E&JP\cdot E&-P\cdot E
         \end{pmatrix} ,\qquad p,P\in\LL .\label{flux3:eq:normal}
 \end{align}
-Here $E\in\LL$. For the logarithm one uses the chain rule for truncations on frames. Write $K(X)$ for the trace-free part of the $\WW$ block of $H(X)$. Thus
+Here $E\in\LL$. For the density, take a bounded Sobolev determinant cutoff $b$ supported in a larger positive margin and equal to one on the working margin. There $h$ is square integrable by the trace formula on a spanning family with bounded inverse. The multiplier rule of Section~\ref{density:direction} gives
+\[
+       \dd\big(b\chi(\log w)\big)
+           =\chi(\log w)\dd b+b\chi'(\log w)h^\flat
+\]
+for bounded $C^1$ functions $\chi$ with bounded derivative. In particular $\dd(w^2)=2w^2h^\flat$ on the working margin since $w$ is bounded above. Only the cutoff statement is used. Write $K(X)$ for the trace-free part of the $\WW$ block of $H(X)$. Thus
 \begin{equation}\label{flux3:eq:budget}
  K(\xi)=0,\qquad
  |K(T)|_{\rm op}=|P||\beta|\le |H(T)|_{\HS}/\sqrt2,\qquad
@@ -137,13 +142,23 @@ Here is a verification avoiding any trace condition on the plane component. For 
 \]
 for bounded Sobolev $\phi$, by \eqref{density:dirwt}.
 
-The same directional formula for $\sigma\xi$ follows directly on the frames with \eqref{flux3:eq:trace} and the indicated cutoffs, using $|\sigma h|\le C A_v$. Subtraction proves \eqref{flux3:eq:wt}. This argument extends to general $v\in D(\Delta)$ by approximation in that norm.
+On each margin the product rule gives
+\[
+            \Div_{\m}(w^2\sigma\xi)
+                       =w^2(Zv+2\sigma h_z).
+\]
+This extends globally by \eqref{flux3:eq:trace} and its cutoffs. The small-$|\sigma|$ band costs at most a constant times $|\dd|\sigma||$ there, and $|\sigma h|\le C A_v$ controls the density term. Subtracting from the directional formula for $T$ proves \eqref{flux3:eq:wt}. For general $v\in D(\Delta)$ take graph approximations. Both $\beta$ and $\Lt v$ converge in $L^2$ by the projection bound and \eqref{flux3:eq:est} applied to differences, and $w^2$ is bounded.
 
 Let $c$ be the mean of $f$ for the measure $w^2\m$ after normalization, and solve
 \[
                               \Delta u=w^2(f-c).
 \]
-The right side is bounded, of mean zero and nonzero. Compactness and the spectral gap give a solution. By \eqref{flux3:eq:wt} tested against $f-c$ we get $\int\Delta u\,\Lt u\,\dm=0$ since $\nabla f$ is in the line. Now \eqref{flux3:eq:plane} gives $\Lt u=0$. Testing \eqref{flux3:eq:wt} against $u$ proves $\beta=0$ for this solution. The equation for the plane derivative of $s$ follows from Hessian symmetry applied to $\nabla u=\sigma\xi$ on the frames. Finally approximate $u$ in graph norm by tests. Their line component lengths are bounded in $W^{1,2}$ by \eqref{flux3:eq:est} and converge in $L^2$ to $s$. The Sobolev subspace of functions vanishing quasi-everywhere on the fixed exceptional set is weakly closed, giving the trace assertion.
+The right side is bounded, of mean zero and nonzero. Compactness and the spectral gap give a solution. By \eqref{flux3:eq:wt} tested against $f-c$ we get $\int\Delta u\,\Lt u\,\dm=0$ since $\nabla f$ is in the line. Now \eqref{flux3:eq:plane} gives $\Lt u=0$. Testing \eqref{flux3:eq:wt} against $u$ proves $\beta=0$ for this solution. Approximate $u$ in graph norm by tests. Their line component lengths are bounded in $W^{1,2}$ by \eqref{flux3:eq:est} and converge in $L^2$ to $s=|\nabla u|$. The subspace of Sobolev functions vanishing quasi-everywhere off the frames is weakly closed, since norm convergence admits a quasi-everywhere convergent subsequence. This gives the trace assertion.
+On oriented margins write $\nabla u=\sigma\xi$. For $E\in\LL$, symmetry gives
+\[
+        E\sigma=\Hess u(E,\xi)=\Hess u(\xi,E)=\sigma\,a\cdot E .
+\]
+These product rules can first be used where $|\nabla u|<j$ by a smooth length cutoff equal to one there and vanishing above $2j$. Indeed $\nabla u$ has square integrable covariant derivative and the truncated field is bounded, so the scalar product with the local Sobolev field $\xi$ obeys the metric rule. Exhaust in $j$ and take the absolute value, using locality at zero. This gives $(\nabla s)_{\LL}=sa$.
 \end{proof}
 
 \section{The field from angular periods}\label{flux3:sec:field}\label{flux3:S4}

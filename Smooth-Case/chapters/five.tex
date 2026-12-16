@@ -43,7 +43,7 @@ The order of the proof is important. We do the local computation before making a
 
 \section{The projected connection}\label{five:sec:project}\label{five:S2}
 
-We work in essential dimension five. The calculus used is that of \cite{arXiv-1407.0809,arXiv-1412.0441,arXiv-1605.07908,arXiv-1703.04939,arXiv-1701.03906}. The measured limit is $\RCD(0,6)$. We give details of how we retain the sixth direction in weak derivatives. We use test gradients with bounded local gradient, bounded local Laplacian, and approximants on the smooth sequence with the same bounds and strongly converging Laplacians on interior balls. Use the single-time heat family \eqref{lastdir:eq:core}. It gives a core for $D(\Delta)$ in graph norm, hence generates the tangent module. Products of gradients converge strongly in local $L^2$ by the local Bochner bound, Rellich compactness and the Laplacian product rule. For the heat kernels, strong convergence of the Laplacians follows also by the semigroup identity at an earlier time and spectral convergence, or by local uniform kernel convergence and uniform bounds on the second time derivative from the spectral theorem. All cutoffs and compactness assertions in this section are local.
+We work in essential dimension five. The calculus used is that of \cite{arXiv-1407.0809,arXiv-1412.0441,arXiv-1605.07908,arXiv-1703.04939,arXiv-1701.03906}. The measured limit is $\RCD(0,6)$. We give details of how we retain the sixth direction in weak derivatives. We use test gradients with bounded local gradient, bounded local Laplacian, and approximants on the smooth sequence with the same bounds and strongly converging Laplacians on interior balls. Use the single-time heat family \eqref{lastdir:eq:core}. It gives a core for $D(\Delta)$ in graph norm, hence generates the tangent module. Products of gradients converge strongly in local $L^2$ by the local Bochner bound, Rellich compactness and the Laplacian product rule. For the heat kernels, strong convergence of the Laplacians follows also by the semigroup identity at an earlier time and spectral convergence, or by local uniform kernel convergence and uniform bounds on the second time derivative from the spectral theorem. Indeed write the kernel as a pairing of two earlier kernels with the semigroup at the remaining time. Their squared norms are on-diagonal values, locally bounded by \eqref{density:eq:heat}. The operator norm of the twice differentiated semigroup is bounded away from time zero. All cutoffs and compactness assertions in this section are local.
 
 One can add a harmonic function of bounded local gradient to any one such calculation by harmonic approximation on smaller balls \cite{arXiv-1703.04939}.
 
@@ -56,9 +56,9 @@ Adjoin a formal last unit vector $\nu$ to obtain $\E=\Horz\oplus\R\nu$. On overl
 \begin{enumerate}
 \item For a bounded scalar sequence with local energy bound and strong local $L^2$ limit, its differentiated components in horizontal directions converge weakly to the derivatives of the limit. Its component in the normal direction converges weakly to zero.
 \item For bounded fields or tensors made by the indicated contractions, differentiation of the limiting components uses this scalar rule and the weak connection matrices. In particular $J$ and $\Omega$ are parallel for these rules.
-\item The horizontal part of the connection in horizontal directions is the metric connection on $TX$.
+\item The horizontal part of the connection in horizontal directions is the metric connection on $TX$. All three rules concern the region above the threshold.
 \end{enumerate}
-To prove the first rule, pair a derivative with a bounded test function and integrate by parts against the chosen cutoff frame vector upstairs. The divergence of that vector is bounded in local $L^2$ and its weak limit is the divergence of its horizontal projection, by testing with scalar functions having strongly converging gradients. In the normal case this is zero. Multiplication by the original strongly converging bounded scalar now gives the rule. A dense collection of tests suffices, for instance heat regularizations with spatial cutoffs. In the second rule all undifferentiated coefficients converge strongly and are locally bounded. The horizontal Christoffel coefficients in the third rule are determined by differentiation of the real gradient scalar products and symmetry of the Hessians. Explicitly twice $\Hess f(\grad a,\grad b)$ is
+To prove the first rule, pair a derivative with a bounded test function and integrate by parts against the chosen cutoff frame vector upstairs. The divergence of that vector is bounded in local $L^2$ and its weak limit is the divergence of its horizontal projection, by testing with scalar functions having strongly converging gradients. For the normal use the oriented dual of the wedge of the five gradients times a smooth truncated reciprocal length. Its limiting projection is zero everywhere, including in the cutoff transition, since the wedge vanishes where the limiting gradients are dependent and all additional gradients lie in their span elsewhere. Thus its limiting divergence is zero. Multiplication by the original strongly converging bounded scalar now gives the rule. A dense collection of tests suffices, for instance heat regularizations with spatial cutoffs. In the second rule all undifferentiated coefficients converge strongly and are locally bounded. The horizontal Christoffel coefficients in the third rule are determined by differentiation of the real gradient scalar products and symmetry of the Hessians. Explicitly twice $\Hess f(\grad a,\grad b)$ is
 \[
  \grad a\,\ip{\dd f}{\dd b}+
  \grad b\,\ip{\dd f}{\dd a}-
@@ -148,13 +148,95 @@ We will show that a limit with $h=B=0$ has the claimed regularity. We first reca
 Suppose a pointed limit of the manifolds under consideration has three harmonic functions with constant orthonormal gradient Gram matrix. Then it is a flat translation quotient with Haar measure up to scale. If also the volume of every ball about a fixed point is a fixed positive multiple of the fifth power of its radius, it is Euclidean five-space.
 \end{lemma}
 \begin{proof}
-Approximate the three functions by harmonic functions on expanding balls. Local convergence of the gradients and Bochner imply that the Hessians tend to zero in local mean square. For instance use cutoffs with bounded Laplacian and subtract one from each squared gradient in the Bochner integral. The gradients are uniformly bounded on expanding balls after diagonal selection by the interior gradient bound and the linear growth of the functions. Among the three limit directions two are complex independent in the ambient frame sense. To see this, the pairings with $J$ tend to constants by Poincar\'e and the Hessian estimate, and the limiting algebra can be realized by three orthonormal vectors in $\C^3$. For the independent pair use the two gradients, their $J$ images and the duals of the contractions of the real and imaginary parts of the parallel complex volume form with the pair. Their Gram matrices tend to a constant positive definite matrix by the same argument. Divergences vanish by symmetry of the Hessians. Take constant linear combinations to normalize the frame and apply Proposition~\ref{sheet:T3}. A Euclidean space times a positive-dimensional flat torus has different small and large volume growth exponents, proving the last assertion.
+Subtract their values at the base point. By Sobolev to Lipschitz they have at most linear growth. At each fixed radius approximate them by harmonic functions on a larger ball \cite[Corollary~4.12]{arXiv-1703.04939}. The interior gradient bound \cite[Theorem~2.32]{arXiv-2502.20998}, applied after scaling to unit radius, is uniform by convergence in mean square and the linear growth bound. Use a diagonal subsequence on expanding balls. Local convergence of the gradients and Bochner imply that the Hessians tend to zero in local mean square. For instance use cutoffs with bounded Laplacian \cite[Lemma~3.1]{arXiv-1405.2222} and subtract one from each squared gradient in the Bochner integral. Among the three limit directions two are complex independent in the ambient frame sense. To see this, the pairings with $J$ tend to constants by Poincar\'e and the Hessian estimate, and the limiting algebra can be realized by three orthonormal vectors in $\C^3$. For the independent pair use the two gradients, their $J$ images and the duals of the contractions of the real and imaginary parts of the parallel complex volume form with the pair. Their Gram matrices tend to a constant positive definite matrix by the same argument. Divergences vanish by symmetry of the Hessians. Take constant linear combinations to normalize the frame and apply Proposition~\ref{sheet:T3}. A Euclidean space times a positive-dimensional flat torus has different small and large volume growth exponents, proving the last assertion.
 \end{proof}
 
 For a noncollapsed $\RCD(0,5)$ limit every tangent is a metric measure cone, with the stated ball growth and dimension five. Every tangent is again a limit of the original type by diagonalization. If it splits three lines, Lemma~\ref{five:le:flat} applies. Existence of one Euclidean tangent implies all are Euclidean by volume comparison, volume convergence and rigidity \cite{DPG}. Thus the stratification theorem \cite[Theorem~1.8]{DPG} gives $\dim_{\mathrm H}\Sigma\le2$. It follows that $\capacity(\Sigma)=0$. Indeed a radius $r\le1$ ball has a cutoff of squared Sobolev norm $O(r^3)$ by the upper volume bound. Use a covering with arbitrarily small sum of cubed radii and countable subadditivity, locally and then globally.
 
+\paragraph{Harmonic coordinates at small scales.}
+We prove the two local facts about coordinates and orientation needed below. Compare \cite[Theorem~5.8 and Proposition~5.11]{arXiv-2412.19288}. We work directly on a noncollapsed $\RCD(0,5)$ space $Z$ with measure $\HHH^5$. Only separate bounds for a matrix and its inverse at a sequence of radii will be needed. Indeed their operator norms sum to at least two, so a bound by $r^{-\eps}$ for the sum, as printed in (5.21) of that preprint, would fail near $r=1$.
+
+Suppose $B_4(p)$ is sufficiently close to the Euclidean ball of radius four. All $B_s(x)$ with $x\in B_1(p)$ and $0<s\le 1/2$ are then uniformly close to Euclidean in their own units, with arbitrarily small error. In fact the volumes of $B_1(x)$ tend uniformly to the Euclidean volume as the initial error goes to zero. Otherwise pass to a pointed limit with converging centers. The initial ball has Euclidean interior in the limit, with $p$ at its center since it is within four of every point. Use noncollapsed volume convergence, Bishop--Gromov at $x$, and volume rigidity at radius $2s$ to control radius $s$ \cite[Theorems~1.2 and~1.6, Corollary~1.7]{DPG}. The center of each smaller ball is identified in the same way.
+
+Take harmonic functions $f=(f_1,\ldots,f_5)$ on $B_3(p)$ arbitrarily close on $B_2(p)$ to Euclidean coordinates, with uniformly bounded gradients there. Their gradient Gram matrix $G$ is arbitrarily close to $I$ in mean square there, and the Hessians are small in mean square. To see this, in any sequence tending to the Euclidean ball approximate its linear coordinates on interior balls by \cite[Corollary~4.12]{arXiv-1703.04939}. The interior gradient estimate \cite[Theorem~2.32]{arXiv-2502.20998} and the local $L^2$ bounds give local uniform convergence. More generally, locally bounded harmonic maps on balls converging to a Euclidean ball have subsequential local uniform convergence to harmonic maps with strong interior $L^1$ convergence of Gram matrices, by Caccioppoli and polarization in \cite[Theorem~4.4 and Corollary~4.5]{arXiv-1703.04939}. The gradient bounds give convergence in mean square. For a component $u$ tending to a unit linear coordinate, test Bochner with a nonnegative interior cutoff $\chi$ of bounded Laplacian \cite[Lemma~3.1]{arXiv-1405.2222}. Then
+\[
+       2\int\chi|\Hess u|^2\le\int(\Delta\chi)(|\grad u|^2-1)\longrightarrow0 .
+\]
+
+Fix $\eps=1/20$. For each $x\in B_1(p)$ put $\rho_j=\theta^j/8$ for $j\ge0$, with a fixed $0<\theta<1/4$ to be chosen. Starting with $T_0=I$, we arrange that
+\[
+       v_j=T_j(f-f(x))/\rho_j
+       \quad\text{on } B_3(x)\text{ in units }\rho_j
+\]
+is within $\sigma$ uniformly of orthonormal coordinates under a centered Gromov--Hausdorff approximation. Fix a centered approximation at each scale using the preceding volume argument ($3\rho_j\le3/8$). We may postcompose these approximations by orthogonal maps. The initial condition holds uniformly since the first radius is fixed.
+
+In a Euclidean limit at the current step write $v(y)=Oy+e(y)$ with $O$ orthogonal, $e(0)=0$ and $|e|\le\sigma$. Harmonic interior estimates give $|De|+|D^2 e|\le C\sigma$ on $B_1$. For small $\sigma$, the matrix $A=Dv(0)^{-1}$ thus satisfies
+\[
+ \max\{\|A\|,\|A^{-1}\|\}\le1+C\sigma,\qquad
+ \sup_{B_{3\theta}} |Av(y)-y|/\theta\le C\theta\sigma .
+\]
+First choose $\theta$ with $C\theta<1/4$, then $\sigma$ so small that $1+C\sigma<\theta^{-\eps}$. These strict margins give the step on sufficiently Euclidean balls. Otherwise take counterexamples with approximation errors tending to zero. Use the current approximation to identify the limit. On passing to a subsequence the independently chosen next approximation, viewed in this limit and in its own units, converges on dense nets to a centered Euclidean isometry. Indeed the scale ratio $\theta$ is fixed, and both distortions and density errors tend to zero. Rotate the next approximation to cancel this isometry. The matrix $A$ of the limit then works on all late members, by uniform convergence on the closed smaller ball. This resets the geometric error at every step. Thus $T_{j+1}=A_jT_j$ is admissible with the norms of $A_j$ and $A_j^{-1}$ at most $\theta^{-\eps}$.
+
+Write $r=\rho_j$, $T=T_j$, $w=T(f-f(x))$. With $\theta$ fixed, take $\sigma$ and then the geometric error sufficiently small. We have, simultaneously at the selected radii,
+\begin{align*}
+ \max\{\|T\|,\|T^{-1}\|\}&\le\theta^{-j\eps}\le r^{-\eps},
+ &\fint_{B_r(x)}\|TGT^t-I\|&\le 1/4,\\
+ \big||w(y)|-\dist(x,y)\big|&\le\theta r/4\quad(y\in B_r(x)),
+ &\dist((r/2)a,w(B_r(x)))&\le r/8\quad(|a|=1).
+\end{align*}
+The last two inequalities use the centered approximation on the triple ball. For the Gram estimate, failure with $\sigma$ and the geometric error tending to zero would contradict strong interior convergence of the Gram matrices to $I$ on the unit ball.
+
+\paragraph{Open image.}
+If $0<\dist(x,y)<1/8$, use $\theta r\le\dist(x,y)<r$. Then
+\[
+    |f(y)-f(x)|\ge \tfrac34 r^\eps\dist(x,y)
+                     \ge\tfrac34\dist(x,y)^{1+\eps}.
+\]
+Thus $f$ is a homeomorphism onto its image on $U=B_{1/32}(p)$. Fix $x\in U$ and a closed ball $K=\ov B_R(x)\subset U$. If $f(x)$ is not interior to $f(U)$, take $z$ outside $f(U)$ sufficiently close to $f(x)$. By compactness and the lower bound a nearest point in $f(K)$ has the form $f(y)$ with $y\in B_R(x)$. Fix this $z$ and write $z-f(y)=b a$, $b>0$, $|a|=1$. For $B_r(y)\subset K$, comparison of squared distances gives
+\[
+   \ip{a}{f(q)-f(y)}\le |f(q)-f(y)|^2/(2b)\le C_b r^2
+                        \qquad(q\in B_r(y)).
+\]
+Use the preceding matrices centered at $y$. Since $|T^{-t}a|\ge1/\|T\|$, the component of $T(f(q)-f(y))$ along $T^{-t}a/|T^{-t}a|$ is at most $C_b r^{2-\eps}$. Its supremum is at least $3r/8$ by approximation of the half-radius sphere. Letting $r=\rho_j\to0$ proves openness.
+
+\paragraph{Local orientation.}
+Put $\Upsilon=\dd f_1\wedge\cdots\wedge\dd f_5$ and $b=|\Upsilon|=\sqrt{\det G}$. We first show $b^{-1}\in L^4(B_{1/2}(p))$. Since the gradients are locally bounded and the Hessians locally square integrable, $G$ is locally Sobolev. On $B_{1/2}(p)$ put
+\[
+      M(x)=\sup_{0<t<1/2}\fint_{B_t(x)}|\grad G|^2 .
+\]
+This is weak $L^1$ by doubling. At a Lebesgue point of $G$ with $M(x)<\infty$, Poincar\'e and summation over successively halved radii give
+\[
+   \left\|G(x)-\fint_{B_r(x)}G\right\|\le Cr\sqrt{M(x)}\qquad (r\le1/8).
+\]
+Indeed each difference of consecutive averages is bounded by the current radius times $C\sqrt{M(x)}$ using the double ball. Thus at a selected radius,
+\[
+   \|TG(x)T^t-I\|\le 1/4+C r^{1-2\eps}\sqrt{M(x)} .
+\]
+Take the largest $\rho_j$ at most $c(1+M(x))^{-1/(2-4\eps)}$, for a sufficiently small fixed $c<1/8$. It is at least $\theta$ times this bound. The last matrix error is at most $1/2$, so $b(x)\ge 2^{-5/2}r^{5\eps}$ by taking determinants. Hence
+\[
+       b^{-4}\le C(1+M)^{10\eps/(1-2\eps)}\in L^1(B_{1/2}(p)),
+\]
+since the exponent is $5/9$ and the ball has finite measure.
+
+Let $\vartheta=\Upsilon/b$ almost everywhere. After interior localization the $f_i$ are test functions by the Laplacian product rule with test cutoffs. The test form calculus \cite{arXiv-1407.0809} gives $b\in W^{1,2}_{\loc}$ and $\nabla\Upsilon=\dd b\otimes\vartheta$ with the derivative slot first. Indeed the top exterior power has rank one and the contraction with $\vartheta$ is $\dd b$ where $b>0$. For a test five-form $\zeta$ use $F_t=\ip{\Upsilon}{\zeta}/(b+t)$, $t>0$. These bounded Sobolev functions satisfy
+\[
+     \dd F_t=\frac b{b+t}\ip{\vartheta}{\nabla\zeta}
+          +\frac{t}{(b+t)^2}\ip{\vartheta}{\zeta}\,\dd b .
+\]
+The second term tends to zero in local $L^1$ by domination by $C|\dd b|/b$. The first converges in local $L^2$.
+
+For clarity, multiply by a Lipschitz cutoff compactly supported in $B_{1/2}(p)$ and equal to one on $B_{1/4}(p)$. Extended by zero, the products converge in $L^2$ to a function $F$ and their differentials converge in $L^1$ to an $L^2$ form $A$ by the product rule. Integration by parts against $P_{2s}F$ for fixed $0<s<1$ is legitimate since its gradient is bounded by \eqref{density:eq:heat} and doubling. Thus
+\[
+  \|\dd P_s F\|_2^2=-\int F\Delta P_{2s}F
+        =\int\ip{A}{\dd P_{2s}F}\le\|A\|_2\|\dd P_s F\|_2 .
+\]
+Here we used the spectral theorem for the heat semigroup. Lower semicontinuity gives $F\in W^{1,2}$. On $B_{1/4}(p)$ locality on $\{b>1/k\}$, using $1/\max(b,1/k)$ and then taking the union, gives
+\[
+    \dd\ip{\vartheta}{\zeta}=\ip{\vartheta}{\nabla\zeta}\quad\text{almost everywhere}.
+\]
+
 \subsection{Local parallel tensors}
-On sufficiently Euclidean balls in a noncollapsed $\RCD(0,5)$ space, use the local orientation $\vartheta$ of \cite[Proposition~5.11]{arXiv-2412.19288}. It is a unit volume form whose contractions with test five-forms are Sobolev with derivative given by differentiating the test form. This is a local conclusion on a fixed smaller ball, and it applies with arbitrarily good Euclidean approximation. Reverse it if necessary. Use the normal sign in Section~\ref{five:sec:project} for which the orientation of the horizontal frame agrees with $\vartheta$ (with one fixed order convention for the normal). The sign is a Sobolev coefficient after localization to a determinant threshold. It has zero derivative there since it has values in $\{1,-1\}$. If $h=B=0$, the normal is parallel for the projected connection. Consequently we have a local unit parallel vector $\xi=J\nu$ and a parallel quaternionic triple $\II_1,\II_2,\II_3$ on $\D=\xi^\perp$. We extend each by zero on $\xi$. The first is the restriction of $J$ projected horizontally, the others come from the real and imaginary parts of $\iota_\nu\Omega$ with the signs and constant normalization for the quaternion identities. This follows by taking a unitary frame in $\C^3$ with first real direction $\nu$. On reversing the normal, $\xi,\II_2,\II_3$ reverse sign and $\II_1$ is unchanged. Denote the three two-forms by $\omega_j(X,Y)=\ip{\II_j X}{Y}$ and $\xi\dual$ by $\ell$. We choose the Hodge star convention with volume $\ell\wedge\omega_1^2/2$.
+On the smaller ball use the local unit volume form $\vartheta$ just constructed, reversing it if necessary. Use the normal sign in Section~\ref{five:sec:project} for which the orientation of the horizontal frame agrees with $\vartheta$ (with one fixed order convention for the normal). The sign is a Sobolev coefficient after localization to a determinant threshold. It has zero derivative there since it has values in $\{1,-1\}$. If $h=B=0$, the normal is parallel for the projected connection. Consequently we have a local unit parallel vector $\xi=J\nu$ and a parallel quaternionic triple $\II_1,\II_2,\II_3$ on $\D=\xi^\perp$. We extend each by zero on $\xi$. The first is the restriction of $J$ projected horizontally, the others come from the real and imaginary parts of $\iota_\nu\Omega$ with the signs and constant normalization for the quaternion identities. This follows by taking a unitary frame in $\C^3$ with first real direction $\nu$. On reversing the normal, $\xi,\II_2,\II_3$ reverse sign and $\II_1$ is unchanged. Denote the three two-forms by $\omega_j(X,Y)=\ip{\II_j X}{Y}$ and $\xi\dual$ by $\ell$. We choose the Hodge star convention with volume $\ell\wedge\omega_1^2/2$.
 
 We spell out the Sobolev meaning of these parallelism statements. After a bounded Sobolev cutoff supported above a determinant threshold the tensors have expressions in products of local test differentials with bounded Sobolev coefficients. Their covariant derivatives are the derivative of the cutoff times the tensor by Section~\ref{five:sec:project}. These statements extend to arbitrary compactly supported Lipschitz cutoffs in the ball, with convergence in the norms of the tensor and its covariant derivative. We will also use convergence for exterior derivatives and codifferentials of forms. The following elementary localization explains the extension.
 
@@ -205,7 +287,7 @@ There is a dimensional $\delta_*>0$ with the following property. Suppose a radiu
 \end{proposition}
 
 \begin{proof}
-Use the harmonic splitting functions $f=(f_1,\ldots,f_5)$ of \cite[Theorem~5.8]{arXiv-2412.19288}. They give a topological coordinate map on a smaller ball. All balls centered in the interior, down to arbitrarily small radii, are close to Euclidean at their own scale, by volume comparison and noncollapsed volume convergence and rigidity. We may prescribe the required closeness by taking $\delta_*$ small. We first prove a uniform scaled Morrey estimate for $\Hess f$.
+Use the harmonic coordinates $f=(f_1,\ldots,f_5)$ of Section~\ref{five:sec:NC} on $B_{1/32}(p)$. Their image is open. By taking $\delta_*$ small we may prescribe the initial Gram and Hessian errors on fixed interior balls and the Euclidean approximation at all smaller scales, as proved there. We first prove a uniform scaled Morrey estimate for $\Hess f$.
 
 Write $G$ for the real gradient Gram matrix. We use the four harmonic errors given by
 \[
@@ -218,7 +300,7 @@ The algebra gives
 \end{equation}
 Indeed the linear map on five symmetric trace-free matrices on the left, taking them to the indicated derivative errors, has trivial kernel. If $A$ is the first matrix, $\II_j A$ must be symmetric for all $j$. This kills the mixed block with $\xi$ and makes the $\D$ block anticommute with all three quaternionic structures. A matrix anticommuting with the first two commutes with the third, so that block is zero. The zero trace kills the remaining entry and the other four matrices then vanish. The constant is uniform by orthogonal change of basis.
 
-At the initial fixed radius we can arrange that the mean squared Gram error from $I$ and the mean squared errors of the four forms are as small as desired. For the forms, apply one fixed orthogonal transformation to the coordinate functions. To justify this, as the balls tend to Euclidean balls the gradients have Gram matrix tending to $I$ and Hessians tending to zero in interior mean square by the splitting estimates. The contractions of the parallel tensors with these gradients have gradients tending to zero in mean square. Poincar\'e shows they converge to constant tensors in the Euclidean coordinates. These have the stated quaternionic algebra, so take an orthogonal basis with the first four directions in quaternionic order and the fifth equal to $\xi$. We may use the same initial normalization at every center in a sufficiently small fixed ball, by inclusion and doubling. All gradients have a uniform upper bound on the working ball.
+At the initial fixed radius we can arrange that the mean squared Gram error from $I$ and the mean squared errors of the four forms are as small as desired. For the forms, apply one fixed orthogonal transformation to the coordinate functions. To justify this, as the balls tend to Euclidean balls the gradients have Gram matrix tending to $I$ and Hessians tending to zero in interior mean square by the initial harmonic approximation. The contractions of the parallel tensors with these gradients have gradients tending to zero in mean square. Poincar\'e shows they converge to constant tensors in the Euclidean coordinates. These have the stated quaternionic algebra, so take an orthogonal basis with the first four directions in quaternionic order and the fifth equal to $\xi$. We may use the same initial normalization at every center in a sufficiently small fixed ball, by inclusion and doubling. All gradients have a uniform upper bound on the working ball.
 
 We give the improvement step. Use units of the current radius with the functions scaled as lengths. Suppose the gradients are bounded by a fixed large dimensional constant on $B_1$, and let
 \[
@@ -281,7 +363,7 @@ In the smooth metric, $\xi$ splits off a line locally and the triple gives a par
 For a limit of essential dimension five with $h=B=0$, conclusions (1)--(3) of Theorem~\ref{five:th:main} hold. The smooth estimates of Proposition~\ref{five:pr:reg} apply uniformly on sufficiently Euclidean balls.
 \end{corollary}
 \begin{proof}
-Use the trace characterization, the splitting and capacity arguments of Section~\ref{five:sec:NC}, and Proposition~\ref{five:pr:reg}. The local geometric statements at points of $\RR_5$ give open smooth neighborhoods there. The horizontal two-form from $J$ is intrinsic to the chosen limits of the scalar contractions and is unchanged on changing the normal sign.
+Use the trace characterization, the splitting and capacity arguments of Section~\ref{five:sec:NC}, and Proposition~\ref{five:pr:reg}. The local geometric statements at points of $\RR_5$ give open smooth neighborhoods there. The horizontal restrictions of the ambient parallel forms are intrinsic to the chosen subsequence of scalar contractions. In oriented charts the complex volume restriction is a constant multiple of $\ell\wedge(\omega_2+\mathrm i\omega_3)$ with a fixed choice of signs, as follows in a unitary basis starting with $\nu$. Both factors change sign under reversal. The horizontal two-form from $J$ is $\omega_1$ and has rank four. Thus the restrictions patch, and the normal and the parallel line have the orientation character of the five-space.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{five:th:radial}]
@@ -316,7 +398,7 @@ Apply Proposition~\ref{density:radial}, using \eqref{five:eq:md}. In particular 
 
 \end{proof}
 
-We record two elementary dimension observations. Limits of these rescalings have essential dimension at most five. Indeed, approaching a regular point of a higher-dimensional limit by rescalings would give more than five functions with almost orthonormal gradients in mean square on a ball of $X$. Use harmonic approximation and convergence of Gram matrices, contradicting the almost everywhere rank bound. The same argument shows that spaces of dimension at most four cannot converge to Euclidean five-space. All iterated limits in this argument are limits of closed smooth six-manifolds of the specified type by diagonalization.
+We record two elementary dimension observations. Limits of these rescalings have essential dimension at most five. Indeed, approaching a regular point of a higher-dimensional limit by rescalings would give more than five functions with almost orthonormal gradients in mean square on a ball of $X$. Use harmonic approximation and convergence of Gram matrices \cite[Corollary~4.12 and Theorem~4.4]{arXiv-1703.04939}, contradicting the almost everywhere rank bound. The same argument shows that spaces of dimension at most four cannot converge to Euclidean five-space. All iterated limits in this argument are limits of closed smooth six-manifolds of the specified type by diagonalization.
 
 At every point with $W_*>-\infty$ the hypothesis of Lemma~\ref{five:le:pole} holds along every sequence of radii. Thus if one tangent is Euclidean five-space, all are. Indeed any other tangents approaching Euclidean five-space have dimension five and are excluded by the gap in Theorem~\ref{five:th:radial}. The set of normalized tangents is compact and connected, as the nested intersection of the closures of connected tails of the continuous rescaling path. We use pointed measured convergence and normalization by unit ball mass. Sphere boundaries have measure zero by volume comparison.
 
@@ -324,7 +406,7 @@ At every point with $W_*>-\infty$ the hypothesis of Lemma~\ref{five:le:pole} hol
 The set $\{W_*>-\infty\}\setminus\RR_5$ has Hausdorff dimension at most two and has zero $W^{1,2}$ capacity.
 \end{proposition}
 \begin{proof}
-By the preceding observation no point of this set has any Euclidean five-dimensional tangent. Exhaust the set by countably many pieces on which at all sufficiently small radii the rescalings stay a fixed distance from Euclidean five-space. The pieces are Borel, using the continuity of rescalings. If the assertion on dimension fails, choose an exponent $s>2$ strictly below the dimension of one such piece. By Frostman's lemma take a finite nonzero measure $\lambda$ carried by it with $\lambda(B_r)\le C r^s$. By Egorov and restriction to a compact subset of positive measure, we can assume $\mm(t,x)$ converges uniformly to its finite limit there. It suffices to use a sequence of times decreasing to zero by monotonicity.
+By the preceding observation no point of this set has any Euclidean five-dimensional tangent. Exhaust the set by countably many pieces on which at all sufficiently small radii the rescalings stay a fixed distance from Euclidean five-space. The pieces can be chosen compact. Impose $W_*\ge -j$ and a distance at least $1/j$ at every scale below $1/j$, using upper semicontinuity and the continuity of rescalings. If the assertion on dimension fails, choose an exponent $s>2$ strictly below the dimension of one such piece. By Frostman's lemma take a finite nonzero measure $\lambda$ carried by it with $\lambda(B_r)\le C r^s$. By Egorov and restriction to a compact subset of positive measure, we can assume $\mm(t,x)$ converges uniformly to its finite limit there. It suffices to use a sequence of times decreasing to zero by monotonicity.
 
 Choose $r_i\downarrow0$ and $x_i$ in the compact set so that
 \[
@@ -333,7 +415,7 @@ Choose $r_i\downarrow0$ and $x_i$ in the compact set so that
 \]
 for centers $y$ in the set. Indeed take approximate maxima of the mass divided by radius to the power $s$ among balls with radii below a vanishing bound. Restrict to the closed radius $r_i$ ball and divide by the mass of the open ball. The rescaled measures have bounded mass by a finite covering by half-radius balls and doubling of the underlying metric. A subsequential weak limit in the rescaled unit ball has mass at least one and satisfies a bound $C' r^s$ on small balls. Its support has dimension at least $s$.
 
-By uniform convergence and Lemma~\ref{five:le:pole}, every point of this support and the base point are poles in the same limit $Y$. The space stays away from Euclidean five-space. For poles $p,q$ write $u_p=\dist(p,\cdot)^2/2$. The gradient of $u_p-u_q$ is parallel in the sense that its Hessian vanishes. It is harmonic and the squared gradient is constant by the product rule. Its value is $\dist(p,q)^2$, by approaching $q$ and using $|\dd u_p|=\dist(p,\cdot)$ almost everywhere. All pairwise inner products for these differences are likewise constant. Thus the poles embed isometrically into a Euclidean vector space of dimension at most the tangent module rank, by sending each to the gradient difference from one fixed pole and using the constant scalar products. One may first use a countable dense subset. If this span has dimension at least three, Lemma~\ref{five:le:flat} and the volume formula \eqref{five:eq:fifth} give Euclidean five-space. This is impossible. A span of dimension at most two contradicts the dimension of the support. This proves the dimension assertion. Since $\m(B_r)\le C_X r^5$, the same cutoff argument as in Section~\ref{five:sec:NC} gives zero capacity.
+By uniform convergence and Lemma~\ref{five:le:pole}, every point of this support and the base point are poles in the same limit $Y$. The space stays away from Euclidean five-space. For poles $p,q$ write $u_p=\dist(p,\cdot)^2/2$. The gradient of $u_p-u_q$ is parallel in the sense that its Hessian vanishes. It is harmonic and the squared gradient is constant by the product rule. Its value is $\dist(p,q)^2$, by approaching $q$ and using $|\dd u_p|=\dist(p,\cdot)$ almost everywhere. All pairwise inner products for these differences are likewise constant. Thus the poles embed isometrically into a Euclidean vector space of dimension at most the tangent module rank, by sending each to the gradient difference from one fixed pole and using the constant scalar products. One may first use a countable dense subset. If this span has dimension at least three, Lemma~\ref{five:le:flat} and the volume formula \eqref{five:eq:fifth} give Euclidean five-space. Here the radial test giving that formula needs only $\Delta u_p=5$ and $|\dd u_p|^2=2u_p$, regardless of the new rank, as in Proposition~\ref{density:radial}. This is impossible. A span of dimension at most two contradicts the dimension of the support. This proves the dimension assertion. Since $\m(B_r)\le C_X r^5$, the same cutoff argument as in Section~\ref{five:sec:NC} gives zero capacity.
 \end{proof}
 
 \section{Renormalization and global integration}\label{five:sec:global}\label{five:S7}

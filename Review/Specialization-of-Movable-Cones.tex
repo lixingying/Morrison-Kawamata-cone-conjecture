@@ -82,9 +82,9 @@ There are a specialization homomorphism $s:\PsAut(Y)\to\PsAut(X)$ and a speciali
 Then $s|_H$ is injective and $s(H)$ has finite index in $\PsAut(X)$. Every element of $H$ is defined over $F$ and extends to a birational selfmap over $T$ that is an isomorphism on open sets with complements of codimension at least two in each fibre. The elements of $s(H)\cap\Aut(X)$ lift to automorphisms over $T$.
 \end{theorem}
 
-These assertions concern the maps themselves. We will prove them without any assumption on a fundamental domain. Compare \cite[\S5]{Lutz} for a smooth special fibre.
+These assertions concern the maps themselves. We will prove them without any assumption on a fundamental domain. Compare \cite[Proposition~5.11]{Lutz} for a smooth special fibre and a very general deformation.
 
-For a projective $\Q$-factorial klt Calabi--Yau pair $(V,\Delta)$ over $\C$ take $\Delta\ge0$ and $K_V+\Delta\equiv0$. Write $\Eff$ for the cone of effective real divisor classes and $\Mov$ for the \emph{closed} movable cone. Put $\Mov^e=\Mov\cap\Eff$ and $\Nef^e=\Nef\cap\Eff$. The movable and effective assertions ask for rational polyhedral fundamental domains on $\Mov^e$ and $\Eff$ under $\PsAut(V,\Delta)$. The nef assertion uses $\Aut(V,\Delta)$ on $\Nef^e$. We require disjoint interiors of translates for distinct numerical group elements. The movable and effective assertions are equivalent in dimension three and imply the nef assertion \cite[Theorems~1.4 and~6.1]{arXiv-2406.07307}.
+For a projective $\Q$-factorial klt Calabi--Yau pair $(V,\Delta)$ over $\C$ take $\Delta\ge0$ and $K_V+\Delta\equiv0$. Write $\Eff$ for the cone of effective real divisor classes and $\Mov$ for the \emph{closed} movable cone. Put $\Mov^e=\Mov\cap\Eff$ and $\Nef^e=\Nef\cap\Eff$. The movable and effective assertions ask for rational polyhedral fundamental domains on $\Mov^e$ and $\Eff$ under $\PsAut(V,\Delta)$. The nef assertion uses $\Aut(V,\Delta)$ on $\Nef^e$. We require disjoint interiors of translates for distinct numerical group elements. We use the coefficient-preserving groups. Equivalently one may use the support stabilizers, since both contain the component-fixing subgroup with finite index, as explained in \cite[\S1]{Red}. The movable and effective assertions are equivalent in dimension three and imply the nef assertion \cite[Theorems~1.4 and~6.1]{arXiv-2406.07307}.
 
 \begin{theorem}[Descent of the conjecture]\label{smooth:special}
 If the movable assertion holds on $Y$, it holds on $X$. In fact $s(H)$ acts on $\Mov^e(X)$ with a rational polyhedral fundamental domain.
@@ -98,7 +98,7 @@ We use the common opens and the lifting of marked models from \cite[Lemmas~5--6]
 
 \section{Specialization of maps and divisors}
 
-Write $\XX$ for the chosen family. The fibres are geometrically integral, since the special fibre is integral and global functions on the geometric generic fibre are constant by semicontinuity. The total space is normal and Gorenstein by the fibre criteria, also after finite extension of complete discrete valuation rings. Its relative dualizing bundle is trivial. Indeed, terminal Gorenstein singularities are Cohen--Macaulay, so $H^2(\OO_X)=0$ by duality. Every line bundle on $X$ extends uniquely up to isomorphism by the two cohomology vanishings and Grothendieck existence \cite{EGA}. In particular $K_Y\sim0$ and $H^1(\OO_Y)=0$ by semicontinuity.
+Write $\XX$ for the chosen family. The fibres are geometrically integral, since the special fibre is integral and global functions on the geometric generic fibre are constant by semicontinuity. The total space is normal and Gorenstein by the fibre criteria, also after finite extension of complete discrete valuation rings. Its relative dualizing bundle is trivial. Indeed, terminal Gorenstein singularities are Cohen--Macaulay, so $H^2(\OO_X)=0$ by duality. Every line bundle on $X$ extends uniquely up to isomorphism by the two cohomology vanishings and Grothendieck existence \cite[III, Theorem~5.1.4]{EGA}. In particular $K_Y\sim0$ and $H^1(\OO_Y)=0$ by semicontinuity.
 
 \begin{lemma}\label{maps}
 Each $\gamma\in\PsAut(Y)$ is defined over a finite extension of the fraction field. Over its valuation ring the map is an isomorphism between open neighborhoods of the generic points of the special fibres. The induced map $s_\gamma$ on $X$ is a pseudo-automorphism. These maps define a homomorphism independent of the finite extensions.
@@ -117,7 +117,7 @@ Restriction induces isomorphisms
 They give an isomorphism $\spc:N^1(Y)_\R\to N^1(X)_\R$ defined over $\Q$. An effective integral divisor specializes to its effective special cycle.
 \end{lemma}
 \begin{proof}
-We already proved the left isomorphism, including after every finite extension of complete discrete valuation rings. On each such base change the total space is locally factorial. Indeed, it is regular except possibly at the isolated singular points of $X$. There the local ring has dimension four and is a complete intersection. The special ring is a hypersurface by \cite{Reid}, and the base parameter is a nonzerodivisor. Indeed lifting a hypersurface presentation to the complete trait preserves the number of relations by flatness and Nakayama's lemma, as in \cite[\S2]{Red}. Apply Grothendieck's local factoriality theorem \cite[Expos\'e XI, Corollaire~3.14]{SGA}.
+We already proved the left isomorphism, including after every finite extension of complete discrete valuation rings. On each such base change the total space is locally factorial. Indeed, it is regular except possibly at the isolated singular points of $X$. There the local ring has dimension four and is a complete intersection. The special ring is a hypersurface by \cite[(3.12)--(3.14)]{Reid}, and the base parameter is a nonzerodivisor. Indeed lifting a hypersurface presentation to the complete trait preserves the number of relations by flatness and Nakayama's lemma, as in \cite[\S2]{Red}. All localizations in codimension at most three are regular. Apply Grothendieck's local factoriality theorem \cite[Expos\'e XI, Corollaire~3.14]{SGA}.
 
 Every line bundle on the generic fibre over a finite extension now extends by closing a divisor. Two extensions differ by a vertical divisor up to linear equivalence. Such a divisor is a multiple of the principal special fibre. Thus restriction to this generic fibre is an isomorphism, compatibly with further extension. The transition maps on total Picard groups identify with the identity on $\operatorname{Pic}(X)$. Passing to the direct limit proves the right isomorphism. For both geometric fibres numerical triviality of line bundles is equivalent to torsion, by $H^1(\OO)=0$ and the theorem of the base. Tensor with $\R$.
 
@@ -138,7 +138,7 @@ The modification is terminal with trivial canonical class by comparing the same 
 
 \section{One-sided specialization and the open movable cone}
 
-Let $G=\PsAut(Y)$, $K=\PsAut(X)$, and put
+Use $s$ and $\spc$ from Lemmas~\ref{maps} and~\ref{pic}. We take $H$ as defined in the statement of Theorem~\ref{liftgroup}. It is a subgroup by the two action laws. No assertion about its index or kernel is needed to define it. Let $G=\PsAut(Y)$, $K=\PsAut(X)$, and put
 \[
     U=\spc^{-1}(\operatorname{int}\Mov(X)),\qquad
     F_\gamma=(s_\gamma^{-1})_*\,\spc\,\gamma_*
@@ -153,7 +153,7 @@ One has $U\subset\Mov^e(Y)$. For $L\in U$ and every $\gamma\in G$,
 \]
 \end{lemma}
 \begin{proof}
-The class $\spc(L)$ is big. By the locally rational polyhedral chamber decomposition in the big cone \cite{BCHM,arXiv-2406.07307}, on one projective small $\Q$-factorial modification $X'$ it is a nonnegative combination of big semiample Cartier classes. Indeed take a small nef model, use nearby rational classes in the nef face and apply the base point free theorem.
+The following construction works for any big movable class $\spc(L)$, including points of the movable boundary. By \cite[Proposition~4.11]{arXiv-2406.07307} there is a projective small $\Q$-factorial modification $X'$ on which this class is nef. Indeed a big class is effective, and minimal models exist in dimension three. Choose a rational polyhedral cone in the big cone together with zero on $X'$ containing the class in its interior, for instance using a small rational simplex. It meets the ample cone. Its intersection with the identity Mori chamber $\Nef^e(X')$ is rational polyhedral by \cite[Remark~2.6 and Proposition~4.13]{arXiv-2406.07307}, using threefold good minimal models and the rational boundary zero. Here $X'$ remains terminal with $K_{X'}\sim0$ by the volume form argument. Each nonzero generator is big and nef, hence after scaling Cartier and semiample by the base point free theorem. This gives a nonnegative presentation on a single marked model.
 
 Lift the modification as in \eqref{eq:commute}. On $X'$ take a generated positive multiple $B$ of a chosen generator. Extend it to the family. Vanishing of $H^1(X',B)$ by Kawamata--Viehweg lifts every section. Properness gives relative generation. In particular we get a movable generic class, still movable on $Y$ by smallness. Its specialization is the marked class of $B$, so these classes with the original coefficients, adjusted for the multiples, give $L$ by Lemma~\ref{pic}.
 
@@ -189,9 +189,9 @@ If $P$ is also movable, equality holds if and only if $\spc P$ is movable. For r
 \begin{proof}
 For a rational class clear denominators, extend a line bundle by Lemma~\ref{pic} and use semicontinuity for every multiple. Continuity proves the inequality for real classes.
 
-First note that each big movable $D$ on $X$ has a big movable lift $Q=\spc^{-1}D$ of the same volume. In the construction of Lemma~\ref{order}, the marked classes become nef on $X'$ and $Y'$. This works also on the movable boundary, since the construction only uses bigness and movability. Both volumes are the same cube by flatness, multilinearity and invariance under small modifications. For rational $D$, every sufficiently divisible multiple of the marked line bundle on $X'$ is nef and big, so sections lift by Kawamata--Viehweg vanishing. The spaces of sections over the trait and on the special fibre identify by restriction to common opens of the modifications and normality. These identifications commute with restriction to the special fibre. Here one can take strict transforms of line bundles on the total spaces by local factoriality.
+First note that each big movable $D$ on $X$ has a big movable lift $Q=\spc^{-1}D$ of the same volume. By Lemma~\ref{marking} and the construction of Lemma~\ref{order}, the marked classes become nef on $X'$ and $Y'$. This works also on the movable boundary, since the construction only uses bigness and movability. Both volumes are the same cube by flatness, multilinearity and invariance under small modifications. For rational $D$, every sufficiently divisible multiple of the marked line bundle on $X'$ is nef and big, so sections lift by Kawamata--Viehweg vanishing. The spaces of sections over the trait and on the special fibre identify by restriction to common opens of the modifications and normality. These identifications commute with restriction to the special fibre. Here one can take strict transforms of line bundles on the total spaces by local factoriality.
 
-Now suppose $P$ is big movable on $Y$ and equality holds. Write $\spc P=D+E$ with $D$ big movable, $E$ effective and $\vol_X(D)=\vol_X(\spc P)$ by divisorial Zariski decomposition \cite[Chapter~III, \S1]{Nak}. Put $Q=\spc^{-1}D$. The segment $[Q,P]$ consists of big movable classes on $Y$. On the specialized segment volume is constant by monotonicity. On $Y$ it is at most that constant by semicontinuity and at least that constant by concavity of $\vol_Y^{1/3}$. A nontrivial segment would have two distinct points, hence an entire subinterval, on one nef model. Indeed the marked nef chambers are countable, since their disjoint interiors contain rational points. On a resolution the nef classes there have constant positive cube, contrary to strict concavity off proportional rays \cite[Corollary~E]{BFJ}. Thus $P=Q$.
+Now suppose $P$ is big movable on $Y$ and equality holds. Write $\spc P=D+E$ with $D$ big movable, $E$ effective and $\vol_X(D)=\vol_X(\spc P)$. Indeed by \cite[Lemma~4.10 and Proposition~4.11]{arXiv-2406.07307} the big class $\spc P$ lies in a Mori chamber for a birational contraction. After a small modification it is the sum of a pullback of a nef class and an effective exceptional combination for a birational morphism. The first summand is movable. The exceptional addition does not change volume, since for rational classes it does not change the spaces of divisible sections by normality of the target, and the formula extends by continuity. Transport the two summands back by the small marking. Put $Q=\spc^{-1}D$. The segment $[Q,P]$ consists of big movable classes on $Y$. On the specialized segment volume is constant by monotonicity. On $Y$ it is at most that constant by semicontinuity and at least that constant by concavity of $\vol_Y^{1/3}$. A nontrivial segment would have two distinct points, hence an entire subinterval, on one nef model. Indeed the marked nef chambers are countable, since their disjoint interiors contain rational points. On a resolution the nef classes there have constant positive cube, contrary to strict concavity off proportional rays \cite[Corollary~E]{BFJ}. Thus $P=Q$.
 
 For rational $P$ the section-lifting assertion follows from the first step. Conversely, equality of section dimensions on a divisible subsequence gives equality of volumes. In this argument global sections over the trait are torsion free over $R$ and base change to the fraction field, so surjectivity gives the required equality of dimensions.
 \end{proof}
@@ -209,9 +209,9 @@ For every big movable $D$ on $X$ and $Q=\spc^{-1}D$,
 In particular a uniform upper bound on the infimum of normalized prime degrees on ample rational rays of the small models of $Y$ gives the same bound on the corresponding rays for $X$.
 \end{corollary}
 \begin{proof}
-The differentiable function $u_X\circ\spc-u_Y$ is nonnegative near $Q$ and zero there, so its differential vanishes there. Differentiability on normal models follows by pulling back to resolutions \cite{BFJ}. Each prime on $Y$ specializes to a nonempty sum of prime divisors on $X$ with positive integral multiplicities. Nonemptiness follows, for example, by constancy of the degree for a relative polarization. Since the derivative of $u_X$ is nonnegative on effective classes, this proves the inequality.
+By the first step of Proposition~\ref{spvolume}, $Q$ is big movable and the differentiable function $u_X\circ\spc-u_Y$ is nonnegative near $Q$ and zero there. Its differential therefore vanishes there. Differentiability on normal models follows by pulling back to resolutions \cite{BFJ}. By Lemma~\ref{pic} each prime on $Y$ specializes to a nonempty sum of prime divisors on $X$ with positive integral multiplicities. Nonemptiness follows, for example, by constancy of the degree for a relative polarization. Since the derivative of $u_X$ is nonnegative on effective classes, this proves the inequality.
 
-On a marked model where $D$ is ample and $D^3=1$, its differential pairs with $E$ as $D^2E$. Small modifications identify primes and preserve volume. An ample rational ray on the marked special model extends to an ample rational ray on its generic model by openness of ampleness. Apply the inequality on these models.
+On a marked model where $D$ is ample and $D^3=1$, its differential pairs with $E$ as $D^2E$. Small modifications identify primes and preserve volume. Lift the marking by Lemma~\ref{marking}. The ample rational ray on its special model extends to an ample rational ray on the generic model by openness of ampleness and Lemma~\ref{pic}, with the same cubic normalization by flatness. Apply the inequality on these models.
 \end{proof}
 
 \section{A finite-index subgroup lifts to the smoothing}
@@ -256,13 +256,13 @@ Fix a very ample divisor $B$ on $X$ and put $\ell(D)=B^2D$. For every $\gamma$, 
 \[
              q_\gamma=\big(\ell(F_\gamma(G_j))\big)_{j=1}^m\in\NE^m .
 \]
-The entries are nonnegative integers by effectiveness and integrality of cycles. Every subset of $\NE^m$ has finitely many minimal elements for the componentwise order, by Dickson's lemma. Indeed an infinite sequence of distinct minima would have a nondecreasing subsequence by successive extraction in each coordinate. Every tuple dominates a minimum since the set below it is finite. Choose one $\delta$ per minimal tuple.
+By Lemmas~\ref{maps} and~\ref{pic}, the entries are nonnegative integers. Strict transform preserves integral effective Weil divisors and specialization gives integral effective cycles. Every subset of $\NE^m$ has finitely many minimal elements for the componentwise order, by Dickson's lemma. Indeed an infinite sequence of distinct minima would have a nondecreasing subsequence by successive extraction in each coordinate. Every tuple dominates a minimum since the set below it is finite. Choose one $\delta$ per minimal tuple.
 
 For any $\gamma$ choose such a $\delta$ with $q_\delta\le q_\gamma$. For $P\in\Pi$ with $L=\gamma_*P\in U$, apply Lemma~\ref{order} to $L$ with $\delta\gamma^{-1}$. Applying $(s_\gamma^{-1})_*$ gives
 \[
               F_\delta(P)-F_\gamma(P)\in\Eff(X).
 \]
-Its $B^2$-degree is nonpositive by the tuple inequality. Thus $F_\delta(P)=F_\gamma(P)$. The same $\delta$ works for all such $P$, including points on the boundary. If $\gamma_*\Pi$ meets $U$, these $P$ span the numerical space by openness and full dimension. Hence $F_\delta=F_\gamma$ and $\gamma\delta^{-1}\in H$.
+Its $B^2$-degree is nonpositive by the tuple inequality. Thus $F_\delta(P)=F_\gamma(P)$. The same $\delta$ works for all such $P$, including points on the boundary. Indeed only the tuple, independent of $P$, was used in choosing $\delta$. If $\gamma_*\Pi$ meets $U$, these $P$ span the numerical space by openness and full dimension. Hence $F_\delta=F_\gamma$ and $\gamma\delta^{-1}\in H$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{smooth:special}]
@@ -271,9 +271,9 @@ Take a rational polyhedral domain $\Pi\subset\Mov^e(Y)$ for the generic action. 
     \Sigma=\sum_{\delta\in D}\spc(\delta_*\Pi)\subset\Eff(X),
            \qquad s(H)\Sigma\supset\operatorname{int}\Mov(X).
 \]
-Indeed $L\in U$ lies in some $\gamma_*\Pi$ and $\gamma=h\delta$ with $h\in H$. Now specialize using compatibility of $h$. The cone $\Sigma$ is rational polyhedral, though it may contain classes outside the movable cone.
+Indeed $L\in U$ lies in some $\gamma_*\Pi$ and $\gamma=h\delta$ with $h\in H$. Now specialize using compatibility of $h$. Lemma~\ref{pic} gives rationality and effectivity after specialization. The cone $\Sigma$ is rational polyhedral, though it may contain classes outside the movable cone.
 
-Enlarge $\Sigma$ by a full-dimensional rational polyhedral cone generated by ample classes. By \cite[Proposition~4.13]{arXiv-2406.07307}, only finitely many Mori chambers have interiors meeting the enlarged cone and the intersections with these chambers are rational polyhedral. The required good minimal models exist in dimension three. Keep the intersections for small modifications only, and take their conical sum $P$. This lies in $\Mov^e(X)$. It contains every point of $\Sigma\cap\operatorname{int}\Mov(X)$. Indeed approximate such a point inside both interiors by points ample on small models, using local finiteness of the big chamber decomposition. One of the finitely many closed polyhedral intersections contains a subsequence.
+Enlarge $\Sigma$ by adding a full-dimensional rational polyhedral cone generated by ample classes. By \cite[Remark~2.6 and Proposition~4.13]{arXiv-2406.07307}, only finitely many Mori chambers have interiors meeting the enlarged cone and the intersections with these chambers are rational polyhedral. The required good minimal models exist in dimension three. Keep the intersections for small modifications only, and take their conical sum $P$. This lies in $\Mov^e(X)$. It contains every point of $\Sigma\cap\operatorname{int}\Mov(X)$. Indeed one can approach it in both interiors, first moving slightly in an interior ample direction of the added cone. The finite chamber cover in that neighbourhood has dense union of chamber interiors, since their boundaries are nowhere dense. A point in the movable interior belongs to a small-model chamber by \cite[Proposition~4.11]{arXiv-2406.07307}. If it is interior to any Mori chamber, that chamber must therefore be for a small model, by disjointness of chamber interiors and density of the interior of each chamber in itself. One of the finitely many closed polyhedral intersections contains a subsequence.
 
 Consequently $s(H)P$ covers the movable interior. The open-cone criterion \cite[Propositions~3.1 and~3.3]{arXiv-2406.07307} gives a rational polyhedral fundamental domain on the rational hull of the closed movable cone. The translates of $P$ cover that hull, which equals $\Mov^e(X)$ by this inclusion and \cite[Corollary~4.12]{arXiv-2406.07307}. The same argument applies to the full group $K$.
 \end{proof}
@@ -287,8 +287,6 @@ Theorem~\ref{smooth:special} applies to every projective flat smoothing over $\C
 
 \begin{thebibliography}{99}\small\raggedright
 
-\bibitem{BCHM} C. Birkar, P. Cascini, C. Hacon and J. McKernan, \emph{Existence of minimal models for varieties of log general type}, J. Amer. Math. Soc. 23 (2010), 405--468.
-
 \bibitem{BFJ} S. Boucksom, C. Favre and M. Jonsson, \emph{Differentiability of volumes of divisors and a problem of Teissier}, J. Algebraic Geom. 18 (2009), 279--308.
 
 \bibitem{arXiv-2406.07307} C. Gachet, H.-Y. Lin, I. Stenger and L. Wang, \href{https://arxiv.org/html/2406.07307v2}{\emph{The effective cone conjecture for Calabi--Yau pairs}}.
@@ -300,8 +298,6 @@ Theorem~\ref{smooth:special} applies to every projective flat smoothing over $\C
 \bibitem{SGA} A. Grothendieck, \href{https://webusers.imj-prg.fr/~leila.schneps/grothendieckcircle/SGA2.pdf}{\emph{Cohomologie locale des faisceaux coh\'erents et th\'eor\`emes de Lefschetz locaux et globaux}}, SGA~2, Expos\'e XI.
 
 \bibitem{Lutz} W. Lutz, \href{https://arxiv.org/abs/2410.05949}{\emph{The Morrison cone conjecture under deformation}}, arXiv:2410.05949.
-
-\bibitem{Nak} N. Nakayama, \emph{Zariski-decomposition and abundance}, MSJ Memoirs 14, 2004.
 
 \bibitem{Reid} M. Reid, \emph{Young person's guide to canonical singularities}, Proc. Sympos. Pure Math. 46, Part 1 (1987), 345--414.
 

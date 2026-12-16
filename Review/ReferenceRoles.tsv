@@ -1,0 +1,168 @@
+owner	label	count	targets	note
+CoreConclusion	core:sec:drray	1	DualMinimum	Parametrization of strictly positive functionals
+CotangentData	ch:intro	2	CoreData	Marking and the minimum
+2.1	core:sec:drray	1	DualMinimum	Test closed cone membership with all positive functionals
+ZariskiData	ch:intro	1	CoreData	Common lattice and marking
+CubicSetting	ch:intro	1	CoreData	Marking conventions
+3.1	core:sec:drray	1	DualMinimum	Dual cone parametrization
+5.5	kah:regularity	1	Cutoffs	Cutoffs on the regular part
+6.2	slice:pack	1	Packing	Geometric hypotheses
+7.2	kah:S7	1	LocalFunctions	Extension of holomorphic functions
+NervePrimitive	short2:S2	1	Nerve	Whitney forms on a fixed nerve
+7.8	ch:kah	1	Cutoffs 5.2	Extension across the singular locus
+CollarCoordinates	short2:measure	1	Tube	Changes of the tube
+Filling	short2:measure	1	Tube	Invariance of the transported pairing
+Filling	ch:slice	2	HarmonicSlice 6.3	Harmonic replacement and topology of the fixed fibre
+7.12	kah:S3	1	5.5	Starting scale for the approximate potential
+7.12	kah:S6	1	Iteration	Improvement to a local potential
+ConeComparison	short2:limits	1	LimitSetup	Convergence of rescaled spaces with parallel tensors
+ConeComparison	short2:measure	1	Tube	Independence of extension across the tube
+7.14	short2:interior	1	ConeComparison	Last paragraph before the uniform comparison section, with j fixed
+7.15	short2:measure	1	Tube	Homotopy of sides
+MetricNormalization	ch:short2	1	CubicData	Definition of the real cubic norm
+8.1	short2:S2	2	LimitSetup Nerve	Regular limits and the nerve pullback formula
+10.1	frame:sec:period	1	local	How the second of its two proof blocks records directions
+11.6	density:S4	1	EntropyConclusion	Adjacent time intervals and monotonicity
+11.7	density:S3	1	DensityTrace	Convergence in graph norm
+13.5	ch:cap	1	RankSetting	Includes vanishing of the horizontal complex volume when required
+ParallelTensors	five:sec:project	2	ProjectedFrames ProjectedAlgebra	Normal sign and derivative rules
+14.8	five:sec:NC	1	HarmonicScales OpenChart	Harmonic approximation on all interior scales and an open coordinate image
+14.8	five:sec:project	1	ProjectedFrames	Weak gradient products
+14.9	five:sec:NC	1	TangentRestriction	Splittings and capacity
+PoleDrop	ch:density	1	11.1 11.2 11.8	Normalized density and entropy drop
+14.11	five:sec:NC	1	TangentRestriction	Cutoffs at singular points
+14.12	density:direction	1	DensityMultiplier	Sobolev multiplier
+15.2	fivep:sec:blow	1	FirstHit	Intrinsic length approximation
+15.5	fivep:sec:blow	1	FirstHit	Embedding on compact subsets
+15.8	sweep:sec:limit	2	TensorLimit	Approximation of test functions and tensors
+CircleInputs	five:S2	1	ProjectedFrames	Construction of the ambient tensor limits, with more than one normal direction
+16.2	sweep:sec:limit	1	TensorLimit	Lifts and gradient convergence
+16.3	fivep:S1	1	BlowupInput	Estimates to be recovered on the periodic product
+16.3	ch:five	1	14.5 14.8 14.9	Splitting and local regularity on blowups
+16.1	ch:fivep	2	SignedCover 15.3 15.4 15.5 15.6 15.7	Signed cover and closed three-form
+SweepDensity	ch:density	1	11.1	Upper mass bound on the compact factor
+SweepCells	sweep:sec:limit	1	TensorLimit	Simultaneous lifting of a fixed list
+17.2	sweep:sec:limit	2	TensorLimit	Gradient convergence in the lifted diagram
+WeakFrames	five:S2	2	ProjectedFrames	Method of passing weak connection coefficients through scalar factors
+MomentSetup	ch:lengths	1	9.1 9.2	Fine limits and typical volumes
+18.1	nil:S1	1	WeakFrames	Vertical trace calculation
+ThreePlane	ch:five	1	ProjectedFrames	Analogue of the completed frame
+18.5	five:S2	1	ProjectedAlgebra	Horizontal trace and the gradient-product rule
+SurfaceData	cyl:S2	1	CircleInputs	Ambient horizontal space on a cylinder
+SurfaceInputs	nil:S6	1	ThreePlane 18.5	Local three-dimensional frame and trace
+SurfaceInputs	five:S2	1	ProjectedFrames	Weak localized connection and projection
+SurfaceInputs	ch:nil	1	18.6	Local bracket criterion, with bounded strips
+Orbits	cyl3:sec:input	2	AxialField SurfaceInputs	Restriction on circle-valued pairings and volume control
+19.3	cyl3:sec:input	1	SurfaceInputs	Input on the frame region
+CylinderConclusion	sweep:S3	1	SweepCells	Edge equations on coordinate balls
+AngularSetup	ch:lengths	1	9.1 9.2	Length convention
+AngularSetup	ch:five	1	ProjectedFrames	Localization by positive Gram minors
+AngularSetup	ch:nil	1	ThreePlane	Ambient space with a complex line
+AngularSetup	ang:sec:fields	1	mention	Names the angular space constructed below
+AngularFrames	five:S2	1	ProjectedFrames	Frames on determinant margins
+AngularFrames	ch:density	1	DensityTrace	Trace of a test Hessian
+20.4	ang:sec:fields	1	AngularLimit	Uniform estimates on joint samples
+20.5	ang:S2	1	AngularLimit	Flat data and selected characters
+20.10	ang:S5	1	AngularIntegrals	Normalization of the periods
+StripSetting	ch:frame	1	FrameUnits	Lattice scaling
+StripSetting	ang:S2	1	AngularLimit	Pattern of the typical product model, localized later
+StripDerivative	ang:S4	1	mention	Announces the localization on strips
+StripDerivative	ang:S6	1	mention	End of the range to be localized
+StripDerivative	nil:S6	1	ThreePlane	Notation for the normal block
+StripDerivative	cyl3:S6	1	CylinderConclusion	Matrix entries when the axial field vanishes
+StripDerivative	ch:five	1	ProjectedFrames	Local derivatives with determinant cutoffs
+StripSampling	ang:S2	2	AngularLimit AngularFrames	Construction of local laws and the derivative budget
+StripSampling	ang:S4	1	20.4	Pathwise transport to be localized
+StripSampling	ang:S6	1	20.7 20.8 20.9	Potentials and differentiation
+21.4	sph:sec:transport	1	StripSampling	Meaning of transport on a bounded strip
+21.4	five:sec:NC	1	14.6	Localization up to arbitrarily small capacity
+21.4	ang:S3	1	Truncation	Scalar test on the surface factor
+StripConclusion	ang:S7	1	20.10	Calculation for a signed character
+StripConclusion	ch:ang	1	SignedCharacter	Convention for the normal complex line
+StripConclusion	cyl3:S6	1	CylinderConclusion	Coclosedness of the surface two-form
+21.1	sph:sec:H	1	StripDerivative	Normal parallelism
+RatioSetup	ch:density	1	DensitySetting EntropyData	Normalization and conventions
+22.1	density:S5	1	DensityConclusion	Bounded square mean oscillation
+22.1	density:S4	1	EntropyConclusion	Adjacent time intervals
+TraceSetup	ang:S2	1	AngularFrames	Three heat gradients and the normal frame
+TraceSetup	ang:S1	1	AngularSetup	Complex-line test under the lattice assumptions
+22.2	density:direction	1	DensityMultiplier	Multiplier at the transverse trace
+22.2	sweep:sec:limit	2	TensorLimit	Approximation and Stokes formula
+FluxSetup	ch:lengths	1	9.1 9.2	Typical fourth length
+FluxInputs	ang:S1	1	AngularSetup	Compact setting and conventions
+FluxInputs	ang:S7	1	20.9 20.10	Scalar criterion and signed character
+FluxInputs	ang:S2	1	AngularLimit	Mass normalization and torus measure
+FluxInputs	ch:ang	1	AngularFrames	Choice of heat family
+FluxInputs	ch:bmo	1	TraceSetup	Transverse trace on the same family
+FluxDerivative	nil:S6	2	ThreePlane 18.5	Complex normal frame and its trace
+FluxField	ang:S4	1	20.4	Transport on sampled edges
+FluxField	ang:S6	1	20.7 20.8	Local derivatives of the potential
+FluxField	nil:S6	1	ThreePlane	Normal coefficients in a complex frame
+23.3	ang:S3	1	Truncation	The common scalar test
+24.2	ang:S2	1	AngularLimit	Law of the next length
+24.2	ang:S4	1	20.4	Transport at typical scales
+24.2	ang:S5	1	20.6	Local polygon identity
+24.2	sph:S3	1	StripSampling StripEdges	Localization with a square in the base
+ChamberSetup	ch:intro	1	CoreData	Markings and high-minimum region
+25.5	core:sec:compact	1	ThirdLattice	Fixed polarized third lattice
+25.7	core:sec:hull	1	CoreConclusion	Movable transforms and the cone criterion
+25.8	core:sec:hull	1	CoreConclusion	Cone criterion after descent
+R.5	R:smooth:S3	1	RelativePicard	Extension and triviality of the dualizing sheaf
+DegreeSetup	R:sec:pol	1	SpecializeSetup	Scope of the degree criterion
+S.5	R:smooth:S3	1	RelativePicard	Lifting the hypersurface presentation over the formal base
+Valuations	Q:q:base	1	CanonicalBase	Passage through a small self-map
+Q.4	Q:q:base	1	CanonicalBase	Centre of a target valuation
+Q.5	Q:q:fields	1	Valuations	Compatibility of field normalization
+Q.5	Q:q:base	1	RationalBoundary CanonicalBase	Prime outside the fixed part
+CurveCount	Q:q:degree	1	Q.5	Degree bounds on curves
+Q.1	Q:q:fields	1	Valuations	Reduction to fixed fields
+Q.1	Q:q:degree	1	Q.5	Uniform bound for the exceptional configuration
+Q.1	Q:q:count	1	CurveCount	Counting curves
+Q.1	Q:q:base	1	BirationalTarget	Other target dimensions
+5.5	kah:hyp	1	Text-5.1	Given local primitive, no use of conclusion
+PotentialScope	kah:hyp	1	Text-5.1	Scope of the local hypothesis
+5.7	kah:main	1	Text-5.1	This proves the second conclusion
+Iteration	kah:main	1	Text-5.1	This proves the first conclusion
+LocalFunctions	kah:main	1	Text-5.1	Names the remaining assertion
+AnalyticConclusion	kah:main	1	Text-5.1	Identification of the final conclusion
+LimitSetup	short2:sequence	1	Text-7.1	Common global hypotheses of the chapter
+7.4	short2:sequence	1	Text-7.1	Metric assumptions only
+Tube	short2:sequence	1	Text-7.1	Choice of smooth approximating spaces
+Link	short2:sequence	1	Text-7.1	Scale and metric assumptions
+9.9	lengths:th:seq	1	Text-9.2	Block notation and the two convergence properties to prove
+EntropyData	density:eq:ball	1	Text-11.1	Scope of the upper bound
+DensityTrace	density:eq:traceid	1	Text-11.1	Trace identity to be proved
+EntropyConclusion	density:th:entropy	1	Text-11.2	Convention when the dimension bound is sharp
+EntropyConclusion	density:eq:entropy	1	Text-11.2	Inequality proved here
+EntropyConclusion	density:eq:comparison	1	Text-11.2	First comparison proved here
+DensityConclusion	density:eq:comparison	1	Text-11.2	Remaining comparison proved here
+DensityConclusion	density:eq:ball	1	Text-11.1	Ball estimate concluded here
+DensityConclusion	density:eq:entropy	1	Text-11.2	The inequality already proved in the preceding entropy calculation
+14.2	five:th:main	1	Text-14.1	Only the list of conclusions
+14.9	five:th:main	1	Text-14.1	Only the list of conclusions
+FiveInputs	five:eq:radial	1	Text-14.2	Definition of a pole
+14.4	five:th:radial	1	Text-14.2	Radial hypothesis
+14.10	five:eq:radial	1	Text-14.2	Equations to establish on a limit
+PoleDrop	five:th:main	1	Text-14.1	Compact setting before proving noncollapse
+16.2	cyl:eq:out	1	Text-16.1	Form of the estimate with a different degree
+CylinderConclusion	cyl3:th:main	1	Text-19.1	Identifies the thesis, with the vanishing of Y already proved
+RelativePicard	R:smooth:special	1	Text-R.2	Choice of smoothing
+SpecializeSetup	R:smooth:special	1	Text-R.2	Smoothing hypotheses
+R.11	R:smooth:special	2	Text-R.2	Specification of a smoothing. The specialization implication here is an assumption
+Q.2	Q:q:conditional	1	local	The assumed smooth case, applied only on the simply connected cover
+11.6	lengths:sec:one	1	LimitFacts	Splitting identifies the measured tangent after normalization
+11.6	density:S5	1	DensityConclusion	Telescoping and local oscillation estimates entering the Gaussian sum
+11.8	lengths:sec:one	1	LimitFacts	The line alternative would force linear volume growth
+13.2	lastdir:sec:est	1	LastEstimates	Harmonic gradient bound used after subtracting the mean
+AxialField	sweep:S3	1	SweepCells	Only the local degree-one bump and its constant exterior collar
+SurfaceInputs	sweep:sec:limit	1	TensorLimit	Supported uniformly converging approximations with strong gradients
+FluxDerivative	density:direction	1	DensityMultiplier	Differentiate bounded functions of the logarithm with determinant cutoffs
+24.2	sweep:sec:limit	1	TensorLimit	Strong convergence of Kähler evaluations against lifted gradients
+LimitSetup	kah:regularity	1	Cutoffs	Unnormalized volume, local Sobolev inequalities and chart convergence
+7.21	short2:sequence	1	Text-7.1	The initial quantifier on smooth manifolds refers to the hypotheses
+R.11	R:smooth:S3	1	RelativePicard	The generic canonical line is trivial by restriction of the relative one
+MapCones	ch:R	1	PairSetup	Change between component, coefficient and support stabilizers
+MovingOpen	S:liftgroup	1	Text-S.1	Definition of the compatible subgroup before either the lifting or descent theorem
+SweepObstruction	sweep:th:main	1	Text-17.1	Only the two hypotheses on diverging normalized minima
+ThreePlane	nil:th:main	1	Text-18.1	The ordered cross product defines the bracket matrix before any rank conclusion
+BlowupInput	fivep:th:main	1	Text-15.1	Only compact convergence of the diameter rescalings in essential dimension five

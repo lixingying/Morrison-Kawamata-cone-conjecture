@@ -8,7 +8,7 @@ intermediate build products and distribution archives stay local.
 
 From the repository root run `python3 Complete/build.py` with Python 3.9+
 and TeX Live including latexmk, TikZ, Latin Modern and Source Sans. This
-typesets [the current volume](Morrison-Kawamata-Threefolds.pdf) directly from
+typesets a local draft under `Complete/build/` directly from
 the smooth manuscript and the three notes. It does not use their local
 PDFs. `Complete/build/` holds the generated TeX, labels, contents and logs.
 The date is fixed for this edition in `volume.tex` and the build environment.
@@ -35,8 +35,30 @@ The locked npm packages are needed only for building. The generated page
 embeds the reader, the citation map, all four manuscripts, seven Lean files,
 KaTeX and local fonts. The optional archive contains the HTML and the
 combined PDF. It is ignored by Git. The check compares a fresh build to
-the tracked HTML without updating it. See [the editorial conventions](Website/README.md)
+the local draft HTML without updating it. See [the editorial conventions](Website/README.md)
 when updating a chapter, title, reading link or Lean companion.
+
+## Review and milestones
+
+See [the audit procedure](Review/Rechecking.md) for the dependency checks,
+journal and complete review rounds. Draft builds produce the combined PDF and
+reader under `Complete/build/`. The root pair stays at the last milestone.
+The builder checks its inputs against the fresh TeX compilation. A changed
+graph can require review and an update to the direct dependencies before
+the review export runs.
+
+```sh
+python3 Complete/build.py
+python3 Website/build.py
+python3 Review/recheck.py --export
+python3 Complete/build.py --require-review --check-milestone
+```
+
+A difference from the last milestone or an incomplete global recheck
+fails the last command. For an approved milestone run
+`python3 Complete/build.py --require-review --milestone` in an environment
+with the PDF and website dependencies installed. Commit the new combined
+PDF and reader together. Other generated documents remain local.
 
 ## Manuscripts and review notes
 

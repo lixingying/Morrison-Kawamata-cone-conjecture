@@ -143,7 +143,7 @@ It suffices to extract for a basis of coefficient vectors and use linearity. Wri
 \end{equation}
 
 \begin{proposition}\label{nil:T4}\label{nil:pr:var}
-For $V_i$ as above, fix any joint weak limit $S,d_0,D$. Denote the limiting moments of Lemma~\ref{nil:le:read} by $F_{m,s}$. At almost every point, their derivative along $\hat V$ is the following ordinary derivative of flat data. Keep the vector space and subgroup $G_x$ fixed, change its Euclidean metric by $2\epsilon S$ and the probe $Ea$ by $\epsilon D(a)$, and differentiate the normalized moments at $\epsilon=0$. The metric change on a quotient with a vector kernel is by the quotient metric. In particular if $\hat V=0$ identically then
+For $V_i$ as above, fix any joint weak limit $S,d_0,D$. Denote the limiting moments of Lemma~\ref{nil:le:read} by $F_{m,s}$. At almost every point of the frame region where the limiting Gram matrix is positive definite, their derivative along $\hat V$ is the following ordinary derivative of flat data. Keep the vector space and subgroup $G_x$ fixed, change its Euclidean metric by $2\epsilon S$ and the probe $Ea$ by $\epsilon D(a)$, and differentiate the normalized moments at $\epsilon=0$. The metric change on a quotient with a vector kernel is by the quotient metric. In particular if $\hat V=0$ identically then on the same region, almost everywhere,
 \begin{equation}\label{nil:eq:sub}
                      (D E^{-1})(G_x)\subset K_x .
 \end{equation}
@@ -204,7 +204,7 @@ Take a local unit vector $\xi$ in $\Hor$ perpendicular to $\LL$ and put $\nu=-J\
           t_{ab}=\ip{H_{ab}}{\xi},\quad T=t_{BB}+t_{CC}.
  \end{split}
 \]
-Thus $H_{ab}=H_{ba}$ are horizontal, $B_a$ and $D_a$ are skew on the horizontal and vertical spaces respectively. The horizontal block of $\nabla_X^\E a$ is $B_aX$, by symmetry of mixed Hessians. Let $p$ denote the projection of $H_{\nu B}$ onto $\LL$. Use orientation $\nu,B,C$ for the bracket matrix. Put $k=\tr A/2$ and $q=h_z-k$.
+Thus $H_{ab}=H_{ba}$ are horizontal, $B_a$ and $D_a$ are skew on the horizontal and vertical spaces respectively. The horizontal block of $\nabla_X^\E a$ is $B_aX$, by symmetry of mixed Hessians. Let $p$ denote the projection of $H_{\nu B}$ onto $\LL$. Use the convention $[v,w]=A(v\times w)$ from the statement of Theorem~\ref{nil:th:main}, with orientation $\nu,B,C$. The local calculation does not require the center assertion. Put $k=\tr A/2$ and $q=h_z-k$.
 
 \begin{corollary}\label{nil:T6}\label{nil:co:CY}
 The intrinsic horizontal derivative and the measured divergence on frame margins satisfy
@@ -239,5 +239,5 @@ If $\operatorname{im} A\subset\R\nu$, symmetry gives $A=2k\,\nu\otimes\nu$. Read
 The conclusion of Theorem~\ref{nil:th:main} holds on frame regions of arbitrary pointed limits under the same local estimates in unit ball normalization.
 \end{corollary}
 \begin{proof}
-On a larger ball use the last length in Corollary~\ref{localvol:th:lengths}. The positive-density selection of Lemma~\ref{nil:le:read} again gives zero vector kernel and a nonzero lattice. Cut off the frame on a wider ball and the test on the interior one. The Gaussian tail after \eqref{nil:eq:tail} controls terms reaching the collar. Proposition~\ref{nil:pr:var} then kills the lattice under each vertical bracket operator. Use a countable covering.
+For a nonpoint limit work on nested balls with the larger radius $R$ strictly below the lower limit of the diameters. Such interior balls suffice by recentering. Use the last length in Corollary~\ref{localvol:th:lengths} on the larger ball. It tends to zero since $d<n$. For a point limit the diameters tend to zero by connectedness, so unit ball normalization is probability normalization. Use the global lengths of Theorem~\ref{lengths:T1} instead, with $b_i=\ell_{i,n}\le\diam M_i\to0$. In this case the horizontal space is zero. The heat and frame estimates above use only the Ricci bound, doubling and the stated field bounds at these small times, with no lower diameter bound. The positive-density selection of Lemma~\ref{nil:le:read} again gives zero vector kernel and a nonzero lattice. In the local case cut off the frame on a wider ball and the test on the interior one. For example use a bounded-Lipschitz distance cutoff smoothed on the individual smooth manifolds with a uniform gradient bound, so that the frame divergences remain bounded. The local lower bound on $D_{i,b_i}$ used in Lemma~\ref{nil:le:coeff} follows on every strictly interior ball by sampling the centers on the larger ball. The Gaussian tail after \eqref{nil:eq:tail} controls terms reaching the collar. Proposition~\ref{nil:pr:var} then kills the lattice under each vertical bracket operator. Use a countable covering.
 \end{proof}

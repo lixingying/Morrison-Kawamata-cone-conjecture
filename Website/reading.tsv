@@ -1,40 +1,39 @@
-first	second	anchor	note
-25.7	R.1	route	Theorem 25.7 supplies the smooth hypothesis of the reduction.
-25.7	S.3	route	The same smooth input also fits the second specialization argument.
-25.7	Q.2	route	Apply the smooth movable assertion in the remaining case of Kodaira dimension zero.
-R.11	S.2	proof.S.22	The alternative descent theorem supplies the specialization implication.
-R.2	S.10	section.S.3	Compare the two approaches to prime degrees on a smoothing.
-Q.1	Q.2	section.Q.8	The final proof treats two different cases. Finite quotient descent is used for the second.
-Q.1	Q.5	section.Q.4	The degree estimate leads into the count of exceptional curves.
-1.1	1.2	section.1.1	Intersection forms are evaluated on the walls between marked models.
-1.1	1.3	section.1.6	Compactness converts the minimum estimate into a statement about fundamental domains.
-1.1	1.4	section.1.3	A uniform neighborhood enters the dual cone argument.
-2.3	2.1	section.2.1	The symmetric differential estimates precede the prime divisor bound.
-2.3	2.2	section.2.1	The threshold controls symmetric differentials before the conormal argument.
-5.1	5.6	section.5.5	Coercivity enters the weighted estimate.
-5.1	5.9	section.5.8	Separation of points is part of the local projection argument.
-7.1	7.2	section.7.6	The discussion of good limits uses canonical singularities.
-7.1	6.3	section.7.7	The slice calculation is used in the argument on the collar.
-7.1	7.21	section.7.12	Compare the uniform estimate at the end of the chapter.
-7.3	7.2	section.7.3	The discussion after Lemma 7.2 gives vanishing of first real cohomology on the link of each tangent cone.
-7.10	7.8	subsection.7.7.1	Holomorphic approximation supplies the coordinates near the singular circles.
-7.10	7.2	subsection.7.7.2	The regular value avoids the images of all exceptional points, including quotient points where the product chart fails.
-7.10	6.3	subsection.7.7.3	The harmonic replacements give symplectic fibres while preserving the outer collar.
-7.10	7.4	subsection.7.7.3	The regular fibre has real dimension four and trivial normal bundle. Lemma 7.4 excludes closed components in the shrinking ball.
-11.1	11.3	section.11.3	The volume density argument differentiates averages over segments.
-11.1	11.4	section.11.3	The limit of the normalized average supplies the trace.
-11.1	11.2	section.11.4	The logarithmic density also enters the corrected entropy.
-11.7	11.1	section.11.6	The multiplier argument uses the extended chain rule.
-12.3	12.2	section.12.3	The logarithmic estimate passes from local combinations to a capacity bound.
-14.1	11.1	section.14.1	The density identity is one of the analytic inputs to the rigidity argument.
-14.1	11.2	section.14.1	The entropy inequality is used in the analysis of poles.
-19.1	16.2	section.19.2	The circle test is recalled among the inputs on a cylinder.
-19.1	18.6	section.19.2	The local bracket criterion applies in the cylindrical setting.
-19.1	11.1	section.19.2	The upper mass estimate controls small balls.
-19.1	19.4	section.19.4	Excluding the fixed orbit permits the interior coordinate analysis.
-21.1	18.5	section.21.2	The horizontal trace controls the rotations on a strip.
-23.1	23.2	section.23.6	The Poisson solution enters the divergence calculation.
-23.1	23.3	section.23.6	The final sign argument uses integrability of the angular field.
-23.1	17.1	section.23.1	The chapter uses the real potential from the moving-ball argument.
-23.1	22.2	section.23.2	The transverse trace vanishes outside the good frames.
-23.1	20.7	section.23.4	The angular data define the field used in the final estimate.
+first	second	anchor	note	role
+25.7	R.1	route	Theorem 25.7 supplies the smooth hypothesis of the reduction.	apply
+25.7	S.3	route	The same smooth input also fits the second specialization argument.	apply
+25.7	Q.2	route	Apply the smooth movable assertion in the remaining case of Kodaira dimension zero.	apply
+R.11	S.2	proof.S.22	The alternative descent theorem supplies the specialization implication.	guide
+R.2	S.10	section.S.3	Compare the two approaches to prime degrees on a smoothing.	guide
+Q.2	Q.1	section.Q.8	The corollary adds the case of a finite fundamental group. Its smooth hypothesis is used only there.	uses
+Q.1	Q.5	section.Q.4	The degree estimate leads into the count of exceptional curves.	via
+1.1	1.2	section.1.1	Intersection forms are evaluated on the walls between marked models.	via
+1.1	1.3	section.1.6	Compactness converts the minimum estimate into a statement about fundamental domains.	via
+1.1	1.4	section.1.3	A uniform neighborhood enters the dual cone argument.	via
+2.3	2.1	section.2.1	The symmetric differential estimates precede the prime divisor bound.	via
+2.3	2.2	section.2.1	The threshold controls symmetric differentials before the conormal argument.	via
+5.1	5.6	section.5.5	Coercivity enters the weighted estimate.	via
+5.1	5.9	section.5.8	Separation of points is part of the local projection argument.	via
+7.1	7.2	section.7.6	The discussion of good limits uses canonical singularities.	via
+7.1	6.3	section.7.7	The slice calculation is used in the argument on the collar.	via
+7.3	7.2	section.7.3	The discussion after Lemma 7.2 gives vanishing of first real cohomology on the link of each tangent cone.	via
+7.10	7.8	subsection.7.7.1	Holomorphic approximation supplies the coordinates near the singular circles.	via
+7.10	7.2	subsection.7.7.2	The regular value avoids the images of all exceptional points, including quotient points where the product chart fails.	via
+7.10	6.3	subsection.7.7.3	The harmonic replacements give symplectic fibres while preserving the outer collar.	via
+7.10	7.4	subsection.7.7.3	The regular fibre has real dimension four and trivial normal bundle. Lemma 7.4 excludes closed components in the shrinking ball.	uses
+11.1	11.3	section.11.3	The volume density argument differentiates averages over segments.	via
+11.1	11.4	section.11.3	The limit of the normalized average supplies the trace.	via
+11.1	11.2	section.11.4	The trace identity enters the entropy argument. The resulting estimates finish both statements.	guide
+11.7	11.1	section.11.6	The chain rule and the trace identity both use the directional derivatives of the ball averages.	guide
+12.3	12.2	section.12.3	The logarithmic estimate passes from local combinations to a capacity bound.	via
+14.1	11.1	section.14.1	The density identity is one of the analytic inputs to the rigidity argument.	via
+14.1	11.2	section.14.1	The entropy inequality is used in the analysis of poles.	via
+19.1	16.2	section.19.2	The circle test is recalled among the inputs on a cylinder.	via
+19.1	18.6	section.19.2	The local bracket criterion applies in the cylindrical setting.	via
+19.1	11.1	section.19.2	The upper mass estimate controls small balls.	via
+19.1	19.4	section.19.4	Excluding the fixed orbit permits the interior coordinate analysis.	via
+21.1	18.5	section.21.2	The horizontal trace controls the rotations on a strip.	uses
+23.1	23.2	section.23.6	The Poisson solution enters the divergence calculation.	via
+23.1	23.3	section.23.6	The final sign argument uses integrability of the angular field.	via
+23.1	17.1	section.23.1	The chapter uses the real potential from the moving-ball argument.	via
+23.1	22.2	section.23.2	The transverse trace vanishes outside the good frames.	via
+23.1	20.7	section.23.4	The angular data define the field used in the final estimate.	via

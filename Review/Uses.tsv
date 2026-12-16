@@ -1,0 +1,222 @@
+owner	input	where	note
+Text-5.1	KahlerData	§5.1	Formulation on a regular locus
+Text-7.1	CubicData	§7.1	Definition of the cubic norm
+Text-9.2	LengthNotation	§9.1	Meaning of the rescaled block limits
+Text-11.1	DensitySetting	§11.1	Definition of W and trace
+Text-11.2	DensitySetting	§11.1	Measure and essential dimension
+Text-11.2	EntropyData	§11.1	Definitions of the two entropy quantities
+Text-14.2	Text-14.1	§14.1	Shared list of conclusions
+Text-14.1	FiveSetting	§14.1	Admissible limits
+Text-14.2	FiveSetting	§14.1	Assumptions on the metric and Laplacian
+Text-16.1	CylinderUnits	§16.1	Meaning of the rescaled lattice lengths
+Text-19.1	SurfaceData	§19.1	Ambient limits and lattice conditions
+Text-R.2	PrimeSetup	§R.1	Meaning of the smoothing assumptions
+20.9	11.3	§20.6	Segment inequality for independent endpoints and almost-everywhere velocity
+20.9	13.5	§20.6	Density of the heat gradients in the cotangent module
+20.8	20.4	§20.6	Differentiating the potential on sampled geodesics
+20.1	20.10	§20.7	Invariance of the signed functional in the final proof
+18.4	10.3	§18.4	Translation quotient used to vary the kernel data
+11.5	DensityConclusion	§11.5	The preceding upper density bound excludes infinite entropy
+15.1	14.1	§15.1	Hypotheses of the five-dimensional rigidity result
+21.3	20.4	§21.3	Local version of edgewise convergence and frame margins
+21.3	20.6	§21.3	Local period argument
+25.5	25.1	§25.3	Comparison after decreasing the chart tolerance
+AngularSetup	TensorLimit	§20.1	Smooth approximation and convergence of the bump evaluation
+AxialField	TensorLimit	§19.2	Local lifts of harmonic coordinates and convergence of the pairing
+9.8	9.6	§9.3	The BV argument uses harmonic coordinates, Hessian energy, and Lipschitz control
+9.12	9.7	§9.6	The bridge at q_i distinguishes constant dimension from a dimension jump
+9.12	9.6	§9.6	Uniform selection of the splitting centers in the localization
+9.10	9.3	§9.5	Exponential discrepancy controls the mean of log volumes
+DensityConclusion	HeatBounds	§11.5	Uniform Gaussian summation on expanding balls under the heat law
+CommonRows	RankCompactness	§12.2	Initial harmonic approximation on a larger ball
+ImplicitScale	RankCompactness	§12.3	Transfer of the estimates at a fixed lower radius by strong convergence
+PointwiseEnergy	RankSetting	§12.3	Parallel type projections and Ricci flatness on the smooth sequence
+ChangingRows	RankCompactness	§12.3	Local bounds on the mean squared Hessians and gradients
+LogEnergy	RankCompactness	§12.3	Uniform local integral bound for the squared Hessians in the error terms
+CapacityConclusion	RankCompactness	§12.3	Sobolev compactness, exceptional sets, products and capacity
+CapacityConclusion	CommonRows	§12.3	Countable compact pieces on which the same tuple works
+13.1	11.1	§13.4	A global essential upper bound for the density on the compact space
+13.5	CommonRows	§13.5	The normalization and the almost full rank must hold for the same tuples
+TangentRestriction	LimitFacts	§14.4	Metric line factors give measured harmonic coordinate functions
+PoleDimension	LimitFacts	§14.6	Existence of Euclidean regular points and compactness with unit mass normalization
+14.1	PoleDrop	§14.7	Compact levels of the upper semicontinuous representative and its almost everywhere equality with W
+BlowupInput	LimitFacts	§15.1	Measured coordinate functions on three metric line factors
+15.2	BlowupInput	§15.3	The parity of the restricted complex two-form determines the determinant of the group action
+SignedCover	FirstHit	§15.4	Equality of intrinsic and ambient distances downstairs and the singular set estimate
+CoverBlowup	15.2	§15.4	A fixed-center tangent downstairs is a flat quotient with the specified finite group
+CoverBlowup	FirstHit	§15.4	Uniform controlled charts around regular points of the base tangent
+15.4	15.3	§15.4	Group and flow reversal identities survive rescaling
+15.5	15.3	§15.5	The extension charts are translated by global isometries
+15.6	15.3	§15.6	Translations move the band charts and preserve the parallel field
+15.6	SignedCover	§15.6	Compactness of the completion and closedness of the remaining orbits
+15.7	15.5	§15.6	Extension of B to the translated charts and the codimension of the removed set
+15.7	SignedCover	§15.6	Finite total measure and dimension bound upstairs for avoiding the removed set
+15.1	Orientation	§15.7	Nonzero parallel two-form on the ordinary orientation cover
+CircleInputs	ProductTests	§16.2	Density of product gradients and the axial product rule
+CircleInputs	LiftLocality	§16.2	Agreement of approximations with larger axial cutoffs
+CircleInputs	TensorLimit	§16.2	Local limits of scalar evaluations on simultaneous gradient lifts
+PeriodicSetup	LimitFacts	§16.3	Factor identification for the given metric line
+16.3	TensorLimit	§16.3	Local weak Stokes test for horizontal parallel restrictions
+16.3	14.2	§16.3	Pole gap on moving-center blowups lifted to the unwrapped cylinder
+16.3	14.11	§16.3	The finite-entropy exceptional set argument on the periodic space
+16.3	14.12	§16.3	Chain rule on finite determinant margins during the compact integration
+16.1	Orientation	§16.4	Rank four of the dual to the horizontal real part on the orientation cover
+16.1	FirstHit	§16.4	Intrinsic distance and avoidance for the periodic base
+16.1	15.2	§16.4	Flat tangent classification applied to blowups of the periodic base
+16.2	FrameUnits	§16.2	Definition of the square-zero minimum in ordinary Hodge units
+SweepDensity	LimitFacts	§17.2	Dimension of the compact product factor, Euclidean tangents and pointwise densities
+17.2	SweepObstruction	§17.3	Vanishing of the cohomology class for every fixed finite integral relation
+17.3	AllRadii	§17.4	The profile at all sufficiently small radii with fixed Euclidean targets
+17.4	17.2	§17.5	The signed linear relation for the chosen identity-rotation translation and dilation arrows
+17.1	17.3	§17.6	Lipschitz representative and growth of its square
+17.1	ProductTests	§17.6	Compact-factor spectral resolution and product tests for the axial equation
+17.1	SweepDensity	§17.6	Strict positivity of the density in the last implication
+PlaneAlgebra	HarmonicBasis	§17.6	Definition and sign convention for the covector eta
+18.3	10.3	§18.3	Translation derivatives on the fine pointed limits on which cycles are identified
+18.4	HeatBounds	§18.4	Gaussian tails and the control of the two short time intervals
+18.1	VariationData	§18.5	Uniform conditions on the projected fields for the first variation
+18.1	9.2	§18.5	At fixed diameter and rank loss the smallest length goes to zero
+ThreePlane	WeakFrames	§18.6	The general rank construction and normal scalar derivatives for a real three-frame
+ThreePlane	HeatBounds	§18.6	Gradient and Laplacian bounds at positive time for completing the frames
+18.6	HeatBounds	§18.6	Local Gaussian estimates at positive times require no lower diameter bound
+AxialField	LimitFacts	§19.2	Positive finite three-dimensional density at the selected regular point
+SurfaceInputs	10.2	§19.2	Vanishing of the ambient Hessian for a lifted axial coordinate
+SurfaceInputs	LimitFacts	§19.2	Residual synthetic dimension and the product measure on the given line
+SurfaceInputs	WeakFrames	§19.2	The normal-normal component of a lifted scalar Hessian on a three-dimensional frame region
+19.2	ProductTests	§19.2	Spectral approximation on the compact factor
+19.2	TensorLimit	§19.2	Passing the real Kähler pairing from the eigenfunction lifts
+Orbits	LimitFacts	§19.3	Rank of the nonpoint metric quotient
+19.3	18.6	§19.5	Rank of the image of the vertical bracket on the unwrapped cylinder
+CylinderConclusion	19.3	§19.6	The su(2) matrix expressions, specialized anew at t equal to zero
+CylinderConclusion	18.6	§19.6	Centrality of the image of the rank-three vertical bracket
+CylinderConclusion	AxialField	§19.6	Complex line containment and vanishing of the volume restriction
+AngularSetup	17.4	§20.1	Only the local normalization of a heat tuple at a Euclidean Lebesgue point
+AngularSetup	SweepCells	§20.1	Local degree-three sphere chart, with no signed potential
+AngularFrames	11.1	§20.2	The bounded density and integrability of its logarithm on the compact base
+AngularFrames	HeatBounds	§20.2	Smoothing of the heat basis at a fixed positive time
+AngularLimit	9.1	§20.2	Typical product bounds at all radii
+AngularLimit	9.2	§20.2	Identification of the first two blocks at rank three
+AngularLimit	HeatBounds	§20.2	Diagonal estimates at the varying observation time
+AngularLimit	10.3	§20.2	Flat quotient and the three affine gradient directions on fine balls
+20.2	HeatCommutator	§20.3	Separated gradient bounds for the two kernel factors and the time endpoints
+20.2	HeatBounds	§20.3	Control on the complement of finite Gram margins
+20.4	CommonRows	§20.4	A single harmonic tuple on each of the countably many compact pieces
+20.4	11.3	§20.4	Uniform compression on the halves of an edge with independent endpoints
+20.5	NormalBlock	§20.4	Symmetric normal block determined by the horizontal value
+20.5	11.3	§20.4	Velocity convention for horizontal test gradients along edges
+20.6	AngularFrames	§20.5	Bounded lifts of the heat coordinates and convergence of tensor components
+20.8	AngularIntegrals	§20.6	Additivity and restriction of the transported edge integrals
+FrameDivergence	20.4	§20.6	Continuity of frame margins on edges and bounded compression
+20.10	RelativeForms	§20.7	The closed four-form on the motion intervals
+20.10	20.6	§20.7	Endpoint charts and compatible motions from the proof, independently of period vanishing
+20.1	AngularIntegrals	§20.7	Linearity on the real character span and orientation convention
+20.1	AngularFrames	§20.7	Uniform upper bound for the density
+20.1	20.7	§20.7	The measurable potential on each real character fiber
+EdgeSampling	11.3	§20.4	Fixed-target geodesic uniqueness in the compression argument
+PathConvention	20.4	§20.4	Continuity of representatives, positive margins and discrete changes of basis on each edge
+21.4	StripEdges	§21.4	Interior scalar criterion and endpoint-compatible representatives on a strip
+StripConclusion	StripEdges	§21.5	Use the local potential and scalar rule on interior balls
+StripConclusion	20.9	§21.5	The zero-set argument from the rank-one and rank-two calculation
+23.2	FluxInputs	§23.3	A nonconstant Lipschitz potential whose gradient lies in the line, bounded positive density and a graph core
+23.2	AngularFrames	§23.3	Strong convergence of Laplacians and weak convergence of the lifted Hessians on determinant margins
+FluxField	FluxInputs	§23.4	The transported plane, its orientation twist and the L² mass factor in both ranks
+23.3	FluxInputs	§23.5	Global integrability of the mass factor
+FluxConclusion	FluxInputs	§23.6	Strict positivity of the mass factor on the nonconstant gradient set
+PlanePeriods	ProductTests	§10.3	Measured splitting and the cylinder measure used in the first bump pairing
+10.1	ProductTests	§10.5–6	The torus eigenfunctions and positive mass of the entire compact factor
+10.1	RicciConstants	§10.6	Local segment estimate on the noncollapsed strip in the one-axis argument
+24.2	PlanePeriods	§24.1	The integral class from a compactly supported coordinate bump on a chart with a collar
+24.2	LiftLocality	§24.1	Independence on overlaps of local real lifts of a flat circle coordinate
+24.2	LimitFacts	§24.1	Rectifiable density, measured regular centers and nullity of spheres
+5.1	5.7	§5.6	The exact weighted solution on the sublevel supplies the second assertion
+5.7	Iteration	§5.6	The positive margin on the unit ball uses the exact potential with small uniform error
+Iteration	Cutoffs	§5.6	Uniform local noncollapse and Lipschitz representatives of the extended increments
+LocalFunctions	Cutoffs	§5.7	Zero capacity and Poincaré for connectedness and Lipschitz extension
+5.9	Iteration	§5.7	The exact potential offsets the negative part of the cutoff Hessian
+5.9	Cutoffs	§5.7	Lower volume growth makes the poles nonintegrable
+AnalyticConclusion	Cutoffs	§5.8	The critical size estimate bounds the projection of the singular set
+7.2	LimitSetup	§7.3	Metric regular geodesics, parallel volume, capacity and the quantitative bound on singular tubes
+7.3	LimitSetup	§7.4	Tangent cones, Poincaré estimates and noncollapse on the rescaled net
+7.4	Exceptional	§7.4	The link argument applies to any conical limit of the rescaled sequence
+7.5	Exceptional	§7.4	A small punctured neighborhood is an orbifold even at a point outside the product locus
+7.5	LimitSetup	§7.4	Tangent compactness and regular minimizing segments for the dyadic overlap
+7.6	LimitSetup	§7.4	Extension of the conjugate using bounded gradient on regular minimizing segments
+7.7	Nerve	§7.4	Fixed support transfer of the real cocycle to the smooth manifolds
+7.7	7.6	§7.4	The given zero class on the band is computed by constant triple sums
+7.8	Exceptional	§7.5	The link is a smooth orbifold with removability on finite charts
+7.8	LimitSetup	§7.5	Closed family of cones and regular chart convergence under repeated changes of scale
+7.8	5.3	§7.5	Interior scalar estimates for the corrected holomorphic functions on the rescaled spaces
+Measurements	LimitSetup	§7.6	Regular charts of definite scale and the six-dimensional volume upper bound
+FixedTests	LimitSetup	§7.6	Common smooth charts for the outer collars and compact regular chains
+7.9	LimitSetup	§7.6	Limit of supports and maps on a definite regular scale
+7.9	7.2	§7.6	Product quotient charts at the finitely many generic intersections
+CollarCoordinates	ConeFunctions	§7.7	A homogeneous function nonvanishing on the selected orbit
+RegularFibres	Exceptional	§7.7	Remove every point that may lack a product neighborhood, including quotient points
+RegularFibres	7.2	§7.7	Singular curve strata and the finite local covers used for horizontal lifts
+Filling	FixedTests	§7.7	The local transverse numbers transported at each fixed singular point
+Filling	Link	§7.7	The shrinking original units and the common outer data M_C
+Filling	CollarCoordinates	§7.7	The round transverse contact planes along small fixed sides
+Filling	7.2	§7.7	Smooth orbifold coordinates and unitary normal linearization at each quotient point
+7.10	CollarCoordinates	§7.7	Transported core and radial function with margins
+7.10	RegularFibres	§7.7	The finite exclusions and the mapping torus over a smaller annulus
+7.11	GoodPoints	§7.8	The good limit carries a normal analytic structure
+7.11	7.2	§7.8	The analytic singular set is exactly the omitted locus and has complex dimension at most one
+7.12	LimitSetup	§7.8	Euclidean growth gives a conical blow-down with uniform positive volume ratio
+7.12	7.2	§7.8	Regular plurisubharmonicity is on the analytic smooth locus
+7.12	7.6	§7.8	The vanishing class is represented by the potential cocycle
+7.13	7.6	§7.8	The class tested on the separating collar restricts to the regular Kähler class
+7.13	LimitSetup	§7.8	Original units shrink and the further dilations can be chosen diagonally
+7.13	7.2	§7.8	The singular locus is an analytic curve off a closed discrete subset
+7.13	Exceptional	§7.8	The connecting path on the normalized singular curve avoids all excluded points
+7.14	LimitSetup	§7.9	Compactness and diagonal realization of the varying cones
+7.14	Link	§7.9	The finite list defining M_C and the realizations through intermediate cones
+7.15	Measurements	§7.9	Admissible tests evaluated in two different units
+7.15	LimitSetup	§7.9	Two simultaneous choices of regular and metric convergence on a diagonal
+7.16	7.14	§7.9	The common threshold used to invoke the scale comparison
+7.17	LimitSetup	§7.10	Blow-down subsequence and the fixed-center diagonal
+7.17	ConeComparison	§7.10	Compatibility of both chart transports for a fixed cone
+MovingCenters	LimitSetup	§7.10	Euclidean growth under every shrinking choice of units
+7.18	7.14	§7.10	Common threshold for the two outward estimates
+7.19	Measurements	§7.11	The local infimum E is defined on neighborhoods of the closed balls
+7.20	7.14	§7.12	Uniform threshold for all dyadic tests used in the selection
+7.1	GoodPoints	§7.12	Definitions of bad points and radial exactness on a limit cone
+7.1	CenterSetup	§7.12	The definition of the centered upper limit in the chosen units
+7.1	Measurements	§7.12	Homogeneity, monotonicity and the normalized errors on an original ball
+7.1	7.14	§7.12	One threshold for all cones, allowing the choice of vanishing tests at varying centers
+8.1	7.6	§8.2	Real class represented by the potential cocycle before approximation
+7.21	Measurements	§7.12	Threshold monotonicity, homogeneity and exactness on the open ball when E vanishes
+7.21	Tube	§7.12	Exact classes near the tested tube have zero relative intersection
+CompactRatio	DualMinimum	§1.5	Continuity and strict uniqueness in the extra direction
+CotangentData	WallFacts	§2.1	The lattice minimum is continuous when passing from rational rays
+2.6	Flag	§2.5	A fixed curve suffices for every symmetric power of the cotangent bundle
+2.6	2.7	§2.5	Finiteness excludes a covering family of exceptional primes
+TwoCopies	2.7	§2.5	The finite list of zero-degree primes in the lower bounds
+3.2	WallFacts	Chapter 3	All marked models are smooth, with common high-minimum and wall conventions
+HodgeNorm	WallFacts	§8.4	The marked smooth models have the same Hodge vanishings
+ChamberSetup	25.1	§25.3	Unsigned representatives from intersecting majority sets agree
+ChamberSetup	WallFacts	§25.3	Small modifications preserve the normalized volume form on a common open set
+25.7	WallFacts	§25.4	The boundary program gives a smooth marked small modification
+25.8	WallFacts	§25.4	Lift small markings and extend the bound from ample chambers by continuity
+Text-S.1	MapSetup	§S.1	The prescribed projective smoothing and field of definition for the subgroup
+S.1	S.4	§S.4	Specialization is a homomorphism independent of base change and unchanged by Galois conjugation
+S.1	MapTransfer	§S.4	Trivial relative canonical class, vanishing and a single complex field for every generic polarization
+S.8	S.4	§S.3	Opposite effective differences use the inverse relation for the specialized map
+S.2	S.4	§S.5	The image of the compatible subgroup is a group of pseudo-automorphisms
+TranslateObservation	S.7	§S.3	The open set U is contained in the generic movable interior
+Q.3	RationalBoundary	§Q.2	The section ratios of the same sufficiently divisible degree realize the fixed target field
+Q.3	CanonicalBase	§Q.2	Use of k contained in the algebraically closed subfield F and of D over the canonical curve
+Q.5	Q.4	§Q.4	The marking to the chosen target is a morphism on the common surface
+Q.4	Q.3	§Q.3	The function field of the smooth generic curve determines the starting surface over S
+Q.6	Q.3	§Q.6	The fixed contraction of the generic surface onto the curve used to define the translation action
+Text-17.1	SweepUnits	§17.1	Hodge norms, metric scaling and normalization of the two limit types
+Text-18.1	WeakFrames	§18.1	The normal space and the sign of the antisymmetric vertical covariant derivative
+Text-15.1	FivePeriodData	§15.1	Third harmonic minimum and diameter rescalings of the closed Kähler threefolds
+SignedCharacter	AngularIntegrals	§20.7	Oriented tensor product and sign change for the character b
+20.1	SignedCharacter	§20.7	Explicit contraction defining j, its rank-two kernel and the orientation of the complex line
+20.1	AngularLimit	§20.7	Identification of w0 with w in the bound for the derivative of the signed potential
+StripEdges	AngularIntegrals	§21.3	Real orientation convention and normalization of the angular derivative localized to the strip
+21.1	SignedCharacter	§21.5	The rank-three real kernel of j is the complex plane perpendicular to the axial normal
+21.1	20.10	§21.5	The endpoint comparison preserves this real kernel also in rank three
+FluxInputs	SignedCharacter	§23.1	Explicit formula for the real kernel in angular rank three
+FluxInputs	20.7	§23.1	A measurable functional on the full real character space before restriction to a nonrational plane
+FluxField	AngularIntegrals	§23.4	Sign and mass factor in the real contraction of the transported angular potential

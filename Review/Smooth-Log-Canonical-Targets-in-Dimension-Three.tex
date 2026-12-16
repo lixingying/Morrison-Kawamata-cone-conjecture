@@ -67,7 +67,7 @@
 \notetitle{APPLICATION}{Smooth log canonical targets\\of minimal threefolds}{A reduction of Question 1.5 of Li and Li in dimension three}
 
 \noindent
-Let $X$ be a smooth complex projective threefold with $K_X$ nef. Following Li and Li \cite[Question~1.5 and \S2, pp.~3--5]{arXiv-2609.03305}, write $\CS(X)$ for the isomorphism classes of smooth targets of ample models of $K_X+\Delta$ for klt pairs $(X,\Delta)$ with $\Delta\ge0$ real. We forget the boundary and the map. The target may have any dimension.
+Let $X$ be a smooth complex projective threefold with $K_X$ nef. Following Li and Li \cite[Question~1.5 and \S2, pp.~2--5]{arXiv-2609.03305}, write $\CS(X)$ for the isomorphism classes of smooth targets of ample models of $K_X+\Delta$ for klt pairs $(X,\Delta)$ with $\Delta\ge0$ real. We forget the boundary and the map. The target may have any dimension.
 
 \begin{theorem}\label{q:main}
 If $\kappa(X)>0$, then $\CS(X)$ is finite. The same conclusion holds if $\kappa(X)=0$ and some finite \'etale cover has positive irregularity.
@@ -92,18 +92,18 @@ Take an ample model with resolution $p:W\to X$, $q:W\to Y$, where $q$ is a contr
  p^*(K_X+\Delta)=q^*A+E+\sum_l t_l\operatorname{div}(f_l),\qquad E\ge0,
  \qquad B\ge E\quad(B\in|p^*(K_X+\Delta)|_\R),
 \]
-with $A$ ample. Fix the supports of $\Delta,E$, the functions $f_l$ and a finite Cartier presentation of $A$. The equality is a rational affine system in the coefficients. The positive coefficients of the two effective divisors stay positive in a small neighborhood, and ampleness and klt are open there. A rational box in affine coordinates expresses the solution as a convex combination of rational solutions in this neighborhood, with positive weights.
+with $A$ ample. Fix the supports of $\Delta,E$, the functions $f_l$ and a finite Cartier presentation of $A$. The equality is a rational affine system in the coefficients, since $X$ is smooth and the Cartier divisors in the presentation on $Y$ pull back integrally. The Cartier presentation on $Y$ is kept even if the target is singular. The positive coefficients of the two effective divisors stay positive in a small neighborhood, and ampleness and klt are open there. A rational box in affine coordinates expresses the solution as a convex combination of rational solutions in this neighborhood, with positive weights.
 
 Each constituent retains the fixed-part inequality. If a representative for one had a deficit at a prime $F$, choose for each other constituent $j$ the divisor $E_j$ plus the pullback of a general member of $|mA_j|$ divided by $m$ for $m$ sufficiently divisible. It has exactly the coefficient of $E_j$ at $F$, since the member can avoid containing $q(F)$. The weighted sum would violate the original inequality. Thus the same map and target occur for a rational boundary. For such a constituent all sufficiently divisible complete systems upstairs are $mE_j+q^*|mA_j|$, up to the principal identification, by the inequality and $q_*\mathcal O_W=\mathcal O_Y$. Hence $Y$ is the Proj of the adjoint ring.
 
 \paragraph{Canonical base.}
 Corrected log abundance \cite[Theorem~1.1]{KMM} first gives a free multiple of $K_X$ itself. Let $f:X\to S$ be the canonical contraction. Thus $S$ is normal, the fibres are connected, $\dim S=\kappa(X)$ and $K_X\sim_\Q f^*H$ with $H$ an ample effective $\Q$-Cartier divisor on $S$, with $H=0$ when $S$ is a point. Put $D=f^*H+\Delta$.
 
-From now on take $\Delta$ rational. The effective adjoint admits a good minimal model by threefold termination \cite[Corollary~1.11(iii)]{BS} and \cite[Theorem~1.1]{KMM}. This gives a birational contraction $X\dashrightarrow T$ followed by a morphism $T\to Y$ with connected fibres. On $T$, the transformed adjoint divisor is the pullback of an ample $\Q$-divisor up to $\Q$-linear equivalence. Consequently
+From now on take $\Delta$ rational. Run the klt program for the effective adjoint, using existence of flips \cite[Corollary~1.4.1]{BCHM} and threefold termination \cite[Corollary~1.11(iii)]{BS}. Effectivity up to $\Q$-linear equivalence persists by pushforward and excludes a negative fibre-type step by testing on covering curves. Abundance \cite[Theorem~1.1]{KMM} gives a good minimal model. This gives a birational contraction $X\dashrightarrow T$ followed by a morphism $T\to Y$ with connected fibres. On $T$, the transformed adjoint divisor is the pullback of an ample $\Q$-divisor up to $\Q$-linear equivalence. Consequently
 \[
               \C(S)\subset F:=\C(Y)\subset\C(X),
 \]
-where $F$ is algebraically closed in $\C(X)$. The first inclusion follows by adding multiples of the effective boundary to pluricanonical systems. Every prime of $Y$ is dominated by a prime on $T$, hence by a divisorial valuation represented on $X$. Furthermore such a prime on $X$ can be chosen outside the fixed part of $|mD|$ for all sufficiently divisible $m$. Indeed the corresponding system on $T$ is free and the spaces of sections are the same under strict transform and removal of the exceptional fixed part.
+where $F$ is algebraically closed in $\C(X)$. The first inclusion follows by adding multiples of the effective boundary to pluricanonical systems. Every prime of $Y$ is dominated by a prime on $T$ by pulling back its local equation at the generic point. No divisor was extracted, so this prime is represented on $X$. Furthermore such a prime on $X$ can be chosen outside the fixed part of $|mD|$ for all sufficiently divisible $m$. Indeed the corresponding system on $T$ is free and the spaces of sections are the same under strict transform and removal of the exceptional fixed part.
 
 In proving Theorem~\ref{q:main} assume $\kappa(X)>0$. A point target is impossible and a curve target must have $\kappa(X)=1$ and $F=\C(S)$, since $\C(S)$ is algebraically closed in $\C(X)$. Thus in the latter case $Y\simeq S$.
 
@@ -113,7 +113,7 @@ If $K_Y$ were not nef, the cone theorem \cite[Theorem~3.7]{KM} would give a $K_Y
 \[
   \dim_{[u]}\Hom(\PP^1,Y)\ge\chi(\PP^1,u^*T_Y)=3-K_Y\cdot u_*[\PP^1]>3
 \]
-by the tangent and obstruction spaces of maps. The maps with the same image near $u$ have dimension three, since the degree against an ample divisor is fixed. Thus the images move and cover at least a divisor. This contradicts movability, since every member of a divisible pluricanonical system must contain them. Therefore $Y$ is a minimal model of $X$. There are only finitely many by \cite[Theorem~4.5]{arXiv-alg-geom-9701006}, also \cite[Corollary~1.7]{Li}.
+by the deformation bound \cite[Theorem~3.15]{Debarre}. For maps with the same image the degree against an ample divisor forces degree one onto the normalization, leaving only the three-dimensional reparametrization group. On an irreducible component through $[u]$ all degrees of pulled-back line bundles are constant, so the varying images still have negative canonical degree. Their union has closure of dimension at least two. Every divisible pluricanonical divisor would contain this closure, contradicting movability. Therefore $Y$ is a minimal model of $X$. There are only finitely many by \cite[Theorem~4.5]{arXiv-alg-geom-9701006}, also \cite[Corollary~1.7]{Li}.
 
 \Needspace{8\baselineskip}
 \section{Choosing finitely many surface fields}\label{q:fields}
@@ -126,12 +126,12 @@ When $\kappa(X)=1$, only finitely many fields $F$ as above occur modulo $\Aut_k(
 \begin{proof}
 The field $F$ is the field over $k$ generated by ratios of same-degree sections of multiples of $D|_U$. One inclusion follows by restriction. Conversely fix a divisible $m$ with nonzero sections on $U$. For large divisible $n$ the global sections $t_i$ of $mD+nf^*H$ restrict to a spanning set over $k$ on $U$ by global generation of the twisted direct image. Take $t_0|_U\ne0$. Adding $n\Delta$ to each zero divisor realizes every $t_i/t_0$ as a ratio for $(m+n)D$. The desired ratios are quotients of $k$-linear combinations of these elements of $F$, and $k\subset F$.
 
-Choose a divisible multiple of $D|_U$ whose sections give this field. Its moving part $M$ is nef. It is nonzero numerically and has square zero, since bigness would give a field of transcendence degree two over $k$. Two general members have no common components and zero intersection, so $|M|$ is free. Its Stein factorization gives a morphism $p:U\to B$ to a smooth geometrically integral curve with $k(B)=F$. Here we use algebraic closedness of $F$ in $k(U)$.
+Choose a divisible multiple of $D|_U$ whose sections give this field. Indeed finitely many ratios suffice, and multiplication of both entries by the same nonzero section brings them to a common degree since $D|_U$ is effective. Its moving part $M$ is nef, since for each curve one can choose a member avoiding it. No geometric fixed curve can remain, since all conjugates would then be fixed over $k$. It is nonzero numerically and has square zero, since bigness would give a field of transcendence degree two over $k$. Two general members have no common components and zero intersection, so $|M|$ is free. Its Stein factorization gives a morphism $p:U\to B$ to a smooth geometrically integral curve with $k(B)=F$. Here we use algebraic closedness of $F$ in $k(U)$.
 
-Apply the surface cone theorem over $k=\C(S)$ to the smooth projective $U$ with $K_U\sim_\Q0$. By \cite[Theorem~2.1 and Remark~2.2]{arXiv-alg-geom-9701006} and \cite[Theorem~5.1]{arXiv-2405.20899}, the effective nef cone over this characteristic-zero field is covered by translates of a rational polyhedral cone under $\Aut_k(U)$. These automorphisms act over $S$ on the function field. Each nef isotropic ray is extremal by the Hodge index theorem. Thus there are only finitely many possible rays of $M$ up to this action. Each ray determines the contraction, since it determines the curves contracted after base change to an algebraic closure. This proves the lemma.
+Apply the surface cone theorem over $k=\C(S)$ to the smooth projective $U$ with $K_U\sim_\Q0$. By \cite[Theorem~2.1 and Remark~2.2]{arXiv-alg-geom-9701006} and \cite[Theorem~5.1]{arXiv-2405.20899}, the effective nef cone over this characteristic-zero field is covered by translates of a rational polyhedral cone under $\Aut_k(U)$. These automorphisms act over $S$ on the function field. Each nef isotropic ray is extremal by the Hodge index theorem. Thus there are only finitely many possible rays of $M$ up to this action. Each ray determines the subfield. Indeed the associated classes have the same null curves even over $\bar k$, since the conjugates of a curve over a finite extension give a cycle over $k$. Each map is constant on the connected fibres of the other and factors through it, and the resulting identification descends by uniqueness. This proves the lemma.
 \end{proof}
 
-Every member of $\Aut_k(U)$ induces a birational self-map of $X$ over $S$. It is small since $X$ is minimal \cite{arXiv-0704.1013}. Hence we can fix one of the fields by transforming all divisors and spaces of sections under this correspondence. It fixes $f^*H$. We use only the coefficients of the transformed boundary, which still belong to $[0,1)$, and the statements about sections and prime divisors in Section~\ref{q:base}. All pass across a small map. No preservation of klt singularities of the transformed pair is needed.
+Every member of $\Aut_k(U)$ induces a birational self-map of $X$ over $S$. It is small since $X$ is minimal \cite[Theorem~1]{arXiv-0704.1013}. Hence we can fix one of the fields by transforming all divisors and spaces of sections under this correspondence. It fixes $f^*H$. We use only the coefficients of the transformed boundary, which still belong to $[0,1)$, and the statements about sections and prime divisors in Section~\ref{q:base}. All pass across a small map. No preservation of klt singularities of the transformed pair is needed.
 
 \Needspace{8\baselineskip}
 \section{One surface dominating all the targets}
@@ -146,11 +146,11 @@ Let $\VV$ denote the set of all such $v$.
 There exists a smooth projective surface $\pi:W\to S$ with function field $F$ such that every $v\in\VV$ is represented by a curve on $W$. Only finitely many prime curves on $W$ have valuation outside $\VV$. Every smooth target with this field receives a birational morphism $q:W\to Y$.
 \end{lemma}
 \begin{proof}
-Start with any smooth projective model $W_0$ admitting the indicated map to $S$. For $\kappa(X)=1$ we can start with any smooth projective surface model of the curve $B$ over $S$. Resolve the rational map from $X$ to $W_0$ by a smooth threefold $\widetilde X$. Every prime curve of $W_0$ is dominated by a prime of $\widetilde X$, and only finitely many of these primes are exceptional over $X$. Only finitely many primes of $\widetilde X$ map to points of $W_0$. Indeed the locus of fibres of dimension at least two is closed and finite by the dimension formula. This proves finiteness of the difference of the two sets of valuations in both directions.
+Start with any smooth projective model $W_0$ admitting the indicated map to $S$. For $\kappa(X)=1$ we can start with any smooth projective surface model of the curve $B$ over $S$. Resolve the rational map from $X$ to $W_0$ by a smooth threefold $\widetilde X$. Every prime curve of $W_0$ is dominated by a prime of $\widetilde X$, and only finitely many of these primes are exceptional over $X$. Only finitely many primes of $\widetilde X$ map to points of $W_0$. Indeed the locus of fibres of dimension at least two is closed and finite by the dimension formula. There are only finitely many divisorial components in those finitely many fibres. All remaining nontrivial restrictions from strict transforms are valuations of curves on $W_0$ after normalization. This proves finiteness of the difference of the two sets of valuations in both directions.
 
 Each extra $v$ is divisorial. The residue field of $\ord_P$ has transcendence degree two and gains at most one transcendence degree over the residue field of $v$, by lifting a residue transcendence basis and using $\operatorname{trdeg}_F\C(X)=1$. Choose a function with transcendental residue and resolve its map to $\PP^1$ on the surface. The centre of $v$ must then dominate $\PP^1$, so it is a divisor. Thus a finite sequence of point blowups puts all of $\VV$ on $W$. Equivalently, one blows up successive point centres of the finitely many missing valuations until they become curves, by factorization on smooth surfaces \cite{Stacks}.
 
-By Section~\ref{q:base} the valuation of every curve on $Y$ belongs to $\VV$. If the graph of $W\dashrightarrow Y$ had a positive-dimensional fibre over $W$, its projection to $Y$ would contain a curve having centre a point on $W$. This is impossible. The graph projects finitely and birationally onto the normal surface $W$, proving the assertion.
+By Section~\ref{q:base} the valuation of every curve on $Y$ belongs to $\VV$. If the graph of $W\dashrightarrow Y$ had a positive-dimensional fibre over $W$, its projection to $Y$ would contain a curve. The graph is an isomorphism at the generic point of that curve on the normal $Y$, by properness over its discrete valuation ring. The valuation of the curve would therefore have centre a point on $W$. This is impossible. The graph projects finitely and birationally onto the normal surface $W$, proving the assertion.
 \end{proof}
 
 \Needspace{8\baselineskip}
@@ -160,7 +160,7 @@ Write $L=\pi^*H$, a fixed nef $\Q$-divisor on $W$. For each target $Y$ put
 \[
                             N=q^*q_*L-L.
 \]
-The divisor $N$ is effective and exceptional by negativity since $-N$ is $q$-nef. For a divisor $G$ and a prime $C$ on the same variety use $G_C$ for its coefficient.
+The divisor $N$ is effective and exceptional by negativity since $-N$ is $q$-nef \cite[Lemma~3.39]{KM}. For a divisor $G$ and a prime $C$ on the same variety use $G_C$ for its coefficient.
 
 \begin{lemma}\label{q:control}
 For every exceptional curve $C$ of $q$ with $\ord_C\in\VV$,
@@ -173,19 +173,19 @@ Take $m$ sufficiently divisible. Identify sections of $mD$ with rational functio
 \[
                       H^0(X,mD)=H^0(Y,mA)\subset F.
 \]
-For a curve $C$ on $W$ choose $P$ on $X$ with $\ord_P|_F=e_P\ord_C$, whenever possible. The minimum of $\ord_P$ on nonzero sections is $-me_P(q^*A)_C$ since $|mA|$ is free. It is at least $-mD_P$. As $(f^*H)_P=e_PL_C$ by evaluation of local equations, we get
+For a curve $C$ on $W$ choose $P$ on $X$ with $\ord_P|_F=e_P\ord_C$, whenever possible. The minimum of $\ord_P$ on nonzero sections is $-me_P(q^*A)_C$ since a member of the free system $|mA|$ can be chosen not to contain $q(C)$, even when this centre is a point. It is at least $-mD_P$. As $(f^*H)_P=e_PL_C$ by evaluation of local equations, we get
 \begin{equation}\label{q:estimate}
                     (q^*A-L)_C\le\Delta_P/e_P<1 .
 \end{equation}
 If $C$ is the strict transform of a curve on $Y$, choose $P$ outside the fixed part as in Section~\ref{q:base}. The first inequality in \eqref{q:estimate} is then equality. Hence $A-q_*L\ge0$. Smoothness of $Y$ gives $q^*(A-q_*L)\ge0$. This proves $N_C\le(q^*A-L)_C<1$ for the exceptional curves in the assertion. Now $L\cdot C=-N\cdot C\le-N_CC^2<-C^2$.
 \end{proof}
 
-A birational morphism of smooth surfaces is a sequence of point blowups. Every exceptional prime is smooth rational with $-\rho(W)\le C^2\le-1$, since each blowup after the first appearance can lower its square by at most one \cite{Stacks}. The curves whose valuations are outside $\VV$ form a fixed finite set. Thus $L\cdot C$ is uniformly bounded for \emph{all} exceptional curves.
+A birational morphism of smooth surfaces is a sequence of point blowups. Every exceptional prime is smooth rational with $-\rho(W)\le C^2\le-1$, since each blowup after the first appearance can lower its square by at most one \cite{Stacks}. The curves whose valuations are outside $\VV$ form a fixed finite set by Lemma~\ref{q:dom}. Thus $L\cdot C$ is uniformly bounded for \emph{all} exceptional curves.
 
 \Needspace{8\baselineskip}
 \section{Counting the exceptional curves}\label{q:count}
 
-A birational contraction of $W$ to a normal surface is determined up to isomorphism of the target by the set of contracted curves. Indeed each contraction is constant on the connected fibres of the other if the sets agree. It suffices to bound the number of possible sets up to automorphisms of $W$.
+A birational contraction of $W$ to a normal surface is determined up to isomorphism of the target by the set of contracted curves. Indeed each contraction is constant on the connected fibres of the other if the sets agree. It suffices to bound the number of possible sets up to automorphisms of $W$. For a chosen surface field we may choose the dominating model before counting, provided the choice is independent of the target.
 
 \paragraph{The lattice observation.}
 In the lattice of numerical divisor classes on $W$, fix a real subspace containing a vector of positive square. Classes with bounded pairings against a basis of that subspace and bounded square form a finite set. Indeed the projection to the subspace is bounded and its orthogonal complement is negative definite by the Hodge index theorem. A prime of negative square is unique in its numerical class, by nonnegativity of the intersection of distinct primes.
@@ -208,17 +208,17 @@ by negative definiteness of the exceptional intersection matrix. The bound on $G
 \Needspace{8\baselineskip}
 \section{Translations of a genus-one generic fibre}\label{q:trans}
 
-Assume $B$ has genus one and put $E=\Pic^0(B)$. The curve $B$ is a torsor under $E$ over $k$. A section of $B$ over $k$ is not required.
+Assume the curve $B$ constructed in Lemma~\ref{q:field} has genus one and put $E=\Pic^0(B)$. The curve $B$ is a torsor under $E$ over $k$. A section of $B$ over $k$ is not required.
 
 \begin{lemma}\label{q:lift}
 There exists an integer $n>0$, depending only on $p:U\to B$, such that all translations by $nE(k)$ on $B$ lift to automorphisms of $U$ over $k$. We can choose $W$ in Lemma~\ref{q:dom} so that these translations act by automorphisms of $W$ over $S$.
 \end{lemma}
 \begin{proof}
-The identity component $J=\Aut^0_k(U)$ is an abelian variety by \cite[Lemma~2.15]{Druel} after geometric base change. The difference $p(ax)-p(x)$ in $E$, for $a\in J$ and $x\in U$, is independent of $x$ by rigidity, since it is zero at $a=1$. It defines a homomorphism $\lambda:J\to E$ over $k$. It is surjective. To see this one may work over $\bar k\simeq\C$ as abstract fields. A nonzero one-form on $B$ pulls back to a nonzero holomorphic one-form on $U$. This form is parallel for a Ricci-flat K\"ahler metric by \cite{Yau} and Bochner's formula. Its metric dual of type $(1,0)$ is a holomorphic vector field pairing nontrivially with it. Hence the differential of $\lambda$ is nonzero.
+The identity component $J=\Aut^0_k(U)$ is an abelian variety by \cite[Lemma~2.15]{Druel} after geometric base change. The difference $p(ax)-p(x)$ in $E$, for $a\in J$ and $x\in U$, is independent of $x$ by rigidity, since it is zero at $a=1$. It defines a homomorphism $\lambda:J\to E$ over $k$, since the factorization over $\bar k$ is unique and descends. Here the difference map on the torsor is defined without a chosen point. It is surjective. To see this one may work over $\bar k\simeq\C$ as abstract fields. A nonzero one-form on $B$ pulls back to a nonzero holomorphic one-form on $U$. This form is parallel for a Ricci-flat K\"ahler metric by \cite{Yau} and Bochner's formula. Raising the index of its complex conjugate gives a parallel vector field of type $(1,0)$ pairing positively with the pulled-back form. This field is holomorphic and belongs to $\operatorname{Lie} J_{\bar k}$ by GAGA. Hence the differential of $\lambda$ is nonzero.
 
 By Poincar\'e reducibility over $k$ \cite[Proposition~12.1]{Milne}, restrict $\lambda$ to a complementary abelian subvariety to $(\ker\lambda)^0$ to obtain an isogeny onto $E$. A quasi-inverse after clearing denominators gives a homomorphism $E\to J$ whose composite with $\lambda$ is $[n]$. This proves the lifting statement. In particular these translations preserve $\VV$, since their lifts act on $X$ by small maps.
 
-Start with a relatively minimal smooth projective surface model $W_0$ of $B$ over $S$, contracting vertical $(-1)$-curves. Its canonical divisor is relatively nef. Indeed a vertical prime has negative square or is proportional to a fibre. In the first case negative canonical degree would force a $(-1)$-curve by adjunction. In the second its canonical degree is zero. Thus every birational self-map over $S$ is regular. On a common resolution the difference of the two canonical pullbacks is nef over the second projection and pushes forward to a nonpositive divisor there, by smoothness. Negativity in both directions gives equality. The exceptional sets then coincide by positivity of discrepancies.
+Start with a relatively minimal smooth projective surface model $W_0$ of $B$ over $S$, contracting vertical $(-1)$-curves. Its canonical divisor is relatively nef. Indeed a vertical prime has negative square or is proportional to a fibre. In the first case negative canonical degree would force a $(-1)$-curve by adjunction. In the second its canonical degree is zero. Thus every birational self-map over $S$ is regular. On a common resolution the difference of the two canonical pullbacks is nef over the second projection and pushes forward to a nonpositive divisor there, by smoothness. Apply \cite[Lemma~3.39]{KM} in both directions to obtain equality. The exceptional sets then coincide by positivity of discrepancies.
 
 The translations therefore act on $W_0$. At each step blow up the finite invariant set of point centres of the valuations in $\VV$ still missing. This terminates as in Lemma~\ref{q:dom}, giving the desired $W$.
 \end{proof}
@@ -246,7 +246,7 @@ The numerical span of such components is generated by $G$ and the components of 
 \end{proof}
 
 \begin{proof}[Conclusion for positive Kodaira dimension]
-There are finitely many fields to consider by Lemma~\ref{q:field} and Section~\ref{q:fields}. For each, the degree bounds of Section~\ref{q:degree} and the configuration argument of Section~\ref{q:count} apply. Lemma~\ref{q:orbits} supplies the missing genus-one case. The targets of other dimensions were treated in Section~\ref{q:base}.
+There are finitely many fields to consider by Lemma~\ref{q:field} and Section~\ref{q:fields}. For each, choose the dominating surface of Lemma~\ref{q:dom}, using Lemma~\ref{q:lift} when the generic curve has genus one. The degree bounds of Section~\ref{q:degree} and the configuration argument of Section~\ref{q:count} apply. Lemma~\ref{q:orbits} supplies the missing genus-one case. The targets of other dimensions were treated in Section~\ref{q:base}.
 \end{proof}
 
 \Needspace{8\baselineskip}
@@ -276,6 +276,10 @@ In this last case alone the argument also gives finiteness for singular targets.
 \bibitem{Red} \emph{Reduction to the smooth simply connected case in dimension three}, companion research note, Proposition~10.
 
 \bibitem{Bea} A. Beauville, \emph{Variétés kählériennes dont la première classe de Chern est nulle}, J. Differential Geom. 18 (1983), 755--782.
+
+\bibitem{BCHM} C. Birkar, P. Cascini, C. Hacon and J. McKernan, \emph{Existence of minimal models for varieties of log general type}, J. Amer. Math. Soc. 23 (2010), 405--468.
+
+\bibitem{Debarre} O. Debarre, \href{https://perso.imj-prg.fr/wp-content/uploads/debarre-pub/CIMPA2015i.pdf}{\emph{Rational curves on hypersurfaces}}, lecture notes, 2016.
 
 \bibitem{Druel} S. Druel, \href{https://arxiv.org/abs/1809.06905}{\emph{Codimension one foliations with numerically trivial canonical class on singular spaces}}, Lemma~2.15.
 

@@ -1,6 +1,64 @@
 # Threefold manuscripts after the 190-page review
 
-15 December 2026
+## Revision after the second audit on 17 December 2026
+
+The [response](Reviewer-D.md) and [impact table](Reviewer-D-Impact.tsv)
+describe the two citation changes, the new local argument in Section 14.4
+and the 96 affected decisions at `5d7023d`. A fourth round of AI review
+ended at `a9187ff140d68cbef976fcd4b607e861caa684f4`. All 410 nodes have
+current decisions on the unchanged source revision at `04a6a9b`.
+
+The tag `threefolds-226` identifies the [226-page manuscript](../Morrison-Kawamata-Threefolds.pdf)
+and [offline reader](../Proof.html) on `main`. The 166 commits from
+`7f117c0` (exclusive) through `1cf522a` are preserved on
+[`audit_1216`](https://github.com/lixingying/Morrison-Kawamata-cone-conjecture/tree/audit_1216).
+The manuscript retains the 15 December cover date.
+
+| File | SHA-256 |
+| --- | --- |
+| `Morrison-Kawamata-Threefolds.pdf` | `daede992f8c13505c2ffc587b976730663e956d682ed6f72278ad18d3d3b2ff3` |
+| `Proof.html` | `c33c6dea04baaa1b8609a6809446b63d8350f2576c001ebf29a40ca476ddc7e7` |
+
+## Combined volume review on 16 December 2026
+
+The mathematical sources and [journal](ReviewLog.jsonl) at
+`7fdb5a58fca76e8d334f4fdadc4ce5a61d8a5a4d` produce the 224-page
+[combined manuscript](https://github.com/lixingying/Morrison-Kawamata-cone-conjecture/blob/12ed8b0ae5a7b6cd8820060050fa9c1607c60836/Morrison-Kawamata-Threefolds.pdf) and its
+[offline reader](https://github.com/lixingying/Morrison-Kawamata-cone-conjecture/blob/12ed8b0ae5a7b6cd8820060050fa9c1607c60836/Proof.html). The manuscript retains its 15 December
+cover date. The review started with the 215-page text at `7f117c0`.
+This checkpoint includes no proof simplifications from `short_1215`.
+
+| AI review round | Closing commit | Nodes with current decisions at close | Changes during the round |
+| --- | --- | ---: | --- |
+| 1 | `2787f50` | 403 | Corrected the text and traced the affected conclusions |
+| 2 | `141165e` | 407 | Added implicit dependencies and separated statement uses from proofs |
+| 3 | `7fdb5a5` | 407 | Reviewed the revised arguments again without changing the text or graph |
+
+The final graph records 1,477 direct dependencies among 183 numbered
+results, 207 passages, 14 formulation-only inputs and three applications.
+The review covers 332 citation occurrences referring to 111 entries.
+All 93 recorded review batches have current decisions for their surviving
+nodes. The [replay instructions](Rechecking.md) explain how to inspect the
+individual mathematical arguments, including superseded decisions.
+
+The seven initial gap records concerned strict decrease across a genuine
+flop in Lemma 1.2, a missing wall-positivity dependency in Chapter 1,
+positive limiting dimension in Lemma 9.7, the scope of the periodic
+identities in Lemma 16.3, the positive Gram region in Proposition 18.4,
+the point limit in Lemma 18.6, and orientation in the fourth-period
+comparison. All seven were addressed and their downstream uses rechecked.
+
+All three rounds were conducted by Codex. The two specializations share
+the smooth assertion in Theorem 25.7. The seven Lean files check selected
+auxiliary arguments. Independent mathematical review of the proposed
+proof remains necessary.
+
+The combined PDF has SHA-256
+`a97f5a14ac7fe55bc9510cce1f3aefeb638316328ec04cf56af6e049bfddb83e`.
+The offline reader has SHA-256
+`06be5a32580a94a8e0d95c6622ce4bf97dc62ea69333a983217405e374e02749`.
+
+## Earlier revisions through 15 December 2026
 
 The checkpoint is `smooth-190-audit` at `a53778f`. The [report](Verification-190/Verification.pdf), [register](Verification-190/Claims.tsv) and [dependency graph](Verification-190/Graph.html) describe that text. The revision changes both proofs and numbering. It remains a proposed proof for independent mathematical review.
 

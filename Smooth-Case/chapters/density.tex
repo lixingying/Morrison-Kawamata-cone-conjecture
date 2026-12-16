@@ -156,7 +156,7 @@ For completeness the Fisher information derivative is
                         \partial_t I=-2\int p\,\dd\Gamma_2(f).
 \]
 Here $\Gamma_2(f)=\frac12\Delta|\dd f|^2-\ip{\dd f}{\dd\Delta f}\m$ as a measure. Indeed $f_t=\Delta f-|\dd f|^2$, where the subscript here denotes differentiation, and
-$\int p\ip{\dd f}{\dd|\dd f|^2}\,\dm=\int\Delta p\,|\dd f|^2\,\dm$. Differentiating $I$ gives the displayed formula. All differentiations can be made on compact time intervals away from zero by heat regularization. Use the improved Bochner inequality \cite{arXiv-1412.0441}
+$\int p\ip{\dd f}{\dd|\dd f|^2}\,\dm=\int\Delta p\,|\dd f|^2\,\dm$. Differentiating $I$ gives the displayed formula. All differentiations can be made on compact time intervals away from zero by heat regularization. Use the improved Bochner inequality and the trace identity on the stratum of rank $N$ \cite[Proposition~3.2 and Theorem~3.3]{arXiv-1412.0441}
 \[
         \Gamma_2(f)\ge\left(K|\dd f|^2+
             |\Hess f|_{\HS}^2+\frac{(\delta f)^2}{N-d}\right)\m
@@ -171,9 +171,9 @@ with the convention in Theorem~\ref{density:th:entropy}. Differentiate \eqref{de
 \end{align*}
 This is \eqref{density:eq:entropy}. It explains the coefficient two of the density correction.
 
-The Gaussian estimates give the first part of \eqref{density:eq:comparison}. In fact the heat expectation of $\dist(x,\cdot)^2/t$ is uniformly bounded and the logarithmic difference between $p$ and $1/v_{\sqrt t}(x)$ is bounded by $C(1+\dist(x,\cdot)^2/t)$. We also have $tI\le C$ for $0<t\le1$. Indeed, since $\partial_t I\le -2K I$, integrate $I$ between $t/2$ and $t$ and use \eqref{density:eq:N'} and the first entropy comparison at the two times, together with doubling. In particular $\partial_t\mm\le C$ on this time range, so $\mm(0+,x)$ exists, possibly infinite. Since $\mm(1,x)$ is bounded on $X$, the positive-time functions $\mm(t,x)$ are bounded below by $-C_X$.
+The Gaussian estimates give the first part of \eqref{density:eq:comparison}. In fact the heat expectation of $\dist(x,\cdot)^2/t$ is uniformly bounded and the logarithmic difference between $p$ and $1/v_{\sqrt t}(x)$ is bounded by $C(1+\dist(x,\cdot)^2/t)$. We also have $tI\le C$ for $0<t\le1$. Indeed, since $\partial_t I\le -2K I$, integrate $I$ between $t/2$ and $t$ and use \eqref{density:eq:N'} and the first entropy comparison at the two times, together with doubling. In particular $\partial_t\mm\le C$ on this time range, so $\mm(0+,x)$ exists, possibly infinite. Since $\mm(1,x)$ is bounded on $X$, we get $\mm(t,x)\ge-C_X$ for $0<t\le1$.
 
-At almost every $x$, $\Ent(t,x)\to W(x)$ by the Euclidean heat kernel limit, with tails controlled by the same Gaussian estimates. The heat average $G(t,x)$ tends to $W(x)$ at Lebesgue points by Gaussian bounds and differentiation. Also $tI\to d/2$ there. For a direct verification, integrate \eqref{density:eq:N'} over $[t,\lambda t]$ and $[t/\lambda,t]$ for fixed $\lambda>1$. Both integrals of $I$ tend to $(d/2)\log\lambda$. Use that $e^{2Kt}I$ is nonincreasing, then let $\lambda\downarrow1$. It follows that
+At almost every $x$, rescale distances by $t^{-1/2}$ and divide $\m$ by $t^{d/2}w(x)$. The pointed measured limit is Euclidean with Lebesgue measure. The rescaled kernel at time one is $t^{d/2}w(x)p_t(x,\cdot)$. By heat kernel convergence \cite[Theorem~3.3]{arXiv-1701.03906} and the Gaussian tail bounds, its entropy relative to the rescaled measure tends to $\frac d2(1+\log(4\pi))$. Hence $\Ent(t,x)\to W(x)$. The heat average $G(t,x)$ tends to $W(x)$ at Lebesgue points by Gaussian bounds and differentiation. Also $tI\to d/2$ there. For a direct verification, integrate \eqref{density:eq:N'} over $[t,\lambda t]$ and $[t/\lambda,t]$ for fixed $\lambda>1$. Both integrals of $I$ tend to $(d/2)\log\lambda$. Use that $e^{2Kt}I$ is nonincreasing, then let $\lambda\downarrow1$. It follows that
 \[
                          \mm(0+,x)=-W(x)\qquad\m\text{-a.e.}
 \]
@@ -181,7 +181,7 @@ In particular $W\le C_X$ almost everywhere. For fixed $t>0$ the functions in \eq
 
 \section{An estimate at every center}\label{density:S5}
 
-The inequality $\mm(t,x)\ge-C_X$ and the bound on $tI$ give $2G(t,x)\le\Ent(t,x)+C_X$. For the other direction take $r=\sqrt t$ and $B=B_r(x)$. Denote a mean by a subscript. By \eqref{lengths:eq:expvol}, $W$ has bounded mean oscillation, even in square mean, since $|W(y)-W(z)|\le\rho(y,z)$ for almost every pair. For $y\in B$,
+For $0<t\le1$ the inequality $\mm(t,x)\ge-C_X$ and the bound on $tI$ give $2G(t,x)\le\Ent(t,x)+C_X$. For the other direction take $r=\sqrt t$ and $B=B_r(x)$. Denote a mean by a subscript. By \eqref{lengths:eq:expvol}, $W$ has bounded mean oscillation, even in square mean, since $|W(y)-W(z)|\le\rho(y,z)$ for almost every pair. For $y\in B$,
 \[
    |\Ent(t,y)-\Ent(t,x)|+|G(t,y)-W_B|\le C .
 \]
@@ -193,7 +193,7 @@ The time-zero value and $\partial_t\mm\le C$ give $\Ent(t,y)\le 2G(t,y)-W(y)+C$ 
 \]
 This proves \eqref{density:eq:comparison}, and $G\le C_X$ gives \eqref{density:eq:ball}.
 
-We record two consequences for the small-scale geometry. The estimates imply
+We record two consequences for the small-scale geometry. For $0<t\le1$ the estimates imply
 \[
              \mm(t,x)\le -\Ent(t,x)+C,\qquad
              \m(B_{\sqrt t}(x))\le C t^{d/2}e^{-\mm(t,x)}.
@@ -224,9 +224,9 @@ $\theta_r=\m(B_r(x))/(\omega_d r^d)$. Then
 In the measures $\m(B_r(x))^{-1}\m$ on $B_{Ar}(x)$ for fixed $A$, $w/\theta_r\to1$ in measure. No lower bound on $\theta_r$ is assumed.
 \end{proposition}
 \begin{proof}
-Divide distances by $r$ and measures by $r^d\theta_r$. The limit is Euclidean with Lebesgue measure by measured splitting. The new logarithmic density $W-\log\theta_r$ tends to zero in every finite $L^p$ on fixed balls by Proposition~\ref{lengths:mass}. This proves the last assertion.
+Divide distances by $r$ and measures by $r^d\theta_r$. The limit is Euclidean with Lebesgue measure by measured splitting as in Section~\ref{lengths:sec:one}. The new logarithmic density $W-\log\theta_r$ tends to zero in every finite $L^p$ on fixed balls by Proposition~\ref{lengths:mass}. This proves the last assertion.
 
-Use the preceding Gaussian summation with the mean of $|W-\log\theta_r|$ on $B_{2^jr}(x)$. It is bounded by $C(1+j)$ and tends to zero for each fixed $j$, so $G(r^2,x)=\log\theta_r+o(1)$.
+Use \eqref{density:eq:heat} and the summation in Section~\ref{density:S5} with the mean of $|W-\log\theta_r|$ on $B_{2^jr}(x)$. It is bounded by $C(1+j)$ and tends to zero for each fixed $j$, so $G(r^2,x)=\log\theta_r+o(1)$.
 
 Heat kernel convergence with the same scaling gives $\Ent(r^2,x)=\log\theta_r+o(1)$ by Gaussian tails. This holds also at fixed time multiples with the same leading term, since $\theta_{Ar}/\theta_r\to1$. Hence $r^2 I(r^2,x)\to d/2$ by the adjacent interval argument of Section~\ref{density:S4}. This proves \eqref{density:eq:every}.
 
@@ -304,9 +304,11 @@ The two Hessians of $u$ give the right side. The remaining terms cancel by $\int
 
 Apply $\Gamma_2(v+s u)\ge0$ for rational $s$ locally and take the discriminant to get $\Gamma_2(v)\ge(\Delta v)^2\mu/d$. This gives the improved dimension bound by the Bochner formulation \cite[Definitions~2.11--2.12]{arXiv-2502.20998}. To detail the extension, first test with a nonnegative bounded heat regularization of a bounded weight in $D(\Delta)$ with bounded Laplacian, times a radial cutoff $\chi(u/R^2)$ equal to one on $B_R(p)$. The cutoff derivative and Laplacian cost $O(1/R)$ and $O(1/R^2)$, respectively. Let $R\to\infty$, then remove smoothing using the uniform bounds on the weight and its Laplacian. Approximate $v\in D(\Delta)$ with $\Delta v\in W^{1,2}$ by heat smoothing and approximating the input at fixed smoothing time by bounded $L^2$ data. This converges in the required norms by the spectral theorem. All other conditions already hold on $Y$.
 
-Radial testing gives $\mu(B_R(p))=C R^d$ for every $R>0$. Indeed the distance pushforward $\sigma$ satisfies $\int(r\phi'+d\phi)\,\dd\sigma=0$ on positive radii, with no atom at zero. Apply the volume cone theorem \cite[Theorem~1.1]{arXiv-1512.03113} on arbitrarily large balls, including its weighted ray case. When $j=d$, the nonnegative form $\Gamma_2(v)-|\Hess v|^2\mu$ vanishes on $u$. The mixed term in \eqref{density:eq:mixedpole} therefore equals $\tr\Hess v$ in density. Graph approximation and \cite[Theorem~2.15(2)]{arXiv-2502.20998} give the final assertion on the measure.
+Radial testing gives $\mu(B_R(p))=C R^d$ for every $R>0$. Indeed the distance pushforward $\sigma$ satisfies $\int(r\phi'+d\phi)\,\dd\sigma=0$ on positive radii, with no atom at zero. Apply the volume cone theorem \cite[Theorem~1.1]{arXiv-1512.03113} on arbitrarily large balls. Its weighted ray is a cone over a point. The two-point sphere alternative on arbitrarily large scales would give a line through $p$ by properness. Measured splitting as in Section~\ref{lengths:sec:one} would then give the Lebesgue line up to a constant factor, since the inner balls are intervals. This contradicts $d\ge2$. In the remaining case each closed ball of radius $R/2$ is a measured cone ball. For $R>4$ its link can be identified with the fixed sphere of radius one, using the cone cosine rule and the radial projection of $\mu|_{B_1(p)}$ with the normalization from $C$. Every point of positive radius has a unique radial direction in this sphere, read off by equality of its distance to the direction with the difference of the radii. These identifications agree on overlaps and give a global measured cone.
 
-Now assume \eqref{density:eq:drop}. Use distances divided by $r_i$ and unit ball mass one. The dissipation integral in \eqref{density:eq:entropy} is unchanged on passing to the corresponding time interval $[a,b]$, since changing the reference measure adds only a spatial constant to the negative logarithm of the heat kernel. On compact positive-time intervals the rescaled kernels from $x_i$ converge locally uniformly, with locally bounded gradients and Laplacians and positive local lower bounds. Their negative logarithms $f_i$ converge to $f$ with strong local gradient convergence by local stability \cite{arXiv-1701.03906,arXiv-1703.04939}. The dissipation tends to zero, giving
+When $j=d$, the nonnegative form $\Gamma_2(v)-|\Hess v|^2\mu$ from \cite[Theorem~3.3]{arXiv-1412.0441} vanishes on $u$. Polarizing gives $\Gamma_2(u,v)=(\tr\Hess v)\mu$, so \eqref{density:eq:mixedpole} gives $\Delta v=\tr\Hess v$. Graph approximation and \cite[Theorem~2.15(2)]{arXiv-2502.20998} give the final assertion on the measure.
+
+Now assume \eqref{density:eq:drop}. Use distances divided by $r_i$ and unit ball mass one. The dissipation integral in \eqref{density:eq:entropy} is unchanged on passing to the corresponding time interval $[a,b]$, since changing the reference measure adds only a spatial constant to the negative logarithm of the heat kernel. On compact positive-time intervals the rescaled kernels from $x_i$ converge locally uniformly, with locally bounded gradients and Laplacians and positive local lower bounds. Their negative logarithms $f_i$ converge to $f$ with strong local gradient convergence by heat kernel convergence \cite[Theorem~3.3]{arXiv-1701.03906} and local stability \cite[Theorem~4.4]{arXiv-1703.04939}. The dissipation tends to zero, giving
 \[
              \Delta f_i\longrightarrow d/(2t),\qquad
                     \Hess f_i-g_i/(2t)\longrightarrow0
@@ -318,7 +320,7 @@ Consequently on the limit at almost every fixed time,
         \Delta f=d/(2t),\qquad \Hess f=g_Y/(2t),
              \qquad \dd(|\dd f|^2-f/t)=0 .
 \]
-Indeed extract with vanishing local errors at almost every time. Test the Hessian product formula against pairs of heat gradients. The scalar products of gradients converge strongly locally, with locally bounded Sobolev norm by Bochner. Their weak derivative convergence against these gradients follows by integration by parts. This proves the Hessian identity in the limiting directions since heat gradients generate the module. The last equality follows by the product rule. This passage does not require equality of the ranks.
+Indeed extract with vanishing local errors at almost every time. Test the Hessian product formula against gradients of two positive-time heat flows of bounded continuous data of bounded support in a common realization. On inner balls, pairings of gradients of these flows and $f_i$ converge strongly in $L^2$ by polarization of the same stability theorem and local gradient bounds. These pairings have bounded local Sobolev norms by Bochner with cutoffs. In each term of the product formula the derivative of such a pairing is tested against a strongly converging gradient. Its contraction converges weakly in $L^2$ by \cite[Theorem~4.6(2)]{arXiv-1703.04939}, since the latter gradient is locally bounded. The vanishing $L^2$ tensor error identifies the resulting Hessian on the limit with $g_Y/(2t)$ on these gradients. They generate the module by density and heat approximation. The last equality follows by the product rule. This passage does not require equality of the ranks.
 
-By Poincar\'e the last scalar is constant in space. Since $\partial_t f=\Delta f-|\dd f|^2$, the quantity $t(f(t,y)-f(t,p))$ is independent of $t$, first distributionally modulo spatial constants and then pointwise by continuity. Short-time Gaussian estimates with exponents $4\pm\epsilon$ \cite{arXiv-1407.5289} give its value $\dist(p,y)^2/4$. Substitution proves \eqref{density:eq:pole}. At a fixed center of finite corrected entropy \eqref{density:eq:drop} holds automatically.
+By Poincar\'e the last scalar is constant in space. Since $\partial_t f=\Delta f-|\dd f|^2$, the quantity $t(f(t,y)-f(t,p))$ is independent of $t$, first distributionally modulo spatial constants and then pointwise by continuity. Short-time Gaussian estimates with exponents $4\pm\epsilon$ \cite[Theorem~1.1]{arXiv-1407.5289} give its value $\dist(p,y)^2/4$. Substitution proves \eqref{density:eq:pole}. At a fixed center of finite corrected entropy \eqref{density:eq:drop} holds automatically.
 \end{proof}

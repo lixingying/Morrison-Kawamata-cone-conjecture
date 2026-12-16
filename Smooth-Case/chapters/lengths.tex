@@ -116,7 +116,7 @@ Take a weak limit of the measures $1_{A_i}m_i$, with mass bounded below and domi
 Let $\delta_i$ decrease dyadically to zero sufficiently slowly that all these estimates hold down to $\delta_i$, and the measured convergences of the zooms at dyadic radii down to $\delta_i$ have errors tending to zero in a metric for pointed measured convergence. This is possible by diagonal selection over finite lists. The tangent assertion at $p_i'$ follows also for intermediate radii by rescaling by bounded factors. Moving a distance at most $\delta_i$ just changes the basepoint in a Euclidean limit when the radius is at least $\delta_i$, by subsequence extraction. Doubling compares the volumes after recentering, and handles fixed larger radii as well.
 \end{proof}
 
-For the next three lemmas put $V_x(t)=m_i(B_t(x))$ and assume pointed measured convergence to $(\R^k,c\,\dd z,0)$ with $0<c<\infty$.
+For the next three lemmas put $V_x(t)=m_i(B_t(x))$ and assume pointed measured convergence to $(\R^k,c\,\dd z,0)$ with $k\ge1$ and $0<c<\infty$.
 
 \begin{lemma}\label{lengths:T7}\label{lengths:le:split}
 Outside sets of $m_i$-mass tending to zero in $B_1(p_i)$, all sequences of centers $x_i$ and all $s_i\to0$ have the following property. Every limit at scale $s_i$ splits off $\R^k$, with projection given by the harmonic coordinate approximations after centering and dividing by $s_i$.
@@ -146,15 +146,22 @@ In units $s_i\to0$ with $q_i/s_i\to b<\infty$, Lemma~\ref{lengths:le:split} give
               \sqrt{|v|^2+d(o,y)^2}\le\max\{b,2|v|\}
                         \qquad ((v,y)\in\R^k\times L).
 \]
-Taking $|v|=b/2$ bounds the radius by $\sqrt3 b/2$, with equality by a maximizing point when $b>0$. A nontrivial factor increases dimension, excluded for approximants of essential dimension $k$ by lower semicontinuity \cite[Theorem~2.6]{BPSmap}. For manifolds with $k<n$, take a short geodesic in a kernel direction of $\dd f_i(x_i)$.
+Since $k\ge1$, we may take $|v|=b/2$ for each $y$, giving $d(o,y)\le\sqrt3 b/2$. If $b>0$, a subsequential limit of maximizing points has distance $b$ and $2|v|\le b$, so equality is attained. The closed bounded factor is compact by properness. A nontrivial factor increases dimension, excluded for approximants of essential dimension $k$ by lower semicontinuity \cite[Theorem~2.6]{BPSmap}. For manifolds with $k<n$, take a short geodesic in a kernel direction of $\dd f_i(x_i)$.
 \end{proof}
 
 \begin{lemma}\label{lengths:T9}\label{lengths:le:vol}
-Outside a further $o(1)$ mass in $B_1(p_i)$,
+Outside a further $o(1)$ mass in $B_1(p_i)$, for one constant $C$,
 \begin{equation}\label{lengths:eq:V}
-       V_{x_i}(t)\asymp t^k V_{p_i}(1) \qquad (0<t\le1,\ t\ge q_i).
+\begin{aligned}
+ V_{x_i}(t)&\le C t^k V_{p_i}(1) &&(0<t\le1),\\
+ V_{x_i}(t)&\ge C^{-1}t^k V_{p_i}(1) &&(0<t\le1,\ t\ge q_i).
+\end{aligned}
 \end{equation}
-If $s_i\to0$ and $q_i=O(s_i)$ then in these units with measures $s_i^{-k}m_i$ the limits are products with measure $\dd z\otimes\sigma$ and $\sigma(L)=c$. Given measurable $A_i\subset B_1(p_i)$ of fixed positive fraction, retained centers can be chosen in $A_i$ so that $A_i$ has a fixed positive fraction in every ball of radius at most one about the chosen point.
+If $s_i\to0$ and $q_i=O(s_i)$ then in these units with measures $s_i^{-k}m_i$ the limits are products with measure $\dd z\otimes\sigma$ and $\sigma(L)=c$. Given measurable $A_i\subset B_1(p_i)$ of fixed positive fraction and $\eta>0$, all but at most $\eta V_{p_i}(1)$ mass of $A_i$ are retained for all sufficiently large $i$ and satisfy
+\[
+ m_i(A_i\cap B_t(x_i))\ge\beta V_{x_i}(t) \qquad(0<t\le1)
+\]
+for some $\beta>0$ independent of $i$.
 \end{lemma}
 \begin{proof}
 The measures $\nu_i=(f_i)_*(1_{B_2}m_i)$ converge to $c\,\dd z$ in total variation on $B_{3/2}(0)$. Indeed let $\psi_i$ be a Lipschitz spatial cutoff in $B_3$ equal to one on $B_2$, times a smooth Gram cutoff supported near $I$ and equal to one closer to $I$. The coordinate derivatives of $(f_i)_*(\psi_i m_i)$ have bounded mass. Integrate by parts against $\psi_i\sum_b(G_i^{-1})_{ab}\nabla f_i^b$ for each slot $a$. Its divergence has bounded $L^1$ norm by the Hessian estimate. Mollification and compactness in bounded variation give densities precompact in $L^1$. The spatial cutoff adds no mass on $B_{3/2}(0)$ eventually and the Gram cutoff discards $o(1)$ mass. Weak convergence gives the assertion.
@@ -163,9 +170,9 @@ Consequently outside $o(1)$ mass of centers,
 \begin{equation}\label{lengths:eq:density}
      \sup_{0<t\le1/4}t^{-k}|\nu_i-c\,\dd z|(B_t(f_i(x_i)))=o(1).
 \end{equation}
-Apply the Euclidean weak maximal inequality to the variation on $B_{3/2}(0)$ with slowly decreasing threshold. The exceptional set has Lebesgue measure $o(1)$, hence also $\nu_i$-mass $o(1)$ there. This proves the display. Now the Lipschitz bound gives the volume upper estimate for \emph{all} $0<t\le1$, including $t<q_i$. For $t\ge q_i$, \eqref{lengths:inverse} and doubling give the lower one. For $q_i=O(s_i)$ the preimage in $B_2$ of any bounded ball in rescaled target coordinates stays in a bounded rescaled source ball. Hence projecting the limiting measure gives $c\,\dd z$ by \eqref{lengths:eq:density}, as claimed.
+Apply the Euclidean weak maximal inequality to the variation on $B_{3/2}(0)$ with slowly decreasing threshold. The exceptional set has Lebesgue measure $o(1)$, hence also $\nu_i$-mass $o(1)$ there. This proves the display. Now the Lipschitz bound gives the volume upper estimate for \emph{all} $0<t\le1$, including $t<q_i$. For $q_i\le t\le1$ the preimage in $B_2(p_i)$ of the ball of radius $t/4$ about $f_i(x_i)$ lies in $\overline B_t(x_i)$ by \eqref{lengths:inverse}. Its mass is bounded below by a positive multiple of $t^k$ by \eqref{lengths:eq:density}. Distance spheres at positive radii are null. For $q_i=O(s_i)$ the preimage in $B_2$ of any bounded ball in rescaled target coordinates stays in a bounded rescaled source ball. Hence projecting the limiting measure gives $c\,\dd z$ by \eqref{lengths:eq:density}, as claimed.
 
-For the last assertion at each failure of a fraction bound $\beta$ take a witnessing ball of one fifth the failing radius. Select disjoint witnesses whose fivefold enlargements cover the failures. Their enlargements together contain at most $C\beta m_i(B_2)$ mass of $A_i$ by doubling and disjointness. Choose $\beta$ small.
+For the last assertion at each failure of a fraction bound $\beta$ take a witnessing ball of one fifth the failing radius. Select disjoint witnesses whose fivefold enlargements cover the failures. Their enlargements together contain at most $C\beta m_i(B_2)$ mass of $A_i$ by doubling and disjointness. By doubling choose $\beta$ so that this is at most $\eta V_{p_i}(1)/2$, leaving the other half of the budget for the discarded centers.
 \end{proof}
 
 \section{The finite list of scales}\label{lengths:S4}

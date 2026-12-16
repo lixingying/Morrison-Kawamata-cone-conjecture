@@ -132,14 +132,19 @@ def verify(data):
 
 
 def contents():
-    check((TEX / PDF.name).read_bytes() == PDF.read_bytes(), "Rebuild the complete volume first")
+    check(PDF.is_file(), "Run python3 Complete/build.py first")
     chapters, nodes = read_edition()
     date = re.search(r"\\newcommand\{\\editiondate\}\{([^}]+)\}", tex("volume"))[1]
     aux = (TEX / (PDF.stem + ".aux")).read_text()
     pages = int(re.search(r"\\@abspage@last\{(\d+)\}", aux)[1])
     lean = rows("lean.tsv")
+    modules = {row["module"] for row in lean}
+    check(len(modules) == len(lean), "Repeated Lean source")
     for row in lean:
         row["source"] = (ROOT / "Review" / (row["module"] + ".lean")).read_text()
+        imports = re.findall(r"^import (\w+)\s*$", row["source"], re.M)
+        row["imports"] = [name for name in imports if name != "Mathlib"]
+        check(set(row["imports"]) <= modules, ("Missing Lean companion", row["module"]))
     data = dict(chapters=chapters, nodes=nodes, reading=rows("reading.tsv"),
                 pdf=PDF.name, sha256=hashlib.sha256(PDF.read_bytes()).hexdigest(),
                 date=date, pages=pages, lean=lean,
@@ -152,7 +157,7 @@ def contents():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="check the tracked edition without rewriting it")
+    parser.add_argument("--check", action="store_true", help="check the local draft without rewriting it")
     parser.add_argument("--zip", action="store_true", help="also create a portable folder archive")
     opts = parser.parse_args()
     data = contents()
@@ -170,10 +175,10 @@ def main():
         text = text.replace("@@" + token + "@@", value)
     check("/Users/" not in text and "/private/tmp/" not in text, "Local path in site")
     if opts.check:
-        check(HTML.read_text() == text, f"Regenerate {HTML.name} to include all changes")
+        check(HTML.is_file() and HTML.read_text() == text, "Run python3 Website/build.py to refresh the draft")
     else:
         HTML.write_text(text)
-    print(f"{HTML.name} · {HTML.stat().st_size:,} bytes · {data['pages']} pages · PDF SHA-256 {data['sha256']}")
+    print(f"{HTML} · {HTML.stat().st_size:,} bytes · {data['pages']} pages · PDF SHA-256 {data['sha256']}")
     if opts.zip:
         with zipfile.ZipFile(ROOT / "Threefold-Reading-Edition.zip", "w", zipfile.ZIP_DEFLATED) as archive:
             for path in [HTML, PDF]:

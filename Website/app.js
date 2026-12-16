@@ -120,7 +120,7 @@ function nodePanel(n){
     <div class="proof-line">
       ${n.start?`<a href="#read/${n.start}">Argument in §${n.start.slice(n.start.indexOf(".")+1)}</a>`:""}
       ${n.proofs.map((s,i)=>`<a href="#read/${s}">${n.proofs.length>1?"Proof · "+(i+1):n.start?"Conclusion":"Open proof"}</a>`).join("")}
-      ${linked.map(m=>`<a href="#lean/${m.module}">Lean note</a>`).join("")}
+      ${linked.map(m=>`<a href="#lean/${m.module}">${linked.length>1?m.module+".lean":"Lean note"}</a>`).join("")}
     </div>
     <div class="ref-tabs" role="group" aria-label="Connections">${links.map(([key,label,n])=>`<button data-tab="${key}" aria-pressed="${first===key}">${label} <span>${n}</span></button>`).join("")}</div>
     <div id="relations"></div>`;
@@ -163,7 +163,7 @@ function renderMap(id,group) {
           <h1>The cone conjecture in dimension three</h1>
         </div>
         <div class="sky">
-          <svg class="star-map" aria-label="Citation map of 183 numbered results" viewBox="0 0 1010 675" xmlns="http://www.w3.org/2000/svg">
+          <svg class="star-map" aria-label="Citation map of ${all.length} numbered results" viewBox="0 0 1010 675" xmlns="http://www.w3.org/2000/svg">
             <defs></defs><g class="layer"></g>
           </svg>
           <div class="node-tip" hidden><span></span><strong></strong></div>
@@ -357,9 +357,10 @@ function renderLean(module){
     <h1>${note?note.module+".lean":"Lean companions"}</h1>
     ${note?`<p class="lede">${note.scope}</p>
       <div class="lean-links"><a href="#lean">All modules</a><a href="${resultLink(note.result)}">${nodes[note.result].kind} ${note.result}</a>
+      ${note.imports.map(name=>`<a href="#lean/${name}">Imports ${name}.lean</a>`).join("")}
       <button class="small-pdf" data-source="${note.module}">${icon("download")} Save .lean</button></div>
       <pre tabindex="0" aria-label="Lean source"><code>${esc(note.source)}</code></pre>`:
-    `<p class="lede">Seven Lean files cover selected auxiliary arguments. The geometric hypotheses still require mathematical proof. No complete proof of the cone conjecture has been formalized here.</p>
+    `<p class="lede">${data.lean.length} Lean files cover selected auxiliary arguments. The geometric hypotheses still require mathematical proof. No complete proof of the cone conjecture has been formalized here.</p>
      <p class="lean-meta">Each source file is embedded in this edition. The result number links to the related manuscript passage.</p>
      <div class="modules">${data.lean.map(m=>`<section>
         <div><a href="#lean/${m.module}" class="module-name">${icon("code")} ${m.module}.lean</a>

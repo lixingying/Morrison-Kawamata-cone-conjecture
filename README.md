@@ -2,6 +2,34 @@
 
 This is a proposed argument for the absolute effective nef and effective movable conjectures for complex projective Q-factorial klt Calabi–Yau threefold pairs. Treat the new claims as research material for review. No external validation is implied.
 
+## Audit of the combined volume
+
+The [17 December 2026 edition](Review/Revision.md) is tagged
+`threefolds-226`. The [226-page manuscript](Morrison-Kawamata-Threefolds.pdf)
+and [offline reader](Proof.html) are in the repository root. The
+[audit_1216 branch](https://github.com/lixingying/Morrison-Kawamata-cone-conjecture/tree/audit_1216)
+preserves the 166 review commits through `1cf522a`.
+
+The [revision](Review/Reviewer-D.md) updates two references and proves
+the local chart and orientation used in Chapter 14.
+The [impact table](Review/Reviewer-D-Impact.tsv) gives the journal lines
+for both reviews of each of the 96 affected nodes. The subsequent
+whole-volume AI review at `a9187ff` covered all 410 nodes on unchanged
+text. See the [build instructions](BUILD.md) to reproduce this edition.
+
+The [16 December 2026 checkpoint](Review/Revision.md#combined-volume-review-on-16-december-2026)
+uses the mathematical sources and review journal at `7fdb5a5`. The 224-page
+manuscript retains its 15 December cover date. Three rounds of AI review
+are recorded. The final round covered all 407 nodes on unchanged text.
+Independent mathematical review remains necessary.
+
+The [current review procedure](Review/Rechecking.md) starts from the exact
+manuscript at `7f117c0`. The [journal](Review/ReviewLog.jsonl) records
+review decisions, corrections and reopened arguments. Rebuild and run
+`python3 Review/recheck.py --export` for current coverage. The files at
+the repository root are the last milestone. Local drafts are generated in
+`Complete/build/`.
+
 ## Current edition
 
 Open [Proof.html](Proof.html) locally in a browser. The map, text, mathematics, search and seven Lean companions work offline. Keep [Morrison-Kawamata-Threefolds.pdf](Morrison-Kawamata-Threefolds.pdf) in the same directory for page links. These are the two files in the [portable edition](Threefold-Reading-Edition.zip) when built locally.
