@@ -60,17 +60,25 @@ python3 Papers/build.py --check-milestone
 
 These commands and both archive options require a successful replay of
 the [article review](Review/Rechecking.md), including a fresh complete
-round on the revised text. A draft build updates the queue without
-granting passes. Git tracks the main PDF and reader together at milestones.
+round after a mathematical revision and current comparisons for all three
+abstracts. A change of contact details requires a new checked printing.
+A draft build updates the queue without granting passes. Git tracks the main PDF and reader together at milestones.
 Other generated PDFs and archives stay local. Compare PDF bytes with the
 same TeX toolchain.
 
 ```sh
 python3 Review/articles.py
 python3 Review/recheck.py --export
+python3 Review/recheck.py --abstracts
 python3 -m unittest discover -s Review -p 'test_*.py'
 python3 Review/recheck.py --check-final
+python3 Review/check_article_release.py
 ```
+
+The last command runs isolated builds with changed email order, an
+incorrect normalization in the main abstract and a stronger mathematical
+hypothesis. See [the three checks](Review/Rechecking.md#what-a-change-reopens)
+for the expected outcomes and how to update one abstract.
 
 The historical volume and reader remain at `threefolds-226`. No build
 of that volume is used. The legacy `Complete/build.py` command forwards

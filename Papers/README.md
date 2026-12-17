@@ -119,6 +119,10 @@ arguments and applications across articles. The [direct graph](../Review/Article
 and [new decisions](../Review/Articles/ReviewLog.jsonl) are separate from
 the four rounds on the historical volume. Changes to a premise invalidate
 dependent judgments even when the printed reference list stays the same.
+The [printing and abstract checks](../Review/Rechecking.md#what-a-change-reopens)
+keep contact details and summary text separate from those judgments.
+Each abstract depends on the results it describes. The mathematical
+arguments never use the abstract as a premise.
 
 ## Notation for the movable cone
 

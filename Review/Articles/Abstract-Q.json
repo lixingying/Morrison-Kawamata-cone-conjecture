@@ -1,0 +1,16 @@
+{
+  "paper": "Q",
+  "abstract_sha256": "1fa4cae271d4711d3cfa8d908c12d171eeba3ddd4bbc8c6bac36cb8a6f261cec",
+  "support_sha256": "104ef5f46b5a5798495215858c5c23899cc89c269f7617d548275914288f8dc1",
+  "date": "2026-12-18",
+  "reviewer": "OpenAI Codex (GPT-6, abstract comparison)",
+  "outcome": "aligned",
+  "checks": {
+    "Q.1": "The introduction counts smooth targets up to isomorphism for real effective klt boundaries on a smooth threefold with nef canonical class. The two cases of Theorem 1 cover positive Kodaira dimension and Kodaira dimension zero with a finite étale cover of positive irregularity. Abundance excludes negative Kodaira dimension here.",
+    "Q.2": "For Kodaira dimension zero and finite fundamental group, the proof uses the movable assertion on the universal cover and finite descent. The abstract retains that reduction.",
+    "Q.4": "For a fixed surface function field the smooth surface W dominates every smooth target in question.",
+    "Q.5": "The degree bound follows from the negative self-intersection bound for exceptional curves on W. The paragraph after Lemma 5 includes the finite set of excluded valuations.",
+    "Q.6": "In the genus-one case, multiples of translations on the generic fiber lift to W.",
+    "Q.7": "The bounded degrees and negative squares restrict horizontal curves to finitely many orbits under those translations."
+  }
+}

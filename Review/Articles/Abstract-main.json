@@ -1,0 +1,17 @@
+{
+  "paper": "main",
+  "abstract_sha256": "27856339d4cd75e26e4c018e85ccb0ee5e646bbf50d0e68967fcf03e121df09d",
+  "support_sha256": "3d19e1eba9390e2622550092ca77f021a988f5a41cc1038a3ef71851dc70eaff",
+  "date": "2026-12-18",
+  "reviewer": "OpenAI Codex (GPT-6, abstract comparison)",
+  "outcome": "aligned",
+  "checks": {
+    "Pairs-R": "Theorem A concerns projective Q-factorial klt threefold pairs over C with effective real boundary and numerically trivial adjoint. The three domains in the abstract are precisely the two intersections with the effective cone and the effective cone itself.",
+    "25.7": "For a fixed smooth simply connected Y with trivial canonical bundle, the normalized movable interior contains the marked ample classes with P cubed equal to one. Section 1.1 defines the minimum over nonzero integral pseudo-effective classes, with degree P squared against the class on that model.",
+    "24.2": "The separated scales are the fourth and fifth in the collapsing sequence subject to the stated global bounds. The abstract describes their role in the argument for the degree bound.",
+    "25.6": "The integral covector of Section 25 is locally constant across adjacent ample chambers above the threshold. The abstract asserts compatibility with flops without claiming a single covector on the whole cone.",
+    "R.2": "The specialization bound compares prime divisor degrees on the terminal special fiber and the smooth geometric generic fiber of a fixed smoothing.",
+    "R.10": "The finite quotient step descends the effective assertion through a small modification and a finite Galois quotient.",
+    "R.11": "The reduction uses the smooth movable assertion and specialization. The nonzero boundary case uses the threefold minimal model program, retaining the dimension and pair hypotheses of Theorem A."
+  }
+}

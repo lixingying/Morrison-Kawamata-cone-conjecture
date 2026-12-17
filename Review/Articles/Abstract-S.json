@@ -1,0 +1,14 @@
+{
+  "paper": "S",
+  "abstract_sha256": "2520239734d216a997072368068281d03f751005015010747f12a8e595ee8ff3",
+  "support_sha256": "02ec07c0015c479ac0c625cd866b3fbe2a9341fcd64f1643a1bac1c6c508aff9",
+  "date": "2026-12-18",
+  "reviewer": "OpenAI Codex (GPT-6, abstract comparison)",
+  "outcome": "aligned",
+  "checks": {
+    "S.1": "The fixed smoothing, base ring, terminal Q-factorial special fiber, trivial canonical bundle and vanishing of H^1 agree with the introduction. The image of H has finite index, and its lifts are isomorphisms off sets of codimension at least two in each fiber.",
+    "S.2": "The movable assertion on the geometric generic fiber is a hypothesis. The conclusion concerns the effective part of the closed movable cone of the special fiber.",
+    "S.7": "The one-sided comparison is the effectivity of the transformed specialization minus the original specialization for classes in the stated open set.",
+    "S.11": "Dickson's lemma gives finitely many minimal degree tuples. The resulting finite set of right cosets accounts for the translates meeting the open set, up to the lifted group."
+  }
+}

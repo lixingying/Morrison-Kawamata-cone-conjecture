@@ -15,6 +15,8 @@ import re
 import sys
 
 import articles
+import abstracts
+import migration
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -24,6 +26,7 @@ JOURNAL = articles.REGISTER / "ReviewLog.jsonl"
 REPORT = BUILD / "Review-Status.tsv"
 QUEUE = BUILD / "Review-Queue.tsv"
 BATCHES = BUILD / "Review-Batches.tsv"
+EDITIONS = BUILD / "Review-Editions.tsv"
 NOTES = BUILD / "Review-Record.md"
 HEX = re.compile("[0-9a-f]{64}")
 
@@ -100,7 +103,7 @@ class History:
                  "Incomplete review before new round")
         return {"round": self.round + 1, "previous": digest([(k, self.previous(k)) for k in keys])}
 
-    def include(self, event):
+    def include(self, event, *, mathematical=True):
         if "round" in event:
             require(event == self.next_round(), "Invalid review round")
             self.round = event["round"]
@@ -117,7 +120,7 @@ class History:
                      ("Invalid or repeated source change", key))
             self.revisions[key] = digest(self.revisions.get(key), key, new)
             self.local[key] = new
-            self.changed_since_round = True
+            self.changed_since_round |= mathematical
         else:
             evidence(event)
             require(self.local.get(key) and event["previous"] == self.previous(key),
@@ -135,7 +138,7 @@ class History:
 class Review:
     def __init__(self, data, events):
         self.nodes, self.graph, self.order, self.upstream, self.expected, raw, self.blocks = data
-        self.history = history = History(events)
+        self.history = history = events if isinstance(events, History) else History(events)
         self.changes = history.changes(raw)
         self.dirty = {c["key"] for c in self.changes}
         for change in self.changes:
@@ -235,6 +238,7 @@ def replay(data, events):
     snapshots = {e["batch"]: e for e in events if "batch" in e}
     require(len(records) + len(snapshots) == len(events), "Duplicate batch")
     history, expected, batches, valid = History(), {}, {}, set()
+    migrated = migration.versions(events)
     up, signatures = {}, {}
 
     def version(k):
@@ -266,8 +270,16 @@ def replay(data, events):
                      and snapshot == registration(first, group, patch),
                      ("Invalid graph snapshot", first))
             affected = downstream(up, keys)
+            # This one historical reprinting triggered 417 real reassessments.
+            # Replay every one. The fixed migration requires a completed final
+            # round before it and exactly the same mathematical obligations.
+            printing = migrated is not None and first == migration.BATCH
+            if printing:
+                require(history.round > 1 and not history.changed_since_round and
+                        keys == valid == migrated.keys() and patch == expected,
+                        "Unverified pre-migration round or altered obligations")
             for change in group:
-                history.include(change)
+                history.include(change, mathematical=not printing)
                 k = change["key"]
                 if change["content"] is None:
                     require(patch[k] is None, ("Retired node", k))
@@ -283,7 +295,8 @@ def replay(data, events):
                     'Missing historical premise')
             up = articles.closure(graph)
             affected |= downstream(up, keys)
-            batches[first] = ("baseline" if first == 1 else "edit", keys, affected)
+            reason = "baseline" if first == 1 else "printing" if printing else "edit"
+            batches[first] = (reason, keys, affected)
             i += len(group)
         else:
             k = event["key"]
@@ -305,8 +318,14 @@ def replay(data, events):
             signatures.pop(k, None)
         if event.get("verdict") == "pass":
             valid.add(event["key"])
+        if migrated is not None and i == migration.END:
+            require(valid == migrated.keys() == history.local.keys(),
+                    "Incomplete reviewed printing at content ID migration")
+            # Only the comparison basis changes. Keep every local revision,
+            # verdict, previous hash and dependent signature intact.
+            history.local = migrated
     require(not snapshots, "Orphaned graph snapshot")
-    review = Review(data, records)
+    review = Review(data, history)
     current = {k for k in review.state if review.state[k] == "passed"}
     require(valid - set(review.affected()) - review.dirty == current, "Inconsistent replay")
     require(all(expected.get(k) == review.expected.get(k)
@@ -324,7 +343,7 @@ def batch_rows(review):
         passed = sum(review.state[k] == "passed" for k in remaining)
         yield (number, reason, len(keys), len(affected), passed, len(remaining) - passed,
                " ".join(sorted(affected - remaining)),
-               "all articles" if reason in ("baseline", "round") else " ".join(sorted(keys)))
+               "all articles" if reason in ("baseline", "round", "printing") else " ".join(sorted(keys)))
 
 
 def check_batch(review, number):
@@ -375,9 +394,9 @@ def evidence_report(review):
                 yield "\n".join(f"- **{dep}**  {note or 'Open'}" for dep, note in entry[field].items())
 
 
-def export(review):
+def export(review, comparisons):
     for path, rows in ((REPORT, review.rows(review.order)), (QUEUE, review.rows(review.unfinished())),
-                       (BATCHES, batch_rows(review))):
+                       (BATCHES, batch_rows(review)), (EDITIONS, abstracts.rows(comparisons))):
         temp = path.with_suffix(".tmp")
         with temp.open("w", encoding="utf-8", newline="") as f:
             tsv(f, rows)
@@ -407,7 +426,10 @@ def main():
     group = cli.add_mutually_exclusive_group()
     group.add_argument("--sync", action="store_true", help="register changed text without passing it")
     group.add_argument("--advance", action="store_true", help="reopen every node after a completed review")
-    group.add_argument("--check-final", action="store_true", help="require re-review of the entire revised text")
+    group.add_argument("--check-final", action="store_true", help="require final mathematical review and checked abstracts")
+    group.add_argument("--abstracts", action="store_true", help="list display, abstract and supporting result versions")
+    group.add_argument("--check-abstracts", action="store_true", help="require three current abstract comparisons")
+    group.add_argument("--abstract-template", choices=abstracts.SUPPORT, help="blank comparison for one abstract")
     group.add_argument("--changes", action="store_true", help="show unsynced changes and dependents")
     group.add_argument("--ready", action="store_true", help="unfinished nodes without open premises")
     group.add_argument("--batches", action="store_true", help="review coverage of each revision")
@@ -425,7 +447,8 @@ def main():
     args = cli.parse_args()
     raw = JOURNAL.read_bytes() if JOURNAL.is_file() else b""
     events = [parse(line) for line in raw.decode("utf-8").splitlines()]
-    data = edition()
+    texts, labels = articles.current()
+    data = articles.dependencies(texts, labels)[0]
     review = replay(data, events)
     for number in (args.batch, args.check_batch):
         if number is not None and number not in review.batches:
@@ -477,8 +500,9 @@ def main():
             print(f"Recorded {entry['verdict']} for {entry['key']}.")
         for number in review.batches.keys() - previous_batches:
             print(f"Batch {number} affects {len(review.batches[number][2])} nodes.")
+    comparisons = abstracts.inspect(texts, review, parse)
     if args.export or args.sync or args.record or args.record_many or args.advance:
-        export(review)
+        export(review, comparisons)
     if args.changes:
         tsv(sys.stdout, review.rows(review.affected()))
         for k in sorted(review.dirty - review.graph.keys()):
@@ -499,10 +523,19 @@ def main():
     elif args.template:
         require(not review.changes, "Register the new text with --sync first")
         print(json.dumps(review.template(args.template), indent=2, ensure_ascii=False))
+    elif args.abstracts:
+        tsv(sys.stdout, abstracts.rows(comparisons))
+    elif args.abstract_template:
+        print(json.dumps(comparisons[args.abstract_template]["template"], indent=2, ensure_ascii=False))
+    elif args.check_abstracts:
+        abstracts.check(comparisons)
+        print(abstracts.summary(comparisons))
     elif args.check_final:
         review.final_check()
+        abstracts.check(comparisons)
         print(f"Three separate articles, review round {review.history.round}. "
-              f"All {len(review.order)} nodes have current passes on the unchanged final text. "
+              f"All {len(review.order)} mathematical reviews are current. "
+              f"{abstracts.summary(comparisons)} "
               "No formal proof certification.")
     elif args.check is not None:
         missing = review.unfinished(args.check)
@@ -515,6 +548,7 @@ def main():
               "and all recorded prerequisites. This is not a proof certificate.")
     else:
         review.summary()
+        print(abstracts.summary(comparisons))
     return 0
 
 

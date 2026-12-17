@@ -16,40 +16,91 @@ reasons. A reviewer must still identify implicit dependencies, test each
 hypothesis and justify each transition. AI assessments are identified in
 the journal. A complete register cannot certify the conjecture.
 
+## What a change reopens
+
+| Change | Required check | Effect on mathematical reviews |
+| --- | --- | --- |
+| Author, address, email, date, disclosure or a recognized layout setting | Rebuild the three printings and the reader. The build checks the displayed text, PDF destinations and links. | None |
+| Abstract only | Compare the revised abstract with the indicated results in that paper. | None |
+| Definition, hypothesis, proof, unnumbered argument, substantive citation or dependency | Register the change, reassess its entire downstream scope and complete a new full reading. Recheck any summaries relying on changed judgments. | The affected judgments expire before registration. |
+
+[The front matter parser](frontmatter.py) recognizes specific complete
+template commands with restricted text fields. Unrecognized preamble
+commands stay in the mathematical context. The abstract must be a single
+environment in the expected position. Unclassified commands, definitions
+or citations there stop the check. The introduction following it remains
+assigned to `Claim`, `MapSetup` or `TargetSetup`. For the short papers'
+citation of the main paper in the same build, only the known author credit
+and calendar date are presentation details. The title, link and locators
+remain protected. External bibliography entries retain their complete text.
+
+`--check` concerns the mathematical register. `--abstracts` shows the
+presentation digest, abstract status, text digest and supporting results
+for each printing. `--check-abstracts` requires all three comparisons.
+`--check-final` requires verified printings, the final full mathematical
+round and all three comparisons. A rebuild or `--sync` never signs off an
+abstract. The [comparison rules](abstracts.py) bind it to the exact
+abstract text and the versions and latest decisions of its supporting
+results, including their prerequisites. These are one-way links outside
+the 417-node mathematical graph.
+
+To update a summary, rebuild and inspect the affected article. For
+example, for S, run
+
+```sh
+python3 Review/recheck.py --abstracts
+python3 Review/recheck.py --abstract-template S > Papers/build/compare-S.json
+```
+
+Compare each claim with the result, checking quantifiers and hypotheses.
+Record the reviewer, ISO date, outcome (`aligned` or `revise`) and a
+reason for each named result. If the scope changes, update the list of
+results in [abstracts.py](abstracts.py) before preparing the template.
+Keep the completed comparison in the corresponding tracked file for
+[main](Articles/Abstract-main.json), [S](Articles/Abstract-S.json) or
+[Q](Articles/Abstract-Q.json). Git retains the previous comparison.
+Run `python3 Review/recheck.py --check-abstracts`. The comparison concerns
+the scope of the summary and grants no mathematical verdict.
+
 ## Undated drafts
 
-At `44e433c`, batch 1754 had current decisions for all 417 arguments.
-The edit at `38602c7` removed the date from each title and the two references
-to the main paper, and shortened the disclosure by one sentence. The generated
-LaTeX between `\begin{document}` and the bibliography was byte-identical in
-each comparison. All 596 argument blocks, 1,526 direct dependencies,
-1,148 references and 323 external citation occurrences matched after
-accounting for line shifts. The printed labels and citation numbers agreed.
-
-The next edit revised the three abstracts, expanded the disclosure and
-put the Gmail address first. Compared with `38602c7`, only the abstract
-portions of `Claim`, `MapSetup` and `TargetSetup` changed among the 596
-blocks. In each generated article the source after `\end{abstract}` was
-byte-identical. All references, citation numbers and dependencies matched.
+The third round at `e6ea45c` covered 417 arguments. Adding the byline,
+contact details and disclosure triggered batch 1754 under the former
+fingerprints. All 417 were reassessed by `44e433c`. Removing the dates,
+revising the abstracts and disclosure and reordering the emails then
+caused the old rule to flag all 417 again.
 
 The independent AI reviews described by the author are distinct from
 the [three rounds recorded by Codex](Articles/Reviewer-E.md). The count
 of 77 covers the [arguments affected by the changes in Sections 18 and
 24](Articles/Reviewer-E-Impact.tsv) across all three papers.
 
-The root PDF and reader now record the undated editorial checkpoint.
-Rebuilding `44e433c` on `paper_1217` and comparing all three articles confirmed
-that the generated LaTeX from the end of each abstract to the start of
-its bibliography is byte-identical. Only the three abstract passages
-listed above changed among the 596 blocks. All 1,526 dependencies, 789
-labels, 1,148 references and 323 external citation occurrences agree
-after accounting for line shifts.
+Rebuilding `e6ea45c` and `44e433c` on `paper_1217` and comparing them
+with `3788fad` gave byte-identical TeX from the end of each abstract to
+the bibliography. All three versions agree on 596 mathematical blocks,
+1,526 dependencies, 789 labels, 1,148 references and 323 external citation
+occurrences, allowing for line shifts. The three abstracts have separate
+comparisons. The root PDF and reader are unchanged.
 
-The shared preamble enters every version hash. The undated printings
-therefore show 417 stale decisions. This comparison neither transfers
-verdicts nor starts a new review round. The release check still requires
-a fresh review. The previous reviewed root files remain at `e6ea45c` on
-`paper_1217`.
+The [migration](migration.py) recognizes only the exact 2,593-line
+journal prefix through `44e433c`. It requires a completed final round
+before batch 1754 and identical obligations, then replays every recorded
+decision. The [frozen table](Articles/MathFingerprints.tsv) gives the
+mathematical content IDs reproduced by both reviewed editions. At this
+one boundary it changes the basis for comparing content. All verdicts,
+local revision chains, versions and batch numbers survive. The journal
+was left byte-for-byte intact. This operation grants no new pass and
+does not count as a fourth round. Later registered changes and reverts
+always advance the local revision.
+
+To reproduce the mapping with the two historical three-paper builds,
+pass their `Papers/build` directories in chronological order. The verifier
+checks all original fingerprints against the journal before comparing
+the new fingerprints. Ordinary builds need neither historical checkout.
+
+```sh
+python3 Review/migration.py /path/to/e6ea45c/Papers/build /path/to/44e433c/Papers/build
+```
 
 ## Rebuild and examine a claim
 
@@ -73,7 +124,7 @@ python3 -m unittest discover -s Review -p 'test_*.py'
 ```
 
 The draft build exports `Review-Status.tsv`, `Review-Queue.tsv`,
-`Review-Batches.tsv` and `Review-Record.md` under `Papers/build`.
+`Review-Batches.tsv`, `Review-Editions.tsv` and `Review-Record.md` under `Papers/build`.
 These are local views. Read the journal for the earlier verdicts and their
 exact versions. The two older graph commands now invoke `articles.py`.
 
@@ -117,7 +168,7 @@ exact versions. The two older graph commands now invoke `articles.py`.
   byte for byte with freshly expanded sources and validates the PDF,
   label files and main contents against the same build. Page shifts alone
   need no new judgments. [Article fingerprints](articles.py) include the
-  article preamble and shared macros, each assigned text, statement,
+  mathematical preamble and shared macros, each assigned text, statement,
   proof and obligation, the roles and destinations of references and
   each cited bibliography entry. They distinguish the same macro name in
   different articles. Edits to shared definitions may invalidate a whole
@@ -156,14 +207,16 @@ exact versions. The two older graph commands now invoke `articles.py`.
    only that result and its prerequisites.
 5. Once all current nodes have passed, use
    `python3 Review/recheck.py --advance` to reopen every node for a new
-   reading. A fresh round on unchanged text is required for
+   reading. A fresh round on unchanged mathematical text is required for
    `python3 Review/recheck.py --check-final`, milestone builds and
-   distribution archives. A further edit requires its own downstream
+   distribution archives. A further mathematical edit requires its own downstream
    checks followed by another complete round. Keep draft outputs local.
 
 After a full review, run `python3 Review/check_article_release.py` to
-test the release check in an isolated copy. The test strengthens a
-hypothesis of Lemma 20.9 while preserving all citation, reference and
+test the release check in an isolated copy. Reversing the email order
+must preserve all reviews. Changing `P^3=1` to `P^3=2` only in the main
+abstract must block publication while leaving the mathematics current.
+The test then strengthens a hypothesis of Lemma 20.9 while preserving all citation, reference and
 dependency tables. It independently computes the downstream set,
 checks that every affected verdict expires and verifies that the attempted
 milestone leaves both root files and the journal untouched.

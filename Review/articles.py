@@ -17,6 +17,7 @@ sys.path.insert(0, str(HERE.parent))
 from Papers.dependencies import REGISTER, closure, main_graph, number, read_graph
 from Papers.manuscripts import BIB, CITE, ENV, require
 from Papers.snapshot import current
+import frontmatter
 
 CITATION = re.compile(r"\\cite(?:\[([^\]]*)\])?\{([^{}]+)\}")
 REFERENCE = re.compile(r"\\(eqref|ref)\{([^{}]+)\}")
@@ -102,17 +103,26 @@ def shown(paper, key):
     return key.split(".", 1)[1]
 
 
-def partition(paper, text, labels, rows):
+def partition(paper, text, labels, rows, *, legacy=False):
     """Require one ordered map, including delayed proofs and prose outside them."""
     lines = text.splitlines()
     first = lines.index(r"\begin{document}") + 1
     last, = [i for i,line in enumerate(lines) if line.startswith(r"\begin{thebibliography}")]
     require(lines.count(r"\begin{document}")==1, "Document boundary")
-    context = lines[:first] + [line for line in lines[first:last] if MACRO.match(line)]
-    bibliography = dict(BIB.findall(text))
+    # The old projection is used only to reproduce the frozen migration.
+    # Never change the line numbers of the TeX used by the reference index.
+    if legacy:
+        context = lines[:first]
+        bibliography = dict(BIB.findall(text))
+    else:
+        front = frontmatter.split(text)
+        first = front.body_start
+        context = front.context.splitlines()
+        bibliography = front.bibliography
     require(len(bibliography) == text.count(r"\bibitem{") and
             all(BIB.fullmatch(line) for line in lines[last+1:lines.index(r"\end{thebibliography}")] if line.strip()),
             ("Unparsed bibliography", paper))
+    context += [line for line in lines[first:last] if MACRO.match(line)]
     context += [s for s in lines[last:] if s.strip() and not BIB.fullmatch(s)]
     blocks = []
     covered = set()
@@ -250,7 +260,7 @@ def roles(root, name, columns):
     return result
 
 
-def dependencies(texts, labels, root=REGISTER):
+def dependencies(texts, labels, root=REGISTER, *, legacy=False):
     graph=checked_graph(root)
     up=closure(graph)
     order=list(up)
@@ -272,7 +282,7 @@ def dependencies(texts, labels, root=REGISTER):
     blocks, statements, bibliography, contexts = [], {}, {}, {}
     for paper,text in texts.items():
         parts, nums, bibliography[paper], contexts[paper] = partition(
-            paper, text, labels[paper], [r for r in layout if r["paper"]==paper])
+            paper, text, labels[paper], [r for r in layout if r["paper"]==paper], legacy=legacy)
         require(not statements.keys() & nums.keys(), "Duplicate name")
         blocks.extend(parts)
         statements.update(nums)
@@ -411,7 +421,8 @@ def dependencies(texts, labels, root=REGISTER):
     expect={k:{"inputs":dict.fromkeys(deps,""), "sources":{
         f"{j} {name} {loc}".rstrip():"" for j,(name,loc) in enumerate(external[k],1)}}
             for k,deps in graph.items()}
-    raw={k:digest("three-articles-v1",k,contexts[owner_paper[k]],parts[k],expect[k]) for k in graph}
+    scheme = "three-articles-v1" if legacy else "three-articles-v2"
+    raw={k:digest(scheme,k,contexts[owner_paper[k]],parts[k],expect[k]) for k in graph}
     return (nodes,names,order,up,expect,raw,blocks+supplements),refs,cites
 
 

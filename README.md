@@ -21,9 +21,10 @@ gives the reduction to this case for threefold pairs. The last proof on
 page 193 applies Theorems 25.7 and 26.1 to prove Theorem A.
 
 The root PDF and reader match the undated [build](BUILD.md) of the main paper.
-The [editorial comparison](Review/Rechecking.md#undated-drafts) found no
-changes to the proofs or their dependencies. A fresh mathematical review
-of this printing remains outstanding.
+The [editorial comparison](Review/Rechecking.md#undated-drafts) matched
+all 417 mathematical arguments to the reviewed text. Each abstract has
+a separate comparison with the results it summarizes. The change of
+printing did not add a round of mathematical review.
 
 *AI assistance and review* on page 193 describes how the author used
 OpenAI Codex (GPT-6.3 Astra)
