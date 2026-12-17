@@ -1,12 +1,14 @@
 # The Morrison–Kawamata cone conjecture in dimension three
 
-**[Explore the proof online](https://www.xingyingli.com/Morrison-Kawamata-cone-conjecture/)** · [Main paper (PDF)](Morrison-Kawamata-Threefolds.pdf) · [Offline reader](Proof.html) · [Three articles and their dependencies](Papers/README.md) · [Build instructions](BUILD.md)
+**[Proof map](https://www.xingyingli.com/Morrison-Kawamata-cone-conjecture/)** · [Main paper (PDF)](Morrison-Kawamata-Threefolds.pdf) · [Offline reader](Proof.html) · [Three articles and their dependencies](Papers/README.md) · [Build instructions](BUILD.md)
 
 The paper gives a proposed proof for complex projective ℚ-factorial klt
 Calabi–Yau threefold pairs with effective real boundary.
 [Theorem A](https://www.xingyingli.com/Morrison-Kawamata-cone-conjecture/#read/theorem.A) on
 page 1 states the effective nef, effective movable and effective cone
 assertions. The argument remains open to independent mathematical review.
+
+[![Dependencies among the 166 numbered results in the main paper](Website/proof-map.svg)](https://www.xingyingli.com/Morrison-Kawamata-cone-conjecture/)
 
 ## Reading the main paper
 
