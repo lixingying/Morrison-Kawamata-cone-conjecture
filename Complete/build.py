@@ -1,13 +1,11 @@
-"""Typeset a local draft by default. Refresh both tracked files only at a milestone."""
+"""Compatibility entry point for the three-article build. Earlier helpers are archival."""
 import argparse
 import hashlib
 from pathlib import Path
 import os
 import re
-import shutil
 import subprocess
 import sys
-import tempfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -15,7 +13,6 @@ SMOOTH = ROOT / "Smooth-Case"
 BUILD = HERE / "build"
 NAME = "Morrison-Kawamata-Threefolds"
 PDF = BUILD / (NAME + ".pdf")
-HTML = BUILD / "Proof.html"
 NOTES = {
     "R": "Reduction-to-the-Smooth-Case",
     "S": "Specialization-of-Movable-Cones",
@@ -141,47 +138,24 @@ def compile_volume():
     print(PDF)
 
 
-def milestone(check_only):
-    """Generate and validate the pair from one build before touching the root."""
-    for script in (HERE / "check.py", ROOT / "Review/check_routes.py", ROOT / "Website/build.py"):
-        subprocess.run([sys.executable, str(script)], cwd=ROOT, check=True)
-
-    changed = [path for path in (PDF, HTML)
-               if not (ROOT / path.name).is_file()
-               or (ROOT / path.name).read_bytes() != path.read_bytes()]
-    if not changed:
-        print("The milestone PDF and reader match the draft.")
-        return
-    names = ", ".join(path.name for path in changed)
-    if check_only:
-        raise SystemExit("The draft differs from the milestone: " + names)
-    with tempfile.TemporaryDirectory(dir=BUILD) as work:
-        for path in changed:
-            shutil.copyfile(path, Path(work) / path.name)
-        for path in changed:
-            (Path(work) / path.name).replace(ROOT / path.name)
-    print("Updated milestone files for review: " + names)
-
-
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--milestone", action="store_true",
-                      help="check the volume and reader, then refresh the root pair")
+                      help="forward to Papers/build.py to publish the article and its reader locally")
     mode.add_argument("--check-milestone", action="store_true",
-                      help="compare the rebuilt pair with the root files without replacing them")
+                      help="forward to Papers/build.py to verify the root article and reader")
     parser.add_argument("--require-review", action="store_true",
                         help="require a current mathematical review of every node before proceeding")
     args = parser.parse_args()
-    sources = prepare()
-    compile_volume()
-    STAMP.write_text(edition_digest(sources) + "\n")
-    review = [sys.executable, str(ROOT / "Review/recheck.py"), "--export"]
-    if args.require_review:
-        review.append("--check-final")
-    sys.stdout.flush()
-    status = subprocess.run(review, cwd=ROOT).returncode
-    if status:
-        raise SystemExit(status)
     if args.milestone or args.check_milestone:
-        milestone(args.check_milestone)
+        # Legacy invocations must never overwrite the current article with the book.
+        flag = "--check-milestone" if args.check_milestone else "--milestone"
+        print(f"Using Papers/build.py {flag} for the current article.", flush=True)
+        raise SystemExit(subprocess.call([sys.executable, str(ROOT / "Papers/build.py"), flag], cwd=ROOT))
+    # The 226-page text is retained as a historical source only.
+    # Do not assemble or typeset the book in the article workflow.
+    print("Building the three articles. The former volume is archived at threefolds-226.", flush=True)
+    subprocess.run([sys.executable, "Papers/build.py"], cwd=ROOT, check=True)
+    if args.require_review:
+        raise SystemExit(subprocess.call([sys.executable, "Review/recheck.py", "--check-final"], cwd=ROOT))

@@ -1,31 +1,28 @@
-"""Regression tests for the passage map. All mutations are in memory."""
-from collections import defaultdict
+"""Regression checks on the three-article passage map and citation assignments."""
 import unittest
-from unittest.mock import patch
+from collections import defaultdict
 
-import check_passages as passages
+import articles
 from test_routes import walk
 
 
 class Passages(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data = passages.audit()
-        cls.nodes, cls.graph, cls.order, cls.up, cls.refs, cls.cites, cls.prior = cls.data
+        cls.texts, labels = articles.current()
+        cls.data, cls.refs, cls.cites = articles.dependencies(cls.texts, labels)
+        cls.nodes, cls.graph, cls.order, cls.up = cls.data[:4]
 
     def test_two_directions(self):
         reverse = defaultdict(set)
-        for k, deps in self.graph.items():
+        for k,deps in self.graph.items():
             for v in deps:
                 reverse[v].add(k)
-        position = {k: i for i, k in enumerate(self.order)}
-        for k in self.order:
-            with self.subTest(key=k):
-                self.assertTrue(all(position[v] < position[k] for v in self.graph[k]))
-                for graph, query in ((self.graph, {"needs": k}), (reverse, {"seeds": {k}})):
-                    records = passages.report(*self.data[:4], **query)
-                    next(records)
-                    self.assertCountEqual([row[0] for row in records], walk(graph, k))
+        rank = {k:i for i,k in enumerate(self.order)}
+        for k in self.graph:
+            self.assertTrue(all(rank[v] < rank[k] for v in self.graph[k]))
+            self.assertEqual(walk(self.graph,k), self.up[k] | {k})
+            self.assertEqual(walk(reverse,k), {x for x in self.graph if k in self.up[x]} | {k})
 
     def test_separations(self):
         for k, dependency in [("7.4", "7.1"), ("9.9", "9.2"), ("14.9", "14.1"),
@@ -117,77 +114,31 @@ class Passages(unittest.TestCase):
                 self.assertTrue(inputs <= self.graph[k].keys())
 
     def test_formula_inputs_are_direct(self):
-        for _, line, loc, owners, role, lab, _, _, _, targets in self.refs:
-            if role == "equation":
+        for _,line,owners,command,label,number,role,targets in self.refs:
+            if role in ("input","section","formulation"):
                 for k in owners.split():
-                    with self.subTest(owner=k, block=loc, line=line, label=lab):
-                        self.assertTrue(set(targets.split()) - {k} <= self.graph[k].keys())
+                    with self.subTest(owner=k, line=line, label=label):
+                        self.assertTrue(set(targets.split()) <= self.graph[k].keys())
         self.assertIn("12.2", self.graph["CapacityConclusion"])
         self.assertIn("ImplicitScale", self.graph["CapacityConclusion"])
         self.assertIn("Text-7.1", self.graph["7.4"])
 
     def test_source_lines(self):
-        lines = {}
-        for file, line, _, owners, role, lab, *_ in self.refs:
-            if file not in lines:
-                lines[file] = passages.ed.tex(file[:-4]).splitlines()
-            self.assertIn("ref{" + lab + "}", lines[file][line - 1])
+        lines={k:v.splitlines() for k,v in self.texts.items()}
+        for paper,line,owners,command,label,*_ in self.refs:
+            self.assertIn("{"+label+"}", lines[paper][line-1])
             self.assertTrue(set(owners.split()) <= self.graph.keys())
-        for file, line, _, owners, key, *_ in self.cites:
-            if file not in lines:
-                lines[file] = passages.ed.tex(file[:-4]).splitlines()
-            self.assertIn(key, lines[file][line - 1])
+        for paper,line,owners,key,_ in self.cites:
+            self.assertIn(key,lines[paper][line-1])
             self.assertTrue(set(owners.split()) <= self.graph.keys())
-        seeds = passages.citing(self.cites, "arXiv-1412.0441")
-        self.assertIn("EntropyConclusion", seeds)
-        self.assertIn("CylinderConclusion", seeds)
-        hits = passages.report(*self.data[:4], seeds=seeds)
-        next(hits)
-        self.assertEqual({r[0] for r in hits},
-                         {k for k in self.order if walk(self.graph, k) & seeds})
+        seeds={k for _,_,owners,key,_ in self.cites if key=="arXiv-1412.0441" for k in owners.split()}
+        self.assertTrue({"EntropyConclusion","CylinderConclusion"} <= seeds)
 
-    def test_printed_locations_for_implicit_uses(self):
-        for key, dep, wrong in [
-            ("18.4", "10.3", "§18.5"),
-            ("25.5", "25.1", "§25.4"),
-            ("ChamberSetup", "WallFacts", "§25.4"),
-            ("25.7", "WallFacts", "§25.5"),
-            ("10.1", "ProductTests", "§10.5–7"),
-            ("10.1", "ProductTests", "§10.6–5"),
-            ("3.2", "WallFacts", "Chapter 2"),
-            ("5.1", "5.7", "§5.4"),
-            ("Text-15.1", "FivePeriodData", "§15.7"),
-        ]:
-            with self.subTest(key=key, dep=dep, wrong=wrong):
-                uses = passages.implicit()
-                item, = [r for r in uses if (r["owner"], r["input"]) == (key, dep)]
-                item["where"] = wrong
-                with patch.object(passages, "implicit", return_value=uses):
-                    with self.assertRaisesRegex(ValueError, "Misplaced implicit use|Invalid section range"):
-                        passages.audit()
-
-    def test_unreviewed_changes(self):
-        catalog = passages.table()
-        del catalog["20.2"]
-        with self.assertRaisesRegex(ValueError, "Unregistered passage"):
-            passages.audit(catalog)
-        mutations = [
-            ("DensitySetting", "mentions", "1.1", "Unmatched mention"),
-            ("AngularSetup", "start", "no such text", "First passage"),
-            ("HeatBounds", "start", "no such text", "ambiguous marker"),
-            ("AngularSetup", "inputs", "20.4", "Circular"),
-            ("CoreData", "inputs", "4.1", "Unreviewed dependency"),
-            ("PlaneIndependence", "used_by", "", "role and consumers"),
-            ("DensitySetting", "mentions", "", "Circular"),
-        ]
-        for name, key, value, error in mutations:
-            with self.subTest(name=name, field=key, value=value):
-                catalog = passages.table()
-                row = next(r for rows in catalog.values() for r in rows if r["name"] == name)
-                row[key] = value
-                with self.assertRaisesRegex(ValueError, error):
-                    passages.audit(catalog)
-
-
-if __name__ == "__main__":
-    unittest.main()
+    def test_coverage(self):
+        self.assertEqual((len(self.nodes),len(self.refs),len(self.cites)),(417,1148,323))
+        self.assertEqual(len(self.up["Pairs-R"]),361)
+        self.assertEqual(set(self.graph["Pairs-R"]),{"Claim","R.1","25.7"})
+        self.assertIn("New-RealTarget",self.graph)
+        self.assertNotIn("New-RealTarget",self.up["Q.2"])
+        self.assertNotIn("S.2",self.up["SpecializationGuide"])
+        self.assertIn("10.2",self.graph["18.4"])

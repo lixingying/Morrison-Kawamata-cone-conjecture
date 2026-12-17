@@ -1,75 +1,73 @@
-# The local reading edition
+# Offline reader for the main article
 
-Open [Proof.html](../Proof.html) next to the [complete PDF](../Morrison-Kawamata-Threefolds.pdf).
-The page is a single static file. It makes no requests to a server for data,
-fonts or scripts. External bibliography links open only when followed.
+Open [Proof.html](../Proof.html) locally with the [main PDF](../Morrison-Kawamata-Threefolds.pdf)
+in the same directory. The HTML contains its own text, fonts, mathematics,
+search and map. Only following an external link needs internet access.
 
-## Using the map
+## Navigation
 
-Select a point to view its exact statement and to open its proof, its
-surrounding text or its PDF page. Select a chapter group to enlarge that
-region and list its results. The map supports dragging, wheel and pinch
-zoom, keyboard navigation between results and a fit control. A focus
-button isolates the selected result and its immediate neighbors.
+The map opens at Theorem A. Select a point for its statement, proof, PDF
+page and connections. The two inputs of A are 25.7 and 26.1. Select a group
+name to zoom in, drag to pan or zoom with a wheel or pinch. The focus button
+isolates the neighborhood of a selected result. Use the arrow keys to
+navigate the points and Enter to open one.
 
-Press `/` or `Ctrl/Cmd + K` for search. Try `25.7`, `specialization` or
-`Question 1.5`. The index can also be filtered by title, type and chapter
-group. Chapter links use fragments, so browser history works locally.
-For example, `#map/25.7` shows the result on the map and
-`#read/theorem.25.7` opens the manuscript at the same statement.
+The current [draft build](../BUILD.md) writes the undated reader and its
+matching PDF to `Papers/build/main/`. The root pair matches this
+[editorial checkpoint](../Review/Rechecking.md#undated-drafts).
+The reader follows the printed contents, from the introduction and
+Section 1 through Parts I–VIII, the note *AI assistance and review* and
+the references. The title links to the note and the GitHub repository.
+The author’s two email links appear with the byline and after the
+references. Each part links to its first section. For example, searching for “Part IV” opens the group
+*Limits of real dimension five and four* at Section 14, page 101, via
+`#read/part.4`. The map groups results by topic independently of these
+divisions.
 
-## Reading the connections
+Press `/` or `Ctrl/Cmd + K` to search by number, part, title or phrase. The index
+also filters by type and section group. Local fragments work with browser
+history. For example `#map/A` selects Theorem A, `#read/theorem.A` opens the
+statement and `#read/theorem.25.7` opens its smooth input.
 
-* **Solid curves** record internal references within a numbered statement
-  or a proof block attributed to it. A reference to an equation within a
-  single identified block also counts. Multiple references from one result
-  to another have one entry. The Cites and Cited by lists distinguish their
-  directions. The eye icon locates a supporting reference in context.
-* **Dashed curves** use [reading.tsv](reading.tsv). These are editorial
-  connections across passages or alternative arguments. The Reading tab
-  records the reason for each link and points to the relevant passage.
-* The colors reflect subject groups. Node sizes help locate key results and
-  results with more connections. Position has no logical significance.
+## What the lines mean
 
-This is a citation map for the revised edition. A reference may invoke
-only a hypothesis, identify the result being proved or occur in a proof
-shared by two results. For example, Proposition R.11 states a specialization
-hypothesis using the setting of Theorem R.2. Either Theorem R.2 or
-Theorem S.2 supplies that implication. A cycle in these references alone
-says little about logical dependence. Unnumbered transitions, dependencies
-on external theorems and the validity of hypotheses still require review.
-The frozen 190-page audit and its labels belong to a different revision.
+* **Dependencies** shows the [recorded graph](../Review/Articles/Direct.tsv)
+  projected onto the 166 numbered results of the main article. If a
+  premise is an intervening passage, the projection follows it to the
+  first numbered inputs along each path. The overview hides links already
+  represented by a longer path. Selecting a point reveals all its inputs
+  and uses among the 912 projected links. The display preserves the full
+  set of numbered prerequisites for every result.
+* **Citations** shows 268 references between results in their statements
+  and attributed proofs. Each ordered pair occurs once. The eye icon
+  locates the reference. The 31 dashed curves are editorial reading links
+  to passages with a short explanation. They are separate from both the
+  citations and the recorded proof dependencies.
 
-The [audit procedure](../Review/Rechecking.md) describes the separate
-proof graph, its journal and the review of unnumbered arguments. The
-reader links include a role for the audit. Rebuild the local draft
-under `Complete/build/` while checking corrections. The PDF and reader
-at the root change together at a manuscript milestone.
+The coordinates indicate subject groups. A citation can introduce a
+hypothesis or occur in a shared proof. For example, Proposition 26.11
+takes a specialization hypothesis. The proof of Theorem 26.1 supplies it
+using Theorem 26.2. The [review procedure](../Review/Rechecking.md)
+covers unnumbered arguments and the conditions on these applications.
+Neither view certifies mathematical validity.
 
-## Maintaining the edition
+## Maintenance
 
-Follow [BUILD.md](../BUILD.md). The PDF and the reader share the generated
-TeX in `Complete/build/`. First update the manuscripts, then rebuild the PDF.
-The reader uses the LaTeX labels, contents, bibliography and actual PDF
-pages. The builder checks proof headings against the PDF in order, including
-proofs delayed to later sections. It also checks citation locations, math
-rendering, internal anchors and a digest of the companion PDF.
+Follow [BUILD.md](../BUILD.md). The reader consumes the generated
+`Papers/build/main/main.tex`, the LaTeX labels and the PDF destinations.
+The builder checks statement and proof pages, cross-references, math
+rendering, and the SHA-256 of the accompanying PDF.
 
-* [edition.py](edition.py) handles this manuscript's TeX conventions. Extend
-  the parser when adding a new environment. The `READING` entries locate
-  arguments that span sections or precede the formal result.
-* [results.tsv](results.tsv) supplies editorial titles. Preserve the LaTeX
-  label when renumbering and review the numerical links in the other tables.
-  [map.js](map.js) defines chapter groups and the layout of the overview.
-* [lean.tsv](lean.tsv) associates auxiliary files in `Review/` with
-  related passages. The relation conveys subject matter only. It does not
-  assert that a Lean declaration proves the corresponding geometric
-  statement. Future verification badges should refer to the precise
-  formal statements, their hypotheses and an independently replayable build.
-* [app.js](app.js), [style.css](style.css) and [index.html](index.html)
-  provide the interface. The template is compiled by [build.py](build.py).
-  Commit the resulting root HTML and PDF together with changed sources.
-  Keep all generated intermediates and the portable ZIP outside Git.
-
-The HTML includes the software licenses for KaTeX, Inter and Source Serif 4
-in the information dialog.
+* [paper.py](paper.py) adapts the article to the shared [TeX parser](edition.py).
+  The historical review uses the volume entry point in that parser.
+* [results.tsv](results.tsv) and [reading.tsv](reading.tsv) retain the
+  original labels and numbers. The adapter maps R to Section 26, adds
+  Theorem A and its proof, and excludes the two separate papers.
+  [dependencies.py](../Papers/dependencies.py) checks the projection.
+* [map.js](map.js), [app.js](app.js), [style.css](style.css) and
+  [index.html](index.html) provide the interface. [build.py](build.py)
+  embeds KaTeX, Inter and Source Serif 4 together with their licenses.
+* [test-reader.cjs](test-reader.cjs) exercises navigation, search,
+  graph controls, desktop page jumps and mobile section links in an
+  offline browser. A local draft and the root files can be checked
+  independently.

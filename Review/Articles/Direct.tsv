@@ -1,0 +1,417 @@
+1.1	CoreConclusion CoreData WallFacts
+1.2	CoreData WallFacts
+1.3	CoreData ThirdLattice WallFacts
+1.4	1.2 CoreData PrimeClosure WallFacts
+10.1	10.2 10.3 4.1 BallCorollary FrameUnits PlanePeriods ProductTests RicciConstants
+10.2	ProductTests
+10.3	10.2 FrameUnits LiftLocality ProductTests
+11.1	DensityConclusion DensitySetting DensityTrace Text-11.1
+11.2	DensityConclusion DensitySetting EntropyConclusion EntropyData HeatBounds Text-11.2
+11.3	DensitySetting SegmentSetting
+11.4	11.3 DensitySetting SegmentSetting
+11.5	9.3 DensityConclusion DensitySetting
+11.6	11.2 9.12 DensityConclusion DensitySetting EntropyConclusion HeatBounds LimitFacts
+11.7	DensitySetting DensityTrace
+11.8	11.2 DensityConclusion EntropyData HeatBounds LimitFacts
+12.1	RankCompactness RankMatrices RankSetting
+12.2	12.1 CommonRows RankCompactness RankMatrices RankSetting
+12.3	CapacityConclusion CommonRows RankCompactness RankSetting
+13.1	11.1 11.6 13.2 13.3 13.4 DensityMultiplier LastEstimates LastSetup
+13.2	LastEstimates LastResidual LastSetup
+13.3	13.2 LastEstimates LastMoment LastResidual LastSetup
+13.4	13.2 LastEstimates LastProjection LastResidual LastSetup
+13.5	11.6 12.1 12.3 13.1 CommonRows LastSetup RankSetting
+14.1	13.5 14.11 14.12 14.3 14.6 14.9 FiveSetting LineConvention PoleDrop ProjectedAlgebra Text-14.1
+14.10	11.8 FiveSetting PoleDrop Text-14.2
+14.11	11.8 14.10 14.2 14.5 PoleDimension PoleDrop TangentRestriction
+14.12	DensityMultiplier ProjectedAlgebra ProjectedFrames
+14.2	14.4 14.8 14.9 FiveSetting LineConvention Text-14.1 Text-14.2
+14.3	FiveSetting ProjectedAlgebra ProjectedFrames
+14.4	11.8 14.3 FiveSetting ProjectedAlgebra ProjectedFrames Text-14.2
+14.5	10.3 FiveSetting
+14.6	-
+14.7	Patching
+14.8	14.7 HarmonicScales OpenChart ParallelTensors Patching ProjectedFrames
+14.9	14.8 FiveSetting Patching ProjectedAlgebra ProjectedFrames TangentRestriction Text-14.1 ZeroDefect
+15.1	14.1 15.7 15.8 BlowupInput FivePeriodData FrameUnits Orientation Text-15.1
+15.2	BlowupInput ConeVertex FirstHit
+15.3	15.2 FirstHit SignedCover
+15.4	15.2 15.3 CoverBlowup SignedCover
+15.5	15.3 15.4 CoverRegular FirstHit SignedCover
+15.6	15.3 15.4 15.5 CoverPrimitive CoverRegular FirstHit SignedCover
+15.7	15.5 15.6 CoverPrimitive Orientation SignedCover
+15.8	TensorLimit TransferSetup
+16.1	15.2 15.3 15.4 15.5 15.6 15.7 15.8 16.3 CylinderUnits FirstHit FrameUnits Orientation SignedCover Text-16.1
+16.2	CircleInputs CylinderUnits FrameUnits LiftLocality TensorLimit Text-16.1
+16.3	10.2 12.3 13.5 14.1 14.11 14.12 14.2 14.3 14.5 14.8 14.9 BlowupInput CircleInputs CylinderUnits PeriodicRank PeriodicSetup ProjectedAlgebra ProjectedFrames TensorLimit
+17.1	17.3 17.4 FrameUnits PlaneAlgebra ProductTests SweepDensity SweepObstruction SweepUnits TensorLimit Text-17.1
+17.2	SweepCells SweepObstruction TensorLimit
+17.3	17.2 9.13 AllRadii SignedMetric SweepCells SweepDensity SweepObstruction SweepUnits
+17.4	17.2 17.3 HarmonicBasis SignedMetric SweepCells SweepDensity TensorLimit
+18.1	18.2 18.4 9.2 Text-18.1 VariationData WeakFrames
+18.2	10.3 9.1 9.2 HeatBounds HeatCommutator MomentSetup New-ComponentLimit WeakFrames
+18.3	10.3 18.2 HeatCommutator LiftLocality MomentSetup WeakFrames
+18.4	10.2 10.3 18.2 18.3 HeatBounds HeatCommutator MomentSetup VariationData WeakFrames
+18.5	NormalBlock ProjectedAlgebra ThreePlane WeakFrames
+18.6	18.1 18.2 18.3 18.4 9.1 9.11 HeatBounds HeatCommutator NormalBlock ThreePlane WeakFrames
+19.1	CylinderConclusion FrameUnits SurfaceData Text-19.1
+19.2	10.2 AxialField ProductTests SurfaceData SurfaceInputs TensorLimit
+19.3	18.6 OrbitCoordinates Orbits SurfaceInputs
+19.4	19.3 OrbitCoordinates Orbits SurfaceInputs
+2.1	CotangentData DualMinimum
+2.10	1.2 2.6 2.9 CoreData WallFacts ZariskiData
+2.2	CotangentData Flag
+2.3	CotangentData Flag GenericPlane
+2.4	JetSetting
+2.5	JetData
+2.6	2.2 2.4 2.5 2.7 2.8 Flag JetSlice NefSetup TwoCopies
+2.7	NefSetup
+2.8	2.4 2.7 JetSlice NefSetup TwoCopies
+2.9	2.7 WallFacts ZariskiData
+20.1	20.10 20.3 20.7 20.8 20.9 AngularFrames AngularIntegrals AngularLimit AngularSetup SignedCharacter TensorLimit
+20.10	20.4 20.6 20.8 AngularFrames AngularIntegrals AngularLimit RelativeForms SignedCharacter
+20.2	18.3 18.4 AngularFrames AngularLimit AngularSetup HeatBounds HeatCommutator
+20.3	20.2 AngularFrames Truncation
+20.4	10.2 10.3 11.3 11.5 12.1 13.5 18.2 9.4 AngularFrames AngularLimit AngularSetup CommonRows EdgeSampling New-ComponentLimit
+20.5	11.3 18.4 20.4 AngularFrames AngularLimit EdgeSampling NormalBlock PathConvention VariationData
+20.6	20.4 AngularFrames AngularIntegrals AngularLimit AngularSetup EdgeSampling PathConvention RelativeForms
+20.7	20.6 AngularIntegrals AngularLimit EdgeSampling
+20.8	20.4 20.7 AngularIntegrals DifferentiateEdges EdgeSampling
+20.9	11.3 13.5 EdgeSampling
+21.1	18.5 20.10 21.3 21.4 FrameDivergence FrameUnits SignedCharacter StripConclusion StripDerivative StripEdges StripSetting
+21.2	10.2 13.5 19.1 StripDerivative StripSetting SurfaceInputs
+21.3	19.1 20.4 20.5 20.6 9.12 HeatCommutator StripDerivative StripEdges StripSampling StripSetting
+21.4	14.6 20.9 21.2 StripDerivative StripEdges StripLocal StripSampling StripSetting Truncation
+22.1	11.1 11.2 11.8 9.12 DensityConclusion EntropyConclusion RatioSetup
+22.2	11.1 11.8 13.5 22.1 9.6 AngularFrames AngularSetup DensityMultiplier TensorLimit TraceSetup
+23.1	AngularSetup FluxConclusion FluxSetup
+23.2	AngularFrames DensityMultiplier FluxCutoffs FluxDerivative FluxInputs
+23.3	20.9 23.2 FluxCutoffs FluxDerivative FluxField FluxInputs Truncation
+24.1	20.1 23.1
+24.2	10.1 10.2 10.3 15.1 16.1 17.1 19.1 20.4 20.5 20.6 21.1 21.3 24.1 8.2 9.1 9.2 AngularLimit BallCorollary FrameUnits LiftLocality LimitFacts New-ComponentLimit New-ScaleSelection New-SecondCircle OriginalUnits PlaneIndependence PlanePeriods StripEdges StripSampling StripSetting TensorLimit
+25.1	ChartSetup
+25.2	25.1 9.13 ChartSetup
+25.3	9.10
+25.4	24.2 25.1 25.2 25.3 8.2 9.1 BallCorollary ChartSetup OriginalUnits
+25.5	24.2 25.1 25.4 8.3 ChamberSetup CoreData HodgeNorm OriginalUnits ThirdLattice
+25.6	25.1 25.3 25.4 25.5 ChamberSetup CoreData HodgeNorm WallFacts
+25.7	1.1 2.10 25.4 25.5 25.6 3.2 8.3 ChamberSetup CoreConclusion CoreData WallFacts
+25.8	2.10 25.7 CoreConclusion WallFacts
+3.1	1.2 CubicSetting DualMinimum
+3.2	1.4 2.3 CoreData CubicSetting WallFacts
+4.1	4.3 4.4 Distance RicciConstants
+4.2	Distance RicciConstants
+4.3	4.2 Distance RicciConstants
+4.4	Distance RicciConstants VolumeRatio
+5.1	5.7 AnalyticConclusion Iteration KahlerData Text-5.1
+5.2	Cutoffs KahlerData
+5.3	5.2 KahlerData MoserSetting
+5.4	4.1 Cutoffs KahlerData
+5.5	5.2 5.3 5.4 Cutoffs KahlerData Text-5.1
+5.6	5.2 Cutoffs Weight
+5.7	Iteration Text-5.1 Weight WeightedEdge
+5.8	5.3 5.7 Cutoffs Iteration LocalFunctions
+5.9	5.7 5.8 Cutoffs Iteration LocalFunctions
+6.1	Packing
+6.2	6.1 Packing
+6.3	6.2 HarmonicSlice SliceModel
+7.1	4.1 5.1 7.14 7.16 7.20 CenterSetup CubicData GoodPoints LimitSetup Measurements MovingCenters Text-7.1
+7.10	7.4 CollarCoordinates Exceptional Filling FixedTests Link RegularFibres Tube
+7.11	7.2 GoodPoints
+7.12	5.5 7.2 7.6 7.7 GoodPoints Iteration LimitSetup NervePrimitive
+7.13	7.10 7.11 7.12 7.2 7.5 7.6 7.7 7.9 DoubleSetup Exceptional FixedTests LimitSetup Link
+7.14	7.9 ConeComparison FixedTests LimitSetup Link Measurements
+7.15	7.14 ConeComparison FixedTests LimitSetup Measurements Tube
+7.16	7.14 7.15 CenterSetup LimitSetup Measurements
+7.17	7.13 7.14 ConeComparison LimitSetup Measurements
+7.18	7.14 7.16 7.17 LimitSetup Measurements MovingCenters
+7.19	4.1 7.2 7.3 Exceptional GluingSetup GoodPoints LimitSetup Measurements
+7.2	AnalyticConclusion GoodPoints LimitSetup LocalFunctions
+7.20	7.14 7.18 7.19 LimitSetup Measurements MovingCenters
+7.21	7.1 7.20 Measurements MovingCenters Text-7.1 Tube
+7.3	4.1 5.4 Exceptional GoodPoints LimitSetup
+7.4	4.1 7.3 Exceptional LimitSetup Text-7.1
+7.5	7.3 Exceptional GoodPoints LimitSetup
+7.6	7.5 GoodPoints LimitSetup Nerve
+7.7	7.4 7.6 LimitSetup Nerve NervePrimitive
+7.8	5.2 5.3 ConeFunctions Cutoffs Exceptional GoodPoints LimitSetup
+7.9	7.2 FixedTests LimitSetup Measurements Tube
+8.1	7.1 7.6 GoodPoints LimitSetup MetricNormalization Nerve NervePrimitive NerveScaling
+8.2	MetricNormalization
+8.3	3.1 3.2 8.1 HodgeNorm MetricNormalization
+9.1	9.3 9.9 LengthData LengthNotation ProductFormula
+9.10	9.1 9.2 9.3 LengthNotation ProductFormula
+9.11	9.1 9.3 9.5 9.9 LengthData ProductFormula
+9.12	9.3 9.6 9.7 9.8 LimitFacts
+9.13	AllRadii Discrepancy
+9.2	9.1 9.9 LengthData LengthNotation ProductFormula Text-9.2
+9.3	Discrepancy
+9.4	9.3 Discrepancy
+9.5	LimitFacts
+9.6	EuclideanSetup LimitFacts
+9.7	9.6 EuclideanSetup LimitFacts
+9.8	9.6 9.7 EuclideanSetup LimitFacts
+9.9	9.5 9.7 9.8 LengthData LengthNotation LimitFacts Text-9.2
+Aim	-
+AllRadii	-
+AnalyticConclusion	5.2 5.3 5.8 5.9 Cutoffs LocalFunctions Text-5.1
+AngularFrames	11.1 13.5 18.5 AngularSetup DensityTrace HeatBounds ProjectedFrames ThreePlane
+AngularIntegrals	20.4 PathConvention
+AngularLimit	10.3 18.2 9.1 9.12 9.2 9.3 AngularFrames HeatBounds HeatCommutator MomentSetup
+AngularSetup	17.4 9.1 9.2 FrameUnits ProjectedFrames SweepCells TensorLimit ThreePlane
+AxialField	16.2 17.4 LiftLocality LimitFacts SurfaceData SweepCells TensorLimit
+BallCorollary	8.2
+BirationalTarget	CanonicalBase
+BlowupInput	14.1 14.5 14.8 14.9 FivePeriodData LimitFacts Text-15.1
+CanonicalBase	RationalBoundary
+CapacityConclusion	12.2 CommonRows ImplicitScale LogEnergy RankCompactness
+CenterSetup	Measurements
+ChamberSetup	25.1 25.3 CoreData WallFacts
+ChangingRows	12.2 MaximalControl PointwiseEnergy RankCompactness
+ChartSetup	-
+CircleInputs	10.2 CylinderUnits LiftLocality ProductTests ProjectedFrames TensorLimit
+Claim	-
+CollarCoordinates	7.8 ConeFunctions Link Tube
+CommonRows	12.1 RankCompactness RankMatrices
+CompactRatio	Domination DualMinimum LevelHit TauCompact
+ConeComparison	7.10 7.11 FixedTests LimitSetup Link Tube
+ConeFunctions	GoodPoints
+ConeVertex	FirstHit
+CoreConclusion	1.2 1.3 CompactRatio DualMinimum New-GoodModels WallFacts
+CoreData	-
+CotangentData	CoreData WallFacts
+CoverBlowup	15.2 15.3 FirstHit SignedCover
+CoverPrimitive	15.5 CoverRegular
+CoverRegular	15.3 SignedCover
+CubicData	-
+CubicSetting	CoreData
+CurveCount	NegativePart Q.4 Q.5 SurfaceFields
+Cutoffs	KahlerData
+CylinderConclusion	16.3 17.4 18.6 19.3 19.4 AxialField Orbits SurfaceInputs SweepCells Text-19.1
+CylinderUnits	FrameUnits
+DegreeSetup	PrimeSetup SpecializeSetup
+DensityConclusion	9.3 EntropyConclusion HeatBounds Text-11.1 Text-11.2
+DensityMultiplier	11.1 11.7
+DensitySetting	-
+DensityTrace	11.3 11.4 9.3 SegmentSetting Text-11.1
+DescentSetup	PairSetup
+DifferentiateEdges	20.7
+Discrepancy	-
+Distance	-
+Domination	1.4 PrimeClosure TauCompact
+DoubleSetup	Link
+DualMinimum	1.2 WallFacts
+EdgeSampling	11.3 AngularLimit
+EntropyConclusion	DensityTrace EntropyData HeatBounds Text-11.2
+EntropyData	DensitySetting Text-11.1
+EuclideanSetup	LimitFacts
+Exceptional	7.2 GoodPoints
+Filling	6.3 7.2 7.4 CollarCoordinates FixedTests HarmonicSlice Link RegularFibres Tube
+FirstHit	BlowupInput
+FiveExclusion	15.1 FivePeriodData
+FiveInputs	13.5 FiveSetting Text-14.2
+FivePeriodData	FrameUnits
+FiveSetting	-
+FixedTests	7.2 Exceptional LimitSetup Measurements Tube
+Flag	CotangentData
+FluxConclusion	23.2 23.3 FluxCutoffs FluxDerivative FluxField FluxInputs FrameDivergence
+FluxCutoffs	14.6 22.2 FluxDerivative
+FluxDerivative	18.5 20.4 20.9 AngularFrames DensityMultiplier FluxInputs ThreePlane
+FluxField	20.4 20.5 20.7 20.8 20.9 AngularIntegrals FluxDerivative FluxInputs ThreePlane
+FluxInputs	13.5 17.1 18.1 18.4 18.5 20.1 20.10 20.2 20.3 20.5 20.7 20.8 20.9 22.2 AngularFrames AngularLimit AngularSetup FluxSetup SignedCharacter TraceSetup
+FluxSetup	9.1 9.2
+FrameDivergence	20.4 20.9 AngularFrames
+FrameUnits	-
+GenericAmple	R.6 S.5
+GenericPlane	2.1 2.2 Flag
+GluingSetup	Measurements
+GoodPoints	5.1 5.2 5.3 5.5 LimitSetup
+GoodRoute	-
+HarmonicBasis	17.3 SweepCells
+HarmonicScales	-
+HarmonicSlice	SliceModel
+HeatBounds	-
+HeatCommutator	HeatBounds MomentSetup WeakFrames
+HodgeNorm	CoreData WallFacts
+ImplicitScale	12.2 CommonRows RankCompactness
+InputOverview	-
+Iteration	5.3 5.5 Cutoffs Text-5.1 Weight WeightedEdge
+JetData	-
+JetSetting	-
+JetSlice	2.4
+KahlerData	-
+LastEstimates	HeatBounds LastSetup Text-13.1
+LastMoment	13.2 LastResidual
+LastProjection	13.2 LastResidual
+LastReduction	-
+LastResidual	LastEstimates
+LastSetup	11.6 DensityMultiplier
+LengthData	-
+LengthNotation	LengthData
+LengthTail	9.1 9.3
+LevelHit	Domination DualMinimum TauCompact
+LiftLocality	10.2 FrameUnits
+LimitFacts	-
+LimitSetup	CubicData Cutoffs Text-7.1
+LineConvention	FiveSetting
+Link	7.2 7.8 Exceptional FixedTests Text-7.1
+LocalFunctions	5.2 5.3 5.7 Cutoffs Iteration Text-5.1
+LocalOrientation	HarmonicScales HeatBounds
+LogEnergy	ChangingRows MaximalControl PointwiseEnergy RankCompactness
+MapCones	MapSetup PairSetup
+MapSetup	-
+MapTransfer	MapSetup
+MaximalControl	12.2 PointwiseEnergy
+Measurements	LimitSetup Tube
+MetricNormalization	CubicData
+MomentSetup	10.3 9.1 9.2 WeakFrames
+MoserSetting	Cutoffs
+MovingCenters	GoodPoints LimitSetup Measurements
+MovingOpen	MapCones MapSetup S.4 S.5 Text-S.1
+NefRoute	-
+NefSetup	CoreData Text-2.6
+NegativePart	CanonicalBase Q.4
+Nerve	LimitSetup
+NervePrimitive	7.6 Nerve
+NerveScaling	7.1 MetricNormalization Text-8.1
+New-ComponentLimit	10.3
+New-GoodModels	-
+New-Hodge3	-
+New-RealTarget	25.7 25.8 New-GoodModels
+New-ScaleSelection	10.3 17.1 20.4 21.1 24.1 9.2 New-ComponentLimit New-SecondCircle OriginalUnits PlaneIndependence TensorLimit
+New-SecondCircle	10.1 10.2 20.4 20.5 20.6 21.3 AngularLimit OriginalUnits StripEdges StripSampling
+NormalBlock	WeakFrames
+OpenChart	HarmonicScales
+OrbitCoordinates	19.2 Orbits
+Orbits	19.2 AxialField LimitFacts SurfaceInputs
+Orientation	15.5 BlowupInput CoverPrimitive SignedCover
+OriginalUnits	9.1 9.10 9.2 FrameUnits
+Packing	-
+PairSetup	New-GoodModels
+Pairs-R	25.7 Claim R.1
+Pairs-S	25.7 Claim S.3
+ParallelTensors	LocalOrientation ProjectedAlgebra ProjectedFrames
+Patching	13.5 14.6 ParallelTensors TangentRestriction
+PathConvention	20.4 EdgeSampling
+PeriodGuide	-
+PeriodicRank	13.1 13.5
+PeriodicSetup	CircleInputs LimitFacts
+PlaneAlgebra	17.4 HarmonicBasis
+PlaneIndependence	OriginalUnits Text-24.2
+PlanePeriods	10.2 8.2 FrameUnits LiftLocality ProductTests
+PointwiseEnergy	ImplicitScale RankSetting
+PoleDimension	14.10 14.2 14.5 LimitFacts PoleDrop
+PoleDrop	11.1 11.2 11.8 FiveSetting Text-14.1
+PotentialScope	Text-5.1
+PrimeClosure	1.2 CoreData
+PrimeSetup	PairSetup
+ProductFormula	LengthNotation
+ProductTests	FrameUnits
+ProjectedAlgebra	13.5 ProjectedFrames
+ProjectedFrames	13.5 FiveInputs HeatBounds
+Q.1	BirationalTarget CanonicalBase CurveCount Q.3 Q.4 Q.5 Q.6 Q.7 RationalBoundary TargetSetup Valuations
+Q.2	CanonicalBase Q.1 R.10 RationalBoundary TargetSetup
+Q.3	CanonicalBase RationalBoundary SurfaceFields
+Q.4	CanonicalBase Q.3 Valuations
+Q.5	CanonicalBase NegativePart Q.4 RationalBoundary Valuations
+Q.6	Q.3 Q.4 Torsor Valuations
+Q.7	CurveCount Q.6 Torsor
+R.1	PairSetup R.11 R.2
+R.10	DescentSetup PairSetup
+R.11	PairSetup PrimeSetup R.10 RelativePicard SmoothingFacts Text-R.2
+R.2	PairSetup PrimeSetup R.5 R.9 SmoothingFacts Text-R.2
+R.3	RelativePicard
+R.4	R.3 RelativePicard
+R.5	PrimeSetup R.3 R.4 RelativePicard SpecializeSetup
+R.6	RelativePicard SpecializeSetup
+R.7	New-Hodge3 PrimeSetup R.5 R.6 SpecializeSetup
+R.8	DegreeSetup PrimeSetup R.7 SpecializeSetup
+R.9	DegreeSetup PairSetup PrimeSetup R.8 SpecializeSetup
+RankCompactness	RankSetting
+RankMatrices	RankCompactness
+RankSetting	-
+RatioSetup	DensitySetting EntropyData
+RationalBoundary	TargetSetup
+RegularFibres	7.2 CollarCoordinates Exceptional
+RelativeForms	AngularIntegrals
+RelativePicard	PrimeSetup Text-R.2
+RicciConstants	Distance
+Roadmap	-
+S.1	GenericAmple MapSetup MapTransfer MovingOpen S.4 S.5 S.6 S.8 Text-S.1
+S.10	MapSetup S.5 S.6 S.9
+S.11	MapSetup MovingOpen S.4 S.5 S.7
+S.2	MapCones MapSetup MovingOpen S.11 S.4 S.5 S.7
+S.3	MapCones MapSetup R.11 S.2
+S.4	MapSetup MapTransfer R.6
+S.5	MapSetup MapTransfer RelativePicard
+S.6	MapSetup MapTransfer R.5 S.5
+S.7	MapSetup MapTransfer MovingOpen S.4 S.5 S.6
+S.8	MapSetup MovingOpen S.4 S.7
+S.9	MapSetup S.5 S.6 S.7
+ScaleGuide	-
+SegmentSetting	DensitySetting
+SignedCharacter	AngularIntegrals AngularLimit
+SignedCover	BlowupInput FirstHit
+SignedMetric	-
+SingularTargets	Q.2
+SliceModel	-
+SmoothingFacts	PrimeSetup Text-R.2
+SpecializationGuide	R.1 R.10 R.2 R.9
+SpecializeSetup	PrimeSetup Text-R.2
+StripConclusion	20.1 20.10 20.9 21.3 21.4 CylinderConclusion SignedCharacter StripDerivative StripEdges
+StripDerivative	18.5 CylinderConclusion ProjectedFrames StripSetting ThreePlane
+StripEdges	20.4 20.6 20.7 20.8 20.9 21.2 AngularIntegrals StripSampling StripSetting
+StripLocal	StripSetting
+StripSampling	18.6 20.4 20.7 20.8 20.9 AngularFrames AngularLimit StripDerivative StripSetting
+StripSetting	19.1 9.11 AngularLimit FrameUnits
+SurfaceData	CircleInputs FrameUnits
+SurfaceFields	CanonicalBase
+SurfaceInputs	10.2 11.1 18.5 18.6 AxialField LimitFacts ProjectedFrames TensorLimit ThreePlane WeakFrames
+SweepCells	SweepDensity SweepObstruction TensorLimit
+SweepDensity	11.1 LimitFacts SweepUnits
+SweepObstruction	SweepUnits Text-17.1
+SweepUnits	FrameUnits
+TangentRestriction	14.5 LimitFacts
+TargetApplication	25.7 Q.1 Q.2
+TargetOverview	-
+TargetSetup	-
+Targets-Q	25.7 Q.2 TargetApplication
+TauCompact	1.2 1.3
+TensorLimit	-
+TestsOverview	-
+Text-11.1	DensitySetting
+Text-11.2	DensitySetting EntropyData
+Text-13.1	LastSetup
+Text-14.1	FiveSetting
+Text-14.2	FiveSetting Text-14.1
+Text-15.1	FivePeriodData
+Text-16.1	CylinderUnits
+Text-17.1	SweepUnits
+Text-18.1	WeakFrames
+Text-19.1	SurfaceData
+Text-2.6	CoreData
+Text-24.2	OriginalUnits
+Text-5.1	KahlerData
+Text-7.1	CubicData
+Text-8.1	MetricNormalization
+Text-9.2	LengthNotation
+Text-R.2	PrimeSetup
+Text-S.1	MapSetup
+ThirdLattice	New-Hodge3 WallFacts
+ThreePlane	HeatBounds NormalBlock ProjectedFrames Text-18.1 WeakFrames
+Torsor	Q.3 SurfaceFields
+TraceSetup	13.5 AngularFrames AngularSetup
+TransferSetup	-
+TranslateObservation	MovingOpen S.1 S.11 S.7 S.8
+Truncation	AngularFrames
+Tube	LimitSetup Text-7.1
+TwoCopies	2.7 NefSetup
+Valuations	CanonicalBase Q.3
+VariationData	WeakFrames
+VolumeRatio	RicciConstants
+WallFacts	CoreData
+WeakFrames	ProjectedFrames
+Weight	5.5
+WeightedEdge	5.6 Weight
+ZariskiData	CoreData
+ZeroDefect	ProjectedAlgebra

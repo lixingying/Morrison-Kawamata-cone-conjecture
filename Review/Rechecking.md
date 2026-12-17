@@ -1,135 +1,187 @@
-# Mathematical review of the combined threefold manuscript
+# Reviewing the three articles
 
-The first source snapshot on `audit_1216` is the exact typeset manuscript of
-`7f117c0a5c33e1a7d66ed2d0ce2877bf9388452d`. That initial build has 215 pages.
-Its SHA-256 is `de5a1c11dca6c6567fa0e5d250da1d6fd850eacbdf8e58a26fc52005c8e95ddf`.
-No verdict is inherited from the 190-page audit or another branch.
-A pass is a reviewer's recorded mathematical judgment. The checks here do
-not establish the conjecture. AI review is identified as such in the journal.
+The unit of review is an argument in a printed article. All three
+articles share a [dependency graph](Articles/Direct.tsv) and a new
+[decision journal](Articles/ReviewLog.jsonl). The journal starts with
+source registrations only. No judgment was carried over from the former
+volume or a preliminary comparison.
 
-The [16 December checkpoint](Revision.md#combined-volume-review-on-16-december-2026)
-records the 224-page revision and the scope of the three completed rounds.
+The [December 17 article review](Articles/Reviewer-E.md) explains both
+text changes and the disposition of Reviewer E's comments. The
+[impact table](Articles/Reviewer-E-Impact.tsv) links every affected
+argument to its decisions in the journal.
 
-For the [17 December revision](Reviewer-D.md), run
-`python3 Review/recheck.py --batch 2833` for the scope of the repair
-and `python3 Review/recheck.py --check-batch 2937` for the full fourth
-round. The [impact table](Reviewer-D-Impact.tsv) preserves both sets of
-decisions. Its `journal_line` and `round_4_line` are one-based line
-numbers in [ReviewLog.jsonl](ReviewLog.jsonl). Batch numbers exclude
-graph snapshots and therefore differ from journal line numbers.
+The controls check attribution, versions, chronology and the presence of
+reasons. A reviewer must still identify implicit dependencies, test each
+hypothesis and justify each transition. AI assessments are identified in
+the journal. A complete register cannot certify the conjecture.
 
-## What is checked
+## Undated drafts
 
-The reader shows printed citations. The [audit](check_passages.py) follows
-uses of results in the generated volume, including unnumbered arguments.
-Edges run from a conclusion to a premise. The baseline covers 183 numbered
-results, 204 passages, 10 statement-only inputs and three applications.
-Always run the tools for the counts on the current text.
+At `44e433c`, batch 1754 had current decisions for all 417 arguments.
+The edit at `38602c7` removed the date from each title and the two references
+to the main paper, and shortened the disclosure by one sentence. The generated
+LaTeX between `\begin{document}` and the bibliography was byte-identical in
+each comparison. All 596 argument blocks, 1,526 direct dependencies,
+1,148 references and 323 external citation occurrences matched after
+accounting for line shifts. The printed labels and citation numbers agreed.
 
-* [Passages.tsv](Passages.tsv) partitions prose between statements and proofs
-  by literal markers. A record is attached to the next result, its proof
-  (prefix `p`), or the end of a chapter. The start of a second passage must
-  be unique in that gap. Seven distributed proofs have explicit conclusion
-  nodes. A guide does not supply an inference. An observation is checked
-  even if unused.
-* [ReferenceRoles.tsv](ReferenceRoles.tsv) assigns section uses and special
-  cases, with counts. A `Text-` node contains the formulation only. For
-  example the metric hypotheses in (7.1) enter Lemma 7.4 regardless of
-  whether Theorem 7.1 holds. The trace identity in 11.1 is proved before
-  the entropy calculation, which in turn supplies the upper mass estimate.
-  The common proof in Q is split at the conditional use of the simply
-  connected cover. The application nodes combine the smooth assertion
-  with R, S or Q. A successful specialization check cannot validate the
-  shared smooth premise.
-* [Uses.tsv](Uses.tsv) supplements specific unprinted uses. Its locations
-  use the printed section numbers from the combined contents. The location
-  check follows the consumer's statement, delayed proof and prose. For a
-  distributed proof, a use can be located at the direct input supplying that
-  part of the proof in the same chapter. For example 5.7 in §5.6 supplies
-  the weighted estimate claimed in 5.1. Matching the location only checks
-  where to read the argument. The
-  [reader links](../Website/reading.tsv) distinguish a use, a route via
-  prose, an application and a guide. The projection to numbered results
-  must preserve reachability. [Direct.tsv](Direct.tsv) separately fixes
-  **every direct edge**. Compare a proposed replacement with this file
-  before accepting a graph change, even if the closure is unchanged.
-* Printed external citations are indexed by occurrence and owner. Verify
-  the actual source, edition, locus and hypotheses, distinguishing a
-  motivation or historical comparison from an indispensable premise.
-  Each entry and its locators are hashed for every citing passage. Empty
-  separator lines between bibliography items do not count as shared text.
-  A change to nonblank material outside the items still affects every node.
-  Record implicit results and nontrivial transitions too. If a necessary
-  reference or applicability check cannot be substantiated, keep it open.
-  Include relevant computations, restrictions and limit orders in the note.
+The next edit revised the three abstracts, expanded the disclosure and
+put the Gmail address first. Compared with `38602c7`, only the abstract
+portions of `Claim`, `MapSetup` and `TargetSetup` changed among the 596
+blocks. In each generated article the source after `\end{abstract}` was
+byte-identical. All references, citation numbers and dependencies matched.
 
-## Reproduce the current review
+The independent AI reviews described by the author are distinct from
+the [three rounds recorded by Codex](Articles/Reviewer-E.md). The count
+of 77 covers the [arguments affected by the changes in Sections 18 and
+24](Articles/Reviewer-E-Impact.tsv) across all three papers.
 
-Run from the repository root after the [draft build](../BUILD.md).
+The root PDF and reader now record the undated editorial checkpoint.
+Rebuilding `44e433c` on `paper_1217` and comparing all three articles confirmed
+that the generated LaTeX from the end of each abstract to the start of
+its bibliography is byte-identical. Only the three abstract passages
+listed above changed among the 596 blocks. All 1,526 dependencies, 789
+labels, 1,148 references and 323 external citation occurrences agree
+after accounting for line shifts.
+
+The shared preamble enters every version hash. The undated printings
+therefore show 417 stale decisions. This comparison neither transfers
+verdicts nor starts a new review round. The release check still requires
+a fresh review. The previous reviewed root files remain at `e6ea45c` on
+`paper_1217`.
+
+## Rebuild and examine a claim
+
+Run these commands at the repository root after installing the
+[build dependencies](../BUILD.md).
 
 ```sh
-python3 Review/check_passages.py
-python3 Review/check_passages.py --order > Complete/build/Passage-Order.tsv
-python3 Review/check_passages.py --references > Complete/build/Internal-References.tsv
-python3 Review/check_passages.py --citations > Complete/build/External-Citations.tsv
-python3 Review/check_routes.py --order > Complete/build/Proof-Order.tsv
-python3 Review/check_routes.py --edges > Complete/build/Proof-Edges.tsv
-python3 Review/check_passages.py --needs Pairs-R
-python3 Review/check_passages.py --impact 7.19
-python3 Review/check_passages.py --source GT
-python3 -m unittest discover -s Review -p 'test_*.py'
+python3 Papers/build.py
+python3 Review/articles.py
+python3 Review/articles.py --order > Papers/build/Order.tsv
+python3 Review/articles.py --edges > Papers/build/Edges.tsv
+python3 Review/articles.py --references > Papers/build/References.tsv
+python3 Review/articles.py --citations > Papers/build/Citations.tsv
+python3 Review/articles.py --source GT
+python3 Review/articles.py --needs Pairs-R
+python3 Review/articles.py --impact PlaneIndependence
 python3 Review/recheck.py --export
+python3 Review/recheck.py --show 18.4
 python3 Review/recheck.py --ready
-python3 Review/recheck.py --check 25.7
-python3 Review/recheck.py --check-final
+python3 -m unittest discover -s Review -p 'test_*.py'
 ```
 
-The final two commands fail while their requirements are unmet. Local
-`Review-Status.tsv`, `Review-Queue.tsv`, `Review-Batches.tsv` and
-`Review-Record.md` are generated under `Complete/build`. Git tracks
-[the full journal](ReviewLog.jsonl), including expired decisions and
-the requirements in force for each change. Each edit batch covers the
-union of the old and new downstream closures. Retired results are displayed
-separately and receive no pass. A deletion requires an explicit review of
-the change in scope.
+The draft build exports `Review-Status.tsv`, `Review-Queue.tsv`,
+`Review-Batches.tsv` and `Review-Record.md` under `Papers/build`.
+These are local views. Read the journal for the earlier verdicts and their
+exact versions. The two older graph commands now invoke `articles.py`.
 
-## Correcting the manuscript
+## Ownership of the text
 
-1. Inspect `python3 Review/recheck.py --show KEY`. Independently read
-   the surrounding text, all uses and original sources. A short note
-   must explain why every direct premise applies. Use a separate reason
-   for every cited source occurrence. Check all occurrences of a repeated
-   internal premise. Record a gap or reopen a judgment as soon as it
-   stops justifying an inference.
-2. Obtain a blank record with
-   `python3 Review/recheck.py --template KEY > Complete/build/note.json`.
-   Fill in the statement, argument, reviewer, ISO date, verdict
-   (`pass`, `gap` or `reopen`), inputs and sources. Then run
-   `python3 Review/recheck.py --record Complete/build/note.json`.
-   Each record binds to the previous decision and the current versions
-   of all premises. Passing a blocked node is rejected.
-3. Correct the original source. Rebuild. A changed partition or dependence
-   may stop the audit after TeX compilation. Update the mapping and compare
-   `python3 Review/check_passages.py --propose` with `Review/Direct.tsv`.
-   Review the diff, update the pin if justified, rebuild and inspect
-   `python3 Review/recheck.py --changes`. Record the new versions with
-   `python3 Review/recheck.py --sync`. This grants no passes. Commit
-   the source, graph and registration together. A registered textual
-   revert still creates a new revision.
-4. Recheck every affected node, prerequisites first. Changing even one
-   judgment expires all dependent passes. Run
-   `python3 Review/recheck.py --batch N` and
-   `python3 Review/recheck.py --check-batch N` for each affected scope.
-   Repeat until `python3 Review/recheck.py --check` succeeds globally.
-5. Start a fresh review of the entire repaired text with
-   `python3 Review/recheck.py --advance`. This requires a complete
-   current review and reopens every node. Review each argument again in
-   topological order. Any further correction requires a new full round
-   after its downstream rechecks. Require `--check-final` before considering
-   proof changes from `short_1215`. Evaluate each change on its merits,
-   recheck its full impact and retain the last verified baseline.
+* [Blocks](Articles/Blocks.tsv) assigns every statement, proof and passage
+  in the three generated LaTeX files. The initial map has 184 statements,
+  179 proof environments and 208 passages. Seven results have distributed
+  proofs. Two proofs of a result are both checked. The conditional
+  paragraph in the shared proof in Q belongs only to Q.2. Four arguments
+  within longer blocks, 18 formulations and three application passages
+  have additional owners. A formulation supplies hypotheses only. For
+  instance Lemma 7.4 uses the setting of 7.1 without assuming its conclusion.
+  The nef reduction in §2, change of volume in §8, rank estimate in §13
+  and coordinate comparison in §24 have separate inputs for their
+  respective statements. Changing a hypothesis
+  reopens those steps, while changing just the subsequent proof leaves
+  their assumptions intact.
+* Main keys R.n denote 26.n. Pairs-R is the printed Theorem A and its
+  proof. S.3 and Q.2 retain their hypotheses. Pairs-S and Targets-Q
+  check their applications with the smooth case supplied. No part of the
+  main proof depends on a companion paper.
+* [References](Articles/References.tsv) identifies the owner, target,
+  function and multiplicity of each printed internal reference. The
+  [cross-article table](Articles/Cross.tsv) handles numbered references to
+  the main paper. A guide, hypothesis or explicit exclusion is distinguished
+  from an application. Exterior sources are indexed by occurrence, including
+  repeated occurrences and shared proofs. The preliminary
+  [source locators](Articles/Source-Locators.tsv) are reading aids only.
+  Record a fresh assessment of each use in the journal, including the
+  hypotheses and the actual conclusion used.
+* The initial [direct list](Articles/Direct.tsv) gives the prerequisites
+  of each consumer, including direct uses already reachable by longer
+  paths. The [retirements](Articles/Retired.tsv) remove three editorial
+  notes. The [supplement](Articles/Supplement.tsv) records six additional
+  nodes and 31 links from the separate reading of `10fec9e`.
+  [Changes](Articles/Changes.tsv) gives the reasons for subsequent edits.
+  Check proposals against the source in both directions. Every substantive
+  use needs a premise even if it has no printed reference.
+* [Snapshot](../Papers/snapshot.py) requires that the printed TeX agree
+  byte for byte with freshly expanded sources and validates the PDF,
+  label files and main contents against the same build. Page shifts alone
+  need no new judgments. [Article fingerprints](articles.py) include the
+  article preamble and shared macros, each assigned text, statement,
+  proof and obligation, the roles and destinations of references and
+  each cited bibliography entry. They distinguish the same macro name in
+  different articles. Edits to shared definitions may invalidate a whole
+  article and its consumers.
 
-The controls enforce coverage of the recorded graph, chronology and
-nonempty evidence. They cannot recognize a mistaken mathematical argument,
-a false citation, a missing implicit dependency or a superficial note.
-Do not infer correctness from successful builds, test counts or a DAG.
+## Recording and correcting an argument
+
+1. Inspect the text and all its direct premises in proof order. Check
+   repeated uses, quantifiers, conventions and the original sources.
+   Obtain a template with
+   `python3 Review/recheck.py --template KEY > Papers/build/note.json`.
+   Fill in reviewer, ISO date, verdict (`pass`, `gap` or `reopen`),
+   statement, argument, and one reason for each input and source.
+   Append with `python3 Review/recheck.py --record Papers/build/note.json`.
+   The optional `--record-many FILE` takes individually completed,
+   versioned JSON lines in prerequisite order. The entire submission is
+   replayed before any line is written. Missing premises, expired versions
+   and passes with open dependencies are rejected.
+2. Record a gap or reopen a judgment promptly. Any new verdict, even a
+   reassessment with no textual change, expires downstream decisions.
+   Correct the mathematical source and rebuild. For new passages or uses
+   update the maps. For a changed edge explain the edit in
+   `Articles/Changes.tsv`, compare `python3 Review/articles.py --propose`
+   with `Review/Articles/Direct.tsv` and update that file after review.
+   A malformed or incompletely mapped edition stops the check.
+3. Run `python3 Review/recheck.py --changes` before registration.
+   Run `python3 Review/recheck.py --sync` and commit the changed text,
+   maps and registration together. This step grants no passes. Registering
+   a revert also creates a fresh local revision. The journal records
+   the old and new impact together for every edit. Removed conclusions
+   receive no credit.
+4. Inspect `python3 Review/recheck.py --batch N`. Recheck every surviving
+   member of the batch, including all affected downstream applications.
+   Require `python3 Review/recheck.py --check-batch N` and then
+   `python3 Review/recheck.py --check`. A scoped `--check 25.7` covers
+   only that result and its prerequisites.
+5. Once all current nodes have passed, use
+   `python3 Review/recheck.py --advance` to reopen every node for a new
+   reading. A fresh round on unchanged text is required for
+   `python3 Review/recheck.py --check-final`, milestone builds and
+   distribution archives. A further edit requires its own downstream
+   checks followed by another complete round. Keep draft outputs local.
+
+After a full review, run `python3 Review/check_article_release.py` to
+test the release check in an isolated copy. The test strengthens a
+hypothesis of Lemma 20.9 while preserving all citation, reference and
+dependency tables. It independently computes the downstream set,
+checks that every affected verdict expires and verifies that the attempted
+milestone leaves both root files and the journal untouched.
+
+The [identity scripts](Articles/identities) check selected algebraic and
+scalar computations with the Python standard library. They do not establish
+the geometric hypotheses, convergence arguments or external theorems.
+
+## Earlier records
+
+The [original journal](ReviewLog.jsonl), [direct graph](Direct.tsv),
+[passages](Passages.tsv), [reference roles](ReferenceRoles.tsv) and
+[implicit uses](Uses.tsv) belong to the former combined manuscript. Its
+first reviewed printing was the 215-page `7f117c0` on `audit_1216`.
+The [December 16 record](Revision.md#combined-volume-review-on-16-december-2026)
+covers the 224-page revision. For the [December 17 revision](Reviewer-D.md)
+the [impact table](Reviewer-D-Impact.tsv) lists the edit batch 2833 and
+the fourth round 2937. Its fields identify one-based lines in the
+original journal. Batch numbers exclude graph snapshots. The last
+combined printing and its historical tools remain at `threefolds-226`.
+No build of that volume is needed for these articles.

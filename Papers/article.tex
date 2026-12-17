@@ -1,0 +1,93 @@
+% Common format for the three articles. Each generated main.tex is self-contained.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=@@HEIGHT@@in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,needspace,booktabs,tabularx}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark,xcolor}
+\definecolor{projectblue}{HTML}{1E5276}
+\bookmarksetup{depth=3}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newcommand{\repositoryurl}{@@REPOSITORY@@}
+\hypersetup{pdftitle={@@TITLE@@},pdfauthor={@@AUTHOR@@},pdflang=en,
+  pdfsubject={@@SUBJECT@@},pdfkeywords={@@KEYWORDS@@}}
+\title[@@SHORT@@]{\large @@TITLE@@}
+\author{@@AUTHOR@@}
+\address{@@AFFILIATION@@}
+\email{@@EMAILS@@}
+\renewcommand{\emailaddrname}{\textit{Email addresses}}
+\date{}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.1}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\makeatletter
+\let\amssettitle\@settitle
+\renewcommand{\@settitle}{\global\topskip18pt\relax\amssettitle}
+\g@addto@macro\@maketitle{\vskip-10pt}
+\renewcommand{\@setauthors}{\begin{center}
+  \normalfont\normalsize\authors\par
+\end{center}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+  {.5\baselineskip plus .2\baselineskip minus .1\baselineskip}%
+  {-.5em}{\normalfont\bfseries\boldmath}}
+\renewcommand{\subsection}{\Needspace{7\baselineskip}%
+  \@startsection{subsection}{2}{\z@}%
+  {.72\baselineskip plus .3\baselineskip minus .1\baselineskip}%
+  {.24\baselineskip}{\normalfont\bfseries}}
+\newcommand{\roomforstatement}{\if@nobreak\else\Needspace{@@LINES@@\baselineskip}\fi}
+\renewcommand{\thepart}{\Roman{part}}
+\renewcommand{\part}[1]{\Needspace{14\baselineskip}%
+  \@startsection{part}{0}{\z@}{1.8\baselineskip plus .4\baselineskip}%
+  {.65\baselineskip}{\normalfont\large\bfseries\centering}{#1}%
+  \markboth{\shorttitle}{Part \thepart.\enspace #1}}
+\def\l@part{\@tocline{-1}{6pt}{0pt}{0pt}{\bfseries}}
+\def\tocpart#1#2#3{\makebox[5.8em][l]{#1~#2.}#3}
+\def\l@section{\@tocline{1}{.6pt}{1.1em}{}{}}
+
+\newcommand{\papertitle}{%
+  \begingroup\let\uppercasenonmath\@gobble
+  \maketitle\markboth{\shorttitle}{\shorttitle}\endgroup}
+\makeatother
+\newtheorem{theorem}{Theorem}@@COUNTER@@
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\AddToHook{env/theorem/before}{\roomforstatement}
+\AddToHook{env/lemma/before}{\roomforstatement}
+\AddToHook{env/proposition/before}{\roomforstatement}
+\AddToHook{env/corollary/before}{\roomforstatement}
+% A proof may start far from its statement. Anchor its heading on the printed page.
+\newcounter{proofnumber}
+\NewCommandCopy{\amsproof}{\proof}
+\renewcommand{\proof}[1][\proofname]{%
+  \stepcounter{proofnumber}%
+  \amsproof[\hypertarget{proof.\arabic{proofnumber}}{}#1]}
+% The unnumbered disclosure follows the last proof in each article.
+\AddToHook{env/thebibliography/before}{%
+  \bookmarksetup{startatroot}%
+  @@LASTLINE@@%
+  \section*{@@REVIEWTITLE@@}
+  \begingroup\bibliofont\hyphenpenalty=10000\relax
+  @@REVIEWTEXT@@\par\endgroup}
+@@DEFINITIONS@@
+\begin{document}
+\begin{abstract}
+@@ABSTRACT@@
+\end{abstract}
+\papertitle
+
+@@BODY@@
+
+@@REFERENCES@@
+\end{document}

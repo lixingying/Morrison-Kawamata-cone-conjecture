@@ -1,0 +1,24 @@
+action	input	consumer	why
+drop	S.2	SpecializationGuide	The introduction of the main article now describes the prime-degree proof only.
+drop	SpecializationGuide	Pairs-S	The optional application of S.3 uses the smooth result directly without the main introduction's guide to the degree method.
+drop	R.11	SpecializationGuide	The revised guide summarizes 26.1 rather than invoking the conditional step in 26.11 independently.
+drop	R.6	SpecializationGuide	Common opens are internal to the specialization proof and are not used in this paragraph.
+drop	R.5	SpecializationGuide	The passage summarizes the uniform conclusion of the lifting argument through 26.2.
+add	R.2	SpecializationGuide	The guide describes the single-smoothing comparison of prime degrees.
+add	R.1	SpecializationGuide	The last sentence locates the conditional reduction to smooth simply connected threefolds.
+add	R.9	SpecializationGuide	The degree criterion identified in the introduction is 26.9.
+add	R.10	SpecializationGuide	Finite quotient descent here refers to the assertion on effective cones in 26.10.
+add	AngularLimit	New-SecondCircle	The two-axis proof invokes the normalization and angular-frame setup in Section 20.2.
+add	StripSampling	New-SecondCircle	The local version samples geodesics in product strips and uses the corresponding collar.
+add	10.3	New-ScaleSelection	The circle patches compare gradient components as in the last part of 10.3.
+add	10.2	18.4	Integration by parts against a lifted test needs the gradient convergence of the resolvent lifts.
+add	FrameUnits	ProductTests	The measured product passage takes m_i from the Ricci-flat, unit-ball-normalized approximating sequence. The lattice inequalities play no role here.
+add	FrameUnits	LiftLocality	The last sentence uses h_i for tensor contractions and m_i for local integrals. Changes to either convention must reopen the cutoff comparison.
+add	LastSetup	Text-13.1	The rank hypothesis is imposed at a regular point with the mean Gram normalization of Section 13.1.
+add	Text-13.1	LastEstimates	The initial positive minor after reordering uses the assumed rank at least d minus one. It does not use the conclusion that the rank is d.
+add	OriginalUnits	Text-24.2	The ranges of centers, intervals of intermediate scales and lattice hypotheses belong to the fixed-volume setting of Section 24.
+add	Text-24.2	PlaneIndependence	The coordinate comparison specifies the four limiting directions and the quantifiers over scales in the statement of Theorem 24.2. The proof of the theorem is not a premise.
+add	CoreData	Text-2.6	Proposition 2.6 specifies the nef Cartier divisor in the smooth simply connected setting. Only the hypotheses are imported.
+add	Text-2.6	NefSetup	The reduction preceding Lemma 2.7 uses that L is nef and Cartier. It is part of the argument for semiampleness.
+add	MetricNormalization	Text-8.1	The diameter and cubic bounds in Theorem 8.1 use the metric and cohomology conventions of Section 8.
+add	Text-8.1	NerveScaling	The change of scale from Theorem 8.1 to Theorem 7.1 uses the fixed positive volume together with the uniform bounds. It does not use the rational approximation conclusion.

@@ -2,14 +2,14 @@
 import argparse
 import base64
 import hashlib
+from html import escape
 import json
 import re
 import subprocess
 import zipfile
-from html import unescape
-from pypdf import PdfReader
-import pypdfium2 as pdfium
-from edition import HOME, ROOT, TEX, PDF, HTML, check, read_edition, rows, tex, anchors
+from edition import HOME, check
+from paper import PDF, HTML, read_paper
+from Papers.manuscripts import AFFILIATION, EMAILS, REPOSITORY
 
 MODULES = HOME / "node_modules"
 KATEX = MODULES / "katex"
@@ -38,42 +38,16 @@ def styles():
     return css + "\n" + (HOME / "style.css").read_text()
 
 
-def page_numbers(chapters, locations):
-    """Match exact destinations and proof openings to physical PDF pages.
-
-    A delayed proof can start many pages after its statement. The LaTeX
-    proof environment has no bookmark, so match its typeset heading in
-    reading order and stop if even one title differs.
-    """
-    reader = PdfReader(PDF)
-    destinations = reader.named_destinations
-    pages = {dest: reader.get_destination_page_number(destinations[dest]) + 1
-             for dest in locations if dest in destinations}
-    pages["route"] = reader.get_destination_page_number(destinations["chapter*.1"]) + 1
-    headings = []
-    for chapter in chapters.values():
-        headings.extend(re.findall(r'<section class="proof" id="([^"]+)"><div class="proof-title">(.*?)</div>',
-                                   chapter["html"]))
-    physical = []
-    with pdfium.PdfDocument(str(PDF)) as pdf:
-        for i, page in enumerate(pdf, 1):
-            lines = page.get_textpage().get_text_bounded().splitlines()
-            for line in lines:
-                if line.startswith(("Proof.", "Proof of ", "Proof from ", "Conclusion of ",
-                                    "Conclusion for ", "Completion of ")):
-                    physical.append((i, " ".join(line.split())))
-    check(len(headings) == len(physical), ("Proof heading count", len(headings), len(physical)))
-    for (key, html), (number, line) in zip(headings, physical):
-        title = " ".join(unescape(re.sub(r"<[^>]*>", "", html)).split()) + "."
-        check(line.startswith(title), ("Proof heading", number, key, title, line[:70]))
-        pages[key] = number
+def page_numbers(edition, locations):
+    """Use exact PDF destinations, including the separately anchored proof headings."""
+    pages = {k:edition.dest[k] for k in locations if k in edition.dest}
+    pages["route"] = edition.dest[edition.labels["ch:route"][2]]
     check(set(pages) == set(locations), ("PDF targets missing", set(locations) - set(pages)))
-    check(all(1 <= p <= len(reader.pages) for p in pages.values()), "Out of range page number")
-    print(f"Matched {len(pages)} anchors to PDF pages, including {len(headings)} proof openings.")
+    print(f"Matched {len(pages)} reader anchors to PDF pages.")
     return pages
 
 
-def verify(data):
+def verify(data, edition):
     chapters = data["chapters"]
     results = data["nodes"]
     locations = {}
@@ -85,7 +59,11 @@ def verify(data):
             excerpts[match[1]] = set(re.findall(r'href="#read/([^"]+)"', match[2]))
     for key, chapter in chapters.items():
         content = chapter["html"]
-        for dest in [chapter["dest"], *re.findall(r' id="([^"]+)"', content)]:
+        part = chapter.get("part")
+        header = [chapter["dest"]]
+        if part and part["first"] == key:
+            header.append(part["dest"])
+        for dest in [*header, *re.findall(r' id="([^"]+)"', content)]:
             check(dest not in locations, ("Duplicate anchor", dest))
             locations[dest] = key
         links.extend(re.findall(r'href="#read/([^"]+)"', content))
@@ -94,16 +72,16 @@ def verify(data):
         check(not re.search(r"\\[A-Za-z]|(?:\ue000|\ue002)", content), ("Markup leak", key))
     for target in links:
         check(target in locations, ("Missing anchor", target))
-    labels, bib, _ = anchors()
-    check(all(d in locations or d == "chapter*.1" for _, _, d in labels.values()), "Unmapped label")
+    labels, bib = edition.labels, edition.bib
+    check(all(d in locations or d == labels["ch:route"][2] for _, _, d in labels.values()), "Unmapped label")
     check(all(("cite." + k) in locations for k in bib), "Unmapped reference")
     for k, result in results.items():
         check(locations["theorem." + k] == result["ch"], ("Misplaced result", k))
         check(result["proofs"] or result.get("start"), ("Missing proof route", k))
         for dest in result["proofs"] + ([result["start"]] if "start" in result else []):
-            check(locations[dest] == result["ch"], (k, dest))
+            check(locations[dest] == ("26" if k == "A" else result["ch"]), (k, dest))
         for other, (source, target) in result["uses"].items():
-            check(locations[source] == result["ch"] and locations[target] == results[other]["ch"],
+            check(source in ["theorem." + k, *result["proofs"]] and locations[target] == results[other]["ch"],
                   ("Citation location", k, other))
             check(target in excerpts[source], ("No link at evidence location", source, target))
     pairs = set()
@@ -119,10 +97,13 @@ def verify(data):
         if result["uses"]:
             touched.update([key, *result["uses"]])
     check(touched == set(results), ("Unconnected results", set(results) - touched))
-    for module in data["lean"]:
-        check(module["result"] in results and module["source"].strip(), module["module"])
     data["locations"] = locations
-    data["pagesAt"] = page_numbers(chapters, locations)
+    data["pagesAt"] = page_numbers(edition, locations)
+    for part in edition.parts:
+        check(locations[part["dest"]] == part["first"] and
+              data["pagesAt"][part["dest"]] == part["page"], ("Part mismatch",part["number"]))
+        check('href="#read/'+part["dest"]+'"' in chapters["0"]["html"],
+              ("Missing link in the introduction",part["number"]))
     for node in results.values():
         check(data["pagesAt"]["theorem." + node["id"]] == node["page"], node["id"])
     print(f"{len(chapters)} reading sections, {len(locations)} anchors, {len(links)} links, "
@@ -132,26 +113,15 @@ def verify(data):
 
 
 def contents():
-    check(PDF.is_file(), "Run python3 Complete/build.py first")
-    chapters, nodes = read_edition()
-    date = re.search(r"\\newcommand\{\\editiondate\}\{([^}]+)\}", tex("volume"))[1]
-    aux = (TEX / (PDF.stem + ".aux")).read_text()
-    pages = int(re.search(r"\\@abspage@last\{(\d+)\}", aux)[1])
-    lean = rows("lean.tsv")
-    modules = {row["module"] for row in lean}
-    check(len(modules) == len(lean), "Repeated Lean source")
-    for row in lean:
-        row["source"] = (ROOT / "Review" / (row["module"] + ".lean")).read_text()
-        imports = re.findall(r"^import (\w+)\s*$", row["source"], re.M)
-        row["imports"] = [name for name in imports if name != "Mathlib"]
-        check(set(row["imports"]) <= modules, ("Missing Lean companion", row["module"]))
-    data = dict(chapters=chapters, nodes=nodes, reading=rows("reading.tsv"),
+    check(PDF.is_file(), "Run python3 Papers/build.py first")
+    edition, chapters, nodes, reading = read_paper()
+    data = dict(chapters=chapters, nodes=nodes, reading=reading, order=list(chapters),
                 pdf=PDF.name, sha256=hashlib.sha256(PDF.read_bytes()).hexdigest(),
-                date=date, pages=pages, lean=lean,
-                toolchain=(ROOT / "Review/lean-toolchain").read_text().strip(),
+                pages=edition.pages, author=edition.reader.metadata.author,
+                affiliation=AFFILIATION, emails=EMAILS, repository=REPOSITORY,
                 licenses={p.name: (p / "LICENSE").read_text() for p in
                           (KATEX, FONTS / "inter", FONTS / "source-serif-4")})
-    verify(data)
+    verify(data, edition)
     return data
 
 
@@ -168,7 +138,8 @@ def main():
     # No remote source maps, network requests or absolute file system paths.
     katex = re.sub(r"(?m)^//# sourceMappingURL=.*", "", katex)
     payload = json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c")
-    for token, value in [("CSS", styles()), ("KATEX", katex), ("MAP", (HOME / "map.js").read_text()),
+    for token, value in [("AUTHOR", escape(data["author"])), ("AFFILIATION", escape(data["affiliation"])),
+                         ("CSS", styles()), ("KATEX", katex), ("MAP", (HOME / "map.js").read_text()),
                          ("APP", (HOME / "app.js").read_text()), ("EDITION", payload)]:
         check(text.count("@@" + token + "@@") == 1, token)
         check("</script" not in value.lower(), ("Unescaped script closing tag", token))
@@ -180,7 +151,9 @@ def main():
         HTML.write_text(text)
     print(f"{HTML} · {HTML.stat().st_size:,} bytes · {data['pages']} pages · PDF SHA-256 {data['sha256']}")
     if opts.zip:
-        with zipfile.ZipFile(ROOT / "Threefold-Reading-Edition.zip", "w", zipfile.ZIP_DEFLATED) as archive:
+        import sys
+        subprocess.run([sys.executable, "Review/recheck.py", "--check-final"], cwd=HOME.parent, check=True)
+        with zipfile.ZipFile(HTML.parent / "Threefold-Reading-Edition.zip", "w", zipfile.ZIP_DEFLATED) as archive:
             for path in [HTML, PDF]:
                 archive.write(path, path.name)
 

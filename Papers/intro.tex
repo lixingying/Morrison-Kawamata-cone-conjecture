@@ -1,0 +1,49 @@
+\section*{Introduction}\label{ch:route}
+A flop identifies the numerical divisor spaces of two minimal models by strict transform. A class that is ample on one model can fail to be nef on the other. The resulting nef chambers lie in the closed movable cone. For a Calabi--Yau threefold the Morrison--Kawamata cone conjecture predicts rational polyhedral fundamental domains on the effective parts of the nef and movable cones.
+
+Morrison formulated the conjecture for the K\"ahler cone and its birational extension in connection with mirror symmetry \cite{Morrison93,Morrison94}. Kawamata studied the relative cones of Calabi--Yau fiber spaces \cite{arXiv-alg-geom-9701006}. Totaro proved the conjecture for klt Calabi--Yau surface pairs \cite{Totaro}. We consider the absolute case in dimension three.
+
+In $N^1(X)_{\mathbb R}$ let $\operatorname{Eff}(X)$ denote the cone of finite nonnegative real combinations of effective divisor classes and $\overline{\operatorname{Mov}}(X)$ the closed movable cone. A pseudo-automorphism is a birational self-map that is an isomorphism in codimension one. The groups below preserve the boundary with its coefficients.
+
+\begin{theorem}\label{main:theorem}
+Let $(X,\Delta)$ be a projective $\mathbb Q$-factorial klt threefold pair over $\mathbb C$. Suppose that $\Delta$ is an effective $\mathbb R$-divisor and $K_X+\Delta\equiv 0$. Each of the following actions admits a rational polyhedral fundamental domain.
+\[
+\begin{aligned}
+\operatorname{Aut}(X,\Delta)&\quad\text{on }\operatorname{Nef}(X)\cap\operatorname{Eff}(X),\\
+\operatorname{PsAut}(X,\Delta)&\quad\text{on }\overline{\operatorname{Mov}}(X)\cap\operatorname{Eff}(X),\\
+\operatorname{PsAut}(X,\Delta)&\quad\text{on }\operatorname{Eff}(X).
+\end{aligned}
+\]
+The translates cover the indicated cone. Translates by distinct elements of the numerical image of the group have disjoint interiors.
+\end{theorem}
+
+The distinction between the effective cone and its closure is essential here. By the results of Gachet, Lin, Stenger and Wang \cite[Theorems~1.4 and~6.1]{arXiv-2406.07307}, in dimension three the effective and effective movable assertions are equivalent and imply the effective nef assertion on the minimal models. We use this equivalence both in the smooth case and in the reduction to pairs.
+
+\paragraph{A minimum on the divisor lattice.}
+Fix a smooth simply connected projective threefold $Y$ with $K_Y\sim 0$. Identify the divisor lattices of its marked flop models by strict transform. For an ample real class $P$ of cube one on any such model set
+\[
+ b(P)=\min\{P^2E\mid 0\ne E\in N^1(Y)_{\mathbb Z}\cap\overline{\operatorname{Eff}(Y)}\}.
+\]
+We compute the intersection on the model carrying $P$. Theorem~\ref{dominant:th:threefold} bounds $b(P)$ by a constant depending only on $Y$, uniformly in the model and the choice of $P$.
+
+To see the role of the bound, consider the first point where a big ray meets the closed convex hull of the nonzero lattice points of the pseudo-effective cone. Under the bound on $b$, the point is a convex combination of at most $\dim N^1(Y)_{\mathbb R}$ lattice points of minimal height for a supporting functional. The supporting functional is a positive multiple of $P^2$ for a nef class $P$ of cube one on a marked model. The sum of the lattice points is big and has bounded degree with respect to $P$. Proposition~\ref{core:pr:compact} gives compactness modulo pseudo-automorphisms for these normalized classes $P$. After translation the lattice points on the supporting faces belong to a finite set. The cone they generate has translates covering the big cone. Effectivity of the lattice points identifies the rational hull of the pseudo-effective cone with the effective cone.
+
+Theorem~\ref{core:th:main} reduces the problem to three assertions. Part~\ref{part:I} treats effectivity and bounds the norm of a prime divisor in terms of its degree when $b$ is large. The third assertion requires a locally constant integral linear form $\alpha$ on the region where $b$ is large. At ample points its value on $P$ must be positive, and a positive lower bound for that value must yield a big integral class of bounded degree.
+
+Suppose that $b(P_i)\to\infty$. In Section~\ref{core:sec:drray} we perturb the starting classes slightly and move each degree functional $P_i^2$ in the direction $-\alpha(P_i)$ until the value of the integral form on the corresponding normalized class reaches a fixed small positive level. Integrality and the prime divisor estimate prevent an earlier exit from the region. After translation and passage to a subsequence, a single integral form cuts out a nonzero face of the pseudo-effective cone containing no nonzero lattice point. In Section~\ref{core:sec:drgroup} this face gives a nonempty compact set on which a continuous ratio can be increased at every point, a contradiction.
+
+\paragraph{An integral functional from the Ricci-flat metric.}
+Let $L$ be the diameter of the Ricci-flat K\"ahler metric in the class $P$. Its volume is $1/6$. Part~\ref{part:II} gives a rational approximation of bounded denominator when $L$ is bounded and $b(P)$ is large. This supplies a big integral class of bounded degree. Thus a sequence of ample classes with $b(P_i)\to\infty$ must have $L_i\to\infty$.
+
+In Part~\ref{part:III} we associate six lengths to the volumes of metric balls. Part~\ref{part:IV} treats limits of real dimensions five and four. In dimension three, Part~\ref{part:V} uses the heat kernel to study the vertical directions. Part~\ref{part:VI} combines the angular period estimates with these results to separate the fourth and fifth lengths. By Theorem~\ref{gap4:th:gap} there are scales $s_i$ with
+\[
+ \ell_{i,5}/s_i\longrightarrow 0,\qquad s_i/\ell_{i,4}\longrightarrow 0
+\]
+at which the rescaled geometry near a typical center approaches Euclidean four-space. In Part~\ref{part:VII} we pull back a compactly supported integral four-class in these coordinates and pair it with divisors. Write $\tau_i$ for the absolute value of its pairing with $P_i$. By Proposition~\ref{dominant:pr:dual},
+\[
+ 0<\tau_i,\qquad \tau_i^5 L_i^2\le C .
+\]
+A positive lower bound for $\tau_i$ therefore reduces the problem to the bounded diameter case. Theorem~\ref{dominant:th:common} identifies the classes up to sign at centers in a common component of large measure. Positivity fixes the sign, and Lemma~\ref{dominant:le:transport} identifies the linear forms across a flop.
+
+\paragraph{Specialization.}
+In Part~\ref{part:VIII} we replace lattice points by prime divisors. Let $X$ be a projective $\mathbb Q$-factorial terminal threefold with $K_X\sim 0$ and $H^1(X,\mathcal O_X)=0$. Fix one projective smoothing of $X$. A prime divisor on the geometric generic fiber specializes to an effective cycle, and at least one of its prime components has degree at most the total degree. Theorem~\ref{R:smooth:special} compares the least prime degrees on all marked small modifications of $X$ for normalized ample classes on rational rays, using the same smoothing. The degree criterion and descent under finite quotients yield Theorem~\ref{R:smooth:main}, which reduces Theorem~\ref{main:theorem} to the smooth simply connected case.

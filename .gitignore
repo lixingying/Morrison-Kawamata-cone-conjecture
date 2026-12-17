@@ -21,4 +21,5 @@ __pycache__/
 
 /Website/node_modules/
 /Complete/build/
+/Papers/build/
 .DS_Store

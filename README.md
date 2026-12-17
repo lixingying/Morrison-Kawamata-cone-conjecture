@@ -1,54 +1,83 @@
-# The cone conjecture in dimension three
+# The Morrison–Kawamata cone conjecture in dimension three
 
-This is a proposed argument for the absolute effective nef and effective movable conjectures for complex projective Q-factorial klt Calabi–Yau threefold pairs. Treat the new claims as research material for review. No external validation is implied.
+**Xingying Li**<br>
+Department of Artificial Intelligence, Westlake University, Hangzhou 310030, China<br>
+[xingyinglimath@gmail.com](mailto:xingyinglimath@gmail.com) · [lixingying@westlake.edu.cn](mailto:lixingying@westlake.edu.cn)
 
-## Audit of the combined volume
+[Read the paper](Morrison-Kawamata-Threefolds.pdf) · [Offline reader](Proof.html) · [Three articles and their dependencies](Papers/README.md) · [Build instructions](BUILD.md)
 
-The [17 December 2026 edition](Review/Revision.md) is tagged
-`threefolds-226`. The [226-page manuscript](Morrison-Kawamata-Threefolds.pdf)
-and [offline reader](Proof.html) are in the repository root. The
-[audit_1216 branch](https://github.com/lixingying/Morrison-Kawamata-cone-conjecture/tree/audit_1216)
-preserves the 166 review commits through `1cf522a`.
+The paper gives a proposed proof for complex projective ℚ-factorial klt
+Calabi–Yau threefold pairs with effective real boundary. Theorem A on
+page 1 states the effective nef, effective movable and effective cone
+assertions. The argument remains open to independent mathematical review.
 
-The [revision](Review/Reviewer-D.md) updates two references and proves
-the local chart and orientation used in Chapter 14.
-The [impact table](Review/Reviewer-D-Impact.tsv) gives the journal lines
-for both reviews of each of the 96 affected nodes. The subsequent
-whole-volume AI review at `a9187ff` covered all 410 nodes on unchanged
-text. See the [build instructions](BUILD.md) to reproduce this edition.
+## Reading the main paper
 
-The [16 December 2026 checkpoint](Review/Revision.md#combined-volume-review-on-16-december-2026)
-uses the mathematical sources and review journal at `7fdb5a5`. The 224-page
-manuscript retains its 15 December cover date. Three rounds of AI review
-are recorded. The final round covered all 407 nodes on unchanged text.
-Independent mathematical review remains necessary.
+The contents on page 3 and the PDF bookmarks group the paper into
+[eight parts](Papers/README.md#structure-of-the-main-article). Section 1
+and Parts I–VII treat smooth simply connected threefolds with trivial
+canonical bundle. Theorem 25.7 assembles the geometric estimates. Part VIII
+gives the reduction to this case for threefold pairs. The last proof on
+page 193 applies Theorems 25.7 and 26.1 to prove Theorem A.
 
-The [current review procedure](Review/Rechecking.md) starts from the exact
-manuscript at `7f117c0`. The [journal](Review/ReviewLog.jsonl) records
-review decisions, corrections and reopened arguments. Rebuild and run
-`python3 Review/recheck.py --export` for current coverage. The files at
-the repository root are the last milestone. Local drafts are generated in
-`Complete/build/`.
+The root PDF and reader match the undated [build](BUILD.md) of the main paper.
+The [editorial comparison](Review/Rechecking.md#undated-drafts) found no
+changes to the proofs or their dependencies. A fresh mathematical review
+of this printing remains outstanding.
 
-## Current edition
+*AI assistance and review* on page 193 describes how the author used
+OpenAI Codex (GPT-6.3 Astra)
+to develop the proofs and write the paper, and how GPT-6.3 Astra and Claude
+Opus 5.5 served as independent AI reviewers. Each paper links to this repository.
 
-Open [Proof.html](Proof.html) locally in a browser. The map, text, mathematics, search and seven Lean companions work offline. Keep [Morrison-Kawamata-Threefolds.pdf](Morrison-Kawamata-Threefolds.pdf) in the same directory for page links. These are the two files in the [portable edition](Threefold-Reading-Edition.zip) when built locally.
+Download the 196-page PDF and HTML to the same directory and open `Proof.html`
+in a browser. Select Theorem A or press `/` to search. The [map](Website/README.md)
+distinguishes recorded dependencies from citations in the paper. The text,
+formulas, index and map work offline. The [source register](Papers/Sources.md)
+records earlier work on the degree, period and descent arguments.
 
-Select a numbered result on the map or press `/` to search. Solid lines represent references in statements and identified proofs. Dashed lines are editorial reading links. See the [map conventions](Website/README.md) for the limits of this presentation.
+## Two separate papers
 
-Page 2 of the complete English manuscript gives the proposed statement and connects the four texts. Chapters 1–25 develop the smooth case. Chapter R treats threefold pairs, Chapter S gives a second proof of the specialization implication, and Chapter Q addresses smooth log canonical targets. The letters distinguish results such as Theorems R.2 and S.2. The PDF uses one continuous page count, internal links and a common bibliography.
+* **Specialization of movable cones of Calabi–Yau threefolds** gives a lifting
+  theorem and an alternative proof of specialization. The main argument
+  uses the comparison of prime degrees in Theorem 26.2.
+* **Smooth log canonical targets of minimal threefolds** treats Li and Li’s
+  Question 1.5. Theorem 1 covers positive Kodaira dimension and threefolds
+  of Kodaira dimension zero with a finite étale cover of positive irregularity.
+  The general conclusion in Corollary 2 retains its smooth cone hypothesis.
 
-The [volume driver](Complete/volume.tex) reads the latest chapter and note sources through [the build script](Complete/build.py). This PDF is the only tracked PDF. The older 279-page text and the review of the 190-page smooth draft are historical versions.
+Run `python3 Papers/build.py` after installing the [build dependencies](BUILD.md).
+The [article review](Review/Rechecking.md) covers all three typescripts and
+their [shared dependency graph](Review/Articles/Direct.tsv). Its [journal](Review/Articles/ReviewLog.jsonl)
+starts without transferred approvals. The [review of the three papers](Review/Articles/Reviewer-E.md)
+records the corrections in Sections 18 and 24 and the checks on
+[77 affected arguments](Review/Articles/Reviewer-E-Impact.tsv).
 
-## Individual manuscripts
+The optional `--zip` flag requires a complete review of the current text.
+The local archive at `Papers/build/Threefold-papers.zip` contains all three
+PDFs, three self-contained LaTeX files and the reader. Only the main PDF
+and its HTML reader are tracked as generated publications.
 
-The local [revision package](Threefold-Revision.zip) contains the four English manuscripts, their sources and the companion checks. The [standalone source archive](Smooth-Case/Smooth-Threefolds-source.zip) contains only the smooth manuscript and its algebraic checks.
+## Combined volume and review history
 
-1. Start with the [smooth threefold manuscript](Smooth-Case/Smooth-Threefolds.pdf) and its [reading guide](Smooth-Case/README.md). Chapter 1 gives the conditional implication. Theorem 25.7 assembles the proposed geometric inputs, and Corollary 25.8 treats finite fundamental groups.
-2. For the reduction to pairs, [Reduction to the smooth case](Review/Reduction-to-the-Smooth-Case.pdf) contains the common geometric lemmas and the argument by prime degrees. Proposition 11 states the specialization hypothesis used to finish the reduction. A second proof of that hypothesis is [Specialization of movable cones](Review/Specialization-of-Movable-Cones.pdf), Theorem 2. That note also treats lifting of a finite-index subgroup in Theorem 1 and detection of movability by volume in Proposition 9. Its abstract arguments have a [Lean proof](Review/Specialization.lean) and a [guide](Review/Specialization.md).
-3. The [application to Li and Li’s Question 1.5](Review/Smooth-Log-Canonical-Targets-in-Dimension-Three.pdf) concerns smooth log canonical targets of a fixed smooth projective minimal threefold. The positive Kodaira dimension argument and the case of positive augmented irregularity are separate from the proposed smooth cone proof. The general threefold corollary is conditional.
+The [226-page manuscript](https://github.com/lixingying/Morrison-Kawamata-cone-conjecture/blob/threefolds-226/Morrison-Kawamata-Threefolds.pdf)
+and [original reader](https://github.com/lixingying/Morrison-Kawamata-cone-conjecture/blob/threefolds-226/Proof.html)
+belong to the tag `threefolds-226`. The full audit history runs from
+`7f117c0` (exclusive) to `1cf522a` on `audit_1216`.
 
-The [revision notes](Review/Revision.md) record the proof changes, new numbering and scope of the checks. The [190-page audit](Review/Verification-190/Verification.pdf), [claims](Review/Verification-190/Claims.tsv) and [dependency graph](Review/Verification-190/Graph.html) apply to the Git tag `smooth-190-audit` at `a53778f`. Keep their status labels attached to that revision. See [BUILD.md](BUILD.md) for compilation and replay.
+The [17 December revision](Review/Reviewer-D.md) corrected two citations and
+proved the local chart and orientation used in Section 14.4. Its
+[impact table](Review/Reviewer-D-Impact.tsv) identifies both reviews of the
+96 affected nodes. The fourth round of AI review at `a9187ff` covered all
+410 nodes of that combined text. The [earlier journal](Review/ReviewLog.jsonl)
+applies to that text. The [article
+comparison](Papers/README.md) describes the separate checks on the split.
+
+The [revision history](Review/Revision.md) also documents the 224-page
+checkpoint. The [190-page audit](Review/Verification-190/Verification.pdf),
+[claims](Review/Verification-190/Claims.tsv) and
+[dependency graph](Review/Verification-190/Graph.html) apply to the tag
+`smooth-190-audit` at `a53778f`.
 
 ## Companion results and earlier drafts
 

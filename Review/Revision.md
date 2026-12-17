@@ -8,10 +8,11 @@ and the 96 affected decisions at `5d7023d`. A fourth round of AI review
 ended at `a9187ff140d68cbef976fcd4b607e861caa684f4`. All 410 nodes have
 current decisions on the unchanged source revision at `04a6a9b`.
 
-The tag `threefolds-226` identifies the [226-page manuscript](../Morrison-Kawamata-Threefolds.pdf)
-and [offline reader](../Proof.html) on `main`. The 166 commits from
-`7f117c0` (exclusive) through `1cf522a` are preserved on
-[`audit_1216`](https://github.com/lixingying/Morrison-Kawamata-cone-conjecture/tree/audit_1216).
+The tag `threefolds-226` identifies the [226-page manuscript](https://github.com/lixingying/Morrison-Kawamata-cone-conjecture/blob/threefolds-226/Morrison-Kawamata-Threefolds.pdf)
+and [offline reader](https://github.com/lixingying/Morrison-Kawamata-cone-conjecture/blob/threefolds-226/Proof.html).
+The 166 commits from `7f117c0` (exclusive) through `1cf522a` are preserved
+on the local `audit_1216` branch. For the separate articles see the
+[comparison with the combined text](../Papers/README.md).
 The manuscript retains the 15 December cover date.
 
 | File | SHA-256 |

@@ -1,9 +1,4 @@
-"""Check internal proof routes against the current typeset volume (Python 3.9+).
-
-Run after Complete/build.py. Edges point from a claim to an input. The check
-orders recorded uses and identifies results to revisit when an input changes.
-It cannot decide whether a proof or a cited external theorem applies.
-"""
+"""The CLI reads the three articles. Earlier helpers below serve the archived tables."""
 import argparse
 import csv
 from graphlib import CycleError, TopologicalSorter
@@ -204,4 +199,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    # The old functions remain importable by tests of the historical register.
+    import articles
+    articles.main()

@@ -1,0 +1,987 @@
+paper	owners	context	command	label	function	targets	reason	count
+main	Roadmap	passage	ref	dominant:th:threefold	guide		Overview of an argument or statement.	1
+main	Roadmap	passage	ref	core:pr:compact	guide		Overview of an argument or statement.	1
+main	Roadmap	passage	ref	core:th:main	guide		Overview of an argument or statement.	1
+main	Roadmap	passage	ref	part:I	guide		Overview of an argument or statement.	1
+main	Roadmap	passage	ref	core:sec:drray	guide		Overview of an argument or statement.	1
+main	Roadmap	passage	ref	core:sec:drgroup	guide		Overview of an argument or statement.	1
+main	Roadmap	passage	ref	part:II	guide		Overview of an argument or statement.	1
+main	Roadmap	passage	ref	part:III	guide		Overview of an argument or statement.	1
+main	Roadmap	passage	ref	part:IV	guide		Overview of an argument or statement.	1
+main	Roadmap	passage	ref	part:V	guide		Overview of an argument or statement.	1
+main	Roadmap	passage	ref	part:VI	guide		Overview of an argument or statement.	1
+main	Roadmap	passage	ref	gap4:th:gap	guide		Overview of an argument or statement.	1
+main	Roadmap	passage	ref	part:VII	guide		Overview of an argument or statement.	1
+main	Roadmap	passage	ref	dominant:pr:dual	guide		Overview of an argument or statement.	1
+main	Roadmap	passage	ref	dominant:th:common	guide		Overview of an argument or statement.	1
+main	Roadmap	passage	ref	dominant:le:transport	guide		Overview of an argument or statement.	1
+main	SpecializationGuide	passage	ref	part:VIII	guide		Overview of an argument or statement.	1
+main	SpecializationGuide	passage	ref	R:smooth:special	guide		Overview of an argument or statement.	1
+main	SpecializationGuide	passage	ref	R:smooth:main	guide		Overview of an argument or statement.	1
+main	SpecializationGuide	passage	ref	main:theorem	guide		Overview of an argument or statement.	1
+main	Aim	passage	ref	core:th:main	guide		Overview of an argument or statement.	1
+main	Aim	passage	ref	core:sec:inputs	guide		Overview of an argument or statement.	1
+main	Aim	passage	ref	core:sec:hull	guide		Overview of an argument or statement.	1
+main	Aim	passage	ref	dominant:th:threefold	guide		Overview of an argument or statement.	1
+main	CoreData	passage	ref	core:le:envelope	guide		Where the value on a wall will be justified.	1
+main	TauCompact	passage	ref	core:pr:compact	input	1.3		1
+main	PrimeClosure	passage	eqref	core:outer	input	CoreData		1
+main	1.4	proof	ref	core:le:envelope	input	1.2		1
+main	1.4	proof	eqref	core:eq:short	local		Equation within the same step.	1
+main	1.4	proof	eqref	core:ball	local		Equation within the same step.	1
+main	Domination	passage	eqref	core:ball	input	1.4		1
+main	Domination	passage	eqref	core:eq:drdom	local		Equation within the same step.	1
+main	DualMinimum	passage	ref	core:le:envelope	input	1.2		1
+main	LevelHit	passage	eqref	core:eq:drdom	input	Domination		1
+main	LevelHit	passage	eqref	core:compact	input	TauCompact		1
+main	CompactRatio	passage	eqref	core:eq:drfix	input	LevelHit		1
+main	CompactRatio	passage	eqref	core:eq:drdom	input	Domination		1
+main	CompactRatio	passage	eqref	core:compact	input	TauCompact		1
+main	CompactRatio	passage	eqref	core:eq:drF	input	LevelHit		2
+main	CoreConclusion	passage	ref	core:pr:compact	input	1.3		2
+main	CoreConclusion	passage	ref	core:sec:drray	section	DualMinimum	The section heading stands for these inputs.	1
+main	CoreConclusion	passage	eqref	core:free	input	1.3		1
+main	InputOverview	passage	ref	flat:prop:nef	guide		Overview of an argument or statement.	1
+main	InputOverview	passage	ref	flat:lem:eff	guide		Overview of an argument or statement.	1
+main	InputOverview	passage	ref	flat:prop:surface	guide		Overview of an argument or statement.	1
+main	InputOverview	passage	ref	ch:pri	guide		Overview of an argument or statement.	1
+main	InputOverview	passage	ref	ch:reallat	guide		Overview of an argument or statement.	1
+main	InputOverview	passage	eqref	core:ball	guide		Overview of an argument or statement.	1
+main	InputOverview	passage	ref	fc:square	guide		Overview of an argument or statement.	1
+main	InputOverview	passage	ref	core:sec:compact	guide		Overview of an argument or statement.	1
+main	InputOverview	passage	ref	reallat:le:small	guide		Overview of an argument or statement.	1
+main	InputOverview	passage	ref	ch:lengths	guide		Overview of an argument or statement.	1
+main	InputOverview	passage	ref	ch:frame	guide		Overview of an argument or statement.	1
+main	InputOverview	passage	ref	ch:five	guide		Overview of an argument or statement.	1
+main	InputOverview	passage	ref	ch:sweep	guide		Overview of an argument or statement.	1
+main	InputOverview	passage	ref	ch:nil	guide		Overview of an argument or statement.	1
+main	InputOverview	passage	ref	ch:cyl3	guide		Overview of an argument or statement.	1
+main	InputOverview	passage	ref	ch:flux3	guide		Overview of an argument or statement.	1
+main	InputOverview	passage	ref	gap4:th:gap	guide		Overview of an argument or statement.	1
+main	InputOverview	passage	ref	ch:dominant	guide		Overview of an argument or statement.	1
+main	CotangentData	passage	ref	core:sec:inputs	section	CoreData	The section heading stands for these inputs.	1
+main	CotangentData	passage	ref	ch:intro	section	CoreData	The section heading stands for these inputs.	1
+main	2.1	proof	ref	core:sec:drray	section	DualMinimum	The section heading stands for these inputs.	1
+main	GenericPlane	passage	ref	flat:lem:vol	input	2.2		1
+main	GenericPlane	passage	ref	flat:lem:coeff	input	2.1		2
+main	2.4	proof	eqref	flat:eq:deg	local		Equation within the same step.	1
+main	2.4	proof	eqref	flat:eq:adj	local		Equation within the same step.	2
+main	2.5	proof	eqref	jet:lower	local		Equation within the same step.	1
+main	2.7	statement	eqref	flat:eq:maxnef	input	NefSetup		1
+main	2.8	statement	eqref	flat:eq:maxnef	input	NefSetup		1
+main	2.8	proof	ref	flat:lem:jets	input	2.4		2
+main	2.8	proof	ref	flat:lem:list	input	2.7		1
+main	2.8	proof	eqref	flat:eq:adj	input	2.4		1
+main	2.8	proof	eqref	flat:eq:maxnef	input	NefSetup		1
+main	2.6	proof-title	ref	flat:prop:nef	heading		Names the result to be proved.	1
+main	2.6	proof	ref	flat:lem:jets	input	2.4		1
+main	2.6	proof	eqref	flat:eq:deg	input	2.4		1
+main	2.6	proof	ref	flat:lem:linejets	input	2.8		1
+main	2.6	proof	ref	jet:compare	input	2.5		1
+main	2.6	proof	ref	flat:lem:vol	input	2.2		1
+main	2.6	proof	eqref	jet:lower	input	2.5		1
+main	2.6	proof	eqref	flat:eq:maxnef	input	NefSetup		1
+main	ZariskiData	passage	ref	ch:intro	section	CoreData	The section heading stands for these inputs.	1
+main	2.9	proof	ref	flat:lem:list	input	2.7		1
+main	2.10	proof	ref	flat:lem:big	input	2.9		1
+main	2.10	proof	ref	core:le:envelope	input	1.2		1
+main	2.10	proof	ref	flat:prop:nef	input	2.6		1
+main	CubicSetting	passage	ref	ch:intro	section	CoreData	The section heading stands for these inputs.	1
+main	3.1	proof	ref	core:le:envelope	input	1.2		1
+main	3.1	proof	ref	core:sec:drray	section	DualMinimum	The section heading stands for these inputs.	1
+main	3.2	proof	ref	flat:prop:surface	input	2.3		1
+main	3.2	proof	ref	core:le:short	input	1.4		1
+main	TestsOverview	passage	ref	sweep:T2	guide		Overview of an argument or statement.	1
+main	TestsOverview	passage	ref	ch:short2	guide		Overview of an argument or statement.	1
+main	4.3	proof	ref	pri:lem:pi	input	4.2		2
+main	4.3	proof	eqref	pri:eq:glue	local		Equation within the same step.	1
+main	4.3	proof	eqref	pri:eq:overlap	local		Equation within the same step.	2
+main	4.4	proof	eqref	pri:eq:imp	local		Equation within the same step.	2
+main	4.4	proof	eqref	pri:eq:res	local		Equation within the same step.	1
+main	4.1	proof-title	ref	pri:th:loc	heading		Names the result to be proved.	1
+main	4.1	proof	ref	pri:lem:glue	input	4.3		1
+main	4.1	proof	ref	pri:lem:cone	input	4.4		1
+main	4.1	proof	eqref	pri:eq:glue	input	4.3		1
+main	4.1	proof	eqref	pri:eq:imp	input	4.4		1
+main	4.1	proof	eqref	pri:eq:res	input	4.4		1
+main	PotentialScope	passage	eqref	kah:hyp	formulation	Text-5.1	Notation, hypotheses or target identity only.	1
+main	5.2	proof	eqref	kah:cutoff	input	Cutoffs		1
+main	5.3	proof	ref	kah:domain	input	5.2		2
+main	5.4	statement	ref	pri:T1	input	4.1		1
+main	5.4	proof	ref	pri:T1	input	4.1		1
+main	5.4	proof	eqref	kah:transferestimate	local		Equation within the same step.	1
+main	5.5	proof	ref	kah:moser	input	5.3		3
+main	5.5	proof	ref	kah:domain	input	5.2		1
+main	5.5	proof	ref	kah:regularity	section	Cutoffs	The section heading stands for these inputs.	1
+main	5.5	proof	eqref	kah:hyp	formulation	Text-5.1	Notation, hypotheses or target identity only.	1
+main	5.5	proof	ref	kah:transfer	input	5.4		1
+main	Weight	passage	ref	kah:init	input	5.5		1
+main	5.6	proof	eqref	kah:coer	local		Equation within the same step.	1
+main	5.6	proof	ref	kah:domain	input	5.2		1
+main	WeightedEdge	passage	eqref	kah:coer	input	5.6		2
+main	WeightedEdge	passage	ref	kah:coercive	input	5.6		1
+main	WeightedEdge	passage	eqref	kah:edge	local		Equation within the same step.	2
+main	Iteration	passage	eqref	kah:approx	input	Weight		1
+main	Iteration	passage	ref	kah:init	input	5.5		1
+main	Iteration	passage	ref	kah:moser	input	5.3		2
+main	Iteration	passage	eqref	kah:induct	local		Equation within the same step.	1
+main	Iteration	passage	eqref	kah:sup	local		Equation within the same step.	3
+main	Iteration	passage	ref	kah:main	formulation	Text-5.1	Notation, hypotheses or target identity only.	1
+main	5.7	proof	eqref	kah:orth	input	WeightedEdge		1
+main	5.7	proof	eqref	kah:approx	input	Weight		1
+main	5.7	proof	eqref	kah:solvest	local		Equation within the same step.	1
+main	5.7	proof	ref	kah:main	formulation	Text-5.1	Notation, hypotheses or target identity only.	1
+main	LocalFunctions	passage	ref	kah:main	formulation	Text-5.1	Notation, hypotheses or target identity only.	1
+main	LocalFunctions	passage	ref	kah:domain	input	5.2		1
+main	LocalFunctions	passage	ref	kah:moser	input	5.3		1
+main	5.8	proof	ref	kah:solve	input	5.7		1
+main	5.8	proof	ref	kah:moser	input	5.3		1
+main	5.9	statement	ref	kah:solve	input	5.7		1
+main	5.9	proof	ref	kah:coordinates	input	5.8		1
+main	5.9	proof	ref	kah:solve	input	5.7		1
+main	5.9	proof	eqref	kah:solvest	input	5.7		1
+main	AnalyticConclusion	passage	ref	kah:coordinates	input	5.8		1
+main	AnalyticConclusion	passage	ref	kah:separate	input	5.9		3
+main	AnalyticConclusion	passage	ref	kah:domain	input	5.2		1
+main	AnalyticConclusion	passage	ref	kah:moser	input	5.3		1
+main	AnalyticConclusion	passage	ref	kah:main	formulation	Text-5.1	Notation, hypotheses or target identity only.	1
+main	SliceModel	passage	ref	slice:noclosed	guide		Where closed slice components will be ruled out.	1
+main	SliceModel	passage	ref	ch:short2	guide		Refers to where a construction is discussed or used.	1
+main	6.2	statement	ref	slice:pack	section	Packing	The section heading stands for these inputs.	1
+main	6.2	proof	eqref	slice:l4	local		Equation within the same step.	2
+main	6.2	proof	ref	slice:packing	input	6.1		1
+main	6.2	proof	eqref	slice:osc	local		Equation within the same step.	1
+main	HarmonicSlice	passage	eqref	slice:setup	input	SliceModel		1
+main	HarmonicSlice	passage	eqref	slice:model	input	SliceModel		1
+main	HarmonicSlice	passage	eqref	slice:almost	local		Equation within the same step.	2
+main	6.3	proof	ref	slice:small	input	6.2		1
+main	6.3	proof	eqref	slice:almost	input	HarmonicSlice		1
+main	7.1	statement	ref	kah:main	input	5.1		1
+main	GoodRoute	passage	ref	ch:reallat	guide		Refers to where a construction is discussed or used.	1
+main	LimitSetup	passage	eqref	short2:sequence	formulation	Text-7.1	Notation, hypotheses or target identity only.	1
+main	LimitSetup	passage	ref	kah:regularity	section	Cutoffs	The section heading stands for these inputs.	1
+main	GoodPoints	passage	ref	kah:T1	input	5.1		1
+main	GoodPoints	passage	ref	kah:T2	input	5.2		1
+main	GoodPoints	passage	ref	kah:T3	input	5.3		1
+main	GoodPoints	passage	ref	kah:init	input	5.5		1
+main	7.2	proof	ref	kah:S7	section	LocalFunctions	The section heading stands for these inputs.	1
+main	Exceptional	passage	ref	short2:quotient	input	7.2		1
+main	7.3	proof	ref	kah:transfer	input	5.4		1
+main	7.3	proof	ref	pri:T1	input	4.1		1
+main	7.4	statement	eqref	short2:sequence	formulation	Text-7.1	Notation, hypotheses or target identity only.	1
+main	7.4	proof	ref	short2:annulus	input	7.3		2
+main	7.4	proof	ref	pri:T1	input	4.1		1
+main	7.5	proof	ref	short2:annulus	input	7.3		1
+main	7.5	proof	eqref	short2:inject	local		Equation within the same step.	1
+main	7.6	proof	ref	short2:exact	input	7.5		1
+main	NervePrimitive	passage	ref	short2:kahlerclass	input	7.6		1
+main	NervePrimitive	passage	ref	short2:S2	section	Nerve	The section heading stands for these inputs.	1
+main	7.7	proof	eqref	short2:nerveA	input	NervePrimitive		2
+main	7.7	proof	ref	slice:noclosed	input	7.4		1
+main	7.8	proof	eqref	short2:hardy	local		Equation within the same step.	2
+main	7.8	proof	ref	kah:T2	input	5.2		2
+main	7.8	proof	eqref	short2:globalsolve	local		Equation within the same step.	2
+main	7.8	proof	ref	ch:kah	section	Cutoffs 5.2	The section heading stands for these inputs.	1
+main	Tube	passage	eqref	short2:sequence	formulation	Text-7.1	Notation, hypotheses or target identity only.	1
+main	Tube	passage	eqref	short2:intersection	local		Equation within the same step.	2
+main	Measurements	passage	eqref	short2:intersection	input	Tube		1
+main	FixedTests	passage	eqref	short2:intersection	input	Tube		1
+main	FixedTests	passage	ref	short2:quotient	input	7.2		1
+main	Link	passage	ref	short2:quotient	input	7.2		1
+main	Link	passage	eqref	short2:double	local		Equation within the same step.	2
+main	Link	passage	eqref	short2:sequence	formulation	Text-7.1	Notation, hypotheses or target identity only.	1
+main	Link	passage	ref	short2:functions	input	7.8		1
+main	7.10	statement	eqref	short2:double	input	Link		1
+main	CollarCoordinates	passage	ref	short2:functions	input	7.8		1
+main	CollarCoordinates	passage	ref	short2:measure	section	Tube	The section heading stands for these inputs.	1
+main	Filling	passage	ref	short2:measure	section	Tube	The section heading stands for these inputs.	1
+main	Filling	passage	ref	ch:slice	section	HarmonicSlice 6.3	The section heading stands for these inputs.	2
+main	Filling	passage	ref	slice:symplectic	input	6.3		1
+main	Filling	passage	ref	slice:noclosed	input	7.4		1
+main	Filling	passage	eqref	short2:L	local		Equation within the same step.	1
+main	7.10	proof-title	ref	short2:collarmeasure	heading		Names the result to be proved.	1
+main	7.10	proof	eqref	short2:L	input	Filling		1
+main	7.10	proof	eqref	short2:split	input	Filling		1
+main	7.12	proof	eqref	short2:nerveA	input	NervePrimitive		1
+main	7.12	proof	ref	short2:compactclass	input	7.7		1
+main	7.12	proof	ref	kah:S3	section	5.5	The section heading stands for these inputs.	1
+main	7.12	proof	ref	kah:S6	section	Iteration	The section heading stands for these inputs.	1
+main	7.12	proof	ref	kah:init	input	5.5		1
+main	DoubleSetup	passage	eqref	short2:double	input	Link		1
+main	7.13	proof	ref	short2:collarmeasure	input	7.10		2
+main	7.13	proof	eqref	short2:outerzero	local		Equation within the same step.	2
+main	7.13	proof	eqref	short2:inject	input	7.5		2
+main	7.13	proof	ref	short2:compactclass	input	7.7		1
+main	7.13	proof	ref	short2:stein	input	7.12		1
+main	7.13	proof	ref	short2:relative	input	7.11		1
+main	7.13	proof	ref	short2:control	input	7.9		1
+main	ConeComparison	passage	ref	short2:collarmeasure	input	7.10		1
+main	ConeComparison	passage	ref	short2:relative	input	7.11		1
+main	ConeComparison	passage	ref	short2:limits	section	LimitSetup	The section heading stands for these inputs.	1
+main	ConeComparison	passage	eqref	short2:double	input	Link		1
+main	ConeComparison	passage	ref	short2:measure	section	Tube	The section heading stands for these inputs.	1
+main	7.14	proof	ref	short2:control	input	7.9		1
+main	7.14	proof	ref	short2:interior	section	ConeComparison	The section heading stands for these inputs.	1
+main	7.15	proof	ref	short2:measure	section	Tube	The section heading stands for these inputs.	1
+main	7.15	proof	eqref	short2:equiv	input	7.14		1
+main	7.16	proof	ref	short2:block	input	7.15		1
+main	7.16	proof	eqref	short2:size	input	Measurements		1
+main	7.17	proof	ref	short2:delta	input	7.14		1
+main	7.17	proof	eqref	short2:outerzero	input	7.13		1
+main	7.17	proof	ref	short2:propagate	input	7.13		1
+main	7.18	statement	eqref	short2:gooddown	input	MovingCenters		1
+main	7.18	proof	ref	short2:centered	input	7.16		1
+main	7.18	proof	ref	short2:external	input	7.17		1
+main	7.19	proof	ref	short2:quotient	input	7.2		2
+main	7.19	proof	ref	short2:annulus	input	7.3		2
+main	7.19	proof	ref	pri:T1	input	4.1		2
+main	7.19	proof	eqref	short2:smallscale	local		Equation within the same step.	1
+main	7.20	statement	eqref	short2:gooddown	input	MovingCenters		1
+main	7.20	proof	eqref	short2:subpower	local		Equation within the same step.	1
+main	7.20	proof	eqref	short2:size	input	Measurements		1
+main	7.20	proof	ref	short2:outward	input	7.18		1
+main	7.20	proof	ref	short2:glue	input	7.19		1
+main	7.20	proof	eqref	short2:smallscale	input	7.19		1
+main	7.1	proof-title	ref	short2:main	heading		Names the result to be proved.	1
+main	7.1	proof	ref	short2:centered	input	7.16		1
+main	7.1	proof	ref	pri:T1	input	4.1		1
+main	7.1	proof	eqref	short2:gooddown	input	MovingCenters		1
+main	7.1	proof	ref	short2:uniformglue	input	7.20		1
+main	7.1	proof	ref	kah:main	input	5.1		1
+main	7.21	statement	eqref	short2:holder	input	7.20		1
+main	7.21	statement	eqref	short2:sequence	input	7.1		1
+main	7.21	proof	ref	short2:main	input	7.1		1
+main	7.21	proof	eqref	short2:gooddown	input	MovingCenters		1
+main	7.21	proof	ref	short2:uniformglue	input	7.20		1
+main	MetricNormalization	passage	ref	ch:short2	section	CubicData	The section heading stands for these inputs.	1
+main	NerveScaling	passage	ref	short2:main	input	7.1		1
+main	8.1	proof-title	ref	reallat:th:approx	heading		Names the result to be proved.	1
+main	8.1	proof	ref	short2:main	input	7.1		1
+main	8.1	proof	eqref	short2:nervepot	input	NervePrimitive		1
+main	8.1	proof	ref	short2:S2	section	LimitSetup Nerve	The section heading stands for these inputs.	2
+main	8.1	proof	eqref	short2:nerveA	input	NervePrimitive		1
+main	8.3	proof	ref	fc:square	input	3.1		1
+main	8.3	proof	ref	fc:th:main	input	3.2		1
+main	8.3	proof	ref	reallat:th:approx	input	8.1		1
+main	9.2	statement	ref	lengths:th:main	input	9.1		1
+main	9.2	statement	eqref	lengths:eq:main	input	9.1		1
+main	9.3	proof	eqref	lengths:trim	local		Equation within the same step.	1
+main	9.3	proof	eqref	lengths:eq:expvol	local		Equation within the same step.	1
+main	9.4	proof	eqref	lengths:eq:expvol	input	9.3		1
+main	9.7	statement	ref	lengths:le:split	input	9.6		1
+main	9.7	proof	ref	lengths:le:split	input	9.6		1
+main	9.8	proof	eqref	lengths:inverse	input	9.7		1
+main	9.8	proof	eqref	lengths:eq:density	local		Equation within the same step.	2
+main	9.9	statement	ref	lengths:th:seq	formulation	Text-9.2	Notation, hypotheses or target identity only.	1
+main	9.9	proof	ref	lengths:le:regular	input	9.5		1
+main	9.9	proof	ref	lengths:le:vol	input	9.8		1
+main	9.9	proof	ref	lengths:le:bridge	input	9.7		1
+main	9.9	proof	eqref	lengths:eq:local	local		Equation within the same step.	1
+main	9.1	proof-title	ref	lengths:th:main	heading		Names the result to be proved.	1
+main	9.1	proof	eqref	lengths:eq:expvol	input	9.3		1
+main	9.1	proof	ref	lengths:pr:local	input	9.9		1
+main	9.2	proof-title	ref	lengths:th:seq	heading		Names the result to be proved.	1
+main	9.2	proof	ref	lengths:th:main	input	9.1		1
+main	9.2	proof	ref	lengths:pr:local	input	9.9		1
+main	9.2	proof	eqref	lengths:eq:coeff	input	ProductFormula		1
+main	9.10	statement	ref	lengths:T1	input	9.1		1
+main	9.10	statement	ref	lengths:T2	input	9.2		1
+main	9.10	proof	ref	lengths:T1	input	9.1		1
+main	9.10	proof	eqref	lengths:eq:coeff	input	ProductFormula		1
+main	9.11	statement	ref	lengths:th:main	input	9.1		1
+main	9.11	proof	ref	lengths:pr:local	input	9.9		1
+main	9.11	proof	ref	lengths:le:regular	input	9.5		1
+main	9.11	proof	eqref	lengths:eq:coeff	input	ProductFormula		1
+main	9.11	proof	eqref	lengths:eq:expvol	input	9.3		1
+main	9.12	proof	ref	lengths:le:vol	input	9.8		3
+main	9.12	proof	eqref	lengths:eq:expvol	input	9.3		1
+main	10.1	statement	ref	frame:sec:period	local		Within the same passage.	1
+main	PlanePeriods	passage	ref	frame:le:lift	input	10.2		1
+main	PlanePeriods	passage	ref	reallat:le:small	input	8.2		1
+main	PlanePeriods	passage	eqref	frame:eq:bump	local		Equation within the same step.	1
+main	PlanePeriods	passage	eqref	frame:eq:scaling	local		Equation within the same step.	1
+main	PlanePeriods	passage	eqref	frame:eq:latt	input	FrameUnits		1
+main	10.3	proof	ref	frame:T2	input	10.2		1
+main	10.3	proof	eqref	sheet:eq:dir	local		Equation within the same step.	3
+main	10.3	proof	eqref	sheet:eq:comm	local		Equation within the same step.	2
+main	10.1	proof-title	ref	frame:th:main	heading		Names the result to be proved.	2
+main	10.1	proof	ref	sheet:pr:flat	input	10.3		1
+main	10.1	proof	ref	sheet:T3	input	10.3		1
+main	10.1	proof	eqref	frame:eq:latt	input	FrameUnits		2
+main	10.1	proof	eqref	frame:eq:bump	input	PlanePeriods		1
+main	10.1	proof	ref	frame:le:lift	input	10.2		1
+main	10.1	proof	ref	pri:T1	input	4.1		1
+main	10.1	proof	eqref	frame:eq:scaling	input	PlanePeriods		1
+main	DensitySetting	passage	eqref	density:eq:balltrace	guide		Preview of the differentiated identity.	1
+main	EntropyData	passage	eqref	density:eq:ball	formulation	Text-11.1	Notation, hypotheses or target identity only.	1
+main	11.4	proof	ref	density:le:uniform	input	11.3		2
+main	DensityTrace	passage	eqref	lengths:eq:expvol	input	9.3		1
+main	DensityTrace	passage	ref	density:le:uniform	input	11.3		2
+main	DensityTrace	passage	ref	density:le:limit	input	11.4		1
+main	DensityTrace	passage	eqref	density:eq:B	input	SegmentSetting		1
+main	DensityTrace	passage	eqref	density:eq:traceid	formulation	Text-11.1	Notation, hypotheses or target identity only.	1
+main	HeatBounds	passage	ref	ch:lastdir	guide		Refers to where a construction is discussed or used.	1
+main	EntropyConclusion	passage	ref	density:th:entropy	formulation	Text-11.2	Notation, hypotheses or target identity only.	1
+main	EntropyConclusion	passage	eqref	density:eq:defW	input	EntropyData		2
+main	EntropyConclusion	passage	eqref	density:eq:IG	local		Equation within the same step.	1
+main	EntropyConclusion	passage	eqref	density:eq:entropy	formulation	Text-11.2	Notation, hypotheses or target identity only.	1
+main	EntropyConclusion	passage	eqref	density:eq:comparison	formulation	Text-11.2	Notation, hypotheses or target identity only.	1
+main	EntropyConclusion	passage	eqref	density:eq:N'	local		Equation within the same step.	2
+main	DensityConclusion	passage	eqref	lengths:eq:expvol	input	9.3		1
+main	DensityConclusion	passage	eqref	density:eq:comparison	formulation	Text-11.2	Notation, hypotheses or target identity only.	1
+main	DensityConclusion	passage	eqref	density:eq:ball	formulation	Text-11.1	Notation, hypotheses or target identity only.	1
+main	DensityConclusion	passage	eqref	density:eq:entropy	formulation	Text-11.2	Notation, hypotheses or target identity only.	1
+main	DensityConclusion	passage	ref	density:poles	guide		Refers to where a construction is discussed or used.	1
+main	11.5	proof	eqref	lengths:eq:expvol	input	9.3		1
+main	11.6	proof	ref	lengths:sec:one	section	LimitFacts	The section heading stands for these inputs.	1
+main	11.6	proof	ref	lengths:mass	input	9.12		1
+main	11.6	proof	eqref	density:eq:heat	input	HeatBounds		1
+main	11.6	proof	ref	density:S5	section	DensityConclusion	The section heading stands for these inputs.	1
+main	11.6	proof	ref	density:S4	section	EntropyConclusion	The section heading stands for these inputs.	1
+main	11.6	proof	eqref	density:eq:every	local		Equation within the same step.	1
+main	11.6	proof	eqref	density:eq:comparison	input	11.2		1
+main	11.6	proof	eqref	density:eq:rel	local		Equation within the same step.	1
+main	11.7	proof	ref	density:S3	section	DensityTrace	The section heading stands for these inputs.	1
+main	11.7	proof	eqref	density:eq:balltrace	input	DensityTrace		1
+main	DensityMultiplier	passage	ref	density:ren	input	11.7		1
+main	11.8	statement	eqref	density:eq:pole	local		Equation within the same step.	1
+main	11.8	proof	eqref	density:eq:pole	local		Equation within the same step.	2
+main	11.8	proof	ref	lengths:sec:one	section	LimitFacts	The section heading stands for these inputs.	1
+main	11.8	proof	eqref	density:eq:mixedpole	local		Equation within the same step.	1
+main	11.8	proof	eqref	density:eq:drop	local		Equation within the same step.	2
+main	11.8	proof	eqref	density:eq:entropy	input	11.2		1
+main	RankSetting	passage	ref	ch:lastdir	guide		Refers to where a construction is discussed or used.	1
+main	12.1	statement	eqref	cap:eq:mat	input	RankMatrices		1
+main	12.1	proof	eqref	cap:eq:bochner	input	RankCompactness		1
+main	12.2	statement	ref	cap:le:dec	input	12.1		1
+main	12.2	proof	eqref	cap:eq:transport	input	12.1		1
+main	12.2	proof	eqref	cap:eq:pair	local		Equation within the same step.	2
+main	12.2	proof	eqref	cap:eq:lower	local		Equation within the same step.	1
+main	ImplicitScale	passage	eqref	cap:eq:lower	input	12.2		1
+main	ImplicitScale	passage	eqref	cap:eq:pair	input	12.2		1
+main	ImplicitScale	passage	eqref	cap:eq:smoothrow	local		Equation within the same step.	2
+main	ImplicitScale	passage	ref	cap:le:pairs	input	12.2		1
+main	PointwiseEnergy	passage	eqref	cap:eq:divZ	local		Equation within the same step.	1
+main	PointwiseEnergy	passage	eqref	cap:eq:kato	local		Equation within the same step.	1
+main	MaximalControl	passage	eqref	cap:eq:lower	input	12.2		1
+main	MaximalControl	passage	ref	cap:le:pairs	input	12.2		1
+main	MaximalControl	passage	eqref	cap:eq:maxD	local		Equation within the same step.	1
+main	ChangingRows	passage	eqref	cap:eq:E	input	PointwiseEnergy		2
+main	ChangingRows	passage	eqref	cap:eq:pair	input	12.2		1
+main	ChangingRows	passage	eqref	cap:eq:small	local		Equation within the same step.	1
+main	LogEnergy	passage	eqref	cap:eq:divZ	input	PointwiseEnergy		1
+main	LogEnergy	passage	eqref	cap:eq:DQ	input	PointwiseEnergy		1
+main	LogEnergy	passage	eqref	cap:eq:kato	input	PointwiseEnergy		1
+main	LogEnergy	passage	eqref	cap:eq:maxD	input	MaximalControl		1
+main	LogEnergy	passage	eqref	cap:eq:small	input	ChangingRows		1
+main	CapacityConclusion	passage	eqref	cap:eq:bounded	input	LogEnergy		2
+main	CapacityConclusion	passage	eqref	cap:eq:smoothrow	input	ImplicitScale		1
+main	CapacityConclusion	passage	eqref	cap:eq:FH	local		Equation within the same step.	3
+main	CapacityConclusion	passage	eqref	cap:eq:pair	input	12.2		1
+main	LastSetup	passage	ref	density:polynomial	input	11.6		1
+main	LastSetup	passage	eqref	density:dirwt	input	DensityMultiplier		1
+main	13.1	statement	eqref	lastdir:eq:normalize	input	LastSetup		1
+main	LastEstimates	passage	eqref	lastdir:eq:T1	local		Equation within the same step.	1
+main	LastEstimates	passage	eqref	density:eq:heat	input	HeatBounds		1
+main	13.2	proof	eqref	lastdir:eq:normalize	input	LastSetup		2
+main	13.2	proof	eqref	lastdir:eq:power	local		Equation within the same step.	1
+main	13.2	proof	ref	lastdir:sec:est	section	LastEstimates	The section heading stands for these inputs.	1
+main	13.2	proof	eqref	lastdir:eq:U0	local		Equation within the same step.	1
+main	13.2	proof	eqref	lastdir:eq:env	local		Equation within the same step.	1
+main	13.3	proof	eqref	lastdir:eq:power	input	13.2		1
+main	13.3	proof	eqref	lastdir:eq:heat	input	LastEstimates		1
+main	13.3	proof	eqref	lastdir:eq:env	input	13.2		1
+main	13.4	proof	ref	lastdir:le:power	input	13.2		1
+main	13.4	proof	eqref	lastdir:eq:power	input	13.2		1
+main	13.4	proof	eqref	lastdir:eq:scale	local		Equation within the same step.	1
+main	13.4	proof	eqref	lastdir:eq:density	input	LastSetup		2
+main	13.4	proof	eqref	lastdir:eq:proj	input	LastProjection		1
+main	13.4	proof	eqref	lastdir:eq:cancel	local		Equation within the same step.	1
+main	13.1	proof-title	ref	lastdir:th:main	heading		Names the result to be proved.	1
+main	13.1	proof	eqref	lastdir:eq:cancel	input	13.4		1
+main	13.1	proof	eqref	lastdir:eq:scale	input	13.4		2
+main	13.1	proof	eqref	lastdir:eq:heat	input	LastEstimates		1
+main	13.1	proof	eqref	lastdir:eq:power	input	13.2		1
+main	13.1	proof	eqref	lastdir:eq:mixed	input	13.3		1
+main	13.1	proof	eqref	lastdir:eq:T2	input	LastEstimates		1
+main	13.1	proof	eqref	lastdir:eq:T1	input	LastEstimates		1
+main	13.1	proof	ref	density:polynomial	input	11.6		1
+main	13.5	statement	ref	ch:cap	section	RankSetting	The section heading stands for these inputs.	1
+main	13.5	proof	ref	cap:pr:complex	input	12.3		2
+main	13.5	proof	ref	cap:le:dec	input	12.1		1
+main	13.5	proof	eqref	lastdir:eq:normalize	input	LastSetup		2
+main	13.5	proof	ref	lastdir:th:main	input	13.1		1
+main	13.5	proof	eqref	density:eq:every	input	11.6		1
+main	13.5	proof	eqref	lastdir:eq:core	local		Equation within the same step.	2
+main	PeriodicRank	passage	ref	lastdir:th:main	input	13.1		1
+main	LineConvention	passage	ref	five:th:main	guide		Scope of the compact conclusion.	1
+main	14.2	statement	ref	five:th:main	formulation	Text-14.1	Notation, hypotheses or target identity only.	1
+main	FiveInputs	passage	eqref	five:eq:radial	formulation	Text-14.2	Notation, hypotheses or target identity only.	1
+main	FiveInputs	passage	ref	sheet:T3	guide		Preview of the flat limit input or the density results. Check the actual applications separately.	1
+main	FiveInputs	passage	ref	density:T1	guide		Preview of the flat limit input or the density results. Check the actual applications separately.	1
+main	FiveInputs	passage	ref	density:T2	guide		Preview of the flat limit input or the density results. Check the actual applications separately.	1
+main	FiveInputs	passage	ref	five:sec:poles	guide		Preview of the flat limit input or the density results. Check the actual applications separately.	1
+main	FiveInputs	passage	ref	five:sec:global	guide		Preview of the flat limit input or the density results. Check the actual applications separately.	1
+main	FiveInputs	passage	ref	lastdir:co:rank	input	13.5		1
+main	ProjectedFrames	passage	eqref	lastdir:eq:core	input	13.5		1
+main	ProjectedFrames	passage	eqref	density:eq:heat	input	HeatBounds		1
+main	ProjectedAlgebra	passage	eqref	lastdir:eq:core	input	13.5		1
+main	ProjectedAlgebra	passage	eqref	five:eq:shape	local		Equation within the same step.	1
+main	ProjectedAlgebra	passage	eqref	five:eq:Hess	local		Equation within the same step.	1
+main	14.3	proof	eqref	five:eq:Hess	input	ProjectedAlgebra		1
+main	14.3	proof	eqref	five:eq:shape	input	ProjectedAlgebra		1
+main	14.3	proof	eqref	five:eq:div	local		Equation within the same step.	1
+main	14.4	statement	ref	five:th:radial	formulation	Text-14.2	Notation, hypotheses or target identity only.	1
+main	14.4	proof	ref	density:radial	input	11.8		1
+main	14.4	proof	eqref	five:eq:Hess	input	ProjectedAlgebra		1
+main	14.4	proof	eqref	five:eq:div	input	14.3		1
+main	ZeroDefect	passage	eqref	five:eq:Hess	input	ProjectedAlgebra		1
+main	ZeroDefect	passage	ref	five:pr:radial	guide		Application to the earlier radial case after proving the general zero-defect implication.	1
+main	14.5	proof	ref	sheet:T3	input	10.3		1
+main	TangentRestriction	passage	ref	five:le:flat	input	14.5		1
+main	LocalOrientation	passage	eqref	density:eq:heat	input	HeatBounds		1
+main	ParallelTensors	passage	ref	five:sec:project	section	ProjectedFrames ProjectedAlgebra	The section heading stands for these inputs.	2
+main	Patching	passage	ref	lastdir:co:rank	input	13.5		1
+main	14.7	proof	eqref	five:eq:star	local		Equation within the same step.	1
+main	14.7	proof	eqref	five:eq:hodge	input	Patching		2
+main	14.7	proof	eqref	five:eq:cacc	local		Equation within the same step.	1
+main	14.8	proof	ref	five:sec:NC	section	HarmonicScales OpenChart	The section heading stands for these inputs.	1
+main	14.8	proof	eqref	five:eq:cacc	input	14.7		3
+main	14.8	proof	eqref	five:eq:inject	local		Equation within the same step.	2
+main	14.8	proof	eqref	five:eq:hodge	input	Patching		1
+main	14.8	proof	eqref	five:eq:improve	local		Equation within the same step.	1
+main	14.8	proof	eqref	five:eq:morrey	local		Equation within the same step.	1
+main	14.8	proof	ref	five:sec:project	section	ProjectedFrames	The section heading stands for these inputs.	1
+main	14.9	statement	ref	five:th:main	formulation	Text-14.1	Notation, hypotheses or target identity only.	1
+main	14.9	statement	ref	five:pr:reg	input	14.8		1
+main	14.9	proof	ref	five:sec:NC	section	TangentRestriction	The section heading stands for these inputs.	1
+main	14.9	proof	ref	five:pr:reg	input	14.8		1
+main	14.2	proof-title	ref	five:th:radial	heading		Names the result to be proved.	1
+main	14.2	proof	ref	five:pr:radial	input	14.4		1
+main	14.2	proof	ref	five:co:zero	input	14.9		1
+main	14.2	proof	ref	five:pr:reg	input	14.8		1
+main	14.2	proof	eqref	five:eq:fifth	local		Equation within the same step.	1
+main	PoleDrop	passage	ref	five:th:main	formulation	Text-14.1	Notation, hypotheses or target identity only.	1
+main	PoleDrop	passage	ref	ch:density	section	11.1 11.2 11.8	The section heading stands for these inputs.	1
+main	14.10	statement	eqref	five:eq:md	input	PoleDrop		1
+main	14.10	statement	eqref	five:eq:radial	formulation	Text-14.2	Notation, hypotheses or target identity only.	1
+main	14.10	proof	ref	density:radial	input	11.8		1
+main	14.10	proof	eqref	five:eq:md	input	PoleDrop		1
+main	PoleDimension	passage	ref	five:le:pole	input	14.10		1
+main	PoleDimension	passage	ref	five:th:radial	input	14.2		1
+main	14.11	proof	ref	five:le:pole	input	14.10		1
+main	14.11	proof	ref	five:le:flat	input	14.5		1
+main	14.11	proof	eqref	five:eq:fifth	input	14.2		1
+main	14.11	proof	ref	density:radial	input	11.8		1
+main	14.11	proof	ref	five:sec:NC	section	TangentRestriction	The section heading stands for these inputs.	1
+main	14.12	proof	ref	density:direction	section	DensityMultiplier	The section heading stands for these inputs.	1
+main	14.12	proof	eqref	five:eq:Hess	input	ProjectedAlgebra		1
+main	14.1	proof-title	ref	five:th:main	heading		Names the result to be proved.	1
+main	14.1	proof	ref	five:pr:polar	input	14.11		1
+main	14.1	proof	ref	lastdir:co:rank	input	13.5		1
+main	14.1	proof	ref	five:le:patch	input	14.6		1
+main	14.1	proof	ref	five:pr:div	input	14.3		1
+main	14.1	proof	ref	five:le:chain	input	14.12		1
+main	14.1	proof	ref	five:co:zero	input	14.9		1
+main	FiveExclusion	passage	eqref	fivep:eq:final	input	15.1		1
+main	BlowupInput	passage	ref	fivep:th:main	formulation	Text-15.1	Notation, hypotheses or target identity only.	1
+main	BlowupInput	passage	ref	five:T1	input	14.1		1
+main	BlowupInput	passage	ref	five:T5	input	14.5		2
+main	BlowupInput	passage	ref	five:T8	input	14.8		2
+main	BlowupInput	passage	ref	five:T9	input	14.9		1
+main	15.2	proof	ref	fivep:sec:blow	section	FirstHit	The section heading stands for these inputs.	1
+main	15.2	proof	eqref	fivep:eq:G	local		Equation within the same step.	1
+main	SignedCover	passage	eqref	fivep:eq:distquot	local		Equation within the same step.	1
+main	15.3	proof	ref	fivep:le:quot	input	15.2		1
+main	CoverBlowup	passage	eqref	fivep:eq:distquot	input	SignedCover		1
+main	15.4	proof	ref	fivep:le:quot	input	15.2		1
+main	15.5	proof	ref	fivep:pr:lift	input	15.4		1
+main	15.5	proof	ref	fivep:sec:blow	section	FirstHit	The section heading stands for these inputs.	1
+main	15.6	proof	ref	fivep:pr:lift	input	15.4		1
+main	15.6	proof	ref	fivep:pr:RCD	input	15.5		2
+main	Orientation	passage	ref	fivep:pr:RCD	input	15.5		1
+main	15.7	proof	ref	fivep:band	input	15.6		1
+main	15.8	proof	ref	sweep:sec:limit	section	TensorLimit	The section heading stands for these inputs.	2
+main	15.1	proof-title	ref	fivep:th:main	heading		Names the result to be proved.	1
+main	15.1	proof	ref	fivep:pair	input	15.7		1
+main	15.1	proof	ref	fivep:compacttransfer	input	15.8		1
+main	CircleInputs	passage	ref	five:S2	section	ProjectedFrames	The section heading stands for these inputs.	1
+main	CircleInputs	passage	ref	frame:T2	input	10.2		1
+main	16.2	statement	eqref	cyl:eq:out	formulation	Text-16.1	Notation, hypotheses or target identity only.	1
+main	16.2	proof	ref	sweep:sec:limit	section	TensorLimit	The section heading stands for these inputs.	1
+main	16.3	statement	ref	five:T1	input	14.1		1
+main	16.3	statement	ref	fivep:S1	section	BlowupInput	The section heading stands for these inputs.	1
+main	16.3	proof	eqref	cyl:eq:cyl	input	CylinderUnits		1
+main	16.3	proof	ref	frame:le:lift	input	10.2		1
+main	16.3	proof	eqref	five:eq:Hess	input	ProjectedAlgebra		1
+main	16.3	proof	eqref	five:eq:shape	input	ProjectedAlgebra		1
+main	16.3	proof	ref	five:pr:div	input	14.3		1
+main	16.3	proof	ref	cap:pr:complex	input	12.3		1
+main	16.3	proof	ref	lastdir:co:rank	input	13.5		1
+main	16.3	proof	ref	ch:five	section	14.5 14.8 14.9	The section heading stands for these inputs.	1
+main	16.1	proof-title	ref	cyl:th:cyl	heading		Names the result to be proved.	1
+main	16.1	proof	ref	cyl:le:transfer	input	16.3		1
+main	16.1	proof	ref	ch:fivep	section	SignedCover 15.3 15.4 15.5 15.6 15.7	The section heading stands for these inputs.	2
+main	16.1	proof	ref	fivep:pair	input	15.7		1
+main	16.1	proof	ref	fivep:compacttransfer	input	15.8		1
+main	16.1	proof	eqref	cyl:eq:out	local		Equation within the same step.	1
+main	SweepObstruction	passage	ref	sweep:th:main	formulation	Text-17.1	Notation, hypotheses or target identity only.	1
+main	SweepDensity	passage	ref	ch:density	section	11.1	The section heading stands for these inputs.	1
+main	SweepCells	passage	ref	sweep:sec:limit	section	TensorLimit	The section heading stands for these inputs.	1
+main	17.2	proof	ref	sweep:sec:limit	section	TensorLimit	The section heading stands for these inputs.	2
+main	17.2	proof	eqref	sweep:eq:arrow	input	SweepCells		1
+main	17.3	proof	eqref	sweep:eq:mass	input	SweepDensity		1
+main	17.3	proof	eqref	sweep:eq:close	local		Equation within the same step.	3
+main	17.3	proof	ref	sweep:le:graph	input	17.2		2
+main	17.3	proof	ref	lengths:profile	input	9.13		1
+main	HarmonicBasis	passage	ref	sweep:le:value	input	17.3		1
+main	17.4	proof	eqref	sweep:eq:mass	input	SweepDensity		1
+main	17.4	proof	eqref	sweep:eq:close	input	17.3		1
+main	17.4	proof	eqref	sweep:eq:linear	local		Equation within the same step.	2
+main	17.4	proof	eqref	sweep:eq:deriv	local		Equation within the same step.	1
+main	17.1	proof-title	ref	sweep:T1	heading		Names the result to be proved.	1
+main	17.1	proof	ref	sweep:pr:diff	input	17.4		3
+main	17.1	proof-title	ref	sweep:th:main	heading		Names the result to be proved.	1
+main	17.1	proof	eqref	sweep:eq:stokes	input	TensorLimit		1
+main	WeakFrames	passage	ref	nil:sec:CY	guide		Refers to where a construction is discussed or used.	1
+main	WeakFrames	passage	ref	five:S2	section	ProjectedFrames	The section heading stands for these inputs.	2
+main	18.1	statement	eqref	nil:eq:bracket	input	WeakFrames		1
+main	MomentSetup	passage	ref	sheet:T3	input	10.3		1
+main	MomentSetup	passage	ref	ch:lengths	section	9.1 9.2	The section heading stands for these inputs.	1
+main	HeatCommutator	passage	eqref	density:eq:heat	input	HeatBounds		1
+main	HeatCommutator	passage	eqref	nil:eq:ratio	input	MomentSetup		1
+main	HeatCommutator	passage	eqref	nil:eq:frame	input	WeakFrames		2
+main	HeatCommutator	passage	eqref	nil:comm	local		Equation within the same step.	1
+main	18.2	statement	eqref	nil:eq:moment	local		Equation within the same step.	1
+main	18.2	statement	ref	lengths:T2	input	9.2		1
+main	18.2	proof	ref	sheet:T3	input	10.3		3
+main	18.2	proof	eqref	nil:eq:moment	local		Equation within the same step.	1
+main	18.2	proof	eqref	density:eq:heat	input	HeatBounds		1
+main	18.2	proof	eqref	nil:eq:tail	input	HeatCommutator		1
+main	18.2	proof	ref	lengths:T1	input	9.1		1
+main	18.3	statement	ref	nil:le:read	input	18.2		1
+main	VariationData	passage	eqref	nil:eq:frame	input	WeakFrames		1
+main	18.4	statement	ref	nil:le:read	input	18.2		1
+main	18.4	proof	eqref	nil:eq:ratio	input	MomentSetup		1
+main	18.4	proof	eqref	nil:comm	input	HeatCommutator		2
+main	18.4	proof	eqref	nil:eq:frame	input	WeakFrames		1
+main	18.4	proof	ref	nil:le:coeff	input	18.3		2
+main	18.4	proof	eqref	nil:eq:tail	input	HeatCommutator		1
+main	18.4	proof	eqref	nil:eq:Gram	input	VariationData		1
+main	18.4	proof	eqref	nil:eq:sub	local		Equation within the same step.	1
+main	18.1	proof-title	ref	nil:th:main	heading		Names the result to be proved.	1
+main	18.1	proof	ref	nil:le:read	input	18.2		2
+main	18.1	proof	eqref	nil:eq:frame	input	WeakFrames		1
+main	18.1	proof	eqref	nil:eq:sub	input	18.4		1
+main	18.1	proof	ref	nil:S1	section	WeakFrames	The section heading stands for these inputs.	1
+main	ThreePlane	passage	ref	ch:cyl3	guide		Refers to where a construction is discussed or used.	1
+main	ThreePlane	passage	ref	ch:ang	guide		Refers to where a construction is discussed or used.	1
+main	ThreePlane	passage	ref	ch:five	section	ProjectedFrames	The section heading stands for these inputs.	1
+main	ThreePlane	passage	ref	nil:th:main	formulation	Text-18.1	Notation, hypotheses or target identity only.	1
+main	18.5	proof	eqref	nil:eq:t	local		Equation within the same step.	1
+main	18.5	proof	ref	five:S2	section	ProjectedAlgebra	The section heading stands for these inputs.	1
+main	18.6	statement	ref	nil:th:main	input	18.1		1
+main	18.6	proof	ref	localvol:th:lengths	input	9.11		1
+main	18.6	proof	ref	lengths:T1	input	9.1		1
+main	18.6	proof	ref	nil:le:read	input	18.2		1
+main	18.6	proof	ref	nil:le:coeff	input	18.3		1
+main	18.6	proof	eqref	nil:eq:tail	input	HeatCommutator		1
+main	18.6	proof	ref	nil:pr:var	input	18.4		1
+main	SurfaceData	passage	ref	cyl:S2	section	CircleInputs	The section heading stands for these inputs.	1
+main	AxialField	passage	eqref	cyl3:eq:latt	input	SurfaceData		2
+main	AxialField	passage	ref	sweep:pr:diff	input	17.4		1
+main	AxialField	passage	ref	sweep:S3	section	SweepCells	The section heading stands for these inputs.	1
+main	AxialField	passage	ref	cyl:T3	input	16.2		1
+main	SurfaceInputs	passage	ref	density:T1	input	11.1		1
+main	SurfaceInputs	passage	ref	nil:S6	section	ThreePlane 18.5	The section heading stands for these inputs.	1
+main	SurfaceInputs	passage	ref	five:S2	section	ProjectedFrames	The section heading stands for these inputs.	1
+main	SurfaceInputs	passage	ref	localvol:T4	input	18.6		1
+main	SurfaceInputs	passage	ref	ch:nil	section	18.6	The section heading stands for these inputs.	1
+main	SurfaceInputs	passage	ref	sweep:sec:limit	section	TensorLimit	The section heading stands for these inputs.	1
+main	SurfaceInputs	passage	eqref	cyl3:eq:hod	local		Equation within the same step.	1
+main	19.2	proof	ref	frame:T2	input	10.2		1
+main	Orbits	passage	ref	cyl3:sec:input	section	AxialField SurfaceInputs	The section heading stands for these inputs.	2
+main	OrbitCoordinates	passage	ref	cyl3:le:flow	input	19.2		1
+main	19.3	proof	ref	cyl3:sec:input	section	SurfaceInputs	The section heading stands for these inputs.	1
+main	19.3	proof	eqref	cyl3:eq:norm	local		Equation within the same step.	1
+main	19.4	proof	eqref	cyl3:eq:z	input	OrbitCoordinates		1
+main	19.4	proof	ref	cyl3:le:normal	input	19.3		1
+main	19.4	proof	eqref	cyl3:eq:hod	input	SurfaceInputs		1
+main	CylinderConclusion	passage	ref	cyl3:th:main	formulation	Text-19.1	Notation, hypotheses or target identity only.	1
+main	CylinderConclusion	passage	ref	cyl:T4	input	16.3		1
+main	CylinderConclusion	passage	ref	sweep:pr:diff	input	17.4		1
+main	CylinderConclusion	passage	ref	sweep:S3	section	SweepCells	The section heading stands for these inputs.	1
+main	AngularSetup	passage	ref	ch:lengths	section	9.1 9.2	The section heading stands for these inputs.	1
+main	AngularSetup	passage	ref	ch:five	section	ProjectedFrames	The section heading stands for these inputs.	1
+main	AngularSetup	passage	ref	ch:nil	section	ThreePlane	The section heading stands for these inputs.	1
+main	AngularSetup	passage	eqref	ang:eq:min	local		Equation within the same step.	1
+main	AngularSetup	passage	ref	ang:sec:fields	guide		Location only.	1
+main	AngularFrames	passage	eqref	lastdir:eq:core	input	13.5		1
+main	AngularFrames	passage	ref	five:S2	section	ProjectedFrames	The section heading stands for these inputs.	1
+main	AngularFrames	passage	ref	lastdir:co:rank	input	13.5		1
+main	AngularFrames	passage	ref	ch:density	section	DensityTrace	The section heading stands for these inputs.	1
+main	AngularLimit	passage	eqref	nil:eq:ratio	input	MomentSetup		1
+main	AngularLimit	passage	ref	nil:T2	input	18.2		2
+main	AngularLimit	passage	eqref	ang:eq:typical	local		Equation within the same step.	2
+main	AngularLimit	passage	eqref	lengths:eq:expvol	input	9.3		1
+main	AngularLimit	passage	eqref	nil:comm	input	HeatCommutator		1
+main	AngularLimit	passage	eqref	ang:eq:product	local		Equation within the same step.	2
+main	AngularLimit	passage	ref	lengths:mass	input	9.12		1
+main	20.2	proof	eqref	ang:eq:product	input	AngularLimit		1
+main	20.2	proof	eqref	ang:eq:comm	input	AngularLimit		1
+main	20.2	proof	ref	nil:pr:var	input	18.4		1
+main	20.2	proof	ref	nil:le:coeff	input	18.3		1
+main	20.2	proof	eqref	ang:heat-trace	local		Equation within the same step.	2
+main	20.2	proof	eqref	ang:eq:chain	local		Equation within the same step.	1
+main	20.2	proof	eqref	ang:eq:budget	input	AngularFrames		1
+main	20.3	proof	eqref	ang:eq:chain	input	20.2		1
+main	20.3	proof	eqref	ang:eq:budget	input	AngularFrames		1
+main	20.4	statement	eqref	ang:eq:product	input	AngularLimit		1
+main	20.4	proof	eqref	ang:eq:energy	local		Equation within the same step.	2
+main	20.4	proof	ref	density:paths	input	11.5		1
+main	20.4	proof	ref	cap:le:dec	input	12.1		1
+main	20.4	proof	eqref	cap:eq:transport	input	12.1		1
+main	20.4	proof	ref	lastdir:co:rank	input	13.5		1
+main	20.4	proof	ref	ang:sec:fields	section	AngularLimit	The section heading stands for these inputs.	1
+main	20.4	proof	ref	nil:le:read	input	18.2		3
+main	20.4	proof	ref	lengths:whole	input	9.4		1
+main	20.4	proof	eqref	ang:eq:typical	input	AngularLimit		1
+main	20.4	proof	ref	sheet:T3	input	10.3		3
+main	20.4	proof	ref	frame:le:lift	input	10.2		2
+main	20.4	proof	ref	nil:T2	input	18.2		1
+main	20.5	statement	ref	ang:T4	input	20.4		1
+main	20.5	statement	ref	nil:pr:var	input	18.4		1
+main	20.5	proof	ref	nil:pr:var	input	18.4		3
+main	20.5	proof	ref	ang:S2	section	AngularLimit	The section heading stands for these inputs.	1
+main	20.5	proof	eqref	nil:eq:Gram	input	VariationData		1
+main	20.5	proof	eqref	ang:transport-eq	local		Equation within the same step.	1
+main	20.5	proof	ref	ang:T4	input	20.4		1
+main	AngularIntegrals	passage	ref	ang:le:paths	input	20.4		1
+main	20.6	proof-title	ref	ang:pr:cycle	heading		Names the result to be proved.	1
+main	20.6	proof	ref	ang:le:paths	input	20.4		2
+main	20.6	proof	ref	ang:T4	input	20.4		2
+main	20.6	proof	eqref	ang:eq:cost	input	20.4		1
+main	20.6	proof	eqref	ang:eq:min	input	AngularSetup		1
+main	20.6	proof	eqref	ang:eq:product	input	AngularLimit		1
+main	20.6	proof	eqref	ang:eq:step	local		Equation within the same step.	2
+main	20.6	proof	eqref	ang:eq:vanperiod	local		Equation within the same step.	1
+main	20.6	proof	eqref	ang:eq:cycle	local		Equation within the same step.	1
+main	20.7	proof	ref	ang:pr:cycle	input	20.6		1
+main	DifferentiateEdges	passage	eqref	ang:eq:dev	input	20.7		1
+main	20.8	proof	eqref	ang:eq:dev	input	20.7		2
+main	FrameDivergence	passage	ref	ang:T8	input	20.9		1
+main	FrameDivergence	passage	eqref	ang:eq:weakdiv	local		Equation within the same step.	1
+main	20.10	statement	ref	ang:T4	input	20.4		1
+main	20.10	proof	ref	ang:S5	section	AngularIntegrals	The section heading stands for these inputs.	1
+main	20.10	proof	ref	ang:T7	input	20.8		1
+main	20.1	proof-title	ref	ang:th:single	heading		Names the result to be proved.	1
+main	20.1	proof	ref	ang:pr:integrate	input	20.3		1
+main	20.1	proof	ref	ang:le:acl	input	20.8		1
+main	20.1	proof	ref	ang:le:scalar	input	20.9		2
+main	20.1	proof	eqref	sweep:eq:stokes	input	TensorLimit		1
+main	StripSetting	passage	ref	ch:frame	section	FrameUnits	The section heading stands for these inputs.	1
+main	StripSetting	passage	ref	localvol:th:lengths	input	9.11		1
+main	StripSetting	passage	ref	cyl3:T1	input	19.1		1
+main	StripSetting	passage	eqref	sph:eq:min	local		Equation within the same step.	1
+main	StripSetting	passage	ref	ang:S2	section	AngularLimit	The section heading stands for these inputs.	1
+main	StripDerivative	passage	ref	ang:S4	guide		Location only.	1
+main	StripDerivative	passage	ref	ang:S6	guide		Location only.	1
+main	StripDerivative	passage	ref	nil:S6	section	ThreePlane	The section heading stands for these inputs.	1
+main	StripDerivative	passage	ref	cyl3:S6	section	CylinderConclusion	The section heading stands for these inputs.	1
+main	StripDerivative	passage	ref	nil:T6	input	18.5		1
+main	StripDerivative	passage	eqref	sph:eq:H	local		Equation within the same step.	1
+main	StripDerivative	passage	ref	ch:five	section	ProjectedFrames	The section heading stands for these inputs.	1
+main	21.2	statement	eqref	lastdir:eq:core	input	13.5		1
+main	21.2	proof	ref	cyl3:T1	input	19.1		1
+main	21.2	proof	ref	lastdir:co:rank	input	13.5		1
+main	21.2	proof	eqref	sph:bound	local		Equation within the same step.	1
+main	21.2	proof	eqref	sph:eq:H	input	StripDerivative		1
+main	21.2	proof	eqref	cyl3:eq:hod	input	SurfaceInputs		1
+main	21.2	proof	ref	frame:le:lift	input	10.2		1
+main	StripSampling	passage	ref	ang:S2	section	AngularLimit AngularFrames	The section heading stands for these inputs.	2
+main	StripSampling	passage	ref	ang:S4	section	20.4	The section heading stands for these inputs.	1
+main	StripSampling	passage	ref	ang:S6	section	20.7 20.8 20.9	The section heading stands for these inputs.	1
+main	StripSampling	passage	eqref	sph:eq:volume	input	StripSetting		1
+main	StripSampling	passage	ref	localvol:T4	input	18.6		1
+main	StripEdges	passage	ref	sph:le:energy	input	21.2		1
+main	StripEdges	passage	ref	ang:T4	input	20.4		1
+main	StripEdges	passage	eqref	ang:eq:cost	input	20.4		1
+main	StripEdges	passage	ref	ang:T5	input	20.6		1
+main	StripEdges	passage	eqref	sph:eq:rate	input	StripSetting		1
+main	StripEdges	passage	ref	ang:T6	input	20.7		1
+main	StripEdges	passage	ref	ang:T7	input	20.8		1
+main	StripEdges	passage	ref	ang:T8	input	20.9		1
+main	21.3	proof	ref	ang:transport	input	20.5		1
+main	21.3	proof	eqref	nil:eq:tail	input	HeatCommutator		1
+main	21.3	proof	eqref	sph:eq:dual	local		Equation within the same step.	1
+main	21.3	proof	ref	lengths:mass	input	9.12		1
+main	21.3	proof	ref	cyl3:T1	input	19.1		1
+main	21.4	statement	ref	sph:sec:transport	section	StripSampling	The section heading stands for these inputs.	1
+main	21.4	proof	ref	ang:T8	input	20.9		1
+main	21.4	proof	ref	sph:le:energy	input	21.2		1
+main	21.4	proof	ref	five:sec:NC	section	14.6	The section heading stands for these inputs.	1
+main	21.4	proof	eqref	sph:bound	input	21.2		1
+main	21.4	proof	ref	ang:S3	section	Truncation	The section heading stands for these inputs.	1
+main	StripConclusion	passage	eqref	sph:eq:dual	input	21.3		1
+main	StripConclusion	passage	eqref	sph:eq:H	input	StripDerivative		1
+main	StripConclusion	passage	ref	sph:scalar	input	21.4		1
+main	StripConclusion	passage	ref	ang:th:single	input	20.1		1
+main	StripConclusion	passage	ref	ang:S7	section	20.10	The section heading stands for these inputs.	1
+main	StripConclusion	passage	ref	gap4:le:j	input	20.10		1
+main	StripConclusion	passage	ref	ch:ang	section	SignedCharacter	The section heading stands for these inputs.	1
+main	StripConclusion	passage	ref	cyl3:S6	section	CylinderConclusion	The section heading stands for these inputs.	1
+main	21.1	proof-title	ref	sph:th:main	heading		Names the result to be proved.	1
+main	21.1	proof	eqref	sph:eq:dev	input	StripEdges		2
+main	21.1	proof	ref	sph:sec:H	section	StripDerivative	The section heading stands for these inputs.	1
+main	21.1	proof	eqref	sph:eq:dual	input	21.3		1
+main	21.1	proof	eqref	sph:eq:H	input	StripDerivative		1
+main	21.1	proof	ref	sph:scalar	input	21.4		2
+main	21.1	proof	eqref	ang:eq:weakdiv	input	FrameDivergence		1
+main	RatioSetup	passage	ref	ch:density	section	DensitySetting EntropyData	The section heading stands for these inputs.	1
+main	22.1	proof	ref	density:S5	section	DensityConclusion	The section heading stands for these inputs.	1
+main	22.1	proof	eqref	density:eq:comparison	input	11.2		1
+main	22.1	proof	eqref	density:eq:ball	input	11.1		2
+main	22.1	proof	ref	density:radial	input	11.8		2
+main	22.1	proof	ref	lengths:mass	input	9.12		1
+main	22.1	proof	ref	density:S4	section	EntropyConclusion	The section heading stands for these inputs.	1
+main	22.1	proof	eqref	bmo:eq:ratio	local		Equation within the same step.	1
+main	TraceSetup	passage	ref	ang:S2	section	AngularFrames	The section heading stands for these inputs.	1
+main	TraceSetup	passage	ref	ang:S1	section	AngularSetup	The section heading stands for these inputs.	1
+main	TraceSetup	passage	eqref	ang:eq:min	input	AngularSetup		1
+main	TraceSetup	passage	eqref	lastdir:eq:core	input	13.5		1
+main	22.2	proof	ref	density:direction	section	DensityMultiplier	The section heading stands for these inputs.	1
+main	22.2	proof	ref	bmo:pr:tan	input	22.1		2
+main	22.2	proof	ref	lengths:le:split	input	9.6		1
+main	22.2	proof	ref	density:radial	input	11.8		1
+main	22.2	proof	ref	sweep:sec:limit	section	TensorLimit	The section heading stands for these inputs.	2
+main	22.2	proof	eqref	sweep:eq:stokes	input	TensorLimit		1
+main	22.2	proof	eqref	bmo:eq:ratio	input	22.1		1
+main	22.2	proof	ref	lastdir:co:rank	input	13.5		1
+main	22.2	proof	eqref	lastdir:eq:core	input	13.5		1
+main	22.2	proof	eqref	bmo:eq:axis	local		Equation within the same step.	1
+main	22.2	proof	ref	density:th:upper	input	11.1		1
+main	FluxSetup	passage	ref	ch:lengths	section	9.1 9.2	The section heading stands for these inputs.	1
+main	FluxInputs	passage	ref	gap4:T4	guide		Identifies a later use of the rank restriction.	1
+main	FluxInputs	passage	ref	ang:S1	section	AngularSetup	The section heading stands for these inputs.	1
+main	FluxInputs	passage	ref	ang:S7	section	20.9 20.10	The section heading stands for these inputs.	1
+main	FluxInputs	passage	ref	ang:S2	section	AngularLimit	The section heading stands for these inputs.	1
+main	FluxInputs	passage	ref	ang:T1	input	20.1		1
+main	FluxInputs	passage	eqref	flux3:eq:ratio	local		Equation within the same step.	1
+main	FluxInputs	passage	ref	ang:T2	input	20.2		1
+main	FluxInputs	passage	ref	ang:T3	input	20.3		1
+main	FluxInputs	passage	ref	gap4:le:j	input	20.10		1
+main	FluxInputs	passage	ref	ang:T7	input	20.8		1
+main	FluxInputs	passage	ref	nil:T4	input	18.4		1
+main	FluxInputs	passage	ref	nil:th:main	input	18.1		1
+main	FluxInputs	passage	ref	nil:T6	input	18.5		1
+main	FluxInputs	passage	ref	ang:transport	input	20.5		1
+main	FluxInputs	passage	ref	sweep:T1	input	17.1		1
+main	FluxInputs	passage	ref	bmo:T4	input	22.2		1
+main	FluxInputs	passage	eqref	lastdir:eq:core	input	13.5		1
+main	FluxInputs	passage	ref	ch:ang	section	AngularFrames	The section heading stands for these inputs.	1
+main	FluxInputs	passage	ref	ch:bmo	section	TraceSetup	The section heading stands for these inputs.	1
+main	FluxDerivative	passage	eqref	ang:eq:budget	input	AngularFrames		2
+main	FluxDerivative	passage	ref	nil:S6	section	ThreePlane 18.5	The section heading stands for these inputs.	2
+main	FluxDerivative	passage	ref	density:direction	section	DensityMultiplier	The section heading stands for these inputs.	1
+main	FluxDerivative	passage	eqref	flux3:eq:normal	local		Equation within the same step.	1
+main	FluxDerivative	passage	ref	nil:T6	input	18.5		1
+main	FluxDerivative	passage	eqref	flux3:eq:line	local		Equation within the same step.	1
+main	FluxDerivative	passage	ref	ang:T4	input	20.4		1
+main	FluxDerivative	passage	ref	ang:T8	input	20.9		1
+main	FluxCutoffs	passage	eqref	flux3:eq:est	input	FluxDerivative		2
+main	FluxCutoffs	passage	ref	bmo:T4	input	22.2		1
+main	FluxCutoffs	passage	eqref	flux3:eq:trace	local		Equation within the same step.	1
+main	23.2	proof	eqref	flux3:eq:line	input	FluxDerivative		1
+main	23.2	proof	eqref	flux3:eq:normal	input	FluxDerivative		1
+main	23.2	proof	eqref	flux3:eq:plane	local		Equation within the same step.	2
+main	23.2	proof	eqref	flux3:eq:est	input	FluxDerivative		3
+main	23.2	proof	eqref	density:dirwt	input	DensityMultiplier		1
+main	23.2	proof	eqref	flux3:eq:trace	input	FluxCutoffs		1
+main	23.2	proof	eqref	flux3:eq:wt	local		Equation within the same step.	3
+main	FluxField	passage	ref	ang:S4	section	20.4	The section heading stands for these inputs.	1
+main	FluxField	passage	ref	ang:S6	section	20.7 20.8	The section heading stands for these inputs.	1
+main	FluxField	passage	eqref	ang:transport-eq	input	20.5		1
+main	FluxField	passage	ref	ang:T6	input	20.7		1
+main	FluxField	passage	ref	ang:T7	input	20.8		1
+main	FluxField	passage	eqref	flux3:eq:parallel	local		Equation within the same step.	2
+main	FluxField	passage	eqref	flux3:eq:normal	input	FluxDerivative		1
+main	FluxField	passage	ref	nil:S6	section	ThreePlane	The section heading stands for these inputs.	1
+main	FluxField	passage	ref	ang:T8	input	20.9		1
+main	23.3	proof	eqref	flux3:eq:split	input	FluxCutoffs		1
+main	23.3	proof	eqref	flux3:eq:trace	input	FluxCutoffs		1
+main	23.3	proof	eqref	flux3:eq:est	input	FluxDerivative		2
+main	23.3	proof	ref	ang:T8	input	20.9		1
+main	23.3	proof	eqref	flux3:eq:dir	local		Equation within the same step.	1
+main	23.3	proof	eqref	flux3:eq:zeta	input	FluxField		1
+main	23.3	proof	eqref	flux3:eq:plane	input	23.2		1
+main	23.3	proof	ref	ang:S3	section	Truncation	The section heading stands for these inputs.	1
+main	FluxConclusion	passage	eqref	flux3:eq:Y	input	FluxField		3
+main	FluxConclusion	passage	eqref	flux3:eq:normal	input	FluxDerivative		1
+main	FluxConclusion	passage	eqref	flux3:eq:divY	local		Equation within the same step.	2
+main	FluxConclusion	passage	eqref	ang:eq:weakdiv	input	FrameDivergence		1
+main	FluxConclusion	passage	ref	flux3:le:norm	input	23.3		2
+main	FluxConclusion	passage	eqref	flux3:eq:line	input	FluxDerivative		1
+main	FluxConclusion	passage	ref	flux3:le:poisson	input	23.2		1
+main	FluxConclusion	passage	eqref	flux3:eq:trace	input	FluxCutoffs		1
+main	FluxConclusion	passage	ref	flux3:th:main	guide		Closes the proof distributed over section 23.	1
+main	FluxConclusion	passage	eqref	flux3:eq:sharp	input	23.3		1
+main	24.1	statement	ref	flux3:T1	input	23.1		1
+main	24.1	proof	ref	flux3:T1	input	23.1		1
+main	24.1	proof	ref	ang:T1	input	20.1		1
+main	OriginalUnits	passage	ref	lengths:co:tails	input	9.10		1
+main	24.2	statement	eqref	gap4:eq:global	input	OriginalUnits		1
+main	24.2	statement	eqref	gap4:eq:period	local		Equation within the same step.	1
+main	24.2	proof	eqref	gap4:eq:global	input	OriginalUnits		3
+main	24.2	proof	ref	lengths:T1	input	9.1		1
+main	24.2	proof	ref	lengths:T2	input	9.2		2
+main	24.2	proof	ref	reallat:T3	input	8.2		1
+main	24.2	proof	ref	frame:T1	input	10.1		2
+main	24.2	proof	ref	ang:S2	section	AngularLimit	The section heading stands for these inputs.	1
+main	24.2	proof	ref	ang:S4	section	20.4	The section heading stands for these inputs.	1
+main	24.2	proof	ref	ang:S5	section	20.6	The section heading stands for these inputs.	1
+main	24.2	proof	ref	sph:S3	section	StripSampling StripEdges	The section heading stands for these inputs.	1
+main	24.2	proof	eqref	gap4:eq:gain	local		Equation within the same step.	3
+main	24.2	proof	ref	frame:T2	input	10.2		1
+main	24.2	proof	ref	ang:transport	input	20.5		1
+main	24.2	proof	ref	sph:T3	input	21.3		1
+main	24.2	proof	ref	ang:T5	input	20.6		1
+main	24.2	proof	ref	fivep:T1	input	15.1		1
+main	24.2	proof	ref	cyl:T1	input	16.1		1
+main	24.2	proof	eqref	gap4:eq:local	local		Equation within the same step.	3
+main	24.2	proof	ref	sweep:T1	input	17.1		1
+main	24.2	proof	ref	gap4:co:compact	input	24.1		1
+main	24.2	proof	ref	cyl3:T1	input	19.1		1
+main	24.2	proof	ref	sph:T1	input	21.1		1
+main	24.2	proof	eqref	sph:eq:volume	input	StripSetting		1
+main	24.2	proof	ref	ang:le:paths	input	20.4		2
+main	24.2	proof	ref	sheet:T3	input	10.3		1
+main	24.2	proof	ref	sweep:sec:limit	section	TensorLimit	The section heading stands for these inputs.	1
+main	25.2	proof	ref	lengths:profile	input	9.13		1
+main	25.2	proof	ref	dominant:le:chart	input	25.1		1
+main	25.3	statement	ref	lengths:co:tails	input	9.10		1
+main	25.4	statement	ref	gap4:T5	input	24.2		2
+main	25.4	statement	ref	dominant:le:scale	input	25.3		1
+main	25.4	statement	ref	dominant:th:common	input	25.2		1
+main	25.4	proof	ref	gap4:T5	input	24.2		2
+main	25.4	proof	ref	dominant:th:common	input	25.2		1
+main	25.4	proof	ref	dominant:le:chart	input	25.1		1
+main	25.4	proof	eqref	gap4:eq:period	input	24.2		1
+main	25.4	proof	eqref	dominant:eq:uniform	local		Equation within the same step.	1
+main	25.4	proof	ref	lengths:T1	input	9.1		1
+main	25.4	proof	ref	reallat:le:small	input	8.2		1
+main	ChamberSetup	passage	ref	ch:intro	section	CoreData	The section heading stands for these inputs.	1
+main	ChamberSetup	passage	ref	dominant:le:scale	input	25.3		1
+main	25.5	statement	eqref	dominant:eq:size	input	25.4		1
+main	25.5	proof	ref	reallat:high	input	8.3		1
+main	25.5	proof	ref	core:sec:compact	section	ThirdLattice	The section heading stands for these inputs.	1
+main	25.5	proof	eqref	gap4:eq:global	input	OriginalUnits		1
+main	25.5	proof	ref	dominant:pr:dual	input	25.4		1
+main	25.5	proof	ref	gap4:th:gap	input	24.2		1
+main	25.6	proof	ref	dominant:le:scale	input	25.3		1
+main	25.6	proof	ref	dominant:le:uniform	input	25.5		1
+main	25.6	proof	ref	dominant:le:chart	input	25.1		3
+main	25.6	proof	eqref	dominant:eq:dist	local		Equation within the same step.	1
+main	25.6	proof	eqref	dominant:eq:size	input	25.4		1
+main	25.7	proof	ref	flat:lem:eff	input	2.10		1
+main	25.7	proof	ref	fc:th:main	input	3.2		1
+main	25.7	proof	ref	core:th:main	input	1.1		1
+main	25.7	proof	ref	reallat:high	input	8.3		1
+main	25.7	proof	ref	dominant:le:uniform	input	25.5		1
+main	25.7	proof	ref	dominant:le:transport	input	25.6		1
+main	25.7	proof	eqref	dominant:eq:size	input	25.4		1
+main	25.8	statement	ref	dominant:th:threefold	input	25.7		1
+main	25.8	proof	ref	dominant:th:threefold	input	25.7		1
+main	25.8	proof	ref	flat:lem:eff	input	2.10		1
+main	25.8	proof	ref	core:sec:hull	section	CoreConclusion	The section heading stands for these inputs.	1
+main	R.2	statement	eqref	R:smooth:bound	input	PrimeSetup		1
+main	SmoothingFacts	passage	ref	R:smooth:main	guide		Explanatory reference to the conditional reduction. Its proof needs finiteness separately for each smooth model.	1
+main	SmoothingFacts	passage	ref	R:smooth:special	guide		Explanatory reference to the conditional reduction. Its proof needs finiteness separately for each smooth model.	1
+main	SmoothingFacts	passage	ref	R:sec:pol	guide		Refers to where a construction is discussed or used.	1
+main	RelativePicard	passage	ref	R:smooth:special	formulation	Text-R.2	Notation, hypotheses or target identity only.	1
+main	R.4	statement	ref	R:smooth:contraction	input	R.3		1
+main	R.4	proof	eqref	R:smooth:alg	local		Equation within the same step.	2
+main	SpecializeSetup	passage	ref	R:smooth:special	formulation	Text-R.2	Notation, hypotheses or target identity only.	1
+main	R.5	proof	ref	R:smooth:contraction	input	R.3		2
+main	R.5	proof	ref	R:smooth:flop	input	R.4		1
+main	R.5	proof	ref	R:smooth:S3	section	RelativePicard	The section heading stands for these inputs.	1
+main	R.7	proof	ref	R:liftall	input	R.5		1
+main	R.7	proof	ref	R:opens	input	R.6		1
+main	DegreeSetup	passage	ref	R:sec:pol	section	SpecializeSetup	The section heading stands for these inputs.	1
+main	DegreeSetup	passage	eqref	R:smooth:bound	input	PrimeSetup		1
+main	R.8	proof	ref	R:pol	input	R.7		1
+main	R.9	proof	eqref	R:smooth:eq:dual	local		Equation within the same step.	1
+main	R.9	proof	eqref	R:smooth:eq:lower	local		Equation within the same step.	1
+main	R.9	proof	ref	R:smooth:movorb	input	R.8		1
+main	R.2	proof-title	ref	R:smooth:special	heading		Names the result to be proved.	1
+main	R.2	proof	ref	R:liftall	input	R.5		1
+main	R.2	proof	ref	R:smooth:criterion	input	R.9		1
+main	R.11	statement	ref	R:smooth:special	formulation	Text-R.2	Notation, hypotheses or target identity only.	1
+main	R.11	proof	ref	R:smooth:finite	input	R.10		2
+main	R.11	proof	ref	R:smooth:special	formulation	Text-R.2	Notation, hypotheses or target identity only.	1
+main	R.11	proof	ref	R:smooth:S3	section	RelativePicard	The section heading stands for these inputs.	1
+main	R.1	proof-title	ref	R:smooth:main	heading		Names the result to be proved.	1
+main	R.1	proof	ref	R:smooth:special	input	R.2		1
+main	R.1	proof	ref	R:smooth:transfer	input	R.11		1
+main	Pairs-R	proof-title	ref	main:theorem	heading		Names the result to be proved.	1
+main	Pairs-R	proof	ref	main:theorem	hypothesis		Fix a pair satisfying the hypotheses of A. No use of the conclusion.	1
+main	Pairs-R	proof	ref	dominant:th:threefold	input	25.7		1
+main	Pairs-R	proof	ref	R:smooth:main	input	R.1		1
+S	MapTransfer	passage	ref	smooth:special	guide		Scope of the companion proof.	1
+S	S.6	proof	eqref	eq:commute	local		Equation within the same step.	1
+S	S.6	proof	ref	pic	input	S.5		1
+S	MovingOpen	passage	ref	maps	input	S.4		1
+S	MovingOpen	passage	ref	pic	input	S.5		1
+S	MovingOpen	passage	ref	liftgroup	formulation	Text-S.1	Notation, hypotheses or target identity only.	1
+S	S.7	proof	eqref	eq:commute	input	S.6		1
+S	S.7	proof	ref	pic	input	S.5		1
+S	S.7	proof	ref	marking	input	S.6		1
+S	S.7	proof	ref	maps	input	S.4		1
+S	S.8	proof	ref	order	input	S.7		1
+S	TranslateObservation	passage	ref	dickson	input	S.11		1
+S	TranslateObservation	passage	ref	overlap	input	S.8		1
+S	TranslateObservation	passage	ref	liftgroup	input	S.1		1
+S	S.9	proof	ref	pic	input	S.5		1
+S	S.9	proof	ref	marking	input	S.6		1
+S	S.9	proof	ref	order	input	S.7		1
+S	S.10	proof	ref	spvolume	input	S.9		1
+S	S.10	proof	ref	pic	input	S.5		2
+S	S.10	proof	ref	marking	input	S.6		1
+S	S.1	proof-title	ref	liftgroup	heading		Names the result to be proved.	1
+S	S.1	proof	eqref	eq:commute	input	S.6		4
+S	S.1	proof	ref	overlap	input	S.8		1
+S	S.1	proof	ref	pic	input	S.5		4
+S	S.11	proof	ref	maps	input	S.4		1
+S	S.11	proof	ref	pic	input	S.5		1
+S	S.11	proof	ref	order	input	S.7		1
+S	S.2	proof-title	ref	smooth:special	heading		Names the result to be proved.	1
+S	S.2	proof	ref	dickson	input	S.11		1
+S	S.2	proof	ref	order	input	S.7		1
+S	S.2	proof	ref	pic	input	S.5		1
+S	S.3	proof-title	ref	smooth:main	heading		Names the result to be proved.	1
+S	S.3	proof	ref	smooth:special	input	S.2		1
+Q	TargetOverview	passage	ref	q:conditional	guide		Overview of an argument or statement.	1
+Q	BirationalTarget	passage	ref	q:main	guide		Starts the positive Kodaira dimension branch.	1
+Q	Valuations	passage	ref	q:base	section	CanonicalBase	The section heading stands for these inputs.	1
+Q	Q.4	proof	ref	q:base	section	CanonicalBase	The section heading stands for these inputs.	1
+Q	Q.5	proof	ref	q:fields	section	Valuations	The section heading stands for these inputs.	1
+Q	Q.5	proof	ref	q:base	section	RationalBoundary CanonicalBase	The section heading stands for these inputs.	1
+Q	Q.5	proof	eqref	q:estimate	local		Equation within the same step.	1
+Q	CurveCount	passage	ref	q:dom	input	Q.4		1
+Q	CurveCount	passage	ref	q:degree	section	Q.5	The section heading stands for these inputs.	1
+Q	Torsor	passage	ref	q:field	input	Q.3		1
+Q	Q.6	statement	ref	q:dom	input	Q.4		1
+Q	Q.6	proof	ref	q:dom	input	Q.4		1
+Q	Q.7	statement	ref	q:lift	input	Q.6		1
+Q	Q.1	proof	ref	q:field	input	Q.3		1
+Q	Q.1	proof	ref	q:fields	section	Valuations	The section heading stands for these inputs.	1
+Q	Q.1	proof	ref	q:dom	input	Q.4		1
+Q	Q.1	proof	ref	q:lift	input	Q.6		1
+Q	Q.1	proof	ref	q:degree	section	Q.5	The section heading stands for these inputs.	1
+Q	Q.1	proof	ref	q:count	section	CurveCount	The section heading stands for these inputs.	1
+Q	Q.1	proof	ref	q:orbits	input	Q.7		1
+Q	Q.1	proof	ref	q:base	section	BirationalTarget	The section heading stands for these inputs.	1
+Q	Q.1 Q.2	proof-title	ref	q:main	heading		Joint proof heading only.	1
+Q	Q.1 Q.2	proof-title	ref	q:conditional	heading		Joint proof heading only.	1
+Q	Q.2	proof	ref	q:conditional	hypothesis		Instantiate the smooth conjecture as an assumption. No application of 25.7 in the conditional argument.	1
+Q	SingularTargets	passage	ref	q:main	indirect	Q.1	Already supplied through intermediate steps.	1
+Q	SingularTargets	passage	ref	q:conditional	input	Q.2		1

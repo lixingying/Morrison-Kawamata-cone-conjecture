@@ -1,66 +1,82 @@
 # Building the manuscripts from Git
 
-The repository tracks the LaTeX sources, review notes, verification scripts
-and Lean project. Only the current combined PDF is tracked. Other PDF files,
-intermediate build products and distribution archives stay local.
+## Current articles
 
-## Complete English volume
+Use Python 3.9 or later with `pypdf` and `pypdfium2`, TeX Live with
+`latexmk`, Latin Modern, `xcolor` and the AMS packages, and Node.js 22.12 or later
+with npm.
+The [offline reader](Proof.html) itself only needs a browser.
 
-From the repository root run `python3 Complete/build.py` with Python 3.9+
-and TeX Live including latexmk, TikZ, Latin Modern and Source Sans. This
-typesets a local draft under `Complete/build/` directly from
-the smooth manuscript and the three notes. It does not use their local
-PDFs. `Complete/build/` holds the generated TeX, labels, contents and logs.
-The date is fixed for this edition in `volume.tex` and the build environment.
-
-For the separate navigation and coverage test, install `pypdf` and
-`pypdfium2` in a Python environment, then run `python3 Complete/check.py`.
-It compares the source counts with the PDF destinations and text, checks
-the page numbers of labels and contents entries, and resolves internal
-links. It does not check external sources or mathematical correctness.
-
-## Offline reader
-
-Opening [Proof.html](Proof.html) requires no installation or server. To rebuild it,
-first run the volume build above. Use Python 3.9+ with `pypdf` and `pypdfium2`
-(tested with 6.21.4 and 5.13.0), and Node.js 22.12+ with npm.
+From the repository root, install the locked web dependencies once and
+build the three articles.
 
 ```sh
 npm ci --prefix Website --ignore-scripts --no-audit --no-fund
+python3 Papers/build.py
+python3 -m unittest Papers.test_printing
+```
+
+The last command checks the text under the repository and email links
+in the three PDFs. The output directories under `Papers/build/` are `main/`, `S/` and `Q/`.
+Each contains a portable `main.tex` and its PDF. The main directory also
+contains `Proof.html`. After a complete review the `--zip` flag packs these seven files,
+the [source register](Papers/Sources.md) and compilation instructions in
+`Papers/build/Threefold-papers.zip`.
+
+For a single PDF draft, run `python3 Papers/build.py --only main`
+or substitute `S` or `Q`. This command only needs Python and TeX.
+It invalidates the review snapshot until all three articles are rebuilt.
+The full build checks cross-references, PDF destinations, the comparison
+with the original mathematical sources, the dependency graph, and the HTML and its math.
+See the [article comparison](Papers/README.md).
+
+## Offline reader
+
+After the main PDF build, run the following commands to rebuild the
+[reader](Website/README.md) on its own, optionally zip the reading pair
+and check that the local HTML matches a fresh build.
+
+```sh
 python3 Website/build.py --zip
 python3 Website/build.py --check
 ```
 
-The locked npm packages are needed only for building. The generated page
-embeds the reader, the citation map, all four manuscripts, seven Lean files,
-KaTeX and local fonts. The optional archive contains the HTML and the
-combined PDF. It is ignored by Git. The check compares a fresh build to
-the local draft HTML without updating it. See [the editorial conventions](Website/README.md)
-when updating a chapter, title, reading link or Lean companion.
+The two-file archive is `Papers/build/main/Threefold-Reading-Edition.zip`.
+An optional end-to-end test requires a local Chrome installation and the
+`playwright` Node package. Run `node Website/test-reader.cjs` for the
+draft or `node Website/test-reader.cjs Proof.html` for the root pair.
 
-## Review and milestones
+## Milestones and review history
 
-See [the audit procedure](Review/Rechecking.md) for the dependency checks,
-journal and complete review rounds. Draft builds produce the combined PDF and
-reader under `Complete/build/`. The root pair stays at the last milestone.
-The builder checks its inputs against the fresh TeX compilation. A changed
-graph can require review and an update to the direct dependencies before
-the review export runs.
+Draft builds leave both tracked files in the repository root untouched.
+At a milestone, run the first command to replace them with the checked main
+article and reader. Run the second command to rebuild and compare without
+changing the root files.
 
 ```sh
-python3 Complete/build.py
-python3 Website/build.py
-python3 Review/recheck.py --export
-python3 Complete/build.py --require-review --check-milestone
+python3 Papers/build.py --milestone --zip
+python3 Papers/build.py --check-milestone
 ```
 
-A difference from the last milestone or an incomplete global recheck
-fails the last command. For an approved milestone run
-`python3 Complete/build.py --require-review --milestone` in an environment
-with the PDF and website dependencies installed. Commit the new combined
-PDF and reader together. Other generated documents remain local.
+These commands and both archive options require a successful replay of
+the [article review](Review/Rechecking.md), including a fresh complete
+round on the revised text. A draft build updates the queue without
+granting passes. Git tracks the main PDF and reader together at milestones.
+Other generated PDFs and archives stay local. Compare PDF bytes with the
+same TeX toolchain.
 
-## Manuscripts and review notes
+```sh
+python3 Review/articles.py
+python3 Review/recheck.py --export
+python3 -m unittest discover -s Review -p 'test_*.py'
+python3 Review/recheck.py --check-final
+```
+
+The historical volume and reader remain at `threefolds-226`. No build
+of that volume is used. The legacy `Complete/build.py` command forwards
+to `Papers/build.py`.
+
+## Earlier manuscripts and review notes
 
 Run these commands from the repository root in a fresh checkout with TeX
 Live, including Latin Modern and Source Sans. They produce the file names
@@ -83,7 +99,7 @@ Each file in `Review/*.tex` also compiles independently. The bibliographies
 for the two books are included in their respective `refs.tex` files.
 Keep `Smooth-Case/notation.tex` with the main source. It supplies the
 notation shared across chapters. The [revision guide](Review/Revision.md)
-identifies the four current manuscripts and the links between them.
+identifies the four texts in the combined volume and the links between them.
 
 ## Verification
 

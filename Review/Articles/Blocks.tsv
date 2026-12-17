@@ -1,0 +1,572 @@
+paper	role	start	owners
+main	passage		Claim
+main	statement	main:theorem	Pairs-R
+main	passage		Roadmap
+main	passage	\paragraph{Specialization.}	SpecializationGuide
+main	passage	The conditional implication in Theorem~\ref{core:th:main	Aim
+main	passage	\subsection{The normalized minimum and the three hypothe	CoreData
+main	statement	core:th:main	1.1
+main	passage		WallFacts
+main	statement	core:le:envelope	1.2
+main	proof	\begin{proof}	1.2
+main	passage		ThirdLattice
+main	statement	core:pr:compact	1.3
+main	proof	\begin{proof}	1.3
+main	passage		TauCompact
+main	passage	\subsection{A neighborhood from the prime estimate}\labe	PrimeClosure
+main	statement	core:le:short	1.4
+main	proof	\begin{proof}	1.4
+main	passage		Domination
+main	passage	\subsection{A ray in the dual cone}\label{core:sec:drray	DualMinimum
+main	passage	Suppose $b(P_i)\to\infty$. Rank one is immediate, so $r\	LevelHit
+main	passage	\subsection{Compactness and variation of a supporting fu	CompactRatio
+main	passage	\subsection{From the minimum to a fundamental domain}\la	CoreConclusion
+main	passage	For clarity, the good-model hypothesis of \cite[Definiti	New-GoodModels
+main	passage	\subsection{Geometric estimates for the three hypotheses	InputOverview
+main	passage	Let $X$ be a smooth simply connected complex projective	CotangentData
+main	statement	flat:T2	2.1
+main	proof	\begin{proof}	2.1
+main	passage		Flag
+main	statement	flat:T3	2.2
+main	proof	\begin{proof}	2.2
+main	passage		GenericPlane
+main	statement	flat:prop:surface	2.3
+main	proof	\begin{proof}	2.3
+main	passage		JetSetting
+main	statement	flat:T15	2.4
+main	proof	\begin{proof}	2.4
+main	passage		JetSlice
+main	passage	\subsection{A jet determinant in characteristic zero}\la	JetData
+main	statement	flat:T20	2.5
+main	proof	\begin{proof}	2.5
+main	passage		NefRoute
+main	statement	flat:T24	2.6
+main	passage		NefSetup
+main	statement	flat:T25	2.7
+main	proof	\begin{proof}	2.7
+main	passage		TwoCopies
+main	statement	flat:T26	2.8
+main	proof	\begin{proof}	2.8
+main	proof	\begin{proof}[Conclusion of Proposition~\ref{flat:prop:nef}]	2.6
+main	passage		ZariskiData
+main	statement	flat:T27	2.9
+main	proof	\begin{proof}	2.9
+main	statement	flat:T28	2.10
+main	proof	\begin{proof}	2.10
+main	passage		CubicSetting
+main	statement	fc:square	3.1
+main	proof	\begin{proof}	3.1
+main	statement	fc:T1	3.2
+main	proof	\begin{proof}	3.2
+main	passage		TestsOverview
+main	passage	All manifolds are smooth and connected. Norms on forms a	Distance
+main	statement	pri:T1	4.1
+main	passage		RicciConstants
+main	statement	pri:T3	4.2
+main	proof	\begin{proof}	4.2
+main	statement	pri:T4	4.3
+main	proof	\begin{proof}	4.3
+main	passage		VolumeRatio
+main	statement	pri:T5	4.4
+main	proof	\begin{proof}	4.4
+main	proof	\begin{proof}[Proof of Theorem~\ref{pri:th:loc}]	4.1
+main	passage		KahlerData
+main	statement	kah:T1	5.1
+main	passage		PotentialScope
+main	passage	\subsection{One-forms across the singular set}\label{kah	Cutoffs
+main	statement	kah:T2	5.2
+main	proof	\begin{proof}	5.2
+main	passage		MoserSetting
+main	statement	kah:T3	5.3
+main	proof	\begin{proof}	5.3
+main	statement	kah:transfer	5.4
+main	proof	\begin{proof}	5.4
+main	statement	kah:T4	5.5
+main	proof	\begin{proof}	5.5
+main	passage		Weight
+main	statement	kah:T5	5.6
+main	proof	\begin{proof}	5.6
+main	passage		WeightedEdge
+main	passage	\subsection{Iteration and the weighted estimate}\label{k	Iteration
+main	statement	kah:T8	5.7
+main	proof	\begin{proof}	5.7
+main	passage		LocalFunctions
+main	statement	kah:T9	5.8
+main	proof	\begin{proof}	5.8
+main	statement	kah:T10	5.9
+main	proof	\begin{proof}	5.9
+main	passage		AnalyticConclusion
+main	passage	Consider compact connected Ricci-flat Kähler threefolds	SliceModel
+main	passage	\subsection{Smooth charts with a packing bound}\label{sl	Packing
+main	statement	slice:T2	6.1
+main	proof	\begin{proof}	6.1
+main	statement	slice:T3	6.2
+main	proof	\begin{proof}	6.2
+main	passage		HarmonicSlice
+main	statement	slice:T4	6.3
+main	proof	\begin{proof}	6.3
+main	passage		CubicData
+main	statement	short2:T1	7.1
+main	passage		GoodRoute
+main	passage	\subsection{Limits and compactly supported classes}\labe	LimitSetup
+main	passage	Here is the transfer construction for a fixed finite ner	Nerve
+main	passage	\subsection{Local exactness and the analytic locus}\labe	GoodPoints
+main	statement	short2:T3	7.2
+main	proof	\begin{proof}	7.2
+main	passage		Exceptional
+main	statement	short2:T5	7.3
+main	proof	\begin{proof}	7.3
+main	statement	slice:noclosed	7.4
+main	proof	\begin{proof}	7.4
+main	statement	short2:T6	7.5
+main	proof	\begin{proof}	7.5
+main	statement	short2:T7	7.6
+main	proof	\begin{proof}	7.6
+main	passage		NervePrimitive
+main	statement	short2:T2	7.7
+main	proof	\begin{proof}	7.7
+main	passage		ConeFunctions
+main	statement	short2:T8	7.8
+main	proof	\begin{proof}	7.8
+main	passage		Tube
+main	passage	\subsubsection{Measurements at a smooth scale}	Measurements
+main	passage	\subsubsection{Data on a fixed good limit}	FixedTests
+main	statement	short2:T9	7.9
+main	proof	\begin{proof}	7.9
+main	passage		Link
+main	statement	short2:T10	7.10
+main	passage		CollarCoordinates
+main	passage	\subsubsection{Regular fibers at a fixed scale}	RegularFibres
+main	passage	\subsubsection{One filling and its intersection form}\la	Filling
+main	proof	\begin{proof}[Completion of the proof of Proposition~\ref{short2:collarmeasure}]	7.10
+main	statement	short2:T11	7.11
+main	proof	\begin{proof}	7.11
+main	statement	short2:T12	7.12
+main	proof	\begin{proof}	7.12
+main	passage		DoubleSetup
+main	statement	short2:T13	7.13
+main	proof	\begin{proof}	7.13
+main	passage		ConeComparison
+main	statement	short2:T14	7.14
+main	proof	\begin{proof}	7.14
+main	statement	short2:T15	7.15
+main	proof	\begin{proof}	7.15
+main	passage		CenterSetup
+main	statement	short2:T16	7.16
+main	proof	\begin{proof}	7.16
+main	statement	short2:T17	7.17
+main	proof	\begin{proof}	7.17
+main	passage		MovingCenters
+main	statement	short2:T18	7.18
+main	proof	\begin{proof}	7.18
+main	passage		GluingSetup
+main	statement	short2:T19	7.19
+main	proof	\begin{proof}	7.19
+main	statement	short2:T20	7.20
+main	proof	\begin{proof}	7.20
+main	proof	\begin{proof}[Proof of Theorem~\ref{short2:main}]	7.1
+main	statement	short2:uniformholder	7.21
+main	proof	\begin{proof}	7.21
+main	passage		MetricNormalization
+main	statement	reallat:T1	8.1
+main	passage		NerveScaling
+main	proof	\begin{proof}[Proof of Theorem~\ref{reallat:th:approx}]	8.1
+main	statement	reallat:T3	8.2
+main	proof	\begin{proof}	8.2
+main	passage		BallCorollary
+main	passage	\subsection{Integral classes on marked flop models}\labe	HodgeNorm
+main	statement	reallat:high	8.3
+main	proof	\begin{proof}	8.3
+main	passage		LengthData
+main	statement	lengths:T1	9.1
+main	passage		LengthTail
+main	passage	Here is a sequential version. All rescalings in this sec	LengthNotation
+main	statement	lengths:T2	9.2
+main	passage		ScaleGuide
+main	passage	\subsection{A comparison between different centers}\labe	Discrepancy
+main	statement	lengths:T3	9.3
+main	proof	\begin{proof}	9.3
+main	statement	lengths:whole	9.4
+main	proof	\begin{proof}	9.4
+main	passage		LimitFacts
+main	statement	lengths:T6	9.5
+main	proof	\begin{proof}	9.5
+main	passage		EuclideanSetup
+main	statement	lengths:T7	9.6
+main	proof	\begin{proof}	9.6
+main	statement	lengths:T8	9.7
+main	proof	\begin{proof}	9.7
+main	statement	lengths:T9	9.8
+main	proof	\begin{proof}	9.8
+main	statement	lengths:T10	9.9
+main	proof	\begin{proof}	9.9
+main	passage		ProductFormula
+main	proof	\begin{proof}[Proof of Theorem~\ref{lengths:th:main}]	9.1
+main	proof	\begin{proof}[Proof of Theorem~\ref{lengths:th:seq}]	9.2
+main	statement	lengths:T11	9.10
+main	proof	\begin{proof}	9.10
+main	statement	localvol:T3	9.11
+main	proof	\begin{proof}	9.11
+main	statement	lengths:mass	9.12
+main	proof	\begin{proof}	9.12
+main	passage		AllRadii
+main	statement	lengths:profile	9.13
+main	proof	\begin{proof}	9.13
+main	passage		FrameUnits
+main	statement	frame:T1	10.1
+main	passage		ProductTests
+main	statement	frame:T2	10.2
+main	proof	\begin{proof}	10.2
+main	passage		LiftLocality
+main	passage	\subsection{Periods on the Euclidean factor}\label{frame	PlanePeriods
+main	statement	sheet:T3	10.3
+main	proof	\begin{proof}	10.3
+main	proof	\begin{proof}[Proof of Theorem~\ref{frame:th:main}(1)]	10.1
+main	proof	\begin{proof}[Proof of Theorem~\ref{frame:th:main}(2)]	10.1
+main	passage		DensitySetting
+main	statement	density:T1	11.1
+main	passage		EntropyData
+main	statement	density:T2	11.2
+main	passage		SegmentSetting
+main	statement	density:T3	11.3
+main	proof	\begin{proof}	11.3
+main	statement	density:T4	11.4
+main	proof	\begin{proof}	11.4
+main	passage		DensityTrace
+main	passage	\subsection{Entropy with the density correction}\label{d	HeatBounds
+main	passage	On our compact $X$ the kernel at fixed positive time is	EntropyConclusion
+main	passage	\subsection{An estimate at every center}\label{density:S	DensityConclusion
+main	statement	density:paths	11.5
+main	proof	\begin{proof}	11.5
+main	statement	density:polynomial	11.6
+main	proof	\begin{proof}	11.6
+main	statement	density:ren	11.7
+main	proof	\begin{proof}	11.7
+main	passage		DensityMultiplier
+main	statement	density:radial	11.8
+main	proof	\begin{proof}	11.8
+main	passage		RankSetting
+main	passage	\subsubsection*{Conventions and compactness}	RankCompactness
+main	passage	\subsection{Complex combinations at decreasing radii}\la	RankMatrices
+main	statement	cap:T2	12.1
+main	proof	\begin{proof}	12.1
+main	passage		CommonRows
+main	statement	cap:T3	12.2
+main	proof	\begin{proof}	12.2
+main	passage		ImplicitScale
+main	passage	\subsubsection{Pointwise estimates}	PointwiseEnergy
+main	passage	\subsubsection{Controlling all scales by one maximal fun	MaximalControl
+main	passage	\subsubsection{The terms from changing the rows}	ChangingRows
+main	passage	\subsubsection{The energy estimate}	LogEnergy
+main	passage	\subsubsection{Consequence for capacity}	CapacityConclusion
+main	statement	cap:T4	12.3
+main	passage		LastSetup
+main	statement	lastdir:T1	13.1
+main	passage		LastEstimates
+main	passage	\subsection{The minimizing residual}\label{lastdir:sec:r	LastResidual
+main	statement	lastdir:T2	13.2
+main	proof	\begin{proof}	13.2
+main	passage		LastMoment
+main	statement	lastdir:T3	13.3
+main	proof	\begin{proof}	13.3
+main	passage		LastProjection
+main	statement	lastdir:T4	13.4
+main	proof	\begin{proof}	13.4
+main	proof	\begin{proof}[Proof of Theorem~\ref{lastdir:th:main}]	13.1
+main	statement	lastdir:T5	13.5
+main	proof	\begin{proof}	13.5
+main	passage		PeriodicRank
+main	passage	All manifolds in the approximating sequence have real di	FiveSetting
+main	statement	five:T1	14.1
+main	passage		LineConvention
+main	statement	five:T2	14.2
+main	passage		FiveInputs
+main	passage	\subsection{The projected connection}\label{five:sec:pro	ProjectedFrames
+main	passage	\subsubsection{The algebra at almost every point}	ProjectedAlgebra
+main	statement	five:T3	14.3
+main	proof	\begin{proof}	14.3
+main	statement	five:T4	14.4
+main	proof	\begin{proof}	14.4
+main	passage		ZeroDefect
+main	statement	five:T5	14.5
+main	proof	\begin{proof}	14.5
+main	passage		TangentRestriction
+main	passage	\paragraph{Harmonic coordinates at small scales.}	HarmonicScales
+main	passage	\paragraph{Open image.}	OpenChart
+main	passage	\paragraph{Local orientation.}	LocalOrientation
+main	passage	\subsubsection{Local parallel tensors}	ParallelTensors
+main	statement	five:T6	14.6
+main	proof	\begin{proof}	14.6
+main	passage		Patching
+main	statement	five:T7	14.7
+main	proof	\begin{proof}	14.7
+main	statement	five:T8	14.8
+main	proof	\begin{proof}	14.8
+main	statement	five:T9	14.9
+main	proof	\begin{proof}	14.9
+main	proof	\begin{proof}[Proof of Theorem~\ref{five:th:radial}]	14.2
+main	passage		PoleDrop
+main	statement	five:T10	14.10
+main	proof	\begin{proof}	14.10
+main	passage		PoleDimension
+main	statement	five:T11	14.11
+main	proof	\begin{proof}	14.11
+main	statement	five:T12	14.12
+main	proof	\begin{proof}	14.12
+main	proof	\begin{proof}[Proof of Theorem~\ref{five:th:main}]	14.1
+main	passage		FivePeriodData
+main	statement	fivep:T1	15.1
+main	passage		FiveExclusion
+main	passage	Work under the hypotheses of Theorem~\ref{fivep:th:main}	BlowupInput
+main	passage	\subsection{Blowups and the size of the singular set}\la	FirstHit
+main	passage	\subsection{Flat quotient cones}\label{fivep:sec:cones}\	ConeVertex
+main	statement	fivep:T2	15.2
+main	proof	\begin{proof}	15.2
+main	passage		SignedCover
+main	statement	fivep:T3	15.3
+main	proof	\begin{proof}	15.3
+main	passage		CoverBlowup
+main	statement	fivep:T4	15.4
+main	proof	\begin{proof}	15.4
+main	passage		CoverRegular
+main	statement	fivep:T5	15.5
+main	proof	\begin{proof}	15.5
+main	passage		CoverPrimitive
+main	statement	fivep:band	15.6
+main	proof	\begin{proof}	15.6
+main	passage		Orientation
+main	statement	fivep:pair	15.7
+main	proof	\begin{proof}	15.7
+main	passage		TransferSetup
+main	statement	fivep:compacttransfer	15.8
+main	proof	\begin{proof}	15.8
+main	proof	\begin{proof}[Proof of Theorem~\ref{fivep:th:main}]	15.1
+main	passage		CylinderUnits
+main	statement	cyl:T1	16.1
+main	passage		CircleInputs
+main	statement	cyl:T3	16.2
+main	proof	\begin{proof}	16.2
+main	passage		PeriodicSetup
+main	statement	cyl:T4	16.3
+main	proof	\begin{proof}	16.3
+main	proof	\begin{proof}[Proof of Theorem~\ref{cyl:th:cyl}]	16.1
+main	passage		SweepUnits
+main	statement	sweep:T1	17.1
+main	passage		SweepObstruction
+main	passage	\subsection{Preliminaries on the limit}\label{sweep:sec:	SweepDensity
+main	passage	We recall the details of the tensor limit needed in this	TensorLimit
+main	passage	\subsection{Equations on coordinate balls}\label{sweep:S	SweepCells
+main	statement	sweep:T2	17.2
+main	proof	\begin{proof}	17.2
+main	passage		SignedMetric
+main	statement	sweep:T3	17.3
+main	proof	\begin{proof}	17.3
+main	passage		HarmonicBasis
+main	statement	sweep:T4	17.4
+main	proof	\begin{proof}	17.4
+main	proof	\begin{proof}[Proof of Theorem~\ref{sweep:T1} in dimension three]	17.1
+main	passage		PlaneAlgebra
+main	proof	\begin{proof}[Proof of Theorem~\ref{sweep:th:main} in dimension four]	17.1
+main	passage		WeakFrames
+main	statement	nil:T1	18.1
+main	passage		MomentSetup
+main	passage	\paragraph{The commutator.}	HeatCommutator
+main	statement	nil:T2	18.2
+main	proof	\begin{proof}	18.2
+main	statement	nil:T3	18.3
+main	proof	\begin{proof}	18.3
+main	passage		VariationData
+main	statement	nil:T4	18.4
+main	proof	\begin{proof}	18.4
+main	proof	\begin{proof}[Proof of Theorem~\ref{nil:th:main}]	18.1
+main	passage		NormalBlock
+main	passage	\subsection{A three-dimensional limit with a complex lin	ThreePlane
+main	statement	nil:T6	18.5
+main	proof	\begin{proof}	18.5
+main	statement	localvol:T4	18.6
+main	proof	\begin{proof}	18.6
+main	passage		SurfaceData
+main	statement	cyl3:T1	19.1
+main	passage		AxialField
+main	passage	We list the analytic inputs used below.	SurfaceInputs
+main	statement	cyl3:T2	19.2
+main	proof	\begin{proof}	19.2
+main	passage		Orbits
+main	passage	\subsection{Coordinates over the interior}\label{cyl3:S4	OrbitCoordinates
+main	statement	cyl3:T3	19.3
+main	proof	\begin{proof}	19.3
+main	statement	cyl3:T4	19.4
+main	proof	\begin{proof}	19.4
+main	passage		CylinderConclusion
+main	passage	"Let $M_i$ be closed connected Ricci-flat K\""ahler threef"	AngularSetup
+main	statement	ang:T1	20.1
+main	passage		AngularFrames
+main	passage	\subsubsection{The torus and its mass factor}	AngularLimit
+main	statement	ang:T2	20.2
+main	proof	\begin{proof}	20.2
+main	passage		Truncation
+main	statement	ang:T3	20.3
+main	proof	\begin{proof}	20.3
+main	passage		EdgeSampling
+main	statement	ang:T4	20.4
+main	proof	\begin{proof}	20.4
+main	passage		PathConvention
+main	statement	ang:transport	20.5
+main	proof	\begin{proof}	20.5
+main	passage		AngularIntegrals
+main	statement	ang:T5	20.6
+main	passage		RelativeForms
+main	proof	\begin{proof}[Proof of Proposition~\ref{ang:pr:cycle}]	20.6
+main	statement	ang:T6	20.7
+main	proof	\begin{proof}	20.7
+main	passage		DifferentiateEdges
+main	statement	ang:T7	20.8
+main	proof	\begin{proof}	20.8
+main	statement	ang:T8	20.9
+main	proof	\begin{proof}	20.9
+main	passage		FrameDivergence
+main	passage	\subsection{A signed character}\label{ang:S7}	SignedCharacter
+main	statement	gap4:T3	20.10
+main	proof	\begin{proof}	20.10
+main	proof	\begin{proof}[Proof of Theorem~\ref{ang:th:single}]	20.1
+main	passage		StripSetting
+main	statement	sph:T1	21.1
+main	passage		StripDerivative
+main	statement	sph:T2	21.2
+main	proof	\begin{proof}	21.2
+main	passage		StripSampling
+main	passage	Sample vertices in the strip with normalized restricted	StripEdges
+main	statement	sph:T3	21.3
+main	proof	\begin{proof}	21.3
+main	passage		StripLocal
+main	statement	sph:scalar	21.4
+main	proof	\begin{proof}	21.4
+main	passage		StripConclusion
+main	proof	\begin{proof}[Completion of the proof of Theorem~\ref{sph:th:main}]	21.1
+main	passage		RatioSetup
+main	statement	bmo:T3	22.1
+main	proof	\begin{proof}	22.1
+main	passage		TraceSetup
+main	statement	bmo:T4	22.2
+main	proof	\begin{proof}	22.2
+main	passage		FluxSetup
+main	statement	flux3:T1	23.1
+main	passage		FluxInputs
+main	passage	\subsection{The gradient along the line}\label{flux3:S2}	FluxDerivative
+main	passage	We next establish the trace property	FluxCutoffs
+main	statement	flux3:T2	23.2
+main	proof	\begin{proof}	23.2
+main	passage		FluxField
+main	statement	flux3:T3	23.3
+main	proof	\begin{proof}	23.3
+main	passage		FluxConclusion
+main	statement	gap4:T4	24.1
+main	proof	\begin{proof}	24.1
+main	passage		OriginalUnits
+main	statement	gap4:T5	24.2
+main	passage		PlaneIndependence
+main	proof	\begin{proof}	24.2
+main	passage		PeriodGuide
+main	passage	For a closed connected Riemannian manifold $M$ and $s>0$	ChartSetup
+main	statement	dominant:T1	25.1
+main	proof	\begin{proof}	25.1
+main	statement	dominant:T2	25.2
+main	proof	\begin{proof}	25.2
+main	statement	dominant:T3	25.3
+main	proof	\begin{proof}	25.3
+main	statement	dominant:T4	25.4
+main	proof	\begin{proof}	25.4
+main	passage		ChamberSetup
+main	statement	dominant:T5	25.5
+main	proof	\begin{proof}	25.5
+main	statement	dominant:T6	25.6
+main	proof	\begin{proof}	25.6
+main	statement	dominant:T7	25.7
+main	proof	\begin{proof}	25.7
+main	statement	dominant:fpi	25.8
+main	proof	\begin{proof}	25.8
+main	passage		PairSetup
+main	statement	R:smooth:main	R.1
+main	passage		PrimeSetup
+main	statement	R:smooth:T2	R.2
+main	passage		SmoothingFacts
+main	passage	\subsection{Lifting flops over one fixed smoothing}\labe	RelativePicard
+main	statement	R:smooth:T5	R.3
+main	proof	\begin{proof}	R.3
+main	statement	R:smooth:T6	R.4
+main	proof	\begin{proof}	R.4
+main	passage		SpecializeSetup
+main	statement	R:liftall	R.5
+main	proof	\begin{proof}	R.5
+main	statement	R:opens	R.6
+main	proof	\begin{proof}	R.6
+main	statement	R:pol	R.7
+main	proof	\begin{proof}	R.7
+main	passage		DegreeSetup
+main	statement	R:smooth:movorb	R.8
+main	proof	\begin{proof}	R.8
+main	statement	R:smooth:T3	R.9
+main	proof	\begin{proof}	R.9
+main	proof	\begin{proof}[Proof of Theorem~\ref{R:smooth:special}]	R.2
+main	passage		DescentSetup
+main	statement	R:smooth:finite	R.10
+main	proof	\begin{proof}	R.10
+main	passage		LastReduction
+main	statement	R:smooth:transfer	R.11
+main	proof	\begin{proof}	R.11
+main	proof	\begin{proof}[Proof of Theorem~\ref{R:smooth:main}]	R.1
+main	proof	\begin{proof}[Proof of Theorem~\ref{main:theorem}]	Pairs-R
+S	passage		MapSetup
+S	statement	liftgroup	S.1
+S	passage		MapCones
+S	statement	smooth:special	S.2
+S	statement	smooth:main	S.3
+S	passage		MapTransfer
+S	statement	maps	S.4
+S	proof	\begin{proof}	S.4
+S	statement	pic	S.5
+S	proof	\begin{proof}	S.5
+S	passage		GenericAmple
+S	statement	marking	S.6
+S	proof	\begin{proof}	S.6
+S	passage		MovingOpen
+S	statement	order	S.7
+S	proof	\begin{proof}	S.7
+S	statement	overlap	S.8
+S	proof	\begin{proof}	S.8
+S	passage		TranslateObservation
+S	statement	spvolume	S.9
+S	proof	\begin{proof}	S.9
+S	statement	spdegree	S.10
+S	proof	\begin{proof}	S.10
+S	proof	\begin{proof}[Proof of Theorem~\ref{liftgroup}]	S.1
+S	statement	dickson	S.11
+S	proof	\begin{proof}	S.11
+S	proof	\begin{proof}[Proof of Theorem~\ref{smooth:special}]	S.2
+S	proof	\begin{proof}[Proof of Theorem~\ref{smooth:main}]	S.3
+Q	passage		TargetSetup
+Q	statement	q:main	Q.1
+Q	statement	q:conditional	Q.2
+Q	passage		TargetOverview
+Q	passage	\section{The canonical base and the birational targets}\	RationalBoundary
+Q	passage	\paragraph{Canonical base.}	CanonicalBase
+Q	passage	In proving Theorem~\ref{q:main} assume $\kappa(X)>0$. A	BirationalTarget
+Q	passage	\section{Choosing finitely many surface fields}\label{q:	SurfaceFields
+Q	statement	q:field	Q.3
+Q	proof	\begin{proof}	Q.3
+Q	passage		Valuations
+Q	statement	q:dom	Q.4
+Q	proof	\begin{proof}	Q.4
+Q	passage		NegativePart
+Q	statement	q:control	Q.5
+Q	proof	\begin{proof}	Q.5
+Q	passage		CurveCount
+Q	passage	\section{Translations of a genus-one generic fiber}\labe	Torsor
+Q	statement	q:lift	Q.6
+Q	proof	\begin{proof}	Q.6
+Q	statement	q:orbits	Q.7
+Q	proof	\begin{proof}	Q.7
+Q	proof	\begin{proof}[Conclusion for positive Kodaira dimension]	Q.1
+Q	proof	\begin{proof}[Completion of Theorem~\ref{q:main} and proof of Corollary~\ref{q:conditional}]	Q.1 Q.2
+Q	passage		SingularTargets
+Q	passage	\paragraph{A direct argument for real boundaries.}	New-RealTarget

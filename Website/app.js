@@ -5,7 +5,11 @@ const data = JSON.parse($("#data").textContent);
 const {chapters, nodes, reading, locations}=data;
 const main=$("#main"), search=$("#search-dialog"), info=$("#info-dialog");
 const all=Object.values(nodes);
-const order=["0",...Array.from({length:25},(_,i)=>String(i+1)),"R","S","Q","bib"];
+const order=data.order;
+const consumers=Object.fromEntries(all.map(n=>[n.id,[]]));
+for(const n of all) for(const input of n.inputs) consumers[input].push(n.id);
+const edgeTotal=all.reduce((sum,n)=>sum+n.inputs.length,0);
+let dependencies=true;
 const back=Object.fromEntries(all.map(n=>[n.id,{}]));
 const related=Object.fromEntries(all.map(n=>[n.id,[]]));
 for(const n of all) for(const [id,site] of Object.entries(n.uses)) back[id][n.id]=site;
@@ -29,8 +33,6 @@ const shapes={
   moon:'<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>',
   map:'<circle cx="6" cy="7" r="3"/><circle cx="18" cy="5" r="2"/><circle cx="15" cy="18" r="3"/><path d="m9 7 7-1M8 9l5 7m3-1 2-8"/>',
   focus:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
-  code:'<path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/>',
-  download:'<path d="M5 16v4h14v-4M12 3v12M7 10l5 5 5-5"/>'
 };
 function icon(name) {
   return `<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${shapes[name]}</svg>`;
@@ -58,17 +60,26 @@ function pLink(page, title="p. "+page,cls="small-pdf"){
   return `<a href="${data.pdf}#page=${page}" class="${cls}" target="_blank" rel="noopener" aria-label="Open the PDF at page ${page}">${icon("paper")}${title}</a>`;
 }
 $("#top-pdf").href=data.pdf;
-$("#top-pdf").title=`Complete manuscript · ${data.pages} pages`;
+$("#top-pdf").title=`Main paper · ${data.pages} pages`;
 function chapterName(ch) {
-  return ch==="0"?"Overview":ch==="bib"?"References":"Chapter "+ch;
+  return ch==="0"?"Introduction":ch==="bib"?"References":ch==="review"?"Author’s note":"Section "+ch;
 }
 const readLink=ch=>"#read/"+chapters[ch].dest;
+const repoLink=`<a class="repository" href="${esc(data.repository)}" target="_blank" rel="noreferrer">GitHub repository</a>`;
+function authorDetails(){
+  const links=data.emails.map(email=>`<a href="mailto:${esc(email)}">${esc(email)}</a>`);
+  return `<address class="author-details">
+    <strong>${esc(data.author)}</strong>
+    <span>${esc(data.affiliation)}</span>
+    <div class="author-links">${links.join("")}</div>
+  </address>`;
+}
 const resultLink=id=>"#read/theorem."+id;
 const colored=id=>`--tone:${familyOf(nodes[id].ch).color}`;
 const badge=id=>`<span class="ref-number" style="${colored(id)}">${id}</span>`;
 const rowLink=(id,body="",href="#map/"+id)=>`<a class="ref-row" href="${href}">${badge(id)}<span>${body||nodes[id].title}</span></a>`;
 let mode="", chosen="", graph=null, currentChapter="0",currentDest="route";
-let readingPosition="route";
+let readingPosition="route",anchorScroll=null;
 let dark=false;
 try {dark=localStorage.getItem("mkc:theme")==="dark";}catch{}
 function syncTheme(){
@@ -81,29 +92,36 @@ function syncTheme(){
   }
 }
 function introPanel() {
+  const root=nodes.A, proof=root.proofs[0];
+  // Use the display in Theorem A so the map and the reader show the same cones.
+  const slot=$(".display [data-m]",fragment(root.statements));
+  const [actions,displayMode]=chapters[root.ch].math[Number(slot.dataset.m)];
   return `<div class="detail-heading">
-      <div class="overline">Main statement</div>
-      <button class="icon" data-action="about" aria-label="How to read the map" title="How to read the map">${icon("info")}</button>
+      <a class="overline main-ref" href="#map/A">Theorem A</a>
+      ${pLink(root.page)}
     </div>
     <h2>Threefold pairs</h2>
     <div class="intro-body">
-      <p>Let ${texMarkup("(X,\\Delta)")} be a complex projective ${texMarkup("\\mathbb Q")}-factorial klt threefold pair with ${texMarkup("\\Delta\\geq 0")} and ${texMarkup("K_X+\\Delta\\equiv0")}.</p>
-      <p>The proposed proof gives rational polyhedral fundamental domains for three actions.</p>
+      <p>Let ${texMarkup("(X,\\Delta)")} be a complex projective ${texMarkup("\\mathbb Q")}-factorial klt threefold pair with effective real boundary ${texMarkup("\\Delta")} and ${texMarkup("K_X+\\Delta\\equiv0")}.</p>
+      <p>Each action admits a rational polyhedral fundamental domain.</p>
       <div class="cone-actions">
-        ${texMarkup("\\begin{aligned}\\operatorname{Aut}(X,\\Delta)&\\quad\\text{on }\\operatorname{Nef}^{e}(X)\\\\[.3em]\\operatorname{PsAut}(X,\\Delta)&\\quad\\text{on }\\overline{\\operatorname{Mov}}^{e}(X)\\\\[.3em]\\operatorname{PsAut}(X,\\Delta)&\\quad\\text{on }\\operatorname{Eff}(X)\\end{aligned}",true)}
+        ${texMarkup(actions,displayMode)}
       </div>
-      <p class="math-note">The superscript ${texMarkup("e")} means intersection with the effective cone.</p>
+      <p class="math-note">The bar denotes closure of the movable cone. Both intersections use the effective cone itself.</p>
     </div>
-    <div class="action-line"><a class="primary" href="#read/route">${icon("book")} Read the proof</a>${pLink(2)}</div>
-    <div class="subhead">Key results</div>
-    <div class="quick-path">${["1.1","24.2","25.7","R.11","Q.2"].map(id=>rowLink(id)).join("")}</div>
-    <p class="scope">Research manuscript for independent review. <a href="#lean">Formalization is partial.</a></p>`;
+    <div class="action-line"><a class="primary" href="${resultLink("A")}">${icon("book")} Theorem A</a><a href="#read/${proof}" class="jump-proof">Proof · p. ${data.pagesAt[proof]}</a></div>
+    <div class="subhead">The two inputs</div>
+    <div class="quick-path">${root.inputs.map(id=>rowLink(id)).join("")}</div>
+    <div class="subhead">Key steps</div>
+    <div class="quick-path">${["1.1","24.2","25.6","26.2"].map(id=>rowLink(id)).join("")}</div>`;
 }
 function nodePanel(n){
-  const id=n.id, linked=data.lean.filter(item=>item.result===id);
-  const links=[["out","Cites",Object.keys(n.uses).length],["in","Cited by",Object.keys(back[id]).length],
+  const id=n.id;
+  const links=dependencies?
+    [["needs","Inputs",n.inputs.length],["used","Used by",consumers[id].length]]:
+    [["out","Cites",Object.keys(n.uses).length],["in","Cited by",Object.keys(back[id]).length],
                ["guide","Reading",related[id].length]];
-  const first=links.find(v=>v[2])?.[0]||"out";
+  const first=links.find(v=>v[2])?.[0]||links[0][0];
   return `<div class="detail-heading">
        <div class="overline" style="${colored(id)}">${n.kind} ${id}</div>
        <div class="head-tools">
@@ -116,11 +134,10 @@ function nodePanel(n){
     <h2>${n.title}</h2>
     <a class="chapter-back" href="${readLink(n.ch)}">${chapterName(n.ch)} · ${chapters[n.ch].title}</a>
     <div class="action-line"><a class="primary" href="${resultLink(id)}">${icon("book")} Read in context</a>${pLink(n.page)}</div>
-    <section class="statement">${n.statements}</section>
+    <section class="statement" data-result="${n.id}">${n.statements}</section>
     <div class="proof-line">
       ${n.start?`<a href="#read/${n.start}">Argument in §${n.start.slice(n.start.indexOf(".")+1)}</a>`:""}
       ${n.proofs.map((s,i)=>`<a href="#read/${s}">${n.proofs.length>1?"Proof · "+(i+1):n.start?"Conclusion":"Open proof"}</a>`).join("")}
-      ${linked.map(m=>`<a href="#lean/${m.module}">${linked.length>1?m.module+".lean":"Lean note"}</a>`).join("")}
     </div>
     <div class="ref-tabs" role="group" aria-label="Connections">${links.map(([key,label,n])=>`<button data-tab="${key}" aria-pressed="${first===key}">${label} <span>${n}</span></button>`).join("")}</div>
     <div id="relations"></div>`;
@@ -129,7 +146,11 @@ function renderRefs(id, key) {
   const outgoing=key==="out";
   let rows="";
   $$(".ref-tabs [data-tab]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.tab===key)));
-  if(key==="guide"){
+  if(key==="needs" || key==="used"){
+    const group=key==="needs"?nodes[id].inputs:consumers[id];
+    rows=group.map(other=>`<div class="relation">${rowLink(other)}
+      <a href="${resultLink(other)}" class="icon" title="Read ${other}" aria-label="Read ${nodes[other].kind} ${other}">${icon("book")}</a></div>`).join("");
+  }else if(key==="guide"){
     rows=related[id].map(r=>`<div class="related-row">${rowLink(r.id)}<p>${r.note} <a href="#read/${r.anchor}">Context</a></p></div>`).join("");
   }else{
     const list=outgoing?nodes[id].uses:back[id];
@@ -138,7 +159,7 @@ function renderRefs(id, key) {
       return `<div class="relation">${rowLink(to)}<a href="#read/${where}!${target}" class="icon" title="${explanation} in context" aria-label="Locate citation ${id} · ${to}">${icon("eye")}</a></div>`;
     }).join("");
   }
-  $("#relations").innerHTML=rows||'<p class="empty">No links in this category. See the statement in its chapter for the surrounding argument.</p>';
+  $("#relations").innerHTML=rows||'<p class="empty">No links in this category. Read the surrounding section for context.</p>';
 }
 function groupPanel(group) {
   const count=group.ch.reduce((s,ch)=>s+chapters[ch].members.length,0);
@@ -159,11 +180,11 @@ function renderMap(id,group) {
     main.innerHTML=`<div class="atlas">
       <section class="stage" aria-label="Interactive proof map">
         <div class="map-heading">
-          <div class="edition-line"><span>Proposed proof</span><span>${data.date}</span></div>
-          <h1>The cone conjecture in dimension three</h1>
+          <div class="edition-line"><span>${esc(data.author)}</span><span>${data.pages} pages</span></div>
+          <h1>${chapters["0"].title}</h1>
         </div>
         <div class="sky">
-          <svg class="star-map" aria-label="Citation map of ${all.length} numbered results" viewBox="0 0 1010 675" xmlns="http://www.w3.org/2000/svg">
+          <svg class="star-map" aria-label="${dependencies?"Dependency":"Citation"} map of ${all.length} results" viewBox="0 0 1010 675" xmlns="http://www.w3.org/2000/svg">
             <defs></defs><g class="layer"></g>
           </svg>
           <div class="node-tip" hidden><span></span><strong></strong></div>
@@ -175,15 +196,17 @@ function renderMap(id,group) {
           </div>
         </div>
         <div class="legend">
+          <div class="networks" role="group" aria-label="Map connections">
+            <button data-network="inputs" aria-pressed="${dependencies}">Dependencies</button>
+            <button data-network="citations" aria-pressed="${!dependencies}">Citations</button>
+          </div>
           <span class="count">${all.length} results</span>
-          <button data-action="about"><i></i>Citation</button>
-          <button data-action="about"><i class="dashed"></i>Reading link</button>
-          <span class="hint">Select a result or a chapter group</span>
+          ${dependencies?'<span class="hint">Select a result to trace its inputs</span>':'<button data-action="about"><i class="dashed"></i>Reading link</button>'}
         </div>
       </section>
       <aside id="details" aria-label="Result details" tabindex="-1"></aside>
     </div>`;
-    graph=drawMap($(".sky"), nodes, reading,pick=>go(pick?"#map/"+pick:"#map"));
+    graph=drawMap($(".sky"), nodes, reading,pick=>go(pick?"#map/"+pick:"#map"),dependencies);
   }
   const node=nodes[id], panel=$("#details");
   panel.innerHTML=node?nodePanel(node):group?groupPanel(group):introPanel();
@@ -204,14 +227,22 @@ function renderMap(id,group) {
 function toc(ch){
   return order.map(k=>{
     const one=chapters[k];
-    const lead=k==="0"?"§":k==="bib"?"·":k;
+    const lead=k==="0"?"§":k==="bib"||k==="review"?"·":k;
     let heading="";
-    const g=familyOf(k);
-    if(g && g.ch[0]===k) heading=`<h3>${g.name}</h3>`;
+    const part=one.part;
+    if(part?.first===k)heading=`<h3><a class="toc-part" href="#read/${part.dest}"><span>Part ${part.number}</span> ${esc(part.title)}</a></h3>`;
     const secs=ch===k && one.sections.length ?
       `<div class="toc-sections">${one.sections.map(v=>`<a href="#read/${v.dest}"><span>${v.number}</span>${v.title}</a>`).join("")}</div>`:"";
-    return `${heading}<a class="toc-chapter ${ch===k?"active":""}" href="${readLink(k)}"><span>${lead}</span>${one.title}</a>${secs}`;
+    return `${heading}<a class="toc-chapter ${ch===k?"active":""}" href="${readLink(k)}"><span>${lead}</span>${k==="0"?"Introduction":one.title}</a>${secs}`;
   }).join("");
+}
+function showCurrentSection(){
+  const pane=$("#contents"), current=$(".toc-chapter.active");
+  if(!pane?.clientHeight || !current)return;
+  // A hidden mobile contents panel has no dimensions until it is opened.
+  const heading=current.previousElementSibling;
+  const target=heading?.matches("h3")?heading:current;
+  pane.scrollTop=Math.max(0,target.offsetTop-$(".toc-cap",pane).offsetHeight-12);
 }
 function renderReader(dest,evidence) {
   const ch=locations[dest] || "0", chapter=chapters[ch];
@@ -222,10 +253,13 @@ function renderReader(dest,evidence) {
   readingPosition=dest;
   $("a[data-nav=read]").href="#read/"+dest;
   if(fresh){
+    const part=chapter.part;
+    const partLabel=part?`<a class="part-heading" ${part.first===ch?'id="'+part.dest+'"':""} href="#read/${part.dest}"><span>Part ${part.number}</span> · ${esc(part.title)}</a>`:
+      `<div class="overline">${ch==="0"?"Main article":ch==="bib"?"Bibliography":chapterName(ch)}</div>`;
     main.innerHTML=`<div class="reader">
       <aside id="contents" aria-label="Contents"><div class="toc-cap"><span>Contents</span>
         <button class="icon" data-action="toc" aria-label="Close contents">${icon("x")}</button></div>
-        <nav aria-label="Manuscript chapters">${toc(ch)}</nav>
+        <nav aria-label="Paper sections">${toc(ch)}</nav>
       </aside>
       <div class="paper">
         <div class="paper-tools">
@@ -237,10 +271,13 @@ function renderReader(dest,evidence) {
         </div>
         <article id="article" class="prose">
           <header class="chapter-header" id="${chapter.dest}">
-            <div class="overline">${ch==="0"?"Proposed proof · "+data.date:ch==="bib"?"Bibliography":chapterName(ch)}</div>
-            <h1>${chapter.title}</h1>
+            ${partLabel}
+            <h1>${part?ch+". ":""}${chapter.title}</h1>
+            ${ch==="0"?`${authorDetails()}
+              <div class="author-links resources"><a href="${readLink("review")}">${esc(chapters.review.title)}</a>${repoLink}</div>`:""}
           </header>
           ${chapter.html}
+          ${ch==="bib"?authorDetails():""}
           <nav class="prev-next" aria-label="Reading order">
             ${previous?`<a href="${readLink(previous)}"><span>Previous · ${chapterName(previous)}</span>${chapters[previous].title}</a>`:"<span></span>"}
             ${next?`<a href="${readLink(next)}"><span>Next · ${chapterName(next)}</span>${chapters[next].title}</a>`:""}
@@ -258,8 +295,7 @@ function renderReader(dest,evidence) {
     }
     math(article,ch);
     syncTheme();
-    const current=$(".toc-chapter.active");
-    $("#contents").scrollTop=Math.max(0,current.offsetTop-100);
+    showCurrentSection();
     $(".paper").addEventListener("click",()=>$("#contents").classList.remove("open"));
   }
   const page=data.pagesAt[dest] || chapter.page;
@@ -278,13 +314,16 @@ function renderReader(dest,evidence) {
     }
   }
   if(section.classList.contains("anchor"))section=section.closest(".display");
-  const isTop=section.classList.contains("chapter-header");
+  const isTop=section.matches(".chapter-header,.part-heading");
   if(!isTop && !section.classList.contains("evidence"))section.classList.add("landing");
   const chosenSection=section;
   const position=()=>{
     if(!chosenSection.isConnected || mode!=="read" || currentDest!==dest)return;
     if(isTop)window.scrollTo(0,0);
     else chosenSection.scrollIntoView({block:evidence && chosenSection.offsetHeight<innerHeight*.48?"center":"start",inline:"nearest"});
+    // A short final proof may never reach the toolbar. Keep its own printed page
+    // until the reader actually scrolls away from the requested destination.
+    anchorScroll=window.scrollY;
   };
   position();
   if(fresh)document.fonts.ready.then(position);
@@ -297,6 +336,8 @@ window.addEventListener("scroll",()=>{
   readerFrame=requestAnimationFrame(()=>{
     readerFrame=0;
     if(mode!=="read" || !$("#article"))return;
+    if(window.scrollY===anchorScroll)return;
+    anchorScroll=null;
     const top=$(".paper-tools").getBoundingClientRect().bottom+58;
     let candidate=chapters[currentChapter].dest;
     for(const item of $$("#article [id]")){
@@ -315,10 +356,10 @@ function renderIndex(){
   main.innerHTML=`<article class="library">
      <div class="edition-line"><span>Result index</span><span>${all.length} entries</span></div>
      <h1>Theorems, propositions, lemmas and corollaries</h1>
-     <p class="lede">The numbers match the complete PDF. Short titles are editorial aids. Open a result for its exact statement and proof.</p>
+     <p class="lede">Open a result to read the statement and proof, or select Map to trace its inputs.</p>
      <div class="filters">
        <label class="field">${icon("search")}<input type="search" id="index-filter" placeholder="Number or title" aria-label="Number or title"></label>
-       <select id="family-filter" aria-label="Chapter group"><option value="">All chapter groups</option>
+       <select id="family-filter" aria-label="Section group"><option value="">All section groups</option>
           ${families.map((g,i)=>`<option value="${i}">${g.name}</option>`).join("")}
        </select>
        <select id="kind-filter" aria-label="Type"><option value="">All types</option>
@@ -350,35 +391,6 @@ function renderIndex(){
   $(".filters").addEventListener("input",filter); filter();
   document.title="Result index | Morrison–Kawamata";
 }
-function renderLean(module){
-  const note=data.lean.find(m=>m.module===module);
-  main.innerHTML=`<article class="library lean">
-    <div class="edition-line"><span>Partial formalization</span><span>${data.toolchain.split(":")[1]}</span></div>
-    <h1>${note?note.module+".lean":"Lean companions"}</h1>
-    ${note?`<p class="lede">${note.scope}</p>
-      <div class="lean-links"><a href="#lean">All modules</a><a href="${resultLink(note.result)}">${nodes[note.result].kind} ${note.result}</a>
-      ${note.imports.map(name=>`<a href="#lean/${name}">Imports ${name}.lean</a>`).join("")}
-      <button class="small-pdf" data-source="${note.module}">${icon("download")} Save .lean</button></div>
-      <pre tabindex="0" aria-label="Lean source"><code>${esc(note.source)}</code></pre>`:
-    `<p class="lede">${data.lean.length} Lean files cover selected auxiliary arguments. The geometric hypotheses still require mathematical proof. No complete proof of the cone conjecture has been formalized here.</p>
-     <p class="lean-meta">Each source file is embedded in this edition. The result number links to the related manuscript passage.</p>
-     <div class="modules">${data.lean.map(m=>`<section>
-        <div><a href="#lean/${m.module}" class="module-name">${icon("code")} ${m.module}.lean</a>
-        <a href="${resultLink(m.result)}" title="Read the related result">${badge(m.result)}</a></div>
-        <h2>${m.title}</h2><p>${m.scope}</p>
-     </section>`).join("")}</div>`}
-  </article>`;
-  document.title=(note?note.module:"Lean companions")+" | Morrison–Kawamata";
-}
-function saveSource(key){
-  const note=data.lean.find(m=>m.module===key);
-  if(!note)return;
-  const file=URL.createObjectURL(new Blob([note.source],{type:"text/plain;charset=utf-8"}));
-  const a=document.createElement("a");
-  a.href=file; a.download=note.module+".lean";a.click();
-  setTimeout(()=>URL.revokeObjectURL(file),1500);
-}
-
 function fold(text){
   return text.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[–—-]/g," ").replace(/\s+/g," ").trim();
 }
@@ -387,9 +399,11 @@ function searchCorpus(){
   if(corpus) return corpus;
   const output=[];
   const add=(text,category,href,key="")=>output.push({text,category,href,key:fold(key),full:fold(text)});
+  add(data.author+" · "+data.affiliation,"Author",readLink("0"),[data.author,...data.emails].join(" "));
   for(const n of all) add(n.title,n.kind+" "+n.id,"#map/"+n.id,n.kind+" "+n.id+" "+n.key+" "+n.title);
   for(const ch of order){
     const v=chapters[ch];
+    if(v.part?.first===ch)add(v.part.title,"Part "+v.part.number,"#read/"+v.part.dest,"Part "+v.part.number+" "+v.part.title);
     add(v.title,chapterName(ch),readLink(ch),chapterName(ch)+" "+v.title);
     for(const s of v.sections)add(s.title,"§ "+s.number,"#read/"+s.dest,s.number+" "+s.title);
   }
@@ -398,7 +412,7 @@ function searchCorpus(){
     const part=fragment(chapter.html);
     let dest=chapter.dest, passage=0;
     for(const element of part.querySelectorAll("h2,h3[id],h4[id],section,p,li[id],.display")){
-      if(element.matches("h2,h3[id],h4[id]"))dest=element.id;
+      if(element.matches("h2[id],h3[id],h4[id]"))dest=element.id;
       if(!element.matches("p,li[id],.display"))continue;
       for(const m of $$("[data-m]",element)){
         m.textContent=chapter.math[Number(m.dataset.m)][0].replaceAll("\\","").replace(/[{}]/g,"");
@@ -420,10 +434,10 @@ function showSearch(){
 function listMatches(){
   const query=fold($("#query").value);
   const out=$("#search-output");
-  const featured=["1.1","25.7","R.1","S.2","Q.2"];
+  const featured=["A","25.7","26.1","24.2","1.1"];
   if(!query) {
     out.innerHTML=`<div class="subhead">Start with these results</div>${featured.map(id=>rowLink(id)).join("")}
-      <div class="search-hint">Search by number, short title, chapter or a phrase in the proof.</div>`;
+      <div class="search-hint">Search by number, part, section, title or a phrase in the proof.</div>`;
     return;
   }
   const matches=[];
@@ -455,16 +469,18 @@ search.addEventListener("keydown",event=>{
   }
 });
 function about(){
-  info.innerHTML=`<div class="detail-heading"><div class="overline">${data.date}</div><button class="icon" data-action="close" aria-label="Close"><span>${icon("x")}</span></button></div>
-    <h2 id="info-title">Reading this edition</h2>
-    <p>This local edition contains the proposed threefold proof and its application to Question 1.5. The manuscript remains under mathematical review. The <a href="#lean">Lean files</a> cover selected auxiliary arguments.</p>
-    <h3>The proof map</h3>
-    <p>Each point is one numbered result. Color indicates the chapter group. Larger points mark key results or more connections. Select a group name to zoom in, drag to pan and use the wheel or pinch to zoom.</p>
-    <p><b>Solid curves</b> show ${citeTotal} pairs of results linked by citations, including references to equations in another result. “Cites” and “Cited by” give the direction. The eye icon locates a reference in the text. A reference may concern a statement, an equation, a hypothesis or a shared proof.</p>
-    <p><b>Dashed curves</b> show ${reading.length} editorial reading links. These connect arguments that extend over several sections, applications, and alternative proofs. The map does not certify logical dependence or acyclicity.</p>
-    <h3>The manuscript</h3>
-    <p>Chapters 1–25 retain their original numbers. R, S and Q identify the three companion papers. The two local files work together. Keep <code>${data.pdf}</code> next to this HTML file.</p>
-    <p>Use <kbd>/</kbd> or <kbd>⌘ / Ctrl K</kbd> to search, and <kbd>Esc</kbd> to close a panel. All text and mathematics are local. Only external bibliography links require the internet.</p>
+  info.innerHTML=`<div class="detail-heading"><div class="overline">Reader guide</div><button class="icon" data-action="close" aria-label="Close"><span>${icon("x")}</span></button></div>
+    <h2 id="info-title">Exploring the proof</h2>
+    <p>Begin with <a href="#map/A">Theorem A</a>. Its proof combines the smooth case in <a href="#map/25.7">Theorem 25.7</a> with the reduction to pairs in <a href="#map/26.1">Theorem 26.1</a>.</p>
+    <h3>Two ways to read the map</h3>
+    <p><b>Dependencies</b> shows the recorded proof structure. Each result links to the nearest numbered inputs, including those reached through unnumbered arguments. The overview hides shortcuts along longer paths. Select a result to see all of its inputs and uses among the ${edgeTotal} recorded links. These links describe the argument and do not certify its validity.</p>
+    <p><b>Citations</b> shows ${citeTotal} links from statements and proof blocks. Select the eye icon to find a citation in the text. A reference can concern a hypothesis or a shared proof. Dashed curves indicate ${reading.length} additional reading links.</p>
+    <p>Colours group related sections. Select a group name to zoom in. Use the wheel or pinch to zoom and drag to pan.</p>
+    <h3>The paper</h3>
+    <p><a href="${readLink("0")}">${esc(data.author)}</a> · <a href="${readLink("review")}">${esc(chapters.review.title)}</a> · ${repoLink}</p>
+    <p>Section 1 sets out the three hypotheses. Parts I–VII treat smooth threefolds. Part VIII extends the result to klt pairs. The reader follows the eight parts of the paper. The map groups results by topic.</p>
+    <p>Keep <code>${data.pdf}</code> with this page to open the PDF at each printed statement and proof.</p>
+    <p>Use <kbd>/</kbd> or <kbd>⌘ / Ctrl K</kbd> to search, and <kbd>Esc</kbd> to close a panel. All text and mathematics are local. Only external links require the internet.</p>
     <details><summary>Edition and software credits</summary>
       <p>PDF · ${data.pages} pages<br>SHA-256 <code>${data.sha256}</code></p>
       <p>Typeset with KaTeX. Interface and text use Inter and Source Serif 4.</p>
@@ -499,6 +515,7 @@ document.addEventListener("click",ev=>{
     if(hash==="#main"){ev.preventDefault();main.focus();return;}
     if(hash.startsWith("#")){
       ev.preventDefault();
+      if(link.hasAttribute("data-dependency-map"))dependencies=true;
       if(link.closest("dialog"))link.closest("dialog").close();
       go(hash);return;
     }
@@ -506,7 +523,16 @@ document.addEventListener("click",ev=>{
   const btn=ev.target.closest("button");
   if(!btn)return;
   if(btn.dataset.tab && chosen)renderRefs(chosen,btn.dataset.tab);
-  if(btn.dataset.source)saveSource(btn.dataset.source);
+  if(btn.dataset.network){
+    const next=btn.dataset.network==="inputs";
+    if(dependencies!==next){
+      dependencies=next;
+      graph?.dispose();graph=null;
+      route();
+      $(".networks [aria-pressed=true]").focus({preventScroll:true});
+    }
+    return;
+  }
   switch(btn.dataset.action){
     case "about":about();break;
     case "close":btn.closest("dialog")?.close();break;
@@ -515,7 +541,9 @@ document.addEventListener("click",ev=>{
     case "copy":copyLink();break;
     case "links":$(".ref-tabs")?.scrollIntoView({block:"start"});break;
     case "isolate":btn.setAttribute("aria-pressed",String(graph.isolate()));break;
-    case "toc":$("#contents")?.classList.toggle("open");break;
+    case "toc":
+      if($("#contents")?.classList.toggle("open"))showCurrentSection();
+      break;
   }
 });
 for(const dlg of [search,info])dlg.addEventListener("click",event=>{
@@ -539,7 +567,7 @@ function route(){
   let [kind,anchor=""]=location.hash.slice(1).split("/");
   const [dest,evidence]=anchor.split("!");
   const prior=mode;
-  mode=["read","lean","index","map"].includes(kind)?kind:"map";
+  mode=["read","index","map"].includes(kind)?kind:"map";
   if(mode!=="map"){graph?.dispose();graph=null;chosen="";}
   document.body.dataset.mode=mode;
   $$("[data-nav]").forEach(el=>{
@@ -549,7 +577,6 @@ function route(){
   if(mode==="read")renderReader(Object.hasOwn(locations,dest)?dest:"route",evidence);
   if(mode==="map")renderMap(Object.hasOwn(nodes,dest)?dest:"",/^group-[0-7]$/.test(dest)?families[Number(dest.slice(-1))]:null);
   if(mode==="index")renderIndex();
-  if(mode==="lean")renderLean(dest);
 }
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 window.addEventListener("hashchange",route);

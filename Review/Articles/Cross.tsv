@@ -1,0 +1,15 @@
+paper	owner	locator	function	targets	note
+Q	TargetOverview	Theorem~25.7	guide	25.7	Identifies the extra premise. Actual substitution is separate.
+Q	Q.2	Proposition~26.10	input	R.10	Descent of the effective assertion after taking the universal cover.
+Q	New-RealTarget	Corollary~25.8	input	25.8	Triviality of the canonical bundle.
+Q	New-RealTarget	Theorem~25.7 and Corollary~25.8	input	25.7 25.8	Explicit assumptions for the separate paragraph on real boundaries.
+Q	New-RealTarget	Section~1.6	input	New-GoodModels	Termination and real semiampleness, without using a minimum bound.
+S	MapCones	\S26.1	input	PairSetup	Support and coefficient conventions.
+S	MapTransfer	Lemmas~26.5--26.6	guide	R.5 R.6	Used concretely by S.4, S.6 and GenericAmple.
+S	MapTransfer	Section~26.4	exclusion	R.9	Explicitly excludes the degree argument.
+S	MapTransfer	Proposition~26.11	guide	R.11	Used in S.3, not to prove S.2.
+S	S.4	Lemma~26.6	input	R.6	Common opens and numerical compatibility.
+S	S.5	\S26.2	input	RelativePicard	Picard comparison on the fixed family.
+S	GenericAmple	Lemma~26.6	input	R.6	Extension with matched polarizations.
+S	S.6	Lemma~26.5	input	R.5	Lifting a marked small model.
+S	S.3	Proposition~26.11	input	R.11	Use the result with the alternative specialization premise from S.2.

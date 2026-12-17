@@ -1,9 +1,4 @@
-"""Audit unnumbered arguments and list every explicit citation in the draft.
-
-The input is the same generated TeX as the edition reader.  Passages.tsv
-records a mathematical reading, including which mentions are directions to
-the reader.  No parsing of prose can verify that reading.
-"""
+"""The CLI reads the three articles. Earlier helpers below serve the archived tables."""
 import argparse
 import csv
 from pathlib import Path
@@ -384,4 +379,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    # The old functions remain importable by tests of the historical register.
+    import articles
+    articles.main()

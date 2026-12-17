@@ -1,4 +1,4 @@
-"""Read the exact TeX edition used to build the combined manuscript.
+"""Shared reader for the audited volume and the new AMS article.
 
 This small reader intentionally accepts only the conventions of these four
 documents. Fail on unfamiliar markup or missing anchors rather than silently
@@ -117,7 +117,7 @@ def ordered_results(sources, labels):
                 key = LABEL.search(content)[1]
                 num, page, block = labels[key]
                 check(block == "theorem." + num and num not in results, (num, key))
-                check(num.split(".")[0] == ch, (num, ch))
+                check(num.split(".")[0] == ch or (num == "A" and ch == "0"), (num, ch))
                 owners = [num]
                 results[num] = dict(id=num, key=key, ch=ch, kind=kind.title(), page=page,
                                     proofs=[], uses={}, statements="", heading=heading or "")
@@ -183,7 +183,7 @@ FLOW = re.compile(r"(\ue002\d+\ue003|\\(?:begin|end)\{(?:enumerate|itemize)\}|"
 
 
 class Chapter:
-    def __init__(self, ch, source, labels, bib, headings, results, blocks):
+    def __init__(self, ch, source, labels, bib, headings, results, blocks, *, notation=None):
         self.ch, self.labels, self.bib = ch, labels, bib
         self.math, self.groups, self.sections = [], [], []
         self.heads = iter(headings)
@@ -192,14 +192,14 @@ class Chapter:
         self.title = prose(title)
         self.macros = {}
         if ch.isdecimal() or ch == "bib":
-            self.macros = dict(COMMAND.findall(tex("notation")))
+            self.macros = dict(COMMAND.findall(tex("notation") if notation is None else notation))
             self.macros[r"\fint"] = r"\mathop{\mathrlap{\mkern2mu-}\int}\nolimits"
         self.macros.update(COMMAND.findall(source))
         self.macros.pop(r"\inp", None)
         self.macros[r"\qedhere"] = ""
         source = COMMAND.sub("", source)
         source = re.sub(r"\\Needspace\{[^}]+\}|\\(?:noindent|medskip|smallskip)\b", "", source)
-        if ch == "0":
+        if ch == "0" and notation is None:
             source, rest = source.split(r"\readingnote{Scope of this edition}{%")
             source += "\n\n" + r"\textbf{Scope of this edition.} " + rest.strip().removesuffix("}")
         if ch == "bib":
@@ -273,9 +273,13 @@ class Chapter:
                 elif command == "href":
                     title, pos = group(text, pos)
                     url = arg.replace(r"\#", "#")
-                    check(url.startswith("https://"), url)
-                    output.append(f'<a href="{escape(url)}" target="_blank" rel="noreferrer">'
-                                  + self.inline(title) + "</a>")
+                    if url.startswith("#map/"):
+                        check(url[5:] in self.results, url)
+                        attrs = "data-dependency-map"
+                    else:
+                        check(url.startswith("https://"), url)
+                        attrs = 'target="_blank" rel="noreferrer"'
+                    output.append(f'<a href="{escape(url)}" {attrs}>' + self.inline(title) + "</a>")
                 else:
                     tag = {"textbf": "strong", "texttt": "code", "emph": "em", "inp": "b"}[command]
                     output.append(f"<{tag}>" + self.inline(arg) + f"</{tag}>")
