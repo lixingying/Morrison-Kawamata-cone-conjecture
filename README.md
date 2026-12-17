@@ -1,13 +1,10 @@
 # The Morrison–Kawamata cone conjecture in dimension three
 
-**Xingying Li**<br>
-Department of Artificial Intelligence, Westlake University, Hangzhou 310030, China<br>
-[xingyinglimath@gmail.com](mailto:xingyinglimath@gmail.com) · [lixingying@westlake.edu.cn](mailto:lixingying@westlake.edu.cn)
-
-[Read the paper](Morrison-Kawamata-Threefolds.pdf) · [Offline reader](Proof.html) · [Three articles and their dependencies](Papers/README.md) · [Build instructions](BUILD.md)
+**[Explore the proof online](https://www.xingyingli.com/Morrison-Kawamata-cone-conjecture/)** · [Main paper (PDF)](Morrison-Kawamata-Threefolds.pdf) · [Offline reader](Proof.html) · [Three articles and their dependencies](Papers/README.md) · [Build instructions](BUILD.md)
 
 The paper gives a proposed proof for complex projective ℚ-factorial klt
-Calabi–Yau threefold pairs with effective real boundary. Theorem A on
+Calabi–Yau threefold pairs with effective real boundary.
+[Theorem A](https://www.xingyingli.com/Morrison-Kawamata-cone-conjecture/#read/theorem.A) on
 page 1 states the effective nef, effective movable and effective cone
 assertions. The argument remains open to independent mathematical review.
 
@@ -31,10 +28,11 @@ OpenAI Codex (GPT-6.3 Astra)
 to develop the proofs and write the paper, and how GPT-6.3 Astra and Claude
 Opus 5.5 served as independent AI reviewers. Each paper links to this repository.
 
-Download the 196-page PDF and HTML to the same directory and open `Proof.html`
-in a browser. Select Theorem A or press `/` to search. The [map](Website/README.md)
-distinguishes recorded dependencies from citations in the paper. The text,
-formulas, index and map work offline. The [source register](Papers/Sources.md)
+Select Theorem A on the [dependency map](https://www.xingyingli.com/Morrison-Kawamata-cone-conjecture/#map/A)
+or press `/` to search. The [reader guide](Website/README.md) explains how
+the map distinguishes dependencies from citations. To read offline, save
+`Proof.html` and the 196-page PDF in the same folder and open `Proof.html`
+in a browser. The [source register](Papers/Sources.md)
 records earlier work on the degree, period and descent arguments.
 
 ## Two separate papers
