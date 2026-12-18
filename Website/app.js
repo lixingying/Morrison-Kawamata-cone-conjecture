@@ -224,25 +224,37 @@ function renderMap(id,group) {
   if(group && matchMedia("(max-width: 850px)").matches)window.scrollTo(0,0);
 }
 
+const numbered = ch => /^[1-9]\d*$/.test(ch);
 function toc(ch){
   return order.map(k=>{
     const one=chapters[k];
-    const lead=k==="0"?"§":k==="bib"||k==="review"?"·":k;
-    let heading="";
+    const active=ch===k?' aria-current="page"':'';
+    if(!numbered(k)){
+      const label=k==="0"?"Introduction":one.title;
+      return `<h3><a class="toc-chapter"${active} href="${readLink(k)}">${label}</a></h3>`;
+    }
     const part=one.part;
-    if(part?.first===k)heading=`<h3><a class="toc-part" href="#read/${part.dest}"><span>Part ${part.number}</span> ${esc(part.title)}</a></h3>`;
+    const heading=part?.first===k?
+      `<h3><a class="toc-part" href="#read/${part.dest}"><span>Part ${part.number}</span> ${esc(part.title)}</a></h3>`:"";
     const secs=ch===k && one.sections.length ?
       `<div class="toc-sections">${one.sections.map(v=>`<a href="#read/${v.dest}"><span>${v.number}</span>${v.title}</a>`).join("")}</div>`:"";
-    return `${heading}<a class="toc-chapter ${ch===k?"active":""}" href="${readLink(k)}"><span>${lead}</span>${k==="0"?"Introduction":one.title}</a>${secs}`;
+    return `${heading}<a class="toc-chapter${part?" toc-child":""}"${active} href="${readLink(k)}"><span>${k}.</span>${one.title}</a>${secs}`;
   }).join("");
 }
 function showCurrentSection(){
-  const pane=$("#contents"), current=$(".toc-chapter.active");
+  const pane=$("#contents"), current=$(".toc-chapter[aria-current]");
   if(!pane?.clientHeight || !current)return;
   // A hidden mobile contents panel has no dimensions until it is opened.
-  const heading=current.previousElementSibling;
-  const target=heading?.matches("h3")?heading:current;
+  const part=chapters[currentChapter].part;
+  const heading=part && $(`[href="#read/${part.dest}"]`,pane);
+  const fits=heading && current.offsetTop+current.offsetHeight-heading.offsetTop < pane.clientHeight-100;
+  const target=fits?heading:current;
   pane.scrollTop=Math.max(0,target.offsetTop-$(".toc-cap",pane).offsetHeight-12);
+}
+function neighbor(ch,direction){
+  if(!ch)return "<span></span>";
+  const label=numbered(ch)?direction+" · "+chapterName(ch):direction;
+  return `<a href="${readLink(ch)}"><span>${label}</span>${ch==="0"?"Introduction":chapters[ch].title}</a>`;
 }
 function renderReader(dest,evidence) {
   const ch=locations[dest] || "0", chapter=chapters[ch];
@@ -254,8 +266,9 @@ function renderReader(dest,evidence) {
   $("a[data-nav=read]").href="#read/"+dest;
   if(fresh){
     const part=chapter.part;
-    const partLabel=part?`<a class="part-heading" ${part.first===ch?'id="'+part.dest+'"':""} href="#read/${part.dest}"><span>Part ${part.number}</span> · ${esc(part.title)}</a>`:
-      `<div class="overline">${ch==="0"?"Main article":ch==="bib"?"Bibliography":chapterName(ch)}</div>`;
+    const partLabel=part?`<a class="part-heading" ${part.first===ch?'id="'+part.dest+'"':""} href="#read/${part.dest}"><span>Part ${part.number}.</span> ${esc(part.title)}</a>`:"";
+    const heading=numbered(ch)?`<span class="section-title">${ch}. ${chapter.title}</span>`:chapter.title;
+    const crumb=chapterName(ch)+(numbered(ch)?` <span>· ${chapter.title}</span>`:"");
     main.innerHTML=`<div class="reader">
       <aside id="contents" aria-label="Contents"><div class="toc-cap"><span>Contents</span>
         <button class="icon" data-action="toc" aria-label="Close contents">${icon("x")}</button></div>
@@ -264,23 +277,22 @@ function renderReader(dest,evidence) {
       <div class="paper">
         <div class="paper-tools">
           <button data-action="toc" class="toc-open" aria-label="Open contents" aria-controls="contents">${icon("toc")}<span>Contents</span></button>
-          <span class="crumb">${chapterName(ch)} <span>· ${chapter.title}</span></span>
+          <span class="crumb">${crumb}</span>
           <span id="page-top"></span>
           <button class="icon" data-action="copy" aria-label="Copy link" title="Copy link">${icon("link")}</button>
           <button class="icon" data-action="theme"></button>
         </div>
-        <article id="article" class="prose">
+        <article id="article" class="prose${ch==="0"?" introduction":""}">
           <header class="chapter-header" id="${chapter.dest}">
-            ${partLabel}
-            <h1>${part?ch+". ":""}${chapter.title}</h1>
+            <h1>${partLabel}${heading}</h1>
             ${ch==="0"?`${authorDetails()}
               <div class="author-links resources"><a href="${readLink("review")}">${esc(chapters.review.title)}</a>${repoLink}</div>`:""}
           </header>
           ${chapter.html}
           ${ch==="bib"?authorDetails():""}
           <nav class="prev-next" aria-label="Reading order">
-            ${previous?`<a href="${readLink(previous)}"><span>Previous · ${chapterName(previous)}</span>${chapters[previous].title}</a>`:"<span></span>"}
-            ${next?`<a href="${readLink(next)}"><span>Next · ${chapterName(next)}</span>${chapters[next].title}</a>`:""}
+            ${neighbor(previous,"Previous")}
+            ${neighbor(next,"Next")}
           </nav>
         </article>
       </div>

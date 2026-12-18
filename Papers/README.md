@@ -8,28 +8,34 @@ The short papers cite the main paper where they use one of its results.
 
 [The shared template](article.tex) prints Xingying Li as the author, with
 the affiliation and two email addresses after the bibliography. The
-mathematics Gmail address comes first. Each
-article has an unnumbered note *AI assistance and review* before the
-references. [The article builder](manuscripts.py) supplies the author
-information, the review text and the repository link to both formats.
+mathematics Gmail address comes first. Before the references, the main
+paper has an unnumbered section *AI disclosure and author note*. Its
+[second paragraph](author-note.tex) credits Jihao Liu’s independent work
+and gives the chronology in Beijing time. The citation to Liu’s Theorem 1.3
+is [98], preserving the numbering of the 97 sources cited in the argument.
+The short papers retain *AI assistance and review*.
+[The article builder](manuscripts.py) supplies the author information,
+the review text and the repository link to both formats.
 The PDF author and the repository address are distinct fields.
 
 ## Structure of the main article
 
 The introduction states Theorem A. The printed contents on page 3, PDF
 bookmarks and reader follow the same order. Section 1 sets out the
-conditional argument before Part I.
+conditional argument before Part I. The [heading styles](main-headings.tex)
+place the introduction, the eight parts, the author note and the references
+at the same level. Each part opens on a new page with its first section.
 
 | Part | Title | Sections | First page |
 | --- | --- | --- | ---: |
 | I | Divisor degrees and harmonic norms | 2–3 | 12 |
 | II | The noncollapsed case | 4–8 | 22 |
-| III | Scales and frames in a collapse | 9–13 | 66 |
-| IV | Limits of real dimension five and four | 14–17 | 101 |
-| V | The vertical space in real dimension three | 18–19 | 132 |
-| VI | Angular periods and the fourth length | 20–24 | 146 |
-| VII | The integral functional | 25 | 178 |
-| VIII | Reduction to threefold pairs | 26 | 183 |
+| III | Scales and frames in a collapse | 9–13 | 65 |
+| IV | Limits of real dimension five and four | 14–17 | 100 |
+| V | The vertical space in real dimension three | 18–19 | 131 |
+| VI | Angular periods and the fourth length | 20–24 | 145 |
+| VII | The integral functional | 25 | 177 |
+| VIII | Reduction to threefold pairs | 26 | 182 |
 
 The first seven divisions come from [the original order](../Smooth-Case/order.tex).
 Part VIII contains only the reduction used by the main article.

@@ -114,11 +114,14 @@ def partition(paper, text, labels, rows, *, legacy=False):
     if legacy:
         context = lines[:first]
         bibliography = dict(BIB.findall(text))
+        credits = 0
     else:
         front = frontmatter.split(text)
         first = front.body_start
         context = front.context.splitlines()
         bibliography = front.bibliography
+        credits = front.credits
+        require(not credits or paper == "main", ("Unexpected citation in author note", paper))
     require(len(bibliography) == text.count(r"\bibitem{") and
             all(BIB.fullmatch(line) for line in lines[last+1:lines.index(r"\end{thebibliography}")] if line.strip()),
             ("Unparsed bibliography", paper))
@@ -209,7 +212,7 @@ def partition(paper, text, labels, rows, *, legacy=False):
             ("Check distributed proofs",paper))
     require({k:v for k,v in proofs.items() if v>1} ==
             {"main":{"10.1":2,"17.1":2},"Q":{"Q.1":2},"S":{}}[paper],("Check multiple proofs",paper))
-    return blocks,statements,bibliography,digest(context)
+    return blocks,statements,bibliography,digest(context),credits
 
 
 def split_q(paper, text, keys):
@@ -279,9 +282,9 @@ def dependencies(texts, labels, root=REGISTER, *, legacy=False):
     layout = list(table("Blocks",root))
     require(set(texts)==set(labels)=={r["paper"] for r in layout}=={"main","S","Q"},
             "Wrong set of articles")
-    blocks, statements, bibliography, contexts = [], {}, {}, {}
+    blocks, statements, bibliography, contexts, credits = [], {}, {}, {}, {}
     for paper,text in texts.items():
-        parts, nums, bibliography[paper], contexts[paper] = partition(
+        parts, nums, bibliography[paper], contexts[paper], credits[paper] = partition(
             paper, text, labels[paper], [r for r in layout if r["paper"]==paper], legacy=legacy)
         require(not statements.keys() & nums.keys(), "Duplicate name")
         blocks.extend(parts)
@@ -380,7 +383,7 @@ def dependencies(texts, labels, root=REGISTER, *, legacy=False):
     for paper,text in texts.items():
         require(sum(r[0]==paper and r[3]!="cite" for r in refs)==
                 len(re.findall(r"\\(?:eqref|ref)\b",text)), ("Unmapped reference",paper))
-        require(sum(r[0]==paper and r[3]=="cite" for r in refs)+sum(r[0]==paper for r in cites)==
+        require(sum(r[0]==paper and r[3]=="cite" for r in refs)+sum(r[0]==paper for r in cites)+credits[paper]==
                 sum(len(group.split(",")) for group in CITE.findall(text)), ("Unmapped citation",paper))
         require(len(CITE.findall(text))==text.count(r"\cite") and
                 {n.strip() for group in CITE.findall(text) for n in group.split(",")}==bibliography[paper].keys(),

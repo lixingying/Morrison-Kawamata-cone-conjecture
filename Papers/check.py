@@ -147,13 +147,18 @@ class Printing:
         test(not re.search(r"\\(?:input|include)\{", source), "External TeX dependency")
         test(self.reader.metadata.author == AUTHOR and AUTHOR in self.text[1].splitlines(),
              "Check the byline and PDF author")
-        test([h[2] for h in self.heads[-2:]] == [REVIEW_TITLE, "References"],
+        test([h[2] for h in self.heads[-2:]] == [self.paper.review_title, "References"],
              "The review note must precede the bibliography")
         note_page = self.heads[-2][3]
         # PDFium encodes a visible line-ending hyphen as U+0002.
         note = " ".join(self.text[note_page].replace("\x02", "-").split())
-        test(REVIEW_TITLE in note and review_text(self.key) in note and "GitHub repository" in note,
+        test(self.paper.review_title in note and review_text(self.key) in note and "GitHub repository" in note,
              "Incomplete review note", note_page)
+        if self.key == "main":
+            credit = self.paper.author_note.replace(r"\cite[Theorem~1.3]{Liu26}",
+                                                    f"[{self.bib['Liu26']}, Theorem 1.3]")
+            credit = re.sub(r"\\href\{[^{}]+\}\{([^{}]+)\}", r"\1", credit)
+            test(" ".join(credit.split()) in note.replace("’", "'"), "Incomplete author note", note_page)
         contact = " ".join(self.text[self.pages].split())
         test(AFFILIATION in contact and ", ".join(EMAILS) in contact,
              "Check the address and emails after the bibliography")
@@ -168,7 +173,7 @@ class Printing:
             test(self.dest.get(anchor) == page, "Heading moved", title, page, anchor, self.dest.get(anchor))
         headings = [num for typ,num,*_ in self.heads if typ=="section" and num]
         test(headings == [str(i) for i in range(1,1+{"main":26, "S":5, "Q":9}[self.key])], "Section order", headings)
-        refs = {key.strip() for g in CITE.findall(self.paper.body) for key in g.split(",")}
+        refs = {key.strip() for g in CITE.findall(source) for key in g.split(",")}
         test(refs == set(self.bib) == {k for k,_ in BIB.findall(self.paper.bib)}
              == {k[5:] for k in self.dest if k.startswith("cite.")}, "References", set(self.bib)^refs)
         for key,entry in BIB.findall(self.paper.bib):

@@ -12,7 +12,7 @@
 \newcommand{\repositoryurl}{@@REPOSITORY@@}
 \hypersetup{pdftitle={@@TITLE@@},pdfauthor={@@AUTHOR@@},pdflang=en,
   pdfsubject={@@SUBJECT@@},pdfkeywords={@@KEYWORDS@@}}
-\title[@@SHORT@@]{\large @@TITLE@@}
+\title[@@SHORT@@]{@@TITLEFONT@@ @@TITLE@@}
 \author{@@AUTHOR@@}
 \address{@@AFFILIATION@@}
 \email{@@EMAILS@@}
@@ -44,12 +44,12 @@
 \renewcommand{\thepart}{\Roman{part}}
 \renewcommand{\part}[1]{\Needspace{14\baselineskip}%
   \@startsection{part}{0}{\z@}{1.8\baselineskip plus .4\baselineskip}%
-  {.65\baselineskip}{\normalfont\large\bfseries\centering}{#1}%
+  {.65\baselineskip}{\normalfont@@TITLEFONT@@\bfseries\centering}{#1}%
   \markboth{\shorttitle}{Part \thepart.\enspace #1}}
 \def\l@part{\@tocline{-1}{6pt}{0pt}{0pt}{\bfseries}}
 \def\tocpart#1#2#3{\makebox[5.8em][l]{#1~#2.}#3}
 \def\l@section{\@tocline{1}{.6pt}{1.1em}{}{}}
-
+@@HEADINGS@@
 \newcommand{\papertitle}{%
   \begingroup\let\uppercasenonmath\@gobble
   \maketitle\markboth{\shorttitle}{\shorttitle}\endgroup}

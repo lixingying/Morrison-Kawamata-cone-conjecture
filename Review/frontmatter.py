@@ -5,6 +5,7 @@ preamble command stays in the mathematical context. An abstract may contain
 ordinary math but may not define anything or hide references from the graph.
 """
 from dataclasses import dataclass
+from hashlib import sha256
 import re
 
 from Papers.manuscripts import BIB, require
@@ -15,6 +16,23 @@ DATE = r"(?:" + PLAIN + r"|\\today)"
 MAIL = r"\\href\{mailto:[\w.+@-]+\}\{[\w.+@-]+\}"
 PROJECT = r"\href{\repositoryurl}{\textcolor{projectblue}{GitHub~repository}}"
 BYLINE = r"\href{\repositoryurl}{\texttt{\repositoryurl}}"
+# The v2 digest includes the original Part style. Only the exact inspected
+# typesetting block (including its hooks) can be projected back to that style.
+HEADINGS = re.compile(r"^  \{\.65\\baselineskip\}\{\\normalfont\\Large\\bfseries\\centering\}"
+                      r".*?^% End main article heading hierarchy\.$", re.M | re.S)
+HEADINGS_SHA256 = "ab0ee539af3e4808374cc38dd46bd6e65401f811e302f6ea41fba24a5b40482a"
+
+# A citation in the disclosure credits parallel work. Match this paragraph
+# separately so the count of citations in proof blocks stays exhaustive.
+CREDIT_LINK = r"\\href\{https://[a-zA-Z0-9./-]+\}\{\\textcolor\{projectblue\}\{" + PLAIN + r"\}\}"
+CREDIT = re.compile(r"^(\\AddToHook\{env/thebibliography/before\}\{%\n"
+                    r"  \\bookmarksetup\{startatroot\}%\n  %\n"
+                    r"  \\section\*\{" + PLAIN + r"\}\n"
+                    r"  \\begingroup\\bibliofont\\hyphenpenalty=\d+\\relax\n  [^\n]+)"
+                    r"(\\par\\smallskip\n  Jihao Liu \\cite\[Theorem~1\.3\]\{Liu26\}"
+                    + PLAIN + (CREDIT_LINK + PLAIN) * 3 + r")(?=\\par\\endgroup\}$)", re.M)
+LIU = (r"J. Liu, \emph{Cone conjecture for threefolds}, "
+       r"\href{https://jihaoliu.org/abs/2612.0044/}{LiuXiv:2612.0044}, 2026.")
 DISPLAY = re.compile(
     r"^(?:" + "|".join((
         r"\\documentclass\[(?:10|11|12)pt\]\{amsart\}",
@@ -25,7 +43,7 @@ DISPLAY = re.compile(
         r"\\newcommand\{\\paperdate\}\{" + DATE + r"\}",
         r"\\hypersetup\{pdftitle=\{" + PLAIN + r"\},pdfauthor=\{(?:" + PLAIN + r"|\\repositoryurl)\},pdflang=en,\n"
         r"  pdfsubject=\{" + PLAIN + r"\},pdfkeywords=\{" + PLAIN + r"\}\}",
-        r"\\title\[" + PLAIN + r"\]\{\\large " + PLAIN + r"\}",
+        r"\\title\[" + PLAIN + r"\]\{\\[lL]arge " + PLAIN + r"\}",
         r"\\author\{" + re.escape(BYLINE) + r"\}",
         r"\\(?:author|address)\{" + PLAIN + r"\}",
         r"\\date\{" + DATE + r"\}",
@@ -74,6 +92,7 @@ class Front:
     abstract: str
     body_start: int
     bibliography: dict
+    credits: int
 
 
 def split(text):
@@ -98,15 +117,31 @@ def split(text):
         display.append(m[0])
         return ""
 
-    context = DISPLAY.sub(capture, preamble)
+    def headings(m):
+        if sha256(m[0].encode()).hexdigest() != HEADINGS_SHA256:
+            return m[0]
+        display.append(m[0])
+        return m[0].partition("% Main article heading hierarchy.")[0].replace(r"\Large", r"\large", 1)
+
+    def attribution(m):
+        display.append(m[2])
+        return m[1]  # The first paragraph still has to match DISPLAY.
+
+    context = HEADINGS.sub(headings, preamble)
+    context, credits = CREDIT.subn(attribution, context)
+    context = DISPLAY.sub(capture, context)
     # If any retained definition uses an editorial value, preserve the entire
     # preamble in the mathematical digest, including the value it reads.
     if EDITORIAL_MACROS.search(context):
         context = preamble
     require(not EDITORIAL_MACROS.search(body), "An editorial macro is used outside the front matter")
     bibliography = dict(BIB.findall(text))
+    if credits:
+        require(credits == 1 and bibliography.get("Liu26") == LIU,
+                "Check the citation to parallel work in the author note")
+        display.append(bibliography["Liu26"])
     if "MK" in bibliography and MAIN_CITATION.fullmatch(bibliography["MK"]):
         display.append(bibliography["MK"])
         bibliography["MK"] = MAIN_CITATION.sub(r"\1.", bibliography["MK"])
     return Front(context + marker.rstrip("\n"), tuple(display), abstract,
-                 text.count("\n") - body.count("\n"), bibliography)
+                 text.count("\n") - body.count("\n"), bibliography, credits)

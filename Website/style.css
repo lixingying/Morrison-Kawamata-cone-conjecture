@@ -103,7 +103,7 @@ h1{font-size:clamp(32px,3.12vw,58px);font-weight:440;line-height:1.1;letter-spac
 #details{background:var(--panel);border-left:1px solid var(--line);padding:clamp(25px,4vh,48px) clamp(22px,2.2vw,38px) 36px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-color:#38485a transparent;scrollbar-width:thin;min-width:0}
 .detail-heading{min-height:28px;justify-content:space-between}
 .detail-heading>.icon,.head-tools{margin-right:-6px}
-.overline,.subhead,.toc-cap,.chapter-header .overline{font-size:13px;text-transform:uppercase;letter-spacing:.115em;font-weight:640}
+.overline,.subhead,.toc-cap{font-size:13px;text-transform:uppercase;letter-spacing:.115em;font-weight:640}
 .overline{color:var(--tone,var(--accent))}
 #details h2,dialog h2{font-size:clamp(27px,2.15vw,39px);line-height:1.13;font-weight:500;letter-spacing:-.03em;margin:9px 0 16px}
 .intro-body,.statement{font:400 17.5px/1.57 var(--serif);color:#d4deea;overflow-wrap:break-word}
@@ -149,17 +149,19 @@ h1{font-size:clamp(32px,3.12vw,58px);font-weight:440;line-height:1.1;letter-spac
 #contents{height:calc(100dvh - var(--bar));position:sticky;top:var(--bar);font-size:14px;background:var(--margin);border-right:1px solid var(--rule);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#52677066 transparent;z-index:4}
 .toc-cap{position:sticky;top:0;background:var(--margin);color:var(--second);padding:21px 24px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule)}
 #contents nav{padding:12px 12px 52px}
-#contents h3{font-size:14px;margin:17px 0 3px;padding-top:9px;border-top:1px solid var(--rule);font-weight:650}
+#contents h3{font-size:14px;margin:13px 0 3px;padding-top:9px;border-top:1px solid var(--rule);font-weight:650}
+#contents h3:first-child{margin-top:0;padding-top:0;border:0}
 .toc-part{display:block;border-radius:5px;line-height:1.35;padding:6px 12px}
 .toc-part:hover{background:var(--wash)}
-.toc-part span,.part-heading span{letter-spacing:.09em;font-size:12px;font-weight:670;text-transform:uppercase;color:var(--special)}
-.toc-part span{display:block;margin-bottom:3px}
+.toc-part span{display:block;margin-bottom:3px;letter-spacing:.09em;font-size:12px;font-weight:670;text-transform:uppercase;color:var(--special)}
 .toc-chapter,.toc-sections a{display:flex;gap:6px;padding:9px 12px;border-radius:5px;line-height:1.42}
+.toc-child{margin-left:12px}
 .toc-chapter>span{min-width:24px}
 .toc-chapter>span,.toc-sections span{font-variant-numeric:tabular-nums;color:var(--second)}
 .toc-chapter:hover,.toc-sections a:hover,.reader .icon:hover{background:var(--active)}
-.toc-chapter.active{color:var(--special);font-weight:610;background:var(--active)}
+.toc-chapter[aria-current]{color:var(--special);font-weight:650;background:var(--active)}
 .toc-sections{margin:6px 0 16px 22px;border-left:1px solid var(--rule);padding:0 0 0 7px}
+.toc-child+.toc-sections{margin-left:34px}
 .toc-sections a{font-size:13px;color:var(--second);padding:6px 9px}
 .toc-sections span{min-width:27px}
 .paper,.prose{min-width:0}
@@ -176,9 +178,12 @@ h1{font-size:clamp(32px,3.12vw,58px);font-weight:440;line-height:1.1;letter-spac
 .group-list .ref-row:hover{color:var(--accent)}
 .prose{width:min(815px,calc(100% - 82px));margin:0 auto;padding:clamp(35px,5.4vw,75px) 0 80px;font:400 clamp(18px,1.36vw,21px)/1.7 var(--serif);overflow-wrap:break-word}
 .chapter-header{padding-bottom:27px;border-bottom:1px solid var(--rule);margin-bottom:31px}
-.chapter-header h1{line-height:1.13;font-size:clamp(33px,3vw,55px);font-weight:510;letter-spacing:-.035em}
-.chapter-header .overline{color:var(--special);font-family:var(--sans);margin-bottom:12px}
-.chapter-header a.part-heading{display:inline-block;color:var(--special);font:535 15px/1.45 var(--sans);margin-bottom:12px}
+.chapter-header h1,.prose.introduction>h2{line-height:1.16;font-size:clamp(30px,2.65vw,44px);font-weight:610;letter-spacing:-.028em;text-wrap:balance}
+.introduction .chapter-header h1{font-size:clamp(33px,3vw,55px)}
+.prose.introduction>h2{margin-top:1.15em}
+.chapter-header a.part-heading{display:block;color:var(--text);margin-bottom:.45em}
+.part-heading span{color:var(--special);white-space:nowrap}
+.chapter-header .section-title{display:block;font-size:clamp(25px,2.1vw,34px);line-height:1.23;letter-spacing:-.02em;font-weight:560}
 .chapter-header a.part-heading:hover{text-decoration:underline;text-underline-offset:.2em}
 .author-details{display:grid;gap:5px;margin-top:22px;color:var(--second);font:430 15px/1.5 var(--sans)}
 .prose .author-details strong{font:570 1.32rem/1.3 var(--serif);color:var(--text)}
@@ -188,7 +193,7 @@ h1{font-size:clamp(32px,3.12vw,58px);font-weight:440;line-height:1.1;letter-spac
 .prose .references+.author-details{border-top:1px solid var(--rule);padding-top:24px;margin-top:32px}
 .prose #route+p{font-size:.95em;line-height:1.58}
 .prose #route+p strong{font-variant:small-caps;font-weight:600;letter-spacing:.02em}
-.prose h2{font-size:1.55em;font-weight:570;line-height:1.25;margin:2em 0 .72em;letter-spacing:-.025em}
+.prose h2{font-size:1.32em;font-weight:600;line-height:1.28;margin:1.75em 0 .72em;letter-spacing:-.015em}
 .prose h3{font-size:1.19em;font-weight:615;line-height:1.35;margin:1.8em 0 .6em}
 .prose h4{font-size:1.04em;margin:1.3em 0 .4em;font-weight:630}
 .prose .secnum{color:var(--special);font:590 .72em var(--sans);margin-right:14px}
@@ -362,10 +367,12 @@ details pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospa
   .prose{width:calc(100% - 36px);font-size:17.5px;line-height:1.64;padding-top:27px}
   .prose .katex{font-size:1em}
   .prose .display{font-size:16px}
-  .prose h2{font-size:1.32em}
+  .prose h2{font-size:1.24em}
   .prose .result{padding:16px 13px 17px;margin:24px -5px}
   .prose .result-head h3{width:100%;margin-bottom:3px}
-  .chapter-header h1{font-size:32px}
+  .chapter-header h1,.prose.introduction>h2{font-size:29px}
+  .introduction .chapter-header h1{font-size:32px}
+  .chapter-header .section-title{font-size:24px}
   .chapter-header{margin-bottom:24px;padding-bottom:20px}
   .crumb span{display:none}
   .paper-tools{font-size:13px;padding:0 14px;gap:5px;height:49px}

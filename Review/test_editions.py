@@ -64,6 +64,35 @@ class Editions(unittest.TestCase):
                 self.assertIn("S.3", keys)
                 self.assertTrue(all(self.data[0][k]["loc"].startswith("S:") for k in keys))
 
+    def test_typesetting_commands_are_matched_in_full(self):
+        for changed in (r"\clearpage\newcommand{\Unexpected}{X}", r"\clearpage\def\Mov{X}"):
+            with self.subTest(replacement=changed):
+                files = self.change("main", r"\clearpage\thispagestyle{plain}", changed)
+                data = articles.dependencies(files, self.labels)[0]
+                self.assertEqual({k for k in self.data[5] if self.data[5][k] != data[5][k]},
+                                 {k for k,v in data[0].items() if v["loc"].startswith("main:")})
+
+    def test_credit_is_limited_to_the_author_note(self):
+        files = self.change("main", "not public at the time", "then private")
+        review, report = self.revise(files)
+        self.assertEqual(review.version, self.base.version)
+        self.assertNotEqual(report["main"]["display"], self.front["main"]["display"])
+        for old, new in ((r"\cite[Theorem~1.3]{Liu26}", r"\cite[Theorem~1.4]{Liu26}"),
+                         ("LiuXiv:2612.0044", "LiuXiv:2612.9999"),
+                         ("All times below", r"\cite{GT} All times below"),
+                         ("All times below", r"\def\Mov{X} All times below")):
+            with self.subTest(edit=new), self.assertRaisesRegex(ValueError, "citation"):
+                self.revise(self.change("main", old, new))
+        # Move the same citation from the attribution into the proof of A.
+        text = self.files["main"]
+        start = text.index("\\par\\smallskip\n  Jihao Liu")
+        end = text.index(r"\par\endgroup}", start)
+        moved = (text[:start] + text[end:]).replace(
+            "Applying that theorem to", r"Applying that theorem \cite[Theorem~1.3]{Liu26} to")
+        data, _, cites = articles.dependencies({**self.files, "main": moved}, self.labels)
+        self.assertEqual([c[2:] for c in cites if c[3] == "Liu26"], [("Pairs-R", "Liu26", "Theorem~1.3")])
+        self.assertNotEqual(data[5]["Pairs-R"], self.data[5]["Pairs-R"])
+
     def test_each_abstract_is_a_separate_consumer(self):
         for p, old, new in [("main", "P^3=1", "P^3=2"), ("S", "a finite-index", "every"),
                             ("Q", "we reduce finiteness", "we prove finiteness")]:
@@ -168,6 +197,41 @@ class Editions(unittest.TestCase):
             self.assertTrue(all(v.state[k] == "stale" for k in affected))
             with self.assertRaises(ValueError):
                 v.final_check()
+
+    def test_section_8_4_release_is_confined_to_the_reviewed_revision(self):
+        # Reconstruct the historical version even after later edits.
+        log = self.events[:2606]
+        ids = dict(migration.versions(log))
+        checks = {}
+        for event in log:
+            checks.update(event.get("requirements", {}))
+        ids["HodgeNorm"] = log[migration.SIGNED]["content"]
+        graph = {k:v["inputs"] for k,v in checks.items()}
+        up = articles.closure(graph)
+        data = ({}, graph, list(up), up, checks, ids, [])
+        approved = recheck.replay(data, log)
+        self.assertTrue(approved.history.changed_since_round)
+        self.assertTrue(approved.scoped_release)
+        self.assertEqual(set(approved.batches[2588][2]), {e["key"] for e in log[-11:]})
+        approved.final_check()
+
+        # The same text with an incomplete batch, a new edit with the same
+        # graph, and even one more valid decision must not reuse the approval.
+        missing = recheck.replay(data, log[:-1])
+        changed = (*data[:5], {**ids, "HodgeNorm": recheck.digest("changed cone")}, [])
+        edited = recheck.replay(changed, log)
+        self.assertEqual(set(edited.unfinished()), approved.batches[2588][2])
+        for item in (missing, edited):
+            self.assertFalse(item.scoped_release)
+            with self.assertRaisesRegex(ValueError, "Incomplete current"):
+                item.final_check()
+        extra = dict(approved.history.last["Pairs-R"],
+                     previous=approved.history.previous("Pairs-R"), reviewer="In-memory test")
+        later = recheck.replay(data, log + [extra])
+        later.require_complete()
+        self.assertFalse(later.scoped_release)
+        with self.assertRaisesRegex(ValueError, "full new round"):
+            later.final_check()
 
     def test_new_decision_also_expires_the_corresponding_abstract(self):
         if self.base.changes or self.base.unfinished():

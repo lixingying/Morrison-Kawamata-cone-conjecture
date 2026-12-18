@@ -17,7 +17,8 @@ AUTHOR = "Xingying Li"
 AFFILIATION = "Department of Artificial Intelligence, Westlake University, Hangzhou 310030, China"
 EMAILS = ("xingyinglimath@gmail.com", "lixingying@westlake.edu.cn")
 REPOSITORY = "https://github.com/lixingying/Morrison-Kawamata-cone-conjecture"
-REVIEW_TITLE = "AI assistance and review"
+REVIEW_TITLE = "AI disclosure and author note"
+COMPANION_REVIEW_TITLE = "AI assistance and review"
 CODEX = "Codex (GPT-6.3 Astra)"
 REVIEWERS = "Independent AI reviewers (GPT-6.3 Astra and Claude Opus 5.5)"
 
@@ -99,15 +100,16 @@ def remove_between(text, start, end, replacement=""):
     return left + replacement + end + right, start + removed
 
 
-def references(body, base):
-    """Every paper has its own closed list, ordered by first author's surname."""
+def references(body, base, note=""):
+    """Alphabetize the sources of the argument. Append works cited only in the author note."""
     items = dict(BIB.findall(base))
     for key, entry in BIB.findall(read("references")):
         old = set(URLS.findall(items.get(key,"")))
         require(old <= set(URLS.findall(entry)), ("Original source link lost",key))
         items[key] = entry
     keys = {key.strip() for g in CITE.findall(body) for key in g.split(",")}
-    require(keys <= items.keys(), ("Missing bibliography item", keys - items.keys()))
+    credit = {key.strip() for g in CITE.findall(note) for key in g.split(",")} - keys
+    require(keys | credit <= items.keys(), ("Missing bibliography item", (keys | credit) - items.keys()))
 
     def order(key):
         entry = items[key]
@@ -118,7 +120,7 @@ def references(body, base):
         return (entry.startswith(("\\emph", "\\href")), surname.lower(), key)
 
     rows = []
-    for key in sorted(keys,key=order):
+    for key in sorted(keys, key=order) + sorted(credit, key=order):
         entry = items[key]
         # The identifier and version must be readable on paper, too.
         if not re.search(r"arXiv:|\((?:19|20)\d\d\)",entry):
@@ -135,6 +137,11 @@ class Paper:
     definitions: str
     body: str
     bib: str
+    author_note: str = ""
+
+    @property
+    def review_title(self):
+        return REVIEW_TITLE if self.key == "main" else COMPANION_REVIEW_TITLE
 
     @property
     def out(self):
@@ -147,21 +154,27 @@ class Paper:
     @property
     def source(self):
         title, short, subject, keywords = TITLES[self.key]
+        disclosure = review_text(self.key, r"\href{\repositoryurl}{\textcolor{projectblue}{GitHub~repository}}")
+        if self.author_note:
+            note = re.sub(r"(\\href\{[^{}]+\})\{([^{}]+)\}",
+                          r"\1{\\textcolor{projectblue}{\2}}", self.author_note)
+            disclosure += "\\par\\smallskip\n  " + " ".join(note.splitlines())
         params = dict(TITLE=title, SHORT=short, SUBJECT=subject, KEYWORDS=keywords,
                       AUTHOR=AUTHOR, AFFILIATION=AFFILIATION, REPOSITORY=REPOSITORY,
                       EMAILS=", ".join(r"\href{mailto:%s}{%s}" % (x, x) for x in EMAILS),
-                      REVIEWTITLE=REVIEW_TITLE,
-                      REVIEWTEXT=review_text(self.key, r"\href{\repositoryurl}{\textcolor{projectblue}{GitHub~repository}}"),
+                      TITLEFONT=r"\Large" if self.key == "main" else r"\large",
+                      HEADINGS=read("main-headings") if self.key == "main" else "",
+                      REVIEWTITLE=self.review_title, REVIEWTEXT=disclosure,
                       # Keep the two lines of contact information with the references.
                       LASTLINE=r"\enlargethispage{1.25\baselineskip}" if self.key == "Q" else "",
                       LINES="6" if self.key == "main" else "4",
-                      HEIGHT="8.85" if self.key == "main" else "9.075",
+                      HEIGHT="9.02" if self.key == "main" else "9.075",
                       COUNTER="[section]" if self.key == "main" else "",
                       DEFINITIONS=self.definitions, ABSTRACT=self.abstract,
                       BODY=self.body, REFERENCES=self.bib)
         text = read("article")
         for name, value in params.items():
-            text = replace(text, "@@" + name + "@@", value.strip(), 2 if name in {"AUTHOR", "TITLE"} else 1)
+            text = replace(text, "@@" + name + "@@", value.strip(), 2 if name in {"AUTHOR", "TITLE", "TITLEFONT"} else 1)
         require("@@" not in text, "Unexpanded article field")
         return text + "\n"
 
@@ -327,7 +340,9 @@ def papers():
     macros = r"\newcommand{\Ang}" + notation.rstrip()
     body = main_text(body)
     body = replace(body, "\\bookmarksetup{startatroot}\n\n\\begingroup", "\\bookmarksetup{startatroot}\n\n\\begingroup\n" + macros)
-    main_refs = references(body, edition["references"])
+    note = read("author-note")
+    main_refs = references(body, edition["references"], note)
     main = Paper("main", read("main-abstract"), r"\renewcommand{\bibliofont}{\small}", body,
-                 "\\bookmarksetup{startatroot}\n\\markboth{\\shorttitle}{References}\n\\begingroup\n" + macros + "\n" + main_refs + "\n\\endgroup")
+                 "\\bookmarksetup{startatroot}\n\\markboth{\\shorttitle}{References}\n\\begingroup\n" + macros + "\n" + main_refs + "\n\\endgroup",
+                 author_note=note)
     return {"main": main, "S": companion("S", moved), "Q": companion("Q", moved)}

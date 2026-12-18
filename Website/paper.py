@@ -105,7 +105,8 @@ def read_paper():
     check(set(nodes["A"]["uses"]) == set(graph["A"]), "Check the proof of Theorem A")
     link = r"\href{" + REPOSITORY + "}{GitHub repository}"
     map_link = r"\href{\#map/A}{interactive map}"
-    sources.append(("review", "disclosure", review_text("main", link, map_link)))
+    sources.append(("review", "disclosure",
+                    review_text("main", link, map_link) + "\n\n" + edition.paper.author_note))
     sources.append(("bib","references",edition.paper.bib))
     chapters = {ch:Chapter(ch,text,labels,edition.bib,headings[ch],nodes,blocks,
                            notation=notation if ch!="26" else "").data() for ch,_,text in sources}

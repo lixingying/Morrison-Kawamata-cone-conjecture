@@ -1,0 +1,15 @@
+% Main article heading hierarchy.
+\AddToHook{cmd/part/before}{\clearpage\thispagestyle{plain}}
+\AddToHook{env/thebibliography/begin}{\thispagestyle{plain}}
+\renewcommand{\contentsnamefont}{\normalfont\Large\bfseries}
+\renewcommand{\@secnumfont}{\ifnum\@toclevel<3 \bfseries\else\mdseries\fi}
+\renewcommand{\section}{\@ifstar
+  {\@startsection{section}{1}{\z@}{1.1\linespacing plus .3\linespacing}%
+    {.55\linespacing}{\centering\contentsnamefont}*}%
+  {\if@nobreak\else\Needspace{8\baselineskip}\fi
+   \@startsection{section}{1}{\z@}{1.1\linespacing plus .3\linespacing}%
+    {.5\linespacing}{\normalfont\large\bfseries\centering}}}
+\renewcommand{\tocsection}[3]{%
+  \ifnum0#2<2 \hspace*{-1.1em}\fi
+  \ifnum0#2=0 \rule{0pt}{1.5em}\textbf{#3}\else\makebox[2.4em][l]{#2.}#3\fi}
+% End main article heading hierarchy.

@@ -59,9 +59,10 @@ python3 Papers/build.py --check-milestone
 ```
 
 These commands and both archive options require a successful replay of
-the [article review](Review/Rechecking.md), including a fresh complete
-round after a mathematical revision and current comparisons for all three
-abstracts. A change of contact details requires a new checked printing.
+the [article review](Review/Rechecking.md) and current comparisons for all
+three abstracts. Mathematical revisions require a fresh complete round
+except for the [Section 8.4 release](Review/Rechecking.md#section-84-release).
+A change of contact details requires a new checked printing.
 A draft build updates the queue without granting passes. The specialization
 PDF and the generated archives stay local. Compare PDF bytes with the same
 TeX toolchain.

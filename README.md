@@ -12,28 +12,34 @@ assertions. The argument remains open to independent mathematical review.
 
 ## Reading the main paper
 
-The contents on page 3 and the PDF bookmarks group the paper into
-[eight parts](Papers/README.md#structure-of-the-main-article). Section 1
+The contents on page 3, the PDF bookmarks and the reader follow the
+[same outline](Papers/README.md#structure-of-the-main-article). Section 1
 and Parts I–VII treat smooth simply connected threefolds with trivial
 canonical bundle. Theorem 25.7 assembles the geometric estimates. Part VIII
 gives the reduction to this case for threefold pairs. The last proof on
-page 193 applies Theorems 25.7 and 26.1 to prove Theorem A.
+page 192 applies Theorems 25.7 and 26.1 to prove Theorem A.
 
 The root PDF and reader match the undated [build](BUILD.md) of the main paper.
 The [editorial comparison](Review/Rechecking.md#undated-drafts) matched
-all 417 mathematical arguments to the reviewed text. Each abstract has
-a separate comparison with the results it summarizes. The change of
-printing did not add a round of mathematical review.
+all 417 mathematical arguments to the reviewed text. After the notation in
+[Section 8.4](Review/Rechecking.md#section-84-release) was clarified, all
+11 affected arguments were reassessed. Each abstract has a separate
+comparison with the results it summarizes.
 
-*AI assistance and review* on page 193 describes how the author used
-OpenAI Codex (GPT-6.3 Astra)
-to develop the proofs and write the paper, and how GPT-6.3 Astra and Claude
-Opus 5.5 served as independent AI reviewers. Each paper links to this repository.
+*AI disclosure and author note* on page 192 describes how the author used
+OpenAI Codex (GPT-6.3 Astra) to develop the proofs and write the paper, and
+how GPT-6.3 Astra and Claude Opus 5.5 served as independent AI reviewers.
+Each paper links to this repository.
+
+The note also describes the independent work of
+[Jihao Liu](https://jihaoliu.org/abs/2612.0044/) and the author on the nef
+and movable cone conjectures in dimension three. It records the chronology
+of the two manuscripts, including the [first version of this paper on Hexagon](https://hexagonmath.org/2612.03531v1).
 
 Select Theorem A on the [dependency map](https://www.xingyingli.com/Morrison-Kawamata-cone-conjecture/#map/A)
 or press `/` to search. The [reader guide](Website/README.md) explains how
 the map distinguishes dependencies from citations. To read offline, save
-`Proof.html` and the 196-page PDF in the same folder and open `Proof.html`
+`Proof.html` and the 195-page PDF in the same folder and open `Proof.html`
 in a browser. The [source register](Papers/Sources.md)
 records earlier work on the degree, period and descent arguments.
 

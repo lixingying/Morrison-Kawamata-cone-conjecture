@@ -13,14 +13,17 @@ isolates the neighborhood of a selected result. Use the arrow keys to
 navigate the points and Enter to open one.
 
 The current [draft build](../BUILD.md) writes the undated reader and its
-matching PDF to `Papers/build/main/`. The root pair matches this
-[editorial checkpoint](../Review/Rechecking.md#undated-drafts).
-The reader follows the printed contents, from the introduction and
-Section 1 through Parts I–VIII, the note *AI assistance and review* and
-the references. The title links to the note and the GitHub repository.
+matching PDF to `Papers/build/main/`. The root pair uses the same
+[reviewed mathematical text](../Review/Rechecking.md#section-84-release).
+The contents list the introduction, Parts I–VIII, *AI disclosure and
+author note* and the references at the same level. Section 1 precedes
+Part I. Sections 2–26 appear under their respective parts. The title
+links to the note and the GitHub repository. The note cites Jihao Liu’s
+Theorem 1.3 and links to reference [98], the original Git commit,
+LiuXiv and the first version on Hexagon.
 The author’s two email links appear with the byline and after the
 references. Each part links to its first section. For example, searching for “Part IV” opens the group
-*Limits of real dimension five and four* at Section 14, page 101, via
+*Limits of real dimension five and four* at Section 14, page 100, via
 `#read/part.4`. The map groups results by topic independently of these
 divisions.
 

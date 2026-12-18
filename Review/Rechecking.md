@@ -34,11 +34,21 @@ citation of the main paper in the same build, only the known author credit
 and calendar date are presentation details. The title, link and locators
 remain protected. External bibliography entries retain their complete text.
 
+In the main paper, the [author note](../Papers/author-note.tex) cites
+Liu’s Theorem 1.3 for attribution. The checker counts this occurrence
+separately from the citations in the argument and verifies the full
+bibliography entry. A citation in a proof still belongs to its proof
+block, even if it cites the same work. The [heading definitions](../Papers/main-headings.tex)
+are recognized by their exact content together with the Part style in
+the template. A change inside that block enters the mathematical check
+until the typesetting commands have been inspected.
+
 `--check` concerns the mathematical register. `--abstracts` shows the
 presentation digest, abstract status, text digest and supporting results
 for each printing. `--check-abstracts` requires all three comparisons.
-`--check-final` requires verified printings, the final full mathematical
-round and all three comparisons. A rebuild or `--sync` never signs off an
+`--check-final` requires verified printings, current mathematical decisions
+and all three comparisons. The full-round rule has one
+[documented exception](#section-84-release). A rebuild or `--sync` never signs off an
 abstract. The [comparison rules](abstracts.py) bind it to the exact
 abstract text and the versions and latest decisions of its supporting
 results, including their prerequisites. These are one-way links outside
@@ -62,6 +72,23 @@ Keep the completed comparison in the corresponding tracked file for
 Run `python3 Review/recheck.py --check-abstracts`. The comparison concerns
 the scope of the summary and grants no mathematical verdict.
 
+## Section 8.4 release
+
+In the 195-page printing, Section 8.4 defines the pseudo-effective cone
+of a marked model as the closure of its effective cone. This replaces the
+observation that the cone is closed. The definition agrees with Section 1.1.
+The author approved release after reassessment of all 11 arguments in
+batch 2588 and a new comparison of the main abstract. No fourth full
+round was performed.
+
+The exception applies only to the requirement for a further full round.
+The [checker](recheck.py) matches the digest of the entire 2,606-entry
+journal after replay and still requires every mathematical decision and
+abstract comparison to be current. A change to a mathematical fingerprint,
+an incomplete batch or any further journal entry prevents reuse of the
+exception. Run `python3 Review/recheck.py --check-batch 2588` to check
+the affected arguments.
+
 ## Undated drafts
 
 The third round at `e6ea45c` covered 417 arguments. Adding the byline,
@@ -80,7 +107,7 @@ with `3788fad` gave byte-identical TeX from the end of each abstract to
 the bibliography. All three versions agree on 596 mathematical blocks,
 1,526 dependencies, 789 labels, 1,148 references and 323 external citation
 occurrences, allowing for line shifts. The three abstracts have separate
-comparisons. The root PDF and reader are unchanged.
+comparisons. That migration left the root PDF and reader unchanged.
 
 The [migration](migration.py) recognizes only the exact 2,593-line
 journal prefix through `44e433c`. It requires a completed final round
@@ -205,7 +232,7 @@ exact versions. The two older graph commands now invoke `articles.py`.
    Require `python3 Review/recheck.py --check-batch N` and then
    `python3 Review/recheck.py --check`. A scoped `--check 25.7` covers
    only that result and its prerequisites.
-5. Once all current nodes have passed, use
+5. For subsequent revisions, once all current nodes have passed, use
    `python3 Review/recheck.py --advance` to reopen every node for a new
    reading. A fresh round on unchanged mathematical text is required for
    `python3 Review/recheck.py --check-final`, milestone builds and

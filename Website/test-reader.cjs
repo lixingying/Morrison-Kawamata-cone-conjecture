@@ -30,6 +30,8 @@ async function exercise(page) {
   const target = dest => pdf+"#page="+pagesAt[dest];
   const display = sel => page.locator(sel + " .katex-mathml annotation").textContent();
   const repo = "https://github.com/lixingying/Morrison-Kawamata-cone-conjecture";
+  const reviewTitle = "AI disclosure and author note";
+  const liu = "https://jihaoliu.org/abs/2612.0044/";
   const mail = ["mailto:xingyinglimath@gmail.com", "mailto:lixingying@westlake.edu.cn"];
   assert.equal(await page.locator('meta[name="author"]').getAttribute("content"),"Xingying Li");
   assert.equal(await page.locator(".map-heading .edition-line span").first().innerText(),"Xingying Li");
@@ -44,8 +46,17 @@ async function exercise(page) {
   const mailLinks = () => page.locator("#article address a").evaluateAll(a=>a.map(el=>el.getAttribute("href")));
   assert.deepEqual(await mailLinks(), mail);
   assert.equal(await page.locator("#route .repository").getAttribute("href"),repo);
+  assert.deepEqual(await page.locator("#contents nav > h3 a").allTextContents(),
+      ["Introduction", ...parts.map(p=>"Part "+p.number+" "+p.title), reviewTitle, "References"]);
+  assert.equal(await page.locator(".toc-child").count(),25);
+  assert.equal(await page.locator('#contents [aria-current="page"]').innerText(),"Introduction");
+  await click('#contents [href="#read/section.1"]');
+  await page.locator('header[id="section.1"]').waitFor();
+  assert.equal(await page.locator(".chapter-header .part-heading").count(),0);
+  assert.match(await page.locator(".chapter-header h1").innerText(),/^1\. The smooth case/);
+  await click('#contents [href="#read/route"]');
   await click("#route .resources a");
-  await page.locator(".chapter-header h1", {hasText:"AI assistance and review"}).waitFor();
+  await page.locator(".chapter-header h1", {hasText:reviewTitle}).waitFor();
   const review = await page.locator("#article p").first().innerText();
   assert.match(review,/OpenAI Codex \(GPT-6\.3 Astra\) to develop the proofs/);
   assert.doesNotMatch(review,/\bCodex\b(?! \(GPT-6\.3 Astra\))/);
@@ -57,12 +68,24 @@ async function exercise(page) {
   assert.equal(await page.getByRole("link",{name:"GitHub repository"}).getAttribute("href"),repo);
   const disclosure = await page.locator("header.chapter-header").getAttribute("id");
   assert.equal(await page.locator("#page-top a").getAttribute("href"),target(disclosure));
+  const note = page.locator("#article > p").nth(1);
+  const words = (await note.innerText()).replace(/\s+/g," ");
+  assert.match(words,/Jihao Liu \[98, Theorem 1\.3\] and the author independently developed arguments/);
+  assert.ok(words.includes("The Git commit (not public at the time) containing the original manuscript is dated 14 December 2026 at 03:39:09."));
+  for (const text of ["Beijing time (UTC+8)","15 December 2026 at 10:14:51","18 December 2026 at 01:30:27","01:53:48 on the same day"]) assert.ok(words.includes(text));
+  assert.deepEqual(await note.locator("a").evaluateAll(a=>a.map(el=>el.getAttribute("href"))),
+    ["#read/cite.Liu26",repo+"/commit/74ab1beb77ff49fdf44b76170e758382d2d9a36d",liu,"https://hexagonmath.org/2612.03531v1"]);
+  await note.locator(".citation a").click();
+  await page.locator('li[id="cite.Liu26"].landing').waitFor();
+  assert.equal(await page.locator('li[id="cite.Liu26"] a').getAttribute("href"),liu);
+  assert.equal(await page.locator("#page-top a").getAttribute("href"),target("cite.Liu26"));
+  await page.goBack();
   await page.getByRole("link",{name:"interactive map",exact:true}).click();
   await page.locator('.statement .display').waitFor();
   assert.equal(new URL(page.url()).hash,"#map/A");
   assert.equal(await page.locator('[data-network="inputs"]').getAttribute("aria-pressed"),"true");
   await page.goBack();
-  await page.locator(".chapter-header h1", {hasText:"AI assistance and review"}).waitFor();
+  await page.locator(".chapter-header h1", {hasText:reviewTitle}).waitFor();
   await click("#article .prev-next a:last-child");
   await page.locator("#article .references").waitFor();
   assert.deepEqual(await mailLinks(),mail);
@@ -115,6 +138,10 @@ async function exercise(page) {
   await click('#article [href="#read/part.4"]');
   await page.locator('header[id="section.14"]').waitFor();
   assert.match(await page.locator(".part-heading").innerText(),/Limits of real dimension five and four/);
+  assert.match(await page.locator(".chapter-header .section-title").innerText(),/^14\. /);
+  const sizes = await page.evaluate(() => [".part-heading",".section-title","#article > h2"].map(
+    key=>parseFloat(getComputedStyle(document.querySelector(key)).fontSize)));
+  assert.ok(sizes[0]>sizes[1] && sizes[1]>sizes[2]);
   assert.equal(await page.locator("#page-top a").getAttribute("href"),target("part.4"));
   await page.keyboard.press("/");
   await page.locator("#query").fill("Part VIII");

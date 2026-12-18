@@ -30,6 +30,11 @@ EDITIONS = BUILD / "Review-Editions.tsv"
 NOTES = BUILD / "Review-Record.md"
 HEX = re.compile("[0-9a-f]{64}")
 
+# The author accepted the 11 reassessments in batch 2588 for the Section 8.4
+# clarification. Match the entire journal, never a prefix or a batch number
+# alone. Source checks, current decisions and abstract checks still apply.
+PSEF_RELEASE = "3d4814de4c123d99d1ba9ba0ea582f6c2214253367a339a32147a781f9ae906e"
+
 
 def encode(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
@@ -138,6 +143,7 @@ class History:
 class Review:
     def __init__(self, data, events):
         self.nodes, self.graph, self.order, self.upstream, self.expected, raw, self.blocks = data
+        self.scoped_release = False
         self.history = history = events if isinstance(events, History) else History(events)
         self.changes = history.changes(raw)
         self.dirty = {c["key"] for c in self.changes}
@@ -201,7 +207,7 @@ class Review:
 
     def final_check(self):
         self.require_complete()
-        require(self.history.round > 1 and not self.history.changed_since_round,
+        require(self.history.round > 1 and (not self.history.changed_since_round or self.scoped_release),
                  "A full new round on the revised text is still required")
 
     def summary(self):
@@ -333,6 +339,8 @@ def replay(data, events):
              "Registered obligations disagree with the current edition")
     review.batches = batches
     review.next_number = len(records) + 1
+    review.scoped_release = (not review.changes and len(events) == 2606
+                             and digest(events) == PSEF_RELEASE)
     return review
 
 
@@ -533,6 +541,9 @@ def main():
     elif args.check_final:
         review.final_check()
         abstracts.check(comparisons)
+        if review.scoped_release:
+            print("Section 8.4 release approved after the 11 reassessments in batch 2588. "
+                  "No additional full round was performed.")
         print(f"Three separate articles, review round {review.history.round}. "
               f"All {len(review.order)} mathematical reviews are current. "
               f"{abstracts.summary(comparisons)} "
