@@ -13,7 +13,9 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTECTED = ("Morrison-Kawamata-Threefolds.pdf", "Proof.html", "Review/Articles/ReviewLog.jsonl",
+PUBLICATIONS = {"Morrison-Kawamata-Threefolds.pdf": "main", "Proof.html": "main",
+                "Smooth-Log-Canonical-Targets-in-Dimension-Three.pdf": "Q"}
+PROTECTED = (*PUBLICATIONS, "Review/Articles/ReviewLog.jsonl",
              "Review/Articles/MathFingerprints.tsv", "Review/Articles/Abstract-main.json",
              "Review/Articles/Abstract-S.json", "Review/Articles/Abstract-Q.json")
 
@@ -58,8 +60,8 @@ def exercise(directory):
     run(directory, "Papers/build.py")
     run(directory, "Review/recheck.py", "--check-final")
     run(directory, "Review/recheck.py", "--sync")
-    for filename in PROTECTED[:2]:
-        local = Path("Papers/build/main") / filename
+    for filename, article in PUBLICATIONS.items():
+        local = Path("Papers/build") / article / filename
         if (directory / local).read_bytes() == (ROOT / local).read_bytes():
             raise RuntimeError("Missing new rendering for " + filename)
     unchanged()
@@ -114,7 +116,7 @@ def exercise(directory):
             any(r["state"] != "stale" or r["unregistered_changes"] != "20.9" for r in rows)):
         raise RuntimeError("The stale set differs from the expected impact.\n" + changes)
     print(f"Changed one hypothesis with unchanged edges. All {len(rows)} affected reviews expired.")
-    print("The milestone and archive were blocked. Both root files and the journal are unchanged.")
+    print("The milestone and archive were blocked. All root publications and the journal are unchanged.")
 
 
 if __name__ == "__main__":

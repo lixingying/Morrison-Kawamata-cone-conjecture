@@ -48,10 +48,10 @@ draft or `node Website/test-reader.cjs Proof.html` for the root pair.
 
 ## Milestones and review history
 
-Draft builds leave both tracked files in the repository root untouched.
-At a milestone, run the first command to replace them with the checked main
-article and reader. Run the second command to rebuild and compare without
-changing the root files.
+Draft builds leave the tracked publications in the repository root untouched.
+At a milestone, the first command updates the main PDF, its reader and
+[the PDF on smooth targets](Smooth-Log-Canonical-Targets-in-Dimension-Three.pdf).
+The second rebuilds and compares all three without changing the root files.
 
 ```sh
 python3 Papers/build.py --milestone --zip
@@ -62,9 +62,9 @@ These commands and both archive options require a successful replay of
 the [article review](Review/Rechecking.md), including a fresh complete
 round after a mathematical revision and current comparisons for all three
 abstracts. A change of contact details requires a new checked printing.
-A draft build updates the queue without granting passes. Git tracks the main PDF and reader together at milestones.
-Other generated PDFs and archives stay local. Compare PDF bytes with the
-same TeX toolchain.
+A draft build updates the queue without granting passes. The specialization
+PDF and the generated archives stay local. Compare PDF bytes with the same
+TeX toolchain.
 
 ```sh
 python3 Review/articles.py

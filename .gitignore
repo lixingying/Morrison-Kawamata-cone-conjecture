@@ -1,6 +1,7 @@
 # Locally built documents and distribution archives
 *.pdf
 !/Morrison-Kawamata-Threefolds.pdf
+!/Smooth-Log-Canonical-Targets-in-Dimension-Three.pdf
 *.zip
 
 # TeX build products

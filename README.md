@@ -1,6 +1,6 @@
 # The Morrison–Kawamata cone conjecture in dimension three
 
-**[Proof map](https://www.xingyingli.com/Morrison-Kawamata-cone-conjecture/)** · [Main paper (PDF)](Morrison-Kawamata-Threefolds.pdf) · [Offline reader](Proof.html) · [Three articles and their dependencies](Papers/README.md) · [Build instructions](BUILD.md)
+**[Proof map](https://www.xingyingli.com/Morrison-Kawamata-cone-conjecture/)** · [Main paper (PDF)](Morrison-Kawamata-Threefolds.pdf) · [Offline reader](Proof.html) · [Question 1.5 in dimension three (PDF)](Smooth-Log-Canonical-Targets-in-Dimension-Three.pdf) · [Three articles and their dependencies](Papers/README.md) · [Build instructions](BUILD.md)
 
 The paper gives a proposed proof for complex projective ℚ-factorial klt
 Calabi–Yau threefold pairs with effective real boundary.
@@ -42,10 +42,9 @@ records earlier work on the degree, period and descent arguments.
 * **Specialization of movable cones of Calabi–Yau threefolds** gives a lifting
   theorem and an alternative proof of specialization. The main argument
   uses the comparison of prime degrees in Theorem 26.2.
-* **Smooth log canonical targets of minimal threefolds** treats Li and Li’s
-  Question 1.5. Theorem 1 covers positive Kodaira dimension and threefolds
-  of Kodaira dimension zero with a finite étale cover of positive irregularity.
-  The general conclusion in Corollary 2 retains its smooth cone hypothesis.
+* **[Smooth log canonical targets of minimal threefolds](Smooth-Log-Canonical-Targets-in-Dimension-Three.pdf)**
+  addresses [Li and Li’s Question 1.5](https://arxiv.org/html/2609.03305v2)
+  in dimension three.
 
 Run `python3 Papers/build.py` after installing the [build dependencies](BUILD.md).
 The [article review](Review/Rechecking.md) covers all three typescripts and
@@ -56,8 +55,8 @@ records the corrections in Sections 18 and 24 and the checks on
 
 The optional `--zip` flag requires a complete review of the current text.
 The local archive at `Papers/build/Threefold-papers.zip` contains all three
-PDFs, three self-contained LaTeX files and the reader. Only the main PDF
-and its HTML reader are tracked as generated publications.
+PDFs, three self-contained LaTeX files and the reader. The repository
+tracks the main PDF, its HTML reader and the PDF on smooth targets.
 
 ## Combined volume and review history
 

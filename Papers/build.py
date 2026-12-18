@@ -92,28 +92,28 @@ export SOURCE_DATE_EPOCH=1797465600 FORCE_SOURCE_DATE=1 TZ=UTC
     print("Checked", path)
 
 
-def milestone(pair, check_only):
-    changed = [p for p in pair if not (ROOT / p.name).is_file()
+def milestone(publications, check_only):
+    changed = [p for p in publications if not (ROOT / p.name).is_file()
                or p.read_bytes() != (ROOT / p.name).read_bytes()]
     if not changed:
-        print("The root PDF and reader match the checked drafts.")
+        print("Both root PDFs and the reader match the checked drafts.")
         return
     if check_only:
-        raise SystemExit("Root files differ from the rebuilt article: " + ", ".join(p.name for p in changed))
+        raise SystemExit("Root files differ from the checked drafts: " + ", ".join(p.name for p in changed))
     with tempfile.TemporaryDirectory(dir=BUILD) as work:
         for p in changed:
             shutil.copyfile(p, Path(work) / p.name)
         for p in changed:
             (Path(work) / p.name).replace(ROOT / p.name)
-    print("Updated the root article and reader.")
-    milestone(pair, True)
+    print("Updated", ", ".join(p.name for p in changed))
+    milestone(publications, True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--only", choices=NAMES, help="compile one PDF draft without the reader")
-    mode.add_argument("--milestone", action="store_true", help="check the review and publish the main pair locally")
+    mode.add_argument("--milestone", action="store_true", help="update the two root PDFs and the reader after review")
     mode.add_argument("--check-milestone", action="store_true", help="rebuild and compare, leaving the root untouched")
     parser.add_argument("--zip", action="store_true", help="package all three articles, sources and reader")
     args = parser.parse_args()
@@ -143,7 +143,7 @@ def main():
     if args.zip:
         distribution(articles, html)
     if release:
-        milestone((pdf, html), args.check_milestone)
+        milestone((pdf, html, articles["Q"].pdf), args.check_milestone)
 
 
 if __name__ == "__main__":
