@@ -2,7 +2,13 @@
 
 **[Proof map](https://www.xingyingli.com/Morrison-Kawamata-cone-conjecture/)** · [Main paper (PDF)](Morrison-Kawamata-Threefolds.pdf) · [Offline reader](Proof.html) · [Question 1.5 in dimension three (PDF)](Smooth-Log-Canonical-Targets-in-Dimension-Three.pdf) · [Three articles and their dependencies](Papers/README.md) · [Build instructions](BUILD.md)
 
-> ### [Read Xingying Li’s public Codex conversation](https://chatgpt.com/s/cx_6b2d2c6e7ed08191b69e09101367967f)
+The main paper treats the conjecture for complex projective ℚ-factorial klt
+Calabi–Yau threefold pairs with effective real boundary.
+[Theorem A](https://www.xingyingli.com/Morrison-Kawamata-cone-conjecture/#read/theorem.A) on
+page 1 states the effective nef, effective movable and effective cone
+assertions. The argument remains open to independent mathematical review.
+
+> ### How the proof took shape — [**My conversation with Codex**](https://chatgpt.com/s/cx_6b2d2c6e7ed08191b69e09101367967f)
 >
 > The Codex conversation and GitHub records indicate that both the
 > [281-page original manuscript](https://chatgpt.com/s/cx_6b2d2c6e7ed08191b69e09101367967f#item-58-1642)
@@ -14,12 +20,6 @@
 > at 18:33:17 on 15 December 2026 (Beijing time).
 >
 > **[How to verify Xingying Li’s research timeline](Research-timeline.md)** · [Source excerpts](Source-excerpts.md)
-
-The main paper treats the conjecture for complex projective ℚ-factorial klt
-Calabi–Yau threefold pairs with effective real boundary.
-[Theorem A](https://www.xingyingli.com/Morrison-Kawamata-cone-conjecture/#read/theorem.A) on
-page 1 states the effective nef, effective movable and effective cone
-assertions. The argument remains open to independent mathematical review.
 
 [![Dependencies among the 166 numbered results in the main paper](Website/proof-map.svg)](https://www.xingyingli.com/Morrison-Kawamata-cone-conjecture/)
 
